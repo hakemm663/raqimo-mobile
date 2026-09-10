@@ -1,4 +1,4 @@
-# Raqimo | احسبها
+# Raqimo | رقيمو
 
 Your business accountant in your pocket — invoicing, expenses, analytics,
 and an AI Accountant for Egyptian businesses.
