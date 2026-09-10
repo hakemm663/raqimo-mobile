@@ -1,0 +1,160 @@
+import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../features/ai_chat/data/datasources/ai_chat_remote_data_source.dart';
+import '../../features/ai_chat/data/repositories/ai_chat_repository_impl.dart';
+import '../../features/ai_chat/domain/repositories/ai_chat_repository.dart';
+import '../../features/ai_chat/domain/usecases/ask_ai.dart';
+import '../../features/ai_chat/domain/usecases/confirm_proposal.dart';
+import '../../features/ai_chat/domain/usecases/reject_proposal.dart';
+import '../../features/ai_chat/presentation/cubit/chat_cubit.dart';
+import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../../features/auth/data/repositories/auth_repository_impl.dart';
+import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/send_password_reset_email.dart';
+import '../../features/auth/domain/usecases/sign_in_with_email.dart';
+import '../../features/auth/domain/usecases/sign_in_with_google.dart';
+import '../../features/auth/domain/usecases/sign_out.dart';
+import '../../features/auth/domain/usecases/sign_up_with_email.dart';
+import '../../features/auth/domain/usecases/watch_auth_state.dart';
+import '../../features/auth/presentation/cubit/auth_cubit.dart';
+import '../../features/auth/presentation/cubit/forgot_password_cubit.dart';
+import '../../features/auth/presentation/cubit/sign_in_cubit.dart';
+import '../../features/auth/presentation/cubit/sign_up_cubit.dart';
+import '../../features/customers/data/datasources/customer_remote_data_source.dart';
+import '../../features/customers/data/repositories/customer_repository_impl.dart';
+import '../../features/customers/domain/repositories/customer_repository.dart';
+import '../../features/customers/domain/usecases/create_customer.dart';
+import '../../features/customers/domain/usecases/get_customers.dart';
+import '../../features/customers/presentation/cubit/create_customer_cubit.dart';
+import '../../features/customers/presentation/cubit/customers_cubit.dart';
+import '../../features/dashboard/data/datasources/dashboard_remote_data_source.dart';
+import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
+import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
+import '../../features/dashboard/domain/usecases/get_dashboard_summary.dart';
+import '../../features/dashboard/presentation/cubit/dashboard_cubit.dart';
+import '../../features/expenses/data/datasources/expense_remote_data_source.dart'
+    show ExpenseRemoteDataSource;
+import '../../features/expenses/data/repositories/expense_repository_impl.dart';
+import '../../features/expenses/domain/repositories/expense_repository.dart';
+import '../../features/expenses/domain/usecases/create_expense.dart';
+import '../../features/expenses/domain/usecases/get_expenses.dart';
+import '../../features/expenses/presentation/cubit/create_expense_cubit.dart';
+import '../../features/expenses/presentation/cubit/expenses_cubit.dart';
+import '../../features/invoices/data/datasources/invoice_remote_data_source.dart';
+import '../../features/invoices/data/repositories/invoice_repository_impl.dart';
+import '../../features/invoices/domain/repositories/invoice_repository.dart';
+import '../../features/invoices/domain/usecases/create_invoice.dart';
+import '../../features/invoices/domain/usecases/get_invoices.dart';
+import '../../features/invoices/presentation/cubit/create_invoice_cubit.dart';
+import '../../features/invoices/presentation/cubit/invoices_cubit.dart';
+import '../api/backend_api_client.dart';
+import '../business/business_context.dart';
+import '../settings/cubit/locale_cubit.dart';
+import '../settings/cubit/theme_cubit.dart';
+import '../settings/local_settings_store.dart';
+
+final GetIt getIt = GetIt.instance;
+
+/// Registers every dependency. Call once from `main.dart` after
+/// `Supabase.initialize` and `SharedPreferences.getInstance()`. New
+/// features register themselves here in the pattern: data source
+/// -> repository -> use case(s) -> cubit.
+void configureDependencies(SharedPreferences prefs) {
+  // External / bootstrap
+  getIt
+    ..registerLazySingleton<SupabaseClient>(() => Supabase.instance.client)
+    ..registerLazySingleton<SharedPreferences>(() => prefs)
+    ..registerLazySingleton<LocalSettingsStore>(() => LocalSettingsStore(getIt()));
+
+  // App-wide settings (single instance — provided once above the router)
+  getIt
+    ..registerLazySingleton<ThemeCubit>(() => ThemeCubit(getIt()))
+    ..registerLazySingleton<LocaleCubit>(() => LocaleCubit(getIt()));
+
+  // Business context — must be a singleton so the lazy businessIdProvider
+  // callback always reads the same cubit instance.
+  getIt.registerLazySingleton<BusinessContextCubit>(() => BusinessContextCubit());
+
+  // NestJS backend HTTP client — lazy businessId read from the singleton cubit.
+  getIt.registerLazySingleton<BackendApiClient>(
+    () => BackendApiClient(
+      businessIdProvider: () => getIt<BusinessContextCubit>().businessId ?? '',
+    ),
+  );
+
+  // Auth feature
+  getIt
+    ..registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(getIt()))
+    ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(getIt()))
+    ..registerLazySingleton<WatchAuthState>(() => WatchAuthState(getIt()))
+    ..registerLazySingleton<SignInWithEmail>(() => SignInWithEmail(getIt()))
+    ..registerLazySingleton<SignUpWithEmail>(() => SignUpWithEmail(getIt()))
+    ..registerLazySingleton<SignInWithGoogle>(() => SignInWithGoogle(getIt()))
+    ..registerLazySingleton<SendPasswordResetEmail>(() => SendPasswordResetEmail(getIt()))
+    ..registerLazySingleton<SignOut>(() => SignOut(getIt()))
+    // Single instance — the router reads authCubit.state directly.
+    ..registerLazySingleton<AuthCubit>(() => AuthCubit(getIt(), getIt()))
+    // Factories — a fresh cubit per visit to each form page.
+    ..registerFactory<SignInCubit>(() => SignInCubit(getIt(), getIt()))
+    ..registerFactory<SignUpCubit>(() => SignUpCubit(getIt()))
+    ..registerFactory<ForgotPasswordCubit>(() => ForgotPasswordCubit(getIt()));
+
+  // Dashboard feature
+  getIt
+    ..registerLazySingleton<DashboardRemoteDataSource>(
+      () => DashboardRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<DashboardRepository>(
+      () => DashboardRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<GetDashboardSummary>(() => GetDashboardSummary(getIt()))
+    ..registerFactory<DashboardCubit>(() => DashboardCubit(getIt()));
+
+  // Customers feature
+  getIt
+    ..registerLazySingleton<CustomerRemoteDataSource>(
+      () => CustomerRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<CustomerRepository>(() => CustomerRepositoryImpl(getIt()))
+    ..registerLazySingleton<GetCustomers>(() => GetCustomers(getIt()))
+    ..registerLazySingleton<CreateCustomer>(() => CreateCustomer(getIt()))
+    ..registerFactory<CustomersCubit>(() => CustomersCubit(getIt()))
+    ..registerFactory<CreateCustomerCubit>(() => CreateCustomerCubit(getIt()));
+
+  // Invoices feature
+  getIt
+    ..registerLazySingleton<InvoiceRemoteDataSource>(
+      () => InvoiceRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<InvoiceRepository>(() => InvoiceRepositoryImpl(getIt()))
+    ..registerLazySingleton<GetInvoices>(() => GetInvoices(getIt()))
+    ..registerLazySingleton<CreateInvoice>(() => CreateInvoice(getIt()))
+    ..registerFactory<InvoicesCubit>(() => InvoicesCubit(getIt()))
+    ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(getIt()));
+
+  // Expenses feature
+  getIt
+    ..registerLazySingleton<ExpenseRemoteDataSource>(
+      () => ExpenseRemoteDataSource(getIt()),
+    )
+    ..registerLazySingleton<ExpenseRepository>(() => ExpenseRepositoryImpl(getIt()))
+    ..registerLazySingleton<GetExpenses>(() => GetExpenses(getIt()))
+    ..registerLazySingleton<CreateExpense>(() => CreateExpense(getIt()))
+    ..registerFactory<ExpensesCubit>(() => ExpensesCubit(getIt()))
+    ..registerFactory<CreateExpenseCubit>(() => CreateExpenseCubit(getIt()));
+
+  // AI Accountant feature
+  getIt
+    ..registerLazySingleton<AiChatRemoteDataSource>(
+      () => AiChatRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<AiChatRepository>(() => AiChatRepositoryImpl(getIt()))
+    ..registerLazySingleton<AskAi>(() => AskAi(getIt()))
+    ..registerLazySingleton<ConfirmProposal>(() => ConfirmProposal(getIt()))
+    ..registerLazySingleton<RejectProposal>(() => RejectProposal(getIt()))
+    ..registerFactory<ChatCubit>(
+      () => ChatCubit(getIt(), getIt(), getIt()),
+    );
+}

@@ -1,0 +1,35 @@
+import 'package:fpdart/fpdart.dart';
+import '../../../../core/error/failures.dart';
+import '../entities/app_user.dart';
+
+abstract interface class AuthRepository {
+  /// Emits the current user on every auth change (sign in/out, token
+  /// refresh), and `null` when signed out. The root [AuthCubit]
+  /// subscribes to this — it is the single source of truth the router's
+  /// redirect logic keys off.
+  Stream<AppUser?> watchAuthState();
+
+  Future<Either<Failure, AppUser>> signInWithEmail({
+    required String email,
+    required String password,
+  });
+
+  /// Creates the auth user; the owner's `businesses` row is created
+  /// server-side by a trigger on `auth.users` (see
+  /// `handle_new_user_business` in supabase/schema.sql) so it doesn't
+  /// depend on an active client session existing yet at signup time.
+  Future<Either<Failure, AppUser>> signUpWithEmail({
+    required String email,
+    required String password,
+    required String displayName,
+    required String businessName,
+  });
+
+  /// Starts the OAuth browser flow; on success the new session arrives
+  /// via [watchAuthState], not this call's return value.
+  Future<Either<Failure, Unit>> signInWithGoogle();
+
+  Future<Either<Failure, Unit>> sendPasswordResetEmail(String email);
+
+  Future<Either<Failure, Unit>> signOut();
+}

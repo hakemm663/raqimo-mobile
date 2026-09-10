@@ -1,0 +1,24 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Thin wrapper around SharedPreferences for the handful of non-secret
+/// flags the app needs before anything else initializes: theme mode,
+/// locale, and whether onboarding has been seen. Deliberately not behind
+/// a repository/use-case pair — this is app bootstrap plumbing, not a
+/// feature.
+class LocalSettingsStore {
+  final SharedPreferences _prefs;
+  const LocalSettingsStore(this._prefs);
+
+  static const String _themeModeKey = 'settings.themeMode'; // 'light'|'dark'|'system'
+  static const String _localeKey = 'settings.locale'; // 'en'|'ar'
+  static const String _onboardingSeenKey = 'settings.onboardingSeen';
+
+  String? get themeMode => _prefs.getString(_themeModeKey);
+  Future<void> setThemeMode(String value) => _prefs.setString(_themeModeKey, value);
+
+  String? get locale => _prefs.getString(_localeKey);
+  Future<void> setLocale(String value) => _prefs.setString(_localeKey, value);
+
+  bool get onboardingSeen => _prefs.getBool(_onboardingSeenKey) ?? false;
+  Future<void> setOnboardingSeen(bool value) => _prefs.setBool(_onboardingSeenKey, value);
+}
