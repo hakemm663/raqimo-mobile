@@ -52,6 +52,7 @@ import '../../features/invoices/domain/usecases/create_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoices.dart';
 import '../../features/invoices/domain/usecases/share_invoice.dart';
+import '../../features/invoices/domain/usecases/update_invoice_status.dart';
 import '../../features/invoices/domain/usecases/void_invoice.dart';
 import '../../features/invoices/presentation/cubit/create_invoice_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoice_detail_cubit.dart';
@@ -157,10 +158,13 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<CreateInvoice>(() => CreateInvoice(getIt()))
     ..registerLazySingleton<VoidInvoice>(() => VoidInvoice(getIt()))
     ..registerLazySingleton<ShareInvoice>(() => ShareInvoice(getIt()))
+    ..registerLazySingleton<UpdateInvoiceStatus>(
+        () => UpdateInvoiceStatus(getIt()))
     ..registerFactory<InvoicesCubit>(() => InvoicesCubit(getIt()))
     ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(getIt()))
     ..registerFactory<InvoiceDetailCubit>(
-      () => InvoiceDetailCubit(getIt(), getIt(), getIt(), getIt()),
+      () => InvoiceDetailCubit(
+          getIt(), getIt(), getIt(), getIt(), getIt()),
     );
 
   // Payments feature (manual mark-as-paid — no gateway on invoices)

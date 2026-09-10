@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/animated_count_text.dart';
+import '../../../../core/widgets/raqimo_header.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
 import '../../domain/entities/invoice_list_item.dart';
+import '../../domain/entities/invoice_status.dart';
 import '../cubit/invoices_cubit.dart';
 import '../cubit/invoices_state.dart';
 import '../widgets/invoice_tile.dart';
@@ -22,8 +25,29 @@ class InvoicesListPage extends StatelessWidget {
   }
 }
 
-class _InvoicesListView extends StatelessWidget {
+/// Client-side status filters (snappy; the full list is already loaded).
+enum _Filter {
+  all('All', null),
+  sent('Sent', InvoiceStatus.sent),
+  partial('Partial', InvoiceStatus.partial),
+  paid('Paid', InvoiceStatus.paid),
+  overdue('Overdue', InvoiceStatus.overdue),
+  draft('Draft', InvoiceStatus.draft);
+
+  const _Filter(this.label, this.status);
+  final String label;
+  final InvoiceStatus? status;
+}
+
+class _InvoicesListView extends StatefulWidget {
   const _InvoicesListView();
+
+  @override
+  State<_InvoicesListView> createState() => _InvoicesListViewState();
+}
+
+class _InvoicesListViewState extends State<_InvoicesListView> {
+  _Filter _filter = _Filter.all;
 
   Future<void> _createInvoice(BuildContext context) async {
     final bool? created = await Navigator.of(context).push<bool>(
@@ -37,64 +61,255 @@ class _InvoicesListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: RaqimoAppBar(
-        title: 'Invoices',
-        actions: <Widget>[
-          IconButton(
-            tooltip: 'Customers',
-            icon: const Icon(Icons.people_outline),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                  builder: (_) => const CustomersListPage()),
-            ),
-          ),
-        ],
-      ),
-      body: BlocBuilder<InvoicesCubit, InvoicesState>(
-        builder: (BuildContext context, InvoicesState state) {
-          return switch (state) {
-            InvoicesLoading() =>
-              const Center(child: CircularProgressIndicator()),
-            InvoicesError(:final String message) =>
-              Center(child: Text(message)),
-            InvoicesLoaded(:final List<InvoiceListItem> invoices)
-                when invoices.isEmpty =>
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      const Icon(Icons.receipt_long_outlined, size: 48),
-                      const SizedBox(height: 12),
-                      const Text('No invoices yet',
-                          textAlign: TextAlign.center),
-                      const SizedBox(height: 16),
-                      ElevatedButton(
-                        onPressed: () => _createInvoice(context),
-                        child: const Text('Create your first invoice'),
-                      ),
-                    ],
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: <Widget>[
+            RaqimoHeader(
+              title: 'Invoices',
+              actions: <Widget>[
+                IconButton(
+                  tooltip: 'Customers',
+                  icon: const Icon(Icons.people_outline),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                        builder: (_) => const CustomersListPage()),
                   ),
                 ),
+              ],
+            ),
+            Expanded(
+              child: BlocBuilder<InvoicesCubit, InvoicesState>(
+                builder: (BuildContext context, InvoicesState state) {
+                  return switch (state) {
+                    InvoicesLoading() =>
+                      const Center(child: CircularProgressIndicator()),
+                    InvoicesError(:final String message) =>
+                      _ErrorView(message: message),
+                    InvoicesLoaded(:final List<InvoiceListItem> invoices)
+                        when invoices.isEmpty =>
+                      _EmptyView(onCreate: () => _createInvoice(context)),
+                    InvoicesLoaded(:final List<InvoiceListItem> invoices) =>
+                      _LoadedList(
+                        invoices: invoices,
+                        filter: _filter,
+                        onFilter: (f) => setState(() => _filter = f),
+                      ),
+                  };
+                },
               ),
-            InvoicesLoaded(:final List<InvoiceListItem> invoices) =>
-              RefreshIndicator(
-                onRefresh: () => context.read<InvoicesCubit>().load(),
-                child: ListView.separated(
-                  itemCount: invoices.length,
-                  separatorBuilder: (_, __) => const Divider(height: 1),
-                  itemBuilder: (BuildContext context, int i) =>
-                      InvoiceTile(invoice: invoices[i]),
-                ),
-              ),
-          };
-        },
+            ),
+          ],
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         heroTag: 'fab_create_invoice',
         onPressed: () => _createInvoice(context),
         child: const Icon(Icons.add),
+      ),
+    );
+  }
+}
+
+class _LoadedList extends StatelessWidget {
+  const _LoadedList({
+    required this.invoices,
+    required this.filter,
+    required this.onFilter,
+  });
+
+  final List<InvoiceListItem> invoices;
+  final _Filter filter;
+  final ValueChanged<_Filter> onFilter;
+
+  @override
+  Widget build(BuildContext context) {
+    final double outstanding =
+        invoices.fold<double>(0, (double s, InvoiceListItem i) => s + i.outstanding);
+    final String currency =
+        invoices.isNotEmpty ? invoices.first.currencyCode : 'EGP';
+    final List<InvoiceListItem> filtered = filter.status == null
+        ? invoices
+        : invoices.where((InvoiceListItem i) => i.status == filter.status).toList();
+
+    return RefreshIndicator(
+      onRefresh: () => context.read<InvoicesCubit>().load(),
+      child: CustomScrollView(
+        slivers: <Widget>[
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+              child: _OutstandingBanner(
+                  outstanding: outstanding,
+                  currency: currency,
+                  count: invoices.length),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: _FilterBar(
+                invoices: invoices, selected: filter, onSelect: onFilter),
+          ),
+          if (filtered.isEmpty)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 60),
+                child: Center(
+                  child: Text('No ${filter.label.toLowerCase()} invoices',
+                      style: Theme.of(context).textTheme.bodyMedium),
+                ),
+              ),
+            )
+          else
+            SliverList.builder(
+              itemCount: filtered.length,
+              itemBuilder: (BuildContext context, int i) => InvoiceTile(
+                invoice: filtered[i],
+                onReturn: () => context.read<InvoicesCubit>().load(),
+              ),
+            ),
+          const SliverToBoxAdapter(child: SizedBox(height: 90)),
+        ],
+      ),
+    );
+  }
+}
+
+class _OutstandingBanner extends StatelessWidget {
+  const _OutstandingBanner({
+    required this.outstanding,
+    required this.currency,
+    required this.count,
+  });
+  final double outstanding;
+  final String currency;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: <Color>[
+            AppColors.brandBlue.withValues(alpha: 0.18),
+            AppColors.brand.withValues(alpha: 0.14),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.brand.withValues(alpha: 0.25)),
+      ),
+      child: Row(
+        children: <Widget>[
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text('Total outstanding',
+                  style: Theme.of(context).textTheme.bodySmall),
+              const SizedBox(height: 4),
+              AnimatedCountText.money(
+                outstanding,
+                currencyCode: currency,
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
+            ],
+          ),
+          const Spacer(),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: <Widget>[
+              Text('$count',
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.w800)),
+              Text('invoices', style: Theme.of(context).textTheme.bodySmall),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FilterBar extends StatelessWidget {
+  const _FilterBar(
+      {required this.invoices, required this.selected, required this.onSelect});
+  final List<InvoiceListItem> invoices;
+  final _Filter selected;
+  final ValueChanged<_Filter> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 56,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        children: <Widget>[
+          for (final _Filter f in _Filter.values)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                label: Text(f == _Filter.all
+                    ? 'All ${invoices.length}'
+                    : '${f.label} ${invoices.where((InvoiceListItem i) => i.status == f.status).length}'),
+                selected: selected == f,
+                onSelected: (_) => onSelect(f),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EmptyView extends StatelessWidget {
+  const _EmptyView({required this.onCreate});
+  final VoidCallback onCreate;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            const Icon(Icons.receipt_long_outlined, size: 48),
+            const SizedBox(height: 12),
+            const Text('No invoices yet', textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: onCreate,
+              child: const Text('Create your first invoice'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ErrorView extends StatelessWidget {
+  const _ErrorView({required this.message});
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(message),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => context.read<InvoicesCubit>().load(),
+            child: const Text('Retry'),
+          ),
+        ],
       ),
     );
   }

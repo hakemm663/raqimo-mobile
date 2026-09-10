@@ -109,6 +109,18 @@ class _LoadedView extends StatelessWidget {
     }
   }
 
+  Future<void> _setStatus(BuildContext context, String status) async {
+    final String? error =
+        await context.read<InvoiceDetailCubit>().updateStatus(invoice.id, status);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(error ?? 'Status updated'),
+        backgroundColor: error == null ? AppColors.positive : AppColors.negative,
+      ),
+    );
+  }
+
   Future<void> _recordPayment(BuildContext context) async {
     final InvoiceDetailCubit cubit = context.read<InvoiceDetailCubit>();
     final _PaymentResult? result = await showModalBottomSheet<_PaymentResult>(
@@ -164,10 +176,24 @@ class _LoadedView extends StatelessWidget {
           if (canVoid)
             PopupMenuButton<String>(
               onSelected: (v) {
-                if (v == 'void') _void(context);
+                if (v == 'void') {
+                  _void(context);
+                } else {
+                  _setStatus(context, v);
+                }
               },
-              itemBuilder: (_) => [
-                const PopupMenuItem(
+              itemBuilder: (_) => <PopupMenuEntry<String>>[
+                if (invoice.status != InvoiceStatus.draft)
+                  const PopupMenuItem<String>(
+                      value: 'draft', child: Text('Mark as Draft')),
+                if (invoice.status != InvoiceStatus.sent)
+                  const PopupMenuItem<String>(
+                      value: 'sent', child: Text('Mark as Sent')),
+                if (invoice.status != InvoiceStatus.overdue)
+                  const PopupMenuItem<String>(
+                      value: 'overdue', child: Text('Mark as Overdue')),
+                const PopupMenuDivider(),
+                const PopupMenuItem<String>(
                   value: 'void',
                   child: Text('Void invoice',
                       style: TextStyle(color: AppColors.negative)),

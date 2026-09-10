@@ -5,6 +5,7 @@ import '../../../../core/error/error_messages.dart';
 import '../../../payments/domain/usecases/record_payment.dart';
 import '../../domain/usecases/get_invoice.dart';
 import '../../domain/usecases/share_invoice.dart';
+import '../../domain/usecases/update_invoice_status.dart';
 import '../../domain/usecases/void_invoice.dart';
 import 'invoice_detail_state.dart';
 
@@ -14,12 +15,14 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
     this._voidInvoice,
     this._shareInvoice,
     this._recordPayment,
+    this._updateStatus,
   ) : super(const InvoiceDetailLoading());
 
   final GetInvoice _getInvoice;
   final VoidInvoice _voidInvoice;
   final ShareInvoice _shareInvoice;
   final RecordPayment _recordPayment;
+  final UpdateInvoiceStatus _updateStatus;
 
   Future<void> load(String id) async {
     emit(const InvoiceDetailLoading());
@@ -64,6 +67,20 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
       (f) => mapFailureToMessage(f, fallback: 'Could not record the payment.'),
       (_) {
         unawaited(load(invoiceId));
+        return null;
+      },
+    );
+  }
+
+  /// Transitions the invoice to [status] and reloads. Returns null on
+  /// success or a user-facing error message.
+  Future<String?> updateStatus(String id, String status) async {
+    final result =
+        await _updateStatus(UpdateInvoiceStatusParams(id: id, status: status));
+    return result.fold(
+      (f) => mapFailureToMessage(f, fallback: 'Could not update status.'),
+      (_) {
+        unawaited(load(id));
         return null;
       },
     );
