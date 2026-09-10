@@ -56,6 +56,11 @@ import '../../features/invoices/domain/usecases/void_invoice.dart';
 import '../../features/invoices/presentation/cubit/create_invoice_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoice_detail_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoices_cubit.dart';
+import '../../features/payments/data/datasources/payment_remote_data_source.dart';
+import '../../features/payments/data/repositories/payment_repository_impl.dart';
+import '../../features/payments/domain/repositories/payment_repository.dart';
+import '../../features/payments/domain/usecases/get_payments.dart';
+import '../../features/payments/domain/usecases/record_payment.dart';
 import '../api/backend_api_client.dart';
 import '../business/business_context.dart';
 import '../settings/cubit/locale_cubit.dart';
@@ -146,8 +151,19 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerFactory<InvoicesCubit>(() => InvoicesCubit(getIt()))
     ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(getIt()))
     ..registerFactory<InvoiceDetailCubit>(
-      () => InvoiceDetailCubit(getIt(), getIt(), getIt()),
+      () => InvoiceDetailCubit(getIt(), getIt(), getIt(), getIt()),
     );
+
+  // Payments feature (manual mark-as-paid — no gateway on invoices)
+  getIt
+    ..registerLazySingleton<PaymentRemoteDataSource>(
+      () => PaymentRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<PaymentRepository>(
+      () => PaymentRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<RecordPayment>(() => RecordPayment(getIt()))
+    ..registerLazySingleton<GetPayments>(() => GetPayments(getIt()));
 
   // Expenses feature
   getIt

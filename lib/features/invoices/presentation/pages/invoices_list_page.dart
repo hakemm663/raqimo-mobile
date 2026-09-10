@@ -92,6 +92,7 @@ class _InvoicesListView extends StatelessWidget {
         },
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'fab_create_invoice',
         onPressed: () => _createInvoice(context),
         child: const Icon(Icons.add),
       ),

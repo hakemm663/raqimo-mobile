@@ -109,8 +109,8 @@ class _DashboardView extends StatelessWidget {
             children: <Widget>[
               StatCard(
                 label: 'Revenue',
-                value:
-                    formatMoney(data.revenue, currencyCode: data.currencyCode),
+                amount: data.revenue,
+                currencyCode: data.currencyCode,
                 changeLabel: formatChangePct(data.revenueChangePct),
                 isPositiveChange: data.revenueChangePct >= 0,
                 accent: AppColors.brandBlue,
@@ -118,8 +118,8 @@ class _DashboardView extends StatelessWidget {
               ),
               StatCard(
                 label: 'Collected',
-                value: formatMoney(data.collected,
-                    currencyCode: data.currencyCode),
+                amount: data.collected,
+                currencyCode: data.currencyCode,
                 changeLabel: formatChangePct(data.collectedChangePct),
                 isPositiveChange: data.collectedChangePct >= 0,
                 accent: AppColors.positive,
@@ -127,8 +127,8 @@ class _DashboardView extends StatelessWidget {
               ),
               StatCard(
                 label: 'Expenses',
-                value:
-                    formatMoney(data.expenses, currencyCode: data.currencyCode),
+                amount: data.expenses,
+                currencyCode: data.currencyCode,
                 changeLabel: formatChangePct(data.expensesChangePct),
                 isPositiveChange: data.expensesChangePct <= 0,
                 accent: AppColors.negative,
@@ -136,8 +136,8 @@ class _DashboardView extends StatelessWidget {
               ),
               StatCard(
                 label: 'Outstanding',
-                value: formatMoney(data.outstanding,
-                    currencyCode: data.currencyCode),
+                amount: data.outstanding,
+                currencyCode: data.currencyCode,
                 changeLabel: '${data.outstandingInvoiceCount} invoices',
                 isPositiveChange: null,
                 accent: AppColors.warning,

@@ -17,6 +17,7 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       body: navigationShell,
       floatingActionButton: FloatingActionButton(
+        heroTag: 'fab_ai_accountant',
         onPressed: () => context.push('/ai-chat'),
         tooltip: 'AI Accountant',
         child: const Icon(Icons.auto_awesome),

@@ -72,6 +72,7 @@ class _ExpensesView extends StatelessWidget {
         },
       ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'fab_record_expense',
         onPressed: () => _openCreate(context),
         icon: const Icon(Icons.add),
         label: const Text('Record expense'),

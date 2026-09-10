@@ -7,6 +7,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../payments/domain/entities/payment.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/invoice_status.dart';
 import '../cubit/invoice_detail_cubit.dart';
@@ -106,6 +107,33 @@ class _LoadedView extends StatelessWidget {
       await context.read<InvoiceDetailCubit>().voidInvoice(invoice.id);
       if (context.mounted) Navigator.of(context).pop(true);
     }
+  }
+
+  Future<void> _recordPayment(BuildContext context) async {
+    final InvoiceDetailCubit cubit = context.read<InvoiceDetailCubit>();
+    final _PaymentResult? result = await showModalBottomSheet<_PaymentResult>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _RecordPaymentSheet(invoice: invoice),
+    );
+    if (result == null || !context.mounted) return;
+
+    final String? error = await cubit.recordPayment(
+      invoiceId: invoice.id,
+      amount: result.amount,
+      currency: invoice.currency,
+      method: result.method.wire,
+      reference: result.reference,
+      paidAt: result.paidAt,
+    );
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(error ?? 'Payment recorded'),
+        backgroundColor: error == null ? AppColors.positive : AppColors.negative,
+      ),
+    );
   }
 
   @override
@@ -231,6 +259,24 @@ class _LoadedView extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               _TotalsCard(invoice: invoice, isDark: isDark),
+              if (invoice.outstanding > 0 &&
+                  invoice.status != InvoiceStatus.voided) ...[
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    icon: const Icon(Icons.check_circle_outline),
+                    label: Text(
+                      'Record payment · ${formatMoney(invoice.outstanding, currencyCode: invoice.currency)}',
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.positive,
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: () => _recordPayment(context),
+                  ),
+                ),
+              ],
               if (invoice.notes != null && invoice.notes!.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 _InfoCard(
@@ -419,6 +465,184 @@ class _ShareLinkCard extends StatelessWidget {
           },
         ),
       ]),
+    );
+  }
+}
+
+/// Value returned by [_RecordPaymentSheet] when the owner confirms.
+class _PaymentResult {
+  const _PaymentResult({
+    required this.amount,
+    required this.method,
+    required this.paidAt,
+    this.reference,
+  });
+  final double amount;
+  final PaymentMethod method;
+  final DateTime paidAt;
+  final String? reference;
+}
+
+/// Bottom sheet to record a manual payment against an invoice. Amount is
+/// prefilled to the outstanding balance; the owner picks how they were paid.
+class _RecordPaymentSheet extends StatefulWidget {
+  const _RecordPaymentSheet({required this.invoice});
+  final Invoice invoice;
+
+  @override
+  State<_RecordPaymentSheet> createState() => _RecordPaymentSheetState();
+}
+
+class _RecordPaymentSheetState extends State<_RecordPaymentSheet> {
+  late final TextEditingController _amountController = TextEditingController(
+    text: widget.invoice.outstanding.toStringAsFixed(2),
+  );
+  final TextEditingController _referenceController = TextEditingController();
+  PaymentMethod _method = PaymentMethod.instapay;
+  DateTime _paidAt = DateTime.now();
+  String? _amountError;
+
+  @override
+  void dispose() {
+    _amountController.dispose();
+    _referenceController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final double? amount = double.tryParse(_amountController.text.trim());
+    if (amount == null || amount <= 0) {
+      setState(() => _amountError = 'Enter a valid amount');
+      return;
+    }
+    if (amount > widget.invoice.outstanding + 0.01) {
+      setState(() => _amountError =
+          'Cannot exceed outstanding ${formatMoney(widget.invoice.outstanding, currencyCode: widget.invoice.currency)}');
+      return;
+    }
+    Navigator.of(context).pop(_PaymentResult(
+      amount: amount,
+      method: _method,
+      paidAt: _paidAt,
+      reference: _referenceController.text.trim().isEmpty
+          ? null
+          : _referenceController.text.trim(),
+    ));
+  }
+
+  Future<void> _pickDate() async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: _paidAt,
+      firstDate: DateTime(2020),
+      lastDate: DateTime.now(),
+    );
+    if (picked != null) setState(() => _paidAt = picked);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: EdgeInsets.only(
+        left: 20,
+        right: 20,
+        top: 16,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+      ),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Center(
+            child: Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey.withValues(alpha: 0.4),
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text('Record payment',
+              style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(
+            'Invoice ${widget.invoice.invoiceNumber}',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 18),
+          TextField(
+            controller: _amountController,
+            keyboardType:
+                const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              labelText: 'Amount',
+              prefixText: '${widget.invoice.currency} ',
+              errorText: _amountError,
+              border: const OutlineInputBorder(),
+            ),
+            onChanged: (_) {
+              if (_amountError != null) setState(() => _amountError = null);
+            },
+          ),
+          const SizedBox(height: 16),
+          Text('Method', style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: <Widget>[
+              for (final PaymentMethod m in PaymentMethod.values)
+                ChoiceChip(
+                  label: Text(m.label),
+                  selected: _method == m,
+                  onSelected: (_) => setState(() => _method = m),
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.calendar_today_outlined, size: 18),
+                  label: Text(
+                    '${_paidAt.year}-${_paidAt.month.toString().padLeft(2, '0')}-${_paidAt.day.toString().padLeft(2, '0')}',
+                  ),
+                  onPressed: _pickDate,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _referenceController,
+            decoration: const InputDecoration(
+              labelText: 'Reference (optional)',
+              hintText: 'Transaction ID, note…',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 20),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.positive,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: _submit,
+              child: const Text('Confirm payment'),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

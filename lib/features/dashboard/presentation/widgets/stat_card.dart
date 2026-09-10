@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/animated_count_text.dart';
 
 /// One of the four small stat tiles (Revenue, Collected, Expenses,
 /// Outstanding) laid out 2x2 under the Net Profit hero card. Each tile
-/// carries a coloured icon chip to make the metric scannable at a glance.
+/// carries a coloured icon chip to make the metric scannable at a glance,
+/// and its amount counts up so refreshes feel live.
 class StatCard extends StatelessWidget {
   const StatCard({
     required this.label,
-    required this.value,
+    required this.amount,
+    this.currencyCode = 'EGP',
     this.changeLabel,
     this.isPositiveChange,
     this.accent,
@@ -16,7 +19,8 @@ class StatCard extends StatelessWidget {
   });
 
   final String label;
-  final String value;
+  final double amount;
+  final String currencyCode;
   final String? changeLabel;
   final bool? isPositiveChange;
   final Color? accent;
@@ -57,14 +61,13 @@ class StatCard extends StatelessWidget {
               ],
             ),
             const Spacer(),
-            Text(
-              value,
+            AnimatedCountText.money(
+              amount,
+              currencyCode: currencyCode,
               style: Theme.of(context)
                   .textTheme
                   .titleMedium
                   ?.copyWith(fontWeight: FontWeight.w700),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
             if (changeLabel != null) ...<Widget>[
               const SizedBox(height: 4),

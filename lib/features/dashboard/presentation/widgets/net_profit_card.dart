@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/widgets/animated_count_text.dart';
 import '../../domain/entities/dashboard_summary.dart';
 
 /// The hero card at the top of the Dashboard: net profit on a premium
@@ -67,9 +68,9 @@ class NetProfitCard extends StatelessWidget {
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: Text(
-                  formatMoney(summary.netProfit,
-                      currencyCode: summary.currencyCode),
+                child: AnimatedCountText.money(
+                  summary.netProfit,
+                  currencyCode: summary.currencyCode,
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 38,

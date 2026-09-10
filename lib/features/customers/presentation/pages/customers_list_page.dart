@@ -105,6 +105,7 @@ class _CustomersListView extends StatelessWidget {
         },
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'fab_add_customer',
         onPressed: () => _addCustomer(context),
         child: const Icon(Icons.person_add_outlined),
       ),
