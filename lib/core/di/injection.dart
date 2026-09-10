@@ -71,6 +71,14 @@ import '../../features/reports/domain/usecases/get_report_series.dart';
 import '../../features/reports/domain/usecases/get_report_summary.dart';
 import '../../features/reports/domain/usecases/get_top_customers.dart';
 import '../../features/reports/presentation/cubit/reports_cubit.dart';
+import '../../features/billing/data/datasources/billing_remote_data_source.dart';
+import '../../features/billing/data/repositories/billing_repository_impl.dart';
+import '../../features/billing/domain/repositories/billing_repository.dart';
+import '../../features/billing/domain/usecases/cancel_subscription.dart';
+import '../../features/billing/domain/usecases/get_plans.dart';
+import '../../features/billing/domain/usecases/get_subscription.dart';
+import '../../features/billing/domain/usecases/start_checkout.dart';
+import '../../features/billing/presentation/cubit/subscription_cubit.dart';
 import '../api/backend_api_client.dart';
 import '../business/business_context.dart';
 import '../settings/cubit/locale_cubit.dart';
@@ -195,6 +203,23 @@ void configureDependencies(SharedPreferences prefs) {
         () => GetReceivablesAging(getIt()))
     ..registerFactory<ReportsCubit>(
       () => ReportsCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
+    );
+
+  // Billing / Subscription feature (Paymob)
+  getIt
+    ..registerLazySingleton<BillingRemoteDataSource>(
+      () => BillingRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<BillingRepository>(
+      () => BillingRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<GetPlans>(() => GetPlans(getIt()))
+    ..registerLazySingleton<GetSubscription>(() => GetSubscription(getIt()))
+    ..registerLazySingleton<StartCheckout>(() => StartCheckout(getIt()))
+    ..registerLazySingleton<CancelSubscription>(
+        () => CancelSubscription(getIt()))
+    ..registerFactory<SubscriptionCubit>(
+      () => SubscriptionCubit(getIt(), getIt(), getIt(), getIt()),
     );
 
   // Expenses feature

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../billing/presentation/pages/subscription_page.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
 import '../../../expenses/presentation/pages/expenses_page.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
@@ -58,7 +59,7 @@ class MorePage extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            const _MoreGroup(
+            _MoreGroup(
               title: 'BUSINESS',
               items: <Widget>[
                 _MoreTile(
@@ -66,9 +67,9 @@ class MorePage extends StatelessWidget {
                   color: AppColors.warning,
                   label: 'Subscription',
                   subtitle: 'Plan, billing & upgrades',
-                  soon: true,
+                  onTap: () => _push(context, const SubscriptionPage()),
                 ),
-                _MoreTile(
+                const _MoreTile(
                   icon: Icons.group_add_outlined,
                   color: AppColors.info,
                   label: 'Team',
