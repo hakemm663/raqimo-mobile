@@ -58,17 +58,20 @@ class _DashboardView extends StatelessWidget {
             bottom: false,
             child: BlocBuilder<DashboardCubit, DashboardState>(
               builder: (BuildContext context, DashboardState state) {
-                return RefreshIndicator(
-                  onRefresh: () =>
-                      context.read<DashboardCubit>().loadCurrentMonth(),
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                    children: <Widget>[
-                      const DashboardHeader(),
-                      const SizedBox(height: 20),
-                      ..._buildBody(context, state),
-                    ],
-                  ),
+                return Column(
+                  children: <Widget>[
+                    const DashboardHeader(),
+                    Expanded(
+                      child: RefreshIndicator(
+                        onRefresh: () =>
+                            context.read<DashboardCubit>().loadCurrentMonth(),
+                        child: ListView(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                          children: <Widget>[..._buildBody(context, state)],
+                        ),
+                      ),
+                    ),
+                  ],
                 );
               },
             ),

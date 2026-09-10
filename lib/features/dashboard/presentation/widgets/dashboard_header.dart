@@ -43,36 +43,45 @@ class DashboardHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         const RaqimoHeader(),
-        const SizedBox(height: 20),
-        Row(
-          children: <Widget>[
-            Flexible(
-              child: Text(
-                name.isEmpty ? _greeting() : '${_greeting()}, $name',
-                style: Theme.of(context).textTheme.headlineMedium,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            const SizedBox(width: 6),
-            const Text('👋', style: TextStyle(fontSize: 22)),
-          ],
-        ),
-        const SizedBox(height: 2),
-        BlocBuilder<BusinessContextCubit, BusinessContextState>(
-          builder: (BuildContext context, BusinessContextState state) {
-            final String? businessName =
-                state is BusinessContextLoaded ? state.businessName : null;
-            return Text(
-              businessName != null && businessName.isNotEmpty
-                  ? "Here's your $businessName summary today"
-                  : "Here's your business summary today",
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).brightness == Brightness.dark
-                        ? AppColors.darkTextSecondary
-                        : AppColors.lightTextSecondary,
+        const SizedBox(height: 16),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Flexible(
+                    child: Text(
+                      name.isEmpty ? _greeting() : '${_greeting()}, $name',
+                      style: Theme.of(context).textTheme.headlineMedium,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-            );
-          },
+                  const SizedBox(width: 6),
+                  const Text('👋', style: TextStyle(fontSize: 22)),
+                ],
+              ),
+              const SizedBox(height: 2),
+              BlocBuilder<BusinessContextCubit, BusinessContextState>(
+                builder: (BuildContext context, BusinessContextState state) {
+                  final String? businessName =
+                      state is BusinessContextLoaded ? state.businessName : null;
+                  return Text(
+                    businessName != null && businessName.isNotEmpty
+                        ? "Here's your $businessName summary today"
+                        : "Here's your business summary today",
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? AppColors.darkTextSecondary
+                              : AppColors.lightTextSecondary,
+                        ),
+                  );
+                },
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
         ),
       ],
     );

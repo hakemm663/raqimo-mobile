@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/animated_count_text.dart';
+import '../../../../core/widgets/gradient_fab.dart';
 import '../../../../core/widgets/raqimo_header.dart';
 import '../cubit/expenses_cubit.dart';
 import '../cubit/expenses_state.dart';
@@ -95,12 +96,10 @@ class _ExpensesView extends StatelessWidget {
         ),
       ),
       // Bottom-right so it never crowds the centre AI button.
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: GradientFab(
         heroTag: 'fab_record_expense',
+        icon: Icons.add,
         onPressed: () => _openCreate(context),
-        backgroundColor: AppColors.negative,
-        foregroundColor: Colors.white,
-        child: const Icon(Icons.add),
       ),
     );
   }

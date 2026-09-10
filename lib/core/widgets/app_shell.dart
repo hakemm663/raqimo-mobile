@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'gradient_fab.dart';
 import 'raqimo_bottom_nav_bar.dart';
 
 /// Bottom-navigation shell: Home / Invoices / Analytics / Profile as
@@ -16,11 +17,11 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: navigationShell,
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: GradientFab(
         heroTag: 'fab_ai_accountant',
-        onPressed: () => context.push('/ai-chat'),
         tooltip: 'AI Accountant',
-        child: const Icon(Icons.auto_awesome),
+        icon: Icons.auto_awesome,
+        onPressed: () => context.push('/ai-chat'),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: RaqimoBottomNavBar(

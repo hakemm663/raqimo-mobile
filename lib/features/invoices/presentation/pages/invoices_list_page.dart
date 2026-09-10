@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/animated_count_text.dart';
+import '../../../../core/widgets/gradient_fab.dart';
 import '../../../../core/widgets/raqimo_header.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
 import '../../domain/entities/invoice_list_item.dart';
@@ -102,10 +103,10 @@ class _InvoicesListViewState extends State<_InvoicesListView> {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: GradientFab(
         heroTag: 'fab_create_invoice',
+        icon: Icons.add,
         onPressed: () => _createInvoice(context),
-        child: const Icon(Icons.add),
       ),
     );
   }

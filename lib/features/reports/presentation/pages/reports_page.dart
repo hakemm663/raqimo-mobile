@@ -5,6 +5,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/animated_count_text.dart';
+import '../../../../core/widgets/raqimo_header.dart';
 import '../cubit/reports_cubit.dart';
 import '../cubit/reports_state.dart';
 import '../widgets/report_charts.dart';
@@ -36,31 +37,38 @@ class _ReportsView extends StatelessWidget {
               ReportsLoaded(:final period) => period,
               ReportsError(:final period) => period,
             };
-            return RefreshIndicator(
-              onRefresh: () => context.read<ReportsCubit>().load(period),
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                children: <Widget>[
-                  Text('Analysis',
-                      style: Theme.of(context).textTheme.headlineMedium),
-                  const SizedBox(height: 2),
-                  Text('Your business, by the numbers',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color:
-                                Theme.of(context).brightness == Brightness.dark
-                                    ? AppColors.darkTextSecondary
-                                    : AppColors.lightTextSecondary,
-                          )),
-                  const SizedBox(height: 16),
-                  _PeriodSelector(
-                    selected: period,
-                    onSelect: (ReportsPeriod p) =>
-                        context.read<ReportsCubit>().load(p),
+            return Column(
+              children: <Widget>[
+                const RaqimoHeader(title: 'Analysis'),
+                Expanded(
+                  child: RefreshIndicator(
+                    onRefresh: () => context.read<ReportsCubit>().load(period),
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                      children: <Widget>[
+                        Text('Your business, by the numbers',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context).brightness ==
+                                          Brightness.dark
+                                      ? AppColors.darkTextSecondary
+                                      : AppColors.lightTextSecondary,
+                                )),
+                        const SizedBox(height: 16),
+                        _PeriodSelector(
+                          selected: period,
+                          onSelect: (ReportsPeriod p) =>
+                              context.read<ReportsCubit>().load(p),
+                        ),
+                        const SizedBox(height: 16),
+                        ..._buildBody(context, state),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 16),
-                  ..._buildBody(context, state),
-                ],
-              ),
+                ),
+              ],
             );
           },
         ),

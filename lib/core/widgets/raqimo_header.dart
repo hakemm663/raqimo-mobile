@@ -34,7 +34,7 @@ class RaqimoHeader extends StatelessWidget {
     final bool canPop = showBack ?? Navigator.of(context).canPop();
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
+      padding: EdgeInsets.fromLTRB(canPop ? 4 : 14, 8, 8, 4),
       child: Row(
         children: <Widget>[
           if (canPop)

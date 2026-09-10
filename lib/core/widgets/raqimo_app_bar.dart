@@ -29,7 +29,25 @@ class RaqimoAppBar extends StatelessWidget implements PreferredSizeWidget {
               onPressed: () => Navigator.of(context).pop(),
             )
           : null,
-      title: title == null ? null : Text(title!),
+      titleSpacing: 0,
+      title: title == null
+          ? null
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset('assets/brand/raqimo_icon.png',
+                      width: 26, height: 26, fit: BoxFit.cover),
+                ),
+                const SizedBox(width: 10),
+                Flexible(
+                  child: Text(title!,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                ),
+              ],
+            ),
       actions: <Widget>[
         ...actions,
         BlocBuilder<ThemeCubit, ThemeMode>(

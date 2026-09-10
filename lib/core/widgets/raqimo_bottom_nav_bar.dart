@@ -31,14 +31,33 @@ class RaqimoBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return BottomAppBar(
       shape: const CircularNotchedRectangle(),
       notchMargin: 8,
-      height: 68,
+      height: 70,
       padding: EdgeInsets.zero,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: <Widget>[
+      color: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      child: Container(
+        decoration: BoxDecoration(
+          // Same blue→emerald wash as the "Total outstanding" banner, so the
+          // nav reads as part of the same premium system.
+          gradient: LinearGradient(
+            colors: <Color>[
+              AppColors.brandBlue.withValues(alpha: isDark ? 0.22 : 0.14),
+              AppColors.brand.withValues(alpha: isDark ? 0.18 : 0.12),
+            ],
+          ),
+          color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+          border: Border(
+            top: BorderSide(color: AppColors.brand.withValues(alpha: 0.22)),
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: <Widget>[
           _AnimatedNavItem(
               data: _items[0],
               selected: currentIndex == 0,
@@ -56,7 +75,8 @@ class RaqimoBottomNavBar extends StatelessWidget {
               data: _items[3],
               selected: currentIndex == 3,
               onTap: () => onTap(3)),
-        ],
+          ],
+        ),
       ),
     );
   }
