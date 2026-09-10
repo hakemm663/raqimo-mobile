@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -703,7 +705,37 @@ class _ShareSheet extends StatelessWidget {
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton.icon(
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF25D366), // WhatsApp green
+                foregroundColor: Colors.white,
+              ),
+              icon: const Icon(Icons.chat_outlined),
+              label: const Text('Send via WhatsApp'),
+              onPressed: () async {
+                final Uri wa = Uri.parse(
+                    'https://wa.me/?text=${Uri.encodeComponent('Here is your invoice: $url')}');
+                await launchUrl(wa, mode: LaunchMode.externalApplication);
+                if (context.mounted) Navigator.of(context).pop();
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              icon: const Icon(Icons.ios_share),
+              label: const Text('Share…'),
+              onPressed: () {
+                Navigator.of(context).pop();
+                Share.share('Here is your invoice: $url');
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: TextButton.icon(
               icon: const Icon(Icons.copy_outlined),
               label: const Text('Copy link'),
               onPressed: () {
