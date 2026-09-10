@@ -13,7 +13,7 @@ class ExpensesLoaded extends ExpensesState {
   final List<Expense> expenses;
 
   double get totalAmount => expenses.fold(0.0, (sum, e) => sum + e.amount);
-  String get currencyCode => expenses.isNotEmpty ? expenses.first.currencyCode : 'EGP';
+  String get currencyCode => expenses.isNotEmpty ? expenses.first.currency : 'EGP';
 }
 
 class ExpensesError extends ExpensesState {

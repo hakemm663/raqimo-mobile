@@ -1,20 +1,25 @@
 import '../../../../core/api/backend_api_client.dart';
+import '../../domain/entities/invoice.dart';
 import '../../domain/entities/invoice_line_item.dart';
+import '../models/invoice_detail_model.dart';
 import '../models/invoice_list_item_model.dart';
 
 abstract interface class InvoiceRemoteDataSource {
   Future<List<InvoiceListItemModel>> getInvoices({String? status});
-  Future<InvoiceListItemModel> createInvoice({
+  Future<InvoiceDetailModel> getInvoice(String id);
+  Future<InvoiceDetailModel> createInvoice({
     String? customerId,
-    required String currencyCode,
-    required double discount,
+    required String currency,
+    required double discountAmount,
     required double vatRate,
     required List<InvoiceLineItem> items,
     String? notes,
-    DateTime? dueAt,
+    DateTime? dueDate,
+    DateTime? issueDate,
   });
+  Future<Invoice> updateInvoice(String id, {String? status});
   Future<void> voidInvoice(String id);
-  Future<String> getShareLink(String id);
+  Future<String> shareInvoice(String id);
 }
 
 class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
@@ -35,41 +40,60 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
   }
 
   @override
-  Future<InvoiceListItemModel> createInvoice({
+  Future<InvoiceDetailModel> getInvoice(String id) async {
+    final dynamic data = await _client.get('/invoices/$id');
+    return InvoiceDetailModel.fromJson(data as Map<String, dynamic>);
+  }
+
+  @override
+  Future<InvoiceDetailModel> createInvoice({
     String? customerId,
-    required String currencyCode,
-    required double discount,
+    required String currency,
+    required double discountAmount,
     required double vatRate,
     required List<InvoiceLineItem> items,
     String? notes,
-    DateTime? dueAt,
+    DateTime? dueDate,
+    DateTime? issueDate,
   }) async {
+    String fmtDate(DateTime d) =>
+        '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
     final dynamic data = await _client.post('/invoices', body: {
-      if (customerId != null) 'customer_id': customerId,
-      'currency_code': currencyCode,
-      'discount': discount,
-      'vat_rate': vatRate,
+      if (customerId != null) 'customerId': customerId,
+      'currency': currency,
+      if (discountAmount > 0) 'discountAmount': discountAmount,
+      'vatRate': vatRate,
+      'issueDate': fmtDate(issueDate ?? DateTime.now()),
+      if (dueDate != null) 'dueDate': fmtDate(dueDate),
       'items': items
           .map((i) => {
                 'description': i.description,
                 'quantity': i.quantity,
-                'unit_price': i.unitPrice,
+                'unitPrice': i.unitPrice,
               })
           .toList(),
-      if (notes != null) 'notes': notes,
-      if (dueAt != null) 'due_date': dueAt.toIso8601String().split('T').first,
+      if (notes != null && notes.isNotEmpty) 'notes': notes,
     });
-    return InvoiceListItemModel.fromJson(data as Map<String, dynamic>);
+    return InvoiceDetailModel.fromJson(data as Map<String, dynamic>);
+  }
+
+  @override
+  Future<Invoice> updateInvoice(String id, {String? status}) async {
+    final dynamic data = await _client.patch('/invoices/$id', body: {
+      if (status != null) 'status': status,
+    });
+    return InvoiceDetailModel.fromJson(data as Map<String, dynamic>);
   }
 
   @override
   Future<void> voidInvoice(String id) async {
-    await _client.post('/invoices/$id/void');
+    await _client.delete('/invoices/$id');
   }
 
   @override
-  Future<String> getShareLink(String id) async {
-    final dynamic data = await _client.get('/invoices/$id/share-link');
+  Future<String> shareInvoice(String id) async {
+    final dynamic data = await _client.post('/invoices/$id/share');
     return (data as Map<String, dynamic>)['url'] as String;
   }
 }

@@ -30,9 +30,7 @@ class CreateInvoiceState {
   double get tax => applyVat ? subtotal * egyptVatRate : 0;
   double get total => subtotal - discount + tax;
 
-  /// True once there's enough to actually submit — a customer and at
-  /// least one line item.
-  bool get canSubmit => customer != null && items.isNotEmpty;
+  bool get canSubmit => items.isNotEmpty && submission is! FormSubmitting;
 
   CreateInvoiceState copyWith({
     Customer? customer,

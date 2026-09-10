@@ -3,9 +3,9 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../domain/entities/dashboard_summary.dart';
 
-/// The hero card at the top of the Dashboard: net profit + trend sparkline.
-/// Keep this visually unambiguous — it's the single number a business
-/// owner checks first (see Atlas's financial-UX guidance).
+/// The hero card at the top of the Dashboard: net profit on a premium
+/// blue→emerald gradient. It's the single number a business owner checks
+/// first, so it gets the boldest treatment on the screen.
 class NetProfitCard extends StatelessWidget {
   const NetProfitCard({required this.summary, super.key});
 
@@ -14,37 +14,103 @@ class NetProfitCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isUp = summary.netProfitChangePct >= 0;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text('Net Profit', style: Theme.of(context).textTheme.bodySmall),
-            const SizedBox(height: 6),
-            Text(
-              formatMoney(summary.netProfit, currencyCode: summary.currencyCode),
-              style: Theme.of(context).textTheme.displayLarge,
-            ),
-            const SizedBox(height: 6),
-            Row(
-              children: <Widget>[
-                Icon(
-                  isUp ? Icons.arrow_upward : Icons.arrow_downward,
-                  size: 16,
-                  color: isUp ? AppColors.positive : AppColors.negative,
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  '${formatChangePct(summary.netProfitChangePct)} vs last month',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: isUp ? AppColors.positive : AppColors.negative,
-                      ),
-                ),
-              ],
-            ),
-          ],
+
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: AppColors.heroGradient,
         ),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: AppColors.brandBlue.withValues(alpha: 0.28),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Stack(
+        children: <Widget>[
+          // Decorative watermark chart glyph in the corner
+          Positioned(
+            right: -8,
+            top: -8,
+            child: Icon(
+              Icons.trending_up_rounded,
+              size: 92,
+              color: Colors.white.withValues(alpha: 0.12),
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Icon(Icons.account_balance_wallet_outlined,
+                      size: 16, color: Colors.white.withValues(alpha: 0.9)),
+                  const SizedBox(width: 6),
+                  Text(
+                    'Net Profit',
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.9),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.3,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  formatMoney(summary.netProfit,
+                      currencyCode: summary.currencyCode),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 38,
+                    fontWeight: FontWeight.w800,
+                    height: 1.1,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Icon(
+                      isUp
+                          ? Icons.arrow_upward_rounded
+                          : Icons.arrow_downward_rounded,
+                      size: 15,
+                      color: Colors.white,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${formatChangePct(summary.netProfitChangePct)} vs last month',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

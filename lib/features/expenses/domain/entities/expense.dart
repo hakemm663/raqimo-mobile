@@ -3,21 +3,19 @@ class Expense {
     required this.id,
     required this.description,
     required this.amount,
-    required this.currencyCode,
-    required this.date,
+    required this.currency,
+    required this.spentAt,
     this.category,
-    this.notes,
-    required this.createdAt,
+    this.receiptUrl,
   });
 
   final String id;
   final String description;
   final double amount;
-  final String currencyCode;
-  final DateTime date;
+  final String currency;
+  final DateTime spentAt;
   final String? category;
-  final String? notes;
-  final DateTime createdAt;
+  final String? receiptUrl;
 }
 
 const List<String> kExpenseCategories = [

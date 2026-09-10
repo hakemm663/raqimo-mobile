@@ -26,28 +26,35 @@ import '../../features/customers/data/datasources/customer_remote_data_source.da
 import '../../features/customers/data/repositories/customer_repository_impl.dart';
 import '../../features/customers/domain/repositories/customer_repository.dart';
 import '../../features/customers/domain/usecases/create_customer.dart';
+import '../../features/customers/domain/usecases/get_customer_statement.dart';
 import '../../features/customers/domain/usecases/get_customers.dart';
 import '../../features/customers/presentation/cubit/create_customer_cubit.dart';
+import '../../features/customers/presentation/cubit/customer_detail_cubit.dart';
 import '../../features/customers/presentation/cubit/customers_cubit.dart';
 import '../../features/dashboard/data/datasources/dashboard_remote_data_source.dart';
 import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
 import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
 import '../../features/dashboard/domain/usecases/get_dashboard_summary.dart';
 import '../../features/dashboard/presentation/cubit/dashboard_cubit.dart';
-import '../../features/expenses/data/datasources/expense_remote_data_source.dart'
-    show ExpenseRemoteDataSource;
+import '../../features/expenses/data/datasources/expense_remote_data_source.dart';
 import '../../features/expenses/data/repositories/expense_repository_impl.dart';
 import '../../features/expenses/domain/repositories/expense_repository.dart';
 import '../../features/expenses/domain/usecases/create_expense.dart';
+import '../../features/expenses/domain/usecases/delete_expense.dart';
 import '../../features/expenses/domain/usecases/get_expenses.dart';
+import '../../features/expenses/domain/usecases/update_expense.dart';
 import '../../features/expenses/presentation/cubit/create_expense_cubit.dart';
 import '../../features/expenses/presentation/cubit/expenses_cubit.dart';
 import '../../features/invoices/data/datasources/invoice_remote_data_source.dart';
 import '../../features/invoices/data/repositories/invoice_repository_impl.dart';
 import '../../features/invoices/domain/repositories/invoice_repository.dart';
 import '../../features/invoices/domain/usecases/create_invoice.dart';
+import '../../features/invoices/domain/usecases/get_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoices.dart';
+import '../../features/invoices/domain/usecases/share_invoice.dart';
+import '../../features/invoices/domain/usecases/void_invoice.dart';
 import '../../features/invoices/presentation/cubit/create_invoice_cubit.dart';
+import '../../features/invoices/presentation/cubit/invoice_detail_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoices_cubit.dart';
 import '../api/backend_api_client.dart';
 import '../business/business_context.dart';
@@ -120,8 +127,10 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<CustomerRepository>(() => CustomerRepositoryImpl(getIt()))
     ..registerLazySingleton<GetCustomers>(() => GetCustomers(getIt()))
     ..registerLazySingleton<CreateCustomer>(() => CreateCustomer(getIt()))
+    ..registerLazySingleton<GetCustomerStatement>(() => GetCustomerStatement(getIt()))
     ..registerFactory<CustomersCubit>(() => CustomersCubit(getIt()))
-    ..registerFactory<CreateCustomerCubit>(() => CreateCustomerCubit(getIt()));
+    ..registerFactory<CreateCustomerCubit>(() => CreateCustomerCubit(getIt()))
+    ..registerFactory<CustomerDetailCubit>(() => CustomerDetailCubit(getIt()));
 
   // Invoices feature
   getIt
@@ -130,18 +139,26 @@ void configureDependencies(SharedPreferences prefs) {
     )
     ..registerLazySingleton<InvoiceRepository>(() => InvoiceRepositoryImpl(getIt()))
     ..registerLazySingleton<GetInvoices>(() => GetInvoices(getIt()))
+    ..registerLazySingleton<GetInvoice>(() => GetInvoice(getIt()))
     ..registerLazySingleton<CreateInvoice>(() => CreateInvoice(getIt()))
+    ..registerLazySingleton<VoidInvoice>(() => VoidInvoice(getIt()))
+    ..registerLazySingleton<ShareInvoice>(() => ShareInvoice(getIt()))
     ..registerFactory<InvoicesCubit>(() => InvoicesCubit(getIt()))
-    ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(getIt()));
+    ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(getIt()))
+    ..registerFactory<InvoiceDetailCubit>(
+      () => InvoiceDetailCubit(getIt(), getIt(), getIt()),
+    );
 
   // Expenses feature
   getIt
     ..registerLazySingleton<ExpenseRemoteDataSource>(
-      () => ExpenseRemoteDataSource(getIt()),
+      () => ExpenseRemoteDataSourceImpl(getIt()),
     )
     ..registerLazySingleton<ExpenseRepository>(() => ExpenseRepositoryImpl(getIt()))
     ..registerLazySingleton<GetExpenses>(() => GetExpenses(getIt()))
     ..registerLazySingleton<CreateExpense>(() => CreateExpense(getIt()))
+    ..registerLazySingleton<UpdateExpense>(() => UpdateExpense(getIt()))
+    ..registerLazySingleton<DeleteExpense>(() => DeleteExpense(getIt()))
     ..registerFactory<ExpensesCubit>(() => ExpensesCubit(getIt()))
     ..registerFactory<CreateExpenseCubit>(() => CreateExpenseCubit(getIt()));
 

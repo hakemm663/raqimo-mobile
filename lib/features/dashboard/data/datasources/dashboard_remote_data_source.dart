@@ -23,8 +23,8 @@ class DashboardRemoteDataSourceImpl implements DashboardRemoteDataSource {
     final dynamic data = await _client.get(
       '/reports/home-dashboard',
       query: {
-        'period_start': fmt(periodStart),
-        'period_end': fmt(periodEnd),
+        'from': fmt(periodStart),
+        'to': fmt(periodEnd),
       },
     );
     return DashboardSummaryModel.fromJson(data as Map<String, dynamic>);

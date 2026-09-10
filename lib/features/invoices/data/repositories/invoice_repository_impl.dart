@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/api/backend_api_client.dart';
 import '../../../../core/error/failures.dart';
+import '../../domain/entities/invoice.dart';
 import '../../domain/entities/invoice_line_item.dart';
 import '../../domain/entities/invoice_list_item.dart';
 import '../../domain/repositories/invoice_repository.dart';
@@ -11,7 +12,8 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
   final InvoiceRemoteDataSource _remote;
 
   @override
-  Future<Either<Failure, List<InvoiceListItem>>> getInvoices({String? status}) async {
+  Future<Either<Failure, List<InvoiceListItem>>> getInvoices(
+      {String? status}) async {
     try {
       return right(await _remote.getInvoices(status: status));
     } on BackendApiException catch (e) {
@@ -22,24 +24,37 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
   }
 
   @override
-  Future<Either<Failure, InvoiceListItem>> createInvoice({
+  Future<Either<Failure, Invoice>> getInvoice(String id) async {
+    try {
+      return right(await _remote.getInvoice(id));
+    } on BackendApiException catch (e) {
+      return left(ServerFailure(debugMessage: e.message));
+    } catch (e) {
+      return left(UnknownFailure(debugMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Invoice>> createInvoice({
     String? customerId,
-    required String currencyCode,
-    required double discount,
+    required String currency,
+    required double discountAmount,
     required double vatRate,
     required List<InvoiceLineItem> items,
     String? notes,
-    DateTime? dueAt,
+    DateTime? dueDate,
+    DateTime? issueDate,
   }) async {
     try {
       return right(await _remote.createInvoice(
         customerId: customerId,
-        currencyCode: currencyCode,
-        discount: discount,
+        currency: currency,
+        discountAmount: discountAmount,
         vatRate: vatRate,
         items: items,
         notes: notes,
-        dueAt: dueAt,
+        dueDate: dueDate,
+        issueDate: issueDate,
       ));
     } on BackendApiException catch (e) {
       return left(ServerFailure(debugMessage: e.message));
@@ -61,9 +76,9 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
   }
 
   @override
-  Future<Either<Failure, String>> getShareLink(String id) async {
+  Future<Either<Failure, String>> shareInvoice(String id) async {
     try {
-      return right(await _remote.getShareLink(id));
+      return right(await _remote.shareInvoice(id));
     } on BackendApiException catch (e) {
       return left(ServerFailure(debugMessage: e.message));
     } catch (e) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../domain/entities/invoice_list_item.dart';
+import '../pages/invoice_detail_page.dart';
 import 'invoice_status_chip.dart';
 
 class InvoiceTile extends StatelessWidget {
@@ -24,6 +25,11 @@ class InvoiceTile extends StatelessWidget {
           const SizedBox(height: 4),
           InvoiceStatusChip(status: invoice.status),
         ],
+      ),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => InvoiceDetailPage(invoiceId: invoice.id),
+        ),
       ),
     );
   }

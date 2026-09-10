@@ -3,18 +3,18 @@ import '../../../../core/error/error_messages.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../customers/domain/entities/customer.dart';
+import '../../domain/entities/invoice.dart';
 import '../../domain/entities/invoice_line_item.dart';
-import '../../domain/entities/invoice_list_item.dart';
 import '../../domain/usecases/create_invoice.dart';
 import 'create_invoice_state.dart';
 
 class CreateInvoiceCubit extends Cubit<CreateInvoiceState> {
   final CreateInvoice _createInvoice;
-  InvoiceListItem? _createdInvoice;
+  Invoice? _createdInvoice;
 
   CreateInvoiceCubit(this._createInvoice) : super(const CreateInvoiceState());
 
-  InvoiceListItem? get createdInvoice => _createdInvoice;
+  Invoice? get createdInvoice => _createdInvoice;
 
   void setCustomer(Customer customer) => emit(state.copyWith(customer: customer));
   void setCurrency(String code) => emit(state.copyWith(currencyCode: code));
@@ -34,18 +34,18 @@ class CreateInvoiceCubit extends Cubit<CreateInvoiceState> {
     emit(state.copyWith(submission: const FormSubmitting()));
     final result = await _createInvoice(CreateInvoiceParams(
       customerId: state.customer?.id,
-      currencyCode: state.currencyCode,
-      discount: state.discount,
+      currency: state.currencyCode,
+      discountAmount: state.discount,
       vatRate: state.applyVat ? 14.0 : 0.0,
       items: state.items,
       notes: state.notes,
-      dueAt: state.dueAt,
+      dueDate: state.dueAt,
     ));
     result.fold(
       (Failure f) => emit(state.copyWith(
         submission: FormFailure(mapFailureToMessage(f, fallback: 'Could not create invoice.')),
       )),
-      (InvoiceListItem inv) {
+      (Invoice inv) {
         _createdInvoice = inv;
         emit(state.copyWith(submission: const FormSuccess()));
       },

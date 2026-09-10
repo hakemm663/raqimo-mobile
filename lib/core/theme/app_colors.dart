@@ -56,4 +56,29 @@ abstract final class AppColors {
     Color(0xFFF43F5E),
     Color(0xFFA1A1AA),
   ];
+
+  // Brand blue — sampled from the app icon's arrow/left half.
+  static const Color brandBlue = Color(0xFF2680EB); // vivid blue
+  static const Color brandBlueDeep = Color(0xFF1B3A8F); // deep navy-blue
+  static const Color brandTeal = Color(0xFF17D9C4); // teal accent
+
+  // Hero gradient — blue → emerald, the premium diagonal used on the
+  // Net Profit card and brand wordmark. Runs top-left → bottom-right.
+  static const List<Color> heroGradient = <Color>[
+    Color(0xFF2680EB), // brand blue
+    Color(0xFF1FA6C9), // blue-teal midpoint
+    Color(0xFF10B981), // emerald
+  ];
+
+  // Brand wordmark gradient — tighter blue→emerald for the RAQIMO text.
+  static const List<Color> wordmarkGradient = <Color>[
+    Color(0xFF3B93F5),
+    Color(0xFF10B981),
+  ];
+
+  // Dashboard header ambient glow tints — layered behind the greeting so
+  // the top of the screen reads blue/green without a hard band. Alpha is
+  // applied at use-site so the same tokens work in both themes.
+  static const Color glowBlue = Color(0xFF2680EB);
+  static const Color glowGreen = Color(0xFF10B981);
 }

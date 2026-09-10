@@ -8,6 +8,7 @@ import '../cubit/customers_cubit.dart';
 import '../cubit/customers_state.dart';
 import '../widgets/customer_tile.dart';
 import 'create_customer_page.dart';
+import 'customer_detail_page.dart';
 
 /// Doubles as both the standalone "browse all customers" screen and the
 /// customer-picker used from Create Invoice — pass [onSelect] for picker
@@ -91,7 +92,12 @@ class _CustomersListView extends StatelessWidget {
                             onSelect!(customer);
                             Navigator.of(context).pop();
                           }
-                        : null,
+                        : () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => CustomerDetailPage(
+                                    customerId: customer.id),
+                              ),
+                            ),
                   );
                 },
               ),

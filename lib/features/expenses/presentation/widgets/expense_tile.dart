@@ -24,11 +24,11 @@ class ExpenseTile extends StatelessWidget {
       ),
       title: Text(expense.description, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Text(
-        '${expense.category ?? 'Other'} · ${DateFormat('MMM d').format(expense.date)}',
+        '${expense.category ?? 'Other'} · ${DateFormat('MMM d').format(expense.spentAt)}',
         style: Theme.of(context).textTheme.bodySmall,
       ),
       trailing: Text(
-        formatMoney(expense.amount, currencyCode: expense.currencyCode),
+        formatMoney(expense.amount, currencyCode: expense.currency),
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
           fontWeight: FontWeight.w600,
           color: AppColors.negative,

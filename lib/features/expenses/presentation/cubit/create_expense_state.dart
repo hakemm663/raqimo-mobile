@@ -4,19 +4,17 @@ class CreateExpenseState {
   const CreateExpenseState({
     this.description = '',
     this.amount = 0.0,
-    this.currencyCode = 'EGP',
-    this.date,
+    this.currency = 'EGP',
+    this.spentAt,
     this.category,
-    this.notes,
     this.submission = const FormIdle(),
   });
 
   final String description;
   final double amount;
-  final String currencyCode;
-  final DateTime? date;
+  final String currency;
+  final DateTime? spentAt;
   final String? category;
-  final String? notes;
   final FormSubmissionState submission;
 
   bool get canSubmit =>
@@ -25,19 +23,17 @@ class CreateExpenseState {
   CreateExpenseState copyWith({
     String? description,
     double? amount,
-    String? currencyCode,
-    DateTime? date,
+    String? currency,
+    DateTime? spentAt,
     String? category,
-    String? notes,
     FormSubmissionState? submission,
   }) =>
       CreateExpenseState(
         description: description ?? this.description,
         amount: amount ?? this.amount,
-        currencyCode: currencyCode ?? this.currencyCode,
-        date: date ?? this.date,
+        currency: currency ?? this.currency,
+        spentAt: spentAt ?? this.spentAt,
         category: category ?? this.category,
-        notes: notes ?? this.notes,
         submission: submission ?? this.submission,
       );
 }

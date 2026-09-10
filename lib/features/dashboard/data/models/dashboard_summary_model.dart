@@ -30,9 +30,9 @@ class DashboardSummaryModel extends DashboardSummary {
       expenses: (json['expenses'] as num).toDouble(),
       expensesChangePct: (json['expenses_change_pct'] as num).toDouble(),
       outstanding: (json['outstanding'] as num).toDouble(),
-      outstandingInvoiceCount: json['outstanding_invoice_count'] as int,
+      outstandingInvoiceCount: (json['outstanding_invoice_count'] as num).toInt(),
       currencyCode: json['currency_code'] as String? ?? 'EGP',
-      trend: (json['trend'] as List<dynamic>)
+      trend: ((json['trend'] as List<dynamic>?) ?? [])
           .map(
             (dynamic e) => TrendPoint(
               date: DateTime.parse(e['date'] as String),

@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/error/error_messages.dart';
 import '../../../../core/error/failures.dart';
-import '../../../../core/usecases/usecase.dart';
 import '../../domain/entities/customer.dart';
 import '../../domain/usecases/get_customers.dart';
 import 'customers_state.dart';
@@ -12,7 +11,7 @@ class CustomersCubit extends Cubit<CustomersState> {
 
   Future<void> load() async {
     emit(const CustomersLoading());
-    final result = await _getCustomers(const NoParams());
+    final result = await _getCustomers(const GetCustomersParams());
     result.fold(
       (Failure f) => emit(
         CustomersError(mapFailureToMessage(f, fallback: 'Could not load customers.')),

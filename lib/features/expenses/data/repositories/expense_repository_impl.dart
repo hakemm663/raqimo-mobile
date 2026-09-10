@@ -24,19 +24,44 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
   Future<Either<Failure, Expense>> createExpense({
     required String description,
     required double amount,
-    required String currencyCode,
-    required DateTime date,
+    required String currency,
+    required DateTime spentAt,
     String? category,
-    String? notes,
+    String? receiptUrl,
   }) async {
     try {
       return right(await _remote.createExpense(
         description: description,
         amount: amount,
-        currencyCode: currencyCode,
-        date: date,
+        currency: currency,
+        spentAt: spentAt,
         category: category,
-        notes: notes,
+        receiptUrl: receiptUrl,
+      ));
+    } on BackendApiException catch (e) {
+      return left(ServerFailure(debugMessage: e.message));
+    } catch (e) {
+      return left(UnknownFailure(debugMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Expense>> updateExpense({
+    required String id,
+    String? description,
+    double? amount,
+    DateTime? spentAt,
+    String? category,
+    String? receiptUrl,
+  }) async {
+    try {
+      return right(await _remote.updateExpense(
+        id: id,
+        description: description,
+        amount: amount,
+        spentAt: spentAt,
+        category: category,
+        receiptUrl: receiptUrl,
       ));
     } on BackendApiException catch (e) {
       return left(ServerFailure(debugMessage: e.message));

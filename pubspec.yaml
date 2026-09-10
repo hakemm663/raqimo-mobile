@@ -60,3 +60,4 @@ flutter:
   generate: true
   assets:
     - assets/
+    - assets/brand/

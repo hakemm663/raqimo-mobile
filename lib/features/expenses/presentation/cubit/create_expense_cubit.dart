@@ -11,10 +11,9 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
 
   void setDescription(String v) => emit(state.copyWith(description: v));
   void setAmount(double v) => emit(state.copyWith(amount: v));
-  void setCurrency(String v) => emit(state.copyWith(currencyCode: v));
-  void setDate(DateTime v) => emit(state.copyWith(date: v));
+  void setCurrency(String v) => emit(state.copyWith(currency: v));
+  void setSpentAt(DateTime v) => emit(state.copyWith(spentAt: v));
   void setCategory(String? v) => emit(state.copyWith(category: v));
-  void setNotes(String? v) => emit(state.copyWith(notes: v));
 
   Future<void> submit() async {
     if (!state.canSubmit) return;
@@ -22,10 +21,9 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     final result = await _createExpense(CreateExpenseParams(
       description: state.description.trim(),
       amount: state.amount,
-      currencyCode: state.currencyCode,
-      date: state.date ?? DateTime.now(),
+      currency: state.currency,
+      spentAt: state.spentAt ?? DateTime.now(),
       category: state.category,
-      notes: state.notes?.trim(),
     ));
     result.fold(
       (Failure f) => emit(state.copyWith(
