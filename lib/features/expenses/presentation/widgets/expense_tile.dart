@@ -11,30 +11,67 @@ class ExpenseTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      leading: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: AppColors.negative.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(10),
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: Material(
+        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onLongPress: onDelete != null ? () => _confirmDelete(context) : null,
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                  color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+            ),
+            child: Row(
+              children: <Widget>[
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: AppColors.negative.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(_iconFor(expense.category),
+                      size: 20, color: AppColors.negative),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(expense.description,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(fontWeight: FontWeight.w600)),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${expense.category ?? 'Other'} · ${DateFormat('MMM d').format(expense.spentAt)}',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  formatMoney(expense.amount, currencyCode: expense.currency),
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.negative,
+                      ),
+                ),
+              ],
+            ),
+          ),
         ),
-        child: Icon(_iconFor(expense.category), size: 20, color: AppColors.negative),
       ),
-      title: Text(expense.description, maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text(
-        '${expense.category ?? 'Other'} · ${DateFormat('MMM d').format(expense.spentAt)}',
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
-      trailing: Text(
-        formatMoney(expense.amount, currencyCode: expense.currency),
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: AppColors.negative,
-        ),
-      ),
-      onLongPress: onDelete != null ? () => _confirmDelete(context) : null,
     );
   }
 

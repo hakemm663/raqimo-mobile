@@ -207,7 +207,7 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<CreateExpense>(() => CreateExpense(getIt()))
     ..registerLazySingleton<UpdateExpense>(() => UpdateExpense(getIt()))
     ..registerLazySingleton<DeleteExpense>(() => DeleteExpense(getIt()))
-    ..registerFactory<ExpensesCubit>(() => ExpensesCubit(getIt()))
+    ..registerFactory<ExpensesCubit>(() => ExpensesCubit(getIt(), getIt()))
     ..registerFactory<CreateExpenseCubit>(() => CreateExpenseCubit(getIt()));
 
   // AI Accountant feature
