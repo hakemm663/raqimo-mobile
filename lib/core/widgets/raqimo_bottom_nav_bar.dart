@@ -1,89 +1,134 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 
-/// Premium 4-tab bottom bar (Home/Invoices/Expenses/Profile) with a docked,
-/// notched center button for the AI Accountant. The selected tab animates:
-/// a brand-tinted pill grows behind it, the icon lifts and scales, and the
-/// label fades in — giving the bar a live, tactile feel.
-class RaqimoBottomNavBar extends StatelessWidget {
-  const RaqimoBottomNavBar(
-      {required this.currentIndex, required this.onTap, super.key});
+class _NavItemData {
+  const _NavItemData({
+    required this.icon,
+    required this.selectedIcon,
+  });
+  final IconData icon;
+  final IconData selectedIcon;
+}
 
+/// Instagram-style floating pill nav bar, painted with the brand
+/// blue→emerald hero gradient (same mix as the Net Profit / outstanding
+/// banners) and frosted so page content scrolls visibly behind it.
+///
+/// Five slots: Home · Invoices · AI (centre) · Reports · More. The AI slot
+/// sits inside the pill like every other icon and fires [onAiTap] instead of
+/// switching a branch, so it stays an action rather than a persistent tab.
+class RaqimoBottomNavBar extends StatelessWidget {
+  const RaqimoBottomNavBar({
+    required this.currentIndex,
+    required this.onTap,
+    required this.onAiTap,
+    super.key,
+  });
+
+  /// Index into the four branch tabs (Home, Invoices, Reports, More).
   final int currentIndex;
   final ValueChanged<int> onTap;
+  final VoidCallback onAiTap;
 
-  static const List<_NavItemData> _items = <_NavItemData>[
-    _NavItemData(
-        icon: Icons.home_outlined, selectedIcon: Icons.home, label: 'Home'),
-    _NavItemData(
-        icon: Icons.receipt_long_outlined,
-        selectedIcon: Icons.receipt_long,
-        label: 'Invoices'),
-    _NavItemData(
-        icon: Icons.insights_outlined,
-        selectedIcon: Icons.insights,
-        label: 'Reports'),
-    _NavItemData(
-        icon: Icons.grid_view_outlined,
-        selectedIcon: Icons.grid_view,
-        label: 'More'),
-  ];
+  static const _NavItemData _home = _NavItemData(
+      icon: Icons.home_outlined, selectedIcon: Icons.home);
+  static const _NavItemData _invoices = _NavItemData(
+      icon: Icons.receipt_long_outlined, selectedIcon: Icons.receipt_long);
+  static const _NavItemData _reports = _NavItemData(
+      icon: Icons.insights_outlined, selectedIcon: Icons.insights);
+  static const _NavItemData _more = _NavItemData(
+      icon: Icons.grid_view_outlined, selectedIcon: Icons.grid_view);
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return BottomAppBar(
-      shape: const CircularNotchedRectangle(),
-      notchMargin: 8,
-      height: 70,
-      padding: EdgeInsets.zero,
-      color: Colors.transparent,
-      surfaceTintColor: Colors.transparent,
-      elevation: 0,
-      child: Container(
-        decoration: BoxDecoration(
-          // Same blue→emerald wash as the "Total outstanding" banner, so the
-          // nav reads as part of the same premium system.
-          gradient: LinearGradient(
-            colors: <Color>[
-              AppColors.brandBlue.withValues(alpha: isDark ? 0.22 : 0.14),
-              AppColors.brand.withValues(alpha: isDark ? 0.18 : 0.12),
-            ],
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(40),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+            child: Container(
+              height: 62,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: <Color>[
+                    AppColors.heroGradient[0].withValues(alpha: 0.38),
+                    AppColors.heroGradient[1].withValues(alpha: 0.38),
+                    AppColors.heroGradient[2].withValues(alpha: 0.38),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(40),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.18),
+                  width: 1,
+                ),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: AppColors.brandBlue.withValues(alpha: 0.30),
+                    blurRadius: 24,
+                    offset: const Offset(0, 10),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: _NavItem(
+                      data: _home,
+                      selected: currentIndex == 0,
+                      onTap: () => onTap(0),
+                    ),
+                  ),
+                  Expanded(
+                    child: _NavItem(
+                      data: _invoices,
+                      selected: currentIndex == 1,
+                      onTap: () => onTap(1),
+                    ),
+                  ),
+                  Expanded(
+                    child: _NavItem(
+                      data: const _NavItemData(
+                        icon: Icons.auto_awesome_outlined,
+                        selectedIcon: Icons.auto_awesome,
+                      ),
+                      selected: false,
+                      onTap: onAiTap,
+                    ),
+                  ),
+                  Expanded(
+                    child: _NavItem(
+                      data: _reports,
+                      selected: currentIndex == 2,
+                      onTap: () => onTap(2),
+                    ),
+                  ),
+                  Expanded(
+                    child: _NavItem(
+                      data: _more,
+                      selected: currentIndex == 3,
+                      onTap: () => onTap(3),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-          color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-          border: Border(
-            top: BorderSide(color: AppColors.brand.withValues(alpha: 0.22)),
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: <Widget>[
-          _AnimatedNavItem(
-              data: _items[0],
-              selected: currentIndex == 0,
-              onTap: () => onTap(0)),
-          _AnimatedNavItem(
-              data: _items[1],
-              selected: currentIndex == 1,
-              onTap: () => onTap(1)),
-          const SizedBox(width: 56), // reserved for the docked AI notch
-          _AnimatedNavItem(
-              data: _items[2],
-              selected: currentIndex == 2,
-              onTap: () => onTap(2)),
-          _AnimatedNavItem(
-              data: _items[3],
-              selected: currentIndex == 3,
-              onTap: () => onTap(3)),
-          ],
         ),
       ),
     );
   }
 }
 
-class _AnimatedNavItem extends StatelessWidget {
-  const _AnimatedNavItem({
+class _NavItem extends StatelessWidget {
+  const _NavItem({
     required this.data,
     required this.selected,
     required this.onTap,
@@ -95,63 +140,27 @@ class _AnimatedNavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color unselected =
-        Theme.of(context).textTheme.bodySmall!.color!.withValues(alpha: 0.7);
-    final Color color = selected ? AppColors.brand : unselected;
-
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        customBorder: const StadiumBorder(),
-        child: SizedBox(
-          height: 68,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              // Icon inside a pill that fills with brand tint when selected.
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 260),
-                curve: Curves.easeOutBack,
-                padding: EdgeInsets.symmetric(
-                    horizontal: selected ? 18 : 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: selected
-                      ? AppColors.brand.withValues(alpha: 0.14)
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween<double>(begin: 1, end: selected ? 1.12 : 1.0),
-                  duration: const Duration(milliseconds: 260),
-                  curve: Curves.easeOutBack,
-                  builder: (BuildContext context, double scale, Widget? child) =>
-                      Transform.scale(scale: scale, child: child),
-                  child: Icon(selected ? data.selectedIcon : data.icon,
-                      color: color, size: 23),
-                ),
-              ),
-              const SizedBox(height: 2),
-              AnimatedDefaultTextStyle(
-                duration: const Duration(milliseconds: 220),
-                style: TextStyle(
-                  color: color,
-                  fontSize: 11,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                ),
-                child: Text(data.label),
-              ),
-            ],
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Center(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOutBack,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+          decoration: BoxDecoration(
+            color: selected
+                ? Colors.white.withValues(alpha: 0.22)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Icon(
+            selected ? data.selectedIcon : data.icon,
+            color: selected ? Colors.white : Colors.white.withValues(alpha: 0.72),
+            size: 24,
           ),
         ),
       ),
     );
   }
-}
-
-class _NavItemData {
-  final IconData icon;
-  final IconData selectedIcon;
-  final String label;
-  const _NavItemData(
-      {required this.icon, required this.selectedIcon, required this.label});
 }

@@ -168,7 +168,7 @@ class _LoadedList extends StatelessWidget {
                 onReturn: () => context.read<InvoicesCubit>().load(),
               ),
             ),
-          const SliverToBoxAdapter(child: SizedBox(height: 90)),
+          const SliverToBoxAdapter(child: SizedBox(height: 108)),
         ],
       ),
     );

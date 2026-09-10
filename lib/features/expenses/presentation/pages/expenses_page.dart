@@ -86,7 +86,7 @@ class _ExpensesView extends StatelessWidget {
                           ),
                         ),
                         const SliverPadding(
-                            padding: EdgeInsets.only(bottom: 96)),
+                            padding: EdgeInsets.only(bottom: 108)),
                       ]),
                     ),
                 },

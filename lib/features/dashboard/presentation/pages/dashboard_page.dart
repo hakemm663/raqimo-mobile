@@ -66,7 +66,7 @@ class _DashboardView extends StatelessWidget {
                         onRefresh: () =>
                             context.read<DashboardCubit>().loadCurrentMonth(),
                         child: ListView(
-                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 108),
                           children: <Widget>[..._buildBody(context, state)],
                         ),
                       ),

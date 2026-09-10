@@ -44,7 +44,7 @@ class _ReportsView extends StatelessWidget {
                   child: RefreshIndicator(
                     onRefresh: () => context.read<ReportsCubit>().load(period),
                     child: ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 108),
                       children: <Widget>[
                         Text('Your business, by the numbers',
                             style: Theme.of(context)
