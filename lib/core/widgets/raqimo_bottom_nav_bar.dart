@@ -20,13 +20,13 @@ class RaqimoBottomNavBar extends StatelessWidget {
         selectedIcon: Icons.receipt_long,
         label: 'Invoices'),
     _NavItemData(
-        icon: Icons.receipt_outlined,
-        selectedIcon: Icons.receipt,
-        label: 'Expenses'),
+        icon: Icons.insights_outlined,
+        selectedIcon: Icons.insights,
+        label: 'Reports'),
     _NavItemData(
-        icon: Icons.person_outline,
-        selectedIcon: Icons.person,
-        label: 'Profile'),
+        icon: Icons.grid_view_outlined,
+        selectedIcon: Icons.grid_view,
+        label: 'More'),
   ];
 
   @override

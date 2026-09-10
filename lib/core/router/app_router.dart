@@ -9,10 +9,10 @@ import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/sign_in_page.dart';
 import '../../features/auth/presentation/pages/sign_up_page.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
-import '../../features/expenses/presentation/pages/expenses_page.dart';
 import '../../features/invoices/presentation/pages/invoices_list_page.dart';
+import '../../features/more/presentation/pages/more_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
-import '../../features/profile/presentation/pages/profile_page.dart';
+import '../../features/reports/presentation/pages/reports_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 import 'go_router_refresh_stream.dart';
 
@@ -79,12 +79,12 @@ GoRouter buildAppRouter({required AuthCubit authCubit, required bool onboardingS
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
-              GoRoute(path: '/expenses', builder: (_, __) => const ExpensesPage()),
+              GoRoute(path: '/reports', builder: (_, __) => const ReportsPage()),
             ],
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
-              GoRoute(path: '/profile', builder: (_, __) => const ProfilePage()),
+              GoRoute(path: '/more', builder: (_, __) => const MorePage()),
             ],
           ),
         ],

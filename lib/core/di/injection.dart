@@ -61,6 +61,15 @@ import '../../features/payments/data/repositories/payment_repository_impl.dart';
 import '../../features/payments/domain/repositories/payment_repository.dart';
 import '../../features/payments/domain/usecases/get_payments.dart';
 import '../../features/payments/domain/usecases/record_payment.dart';
+import '../../features/reports/data/datasources/reports_remote_data_source.dart';
+import '../../features/reports/data/repositories/reports_repository_impl.dart';
+import '../../features/reports/domain/repositories/reports_repository.dart';
+import '../../features/reports/domain/usecases/get_expenses_by_category.dart';
+import '../../features/reports/domain/usecases/get_receivables_aging.dart';
+import '../../features/reports/domain/usecases/get_report_series.dart';
+import '../../features/reports/domain/usecases/get_report_summary.dart';
+import '../../features/reports/domain/usecases/get_top_customers.dart';
+import '../../features/reports/presentation/cubit/reports_cubit.dart';
 import '../api/backend_api_client.dart';
 import '../business/business_context.dart';
 import '../settings/cubit/locale_cubit.dart';
@@ -164,6 +173,25 @@ void configureDependencies(SharedPreferences prefs) {
     )
     ..registerLazySingleton<RecordPayment>(() => RecordPayment(getIt()))
     ..registerLazySingleton<GetPayments>(() => GetPayments(getIt()));
+
+  // Reports / Analysis feature
+  getIt
+    ..registerLazySingleton<ReportsRemoteDataSource>(
+      () => ReportsRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<ReportsRepository>(
+      () => ReportsRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<GetReportSummary>(() => GetReportSummary(getIt()))
+    ..registerLazySingleton<GetReportSeries>(() => GetReportSeries(getIt()))
+    ..registerLazySingleton<GetTopCustomers>(() => GetTopCustomers(getIt()))
+    ..registerLazySingleton<GetExpensesByCategory>(
+        () => GetExpensesByCategory(getIt()))
+    ..registerLazySingleton<GetReceivablesAging>(
+        () => GetReceivablesAging(getIt()))
+    ..registerFactory<ReportsCubit>(
+      () => ReportsCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
+    );
 
   // Expenses feature
   getIt

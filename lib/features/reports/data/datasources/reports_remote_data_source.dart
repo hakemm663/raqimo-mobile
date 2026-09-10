@@ -23,7 +23,13 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
       '/reports/summary',
       query: {'from': _fmt(from), 'to': _fmt(to)},
     );
-    final json = data as Map<String, dynamic>;
+    // The business_summary RPC may return a single object or a one-row list,
+    // depending on how Postgres wraps it — accept either.
+    final Map<String, dynamic> json = data is List
+        ? (data.isEmpty
+            ? <String, dynamic>{}
+            : data.first as Map<String, dynamic>)
+        : data as Map<String, dynamic>;
     return ReportSummary(
       revenue: (json['revenue'] as num? ?? 0).toDouble(),
       expenses: (json['expenses'] as num? ?? 0).toDouble(),

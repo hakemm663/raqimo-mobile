@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/business/business_context.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/utils/money_formatter.dart';
 import '../../domain/entities/dashboard_summary.dart';
 import '../cubit/dashboard_cubit.dart';
 import '../cubit/dashboard_state.dart';
@@ -111,8 +110,8 @@ class _DashboardView extends StatelessWidget {
                 label: 'Revenue',
                 amount: data.revenue,
                 currencyCode: data.currencyCode,
-                changeLabel: formatChangePct(data.revenueChangePct),
-                isPositiveChange: data.revenueChangePct >= 0,
+                changePct: data.revenueChangePct,
+                higherIsBetter: true,
                 accent: AppColors.brandBlue,
                 icon: Icons.receipt_long_outlined,
               ),
@@ -120,8 +119,8 @@ class _DashboardView extends StatelessWidget {
                 label: 'Collected',
                 amount: data.collected,
                 currencyCode: data.currencyCode,
-                changeLabel: formatChangePct(data.collectedChangePct),
-                isPositiveChange: data.collectedChangePct >= 0,
+                changePct: data.collectedChangePct,
+                higherIsBetter: true,
                 accent: AppColors.positive,
                 icon: Icons.check_circle_outline,
               ),
@@ -129,8 +128,8 @@ class _DashboardView extends StatelessWidget {
                 label: 'Expenses',
                 amount: data.expenses,
                 currencyCode: data.currencyCode,
-                changeLabel: formatChangePct(data.expensesChangePct),
-                isPositiveChange: data.expensesChangePct <= 0,
+                changePct: data.expensesChangePct,
+                higherIsBetter: false,
                 accent: AppColors.negative,
                 icon: Icons.trending_down_rounded,
               ),
@@ -139,7 +138,6 @@ class _DashboardView extends StatelessWidget {
                 amount: data.outstanding,
                 currencyCode: data.currencyCode,
                 changeLabel: '${data.outstandingInvoiceCount} invoices',
-                isPositiveChange: null,
                 accent: AppColors.warning,
                 icon: Icons.hourglass_empty_rounded,
               ),

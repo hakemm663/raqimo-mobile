@@ -23,4 +23,7 @@ abstract interface class InvoiceRepository {
   Future<Either<Failure, Unit>> voidInvoice(String id);
 
   Future<Either<Failure, String>> shareInvoice(String id);
+
+  /// Transition an invoice's status (draft/sent/partial/paid/overdue/void).
+  Future<Either<Failure, Invoice>> updateStatus(String id, String status);
 }
