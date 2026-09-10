@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/utils/money_formatter.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/widgets/animated_count_text.dart';
+import '../../../../core/widgets/gradient_fab.dart';
+import '../../../../core/widgets/raqimo_header.dart';
 import '../cubit/expenses_cubit.dart';
 import '../cubit/expenses_state.dart';
 import '../widgets/expense_tile.dart';
@@ -34,49 +35,71 @@ class _ExpensesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const RaqimoAppBar(title: 'Expenses'),
-      body: BlocBuilder<ExpensesCubit, ExpensesState>(
-        builder: (context, state) => switch (state) {
-          ExpensesLoading() => const Center(child: CircularProgressIndicator()),
-          ExpensesError(:final message) => Center(
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text(message),
-                const SizedBox(height: 12),
-                ElevatedButton(
-                  onPressed: () => context.read<ExpensesCubit>().load(),
-                  child: const Text('Retry'),
-                ),
-              ]),
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: <Widget>[
+            const RaqimoHeader(title: 'Expenses'),
+            Expanded(
+              child: BlocBuilder<ExpensesCubit, ExpensesState>(
+                builder: (context, state) => switch (state) {
+                  ExpensesLoading() =>
+                    const Center(child: CircularProgressIndicator()),
+                  ExpensesError(:final message) => Center(
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        Text(message),
+                        const SizedBox(height: 12),
+                        ElevatedButton(
+                          onPressed: () => context.read<ExpensesCubit>().load(),
+                          child: const Text('Retry'),
+                        ),
+                      ]),
+                    ),
+                  ExpensesLoaded(:final expenses) when expenses.isEmpty =>
+                    _EmptyView(onAdd: () => _openCreate(context)),
+                  ExpensesLoaded(:final expenses) => RefreshIndicator(
+                      onRefresh: () => context.read<ExpensesCubit>().load(),
+                      child: CustomScrollView(slivers: [
+                        SliverToBoxAdapter(
+                          child: _TotalBanner(
+                            total: state.totalAmount,
+                            count: expenses.length,
+                            currencyCode: state.currencyCode,
+                          ),
+                        ),
+                        SliverList.separated(
+                          itemCount: expenses.length,
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(height: 4),
+                          itemBuilder: (_, i) => ExpenseTile(
+                            expense: expenses[i],
+                            onDelete: () async {
+                              final String? err = await context
+                                  .read<ExpensesCubit>()
+                                  .delete(expenses[i].id);
+                              if (err != null && context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text(err)),
+                                );
+                              }
+                            },
+                          ),
+                        ),
+                        const SliverPadding(
+                            padding: EdgeInsets.only(bottom: 108)),
+                      ]),
+                    ),
+                },
+              ),
             ),
-          ExpensesLoaded(:final expenses) when expenses.isEmpty => _EmptyView(
-              onAdd: () => _openCreate(context),
-            ),
-          ExpensesLoaded(:final expenses) => RefreshIndicator(
-              onRefresh: () => context.read<ExpensesCubit>().load(),
-              child: CustomScrollView(slivers: [
-                SliverToBoxAdapter(
-                  child: _TotalBanner(
-                    total: state.totalAmount,
-                    count: expenses.length,
-                    currencyCode: state.currencyCode,
-                  ),
-                ),
-                SliverList.separated(
-                  itemCount: expenses.length,
-                  separatorBuilder: (_, __) => const Divider(height: 1, indent: 72),
-                  itemBuilder: (_, i) => ExpenseTile(expense: expenses[i]),
-                ),
-                const SliverPadding(padding: EdgeInsets.only(bottom: 88)),
-              ]),
-            ),
-        },
+          ],
+        ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      // Bottom-right so it never crowds the centre AI button.
+      floatingActionButton: GradientFab(
+        heroTag: 'fab_record_expense',
+        icon: Icons.add,
         onPressed: () => _openCreate(context),
-        icon: const Icon(Icons.add),
-        label: const Text('Record expense'),
-        backgroundColor: AppColors.brand,
-        foregroundColor: Colors.white,
       ),
     );
   }
@@ -104,8 +127,9 @@ class _TotalBanner extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Total this period', style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 4),
-            Text(
-              formatMoney(total, currencyCode: currencyCode),
+            AnimatedCountText.money(
+              total,
+              currencyCode: currencyCode,
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                 color: AppColors.negative, fontWeight: FontWeight.w700,
               ),

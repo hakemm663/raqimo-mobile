@@ -52,10 +52,33 @@ import '../../features/invoices/domain/usecases/create_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoices.dart';
 import '../../features/invoices/domain/usecases/share_invoice.dart';
+import '../../features/invoices/domain/usecases/update_invoice_status.dart';
 import '../../features/invoices/domain/usecases/void_invoice.dart';
 import '../../features/invoices/presentation/cubit/create_invoice_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoice_detail_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoices_cubit.dart';
+import '../../features/payments/data/datasources/payment_remote_data_source.dart';
+import '../../features/payments/data/repositories/payment_repository_impl.dart';
+import '../../features/payments/domain/repositories/payment_repository.dart';
+import '../../features/payments/domain/usecases/get_payments.dart';
+import '../../features/payments/domain/usecases/record_payment.dart';
+import '../../features/reports/data/datasources/reports_remote_data_source.dart';
+import '../../features/reports/data/repositories/reports_repository_impl.dart';
+import '../../features/reports/domain/repositories/reports_repository.dart';
+import '../../features/reports/domain/usecases/get_expenses_by_category.dart';
+import '../../features/reports/domain/usecases/get_receivables_aging.dart';
+import '../../features/reports/domain/usecases/get_report_series.dart';
+import '../../features/reports/domain/usecases/get_report_summary.dart';
+import '../../features/reports/domain/usecases/get_top_customers.dart';
+import '../../features/reports/presentation/cubit/reports_cubit.dart';
+import '../../features/billing/data/datasources/billing_remote_data_source.dart';
+import '../../features/billing/data/repositories/billing_repository_impl.dart';
+import '../../features/billing/domain/repositories/billing_repository.dart';
+import '../../features/billing/domain/usecases/cancel_subscription.dart';
+import '../../features/billing/domain/usecases/get_plans.dart';
+import '../../features/billing/domain/usecases/get_subscription.dart';
+import '../../features/billing/domain/usecases/start_checkout.dart';
+import '../../features/billing/presentation/cubit/subscription_cubit.dart';
 import '../api/backend_api_client.dart';
 import '../business/business_context.dart';
 import '../settings/cubit/locale_cubit.dart';
@@ -143,10 +166,60 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<CreateInvoice>(() => CreateInvoice(getIt()))
     ..registerLazySingleton<VoidInvoice>(() => VoidInvoice(getIt()))
     ..registerLazySingleton<ShareInvoice>(() => ShareInvoice(getIt()))
+    ..registerLazySingleton<UpdateInvoiceStatus>(
+        () => UpdateInvoiceStatus(getIt()))
     ..registerFactory<InvoicesCubit>(() => InvoicesCubit(getIt()))
     ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(getIt()))
     ..registerFactory<InvoiceDetailCubit>(
-      () => InvoiceDetailCubit(getIt(), getIt(), getIt()),
+      () => InvoiceDetailCubit(
+          getIt(), getIt(), getIt(), getIt(), getIt()),
+    );
+
+  // Payments feature (manual mark-as-paid — no gateway on invoices)
+  getIt
+    ..registerLazySingleton<PaymentRemoteDataSource>(
+      () => PaymentRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<PaymentRepository>(
+      () => PaymentRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<RecordPayment>(() => RecordPayment(getIt()))
+    ..registerLazySingleton<GetPayments>(() => GetPayments(getIt()));
+
+  // Reports / Analysis feature
+  getIt
+    ..registerLazySingleton<ReportsRemoteDataSource>(
+      () => ReportsRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<ReportsRepository>(
+      () => ReportsRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<GetReportSummary>(() => GetReportSummary(getIt()))
+    ..registerLazySingleton<GetReportSeries>(() => GetReportSeries(getIt()))
+    ..registerLazySingleton<GetTopCustomers>(() => GetTopCustomers(getIt()))
+    ..registerLazySingleton<GetExpensesByCategory>(
+        () => GetExpensesByCategory(getIt()))
+    ..registerLazySingleton<GetReceivablesAging>(
+        () => GetReceivablesAging(getIt()))
+    ..registerFactory<ReportsCubit>(
+      () => ReportsCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
+    );
+
+  // Billing / Subscription feature (Paymob)
+  getIt
+    ..registerLazySingleton<BillingRemoteDataSource>(
+      () => BillingRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<BillingRepository>(
+      () => BillingRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<GetPlans>(() => GetPlans(getIt()))
+    ..registerLazySingleton<GetSubscription>(() => GetSubscription(getIt()))
+    ..registerLazySingleton<StartCheckout>(() => StartCheckout(getIt()))
+    ..registerLazySingleton<CancelSubscription>(
+        () => CancelSubscription(getIt()))
+    ..registerFactory<SubscriptionCubit>(
+      () => SubscriptionCubit(getIt(), getIt(), getIt(), getIt()),
     );
 
   // Expenses feature
@@ -159,7 +232,7 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<CreateExpense>(() => CreateExpense(getIt()))
     ..registerLazySingleton<UpdateExpense>(() => UpdateExpense(getIt()))
     ..registerLazySingleton<DeleteExpense>(() => DeleteExpense(getIt()))
-    ..registerFactory<ExpensesCubit>(() => ExpensesCubit(getIt()))
+    ..registerFactory<ExpensesCubit>(() => ExpensesCubit(getIt(), getIt()))
     ..registerFactory<CreateExpenseCubit>(() => CreateExpenseCubit(getIt()));
 
   // AI Accountant feature

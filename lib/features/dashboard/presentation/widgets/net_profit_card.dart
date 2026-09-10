@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/widgets/animated_count_text.dart';
 import '../../domain/entities/dashboard_summary.dart';
 
 /// The hero card at the top of the Dashboard: net profit on a premium
@@ -13,7 +14,10 @@ class NetProfitCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isUp = summary.netProfitChangePct >= 0;
+    final double pct = summary.netProfitChangePct;
+    final bool flat = pct.abs() < 0.05;
+    final bool up = pct > 0;
+    final bool isLoss = summary.netProfit < 0;
 
     return Container(
       padding: const EdgeInsets.all(22),
@@ -61,15 +65,35 @@ class NetProfitCard extends StatelessWidget {
                       letterSpacing: 0.3,
                     ),
                   ),
+                  if (isLoss) ...<Widget>[
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.22),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Text(
+                        'LOSS',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
               const SizedBox(height: 10),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: Text(
-                  formatMoney(summary.netProfit,
-                      currencyCode: summary.currencyCode),
+                child: AnimatedCountText.money(
+                  summary.netProfit,
+                  currencyCode: summary.currencyCode,
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 38,
@@ -90,15 +114,19 @@ class NetProfitCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     Icon(
-                      isUp
-                          ? Icons.arrow_upward_rounded
-                          : Icons.arrow_downward_rounded,
+                      flat
+                          ? Icons.remove
+                          : (up
+                              ? Icons.arrow_upward_rounded
+                              : Icons.arrow_downward_rounded),
                       size: 15,
                       color: Colors.white,
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      '${formatChangePct(summary.netProfitChangePct)} vs last month',
+                      flat
+                          ? 'No change vs last month'
+                          : '${formatChangePct(pct)} vs last month',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 13,

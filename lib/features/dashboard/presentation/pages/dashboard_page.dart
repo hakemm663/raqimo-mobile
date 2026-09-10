@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/business/business_context.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/utils/money_formatter.dart';
 import '../../domain/entities/dashboard_summary.dart';
 import '../cubit/dashboard_cubit.dart';
 import '../cubit/dashboard_state.dart';
@@ -59,17 +58,20 @@ class _DashboardView extends StatelessWidget {
             bottom: false,
             child: BlocBuilder<DashboardCubit, DashboardState>(
               builder: (BuildContext context, DashboardState state) {
-                return RefreshIndicator(
-                  onRefresh: () =>
-                      context.read<DashboardCubit>().loadCurrentMonth(),
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                    children: <Widget>[
-                      const DashboardHeader(),
-                      const SizedBox(height: 20),
-                      ..._buildBody(context, state),
-                    ],
-                  ),
+                return Column(
+                  children: <Widget>[
+                    const DashboardHeader(),
+                    Expanded(
+                      child: RefreshIndicator(
+                        onRefresh: () =>
+                            context.read<DashboardCubit>().loadCurrentMonth(),
+                        child: ListView(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 108),
+                          children: <Widget>[..._buildBody(context, state)],
+                        ),
+                      ),
+                    ),
+                  ],
                 );
               },
             ),
@@ -109,37 +111,36 @@ class _DashboardView extends StatelessWidget {
             children: <Widget>[
               StatCard(
                 label: 'Revenue',
-                value:
-                    formatMoney(data.revenue, currencyCode: data.currencyCode),
-                changeLabel: formatChangePct(data.revenueChangePct),
-                isPositiveChange: data.revenueChangePct >= 0,
+                amount: data.revenue,
+                currencyCode: data.currencyCode,
+                changePct: data.revenueChangePct,
+                higherIsBetter: true,
                 accent: AppColors.brandBlue,
                 icon: Icons.receipt_long_outlined,
               ),
               StatCard(
                 label: 'Collected',
-                value: formatMoney(data.collected,
-                    currencyCode: data.currencyCode),
-                changeLabel: formatChangePct(data.collectedChangePct),
-                isPositiveChange: data.collectedChangePct >= 0,
+                amount: data.collected,
+                currencyCode: data.currencyCode,
+                changePct: data.collectedChangePct,
+                higherIsBetter: true,
                 accent: AppColors.positive,
                 icon: Icons.check_circle_outline,
               ),
               StatCard(
                 label: 'Expenses',
-                value:
-                    formatMoney(data.expenses, currencyCode: data.currencyCode),
-                changeLabel: formatChangePct(data.expensesChangePct),
-                isPositiveChange: data.expensesChangePct <= 0,
+                amount: data.expenses,
+                currencyCode: data.currencyCode,
+                changePct: data.expensesChangePct,
+                higherIsBetter: false,
                 accent: AppColors.negative,
                 icon: Icons.trending_down_rounded,
               ),
               StatCard(
                 label: 'Outstanding',
-                value: formatMoney(data.outstanding,
-                    currencyCode: data.currencyCode),
+                amount: data.outstanding,
+                currencyCode: data.currencyCode,
                 changeLabel: '${data.outstandingInvoiceCount} invoices',
-                isPositiveChange: null,
                 accent: AppColors.warning,
                 icon: Icons.hourglass_empty_rounded,
               ),

@@ -4,7 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/settings/cubit/locale_cubit.dart';
 import '../../../../core/settings/cubit/theme_cubit.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/widgets/raqimo_header.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -14,37 +14,60 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = Supabase.instance.client.auth.currentUser;
     final email = user?.email ?? '';
-    final initials = email.isNotEmpty ? email[0].toUpperCase() : '?';
+    final Map<String, dynamic> meta =
+        user?.userMetadata ?? const <String, dynamic>{};
+    final String name =
+        (meta['display_name'] as String?) ?? (meta['full_name'] as String?) ?? '';
+    final String initialsSource = name.isNotEmpty ? name : email;
+    final initials =
+        initialsSource.isNotEmpty ? initialsSource[0].toUpperCase() : '?';
 
     return Scaffold(
-      appBar: const RaqimoAppBar(title: 'Profile & Settings'),
-      body: ListView(
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: <Widget>[
+            const RaqimoHeader(title: 'Profile'),
+            Expanded(
+              child: ListView(
         children: [
           // User card
           Container(
             margin: const EdgeInsets.all(16),
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: AppColors.brand.withValues(alpha: 0.08),
+              gradient: LinearGradient(colors: <Color>[
+                AppColors.brandBlue.withValues(alpha: 0.14),
+                AppColors.brand.withValues(alpha: 0.10),
+              ]),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.brand.withValues(alpha: 0.2)),
+              border: Border.all(color: AppColors.brand.withValues(alpha: 0.25)),
             ),
             child: Row(children: [
-              CircleAvatar(
-                radius: 28,
-                backgroundColor: AppColors.brand,
+              Container(
+                width: 56,
+                height: 56,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  gradient:
+                      const LinearGradient(colors: AppColors.heroGradient),
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 child: Text(initials,
                     style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700)),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(email,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                  Text(name.isNotEmpty ? name : email,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w700),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 4),
-                  Text('Business owner', style: Theme.of(context).textTheme.bodySmall),
+                  Text(name.isNotEmpty ? email : 'Business owner',
+                      style: Theme.of(context).textTheme.bodySmall,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis),
                 ]),
               ),
             ]),
@@ -87,6 +110,10 @@ class ProfilePage extends StatelessWidget {
           ),
           const SizedBox(height: 32),
         ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

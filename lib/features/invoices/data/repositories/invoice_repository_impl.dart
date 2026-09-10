@@ -85,4 +85,15 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, Invoice>> updateStatus(String id, String status) async {
+    try {
+      return right(await _remote.updateInvoice(id, status: status));
+    } on BackendApiException catch (e) {
+      return left(ServerFailure(debugMessage: e.message));
+    } catch (e) {
+      return left(UnknownFailure(debugMessage: e.toString()));
+    }
+  }
 }

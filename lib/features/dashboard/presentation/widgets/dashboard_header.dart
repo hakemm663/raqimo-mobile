@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/business/business_context.dart';
-import '../../../../core/settings/cubit/locale_cubit.dart';
-import '../../../../core/settings/cubit/theme_cubit.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/raqimo_brand_mark.dart';
+import '../../../../core/widgets/raqimo_header.dart';
 
-/// The dashboard's custom header: the RAQIMO brand lockup with the theme /
-/// language toggles on top, then a time-based greeting and business name
-/// below. Sits inside the scroll view over an ambient blue→green glow.
+/// The dashboard's header: the RAQIMO brand lockup (via the shared
+/// [RaqimoHeader]) with the theme/language toggles, then a time-based
+/// greeting addressed to the signed-in owner by name.
 class DashboardHeader extends StatelessWidget {
   const DashboardHeader({super.key});
 
@@ -20,89 +19,71 @@ class DashboardHeader extends StatelessWidget {
     return 'Good evening';
   }
 
+  /// First name from the Supabase account (display_name / full_name), else
+  /// the email's local part. Empty when we truly know nothing.
+  static String _firstName() {
+    final User? user = Supabase.instance.client.auth.currentUser;
+    final Map<String, dynamic> meta = user?.userMetadata ?? const <String, dynamic>{};
+    final String? name =
+        (meta['display_name'] as String?) ?? (meta['full_name'] as String?);
+    if (name != null && name.trim().isNotEmpty) {
+      return name.trim().split(' ').first;
+    }
+    final String? email = user?.email;
+    if (email != null && email.contains('@')) {
+      return email.split('@').first;
+    }
+    return '';
+  }
+
   @override
   Widget build(BuildContext context) {
+    final String name = _firstName();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        // Brand row + toggles
-        const Row(
-          children: <Widget>[
-            RaqimoBrandMark(),
-            Spacer(),
-            _ThemeToggle(),
-            _LocaleToggle(),
-          ],
-        ),
-        const SizedBox(height: 20),
-        // Greeting
-        Row(
-          children: <Widget>[
-            Text(
-              _greeting(),
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            const SizedBox(width: 6),
-            const Text('👋', style: TextStyle(fontSize: 22)),
-          ],
-        ),
-        const SizedBox(height: 2),
-        BlocBuilder<BusinessContextCubit, BusinessContextState>(
-          builder: (BuildContext context, BusinessContextState state) {
-            final String? businessName =
-                state is BusinessContextLoaded ? state.businessName : null;
-            return Text(
-              businessName != null && businessName.isNotEmpty
-                  ? "Here's your $businessName summary today"
-                  : "Here's your business summary today",
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).brightness == Brightness.dark
-                        ? AppColors.darkTextSecondary
-                        : AppColors.lightTextSecondary,
+        const RaqimoHeader(),
+        const SizedBox(height: 16),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Flexible(
+                    child: Text(
+                      name.isEmpty ? _greeting() : '${_greeting()}, $name',
+                      style: Theme.of(context).textTheme.headlineMedium,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-            );
-          },
+                  const SizedBox(width: 6),
+                  const Text('👋', style: TextStyle(fontSize: 22)),
+                ],
+              ),
+              const SizedBox(height: 2),
+              BlocBuilder<BusinessContextCubit, BusinessContextState>(
+                builder: (BuildContext context, BusinessContextState state) {
+                  final String? businessName =
+                      state is BusinessContextLoaded ? state.businessName : null;
+                  return Text(
+                    businessName != null && businessName.isNotEmpty
+                        ? "Here's your $businessName summary today"
+                        : "Here's your business summary today",
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? AppColors.darkTextSecondary
+                              : AppColors.lightTextSecondary,
+                        ),
+                  );
+                },
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
         ),
       ],
-    );
-  }
-}
-
-class _ThemeToggle extends StatelessWidget {
-  const _ThemeToggle();
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<ThemeCubit, ThemeMode>(
-      builder: (BuildContext context, ThemeMode mode) {
-        final bool isDark = mode == ThemeMode.dark ||
-            (mode == ThemeMode.system &&
-                MediaQuery.platformBrightnessOf(context) == Brightness.dark);
-        return IconButton(
-          tooltip: 'Toggle theme',
-          icon: Icon(
-            isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-          ),
-          onPressed: () => context.read<ThemeCubit>().toggle(),
-        );
-      },
-    );
-  }
-}
-
-class _LocaleToggle extends StatelessWidget {
-  const _LocaleToggle();
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<LocaleCubit, Locale>(
-      builder: (BuildContext context, Locale locale) {
-        final bool isArabic = locale.languageCode == 'ar';
-        return TextButton(
-          onPressed: () => context.read<LocaleCubit>().toggle(),
-          child: Text(isArabic ? 'EN' : 'ع'),
-        );
-      },
     );
   }
 }
