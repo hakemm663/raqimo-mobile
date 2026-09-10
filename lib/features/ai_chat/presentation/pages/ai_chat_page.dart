@@ -6,11 +6,12 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/widgets/raqimo_header.dart';
 import '../cubit/chat_cubit.dart';
 import '../cubit/chat_state.dart';
 import '../widgets/chat_bubble.dart';
 import '../widgets/quick_suggestion_chips.dart';
+import '../widgets/typing_indicator.dart';
 
 /// Real AI Accountant chat — replaces the earlier placeholder. Text and
 /// voice both go through the same ChatCubit.send(), which calls the
@@ -109,8 +110,19 @@ class _AiChatViewState extends State<_AiChatView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const RaqimoAppBar(title: 'AI Accountant'),
-      body: BlocConsumer<ChatCubit, ChatState>(
+      body: SafeArea(
+        child: Column(
+          children: <Widget>[
+            const RaqimoHeader(title: 'Raqimo AI'),
+            Expanded(child: _body(context)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    return BlocConsumer<ChatCubit, ChatState>(
         listener: (BuildContext context, ChatState state) {
           if (state is ChatLoaded && state.actionNotice != null) {
             ScaffoldMessenger.of(context)
@@ -153,11 +165,10 @@ class _AiChatViewState extends State<_AiChatView> {
                   ),
                   if (sending)
                     const Padding(
-                      padding: EdgeInsets.only(bottom: 8),
-                      child: SizedBox(
-                        height: 18,
-                        width: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                      padding: EdgeInsets.fromLTRB(16, 0, 16, 4),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: TypingIndicator(),
                       ),
                     ),
                   _ChatInputBar(
@@ -171,7 +182,6 @@ class _AiChatViewState extends State<_AiChatView> {
               ),
           };
         },
-      ),
     );
   }
 }
