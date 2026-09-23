@@ -9,16 +9,18 @@ import 'package:flutter/material.dart';
 /// theme below is a same-family (neutral black/white, not navy)
 /// extrapolation since there's no light reference to copy.
 abstract final class AppColors {
-  // Brand — emerald-500 / emerald-400, exactly as used in the web app
-  static const Color brandStart = Color(0xFF34D399); // emerald-400
-  static const Color brandEnd = Color(0xFF10B981); // emerald-500
-  static const Color brand = Color(0xFF10B981);
+  // Brand primary — blue is the primary of the master spectrum (blue→teal→
+  // emerald); emerald is reserved for positive / money-in semantics below.
+  static const Color brand = brandBlue; // #2680EB
+  // Primary CTA gradient (blue → teal), a 2-stop of the master spectrum.
+  static const Color brandStart = Color(0xFF2680EB); // brand blue
+  static const Color brandEnd = Color(0xFF1FA6C9); // blue-teal
 
   // Dark theme surfaces — true near-black scale (#050505 body, #0A0A0A
   // /#0F0F0F/#1A1A1A layered cards), not the navy this app used before.
   static const Color darkBackground = Color(0xFF050505);
-  static const Color darkSurface = Color(0xFF0A0A0A);
-  static const Color darkSurfaceAlt = Color(0xFF0F0F0F);
+  static const Color darkSurface = Color(0xFF0F0F0F); // cards — lifted off the ground
+  static const Color darkSurfaceAlt = Color(0xFF161616);
   static const Color darkSurfaceElevated = Color(0xFF1A1A1A);
   // Web app uses border-white/5..10 (alpha-blended white), not a solid
   // border color — reproduced the same way here, not approximated.
@@ -26,7 +28,7 @@ abstract final class AppColors {
   static Color get darkBorderSubtle => Colors.white.withValues(alpha: 0.05);
 
   // Light theme surfaces — same neutral family as dark, inverted.
-  static const Color lightBackground = Color(0xFFFAFAFA);
+  static const Color lightBackground = Color(0xFFF4F6F8);
   static const Color lightSurface = Color(0xFFFFFFFF);
   static const Color lightSurfaceAlt = Color(0xFFF4F4F5);
   static Color get lightBorder => Colors.black.withValues(alpha: 0.08);
@@ -60,7 +62,7 @@ abstract final class AppColors {
   // Brand blue — sampled from the app icon's arrow/left half.
   static const Color brandBlue = Color(0xFF2680EB); // vivid blue
   static const Color brandBlueDeep = Color(0xFF1B3A8F); // deep navy-blue
-  static const Color brandTeal = Color(0xFF17D9C4); // teal accent
+  static const Color brandTeal = Color(0xFF1FA6C9); // teal accent (spectrum midpoint)
 
   // Hero gradient — blue → emerald, the premium diagonal used on the
   // Net Profit card and brand wordmark. Runs top-left → bottom-right.
