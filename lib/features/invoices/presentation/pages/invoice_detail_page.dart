@@ -370,7 +370,7 @@ class _TotalsCard extends StatelessWidget {
           _Row('Discount', -invoice.discountAmount, invoice.currency,
               color: AppColors.positive),
         if (invoice.vatRate > 0)
-          _Row('VAT (${invoice.vatRate.toStringAsFixed(0)}%)',
+          _Row('Tax (${invoice.vatRate.toStringAsFixed(0)}%)',
               invoice.vatAmount, invoice.currency),
         const Divider(height: 20),
         _Row('Total', invoice.total, invoice.currency, bold: true),
