@@ -32,6 +32,18 @@ class BusinessContextCubit extends Cubit<BusinessContextState> {
   String? get businessId =>
       state is BusinessContextLoaded ? (state as BusinessContextLoaded).businessId : null;
 
+  /// Currency of the active business (defaults to EGP before one is resolved).
+  String get currencyCode {
+    final BusinessContextState s = state;
+    if (s is BusinessContextLoaded) {
+      for (final BusinessSummary b in s.allBusinesses) {
+        if (b.id == s.businessId) return b.currencyCode;
+      }
+      if (s.allBusinesses.isNotEmpty) return s.allBusinesses.first.currencyCode;
+    }
+    return 'EGP';
+  }
+
   Future<void> load() async {
     emit(const BusinessContextLoading());
     final Either<Failure, List<BusinessSummary>> result = await _getBusinesses(const NoParams());

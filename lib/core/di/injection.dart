@@ -218,7 +218,14 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<GetReceivablesAging>(
         () => GetReceivablesAging(getIt()))
     ..registerFactory<ReportsCubit>(
-      () => ReportsCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
+      () => ReportsCubit(
+        getIt(),
+        getIt(),
+        getIt(),
+        getIt(),
+        getIt(),
+        currencyProvider: () => getIt<BusinessContextCubit>().currencyCode,
+      ),
     );
 
   // Billing / Subscription feature (Paymob)
