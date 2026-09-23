@@ -156,7 +156,7 @@ class _Loaded extends StatelessWidget {
     final SubscriptionCubit cubit = context.read<SubscriptionCubit>();
     final bool? ok = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => AlertDialog.adaptive(
         title: const Text('Cancel subscription?'),
         content: const Text(
             'Your plan stays active until the end of the current period, then '

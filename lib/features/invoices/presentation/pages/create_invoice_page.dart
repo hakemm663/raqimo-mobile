@@ -151,7 +151,7 @@ class _CreateInvoiceView extends StatelessWidget {
                         ),
                         onChanged: (String v) => cubit.setDiscount(double.tryParse(v) ?? 0),
                       ),
-                      SwitchListTile(
+                      SwitchListTile.adaptive(
                         contentPadding: EdgeInsets.zero,
                         title: const Text('Add tax'),
                         subtitle: const Text('Optional — adds a tax line to the total'),
@@ -311,7 +311,7 @@ class _AddItemDialogState extends State<_AddItemDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return AlertDialog.adaptive(
       title: const Text('Add item'),
       content: Form(
         key: _formKey,

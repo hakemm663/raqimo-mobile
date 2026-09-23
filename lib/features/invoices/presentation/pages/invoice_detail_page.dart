@@ -96,7 +96,7 @@ class _LoadedView extends StatelessWidget {
   Future<void> _void(BuildContext context) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => AlertDialog.adaptive(
         title: const Text('Void invoice?'),
         content: const Text(
             'This will mark the invoice as void. This cannot be undone.'),

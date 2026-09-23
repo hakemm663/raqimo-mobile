@@ -121,7 +121,7 @@ class ProfilePage extends StatelessWidget {
   Future<void> _confirmSignOut(BuildContext context) async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => AlertDialog.adaptive(
         title: const Text('Sign out?'),
         content: const Text('You will need to sign in again to access your account.'),
         actions: [

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../theme/app_colors.dart';
 
 /// A FAB painted with the brand blue→emerald gradient (the same mix used on
@@ -55,7 +56,10 @@ class GradientFab extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(label == null ? 18 : 28),
-          onTap: onPressed,
+          onTap: () {
+            HapticFeedback.lightImpact();
+            onPressed();
+          },
           child: Padding(
             padding: label == null
                 ? const EdgeInsets.all(16)
