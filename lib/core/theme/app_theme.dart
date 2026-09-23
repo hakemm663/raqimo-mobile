@@ -72,6 +72,32 @@ abstract final class AppTheme {
           textStyle: AppTextStyles.bodyStrong,
         ),
       ),
+      // One shared input style — filled inset, brand-blue 2px focus ring,
+      // inline error. Forms that don't pass an explicit `border` pick this up.
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceAlt,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        hintStyle: AppTextStyles.body.copyWith(
+          color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextSecondary,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.brandBlue, width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.negative),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.negative, width: 2),
+        ),
+      ),
     );
   }
 }

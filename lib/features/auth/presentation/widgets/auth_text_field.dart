@@ -8,6 +8,7 @@ class AuthTextField extends StatelessWidget {
     this.keyboardType,
     this.validator,
     this.autofillHints,
+    this.prefixIcon,
     super.key,
   });
 
@@ -17,6 +18,7 @@ class AuthTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final String? Function(String?)? validator;
   final Iterable<String>? autofillHints;
+  final IconData? prefixIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +28,10 @@ class AuthTextField extends StatelessWidget {
       keyboardType: keyboardType,
       autofillHints: autofillHints,
       validator: validator,
+      // Borders / fill / focus ring come from the app InputDecorationTheme.
       decoration: InputDecoration(
         labelText: label,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+        prefixIcon: prefixIcon == null ? null : Icon(prefixIcon, size: 20),
       ),
     );
   }
