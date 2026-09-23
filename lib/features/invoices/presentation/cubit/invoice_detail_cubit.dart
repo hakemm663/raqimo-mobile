@@ -34,13 +34,18 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
     );
   }
 
-  Future<void> voidInvoice(String id) async {
+  /// Voids the invoice and reloads. Returns null on success, or a user-facing
+  /// error message on failure.
+  Future<String?> voidInvoice(String id) async {
     final current = state;
-    if (current is! InvoiceDetailLoaded) return;
+    if (current is! InvoiceDetailLoaded) return null;
     final result = await _voidInvoice(id);
-    result.fold(
-      (f) => null,
-      (_) => unawaited(load(id)),
+    return result.fold(
+      (f) => mapFailureToMessage(f, fallback: 'Could not void the invoice.'),
+      (_) {
+        unawaited(load(id));
+        return null;
+      },
     );
   }
 
