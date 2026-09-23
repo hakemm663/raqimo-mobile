@@ -1,76 +1,185 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
+
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+/// Thin typed client over the Raqimo NestJS API.
+///
+/// Responsibilities kept here (the data layer boundary — see CLAUDE.md §3/§5):
+///  - attach the Supabase session JWT + `x-business-id` on every call;
+///  - retry once on `401` after a single, coalesced token refresh, and sign the
+///    user out if the
+///    session is truly dead (the router listens to `onAuthStateChange` and
+///    redirects to sign-in);
+///  - map transport failures (offline / timeout) and backend error envelopes
+///    to a single typed [BackendApiException] with a user-friendly message.
+///
+/// Response-envelope unwrapping (`{ data, pagination }`) is intentionally NOT
+/// done here — each data source already unwraps `data['data']` at its call
+/// site, so this returns the raw decoded JSON.
 class BackendApiClient {
   BackendApiClient({required this.businessIdProvider});
 
+  /// Returns the active business id, or an empty string before one is resolved
+  /// (e.g. during bootstrap / non-business-scoped calls like `/me`).
   final String Function() businessIdProvider;
 
   static const String _base = String.fromEnvironment(
     'BACKEND_URL',
-    defaultValue: 'http://localhost:3001/api/v1',
+    defaultValue: 'https://api.raqmio.com/api/v1',
   );
 
-  Map<String, String> get _headers => {
-        'Authorization':
-            'Bearer ${Supabase.instance.client.auth.currentSession?.accessToken ?? ''}',
-        'x-business-id': businessIdProvider(),
-        'Content-Type': 'application/json',
-      };
+  static const Duration _timeout = Duration(seconds: 20);
 
-  Future<dynamic> get(String path, {Map<String, String?>? query}) async {
-    final uri = Uri.parse('$_base$path').replace(
-      queryParameters: query?.entries
-          .where((e) => e.value != null)
-          .map((e) => MapEntry(e.key, e.value!))
-          .fold<Map<String, String>>({}, (m, e) {
-        m[e.key] = e.value;
-        return m;
-      }),
-    );
-    return _parse(await http.get(uri, headers: _headers));
+  SupabaseClient get _sb => Supabase.instance.client;
+
+  /// Shared in-flight refresh so parallel requests (e.g. a dashboard firing
+  /// several calls via `Future.wait`) can't each rotate the refresh token at
+  /// once — that stampede can invalidate the session mid-flight.
+  Future<bool>? _inflightRefresh;
+
+  Future<dynamic> get(String path, {Map<String, String?>? query}) =>
+      _send(() async => http.get(_uri(path, query), headers: _headers()));
+
+  Future<dynamic> post(String path, {Object? body}) => _send(() async => http.post(
+        _uri(path),
+        headers: _headers(),
+        body: body != null ? jsonEncode(body) : null,
+      ));
+
+  Future<dynamic> patch(String path, {Object? body}) => _send(() async => http.patch(
+        _uri(path),
+        headers: _headers(),
+        body: body != null ? jsonEncode(body) : null,
+      ));
+
+  Future<dynamic> delete(String path) =>
+      _send(() async => http.delete(_uri(path), headers: _headers()));
+
+  Uri _uri(String path, [Map<String, String?>? query]) {
+    final Uri uri = Uri.parse('$_base$path');
+    if (query == null) return uri;
+    final Map<String, String> qp = <String, String>{};
+    query.forEach((String k, String? v) {
+      if (v != null) qp[k] = v;
+    });
+    return qp.isEmpty ? uri : uri.replace(queryParameters: qp);
   }
 
-  Future<dynamic> post(String path, {Object? body}) async {
-    final res = await http.post(
-      Uri.parse('$_base$path'),
-      headers: _headers,
-      body: body != null ? jsonEncode(body) : null,
-    );
+  /// Builds headers from the current session token. `supabase_flutter`
+  /// auto-refreshes the session in the background, so the token is normally
+  /// fresh; a stale/rotated token is handled by the single 401 refresh+retry
+  /// in [_send].
+  Map<String, String> _headers() {
+    final String token = _sb.auth.currentSession?.accessToken ?? '';
+    final String businessId = businessIdProvider();
+    return <String, String>{
+      if (token.isNotEmpty) 'Authorization': 'Bearer $token',
+      if (businessId.isNotEmpty) 'x-business-id': businessId,
+      'Content-Type': 'application/json',
+    };
+  }
+
+  Future<dynamic> _send(Future<http.Response> Function() run) async {
+    http.Response res = await _run(run);
+
+    if (res.statusCode == 401) {
+      final bool refreshed = await _tryRefresh();
+      if (refreshed) res = await _run(run);
+      if (res.statusCode == 401) {
+        // Session is truly invalid — sign out so AuthCubit -> router redirects.
+        try {
+          await _sb.auth.signOut();
+        } catch (_) {}
+        throw const BackendApiException(
+          401,
+          'Your session has expired. Please sign in again.',
+        );
+      }
+    }
     return _parse(res);
   }
 
-  Future<dynamic> patch(String path, {Object? body}) async {
-    final res = await http.patch(
-      Uri.parse('$_base$path'),
-      headers: _headers,
-      body: body != null ? jsonEncode(body) : null,
-    );
-    return _parse(res);
+  Future<http.Response> _run(Future<http.Response> Function() run) async {
+    try {
+      return await run().timeout(_timeout);
+    } on TimeoutException {
+      throw const BackendApiException(
+        0,
+        'The request timed out. Check your connection and try again.',
+        isNetwork: true,
+      );
+    } on SocketException {
+      throw const BackendApiException(
+        0,
+        "You're offline. Check your connection and try again.",
+        isNetwork: true,
+      );
+    } on http.ClientException {
+      throw const BackendApiException(
+        0,
+        "Couldn't reach the server. Please try again.",
+        isNetwork: true,
+      );
+    }
   }
 
-  Future<dynamic> delete(String path) async {
-    return _parse(await http.delete(Uri.parse('$_base$path'), headers: _headers));
+  /// Refreshes the session, coalescing concurrent callers onto one refresh.
+  Future<bool> _tryRefresh() {
+    return _inflightRefresh ??= _doRefresh().whenComplete(() => _inflightRefresh = null);
+  }
+
+  Future<bool> _doRefresh() async {
+    try {
+      final AuthResponse r = await _sb.auth.refreshSession();
+      return r.session != null;
+    } catch (_) {
+      return false;
+    }
   }
 
   dynamic _parse(http.Response res) {
-    final body = res.body.isEmpty ? '{}' : res.body;
-    final decoded = jsonDecode(body);
+    final String body = res.body.isEmpty ? '{}' : res.body;
+    final dynamic decoded;
+    try {
+      decoded = jsonDecode(body);
+    } catch (_) {
+      throw BackendApiException(res.statusCode, 'Unexpected response from the server.');
+    }
     if (res.statusCode >= 400) {
-      final message = (decoded is Map && decoded['message'] != null)
-          ? decoded['message'].toString()
-          : 'Request failed (${res.statusCode})';
-      throw BackendApiException(res.statusCode, message);
+      throw BackendApiException(res.statusCode, _friendlyMessage(res.statusCode, decoded));
     }
     return decoded;
+  }
+
+  /// Backend error shape is `{ statusCode, error, message: string | string[] }`.
+  String _friendlyMessage(int status, dynamic decoded) {
+    if (decoded is Map && decoded['message'] != null) {
+      final dynamic m = decoded['message'];
+      if (m is List) return m.map((dynamic e) => e.toString()).join('\n');
+      final String s = m.toString();
+      if (s.isNotEmpty) return s;
+    }
+    if (status == 403) return "You don't have access to this.";
+    if (status == 404) return 'Not found.';
+    if (status == 429) return 'Too many requests. Please slow down and try again.';
+    if (status >= 500) return 'Something went wrong on our side. Please try again.';
+    return 'Request failed ($status).';
   }
 }
 
 class BackendApiException implements Exception {
-  const BackendApiException(this.statusCode, this.message);
+  const BackendApiException(this.statusCode, this.message, {this.isNetwork = false});
+
   final int statusCode;
   final String message;
+
+  /// True when the failure was transport-level (offline / timeout / unreachable)
+  /// rather than an HTTP error response — lets the UI show an offline state.
+  final bool isNetwork;
+
   @override
   String toString() => 'BackendApiException($statusCode): $message';
 }
