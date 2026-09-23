@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/widgets/gradient_button.dart';
 import '../cubit/sign_up_cubit.dart';
+import '../widgets/auth_shell.dart';
 import '../widgets/auth_text_field.dart';
 
 class SignUpPage extends StatelessWidget {
@@ -42,94 +44,95 @@ class _SignUpViewState extends State<_SignUpView> {
     super.dispose();
   }
 
+  void _submit() {
+    if (_formKey.currentState!.validate()) {
+      context.read<SignUpCubit>().submit(
+            email: _email.text.trim(),
+            password: _password.text,
+            displayName: _name.text.trim(),
+            businessName: _businessName.text.trim(),
+          );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const RaqimoAppBar(),
-      body: SafeArea(
-        child: BlocListener<SignUpCubit, FormSubmissionState>(
-          listener: (BuildContext context, FormSubmissionState state) {
-            if (state is FormFailure) {
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(SnackBar(content: Text(state.message)));
-            }
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Form(
-              key: _formKey,
-              child: ListView(
-                children: <Widget>[
-                  Text('Create your account', style: Theme.of(context).textTheme.displayLarge),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Set up your business in a minute.',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: 24),
-                  AuthTextField(
-                    controller: _name,
-                    label: 'Your name',
-                    autofillHints: const <String>[AutofillHints.name],
-                    validator: (String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
-                  ),
-                  const SizedBox(height: 16),
-                  AuthTextField(
-                    controller: _businessName,
-                    label: 'Business name',
-                    validator: (String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
-                  ),
-                  const SizedBox(height: 16),
-                  AuthTextField(
-                    controller: _email,
-                    label: 'Email',
-                    keyboardType: TextInputType.emailAddress,
-                    autofillHints: const <String>[AutofillHints.email],
-                    validator: (String? v) =>
-                        (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
-                  ),
-                  const SizedBox(height: 16),
-                  AuthTextField(
-                    controller: _password,
-                    label: 'Password',
-                    obscureText: true,
-                    autofillHints: const <String>[AutofillHints.newPassword],
-                    validator: (String? v) =>
-                        (v == null || v.length < 6) ? 'At least 6 characters' : null,
-                  ),
-                  const SizedBox(height: 24),
-                  BlocBuilder<SignUpCubit, FormSubmissionState>(
-                    builder: (BuildContext context, FormSubmissionState state) {
-                      final bool loading = state is FormSubmitting;
-                      return ElevatedButton(
-                        onPressed: loading
-                            ? null
-                            : () {
-                                if (_formKey.currentState!.validate()) {
-                                  context.read<SignUpCubit>().submit(
-                                        email: _email.text.trim(),
-                                        password: _password.text,
-                                        displayName: _name.text.trim(),
-                                        businessName: _businessName.text.trim(),
-                                      );
-                                }
-                              },
-                        child: loading
-                            ? const SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : const Text('Create account'),
-                      );
-                    },
-                  ),
-                ],
-              ),
+    return BlocListener<SignUpCubit, FormSubmissionState>(
+      listener: (BuildContext context, FormSubmissionState state) {
+        if (state is FormFailure) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(state.message)));
+        }
+      },
+      child: AuthShell(
+        title: 'Create your account',
+        subtitle: 'Set up your business in a minute.',
+        onBack: () => context.pop(),
+        children: <Widget>[
+          Form(
+            key: _formKey,
+            child: Column(
+              children: <Widget>[
+                AuthTextField(
+                  controller: _name,
+                  label: 'Your name',
+                  prefixIcon: Icons.person_outline,
+                  autofillHints: const <String>[AutofillHints.name],
+                  validator: (String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+                ),
+                const SizedBox(height: 16),
+                AuthTextField(
+                  controller: _businessName,
+                  label: 'Business name',
+                  prefixIcon: Icons.storefront_outlined,
+                  validator: (String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+                ),
+                const SizedBox(height: 16),
+                AuthTextField(
+                  controller: _email,
+                  label: 'Email',
+                  prefixIcon: Icons.mail_outline,
+                  keyboardType: TextInputType.emailAddress,
+                  autofillHints: const <String>[AutofillHints.email],
+                  validator: (String? v) =>
+                      (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
+                ),
+                const SizedBox(height: 16),
+                AuthTextField(
+                  controller: _password,
+                  label: 'Password',
+                  prefixIcon: Icons.lock_outline,
+                  obscureText: true,
+                  autofillHints: const <String>[AutofillHints.newPassword],
+                  validator: (String? v) =>
+                      (v == null || v.length < 6) ? 'At least 6 characters' : null,
+                ),
+              ],
             ),
           ),
-        ),
+          const SizedBox(height: 24),
+          BlocBuilder<SignUpCubit, FormSubmissionState>(
+            builder: (BuildContext context, FormSubmissionState state) {
+              return GradientButton(
+                label: 'Create account',
+                loading: state is FormSubmitting,
+                onPressed: _submit,
+              );
+            },
+          ),
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              const Text('Already have an account?'),
+              TextButton(
+                onPressed: () => context.pop(),
+                child: const Text('Sign in'),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

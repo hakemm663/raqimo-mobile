@@ -11,13 +11,21 @@ class GoogleSignInButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton.icon(
-      onPressed: onPressed,
-      icon: const Icon(Icons.g_mobiledata, size: 28),
-      label: Text(label),
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+    final ThemeData theme = Theme.of(context);
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        onPressed: onPressed,
+        icon: const Icon(Icons.g_mobiledata, size: 28),
+        label: Text(label),
+        style: OutlinedButton.styleFrom(
+          // Neutral secondary button — not a brand element (real Google mark
+          // is a P1 follow-up; Material ships no official "G").
+          foregroundColor: theme.colorScheme.onSurface,
+          side: BorderSide(color: theme.dividerColor),
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
       ),
     );
   }
