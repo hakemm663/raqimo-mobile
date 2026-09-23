@@ -1,0 +1,10 @@
+flutter_native_splash:
+
+  # iOS + Android 11 and below — full-bleed splash art that fills the screen.
+  color: "#000000"
+  background_image: assets/splash/splash_screen.png
+
+  # Android 12+ uses the OS splash API (app icon on the color background) — it
+  # cannot render a full-screen background image, so we only set the color.
+  android_12:
+    color: "#000000"

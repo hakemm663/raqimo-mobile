@@ -49,6 +49,10 @@ dependencies:
   speech_to_text: ^7.4.0
   cupertino_icons: ^1.0.8
   flutter_contacts: ^2.3.1
+  flutter_svg: ^2.3.0
+  # Native launch splash — generates assets (CLI) and keeps the splash on
+  # screen through startup (preserve/remove runtime API).
+  flutter_native_splash: ^2.4.8
 
   # Open external URLs (Paymob checkout, invoice links, WhatsApp) + share sheet
   url_launcher: ^6.3.0

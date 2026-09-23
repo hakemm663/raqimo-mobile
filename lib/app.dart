@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/business/business_context.dart';
@@ -41,6 +42,11 @@ class _RaqimoAppState extends State<RaqimoApp> {
       ],
       child: BlocListener<AuthCubit, AuthState>(
         listener: (context, authState) {
+          // First resolved auth state — dismiss the preserved native splash
+          // straight into the correct screen (no separate in-app splash).
+          if (authState is! AuthInitial) {
+            FlutterNativeSplash.remove();
+          }
           final biz = context.read<BusinessContextCubit>();
           if (authState is Authenticated) {
             biz.load();
