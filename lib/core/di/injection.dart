@@ -81,6 +81,11 @@ import '../../features/billing/domain/usecases/start_checkout.dart';
 import '../../features/billing/presentation/cubit/subscription_cubit.dart';
 import '../api/backend_api_client.dart';
 import '../business/business_context.dart';
+import '../business/data/datasources/business_remote_data_source.dart';
+import '../business/data/repositories/business_repository_impl.dart';
+import '../business/domain/repositories/business_repository.dart';
+import '../business/domain/usecases/create_business.dart';
+import '../business/domain/usecases/get_businesses.dart';
 import '../settings/cubit/locale_cubit.dart';
 import '../settings/cubit/theme_cubit.dart';
 import '../settings/local_settings_store.dart';
@@ -103,15 +108,26 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<ThemeCubit>(() => ThemeCubit(getIt()))
     ..registerLazySingleton<LocaleCubit>(() => LocaleCubit(getIt()));
 
-  // Business context — must be a singleton so the lazy businessIdProvider
-  // callback always reads the same cubit instance.
-  getIt.registerLazySingleton<BusinessContextCubit>(() => BusinessContextCubit());
-
   // NestJS backend HTTP client — lazy businessId read from the singleton cubit.
   getIt.registerLazySingleton<BackendApiClient>(
     () => BackendApiClient(
       businessIdProvider: () => getIt<BusinessContextCubit>().businessId ?? '',
     ),
+  );
+
+  // Business domain/data layer (lives in core/ — active business is cross-cutting).
+  getIt
+    ..registerLazySingleton<BusinessRemoteDataSource>(
+      () => BusinessRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<BusinessRepository>(() => BusinessRepositoryImpl(getIt()))
+    ..registerLazySingleton<GetBusinesses>(() => GetBusinesses(getIt()))
+    ..registerLazySingleton<CreateBusiness>(() => CreateBusiness(getIt()));
+
+  // Business context — must be a singleton so the lazy businessIdProvider
+  // callback always reads the same cubit instance.
+  getIt.registerLazySingleton<BusinessContextCubit>(
+    () => BusinessContextCubit(getIt<GetBusinesses>(), getIt<CreateBusiness>()),
   );
 
   // Auth feature
