@@ -1,4 +1,5 @@
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/api/api_response.dart';
 import '../models/expense_model.dart';
 
 abstract interface class ExpenseRemoteDataSource {
@@ -59,7 +60,7 @@ class ExpenseRemoteDataSourceImpl implements ExpenseRemoteDataSource {
       if (category != null) 'category': category,
       if (receiptUrl != null && receiptUrl.isNotEmpty) 'receiptUrl': receiptUrl,
     });
-    return ExpenseModel.fromJson(data as Map<String, dynamic>);
+    return ExpenseModel.fromJson(unwrapObject(data));
   }
 
   @override
@@ -78,7 +79,7 @@ class ExpenseRemoteDataSourceImpl implements ExpenseRemoteDataSource {
       if (category != null) 'category': category,
       if (receiptUrl != null) 'receiptUrl': receiptUrl,
     });
-    return ExpenseModel.fromJson(data as Map<String, dynamic>);
+    return ExpenseModel.fromJson(unwrapObject(data));
   }
 
   @override

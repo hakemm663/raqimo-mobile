@@ -1,4 +1,5 @@
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/api/api_response.dart';
 import '../models/dashboard_summary_model.dart';
 
 abstract interface class DashboardRemoteDataSource {
@@ -27,6 +28,6 @@ class DashboardRemoteDataSourceImpl implements DashboardRemoteDataSource {
         'to': fmt(periodEnd),
       },
     );
-    return DashboardSummaryModel.fromJson(data as Map<String, dynamic>);
+    return DashboardSummaryModel.fromJson(unwrapObject(data));
   }
 }
