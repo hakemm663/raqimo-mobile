@@ -77,12 +77,20 @@ class _LoadedView extends StatelessWidget {
 
   Future<void> _share(BuildContext context) async {
     final url = await context.read<InvoiceDetailCubit>().share(invoice.id);
-    if (url != null && context.mounted) {
-      await showModalBottomSheet<void>(
-        context: context,
-        builder: (_) => _ShareSheet(url: url),
+    if (!context.mounted) return;
+    if (url == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not create a share link. Please try again.'),
+          backgroundColor: AppColors.negative,
+        ),
       );
+      return;
     }
+    await showModalBottomSheet<void>(
+      context: context,
+      builder: (_) => _ShareSheet(url: url),
+    );
   }
 
   Future<void> _void(BuildContext context) async {
@@ -106,8 +114,16 @@ class _LoadedView extends StatelessWidget {
       ),
     );
     if (confirmed == true && context.mounted) {
-      await context.read<InvoiceDetailCubit>().voidInvoice(invoice.id);
-      if (context.mounted) Navigator.of(context).pop(true);
+      final String? error =
+          await context.read<InvoiceDetailCubit>().voidInvoice(invoice.id);
+      if (!context.mounted) return;
+      if (error != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(error), backgroundColor: AppColors.negative),
+        );
+        return;
+      }
+      Navigator.of(context).pop(true);
     }
   }
 
@@ -370,7 +386,7 @@ class _TotalsCard extends StatelessWidget {
           _Row('Discount', -invoice.discountAmount, invoice.currency,
               color: AppColors.positive),
         if (invoice.vatRate > 0)
-          _Row('VAT (${invoice.vatRate.toStringAsFixed(0)}%)',
+          _Row('Tax (${invoice.vatRate.toStringAsFixed(0)}%)',
               invoice.vatAmount, invoice.currency),
         const Divider(height: 20),
         _Row('Total', invoice.total, invoice.currency, bold: true),

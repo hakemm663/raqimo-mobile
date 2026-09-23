@@ -1,4 +1,5 @@
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/api/api_response.dart';
 import '../models/customer_model.dart';
 import '../models/customer_statement_model.dart';
 
@@ -52,13 +53,13 @@ class CustomerRemoteDataSourceImpl implements CustomerRemoteDataSource {
   @override
   Future<CustomerModel> getCustomer(String id) async {
     final dynamic data = await _client.get('/customers/$id');
-    return CustomerModel.fromJson(data as Map<String, dynamic>);
+    return CustomerModel.fromJson(unwrapObject(data));
   }
 
   @override
   Future<CustomerStatementModel> getCustomerStatement(String id) async {
     final dynamic data = await _client.get('/customers/$id/statement');
-    return CustomerStatementModel.fromJson(data as Map<String, dynamic>);
+    return CustomerStatementModel.fromJson(unwrapObject(data));
   }
 
   @override
@@ -84,7 +85,7 @@ class CustomerRemoteDataSourceImpl implements CustomerRemoteDataSource {
       if (currency != null) 'currency': currency,
       if (notes != null) 'notes': notes,
     });
-    return CustomerModel.fromJson(data as Map<String, dynamic>);
+    return CustomerModel.fromJson(unwrapObject(data));
   }
 
   @override
@@ -111,7 +112,7 @@ class CustomerRemoteDataSourceImpl implements CustomerRemoteDataSource {
       if (currency != null) 'currency': currency,
       if (notes != null) 'notes': notes,
     });
-    return CustomerModel.fromJson(data as Map<String, dynamic>);
+    return CustomerModel.fromJson(unwrapObject(data));
   }
 
   @override

@@ -1,4 +1,5 @@
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/api/api_response.dart';
 import '../models/payment_model.dart';
 
 abstract interface class PaymentRemoteDataSource {
@@ -25,7 +26,7 @@ class PaymentRemoteDataSourceImpl implements PaymentRemoteDataSource {
       query: {'invoiceId': invoiceId},
     );
     final List<dynamic> list =
-        data['data'] as List<dynamic>? ?? data as List<dynamic>;
+        unwrapList(data);
     return list
         .map((e) => PaymentModel.fromJson(e as Map<String, dynamic>))
         .toList(growable: false);
@@ -48,7 +49,7 @@ class PaymentRemoteDataSourceImpl implements PaymentRemoteDataSource {
       if (reference != null && reference.isNotEmpty) 'reference': reference,
       if (paidAt != null) 'paidAt': _fmtDate(paidAt),
     });
-    return PaymentModel.fromJson(data as Map<String, dynamic>);
+    return PaymentModel.fromJson(unwrapObject(data));
   }
 
   @override

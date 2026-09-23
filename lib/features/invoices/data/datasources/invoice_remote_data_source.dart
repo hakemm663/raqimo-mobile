@@ -1,4 +1,5 @@
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/api/api_response.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/invoice_line_item.dart';
 import '../models/invoice_detail_model.dart';
@@ -33,7 +34,7 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
       query: {'status': status},
     );
     final List<dynamic> list =
-        data['data'] as List<dynamic>? ?? data as List<dynamic>;
+        unwrapList(data);
     return list
         .map((e) => InvoiceListItemModel.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -42,7 +43,7 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
   @override
   Future<InvoiceDetailModel> getInvoice(String id) async {
     final dynamic data = await _client.get('/invoices/$id');
-    return InvoiceDetailModel.fromJson(data as Map<String, dynamic>);
+    return InvoiceDetailModel.fromJson(unwrapObject(data));
   }
 
   @override
@@ -75,7 +76,7 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
           .toList(),
       if (notes != null && notes.isNotEmpty) 'notes': notes,
     });
-    return InvoiceDetailModel.fromJson(data as Map<String, dynamic>);
+    return InvoiceDetailModel.fromJson(unwrapObject(data));
   }
 
   @override
@@ -83,7 +84,7 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
     final dynamic data = await _client.patch('/invoices/$id', body: {
       if (status != null) 'status': status,
     });
-    return InvoiceDetailModel.fromJson(data as Map<String, dynamic>);
+    return InvoiceDetailModel.fromJson(unwrapObject(data));
   }
 
   @override

@@ -139,7 +139,7 @@ class _CreateInvoiceView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _SectionCard(
-                  title: 'Discount & VAT',
+                  title: 'Discount & tax',
                   child: Column(
                     children: <Widget>[
                       TextFormField(
@@ -153,7 +153,8 @@ class _CreateInvoiceView extends StatelessWidget {
                       ),
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
-                        title: const Text('Apply 14% VAT'),
+                        title: const Text('Add tax'),
+                        subtitle: const Text('Optional — adds a tax line to the total'),
                         value: state.applyVat,
                         onChanged: cubit.toggleVat,
                       ),
@@ -196,7 +197,7 @@ class _CreateInvoiceView extends StatelessWidget {
                         _TotalsRow('Subtotal', state.subtotal, state.currencyCode),
                         if (state.discount > 0)
                           _TotalsRow('Discount', -state.discount, state.currencyCode),
-                        if (state.applyVat) _TotalsRow('VAT (14%)', state.tax, state.currencyCode),
+                        if (state.applyVat) _TotalsRow('Tax', state.tax, state.currencyCode),
                         const Divider(),
                         _TotalsRow('Total', state.total, state.currencyCode, emphasize: true),
                       ],

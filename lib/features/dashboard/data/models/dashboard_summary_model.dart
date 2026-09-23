@@ -22,13 +22,13 @@ class DashboardSummaryModel extends DashboardSummary {
   factory DashboardSummaryModel.fromJson(Map<String, dynamic> json) {
     return DashboardSummaryModel(
       netProfit: (json['net_profit'] as num).toDouble(),
-      netProfitChangePct: (json['net_profit_change_pct'] as num).toDouble(),
+      netProfitChangePct: (json['net_profit_change_pct'] as num?)?.toDouble() ?? 0,
       revenue: (json['revenue'] as num).toDouble(),
-      revenueChangePct: (json['revenue_change_pct'] as num).toDouble(),
+      revenueChangePct: (json['revenue_change_pct'] as num?)?.toDouble() ?? 0,
       collected: (json['collected'] as num).toDouble(),
-      collectedChangePct: (json['collected_change_pct'] as num).toDouble(),
+      collectedChangePct: (json['collected_change_pct'] as num?)?.toDouble() ?? 0,
       expenses: (json['expenses'] as num).toDouble(),
-      expensesChangePct: (json['expenses_change_pct'] as num).toDouble(),
+      expensesChangePct: (json['expenses_change_pct'] as num?)?.toDouble() ?? 0,
       outstanding: (json['outstanding'] as num).toDouble(),
       outstandingInvoiceCount: (json['outstanding_invoice_count'] as num).toInt(),
       currencyCode: json['currency_code'] as String? ?? 'EGP',

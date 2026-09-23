@@ -3,7 +3,9 @@ import '../../../customers/domain/entities/customer.dart';
 import '../../domain/entities/invoice_line_item.dart';
 
 const List<String> supportedCurrencies = <String>['EGP', 'SAR', 'USD'];
-const double egyptVatRate = 0.14;
+/// Default optional tax rate applied when the user turns on the invoice tax
+/// line. Neutral, user-controlled — not a compliance/authority claim.
+const double defaultTaxRate = 0.14;
 
 class CreateInvoiceState {
   final Customer? customer;
@@ -27,7 +29,7 @@ class CreateInvoiceState {
   });
 
   double get subtotal => items.fold(0, (double sum, InvoiceLineItem i) => sum + i.lineTotal);
-  double get tax => applyVat ? subtotal * egyptVatRate : 0;
+  double get tax => applyVat ? subtotal * defaultTaxRate : 0;
   double get total => subtotal - discount + tax;
 
   bool get canSubmit => items.isNotEmpty && submission is! FormSubmitting;

@@ -1,4 +1,5 @@
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/api/api_response.dart';
 import '../models/plan_model.dart';
 import '../models/subscription_model.dart';
 
@@ -26,7 +27,7 @@ class BillingRemoteDataSourceImpl implements BillingRemoteDataSource {
   @override
   Future<SubscriptionModel> getSubscription() async {
     final dynamic data = await _client.get('/billing/subscription');
-    return SubscriptionModel.fromJson(data as Map<String, dynamic>);
+    return SubscriptionModel.fromJson(unwrapObject(data));
   }
 
   @override

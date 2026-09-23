@@ -18,14 +18,17 @@ class ReportsCubit extends Cubit<ReportsState> {
     this._getSeries,
     this._getTopCustomers,
     this._getExpensesByCategory,
-    this._getAging,
-  ) : super(const ReportsLoading(ReportsPeriod.thisMonth));
+    this._getAging, {
+    required String Function() currencyProvider,
+  })  : _currencyProvider = currencyProvider,
+        super(const ReportsLoading(ReportsPeriod.thisMonth));
 
   final GetReportSummary _getSummary;
   final GetReportSeries _getSeries;
   final GetTopCustomers _getTopCustomers;
   final GetExpensesByCategory _getExpensesByCategory;
   final GetReceivablesAging _getAging;
+  final String Function() _currencyProvider;
 
   Future<void> load([ReportsPeriod period = ReportsPeriod.thisMonth]) async {
     emit(ReportsLoading(period));
@@ -62,6 +65,7 @@ class ReportsCubit extends Cubit<ReportsState> {
       topCustomers: listOf<TopCustomer>(results[2]),
       expensesByCategory: listOf<ExpenseByCategory>(results[3]),
       aging: listOf<AgingBucket>(results[4]),
+      currencyCode: _currencyProvider(),
     ));
   }
 }

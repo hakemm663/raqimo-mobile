@@ -337,7 +337,7 @@ class _ProposalSummary extends StatelessWidget {
           }
         }
         kv('Due date', a['dueDate'] as String?);
-        kv('VAT', a['vatRate'] == null ? null : '${a['vatRate']}%');
+        kv('Tax', a['vatRate'] == null ? null : '${a['vatRate']}%');
         kv('Discount', money(a['discountAmount']));
       case 'record_expense':
         kv('Description', a['description'] as String?);
