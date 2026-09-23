@@ -78,7 +78,7 @@ class ExpenseTile extends StatelessWidget {
   Future<void> _confirmDelete(BuildContext context) async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => AlertDialog.adaptive(
         title: const Text('Delete expense?'),
         content: Text('Remove "${expense.description}" permanently?'),
         actions: [
