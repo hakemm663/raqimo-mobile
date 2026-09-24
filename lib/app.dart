@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/business/business_context.dart';
@@ -31,6 +32,19 @@ class _RaqimoAppState extends State<RaqimoApp> {
   );
 
   @override
+  void initState() {
+    super.initState();
+    // Safety net: if the session already resolved before the BlocListener
+    // below mounted (so it never sees the change), lift the native splash
+    // after the first frame anyway. Idempotent with the listener.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (getIt<AuthCubit>().state is! AuthInitial) {
+        FlutterNativeSplash.remove();
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
@@ -41,6 +55,12 @@ class _RaqimoAppState extends State<RaqimoApp> {
       ],
       child: BlocListener<AuthCubit, AuthState>(
         listener: (context, authState) {
+          // Session resolved — tear down the native splash (held since
+          // main()). Safe to call more than once; the plugin no-ops after
+          // the first removal.
+          if (authState is! AuthInitial) {
+            FlutterNativeSplash.remove();
+          }
           final biz = context.read<BusinessContextCubit>();
           if (authState is Authenticated) {
             biz.load();

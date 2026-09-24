@@ -1,10 +1,18 @@
 plugins {
     id("com.android.application")
-    // START: FlutterFire Configuration
-    id("com.google.gms.google-services")
-    // END: FlutterFire Configuration
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// FlutterFire / google-services is applied ONLY when the Firebase config file
+// actually exists. `google-services.json` is gitignored (injected per build,
+// like the iOS GoogleService-Info.plist), and the plugin HARD-FAILS the whole
+// Android build when the file is absent — which is exactly why the app ran on
+// iOS but not Android. Applying it conditionally means Android builds with or
+// without Firebase; push notifications light up automatically once the file is
+// dropped into android/app/. (Firebase.initializeApp() is already try/caught.)
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }
 
 android {

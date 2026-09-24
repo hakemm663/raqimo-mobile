@@ -1,4 +1,7 @@
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../../core/config/google_auth_config.dart';
 import '../models/app_user_model.dart';
 
 abstract interface class AuthRemoteDataSource {
@@ -15,22 +18,27 @@ abstract interface class AuthRemoteDataSource {
 
   Future<void> signInWithGoogle();
 
+  /// Sends the password-recovery email. The project's recovery email
+  /// template embeds a numeric OTP (`{{ .Token }}`), so the user gets a
+  /// code to type — not just a magic link.
   Future<void> sendPasswordResetEmail(String email);
+
+  /// Verifies the recovery [token] for [email] and, in the recovery
+  /// session it establishes, sets [newPassword]. Single call so the
+  /// single-use OTP is consumed exactly once, at the moment the new
+  /// password is submitted.
+  Future<void> confirmPasswordReset({
+    required String email,
+    required String token,
+    required String newPassword,
+  });
 
   Future<void> signOut();
 }
 
-/// NOTE: the OAuth deep link (`redirectTo`) and the `businesses` insert
-/// below assume the schema in supabase/schema.sql and the URL scheme
-/// documented in README.md ("Google sign-in"). Verify method names
-/// against whatever supabase_flutter version `flutter pub get` actually
-/// resolves — this was written without pub.dev access to double check
-/// the exact current API surface.
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final SupabaseClient _client;
   const AuthRemoteDataSourceImpl(this._client);
-
-  static const String _googleRedirectUrl = 'io.supabase.raqimo://login-callback/';
 
   @override
   Stream<AppUserModel?> watchAuthState() {
@@ -83,15 +91,55 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<void> signInWithGoogle() async {
-    await _client.auth.signInWithOAuth(
-      OAuthProvider.google,
-      redirectTo: _googleRedirectUrl,
+    // Native account picker (no browser round-trip, so it never bounces to
+    // the web app), then exchange Google's ID token for a Supabase session.
+    // On iOS `clientId` is the iOS OAuth client; `serverClientId` is the
+    // web client whose audience Supabase trusts.
+    final GoogleSignIn googleSignIn = GoogleSignIn(
+      clientId: GoogleAuthConfig.iosClientId.isEmpty ? null : GoogleAuthConfig.iosClientId,
+      serverClientId:
+          GoogleAuthConfig.serverClientId.isEmpty ? null : GoogleAuthConfig.serverClientId,
+    );
+
+    final GoogleSignInAccount? account = await googleSignIn.signIn();
+    if (account == null) {
+      // User dismissed the picker — surface as a clean, expected cancel.
+      throw const AuthException('Google sign-in was cancelled.');
+    }
+
+    final GoogleSignInAuthentication auth = await account.authentication;
+    final String? idToken = auth.idToken;
+    if (idToken == null) {
+      throw const AuthException(
+        'Google sign-in failed: no ID token returned. '
+        'Check the serverClientId / OAuth client configuration.',
+      );
+    }
+
+    await _client.auth.signInWithIdToken(
+      provider: OAuthProvider.google,
+      idToken: idToken,
+      accessToken: auth.accessToken,
     );
   }
 
   @override
   Future<void> sendPasswordResetEmail(String email) {
     return _client.auth.resetPasswordForEmail(email);
+  }
+
+  @override
+  Future<void> confirmPasswordReset({
+    required String email,
+    required String token,
+    required String newPassword,
+  }) async {
+    await _client.auth.verifyOTP(
+      type: OtpType.recovery,
+      email: email,
+      token: token,
+    );
+    await _client.auth.updateUser(UserAttributes(password: newPassword));
   }
 
   @override

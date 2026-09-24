@@ -6,6 +6,8 @@ import '../../features/ai_chat/presentation/pages/ai_chat_page.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/auth/presentation/cubit/auth_state.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
+import '../../features/auth/presentation/pages/otp_verification_page.dart';
+import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/auth/presentation/pages/sign_in_page.dart';
 import '../../features/auth/presentation/pages/sign_up_page.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
@@ -13,12 +15,22 @@ import '../../features/invoices/presentation/pages/invoices_list_page.dart';
 import '../../features/more/presentation/pages/more_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/reports/presentation/pages/reports_page.dart';
-import '../../features/splash/presentation/pages/splash_page.dart';
+
 import 'go_router_refresh_stream.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 
-const List<String> _authRoutes = <String>['/sign-in', '/sign-up', '/forgot-password'];
+// All the pre-session screens. Kept together so a signed-out user can move
+// freely between them (including the password-recovery sub-flow) without the
+// redirect bouncing them to /sign-in, and so a freshly signed-in user is sent
+// on to /home from any of them.
+const List<String> _authRoutes = <String>[
+  '/sign-in',
+  '/sign-up',
+  '/forgot-password',
+  '/verify-otp',
+  '/reset-password',
+];
 
 /// Builds the app's route tree, gated on [authCubit]'s session state.
 ///
@@ -28,19 +40,23 @@ const List<String> _authRoutes = <String>['/sign-in', '/sign-up', '/forgot-passw
 ///   back to onboarding after it's been seen)
 /// - Signed in -> away from splash/onboarding/auth screens, into the
 ///   home shell
-GoRouter buildAppRouter({required AuthCubit authCubit, required bool onboardingSeen}) {
+GoRouter buildAppRouter(
+    {required AuthCubit authCubit, required bool onboardingSeen}) {
   return GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: '/splash',
+    initialLocation: '/sign-in',
     refreshListenable: GoRouterRefreshStream(authCubit.stream),
     redirect: (BuildContext context, GoRouterState state) {
       final AuthState authState = authCubit.state;
       final String location = state.matchedLocation;
       final bool onAuthRoute = _authRoutes.contains(location);
-      final bool onSplashOrOnboarding = location == '/splash' || location == '/onboarding';
 
+      // Session still resolving: don't move. The native splash
+      // (flutter_native_splash, preserved in main() and removed once auth
+      // resolves) is still covering the screen, so whatever route sits
+      // underneath is invisible and gets corrected the moment state lands.
       if (authState is AuthInitial) {
-        return location == '/splash' ? null : '/splash';
+        return null;
       }
 
       if (authState is Unauthenticated) {
@@ -50,36 +66,61 @@ GoRouter buildAppRouter({required AuthCubit authCubit, required bool onboardingS
       }
 
       // Authenticated.
-      if (onAuthRoute || onSplashOrOnboarding) return '/home';
+      if (onAuthRoute || location == '/onboarding') return '/home';
       return null;
     },
     routes: <RouteBase>[
-      GoRoute(path: '/splash', builder: (_, __) => const SplashPage()),
       GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingPage()),
       GoRoute(path: '/sign-in', builder: (_, __) => const SignInPage()),
       GoRoute(path: '/sign-up', builder: (_, __) => const SignUpPage()),
-      GoRoute(path: '/forgot-password', builder: (_, __) => const ForgotPasswordPage()),
+      GoRoute(
+          path: '/forgot-password',
+          builder: (_, __) => const ForgotPasswordPage()),
+      GoRoute(
+        path: '/verify-otp',
+        builder: (BuildContext context, GoRouterState state) {
+          final Object? email = state.extra;
+          // Reached only via push from forgot-password (carries the email).
+          // Guard against a direct/cold navigation with no argument.
+          if (email is! String) return const ForgotPasswordPage();
+          return OtpVerificationPage(email: email);
+        },
+      ),
+      GoRoute(
+        path: '/reset-password',
+        builder: (BuildContext context, GoRouterState state) {
+          final Object? args = state.extra;
+          if (args is! ResetPasswordArgs) return const ForgotPasswordPage();
+          return ResetPasswordPage(args: args);
+        },
+      ),
       GoRoute(
         path: '/ai-chat',
         parentNavigatorKey: rootNavigatorKey,
         builder: (_, __) => const AiChatPage(),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (BuildContext context, GoRouterState state, StatefulNavigationShell shell) {
+        builder: (BuildContext context, GoRouterState state,
+            StatefulNavigationShell shell) {
           return AppShell(navigationShell: shell);
         },
         branches: <StatefulShellBranch>[
           StatefulShellBranch(
-            routes: <RouteBase>[GoRoute(path: '/home', builder: (_, __) => const DashboardPage())],
-          ),
-          StatefulShellBranch(
             routes: <RouteBase>[
-              GoRoute(path: '/invoices', builder: (_, __) => const InvoicesListPage()),
+              GoRoute(path: '/home', builder: (_, __) => const DashboardPage())
             ],
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
-              GoRoute(path: '/reports', builder: (_, __) => const ReportsPage()),
+              GoRoute(
+                  path: '/invoices',
+                  builder: (_, __) => const InvoicesListPage()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                  path: '/reports', builder: (_, __) => const ReportsPage()),
             ],
           ),
           StatefulShellBranch(

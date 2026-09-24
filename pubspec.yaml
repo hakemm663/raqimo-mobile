@@ -1,5 +1,5 @@
 name: raqimo
-description: "Raqimo (احسبها) — your business accountant in your pocket."
+description: "Raqimo (رقيمو) — your business accountant in your pocket."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -49,6 +49,14 @@ dependencies:
   speech_to_text: ^7.4.0
   cupertino_icons: ^1.0.8
   flutter_contacts: ^2.3.1
+  flutter_native_splash: ^2.4.8
+  flutter_svg: ^2.3.0
+
+  # Native Google Sign-In (in-app account picker → Supabase signInWithIdToken).
+  # Pinned to 6.x: its `authentication` returns the idToken/accessToken pair
+  # that Supabase's signInWithIdToken expects directly — the exact pattern in
+  # Supabase's own docs. (7.x is a full API rewrite; not needed here.)
+  google_sign_in: ^6.2.1
 
   # Open external URLs (Paymob checkout, invoice links, WhatsApp) + share sheet
   url_launcher: ^6.3.0
@@ -65,3 +73,4 @@ flutter:
   assets:
     - assets/
     - assets/brand/
+    - assets/icons/

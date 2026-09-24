@@ -43,6 +43,20 @@ class AuthRepositoryImpl implements AuthRepository {
       _guardUnit(() => _remote.sendPasswordResetEmail(email));
 
   @override
+  Future<Either<Failure, Unit>> confirmPasswordReset({
+    required String email,
+    required String token,
+    required String newPassword,
+  }) =>
+      _guardUnit(
+        () => _remote.confirmPasswordReset(
+          email: email,
+          token: token,
+          newPassword: newPassword,
+        ),
+      );
+
+  @override
   Future<Either<Failure, Unit>> signOut() => _guardUnit(_remote.signOut);
 
   Future<Either<Failure, AppUser>> _guard(Future<AppUser> Function() action) async {

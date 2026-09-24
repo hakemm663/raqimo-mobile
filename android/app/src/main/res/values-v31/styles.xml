@@ -7,13 +7,17 @@
         <!-- Splash icon: the app icon centred on the splash background.
              Must fit within a 240 dp circle; system crops to a circle on
              devices that use circular icon shapes. -->
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
         <!-- Deep navy matching the icon background -->
-        <item name="android:windowSplashScreenBackground">#0B1426</item>
         <!-- How long the icon animates (ms) — 0 = static, no animation -->
         <item name="android:windowSplashScreenAnimationDuration">0</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowSplashScreenBackground">#050505</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/android12splash</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#050505</item>
     </style>
-
     <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
         <item name="android:windowBackground">?android:colorBackground</item>
     </style>

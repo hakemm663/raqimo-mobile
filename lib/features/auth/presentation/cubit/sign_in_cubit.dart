@@ -20,11 +20,9 @@ class SignInCubit extends Cubit<FormSubmissionState> {
     result.fold(
       (Failure f) => emit(
         FormFailure(
-          mapFailureToMessage(
-            f,
-            showAuthDebugMessage: true,
-            fallback: 'Incorrect email or password.',
-          ),
+          // Deliberately generic — never reveal whether the email exists.
+          // NetworkFailure still maps to its own "No internet" message.
+          mapFailureToMessage(f, fallback: 'Wrong email or password.'),
         ),
       ),
       (_) => emit(const FormSuccess()),

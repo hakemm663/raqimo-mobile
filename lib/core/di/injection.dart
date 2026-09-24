@@ -12,6 +12,7 @@ import '../../features/ai_chat/presentation/cubit/chat_cubit.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/confirm_password_reset.dart';
 import '../../features/auth/domain/usecases/send_password_reset_email.dart';
 import '../../features/auth/domain/usecases/sign_in_with_email.dart';
 import '../../features/auth/domain/usecases/sign_in_with_google.dart';
@@ -20,6 +21,7 @@ import '../../features/auth/domain/usecases/sign_up_with_email.dart';
 import '../../features/auth/domain/usecases/watch_auth_state.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/auth/presentation/cubit/forgot_password_cubit.dart';
+import '../../features/auth/presentation/cubit/reset_password_cubit.dart';
 import '../../features/auth/presentation/cubit/sign_in_cubit.dart';
 import '../../features/auth/presentation/cubit/sign_up_cubit.dart';
 import '../../features/customers/data/datasources/customer_remote_data_source.dart';
@@ -139,13 +141,15 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<SignUpWithEmail>(() => SignUpWithEmail(getIt()))
     ..registerLazySingleton<SignInWithGoogle>(() => SignInWithGoogle(getIt()))
     ..registerLazySingleton<SendPasswordResetEmail>(() => SendPasswordResetEmail(getIt()))
+    ..registerLazySingleton<ConfirmPasswordReset>(() => ConfirmPasswordReset(getIt()))
     ..registerLazySingleton<SignOut>(() => SignOut(getIt()))
     // Single instance — the router reads authCubit.state directly.
     ..registerLazySingleton<AuthCubit>(() => AuthCubit(getIt(), getIt()))
     // Factories — a fresh cubit per visit to each form page.
     ..registerFactory<SignInCubit>(() => SignInCubit(getIt(), getIt()))
     ..registerFactory<SignUpCubit>(() => SignUpCubit(getIt()))
-    ..registerFactory<ForgotPasswordCubit>(() => ForgotPasswordCubit(getIt()));
+    ..registerFactory<ForgotPasswordCubit>(() => ForgotPasswordCubit(getIt()))
+    ..registerFactory<ResetPasswordCubit>(() => ResetPasswordCubit(getIt()));
 
   // Dashboard feature
   getIt
