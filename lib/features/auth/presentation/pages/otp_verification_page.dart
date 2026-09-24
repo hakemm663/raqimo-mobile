@@ -52,6 +52,7 @@ class _OtpView extends StatefulWidget {
 class _OtpViewState extends State<_OtpView> {
   String _code = '';
   bool _hasError = false;
+  String? _errorMessage;
   int _shakeTrigger = 0;
   int _secondsLeft = kResendCooldownSeconds;
   Timer? _timer;
@@ -105,10 +106,11 @@ class _OtpViewState extends State<_OtpView> {
             if (state is FormSuccess) {
               context.push('/reset-password');
             } else if (state is FormFailure) {
-              // Wrong/expired code — stay, shake red, allow another try.
+              // Wrong/expired code — stay, shake red, show why, allow retry.
               context.read<AuthCubit>().inPasswordRecovery = false;
               setState(() {
                 _hasError = true;
+                _errorMessage = state.message;
                 _shakeTrigger++;
               });
             }
@@ -137,7 +139,10 @@ class _OtpViewState extends State<_OtpView> {
           context.pop();
         },
         children: <Widget>[
-          const _SuccessBanner(message: 'OTP code sent successfully.'),
+          if (_errorMessage != null)
+            AuthErrorBanner(message: _errorMessage!)
+          else
+            const _SuccessBanner(message: 'OTP code sent successfully.'),
           const SizedBox(height: 24),
           ShakeWidget(
             shakeTrigger: _shakeTrigger,
@@ -147,6 +152,7 @@ class _OtpViewState extends State<_OtpView> {
               onChanged: (String v) => setState(() {
                 _code = v;
                 _hasError = false; // clear the red state as the user edits
+                _errorMessage = null;
               }),
               onCompleted: (_) => FocusScope.of(context).unfocus(),
             ),

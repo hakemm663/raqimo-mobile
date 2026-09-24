@@ -1,5 +1,7 @@
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../../core/config/google_auth_config.dart';
 import '../models/app_user_model.dart';
 
 abstract interface class AuthRemoteDataSource {
@@ -36,11 +38,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final SupabaseClient _client;
   const AuthRemoteDataSourceImpl(this._client);
 
-  /// Deep link Supabase redirects back to after Google auth. Registered as a
-  /// URL scheme in ios/Runner/Info.plist and android AndroidManifest.xml, and
-  /// MUST be in Supabase Auth → URL Configuration → Redirect URLs, or Supabase
-  /// falls back to the Site URL (the website) instead of returning to the app.
-  static const String _googleRedirectUrl = 'com.raqimo.app://login-callback/';
 
   @override
   Stream<AppUserModel?> watchAuthState() {
@@ -93,14 +90,39 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<void> signInWithGoogle() async {
-    // Supabase OAuth (PKCE) — the exact flow the web app uses: open Google in
-    // a browser, then Supabase redirects to [_googleRedirectUrl], which the OS
-    // routes back into the app; supabase_flutter's deep-link handler completes
-    // the session. No native SDK, so no id_token nonce mismatch. The new
-    // session arrives via watchAuthState, not this call's return value.
-    await _client.auth.signInWithOAuth(
-      OAuthProvider.google,
-      redirectTo: _googleRedirectUrl,
+    // Native account picker → exchange Google's ID token for a Supabase
+    // session IN the app (no browser, so it never lands on the website).
+    // `clientId` is the iOS OAuth client; `serverClientId` is the web client
+    // whose audience Supabase trusts. iOS can't supply a nonce via this
+    // package, so the Supabase Google provider must have "Skip nonce checks"
+    // enabled. The new session then flows through watchAuthState.
+    final GoogleSignIn googleSignIn = GoogleSignIn(
+      clientId: GoogleAuthConfig.iosClientId,
+      serverClientId: GoogleAuthConfig.serverClientId,
+    );
+
+    // Start from a clean slate so the account chooser always shows.
+    await googleSignIn.signOut();
+
+    final GoogleSignInAccount? account = await googleSignIn.signIn();
+    if (account == null) {
+      // User dismissed the picker.
+      throw const AuthException('Google sign-in was cancelled.');
+    }
+
+    final GoogleSignInAuthentication auth = await account.authentication;
+    final String? idToken = auth.idToken;
+    if (idToken == null) {
+      throw const AuthException(
+        'Google sign-in failed: no ID token returned. '
+        'Check the OAuth client configuration.',
+      );
+    }
+
+    await _client.auth.signInWithIdToken(
+      provider: OAuthProvider.google,
+      idToken: idToken,
+      accessToken: auth.accessToken,
     );
   }
 

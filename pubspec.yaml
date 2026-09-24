@@ -52,6 +52,12 @@ dependencies:
   flutter_native_splash: ^2.4.8
   flutter_svg: ^2.3.0
 
+  # Native Google Sign-In (in-app account picker → Supabase signInWithIdToken).
+  # The session is created IN the app — no browser, so it never lands on the
+  # website. iOS can't supply a nonce via this package, so Supabase's Google
+  # provider must have "Skip nonce checks" enabled (see README / auth notes).
+  google_sign_in: ^6.2.1
+
   # Open external URLs (Paymob checkout, invoice links, WhatsApp) + share sheet
   url_launcher: ^6.3.0
   share_plus: ^10.0.0
