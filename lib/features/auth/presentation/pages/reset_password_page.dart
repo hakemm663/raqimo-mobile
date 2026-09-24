@@ -6,38 +6,29 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/utils/password_rules.dart';
 import '../../../../core/widgets/gradient_button.dart';
+import '../cubit/auth_cubit.dart';
 import '../cubit/reset_password_cubit.dart';
 import '../widgets/auth_shell.dart';
 import '../widgets/auth_text_field.dart';
 import '../widgets/password_rules_checklist.dart';
 
-/// Arguments carried from the OTP screen: the verified email and the code
-/// the user typed. The code is consumed (verified) here, at the moment the
-/// new password is submitted — see [ResetPasswordCubit].
-class ResetPasswordArgs {
-  final String email;
-  final String token;
-  const ResetPasswordArgs({required this.email, required this.token});
-}
-
+/// Final step of the forgot-password flow. Reached only after the OTP is
+/// verified, so a recovery session is active and the password is set on it —
+/// no token is needed here.
 class ResetPasswordPage extends StatelessWidget {
-  const ResetPasswordPage({required this.args, super.key});
-
-  final ResetPasswordArgs args;
+  const ResetPasswordPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ResetPasswordCubit>(
       create: (_) => getIt<ResetPasswordCubit>(),
-      child: _ResetPasswordView(args: args),
+      child: const _ResetPasswordView(),
     );
   }
 }
 
 class _ResetPasswordView extends StatefulWidget {
-  const _ResetPasswordView({required this.args});
-
-  final ResetPasswordArgs args;
+  const _ResetPasswordView();
 
   @override
   State<_ResetPasswordView> createState() => _ResetPasswordViewState();
@@ -61,11 +52,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
   void _submit() {
     FocusScope.of(context).unfocus();
     if (_formKey.currentState!.validate()) {
-      context.read<ResetPasswordCubit>().submit(
-            email: widget.args.email,
-            token: widget.args.token,
-            newPassword: _password.text,
-          );
+      context.read<ResetPasswordCubit>().submit(_password.text);
     }
   }
 
@@ -77,14 +64,19 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(SnackBar(content: Text(state.message)));
+        } else if (state is FormSuccess) {
+          // Recovery complete — drop the flag and enter the app.
+          context.read<AuthCubit>().inPasswordRecovery = false;
+          context.go('/home');
         }
-        // On success the recovery session signs the user in and the router
-        // redirects to /home automatically.
       },
       child: AuthShell(
         title: 'Set a new password',
         subtitle: 'Choose a strong password for your account.',
-        onBack: () => context.pop(),
+        onBack: () {
+          context.read<AuthCubit>().inPasswordRecovery = false;
+          context.pop();
+        },
         children: <Widget>[
           Form(
             key: _formKey,

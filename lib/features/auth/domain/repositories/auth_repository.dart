@@ -33,13 +33,15 @@ abstract interface class AuthRepository {
   /// Sends a password-recovery email containing a numeric OTP.
   Future<Either<Failure, Unit>> sendPasswordResetEmail(String email);
 
-  /// Verifies the recovery [token] and sets [newPassword] in one step.
-  /// On success the user is signed in via the recovery session.
-  Future<Either<Failure, Unit>> confirmPasswordReset({
+  /// Verifies the emailed recovery [token]; establishes a recovery session
+  /// on success, or returns a failure for a wrong/expired code.
+  Future<Either<Failure, Unit>> verifyPasswordResetOtp({
     required String email,
     required String token,
-    required String newPassword,
   });
+
+  /// Sets [newPassword] on the active (recovery) session.
+  Future<Either<Failure, Unit>> updatePassword(String newPassword);
 
   Future<Either<Failure, Unit>> signOut();
 }

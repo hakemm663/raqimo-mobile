@@ -2,37 +2,26 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/error/error_messages.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/presentation/form_submission_state.dart';
-import '../../domain/usecases/confirm_password_reset.dart';
+import '../../domain/usecases/update_password.dart';
 
-/// Final step of the forgot-password flow: verify the emailed OTP and set
-/// the new password in one call (the single-use code is consumed exactly
-/// once here). On success the recovery session signs the user in and the
-/// router redirects to /home.
+/// Final step of the forgot-password flow: set the new password on the
+/// recovery session established by OTP verification. On success the user is
+/// signed in and the router redirects to /home.
 class ResetPasswordCubit extends Cubit<FormSubmissionState> {
-  final ConfirmPasswordReset _confirmPasswordReset;
+  final UpdatePassword _updatePassword;
 
-  ResetPasswordCubit(this._confirmPasswordReset) : super(const FormIdle());
+  ResetPasswordCubit(this._updatePassword) : super(const FormIdle());
 
-  Future<void> submit({
-    required String email,
-    required String token,
-    required String newPassword,
-  }) async {
+  Future<void> submit(String newPassword) async {
     emit(const FormSubmitting());
-    final result = await _confirmPasswordReset(
-      ConfirmPasswordResetParams(
-        email: email,
-        token: token,
-        newPassword: newPassword,
-      ),
-    );
+    final result = await _updatePassword(newPassword);
     result.fold(
       (Failure f) => emit(
         FormFailure(
           mapFailureToMessage(
             f,
             showAuthDebugMessage: true,
-            fallback: 'That code is invalid or expired. Request a new one.',
+            fallback: 'Could not update your password. Try again.',
           ),
         ),
       ),

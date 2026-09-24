@@ -9,6 +9,7 @@ import '../../../../core/widgets/gradient_button.dart';
 import '../cubit/sign_up_cubit.dart';
 import '../widgets/auth_shell.dart';
 import '../widgets/auth_text_field.dart';
+import '../widgets/google_sign_in_button.dart';
 import '../widgets/password_rules_checklist.dart';
 
 class SignUpPage extends StatelessWidget {
@@ -155,6 +156,17 @@ class _SignUpViewState extends State<_SignUpView> {
                 label: 'Create account',
                 loading: state is FormSubmitting,
                 onPressed: _submit,
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          const AuthOrDivider(),
+          const SizedBox(height: 16),
+          BlocBuilder<SignUpCubit, FormSubmissionState>(
+            builder: (BuildContext context, FormSubmissionState state) {
+              return GoogleSignInButton(
+                loading: state is FormSubmitting,
+                onPressed: () => context.read<SignUpCubit>().submitWithGoogle(),
               );
             },
           ),

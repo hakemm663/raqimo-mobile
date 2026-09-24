@@ -9,10 +9,12 @@ import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/gradient_button.dart';
+import '../../../../core/widgets/shake_widget.dart';
+import '../cubit/auth_cubit.dart';
 import '../cubit/forgot_password_cubit.dart';
+import '../cubit/otp_verification_cubit.dart';
 import '../widgets/auth_shell.dart';
 import '../widgets/otp_input_field.dart';
-import 'reset_password_page.dart';
 
 /// Length of the recovery OTP (Supabase Auth is configured for 8 digits).
 const int kOtpLength = 8;
@@ -27,9 +29,12 @@ class OtpVerificationPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<ForgotPasswordCubit>(
-      // A fresh cubit purely to drive "resend" from this screen.
-      create: (_) => getIt<ForgotPasswordCubit>(),
+    return MultiBlocProvider(
+      providers: <BlocProvider<dynamic>>[
+        BlocProvider<OtpVerificationCubit>(create: (_) => getIt<OtpVerificationCubit>()),
+        // A separate cubit purely to drive "resend" from this screen.
+        BlocProvider<ForgotPasswordCubit>(create: (_) => getIt<ForgotPasswordCubit>()),
+      ],
       child: _OtpView(email: email),
     );
   }
@@ -46,6 +51,8 @@ class _OtpView extends StatefulWidget {
 
 class _OtpViewState extends State<_OtpView> {
   String _code = '';
+  bool _hasError = false;
+  int _shakeTrigger = 0;
   int _secondsLeft = kResendCooldownSeconds;
   Timer? _timer;
 
@@ -78,12 +85,12 @@ class _OtpViewState extends State<_OtpView> {
     context.read<ForgotPasswordCubit>().submit(widget.email);
   }
 
-  void _continue() {
+  void _verify() {
     FocusScope.of(context).unfocus();
-    context.push(
-      '/reset-password',
-      extra: ResetPasswordArgs(email: widget.email, token: _code),
-    );
+    // Mark recovery in progress BEFORE verifying: a successful verifyOTP
+    // establishes a session, and the router must not bounce us to /home.
+    context.read<AuthCubit>().inPasswordRecovery = true;
+    context.read<OtpVerificationCubit>().verify(email: widget.email, token: _code);
   }
 
   @override
@@ -91,43 +98,73 @@ class _OtpViewState extends State<_OtpView> {
     final bool canResend = _secondsLeft == 0;
     final bool codeComplete = _code.length == kOtpLength;
 
-    return BlocListener<ForgotPasswordCubit, FormSubmissionState>(
-      listener: (BuildContext context, FormSubmissionState state) {
-        if (state is FormSuccess) {
-          _startCooldown(); // a new code was sent
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(const SnackBar(content: Text('A new code is on its way.')));
-        } else if (state is FormFailure) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(state.message)));
-        }
-      },
+    return MultiBlocListener(
+      listeners: <BlocListener<dynamic, dynamic>>[
+        BlocListener<OtpVerificationCubit, FormSubmissionState>(
+          listener: (BuildContext context, FormSubmissionState state) {
+            if (state is FormSuccess) {
+              context.push('/reset-password');
+            } else if (state is FormFailure) {
+              // Wrong/expired code — stay, shake red, allow another try.
+              context.read<AuthCubit>().inPasswordRecovery = false;
+              setState(() {
+                _hasError = true;
+                _shakeTrigger++;
+              });
+            }
+          },
+        ),
+        BlocListener<ForgotPasswordCubit, FormSubmissionState>(
+          listener: (BuildContext context, FormSubmissionState state) {
+            if (state is FormSuccess) {
+              _startCooldown();
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(const SnackBar(content: Text('A new code is on its way.')));
+            } else if (state is FormFailure) {
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(SnackBar(content: Text(state.message)));
+            }
+          },
+        ),
+      ],
       child: AuthShell(
         title: 'Enter the code',
         subtitle: 'We sent an $kOtpLength-digit code to ${widget.email}.',
-        onBack: () => context.pop(),
+        onBack: () {
+          context.read<AuthCubit>().inPasswordRecovery = false;
+          context.pop();
+        },
         children: <Widget>[
           const _SuccessBanner(message: 'OTP code sent successfully.'),
           const SizedBox(height: 24),
-          OtpInputField(
-            length: kOtpLength,
-            onChanged: (String v) => setState(() => _code = v),
-            onCompleted: (_) => FocusScope.of(context).unfocus(),
+          ShakeWidget(
+            shakeTrigger: _shakeTrigger,
+            child: OtpInputField(
+              length: kOtpLength,
+              hasError: _hasError,
+              onChanged: (String v) => setState(() {
+                _code = v;
+                _hasError = false; // clear the red state as the user edits
+              }),
+              onCompleted: (_) => FocusScope.of(context).unfocus(),
+            ),
           ),
           const SizedBox(height: 28),
-          GradientButton(
-            label: 'Continue',
-            onPressed: codeComplete ? _continue : null,
+          BlocBuilder<OtpVerificationCubit, FormSubmissionState>(
+            builder: (BuildContext context, FormSubmissionState state) {
+              return GradientButton(
+                label: 'Continue',
+                loading: state is FormSubmitting,
+                onPressed: codeComplete ? _verify : null,
+              );
+            },
           ),
           const SizedBox(height: 16),
           Center(
             child: canResend
-                ? TextButton(
-                    onPressed: _resend,
-                    child: const Text('Resend code'),
-                  )
+                ? TextButton(onPressed: _resend, child: const Text('Resend code'))
                 : Text(
                     'Resend code in ${_secondsLeft}s',
                     style: AppTextStyles.body.copyWith(color: Theme.of(context).hintColor),

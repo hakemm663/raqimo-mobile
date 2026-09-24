@@ -16,6 +16,14 @@ class AuthCubit extends Cubit<AuthState> {
   final SignOut _signOut;
   late final StreamSubscription<AppUser?> _subscription;
 
+  /// True while the user is inside the forgot-password flow. Verifying the
+  /// recovery OTP establishes a real (recovery) session, which would
+  /// otherwise make the router redirect to /home before the new password is
+  /// set. The router honours this flag to keep the user on the OTP / reset
+  /// screens until they finish (or leave). Read live by the router redirect;
+  /// not part of [state], so toggling it never emits.
+  bool inPasswordRecovery = false;
+
   AuthCubit(WatchAuthState watchAuthState, this._signOut) : super(const AuthInitial()) {
     _subscription = watchAuthState().listen((AppUser? user) {
       emit(user == null ? const Unauthenticated() : Authenticated(user));

@@ -65,7 +65,13 @@ GoRouter buildAppRouter(
         return onboardingSeen ? '/sign-in' : '/onboarding';
       }
 
-      // Authenticated.
+      // Authenticated. During password recovery, verifying the OTP creates a
+      // real session — keep the user on the OTP/reset screens until they set
+      // the new password (or leave), instead of bouncing to /home.
+      if (authCubit.inPasswordRecovery &&
+          (location == '/verify-otp' || location == '/reset-password')) {
+        return null;
+      }
       if (onAuthRoute || location == '/onboarding') return '/home';
       return null;
     },
@@ -88,11 +94,8 @@ GoRouter buildAppRouter(
       ),
       GoRoute(
         path: '/reset-password',
-        builder: (BuildContext context, GoRouterState state) {
-          final Object? args = state.extra;
-          if (args is! ResetPasswordArgs) return const ForgotPasswordPage();
-          return ResetPasswordPage(args: args);
-        },
+        // Reached only after the OTP is verified (recovery session active).
+        builder: (_, __) => const ResetPasswordPage(),
       ),
       GoRoute(
         path: '/ai-chat',
