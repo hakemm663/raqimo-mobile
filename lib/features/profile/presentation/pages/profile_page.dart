@@ -135,7 +135,14 @@ class ProfilePage extends StatelessWidget {
       ),
     );
     if (ok == true && context.mounted) {
-      await context.read<AuthCubit>().signOut();
+      // This page was pushed imperatively (Navigator.push), so it sits on top
+      // of the shell and would linger over the login screen after the router
+      // redirects. Pop it first (capturing the cubit before the context goes
+      // away), then sign out — AuthCubit -> Unauthenticated -> router sends us
+      // to /sign-in and clears the session.
+      final AuthCubit authCubit = context.read<AuthCubit>();
+      Navigator.of(context).pop();
+      await authCubit.signOut();
     }
   }
 }

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/settings/local_settings_store.dart';
 import '../../../../core/widgets/gradient_button.dart';
 import '../../../../core/widgets/shake_widget.dart';
 import '../cubit/sign_in_cubit.dart';
@@ -40,6 +41,7 @@ class _SignInViewState extends State<_SignInView> {
   String? _errorMessage;
   int _shakeTrigger = 0;
   bool _obscure = true;
+  bool _rememberMe = getIt<LocalSettingsStore>().rememberMe;
 
   @override
   void dispose() {
@@ -55,11 +57,17 @@ class _SignInViewState extends State<_SignInView> {
   void _submit() {
     FocusScope.of(context).unfocus();
     if (_formKey.currentState!.validate()) {
+      getIt<LocalSettingsStore>().setRememberMe(_rememberMe);
       context.read<SignInCubit>().submit(
             email: _email.text.trim(),
             password: _password.text,
           );
     }
+  }
+
+  void _google() {
+    getIt<LocalSettingsStore>().setRememberMe(_rememberMe);
+    context.read<SignInCubit>().submitWithGoogle();
   }
 
   @override
@@ -121,12 +129,36 @@ class _SignInViewState extends State<_SignInView> {
               ),
             ),
           ),
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton(
-              onPressed: () => context.push('/forgot-password'),
-              child: const Text('Forgot password?'),
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              InkWell(
+                onTap: () => setState(() => _rememberMe = !_rememberMe),
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      SizedBox(
+                        height: 24,
+                        width: 24,
+                        child: Checkbox(
+                          value: _rememberMe,
+                          onChanged: (bool? v) => setState(() => _rememberMe = v ?? false),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      const Text('Remember me'),
+                    ],
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: () => context.push('/forgot-password'),
+                child: const Text('Forgot password?'),
+              ),
+            ],
           ),
           const SizedBox(height: 8),
           BlocBuilder<SignInCubit, FormSubmissionState>(
@@ -145,7 +177,7 @@ class _SignInViewState extends State<_SignInView> {
             builder: (BuildContext context, FormSubmissionState state) {
               return GoogleSignInButton(
                 loading: state is FormSubmitting,
-                onPressed: () => context.read<SignInCubit>().submitWithGoogle(),
+                onPressed: _google,
               );
             },
           ),

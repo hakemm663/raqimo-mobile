@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'core/config/supabase_config.dart';
 import 'core/di/injection.dart';
+import 'core/settings/local_settings_store.dart';
 
 Future<void> main() async {
   final WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -45,6 +46,14 @@ Future<void> main() async {
 
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   configureDependencies(prefs);
+
+  // "Remember me" off → drop any session Supabase restored on this cold start,
+  // so the user must sign in again. (main() runs only on a fresh process
+  // launch, not on resume, so a same-run session is preserved.)
+  if (!getIt<LocalSettingsStore>().rememberMe &&
+      Supabase.instance.client.auth.currentSession != null) {
+    await Supabase.instance.client.auth.signOut();
+  }
 
   runApp(const RaqimoApp());
 }
