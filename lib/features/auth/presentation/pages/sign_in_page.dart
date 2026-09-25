@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/settings/local_settings_store.dart';
 import '../../../../core/widgets/gradient_button.dart';
+import '../../../../core/widgets/shake_widget.dart';
 import '../cubit/sign_in_cubit.dart';
 import '../widgets/auth_shell.dart';
 import '../widgets/auth_text_field.dart';
@@ -34,6 +36,13 @@ class _SignInViewState extends State<_SignInView> {
   final TextEditingController _email = TextEditingController();
   final TextEditingController _password = TextEditingController();
 
+  // Server-side failure UI: red fields + a shake + a banner. Cleared as soon
+  // as the user edits either field.
+  String? _errorMessage;
+  int _shakeTrigger = 0;
+  bool _obscure = true;
+  bool _rememberMe = getIt<LocalSettingsStore>().rememberMe;
+
   @override
   void dispose() {
     _email.dispose();
@@ -41,8 +50,14 @@ class _SignInViewState extends State<_SignInView> {
     super.dispose();
   }
 
+  void _clearError() {
+    if (_errorMessage != null) setState(() => _errorMessage = null);
+  }
+
   void _submit() {
+    FocusScope.of(context).unfocus();
     if (_formKey.currentState!.validate()) {
+      getIt<LocalSettingsStore>().setRememberMe(_rememberMe);
       context.read<SignInCubit>().submit(
             email: _email.text.trim(),
             password: _password.text,
@@ -50,14 +65,21 @@ class _SignInViewState extends State<_SignInView> {
     }
   }
 
+  void _google() {
+    getIt<LocalSettingsStore>().setRememberMe(_rememberMe);
+    context.read<SignInCubit>().submitWithGoogle();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final bool hasError = _errorMessage != null;
     return BlocListener<SignInCubit, FormSubmissionState>(
       listener: (BuildContext context, FormSubmissionState state) {
         if (state is FormFailure) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(state.message)));
+          setState(() {
+            _errorMessage = state.message;
+            _shakeTrigger++; // triggers the shake
+          });
         }
         // On success AuthCubit picks up the new session and the router
         // redirects to /home automatically.
@@ -65,39 +87,78 @@ class _SignInViewState extends State<_SignInView> {
       child: AuthShell(
         title: 'Welcome back',
         subtitle: 'Sign in to keep track of your business.',
+        errorBanner: hasError ? AuthErrorBanner(message: _errorMessage!) : null,
         children: <Widget>[
           Form(
             key: _formKey,
-            child: Column(
-              children: <Widget>[
-                AuthTextField(
-                  controller: _email,
-                  label: 'Email',
-                  prefixIcon: Icons.mail_outline,
-                  keyboardType: TextInputType.emailAddress,
-                  autofillHints: const <String>[AutofillHints.email],
-                  validator: (String? v) =>
-                      (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
-                ),
-                const SizedBox(height: 16),
-                AuthTextField(
-                  controller: _password,
-                  label: 'Password',
-                  prefixIcon: Icons.lock_outline,
-                  obscureText: true,
-                  autofillHints: const <String>[AutofillHints.password],
-                  validator: (String? v) =>
-                      (v == null || v.length < 6) ? 'At least 6 characters' : null,
-                ),
-              ],
+            child: ShakeWidget(
+              shakeTrigger: _shakeTrigger,
+              child: Column(
+                children: <Widget>[
+                  AuthTextField(
+                    controller: _email,
+                    label: 'Email',
+                    prefixIcon: Icons.mail_outline,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    autofillHints: const <String>[AutofillHints.email],
+                    hasError: hasError,
+                    onChanged: (_) => _clearError(),
+                    validator: (String? v) =>
+                        (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
+                  ),
+                  const SizedBox(height: 16),
+                  AuthTextField(
+                    controller: _password,
+                    label: 'Password',
+                    prefixIcon: Icons.lock_outline,
+                    obscureText: _obscure,
+                    textInputAction: TextInputAction.done,
+                    autofillHints: const <String>[AutofillHints.password],
+                    hasError: hasError,
+                    onChanged: (_) => _clearError(),
+                    suffix: IconButton(
+                      icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                      onPressed: () => setState(() => _obscure = !_obscure),
+                      tooltip: _obscure ? 'Show password' : 'Hide password',
+                    ),
+                    validator: (String? v) =>
+                        (v == null || v.length < 6) ? 'At least 6 characters' : null,
+                  ),
+                ],
+              ),
             ),
           ),
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton(
-              onPressed: () => context.push('/forgot-password'),
-              child: const Text('Forgot password?'),
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              InkWell(
+                onTap: () => setState(() => _rememberMe = !_rememberMe),
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      SizedBox(
+                        height: 24,
+                        width: 24,
+                        child: Checkbox(
+                          value: _rememberMe,
+                          onChanged: (bool? v) => setState(() => _rememberMe = v ?? false),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      const Text('Remember me'),
+                    ],
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: () => context.push('/forgot-password'),
+                child: const Text('Forgot password?'),
+              ),
+            ],
           ),
           const SizedBox(height: 8),
           BlocBuilder<SignInCubit, FormSubmissionState>(
@@ -112,8 +173,13 @@ class _SignInViewState extends State<_SignInView> {
           const SizedBox(height: 16),
           const AuthOrDivider(),
           const SizedBox(height: 16),
-          GoogleSignInButton(
-            onPressed: () => context.read<SignInCubit>().submitWithGoogle(),
+          BlocBuilder<SignInCubit, FormSubmissionState>(
+            builder: (BuildContext context, FormSubmissionState state) {
+              return GoogleSignInButton(
+                loading: state is FormSubmitting,
+                onPressed: _google,
+              );
+            },
           ),
           const SizedBox(height: 20),
           Row(

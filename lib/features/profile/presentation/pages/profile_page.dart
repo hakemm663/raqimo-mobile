@@ -135,6 +135,9 @@ class ProfilePage extends StatelessWidget {
       ),
     );
     if (ok == true && context.mounted) {
+      // Profile is a go_router route (/profile), so signing out flips auth
+      // state and the router redirect replaces the whole stack with /sign-in —
+      // no manual Navigator.pop (which previously double-navigated and crashed).
       await context.read<AuthCubit>().signOut();
     }
   }

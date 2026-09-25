@@ -39,6 +39,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
   }
 
   void _submit() {
+    FocusScope.of(context).unfocus();
     if (_formKey.currentState!.validate()) {
       context.read<ForgotPasswordCubit>().submit(_email.text.trim());
     }
@@ -52,39 +53,15 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(SnackBar(content: Text(state.message)));
+        } else if (state is FormSuccess) {
+          // Code sent — move to the OTP entry screen, carrying the email.
+          context.push('/verify-otp', extra: _email.text.trim());
         }
       },
       builder: (BuildContext context, FormSubmissionState state) {
-        if (state is FormSuccess) {
-          return AuthShell(
-            title: 'Check your inbox',
-            subtitle: 'We just sent you a reset link.',
-            onBack: () => context.pop(),
-            children: <Widget>[
-              const SizedBox(height: 8),
-              Center(
-                child: Column(
-                  children: <Widget>[
-                    Icon(
-                      Icons.mark_email_read_outlined,
-                      size: 48,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Follow the link in your email to set a new password.',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          );
-        }
         return AuthShell(
           title: 'Reset password',
-          subtitle: "Enter your email and we'll send you a reset link.",
+          subtitle: "Enter your email and we'll send you a code.",
           onBack: () => context.pop(),
           children: <Widget>[
             Form(
@@ -94,6 +71,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
                 label: 'Email',
                 prefixIcon: Icons.mail_outline,
                 keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.done,
                 autofillHints: const <String>[AutofillHints.email],
                 validator: (String? v) =>
                     (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
@@ -101,7 +79,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
             ),
             const SizedBox(height: 20),
             GradientButton(
-              label: 'Send reset link',
+              label: 'Send OTP Code',
               loading: state is FormSubmitting,
               onPressed: _submit,
             ),

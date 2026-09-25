@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/raqimo_brand_mark.dart';
 
-/// Shared branded shell for the auth screens (sign-in / sign-up / forgot).
+/// Shared branded shell for the auth screens (sign-in / sign-up / forgot /
+/// otp / reset).
 ///
-/// Renders an ambient brand-glow header with the Raqimo lockup and tagline
-/// over the app's dark ground, then the screen's title, subtitle and content.
-/// Presentation only — hosts whatever form the caller passes in.
+/// Edge-to-edge by design: the ambient brand glow is drawn all the way to the
+/// physical top edge — behind the status bar / notch — with a transparent
+/// status bar, so there is no hard color seam under the notch (point 9). The
+/// interactive content is inset below the notch via the status-bar height, not
+/// by clipping the background with a SafeArea band.
 class AuthShell extends StatelessWidget {
   const AuthShell({
     required this.title,
     required this.subtitle,
     required this.children,
     this.onBack,
+    this.errorBanner,
     super.key,
   });
 
@@ -25,26 +30,43 @@ class AuthShell extends StatelessWidget {
   /// When set, a back button is shown over the header.
   final VoidCallback? onBack;
 
+  /// Optional banner rendered between the subtitle and the content — used for
+  /// server-side errors (e.g. "wrong email or password").
+  final Widget? errorBanner;
+
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Stack(
+    final bool isDark = theme.brightness == Brightness.dark;
+    final double topInset = MediaQuery.paddingOf(context).top;
+    final double bottomInset = MediaQuery.paddingOf(context).bottom;
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      ),
+      child: Scaffold(
+        // No top SafeArea band here — the header paints behind the status bar.
+        body: Stack(
           children: <Widget>[
             ListView(
-              padding: EdgeInsets.zero,
+              padding: EdgeInsets.only(bottom: 32 + bottomInset),
               children: <Widget>[
-                const _BrandHeader(),
+                _BrandHeader(topInset: topInset),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(title, style: theme.textTheme.displayLarge),
                       const SizedBox(height: 6),
                       Text(subtitle, style: theme.textTheme.bodyMedium),
+                      if (errorBanner != null) ...<Widget>[
+                        const SizedBox(height: 20),
+                        errorBanner!,
+                      ],
                       const SizedBox(height: 28),
                       ...children,
                     ],
@@ -54,7 +76,7 @@ class AuthShell extends StatelessWidget {
             ),
             if (onBack != null)
               PositionedDirectional(
-                top: 4,
+                top: topInset + 4,
                 start: 4,
                 child: IconButton(
                   icon: const Icon(Icons.arrow_back),
@@ -85,15 +107,51 @@ class AuthOrDivider extends StatelessWidget {
   }
 }
 
+/// Inline red error banner used at the top of a form on a failed submit.
+class AuthErrorBanner extends StatelessWidget {
+  const AuthErrorBanner({required this.message, super.key});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: AppColors.negative.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.negative.withValues(alpha: 0.5)),
+      ),
+      child: Row(
+        children: <Widget>[
+          const Icon(Icons.error_outline, color: AppColors.negative, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: AppTextStyles.body.copyWith(color: AppColors.negative),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _BrandHeader extends StatelessWidget {
-  const _BrandHeader();
+  const _BrandHeader({required this.topInset});
+
+  final double topInset;
 
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.only(top: 56, bottom: 40),
+      // Padding starts from the physical top edge; the notch inset is added
+      // to the top so the lockup clears the status bar / camera cutout.
+      padding: EdgeInsets.only(top: topInset + 32, bottom: 40),
       decoration: BoxDecoration(
         gradient: RadialGradient(
           center: Alignment.topCenter,

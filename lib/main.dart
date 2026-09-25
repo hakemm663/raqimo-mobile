@@ -1,19 +1,27 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'core/config/supabase_config.dart';
 import 'core/di/injection.dart';
+import 'core/settings/local_settings_store.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  final WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+
+  // Hold the native splash on screen until the initial session is resolved
+  // (removed from app.dart once AuthCubit leaves AuthInitial) — no Dart
+  // splash screen needed. See flutter_native_splash.yaml.
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   // Auth config is injected at build time — never hardcoded (see
   // SupabaseConfig / README "Setup"). Without it, show a clear message
   // instead of crashing on a bad initialize().
   if (!SupabaseConfig.isConfigured) {
+    FlutterNativeSplash.remove();
     runApp(const _MissingSupabaseConfigApp());
     return;
   }
@@ -38,6 +46,14 @@ Future<void> main() async {
 
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   configureDependencies(prefs);
+
+  // "Remember me" off → drop any session Supabase restored on this cold start,
+  // so the user must sign in again. (main() runs only on a fresh process
+  // launch, not on resume, so a same-run session is preserved.)
+  if (!getIt<LocalSettingsStore>().rememberMe &&
+      Supabase.instance.client.auth.currentSession != null) {
+    await Supabase.instance.client.auth.signOut();
+  }
 
   runApp(const RaqimoApp());
 }

@@ -25,11 +25,23 @@ abstract interface class AuthRepository {
     required String businessName,
   });
 
-  /// Starts the OAuth browser flow; on success the new session arrives
+  /// Runs the native Google account picker and exchanges the resulting
+  /// ID token for a Supabase session; on success the new session arrives
   /// via [watchAuthState], not this call's return value.
   Future<Either<Failure, Unit>> signInWithGoogle();
 
+  /// Sends a password-recovery email containing a numeric OTP.
   Future<Either<Failure, Unit>> sendPasswordResetEmail(String email);
+
+  /// Verifies the emailed recovery [token]; establishes a recovery session
+  /// on success, or returns a failure for a wrong/expired code.
+  Future<Either<Failure, Unit>> verifyPasswordResetOtp({
+    required String email,
+    required String token,
+  });
+
+  /// Sets [newPassword] on the active (recovery) session.
+  Future<Either<Failure, Unit>> updatePassword(String newPassword);
 
   Future<Either<Failure, Unit>> signOut();
 }

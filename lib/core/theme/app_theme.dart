@@ -28,6 +28,9 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colorScheme,
+      // Global default so any text not using a named style still renders in the
+      // brand font (bundled), never Roboto/SF.
+      fontFamily: AppTextStyles.fontFamily,
       scaffoldBackgroundColor:
           isDark ? AppColors.darkBackground : AppColors.lightBackground,
       textTheme: TextTheme(

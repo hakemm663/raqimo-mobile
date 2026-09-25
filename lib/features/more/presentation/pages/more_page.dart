@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../billing/presentation/pages/subscription_page.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
 import '../../../expenses/presentation/pages/expenses_page.dart';
-import '../../../profile/presentation/pages/profile_page.dart';
 
 /// The "More" hub — a launcher for the destinations that don't warrant a
 /// permanent bottom-nav slot: Expenses, Customers, Products, Team, Billing,
@@ -87,7 +87,9 @@ class MorePage extends StatelessWidget {
                   color: AppColors.brand,
                   label: 'Profile & settings',
                   subtitle: 'Account, theme & language',
-                  onTap: () => _push(context, const ProfilePage()),
+                  // go_router route (not imperative push) so sign-out's redirect
+                  // can replace the stack cleanly — see ProfilePage._confirmSignOut.
+                  onTap: () => context.push('/profile'),
                 ),
               ],
             ),

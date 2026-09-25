@@ -12,6 +12,7 @@ class LocalSettingsStore {
   static const String _themeModeKey = 'settings.themeMode'; // 'light'|'dark'|'system'
   static const String _localeKey = 'settings.locale'; // 'en'|'ar'
   static const String _onboardingSeenKey = 'settings.onboardingSeen';
+  static const String _rememberMeKey = 'settings.rememberMe';
 
   String? get themeMode => _prefs.getString(_themeModeKey);
   Future<void> setThemeMode(String value) => _prefs.setString(_themeModeKey, value);
@@ -21,4 +22,10 @@ class LocalSettingsStore {
 
   bool get onboardingSeen => _prefs.getBool(_onboardingSeenKey) ?? false;
   Future<void> setOnboardingSeen(bool value) => _prefs.setBool(_onboardingSeenKey, value);
+
+  /// "Remember me" — when false, the persisted Supabase session is cleared on
+  /// the next cold start so the user must sign in again. Defaults to true
+  /// (stay signed in), matching standard mobile behaviour.
+  bool get rememberMe => _prefs.getBool(_rememberMeKey) ?? true;
+  Future<void> setRememberMe(bool value) => _prefs.setBool(_rememberMeKey, value);
 }
