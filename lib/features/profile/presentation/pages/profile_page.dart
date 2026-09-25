@@ -135,14 +135,10 @@ class ProfilePage extends StatelessWidget {
       ),
     );
     if (ok == true && context.mounted) {
-      // This page was pushed imperatively (Navigator.push), so it sits on top
-      // of the shell and would linger over the login screen after the router
-      // redirects. Pop it first (capturing the cubit before the context goes
-      // away), then sign out — AuthCubit -> Unauthenticated -> router sends us
-      // to /sign-in and clears the session.
-      final AuthCubit authCubit = context.read<AuthCubit>();
-      Navigator.of(context).pop();
-      await authCubit.signOut();
+      // Profile is a go_router route (/profile), so signing out flips auth
+      // state and the router redirect replaces the whole stack with /sign-in —
+      // no manual Navigator.pop (which previously double-navigated and crashed).
+      await context.read<AuthCubit>().signOut();
     }
   }
 }

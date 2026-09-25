@@ -14,6 +14,7 @@ import '../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../features/invoices/presentation/pages/invoices_list_page.dart';
 import '../../features/more/presentation/pages/more_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
+import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/reports/presentation/pages/reports_page.dart';
 
 import 'go_router_refresh_stream.dart';
@@ -101,6 +102,11 @@ GoRouter buildAppRouter(
         path: '/ai-chat',
         parentNavigatorKey: rootNavigatorKey,
         builder: (_, __) => const AiChatPage(),
+      ),
+      GoRoute(
+        path: '/profile',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (_, __) => const ProfilePage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (BuildContext context, GoRouterState state,
