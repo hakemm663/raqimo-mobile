@@ -3,7 +3,7 @@ import '../../../../core/api/api_response.dart';
 import '../models/expense_model.dart';
 
 abstract interface class ExpenseRemoteDataSource {
-  Future<List<ExpenseModel>> getExpenses({String? category});
+  Future<List<ExpenseModel>> getExpenses({String? category, int? limit});
   Future<ExpenseModel> createExpense({
     required String description,
     required double amount,
@@ -31,10 +31,10 @@ class ExpenseRemoteDataSourceImpl implements ExpenseRemoteDataSource {
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   @override
-  Future<List<ExpenseModel>> getExpenses({String? category}) async {
+  Future<List<ExpenseModel>> getExpenses({String? category, int? limit}) async {
     final dynamic data = await _client.get(
       '/expenses',
-      query: {'category': category},
+      query: {'category': category, if (limit != null) 'limit': '$limit'},
     );
     final List<dynamic> list =
         data is List ? data : (data['data'] as List<dynamic>? ?? []);

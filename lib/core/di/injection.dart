@@ -36,11 +36,16 @@ import '../../features/customers/domain/usecases/get_customers.dart';
 import '../../features/customers/presentation/cubit/create_customer_cubit.dart';
 import '../../features/customers/presentation/cubit/customer_detail_cubit.dart';
 import '../../features/customers/presentation/cubit/customers_cubit.dart';
-import '../../features/dashboard/data/datasources/dashboard_remote_data_source.dart';
-import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
-import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
-import '../../features/dashboard/domain/usecases/get_dashboard_summary.dart';
-import '../../features/dashboard/presentation/cubit/dashboard_cubit.dart';
+import '../../features/home/data/datasources/account_health_remote_data_source.dart';
+import '../../features/home/data/datasources/home_remote_data_source.dart';
+import '../../features/home/data/repositories/account_health_repository_impl.dart';
+import '../../features/home/data/repositories/home_repository_impl.dart';
+import '../../features/home/domain/repositories/account_health_repository.dart';
+import '../../features/home/domain/repositories/home_repository.dart';
+import '../../features/home/domain/usecases/get_account_readiness.dart';
+import '../../features/home/domain/usecases/get_home_summary.dart';
+import '../../features/home/domain/usecases/get_smart_tips.dart';
+import '../../features/home/presentation/cubit/home_cubit.dart';
 import '../../features/expenses/data/datasources/expense_remote_data_source.dart';
 import '../../features/expenses/data/repositories/expense_repository_impl.dart';
 import '../../features/expenses/domain/repositories/expense_repository.dart';
@@ -71,7 +76,9 @@ import '../../features/payments/domain/usecases/record_payment.dart';
 import '../../features/reports/data/datasources/reports_remote_data_source.dart';
 import '../../features/reports/data/repositories/reports_repository_impl.dart';
 import '../../features/reports/domain/repositories/reports_repository.dart';
+import '../../features/reports/domain/usecases/get_cash_flow_forecast.dart';
 import '../../features/reports/domain/usecases/get_expenses_by_category.dart';
+import '../../features/reports/domain/usecases/get_monthly_position.dart';
 import '../../features/reports/domain/usecases/get_receivables_aging.dart';
 import '../../features/reports/domain/usecases/get_report_series.dart';
 import '../../features/reports/domain/usecases/get_report_summary.dart';
@@ -115,7 +122,8 @@ void configureDependencies(SharedPreferences prefs) {
   getIt
     ..registerLazySingleton<SupabaseClient>(() => Supabase.instance.client)
     ..registerLazySingleton<SharedPreferences>(() => prefs)
-    ..registerLazySingleton<LocalSettingsStore>(() => LocalSettingsStore(getIt()));
+    ..registerLazySingleton<LocalSettingsStore>(
+        () => LocalSettingsStore(getIt()));
 
   // App-wide settings (single instance — provided once above the router)
   getIt
@@ -134,7 +142,8 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<BusinessRemoteDataSource>(
       () => BusinessRemoteDataSourceImpl(getIt()),
     )
-    ..registerLazySingleton<BusinessRepository>(() => BusinessRepositoryImpl(getIt()))
+    ..registerLazySingleton<BusinessRepository>(
+        () => BusinessRepositoryImpl(getIt()))
     ..registerLazySingleton<GetBusinesses>(() => GetBusinesses(getIt()))
     ..registerLazySingleton<CreateBusiness>(() => CreateBusiness(getIt()));
 
@@ -153,8 +162,10 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<SignInWithEmail>(() => SignInWithEmail(getIt()))
     ..registerLazySingleton<SignUpWithEmail>(() => SignUpWithEmail(getIt()))
     ..registerLazySingleton<SignInWithGoogle>(() => SignInWithGoogle(getIt()))
-    ..registerLazySingleton<SendPasswordResetEmail>(() => SendPasswordResetEmail(getIt()))
-    ..registerLazySingleton<VerifyPasswordResetOtp>(() => VerifyPasswordResetOtp(getIt()))
+    ..registerLazySingleton<SendPasswordResetEmail>(
+        () => SendPasswordResetEmail(getIt()))
+    ..registerLazySingleton<VerifyPasswordResetOtp>(
+        () => VerifyPasswordResetOtp(getIt()))
     ..registerLazySingleton<UpdatePassword>(() => UpdatePassword(getIt()))
     ..registerLazySingleton<SignOut>(() => SignOut(getIt()))
     ..registerLazySingleton<DeleteAccount>(() => DeleteAccount(getIt()))
@@ -167,26 +178,57 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerFactory<OtpVerificationCubit>(() => OtpVerificationCubit(getIt()))
     ..registerFactory<ResetPasswordCubit>(() => ResetPasswordCubit(getIt()));
 
-  // Dashboard feature
+  // Home feature (formerly "dashboard"). The HomeCubit composes use cases
+  // from this feature plus the reports and ai_chat features to drive each
+  // independently-loading section of the home screen.
   getIt
-    ..registerLazySingleton<DashboardRemoteDataSource>(
-      () => DashboardRemoteDataSourceImpl(getIt()),
+    ..registerLazySingleton<HomeRemoteDataSource>(
+      () => HomeRemoteDataSourceImpl(getIt()),
     )
-    ..registerLazySingleton<DashboardRepository>(
-      () => DashboardRepositoryImpl(getIt()),
+    ..registerLazySingleton<HomeRepository>(
+      () => HomeRepositoryImpl(getIt()),
     )
-    ..registerLazySingleton<GetDashboardSummary>(() => GetDashboardSummary(getIt()))
-    ..registerFactory<DashboardCubit>(() => DashboardCubit(getIt()));
+    ..registerLazySingleton<AccountHealthRemoteDataSource>(
+      () => AccountHealthRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<AccountHealthRepository>(
+      () => AccountHealthRepositoryImpl(getIt()),
+    )
+    // Amounts come from the invoice + expense lists (web-identical); the
+    // change %s come from the home-dashboard report.
+    ..registerLazySingleton<GetHomeSummary>(
+      () => GetHomeSummary(
+        getIt<InvoiceRepository>(),
+        getIt<ExpenseRepository>(),
+        getIt<HomeRepository>(),
+      ),
+    )
+    ..registerLazySingleton<GetAccountReadiness>(
+        () => GetAccountReadiness(getIt<AccountHealthRepository>()))
+    ..registerLazySingleton<GetSmartTips>(() => const GetSmartTips())
+    ..registerFactory<HomeCubit>(
+      () => HomeCubit(
+        getIt<GetHomeSummary>(),
+        getIt<GetAccountReadiness>(),
+        getIt<GetTopCustomers>(),
+        getIt<GetReceivablesAging>(),
+        getIt<GetCashFlowForecast>(),
+        getIt<GetMonthlyPosition>(),
+        getIt<GetSmartTips>(),
+      ),
+    );
 
   // Customers feature
   getIt
     ..registerLazySingleton<CustomerRemoteDataSource>(
       () => CustomerRemoteDataSourceImpl(getIt()),
     )
-    ..registerLazySingleton<CustomerRepository>(() => CustomerRepositoryImpl(getIt()))
+    ..registerLazySingleton<CustomerRepository>(
+        () => CustomerRepositoryImpl(getIt()))
     ..registerLazySingleton<GetCustomers>(() => GetCustomers(getIt()))
     ..registerLazySingleton<CreateCustomer>(() => CreateCustomer(getIt()))
-    ..registerLazySingleton<GetCustomerStatement>(() => GetCustomerStatement(getIt()))
+    ..registerLazySingleton<GetCustomerStatement>(
+        () => GetCustomerStatement(getIt()))
     ..registerFactory<CustomersCubit>(() => CustomersCubit(getIt()))
     ..registerFactory<CreateCustomerCubit>(() => CreateCustomerCubit(getIt()))
     ..registerFactory<CustomerDetailCubit>(() => CustomerDetailCubit(getIt()));
@@ -196,7 +238,8 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<InvoiceRemoteDataSource>(
       () => InvoiceRemoteDataSourceImpl(getIt()),
     )
-    ..registerLazySingleton<InvoiceRepository>(() => InvoiceRepositoryImpl(getIt()))
+    ..registerLazySingleton<InvoiceRepository>(
+        () => InvoiceRepositoryImpl(getIt()))
     ..registerLazySingleton<GetInvoices>(() => GetInvoices(getIt()))
     ..registerLazySingleton<GetInvoice>(() => GetInvoice(getIt()))
     ..registerLazySingleton<CreateInvoice>(() => CreateInvoice(getIt()))
@@ -207,8 +250,7 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerFactory<InvoicesCubit>(() => InvoicesCubit(getIt()))
     ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(getIt()))
     ..registerFactory<InvoiceDetailCubit>(
-      () => InvoiceDetailCubit(
-          getIt(), getIt(), getIt(), getIt(), getIt()),
+      () => InvoiceDetailCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
     );
 
   // Payments feature (manual mark-as-paid — no gateway on invoices)
@@ -237,6 +279,10 @@ void configureDependencies(SharedPreferences prefs) {
         () => GetExpensesByCategory(getIt()))
     ..registerLazySingleton<GetReceivablesAging>(
         () => GetReceivablesAging(getIt()))
+    ..registerLazySingleton<GetCashFlowForecast>(
+        () => GetCashFlowForecast(getIt()))
+    ..registerLazySingleton<GetMonthlyPosition>(
+        () => GetMonthlyPosition(getIt()))
     ..registerFactory<ReportsCubit>(
       () => ReportsCubit(
         getIt(),
@@ -270,7 +316,8 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<ExpenseRemoteDataSource>(
       () => ExpenseRemoteDataSourceImpl(getIt()),
     )
-    ..registerLazySingleton<ExpenseRepository>(() => ExpenseRepositoryImpl(getIt()))
+    ..registerLazySingleton<ExpenseRepository>(
+        () => ExpenseRepositoryImpl(getIt()))
     ..registerLazySingleton<GetExpenses>(() => GetExpenses(getIt()))
     ..registerLazySingleton<CreateExpense>(() => CreateExpense(getIt()))
     ..registerLazySingleton<UpdateExpense>(() => UpdateExpense(getIt()))
@@ -286,7 +333,8 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<BusinessProfileRepository>(
       () => BusinessProfileRepositoryImpl(getIt()),
     )
-    ..registerLazySingleton<GetBusinessProfile>(() => GetBusinessProfile(getIt()))
+    ..registerLazySingleton<GetBusinessProfile>(
+        () => GetBusinessProfile(getIt()))
     ..registerLazySingleton<UpdateBusinessProfile>(
         () => UpdateBusinessProfile(getIt()))
     ..registerLazySingleton<UploadBusinessLogo>(
@@ -308,7 +356,8 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<AiChatRemoteDataSource>(
       () => AiChatRemoteDataSourceImpl(getIt()),
     )
-    ..registerLazySingleton<AiChatRepository>(() => AiChatRepositoryImpl(getIt()))
+    ..registerLazySingleton<AiChatRepository>(
+        () => AiChatRepositoryImpl(getIt()))
     ..registerLazySingleton<AskAi>(() => AskAi(getIt()))
     ..registerLazySingleton<ConfirmProposal>(() => ConfirmProposal(getIt()))
     ..registerLazySingleton<RejectProposal>(() => RejectProposal(getIt()))

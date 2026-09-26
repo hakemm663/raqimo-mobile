@@ -44,14 +44,22 @@ class AnimatedCountText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      // Animate from 0 on first build, then between successive values.
-      tween: Tween<double>(begin: 0, end: value),
-      duration: duration,
-      curve: curve,
-      builder: (BuildContext context, double animated, _) {
-        return Text(formatter(animated), style: style, textAlign: textAlign);
-      },
+    // Respect the OS "reduce motion" accessibility setting: snap straight to
+    // the final value instead of counting up.
+    final bool reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    // The text repaints on every tween frame; isolate it in its own layer so
+    // a counting number never forces its surrounding card to repaint too.
+    return RepaintBoundary(
+      child: TweenAnimationBuilder<double>(
+        // Animate from 0 on first build, then between successive values.
+        tween: Tween<double>(begin: 0, end: value),
+        duration: reduceMotion ? Duration.zero : duration,
+        curve: curve,
+        builder: (BuildContext context, double animated, _) {
+          return Text(formatter(animated), style: style, textAlign: textAlign);
+        },
+      ),
     );
   }
 }

@@ -31,12 +31,19 @@ class TrendDataPoint {
 class TopCustomer {
   final String customerId;
   final String name;
+
+  /// Total invoiced to this customer in the period (backend column
+  /// `invoiced`). Named [total] historically; it's the invoiced amount.
   final double total;
+
+  /// Still-open balance for this customer (backend column `outstanding`).
+  final double outstanding;
 
   const TopCustomer({
     required this.customerId,
     required this.name,
     required this.total,
+    this.outstanding = 0,
   });
 }
 
@@ -56,5 +63,48 @@ class AgingBucket {
     required this.label,
     required this.total,
     required this.count,
+  });
+}
+
+/// Expected money-in over the next N days, from the `cashflow_forecast` RPC
+/// (`GET /reports/cash-flow-forecast`). Powers the "money coming in" card.
+class CashFlowForecast {
+  final double expectedTotal;
+  final double fromInstallments;
+  final double fromOpenInvoices;
+  final double overdueAmount;
+
+  const CashFlowForecast({
+    required this.expectedTotal,
+    required this.fromInstallments,
+    required this.fromOpenInvoices,
+    required this.overdueAmount,
+  });
+}
+
+/// The monthly position (income vs spend) from the `burn_rate` signal
+/// (`GET /reports/burn-rate`) — last 90 days averaged to a month. Powers the
+/// "monthly position" card.
+class MonthlyPosition {
+  final double monthlyRevenue;
+  final double monthlyExpenses;
+  final double monthlyNet;
+  final bool burning;
+  final double monthlyBurn;
+
+  /// Estimated months of runway; null when not burning or unknown.
+  final double? runwayMonths;
+  final double expectedInflow90d;
+  final String currencyCode;
+
+  const MonthlyPosition({
+    required this.monthlyRevenue,
+    required this.monthlyExpenses,
+    required this.monthlyNet,
+    required this.burning,
+    required this.monthlyBurn,
+    required this.runwayMonths,
+    required this.expectedInflow90d,
+    this.currencyCode = 'EGP',
   });
 }

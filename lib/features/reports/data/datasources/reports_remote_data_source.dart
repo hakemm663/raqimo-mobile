@@ -4,9 +4,17 @@ import '../../domain/entities/report_summary.dart';
 abstract interface class ReportsRemoteDataSource {
   Future<ReportSummary> getSummary({required DateTime from, required DateTime to});
   Future<List<TrendDataPoint>> getSeries({required DateTime from, required DateTime to});
-  Future<List<TopCustomer>> getTopCustomers({required DateTime from, required DateTime to});
+
+  /// Null period => the backend default window (top customers = 90 days).
+  Future<List<TopCustomer>> getTopCustomers({DateTime? from, DateTime? to});
   Future<List<ExpenseByCategory>> getExpensesByCategory({required DateTime from, required DateTime to});
   Future<List<AgingBucket>> getReceivablesAging();
+
+  /// Expected money-in over the next [days] (backend default 90).
+  Future<CashFlowForecast> getCashFlowForecast({int days = 90});
+
+  /// Monthly income-vs-spend position (burn-rate signal).
+  Future<MonthlyPosition> getMonthlyPosition();
 }
 
 class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
@@ -67,20 +75,26 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
   }
 
   @override
-  Future<List<TopCustomer>> getTopCustomers(
-      {required DateTime from, required DateTime to}) async {
+  Future<List<TopCustomer>> getTopCustomers({DateTime? from, DateTime? to}) async {
     final dynamic data = await _client.get(
       '/reports/top-customers',
-      query: {'from': _fmt(from), 'to': _fmt(to)},
+      query: <String, String?>{
+        'from': from == null ? null : _fmt(from),
+        'to': to == null ? null : _fmt(to),
+      },
     );
     final list = data is List ? data : (data['data'] as List<dynamic>? ?? []);
     return list
         .map((e) {
           final json = e as Map<String, dynamic>;
+          // The `top_customers` RPC returns `invoiced` + `outstanding`; older
+          // code read a non-existent `total`, which always parsed to 0.
           return TopCustomer(
             customerId: json['customer_id'] as String? ?? '',
             name: json['name'] as String? ?? 'Unknown',
-            total: (json['total'] as num? ?? 0).toDouble(),
+            total: (json['invoiced'] as num? ?? json['total'] as num? ?? 0)
+                .toDouble(),
+            outstanding: (json['outstanding'] as num? ?? 0).toDouble(),
           );
         })
         .toList(growable: false);
@@ -97,9 +111,12 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
     return list
         .map((e) {
           final json = e as Map<String, dynamic>;
+          // The `expenses_by_category` RPC returns `amount` (+ `share`);
+          // older code read `total`, which the RPC never returns → always 0.
           return ExpenseByCategory(
             category: json['category'] as String? ?? 'Other',
-            total: (json['total'] as num? ?? 0).toDouble(),
+            total: (json['amount'] as num? ?? json['total'] as num? ?? 0)
+                .toDouble(),
           );
         })
         .toList(growable: false);
@@ -112,12 +129,51 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
     return list
         .map((e) {
           final json = e as Map<String, dynamic>;
+          // The `receivables_aging` RPC returns `amount` + `invoice_count`;
+          // older code read `total`/`count`, which always parsed to 0.
           return AgingBucket(
             label: json['bucket'] as String? ?? json['label'] as String? ?? '',
-            total: (json['total'] as num? ?? 0).toDouble(),
-            count: (json['count'] as num? ?? 0).toInt(),
+            total: (json['amount'] as num? ?? json['total'] as num? ?? 0)
+                .toDouble(),
+            count: (json['invoice_count'] as num? ?? json['count'] as num? ?? 0)
+                .toInt(),
           );
         })
         .toList(growable: false);
+  }
+
+  @override
+  Future<CashFlowForecast> getCashFlowForecast({int days = 90}) async {
+    final dynamic data = await _client.get(
+      '/reports/cash-flow-forecast',
+      query: <String, String?>{'days': days.toString()},
+    );
+    final json = data is Map
+        ? Map<String, dynamic>.from(data)
+        : <String, dynamic>{};
+    return CashFlowForecast(
+      expectedTotal: (json['expected_total'] as num? ?? 0).toDouble(),
+      fromInstallments: (json['from_installments'] as num? ?? 0).toDouble(),
+      fromOpenInvoices: (json['from_open_invoices'] as num? ?? 0).toDouble(),
+      overdueAmount: (json['overdue_amount'] as num? ?? 0).toDouble(),
+    );
+  }
+
+  @override
+  Future<MonthlyPosition> getMonthlyPosition() async {
+    final dynamic data = await _client.get('/reports/burn-rate');
+    final json = data is Map
+        ? Map<String, dynamic>.from(data)
+        : <String, dynamic>{};
+    return MonthlyPosition(
+      monthlyRevenue: (json['monthly_revenue'] as num? ?? 0).toDouble(),
+      monthlyExpenses: (json['monthly_expenses'] as num? ?? 0).toDouble(),
+      monthlyNet: (json['monthly_net'] as num? ?? 0).toDouble(),
+      burning: json['burning'] as bool? ?? false,
+      monthlyBurn: (json['monthly_burn'] as num? ?? 0).toDouble(),
+      runwayMonths: (json['runway_months'] as num?)?.toDouble(),
+      expectedInflow90d: (json['expected_inflow_90d'] as num? ?? 0).toDouble(),
+      currencyCode: json['currency'] as String? ?? 'EGP',
+    );
   }
 }

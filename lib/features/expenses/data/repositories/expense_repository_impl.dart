@@ -10,9 +10,9 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
   final ExpenseRemoteDataSource _remote;
 
   @override
-  Future<Either<Failure, List<Expense>>> getExpenses({String? category}) async {
+  Future<Either<Failure, List<Expense>>> getExpenses({String? category, int? limit}) async {
     try {
-      return right(await _remote.getExpenses(category: category));
+      return right(await _remote.getExpenses(category: category, limit: limit));
     } on BackendApiException catch (e) {
       return left(ServerFailure(debugMessage: e.message));
     } catch (e) {
