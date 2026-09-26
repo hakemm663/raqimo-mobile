@@ -14,6 +14,7 @@ import '../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../features/invoices/presentation/pages/invoices_list_page.dart';
 import '../../features/more/presentation/pages/more_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
+import '../../features/profile/presentation/pages/account_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/reports/presentation/pages/reports_page.dart';
 
@@ -107,6 +108,13 @@ GoRouter buildAppRouter(
         path: '/profile',
         parentNavigatorKey: rootNavigatorKey,
         builder: (_, __) => const ProfilePage(),
+      ),
+      GoRoute(
+        // A go_router route (not an imperative push) so deleting the account
+        // flips auth state and the redirect replaces the whole stack cleanly.
+        path: '/account',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (_, __) => const AccountPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (BuildContext context, GoRouterState state,

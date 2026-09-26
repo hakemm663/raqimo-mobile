@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/utils/password_rules.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/gradient_button.dart';
 import '../cubit/auth_cubit.dart';
 import '../cubit/reset_password_cubit.dart';
@@ -61,9 +62,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
     return BlocListener<ResetPasswordCubit, FormSubmissionState>(
       listener: (BuildContext context, FormSubmissionState state) {
         if (state is FormFailure) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(state.message)));
+          AppSnackbar.error(context, state.message);
         } else if (state is FormSuccess) {
           // Recovery complete — drop the flag and enter the app.
           context.read<AuthCubit>().inPasswordRecovery = false;

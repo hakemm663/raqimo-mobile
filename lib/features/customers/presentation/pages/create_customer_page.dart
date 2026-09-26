@@ -4,6 +4,7 @@ import 'package:flutter_contacts/flutter_contacts.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../domain/entities/customer.dart';
 import '../cubit/create_customer_cubit.dart';
@@ -74,13 +75,7 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text('Could not open contacts: $e'),
-          ),
-        );
+      AppSnackbar.error(context, 'Could not open contacts: $e');
     }
   }
 
@@ -92,9 +87,7 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
         child: BlocListener<CreateCustomerCubit, FormSubmissionState>(
           listener: (BuildContext context, FormSubmissionState state) {
             if (state is FormFailure) {
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(SnackBar(content: Text(state.message)));
+              AppSnackbar.error(context, state.message);
             } else if (state is FormSuccess) {
               final Customer? created =
                   context.read<CreateCustomerCubit>().created;

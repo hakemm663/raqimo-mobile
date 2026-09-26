@@ -12,7 +12,10 @@
 flutter_native_splash:
   color: "#050505"          # AppColors.darkBackground — matches the app ground
   image: assets/brand/raqimo_splash.png
-  fullscreen: true
+  # Keep the native status bar visible (fullscreen:true set iOS
+  # UIStatusBarHidden, which hid the wifi/battery/clock inside the app). The
+  # app draws its own dark ground behind it, so the bar reads fine on splash.
+  fullscreen: false
 
   android: true
   ios: true

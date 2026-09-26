@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../settings/cubit/locale_cubit.dart';
-import '../settings/cubit/theme_cubit.dart';
+import 'brand_bar_actions.dart';
 
 /// Standard app bar: contextual back button (only when there's somewhere
-/// to go back to), a dark/light toggle, and an EN/AR toggle. Used on
-/// every screen so the two toggles are always reachable, per spec.
+/// to go back to), the app-icon chip + title, and the brand action cluster
+/// (theme · notifications · EN/AR) grouped in a nav-bar-style pill.
 class RaqimoAppBar extends StatelessWidget implements PreferredSizeWidget {
   const RaqimoAppBar({this.title, this.actions = const <Widget>[], super.key});
 
   final String? title;
 
-  /// Extra actions specific to a screen, placed before the two toggles.
+  /// Extra actions specific to a screen, placed before the action cluster.
   final List<Widget> actions;
 
   @override
@@ -50,28 +48,8 @@ class RaqimoAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
       actions: <Widget>[
         ...actions,
-        BlocBuilder<ThemeCubit, ThemeMode>(
-          builder: (BuildContext context, ThemeMode mode) {
-            final bool isDark = mode == ThemeMode.dark ||
-                (mode == ThemeMode.system &&
-                    MediaQuery.platformBrightnessOf(context) == Brightness.dark);
-            return IconButton(
-              tooltip: 'Toggle theme',
-              icon: Icon(isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
-              onPressed: () => context.read<ThemeCubit>().toggle(),
-            );
-          },
-        ),
-        BlocBuilder<LocaleCubit, Locale>(
-          builder: (BuildContext context, Locale locale) {
-            final bool isArabic = locale.languageCode == 'ar';
-            return TextButton(
-              onPressed: () => context.read<LocaleCubit>().toggle(),
-              child: Text(isArabic ? 'EN' : 'ع'),
-            );
-          },
-        ),
-        const SizedBox(width: 4),
+        const BrandBarActions(),
+        const SizedBox(width: 12),
       ],
     );
   }

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
@@ -61,10 +62,8 @@ class _CreateInvoiceView extends StatelessWidget {
       body: BlocConsumer<CreateInvoiceCubit, CreateInvoiceState>(
         listener: (BuildContext context, CreateInvoiceState state) {
           if (state.submission is FormFailure) {
-            final String msg = (state.submission as FormFailure).message;
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(msg)));
+            AppSnackbar.error(
+                context, (state.submission as FormFailure).message);
           } else if (state.submission is FormSuccess) {
             Navigator.of(context).pop(true);
           }

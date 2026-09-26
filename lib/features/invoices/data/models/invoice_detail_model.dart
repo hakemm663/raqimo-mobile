@@ -30,8 +30,8 @@ class InvoiceDetailModel extends Invoice {
     final itemsJson = json['items'] as List<dynamic>? ?? [];
 
     return InvoiceDetailModel(
-      id: json['id'] as String,
-      invoiceNumber: json['invoice_number'] as String,
+      id: json['id'] as String? ?? '',
+      invoiceNumber: json['invoice_number'] as String? ?? '',
       status: InvoiceStatus.fromDb(json['status'] as String? ?? 'draft'),
       currency: json['currency'] as String? ?? 'EGP',
       issueDate: DateTime.parse(
@@ -60,9 +60,9 @@ class InvoiceDetailModel extends Invoice {
 
   static InvoiceCustomer _parseCustomer(Map<String, dynamic> json) =>
       InvoiceCustomer(
-        id: json['id'] as String,
+        id: json['id'] as String? ?? '',
         code: json['code'] as String?,
-        name: json['name'] as String,
+        name: json['name'] as String? ?? '',
         nameAr: json['name_ar'] as String?,
         phone: json['phone'] as String?,
         email: json['email'] as String?,
@@ -70,12 +70,12 @@ class InvoiceDetailModel extends Invoice {
       );
 
   static InvoiceItem _parseItem(Map<String, dynamic> json) => InvoiceItem(
-        id: json['id'] as String,
-        description: json['description'] as String,
+        id: json['id'] as String? ?? '',
+        description: json['description'] as String? ?? '',
         descriptionAr: json['description_ar'] as String?,
-        quantity: (json['quantity'] as num).toDouble(),
-        unitPrice: (json['unit_price'] as num).toDouble(),
-        lineTotal: (json['line_total'] as num).toDouble(),
+        quantity: (json['quantity'] as num? ?? 0).toDouble(),
+        unitPrice: (json['unit_price'] as num? ?? 0).toDouble(),
+        lineTotal: (json['line_total'] as num? ?? 0).toDouble(),
         position: (json['position'] as num? ?? 0).toInt(),
       );
 }

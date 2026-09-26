@@ -91,19 +91,26 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
     );
   }
 
-  Future<String?> share(String id) async {
+  /// Returns `(url, null)` on success or `(null, message)` on failure so the
+  /// page can show the real reason (offline, expired session, …) instead of a
+  /// generic string — consistent with [updateStatus] and the other actions.
+  Future<(String? url, String? error)> share(String id) async {
     final current = state;
-    if (current is! InvoiceDetailLoaded) return null;
+    if (current is! InvoiceDetailLoaded) return (null, null);
     emit(current.copyWith(shareLoading: true));
     final result = await _shareInvoice(id);
     return result.fold(
       (f) {
         emit(current.copyWith(shareLoading: false));
-        return null;
+        return (
+          null,
+          mapFailureToMessage(f,
+              fallback: 'Could not create a share link. Please try again.'),
+        );
       },
       (url) {
         emit(current.copyWith(shareUrl: url, shareLoading: false));
-        return url;
+        return (url, null);
       },
     );
   }

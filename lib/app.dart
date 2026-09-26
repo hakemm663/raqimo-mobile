@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -79,6 +80,22 @@ class _RaqimoAppState extends State<RaqimoApp> {
               darkTheme: AppTheme.dark,
               themeMode: themeMode,
               locale: locale,
+              // Keep the native status bar visible and its icons legible in
+              // both themes (iOS was hiding it; dark theme needs light icons).
+              builder: (BuildContext context, Widget? child) {
+                final Brightness themeBrightness =
+                    Theme.of(context).brightness;
+                return AnnotatedRegion<SystemUiOverlayStyle>(
+                  value: SystemUiOverlayStyle(
+                    statusBarColor: Colors.transparent,
+                    statusBarBrightness: themeBrightness, // iOS
+                    statusBarIconBrightness: themeBrightness == Brightness.dark
+                        ? Brightness.light
+                        : Brightness.dark, // Android
+                  ),
+                  child: child ?? const SizedBox.shrink(),
+                );
+              },
               routerConfig: _router,
               supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
               localizationsDelegates: const <LocalizationsDelegate<dynamic>>[

@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_header.dart';
 import '../../domain/entities/plan.dart';
 import '../../domain/entities/subscription.dart';
@@ -52,17 +53,13 @@ class _SubscriptionView extends StatelessWidget {
     final String? url = await cubit.checkout(plan.id);
     if (!context.mounted) return;
     if (url == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(cubit.errorMessage ?? 'Could not start checkout')),
-      );
+      AppSnackbar.error(context, cubit.errorMessage ?? 'Could not start checkout');
       return;
     }
     final Uri uri = Uri.parse(url);
     final bool ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!ok && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open the payment page')),
-      );
+      AppSnackbar.error(context, 'Could not open the payment page');
     }
   }
 
@@ -176,8 +173,7 @@ class _Loaded extends StatelessWidget {
     if (ok == true) {
       final String? err = await cubit.cancel();
       if (err != null && context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(err)));
+        AppSnackbar.error(context, err);
       }
     }
   }

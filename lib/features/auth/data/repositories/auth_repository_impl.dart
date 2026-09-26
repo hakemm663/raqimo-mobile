@@ -2,6 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:postgrest/postgrest.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException;
 
+import '../../../../core/api/backend_api_client.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/app_user.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -54,6 +55,9 @@ class AuthRepositoryImpl implements AuthRepository {
       _guardUnit(() => _remote.updatePassword(newPassword));
 
   @override
+  Future<Either<Failure, Unit>> deleteAccount() => _guardUnit(_remote.deleteAccount);
+
+  @override
   Future<Either<Failure, Unit>> signOut() => _guardUnit(_remote.signOut);
 
   Future<Either<Failure, AppUser>> _guard(Future<AppUser> Function() action) async {
@@ -61,6 +65,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return right(await action());
     } on AuthException catch (e) {
       return left(AuthFailure(debugMessage: e.message));
+    } on BackendApiException catch (e) {
+      return left(ServerFailure(debugMessage: e.message));
     } on PostgrestException catch (e) {
       return left(ServerFailure(debugMessage: e.message));
     } catch (e) {
@@ -74,6 +80,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return right(unit);
     } on AuthException catch (e) {
       return left(AuthFailure(debugMessage: e.message));
+    } on BackendApiException catch (e) {
+      return left(ServerFailure(debugMessage: e.message));
     } on PostgrestException catch (e) {
       return left(ServerFailure(debugMessage: e.message));
     } catch (e) {

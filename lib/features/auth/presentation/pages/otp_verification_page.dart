@@ -8,6 +8,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/gradient_button.dart';
 import '../../../../core/widgets/shake_widget.dart';
 import '../cubit/auth_cubit.dart';
@@ -120,13 +121,9 @@ class _OtpViewState extends State<_OtpView> {
           listener: (BuildContext context, FormSubmissionState state) {
             if (state is FormSuccess) {
               _startCooldown();
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(const SnackBar(content: Text('A new code is on its way.')));
+              AppSnackbar.info(context, 'A new code is on its way.');
             } else if (state is FormFailure) {
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(SnackBar(content: Text(state.message)));
+              AppSnackbar.error(context, state.message);
             }
           },
         ),

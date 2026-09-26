@@ -43,5 +43,9 @@ abstract interface class AuthRepository {
   /// Sets [newPassword] on the active (recovery) session.
   Future<Either<Failure, Unit>> updatePassword(String newPassword);
 
+  /// Permanently deletes the signed-in account and every business it owns,
+  /// then signs out locally. Irreversible — see [AuthRemoteDataSource.deleteAccount].
+  Future<Either<Failure, Unit>> deleteAccount();
+
   Future<Either<Failure, Unit>> signOut();
 }
