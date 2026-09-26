@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/gradient_button.dart';
 import '../cubit/forgot_password_cubit.dart';
 import '../widgets/auth_shell.dart';
@@ -50,9 +51,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
     return BlocConsumer<ForgotPasswordCubit, FormSubmissionState>(
       listener: (BuildContext context, FormSubmissionState state) {
         if (state is FormFailure) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(state.message)));
+          AppSnackbar.error(context, state.message);
         } else if (state is FormSuccess) {
           // Code sent — move to the OTP entry screen, carrying the email.
           context.push('/verify-otp', extra: _email.text.trim());

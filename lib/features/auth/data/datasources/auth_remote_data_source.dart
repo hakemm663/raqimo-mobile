@@ -1,6 +1,7 @@
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../../core/api/backend_api_client.dart';
 import '../../../../core/config/google_auth_config.dart';
 import '../models/app_user_model.dart';
 
@@ -31,12 +32,18 @@ abstract interface class AuthRemoteDataSource {
   /// Sets [newPassword] on the currently authenticated (recovery) session.
   Future<void> updatePassword(String newPassword);
 
+  /// Permanently deletes the signed-in account and every business it owns
+  /// (`DELETE /me` — runs the backend's `delete_own_account` RPC), then signs
+  /// out locally so the router redirects to sign-in. Irreversible.
+  Future<void> deleteAccount();
+
   Future<void> signOut();
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final SupabaseClient _client;
-  const AuthRemoteDataSourceImpl(this._client);
+  final BackendApiClient _api;
+  const AuthRemoteDataSourceImpl(this._client, this._api);
 
 
   @override
@@ -143,6 +150,15 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<void> updatePassword(String newPassword) async {
     await _client.auth.updateUser(UserAttributes(password: newPassword));
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    // Backend deletes the auth user + owned businesses under the caller's JWT.
+    await _api.delete('/me');
+    // Drop the now-orphaned local session so watchAuthState emits null and the
+    // router redirects to sign-in (mirrors the sign-out flow).
+    await _client.auth.signOut();
   }
 
   @override

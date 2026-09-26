@@ -6,6 +6,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_header.dart';
 import '../cubit/chat_cubit.dart';
 import '../cubit/chat_state.dart';
@@ -125,15 +126,11 @@ class _AiChatViewState extends State<_AiChatView> {
     return BlocConsumer<ChatCubit, ChatState>(
         listener: (BuildContext context, ChatState state) {
           if (state is ChatLoaded && state.actionNotice != null) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(state.actionNotice!)));
+            AppSnackbar.success(context, state.actionNotice!);
             context.read<ChatCubit>().dismissNotice();
           }
           if (state is ChatLoaded && state.sendError != null) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(state.sendError!)));
+            AppSnackbar.error(context, state.sendError!);
           }
         },
         builder: (BuildContext context, ChatState state) {

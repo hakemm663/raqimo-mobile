@@ -54,6 +54,9 @@ dependencies:
   flutter_native_splash: ^2.4.8
   flutter_svg: ^2.3.0
 
+  # Gallery/photo picker for the business logo (official Flutter package).
+  image_picker: ^1.1.2
+
   # Native Google Sign-In (in-app account picker → Supabase signInWithIdToken).
   # The session is created IN the app — no browser, so it never lands on the
   # website. iOS can't supply a nonce via this package, so Supabase's Google

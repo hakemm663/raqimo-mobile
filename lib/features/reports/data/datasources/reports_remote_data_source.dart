@@ -24,12 +24,18 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
       query: {'from': _fmt(from), 'to': _fmt(to)},
     );
     // The business_summary RPC may return a single object or a one-row list,
-    // depending on how Postgres wraps it — accept either.
-    final Map<String, dynamic> json = data is List
-        ? (data.isEmpty
-            ? <String, dynamic>{}
-            : data.first as Map<String, dynamic>)
-        : data as Map<String, dynamic>;
+    // depending on how Postgres wraps it — accept either, and tolerate an
+    // unexpected shape (scalar list / null) by falling back to zeros below.
+    final Map<String, dynamic> json;
+    if (data is List) {
+      json = (data.isNotEmpty && data.first is Map)
+          ? Map<String, dynamic>.from(data.first as Map)
+          : <String, dynamic>{};
+    } else if (data is Map) {
+      json = Map<String, dynamic>.from(data);
+    } else {
+      json = <String, dynamic>{};
+    }
     return ReportSummary(
       revenue: (json['revenue'] as num? ?? 0).toDouble(),
       expenses: (json['expenses'] as num? ?? 0).toDouble(),

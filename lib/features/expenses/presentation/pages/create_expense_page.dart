@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../domain/entities/expense.dart';
 import '../cubit/create_expense_cubit.dart';
@@ -54,12 +55,8 @@ class _CreateExpenseViewState extends State<_CreateExpenseView> {
       body: BlocConsumer<CreateExpenseCubit, CreateExpenseState>(
         listener: (context, state) {
           if (state.submission is FormFailure) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(
-                content: Text((state.submission as FormFailure).message),
-                backgroundColor: Theme.of(context).colorScheme.error,
-              ));
+            AppSnackbar.error(
+                context, (state.submission as FormFailure).message);
           } else if (state.submission is FormSuccess) {
             Navigator.of(context).pop(true);
           }

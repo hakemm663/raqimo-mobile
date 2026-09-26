@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/utils/password_rules.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/gradient_button.dart';
 import '../cubit/sign_up_cubit.dart';
 import '../widgets/auth_shell.dart';
@@ -69,9 +70,7 @@ class _SignUpViewState extends State<_SignUpView> {
     return BlocListener<SignUpCubit, FormSubmissionState>(
       listener: (BuildContext context, FormSubmissionState state) {
         if (state is FormFailure) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(state.message)));
+          AppSnackbar.error(context, state.message);
         }
       },
       child: AuthShell(

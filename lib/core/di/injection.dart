@@ -12,6 +12,7 @@ import '../../features/ai_chat/presentation/cubit/chat_cubit.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/delete_account.dart';
 import '../../features/auth/domain/usecases/send_password_reset_email.dart';
 import '../../features/auth/domain/usecases/sign_in_with_email.dart';
 import '../../features/auth/domain/usecases/sign_in_with_google.dart';
@@ -61,6 +62,7 @@ import '../../features/invoices/domain/usecases/void_invoice.dart';
 import '../../features/invoices/presentation/cubit/create_invoice_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoice_detail_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoices_cubit.dart';
+import '../../features/profile/presentation/cubit/account_cubit.dart';
 import '../../features/payments/data/datasources/payment_remote_data_source.dart';
 import '../../features/payments/data/repositories/payment_repository_impl.dart';
 import '../../features/payments/domain/repositories/payment_repository.dart';
@@ -83,6 +85,14 @@ import '../../features/billing/domain/usecases/get_plans.dart';
 import '../../features/billing/domain/usecases/get_subscription.dart';
 import '../../features/billing/domain/usecases/start_checkout.dart';
 import '../../features/billing/presentation/cubit/subscription_cubit.dart';
+import '../../features/business_profile/data/datasources/business_profile_remote_data_source.dart';
+import '../../features/business_profile/data/repositories/business_profile_repository_impl.dart';
+import '../../features/business_profile/domain/repositories/business_profile_repository.dart';
+import '../../features/business_profile/domain/usecases/delete_business_logo.dart';
+import '../../features/business_profile/domain/usecases/get_business_profile.dart';
+import '../../features/business_profile/domain/usecases/update_business_profile.dart';
+import '../../features/business_profile/domain/usecases/upload_business_logo.dart';
+import '../../features/business_profile/presentation/cubit/business_profile_cubit.dart';
 import '../api/backend_api_client.dart';
 import '../business/business_context.dart';
 import '../business/data/datasources/business_remote_data_source.dart';
@@ -136,7 +146,8 @@ void configureDependencies(SharedPreferences prefs) {
 
   // Auth feature
   getIt
-    ..registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(getIt()))
+    ..registerLazySingleton<AuthRemoteDataSource>(
+        () => AuthRemoteDataSourceImpl(getIt(), getIt()))
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(getIt()))
     ..registerLazySingleton<WatchAuthState>(() => WatchAuthState(getIt()))
     ..registerLazySingleton<SignInWithEmail>(() => SignInWithEmail(getIt()))
@@ -146,6 +157,7 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<VerifyPasswordResetOtp>(() => VerifyPasswordResetOtp(getIt()))
     ..registerLazySingleton<UpdatePassword>(() => UpdatePassword(getIt()))
     ..registerLazySingleton<SignOut>(() => SignOut(getIt()))
+    ..registerLazySingleton<DeleteAccount>(() => DeleteAccount(getIt()))
     // Single instance — the router reads authCubit.state directly.
     ..registerLazySingleton<AuthCubit>(() => AuthCubit(getIt(), getIt()))
     // Factories — a fresh cubit per visit to each form page.
@@ -265,6 +277,31 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<DeleteExpense>(() => DeleteExpense(getIt()))
     ..registerFactory<ExpensesCubit>(() => ExpensesCubit(getIt(), getIt()))
     ..registerFactory<CreateExpenseCubit>(() => CreateExpenseCubit(getIt()));
+
+  // Business profile / settings feature (edits the active business record)
+  getIt
+    ..registerLazySingleton<BusinessProfileRemoteDataSource>(
+      () => BusinessProfileRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<BusinessProfileRepository>(
+      () => BusinessProfileRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<GetBusinessProfile>(() => GetBusinessProfile(getIt()))
+    ..registerLazySingleton<UpdateBusinessProfile>(
+        () => UpdateBusinessProfile(getIt()))
+    ..registerLazySingleton<UploadBusinessLogo>(
+        () => UploadBusinessLogo(getIt()))
+    ..registerLazySingleton<DeleteBusinessLogo>(
+        () => DeleteBusinessLogo(getIt()))
+    ..registerFactory<BusinessProfileCubit>(
+      () => BusinessProfileCubit(getIt(), getIt(), getIt(), getIt()),
+    );
+
+  // Profile / account feature (owner identity + delete account). Reuses the
+  // business-profile use cases and the auth delete-account use case.
+  getIt.registerFactory<AccountCubit>(
+    () => AccountCubit(getIt(), getIt(), getIt()),
+  );
 
   // AI Accountant feature
   getIt

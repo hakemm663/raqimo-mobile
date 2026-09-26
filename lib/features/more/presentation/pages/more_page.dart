@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../billing/presentation/pages/subscription_page.dart';
+import '../../../business_profile/presentation/pages/business_profile_page.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
 import '../../../expenses/presentation/pages/expenses_page.dart';
 
@@ -62,6 +63,13 @@ class MorePage extends StatelessWidget {
             _MoreGroup(
               title: 'BUSINESS',
               items: <Widget>[
+                _MoreTile(
+                  icon: Icons.storefront_outlined,
+                  color: AppColors.brand,
+                  label: 'Business profile',
+                  subtitle: 'Details, tax & payment info',
+                  onTap: () => _push(context, const BusinessProfilePage()),
+                ),
                 _MoreTile(
                   icon: Icons.workspace_premium_outlined,
                   color: AppColors.warning,

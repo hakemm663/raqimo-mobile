@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../settings/cubit/locale_cubit.dart';
-import '../settings/cubit/theme_cubit.dart';
+import 'brand_bar_actions.dart';
 import 'raqimo_brand_mark.dart';
 
 /// The single, app-wide header used at the top of every screen's body
@@ -13,8 +11,9 @@ import 'raqimo_brand_mark.dart';
 ///   "Raqimo AI") → shows the app-icon chip + that title.
 /// - A back button appears automatically when there's somewhere to pop,
 ///   sitting just before the icon. Override with [showBack].
-/// - The theme + language toggles always sit on the right; screen-specific
-///   [actions] go just before them.
+/// - The brand action cluster (theme · notifications · EN/AR) always sits on
+///   the right in a nav-bar-style pill; screen-specific [actions] go just
+///   before it.
 class RaqimoHeader extends StatelessWidget {
   const RaqimoHeader({
     this.title,
@@ -34,7 +33,7 @@ class RaqimoHeader extends StatelessWidget {
     final bool canPop = showBack ?? Navigator.of(context).canPop();
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(canPop ? 4 : 14, 8, 8, 4),
+      padding: EdgeInsets.fromLTRB(canPop ? 4 : 14, 8, 12, 4),
       child: Row(
         children: <Widget>[
           if (canPop)
@@ -64,10 +63,7 @@ class RaqimoHeader extends StatelessWidget {
           ],
           const Spacer(),
           ...actions,
-          if (showToggles) ...<Widget>[
-            const _ThemeToggle(),
-            const _LocaleToggle(),
-          ],
+          if (showToggles) const BrandBarActions(),
         ],
       ),
     );
@@ -84,44 +80,6 @@ class _AppIconChip extends StatelessWidget {
       borderRadius: BorderRadius.circular(8),
       child: Image.asset('assets/brand/raqimo_icon.png',
           width: 28, height: 28, fit: BoxFit.cover),
-    );
-  }
-}
-
-class _ThemeToggle extends StatelessWidget {
-  const _ThemeToggle();
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<ThemeCubit, ThemeMode>(
-      builder: (BuildContext context, ThemeMode mode) {
-        final bool isDark = mode == ThemeMode.dark ||
-            (mode == ThemeMode.system &&
-                MediaQuery.platformBrightnessOf(context) == Brightness.dark);
-        return IconButton(
-          tooltip: 'Toggle theme',
-          icon: Icon(
-              isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
-          onPressed: () => context.read<ThemeCubit>().toggle(),
-        );
-      },
-    );
-  }
-}
-
-class _LocaleToggle extends StatelessWidget {
-  const _LocaleToggle();
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<LocaleCubit, Locale>(
-      builder: (BuildContext context, Locale locale) {
-        final bool isArabic = locale.languageCode == 'ar';
-        return TextButton(
-          onPressed: () => context.read<LocaleCubit>().toggle(),
-          child: Text(isArabic ? 'EN' : 'ع'),
-        );
-      },
     );
   }
 }

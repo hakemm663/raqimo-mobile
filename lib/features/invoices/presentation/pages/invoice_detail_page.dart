@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../payments/domain/entities/payment.dart';
@@ -76,15 +77,12 @@ class _LoadedView extends StatelessWidget {
   final bool shareLoading;
 
   Future<void> _share(BuildContext context) async {
-    final url = await context.read<InvoiceDetailCubit>().share(invoice.id);
+    final (String? url, String? error) =
+        await context.read<InvoiceDetailCubit>().share(invoice.id);
     if (!context.mounted) return;
     if (url == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not create a share link. Please try again.'),
-          backgroundColor: AppColors.negative,
-        ),
-      );
+      AppSnackbar.error(
+          context, error ?? 'Could not create a share link. Please try again.');
       return;
     }
     await showModalBottomSheet<void>(
@@ -118,9 +116,7 @@ class _LoadedView extends StatelessWidget {
           await context.read<InvoiceDetailCubit>().voidInvoice(invoice.id);
       if (!context.mounted) return;
       if (error != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error), backgroundColor: AppColors.negative),
-        );
+        AppSnackbar.error(context, error);
         return;
       }
       Navigator.of(context).pop(true);
@@ -131,12 +127,11 @@ class _LoadedView extends StatelessWidget {
     final String? error =
         await context.read<InvoiceDetailCubit>().updateStatus(invoice.id, status);
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(error ?? 'Status updated'),
-        backgroundColor: error == null ? AppColors.positive : AppColors.negative,
-      ),
-    );
+    if (error == null) {
+      AppSnackbar.success(context, 'Status updated');
+    } else {
+      AppSnackbar.error(context, error);
+    }
   }
 
   Future<void> _recordPayment(BuildContext context) async {
@@ -158,12 +153,11 @@ class _LoadedView extends StatelessWidget {
       paidAt: result.paidAt,
     );
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(error ?? 'Payment recorded'),
-        backgroundColor: error == null ? AppColors.positive : AppColors.negative,
-      ),
-    );
+    if (error == null) {
+      AppSnackbar.success(context, 'Payment recorded');
+    } else {
+      AppSnackbar.error(context, error);
+    }
   }
 
   @override
@@ -503,9 +497,7 @@ class _ShareLinkCard extends StatelessWidget {
           icon: const Icon(Icons.copy_outlined, size: 18),
           onPressed: () {
             Clipboard.setData(ClipboardData(text: url));
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Link copied to clipboard')),
-            );
+            AppSnackbar.success(context, 'Link copied to clipboard');
           },
         ),
       ]),
@@ -757,9 +749,7 @@ class _ShareSheet extends StatelessWidget {
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: url));
                 Navigator.of(context).pop();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Link copied to clipboard')),
-                );
+                AppSnackbar.success(context, 'Link copied to clipboard');
               },
             ),
           ),
