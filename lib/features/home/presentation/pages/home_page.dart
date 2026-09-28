@@ -733,11 +733,17 @@ class _SummaryBlock extends StatelessWidget {
           crossAxisSpacing: 12,
           childAspectRatio: 1.45,
           children: <Widget>[
+            // NOTE: the period-over-period change chips are intentionally
+            // hidden until the backend ships a real, consistent MoM figure for
+            // these list-derived amounts (see the backend home-analytics
+            // brief). The old backend field returned a flat 0.0 and a
+            // client-side MoM was misleading, so no chip is better than a
+            // wrong one. Re-add `changePct: data.<x>ChangePct` once the API
+            // provides it.
             StatCard(
               label: isArabic ? 'اللي فوترته' : 'Money you billed',
               amount: data.revenue,
               currencyCode: data.currencyCode,
-              changePct: data.revenueChangePct,
               accent: AppColors.brandBlue,
               icon: Icons.receipt_long_outlined,
             ),
@@ -745,7 +751,6 @@ class _SummaryBlock extends StatelessWidget {
               label: isArabic ? 'اللي وصلك' : 'Money you got in',
               amount: data.collected,
               currencyCode: data.currencyCode,
-              changePct: data.collectedChangePct,
               accent: AppColors.positive,
               icon: Icons.check_circle_outline,
             ),
@@ -753,7 +758,6 @@ class _SummaryBlock extends StatelessWidget {
               label: isArabic ? 'اللي صرفته' : 'Money you spent',
               amount: data.expenses,
               currencyCode: data.currencyCode,
-              changePct: data.expensesChangePct,
               higherIsBetter: false,
               accent: AppColors.negative,
               icon: Icons.trending_down_rounded,
