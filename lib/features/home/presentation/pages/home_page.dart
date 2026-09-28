@@ -61,12 +61,12 @@ class _HomeView extends StatelessWidget {
     final String currency = context.read<BusinessContextCubit>().currencyCode;
 
     // The floating nav pill (AppShell uses extendBody: true, so this page's
-    // body runs to the very bottom edge) is ~70px tall and sits above the
-    // device's bottom safe area. Clear it with the real gesture/home-indicator
-    // inset instead of a hardcoded guess so no content hides behind the pill
-    // on either an iOS home-indicator device or Android gesture navigation.
-    final double navClearance =
-        70 + MediaQuery.viewPaddingOf(context).bottom + 16;
+    // body runs to the very bottom edge) is 62px tall with an 8px bottom
+    // margin, and sits above the device's bottom safe area — so its top edge is
+    // (safeArea + 70) from the screen bottom. Pad the list past that with a
+    // comfortable gap so the LAST item clears the frosted pill and stays
+    // readable, on both an iOS home-indicator device and Android gesture nav.
+    final double navClearance = MediaQuery.viewPaddingOf(context).bottom + 104;
 
     return Scaffold(
       body: Stack(
@@ -87,6 +87,9 @@ class _HomeView extends StatelessWidget {
                     child: ListView(
                       padding: EdgeInsets.fromLTRB(16, 8, 16, navClearance),
                       children: <Widget>[
+                        // Greeting scrolls away with the content; only the
+                        // RAQIMO brand bar above stays pinned.
+                        const HomeGreeting(),
                         EntranceAnimator(
                           child: _TodayMoment(isArabic: isArabic),
                         ),

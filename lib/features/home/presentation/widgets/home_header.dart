@@ -6,11 +6,26 @@ import '../../../../core/business/business_context.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/raqimo_header.dart';
 
-/// The Home screen's header: the RAQIMO brand lockup (via the shared
-/// [RaqimoHeader]) with the theme/language toggles, then a time-based
-/// greeting addressed to the signed-in owner by name.
+/// The Home screen's pinned header: just the RAQIMO brand lockup (via the
+/// shared [RaqimoHeader]) with the theme/language toggles. Stays fixed under
+/// the status bar while the page scrolls. The time-based greeting lives in
+/// [HomeGreeting] as the first scrollable item, so it scrolls away and frees
+/// vertical room as the owner scrolls into their numbers.
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const RaqimoHeader();
+  }
+}
+
+/// The time-based greeting addressed to the signed-in owner by name, plus a
+/// business-scoped subtitle. Rendered as the first item of the Home scroll
+/// list (not pinned) so it scrolls out of the way. Expects the surrounding
+/// list to supply horizontal padding.
+class HomeGreeting extends StatelessWidget {
+  const HomeGreeting({super.key});
 
   static String _greeting() {
     final int hour = DateTime.now().hour;
@@ -39,51 +54,43 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String name = _firstName();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        const RaqimoHeader(),
-        const SizedBox(height: 16),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
             children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Flexible(
-                    child: Text(
-                      name.isEmpty ? _greeting() : '${_greeting()}, $name',
-                      style: Theme.of(context).textTheme.headlineMedium,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  const Text('👋', style: TextStyle(fontSize: 22)),
-                ],
+              Flexible(
+                child: Text(
+                  name.isEmpty ? _greeting() : '${_greeting()}, $name',
+                  style: Theme.of(context).textTheme.headlineMedium,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-              const SizedBox(height: 2),
-              BlocBuilder<BusinessContextCubit, BusinessContextState>(
-                builder: (BuildContext context, BusinessContextState state) {
-                  final String? businessName =
-                      state is BusinessContextLoaded ? state.businessName : null;
-                  return Text(
-                    businessName != null && businessName.isNotEmpty
-                        ? "Here's your $businessName summary today"
-                        : "Here's your business summary today",
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).brightness == Brightness.dark
-                              ? AppColors.darkTextSecondary
-                              : AppColors.lightTextSecondary,
-                        ),
-                  );
-                },
-              ),
-              const SizedBox(height: 8),
+              const SizedBox(width: 6),
+              const Text('👋', style: TextStyle(fontSize: 22)),
             ],
           ),
-        ),
-      ],
+          const SizedBox(height: 2),
+          BlocBuilder<BusinessContextCubit, BusinessContextState>(
+            builder: (BuildContext context, BusinessContextState state) {
+              final String? businessName =
+                  state is BusinessContextLoaded ? state.businessName : null;
+              return Text(
+                businessName != null && businessName.isNotEmpty
+                    ? "Here's your $businessName summary today"
+                    : "Here's your business summary today",
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.lightTextSecondary,
+                    ),
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 }
