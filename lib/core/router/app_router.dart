@@ -102,7 +102,10 @@ GoRouter buildAppRouter(
       GoRoute(
         path: '/ai-chat',
         parentNavigatorKey: rootNavigatorKey,
-        builder: (_, __) => const AiChatPage(),
+        // An optional String `extra` is auto-sent as the first message (used by
+        // the Home quick actions: create invoice / record expense / check-up).
+        builder: (_, GoRouterState state) =>
+            AiChatPage(initialPrompt: state.extra is String ? state.extra as String : null),
       ),
       GoRoute(
         path: '/profile',

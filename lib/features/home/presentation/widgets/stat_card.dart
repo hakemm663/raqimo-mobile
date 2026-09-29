@@ -55,6 +55,7 @@ class StatCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               Row(
                 children: <Widget>[
@@ -76,7 +77,7 @@ class StatCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const Spacer(),
+              const SizedBox(height: 10),
               // At extreme Dynamic Type / large Android font scales the amount
               // would otherwise overflow the tile; scale it down to fit its
               // width, left-aligned (RTL-aware) so tiles never clip.

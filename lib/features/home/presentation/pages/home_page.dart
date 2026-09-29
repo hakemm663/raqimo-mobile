@@ -97,10 +97,17 @@ class _HomeView extends StatelessWidget {
                           delay: const Duration(milliseconds: 70),
                           child: _SummarySection(isArabic: isArabic),
                         ),
-                        const SizedBox(height: 20),
+                        const _SectionSeparator(),
+                        // Let the AI do the heavy lifting — one tap opens the
+                        // AI already working on the request.
+                        EntranceAnimator(
+                          delay: const Duration(milliseconds: 100),
+                          child: _LetAiDoItRow(isArabic: isArabic),
+                        ),
+                        const _SectionSeparator(),
                         // Turn insight into action, right under the numbers.
                         EntranceAnimator(
-                          delay: const Duration(milliseconds: 110),
+                          delay: const Duration(milliseconds: 130),
                           child: _GetPaidFasterRow(isArabic: isArabic),
                         ),
                         const SizedBox(height: 20),
@@ -326,6 +333,113 @@ class _TodayCard extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
+// "Let Raqimo AI do it" — the premium AI shortcut row. Each card opens the AI
+// Accountant already working on the request (an auto-sent starter prompt), so
+// a non-accountant owner gets a guided flow instead of a blank form. Create
+// invoice / Record expense propose an action the AI executes on confirm;
+// Business check-up asks the CFO-style assistant what needs attention.
+// ─────────────────────────────────────────────────────────────────────────
+
+class _LetAiDoItRow extends StatelessWidget {
+  const _LetAiDoItRow({required this.isArabic});
+  final bool isArabic;
+
+  void _openAi(BuildContext context, String prompt) {
+    HapticFeedback.lightImpact();
+    context.push('/ai-chat', extra: prompt);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.only(left: 2, bottom: 10),
+          child: Row(
+            children: <Widget>[
+              const Icon(Icons.auto_awesome_rounded,
+                  size: 16, color: AppColors.brandBlue),
+              const SizedBox(width: 6),
+              Text(
+                isArabic ? 'خلّي رقيمو يعملها' : 'Let Raqimo AI do it',
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
+            ],
+          ),
+        ),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Expanded(
+                child: _QuickAction(
+                  icon: Icons.note_add_outlined,
+                  label: isArabic ? 'اعمل فاتورة' : 'Create invoice',
+                  accent: AppColors.brandBlue,
+                  onTap: () => _openAi(
+                    context,
+                    isArabic ? 'اعمل فاتورة جديدة' : 'Create a new invoice',
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _QuickAction(
+                  icon: Icons.receipt_outlined,
+                  label: isArabic ? 'سجّل مصروف' : 'Record expense',
+                  accent: AppColors.negative,
+                  onTap: () => _openAi(
+                    context,
+                    isArabic ? 'سجّل مصروف جديد' : 'Record a new expense',
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _QuickAction(
+                  icon: Icons.insights_rounded,
+                  label: isArabic ? 'فحص سريع' : 'Business check-up',
+                  accent: AppColors.positive,
+                  onTap: () => _openAi(
+                    context,
+                    isArabic
+                        ? 'اعمللي فحص سريع لشغلي — إيه اللي محتاج أركز عليه دلوقتي؟'
+                        : 'Give me a quick check-up of my business — what needs my attention right now?',
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A soft full-width divider used to separate the Home action modules — a
+/// cleaner break than a large empty gap.
+class _SectionSeparator extends StatelessWidget {
+  const _SectionSeparator();
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: Divider(
+        height: 1,
+        thickness: 1,
+        color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────
 // "Get paid faster" — a premium quick-actions module that turns insight into
 // action. Sits between the KPI grid and the intelligence cards. Every button
 // navigates to where the action lives today (see route notes); deeper flows
@@ -344,7 +458,7 @@ class _GetPaidFasterRow extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(left: 2, bottom: 10),
           child: Text(
-            isArabic ? 'اقبض أسرع' : 'Get paid faster',
+            isArabic ? '💸 اقبض أسرع' : '💸 Get paid faster',
             style: Theme.of(context)
                 .textTheme
                 .titleMedium
@@ -423,6 +537,7 @@ class _QuickAction extends StatelessWidget {
               ),
             ),
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
                 Container(
                   padding: const EdgeInsets.all(9),
@@ -572,7 +687,7 @@ class _BestCustomersSection extends StatelessWidget {
       selector: (HomeState s) => s.bestCustomers,
       builder: (BuildContext context, HomeSection<List<TopCustomer>> section) {
         return HomeSectionView<List<TopCustomer>>(
-          title: isArabic ? 'أفضل عملائك' : 'Your best customers',
+          title: isArabic ? '🏆 أفضل عملائك' : '🏆 Your best customers',
           section: section,
           loading: const _ListSkeleton(rows: 3),
           emptyIcon: Icons.people_alt_outlined,
@@ -600,7 +715,7 @@ class _MoneyOnTheWaySection extends StatelessWidget {
       selector: (HomeState s) => s.moneyOnTheWay,
       builder: (BuildContext context, HomeSection<List<AgingBucket>> section) {
         return HomeSectionView<List<AgingBucket>>(
-          title: isArabic ? 'امتى هتقبض' : "When you'll get paid",
+          title: isArabic ? '📅 امتى هتقبض' : "📅 When you'll get paid",
           section: section,
           loading: const _ListSkeleton(rows: 3),
           emptyIcon: Icons.verified_outlined,
@@ -628,7 +743,7 @@ class _CashForecastSection extends StatelessWidget {
       selector: (HomeState s) => s.forecast,
       builder: (BuildContext context, HomeSection<CashFlowForecast> section) {
         return HomeSectionView<CashFlowForecast>(
-          title: isArabic ? 'فلوس جاية ليك' : 'Money on its way',
+          title: isArabic ? '🚀 فلوس جاية ليك' : '🚀 Money on its way',
           section: section,
           loading: const _ForecastSkeleton(),
           onRetry: () => context.read<HomeCubit>().load(),
@@ -650,7 +765,7 @@ class _MonthlyPositionSection extends StatelessWidget {
       selector: (HomeState s) => s.monthlyPosition,
       builder: (BuildContext context, HomeSection<MonthlyPosition> section) {
         return HomeSectionView<MonthlyPosition>(
-          title: isArabic ? 'الشهر ماشي إزاي' : "How this month's going",
+          title: isArabic ? '📊 الشهر ماشي إزاي' : "📊 How this month's going",
           section: section,
           loading: const _PositionSkeleton(),
           onRetry: () => context.read<HomeCubit>().load(),
@@ -690,7 +805,7 @@ class _SmartTipsSection extends StatelessWidget {
       selector: (HomeState s) => s.tips,
       builder: (BuildContext context, HomeSection<List<SmartTip>> section) {
         return HomeSectionView<List<SmartTip>>(
-          title: isArabic ? 'نصائح ذكية' : 'Smart tips',
+          title: isArabic ? '💡 نصائح ذكية' : '💡 Smart tips',
           section: section,
           loading: const _ListSkeleton(rows: 2),
           emptyIcon: Icons.emoji_emotions_outlined,
@@ -731,7 +846,7 @@ class _SummaryBlock extends StatelessWidget {
           crossAxisCount: 2,
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
-          childAspectRatio: 1.45,
+          childAspectRatio: 1.5,
           children: <Widget>[
             // NOTE: the period-over-period change chips are intentionally
             // hidden until the backend ships a real, consistent MoM figure for
@@ -830,7 +945,7 @@ class _HeroSkeleton extends StatelessWidget {
           crossAxisCount: 2,
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
-          childAspectRatio: 1.45,
+          childAspectRatio: 1.5,
           children: const <Widget>[
             SkeletonCard(children: <Widget>[
               SkeletonBlock(width: 80, height: 12),
