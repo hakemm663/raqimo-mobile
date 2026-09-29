@@ -864,16 +864,16 @@ class _SummaryBlock extends StatelessWidget {
         const SizedBox(height: 10),
         _PaidRateCaption(rate: data.collectionRate, isArabic: isArabic),
         const SizedBox(height: 14),
-        // NOTE: the period-over-period change chips are intentionally hidden
-        // until the backend ships a real, consistent change figure for these
-        // amounts. Re-add `changePct: data.<x>ChangePct` once the API provides
-        // it. Two content-sized rows (not a uniform GridView) so a taller card
-        // never forces empty space into its neighbours.
+        // Change %s come from the backend home-dashboard report and render a
+        // coloured trend chip; a null (backend reported no meaningful change)
+        // hides the chip. Two content-sized rows (not a uniform GridView) so a
+        // taller card never forces empty space into its neighbours.
         _KpiRow(
           left: StatCard(
             label: isArabic ? 'اللي فوترته' : 'Money you billed',
             amount: data.revenue,
             currencyCode: data.currencyCode,
+            changePct: data.revenueChangePct,
             accent: AppColors.brandBlue,
             icon: Icons.receipt_long_outlined,
           ),
@@ -881,6 +881,7 @@ class _SummaryBlock extends StatelessWidget {
             label: isArabic ? 'اللي وصلك' : 'Money you got in',
             amount: data.collected,
             currencyCode: data.currencyCode,
+            changePct: data.collectedChangePct,
             accent: AppColors.positive,
             icon: Icons.check_circle_outline,
           ),
@@ -891,6 +892,7 @@ class _SummaryBlock extends StatelessWidget {
             label: isArabic ? 'اللي صرفته' : 'Money you spent',
             amount: data.expenses,
             currencyCode: data.currencyCode,
+            changePct: data.expensesChangePct,
             higherIsBetter: false,
             accent: AppColors.negative,
             icon: Icons.trending_down_rounded,

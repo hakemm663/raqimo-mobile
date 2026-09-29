@@ -1,10 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:raqimo/core/error/failures.dart';
-import 'package:raqimo/features/expenses/domain/entities/expense.dart';
-import 'package:raqimo/features/expenses/domain/repositories/expense_repository.dart';
 import 'package:raqimo/features/home/domain/entities/account_readiness.dart';
-import 'package:raqimo/features/home/domain/entities/home_change.dart';
 import 'package:raqimo/features/home/domain/entities/home_summary.dart';
 import 'package:raqimo/features/home/domain/entities/smart_tip.dart';
 import 'package:raqimo/features/home/domain/repositories/account_health_repository.dart';
@@ -14,9 +11,6 @@ import 'package:raqimo/features/home/domain/usecases/get_home_summary.dart';
 import 'package:raqimo/features/home/domain/usecases/get_smart_tips.dart';
 import 'package:raqimo/features/home/presentation/cubit/home_cubit.dart';
 import 'package:raqimo/features/home/presentation/cubit/home_state.dart';
-import 'package:raqimo/features/invoices/domain/entities/invoice_list_item.dart';
-import 'package:raqimo/features/invoices/domain/entities/invoice_status.dart';
-import 'package:raqimo/features/invoices/domain/repositories/invoice_repository.dart';
 import 'package:raqimo/features/reports/domain/entities/report_summary.dart';
 import 'package:raqimo/features/reports/domain/repositories/reports_repository.dart';
 import 'package:raqimo/features/reports/domain/usecases/get_cash_flow_forecast.dart';
@@ -24,37 +18,11 @@ import 'package:raqimo/features/reports/domain/usecases/get_monthly_position.dar
 import 'package:raqimo/features/reports/domain/usecases/get_receivables_aging.dart';
 import 'package:raqimo/features/reports/domain/usecases/get_top_customers.dart';
 
-class _FakeInvoiceRepo implements InvoiceRepository {
-  _FakeInvoiceRepo(this.result);
-  final Either<Failure, List<InvoiceListItem>> result;
-  @override
-  Future<Either<Failure, List<InvoiceListItem>>> getInvoices({
-    String? status,
-    int? limit,
-  }) async =>
-      result;
-  @override
-  dynamic noSuchMethod(Invocation i) => throw UnimplementedError();
-}
-
-class _FakeExpenseRepo implements ExpenseRepository {
-  _FakeExpenseRepo(this.result);
-  final Either<Failure, List<Expense>> result;
-  @override
-  Future<Either<Failure, List<Expense>>> getExpenses({
-    String? category,
-    int? limit,
-  }) async =>
-      result;
-  @override
-  dynamic noSuchMethod(Invocation i) => throw UnimplementedError();
-}
-
 class _FakeHomeRepo implements HomeRepository {
   _FakeHomeRepo(this.result);
-  final Either<Failure, HomeChange> result;
+  final Either<Failure, HomeSummary> result;
   @override
-  Future<Either<Failure, HomeChange>> getChange() async => result;
+  Future<Either<Failure, HomeSummary>> getSummary() async => result;
 }
 
 class _FakeAccountHealthRepo implements AccountHealthRepository {
@@ -126,20 +94,27 @@ const AccountReadiness _readiness = AccountReadiness(
     ReadinessItem(key: 'tax_number', labelEn: 'Add tax', labelAr: 'ضريبة'),
   ],
 );
-final InvoiceListItem _paidInvoice = InvoiceListItem(
-  id: 'i1',
-  invoiceNumber: 'INV',
-  customerName: 'C',
-  total: 100,
-  amountPaid: 100,
-  currencyCode: 'EGP',
-  status: InvoiceStatus.paid,
-  issuedAt: DateTime(2026, 1, 1),
-  dueAt: null,
+const HomeSummary _summary = HomeSummary(
+  netProfit: 100,
+  revenue: 1000,
+  collected: 800,
+  expenses: 700,
+  outstanding: 200,
+  outstandingInvoiceCount: 2,
+  collectionRate: 80,
+);
+const HomeSummary _zeroSummary = HomeSummary(
+  netProfit: 0,
+  revenue: 0,
+  collected: 0,
+  expenses: 0,
+  outstanding: 0,
+  outstandingInvoiceCount: 0,
+  collectionRate: 0,
 );
 
 HomeCubit _buildCubit({
-  Either<Failure, List<InvoiceListItem>>? invoices,
+  Either<Failure, HomeSummary>? summary,
   Either<Failure, List<TopCustomer>>? topCustomers,
   Either<Failure, List<AgingBucket>>? aging,
   Either<Failure, AccountReadiness>? readiness,
@@ -151,11 +126,7 @@ HomeCubit _buildCubit({
     position: right(_position),
   );
   return HomeCubit(
-    GetHomeSummary(
-      _FakeInvoiceRepo(invoices ?? right(<InvoiceListItem>[_paidInvoice])),
-      _FakeExpenseRepo(right(<Expense>[])),
-      _FakeHomeRepo(right(const HomeChange())),
-    ),
+    GetHomeSummary(_FakeHomeRepo(summary ?? right(_summary))),
     GetAccountReadiness(_FakeAccountHealthRepo(readiness ?? right(_readiness))),
     GetTopCustomers(reports),
     GetReceivablesAging(reports),
@@ -177,17 +148,15 @@ void main() {
     expect(cubit.state.moneyOnTheWay, isA<SectionData<List<AgingBucket>>>());
     expect(cubit.state.forecast, isA<SectionData<CashFlowForecast>>());
     expect(cubit.state.monthlyPosition, isA<SectionData<MonthlyPosition>>());
-    // Tips are derived after the sections resolve (overdue bucket + healthy
-    // net profit => at least one tip).
+    // Tips are derived after the sections resolve (overdue bucket => a tip).
     expect(cubit.state.tips, isA<SectionData<List<SmartTip>>>());
 
     await cubit.close();
   });
 
   test('tips resolve to SectionEmpty when nothing is worth saying', () async {
-    // No overdue, nothing owed, full collection, not burning, no profit.
     final HomeCubit cubit = _buildCubit(
-      invoices: right(<InvoiceListItem>[]),
+      summary: right(_zeroSummary),
       topCustomers: right(<TopCustomer>[]),
       aging: right(<AgingBucket>[]),
     );
@@ -201,7 +170,7 @@ void main() {
   test('a failing summary degrades ONLY its section — others stay loaded',
       () async {
     final HomeCubit cubit = _buildCubit(
-      invoices: left(const ServerFailure()),
+      summary: left(const ServerFailure()),
     );
 
     await cubit.load();

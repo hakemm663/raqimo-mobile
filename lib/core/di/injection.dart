@@ -194,14 +194,10 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<AccountHealthRepository>(
       () => AccountHealthRepositoryImpl(getIt()),
     )
-    // Amounts come from the invoice + expense lists (web-identical); the
-    // change %s come from the home-dashboard report.
+    // Amounts + change %s both come straight from the backend home-dashboard
+    // report (single source of truth — mobile == web).
     ..registerLazySingleton<GetHomeSummary>(
-      () => GetHomeSummary(
-        getIt<InvoiceRepository>(),
-        getIt<ExpenseRepository>(),
-        getIt<HomeRepository>(),
-      ),
+      () => GetHomeSummary(getIt<HomeRepository>()),
     )
     ..registerLazySingleton<GetAccountReadiness>(
         () => GetAccountReadiness(getIt<AccountHealthRepository>()))

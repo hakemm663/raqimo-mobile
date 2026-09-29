@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/api/backend_api_client.dart';
 import '../../../../core/error/failures.dart';
-import '../../domain/entities/home_change.dart';
+import '../../domain/entities/home_summary.dart';
 import '../../domain/repositories/home_repository.dart';
 import '../datasources/home_remote_data_source.dart';
 
@@ -10,9 +10,9 @@ class HomeRepositoryImpl implements HomeRepository {
   const HomeRepositoryImpl(this._remote);
 
   @override
-  Future<Either<Failure, HomeChange>> getChange() async {
+  Future<Either<Failure, HomeSummary>> getSummary() async {
     try {
-      return right(await _remote.getChange());
+      return right(await _remote.getSummary());
     } on BackendApiException catch (e) {
       return left(
         e.isNetwork
