@@ -824,7 +824,31 @@ class _SmartTipsSection extends StatelessWidget {
   }
 }
 
-/// The hero Net Profit card, the 2×2 KPI grid and the paid-rate caption —
+/// One row of two equal-width KPI tiles that size to the taller of the two
+/// (via [IntrinsicHeight] + stretch) — so a card with an extra caption line
+/// never forces empty space into the whole grid the way [GridView.count] does.
+class _KpiRow extends StatelessWidget {
+  const _KpiRow({required this.left, required this.right});
+
+  final Widget left;
+  final Widget right;
+
+  @override
+  Widget build(BuildContext context) {
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Expanded(child: left),
+          const SizedBox(width: 12),
+          Expanded(child: right),
+        ],
+      ),
+    );
+  }
+}
+
+/// The hero Net Profit card, the KPI tiles and the paid-rate caption —
 /// everything driven by the single [HomeSummary].
 class _SummaryBlock extends StatelessWidget {
   const _SummaryBlock({required this.data, required this.isArabic});
@@ -840,54 +864,47 @@ class _SummaryBlock extends StatelessWidget {
         const SizedBox(height: 10),
         _PaidRateCaption(rate: data.collectionRate, isArabic: isArabic),
         const SizedBox(height: 14),
-        GridView.count(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          crossAxisCount: 2,
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: 1.5,
-          children: <Widget>[
-            // NOTE: the period-over-period change chips are intentionally
-            // hidden until the backend ships a real, consistent MoM figure for
-            // these list-derived amounts (see the backend home-analytics
-            // brief). The old backend field returned a flat 0.0 and a
-            // client-side MoM was misleading, so no chip is better than a
-            // wrong one. Re-add `changePct: data.<x>ChangePct` once the API
-            // provides it.
-            StatCard(
-              label: isArabic ? 'اللي فوترته' : 'Money you billed',
-              amount: data.revenue,
-              currencyCode: data.currencyCode,
-              accent: AppColors.brandBlue,
-              icon: Icons.receipt_long_outlined,
-            ),
-            StatCard(
-              label: isArabic ? 'اللي وصلك' : 'Money you got in',
-              amount: data.collected,
-              currencyCode: data.currencyCode,
-              accent: AppColors.positive,
-              icon: Icons.check_circle_outline,
-            ),
-            StatCard(
-              label: isArabic ? 'اللي صرفته' : 'Money you spent',
-              amount: data.expenses,
-              currencyCode: data.currencyCode,
-              higherIsBetter: false,
-              accent: AppColors.negative,
-              icon: Icons.trending_down_rounded,
-            ),
-            StatCard(
-              label: isArabic ? 'اللي ليك عند الناس' : 'People who owe you',
-              amount: data.outstanding,
-              currencyCode: data.currencyCode,
-              changeLabel: isArabic
-                  ? 'على ${data.outstandingInvoiceCount} فاتورة'
-                  : 'across ${data.outstandingInvoiceCount} invoices',
-              accent: AppColors.warning,
-              icon: Icons.hourglass_empty_rounded,
-            ),
-          ],
+        // NOTE: the period-over-period change chips are intentionally hidden
+        // until the backend ships a real, consistent change figure for these
+        // amounts. Re-add `changePct: data.<x>ChangePct` once the API provides
+        // it. Two content-sized rows (not a uniform GridView) so a taller card
+        // never forces empty space into its neighbours.
+        _KpiRow(
+          left: StatCard(
+            label: isArabic ? 'اللي فوترته' : 'Money you billed',
+            amount: data.revenue,
+            currencyCode: data.currencyCode,
+            accent: AppColors.brandBlue,
+            icon: Icons.receipt_long_outlined,
+          ),
+          right: StatCard(
+            label: isArabic ? 'اللي وصلك' : 'Money you got in',
+            amount: data.collected,
+            currencyCode: data.currencyCode,
+            accent: AppColors.positive,
+            icon: Icons.check_circle_outline,
+          ),
+        ),
+        const SizedBox(height: 12),
+        _KpiRow(
+          left: StatCard(
+            label: isArabic ? 'اللي صرفته' : 'Money you spent',
+            amount: data.expenses,
+            currencyCode: data.currencyCode,
+            higherIsBetter: false,
+            accent: AppColors.negative,
+            icon: Icons.trending_down_rounded,
+          ),
+          right: StatCard(
+            label: isArabic ? 'اللي ليك عند الناس' : 'People who owe you',
+            amount: data.outstanding,
+            currencyCode: data.currencyCode,
+            changeLabel: isArabic
+                ? 'على ${data.outstandingInvoiceCount} فاتورة'
+                : 'across ${data.outstandingInvoiceCount} invoices',
+            accent: AppColors.warning,
+            icon: Icons.hourglass_empty_rounded,
+          ),
         ),
       ],
     );
