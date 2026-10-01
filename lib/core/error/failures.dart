@@ -6,7 +6,14 @@ sealed class Failure {
 }
 
 final class ServerFailure extends Failure {
-  const ServerFailure({super.debugMessage});
+  /// A message the Raqimo API wrote for the owner (4xx business rules such as
+  /// "Free plan limit reached" or "That is more than the EGP 500 still owed").
+  /// Safe to show as-is; null for 5xx/unknown errors.
+  final String? userMessage;
+
+  /// Stable machine code from the API (e.g. `free_plan_limit`).
+  final String? code;
+  const ServerFailure({super.debugMessage, this.userMessage, this.code});
 }
 
 final class NetworkFailure extends Failure {

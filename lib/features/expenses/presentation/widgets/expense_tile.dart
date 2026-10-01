@@ -5,9 +5,12 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../domain/entities/expense.dart';
 
 class ExpenseTile extends StatelessWidget {
-  const ExpenseTile({super.key, required this.expense, this.onDelete});
+  const ExpenseTile({super.key, required this.expense, this.onDelete, this.onOpenReceipt});
   final Expense expense;
   final VoidCallback? onDelete;
+
+  /// Shown only when a receipt is actually stored for this expense.
+  final VoidCallback? onOpenReceipt;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +62,12 @@ class ExpenseTile extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (expense.hasReceipt && onOpenReceipt != null)
+                  IconButton(
+                    icon: const Icon(Icons.receipt_long_outlined, size: 20),
+                    tooltip: 'Receipt',
+                    onPressed: onOpenReceipt,
+                  ),
                 const SizedBox(width: 8),
                 Text(
                   formatMoney(expense.amount, currencyCode: expense.currency),

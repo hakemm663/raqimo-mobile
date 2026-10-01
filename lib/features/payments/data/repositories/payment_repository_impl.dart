@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/error/api_failure.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/payment.dart';
 import '../../domain/repositories/payment_repository.dart';
@@ -14,7 +15,7 @@ class PaymentRepositoryImpl implements PaymentRepository {
     try {
       return right(await _remote.getPayments(invoiceId: invoiceId));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -39,7 +40,7 @@ class PaymentRepositoryImpl implements PaymentRepository {
         paidAt: paidAt,
       ));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -51,7 +52,7 @@ class PaymentRepositoryImpl implements PaymentRepository {
       await _remote.deletePayment(id);
       return right(unit);
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }

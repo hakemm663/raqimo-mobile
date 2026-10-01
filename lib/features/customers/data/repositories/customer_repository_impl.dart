@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/error/api_failure.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/customer.dart';
 import '../../domain/entities/customer_statement.dart';
@@ -16,7 +17,7 @@ class CustomerRepositoryImpl implements CustomerRepository {
     try {
       return right(await _remote.getCustomers(search: search));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -27,7 +28,7 @@ class CustomerRepositoryImpl implements CustomerRepository {
     try {
       return right(await _remote.getCustomer(id));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -39,7 +40,7 @@ class CustomerRepositoryImpl implements CustomerRepository {
     try {
       return right(await _remote.getCustomerStatement(id));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -70,7 +71,7 @@ class CustomerRepositoryImpl implements CustomerRepository {
         notes: notes,
       ));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -103,7 +104,7 @@ class CustomerRepositoryImpl implements CustomerRepository {
         notes: notes,
       ));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -115,7 +116,7 @@ class CustomerRepositoryImpl implements CustomerRepository {
       await _remote.deleteCustomer(id);
       return right(unit);
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }

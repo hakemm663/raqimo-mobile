@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/injection.dart';
+import '../../../../core/l10n/tr.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/utils/whatsapp.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../payments/domain/entities/payment.dart';
 import '../../domain/entities/invoice.dart';
+import '../../domain/entities/invoice_event.dart';
 import '../../domain/entities/invoice_status.dart';
 import '../cubit/invoice_detail_cubit.dart';
 import '../cubit/invoice_detail_state.dart';
@@ -24,8 +27,7 @@ class InvoiceDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) =>
-          getIt<InvoiceDetailCubit>()..load(invoiceId),
+      create: (_) => getIt<InvoiceDetailCubit>()..load(invoiceId),
       child: const _InvoiceDetailView(),
     );
   }
@@ -38,99 +40,113 @@ class _InvoiceDetailView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<InvoiceDetailCubit, InvoiceDetailState>(
       builder: (context, state) => switch (state) {
-        InvoiceDetailLoading() => const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          ),
+        InvoiceDetailLoading() => const Scaffold(body: Center(child: CircularProgressIndicator())),
         InvoiceDetailError(:final message) => Scaffold(
-            appBar: const RaqimoAppBar(title: 'Invoice'),
+            appBar: RaqimoAppBar(title: context.tr('Invoice', 'الفاتورة')),
             body: Center(
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text(message),
-                const SizedBox(height: 12),
-                ElevatedButton(
-                  onPressed: () => context
-                      .read<InvoiceDetailCubit>()
-                      .load(''),
-                  child: const Text('Retry'),
-                ),
-              ]),
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(message, textAlign: TextAlign.center),
+                  const SizedBox(height: 12),
+                  ElevatedButton(
+                    onPressed: () => context.read<InvoiceDetailCubit>().retry(),
+                    child: Text(context.tr('Retry', 'إعادة المحاولة')),
+                  ),
+                ]),
+              ),
             ),
           ),
-        InvoiceDetailLoaded(:final invoice, :final shareUrl, :final shareLoading) =>
-          _LoadedView(
-              invoice: invoice,
-              shareUrl: shareUrl,
-              shareLoading: shareLoading),
+        InvoiceDetailLoaded() => _LoadedView(state: state),
       },
     );
   }
 }
 
 class _LoadedView extends StatelessWidget {
-  const _LoadedView({
-    required this.invoice,
-    this.shareUrl,
-    required this.shareLoading,
-  });
-  final Invoice invoice;
-  final String? shareUrl;
-  final bool shareLoading;
+  const _LoadedView({required this.state});
+  final InvoiceDetailLoaded state;
+
+  Invoice get invoice => state.invoice;
+
+  String _message(BuildContext context, String url) {
+    final String amount = formatMoney(invoice.outstanding > 0 ? invoice.outstanding : invoice.total,
+        currencyCode: invoice.currency);
+    final String name = invoice.customer?.name ?? '';
+    return context.tr(
+      'Hi $name, here is your invoice ${invoice.invoiceNumber} for $amount:\n$url',
+      'مرحبًا $name، هذه فاتورتك رقم ${invoice.invoiceNumber} بقيمة $amount:\n$url',
+    );
+  }
 
   Future<void> _share(BuildContext context) async {
-    final (String? url, String? error) =
-        await context.read<InvoiceDetailCubit>().share(invoice.id);
+    final InvoiceDetailCubit cubit = context.read<InvoiceDetailCubit>();
+    final (String? url, String? error) = await cubit.share();
     if (!context.mounted) return;
     if (url == null) {
-      AppSnackbar.error(
-          context, error ?? 'Could not create a share link. Please try again.');
+      AppSnackbar.error(context, error ?? context.tr('Could not create a share link.', 'تعذّر إنشاء الرابط.'));
       return;
     }
     await showModalBottomSheet<void>(
       context: context,
-      builder: (_) => _ShareSheet(url: url),
+      builder: (_) => _ShareSheet(
+        url: url,
+        message: _message(context, url),
+        phone: invoice.customer?.phone,
+        onShared: cubit.markShared,
+      ),
     );
   }
 
+  Future<void> _send(BuildContext context) async {
+    final InvoiceDetailCubit cubit = context.read<InvoiceDetailCubit>();
+    final String? error = await cubit.send();
+    if (!context.mounted) return;
+    if (error != null) {
+      AppSnackbar.error(context, error);
+      return;
+    }
+    AppSnackbar.success(context, context.tr('Invoice sent — share the link with your customer', 'تم إصدار الفاتورة — شارك الرابط مع عميلك'));
+  }
+
+  Future<void> _pdf(BuildContext context) async {
+    final (List<int>? bytes, String? error) = await context.read<InvoiceDetailCubit>().pdf();
+    if (!context.mounted) return;
+    if (bytes == null) {
+      if (error != null) AppSnackbar.error(context, error);
+      return;
+    }
+    await Share.shareXFiles(<XFile>[
+      XFile.fromData(Uint8List.fromList(bytes), mimeType: 'application/pdf', name: '${invoice.invoiceNumber}.pdf'),
+    ], subject: invoice.invoiceNumber);
+  }
+
   Future<void> _void(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
+    final bool? confirmed = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog.adaptive(
-        title: const Text('Void invoice?'),
-        content: const Text(
-            'This will mark the invoice as void. This cannot be undone.'),
+      builder: (dialogContext) => AlertDialog.adaptive(
+        title: Text(context.tr('Void this invoice?', 'إلغاء هذه الفاتورة؟')),
+        content: Text(context.tr(
+          'It stays in your records as void and no longer counts as money owed. This cannot be undone.',
+          'ستبقى في سجلاتك كفاتورة ملغاة ولن تُحسب كمبلغ مستحق. لا يمكن التراجع عن ذلك.',
+        )),
         actions: [
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(context.tr('Keep', 'إبقاء'))),
           TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
             style: TextButton.styleFrom(foregroundColor: AppColors.negative),
-            child: const Text('Void'),
+            child: Text(context.tr('Void', 'إلغاء الفاتورة')),
           ),
         ],
       ),
     );
-    if (confirmed == true && context.mounted) {
-      final String? error =
-          await context.read<InvoiceDetailCubit>().voidInvoice(invoice.id);
-      if (!context.mounted) return;
-      if (error != null) {
-        AppSnackbar.error(context, error);
-        return;
-      }
-      Navigator.of(context).pop(true);
-    }
-  }
-
-  Future<void> _setStatus(BuildContext context, String status) async {
-    final String? error =
-        await context.read<InvoiceDetailCubit>().updateStatus(invoice.id, status);
+    if (confirmed != true || !context.mounted) return;
+    final String? error = await context.read<InvoiceDetailCubit>().voidInvoice();
     if (!context.mounted) return;
-    if (error == null) {
-      AppSnackbar.success(context, 'Status updated');
-    } else {
+    if (error != null) {
       AppSnackbar.error(context, error);
+    } else {
+      AppSnackbar.success(context, context.tr('Invoice voided', 'تم إلغاء الفاتورة'));
     }
   }
 
@@ -143,9 +159,7 @@ class _LoadedView extends StatelessWidget {
       builder: (_) => _RecordPaymentSheet(invoice: invoice),
     );
     if (result == null || !context.mounted) return;
-
     final String? error = await cubit.recordPayment(
-      invoiceId: invoice.id,
       amount: result.amount,
       currency: invoice.currency,
       method: result.method.wire,
@@ -154,189 +168,304 @@ class _LoadedView extends StatelessWidget {
     );
     if (!context.mounted) return;
     if (error == null) {
-      AppSnackbar.success(context, 'Payment recorded');
+      AppSnackbar.success(context, context.tr('Payment recorded', 'تم تسجيل الدفعة'));
     } else {
       AppSnackbar.error(context, error);
     }
   }
 
+  Future<void> _deletePayment(BuildContext context, Payment p) async {
+    final bool? ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog.adaptive(
+        title: Text(context.tr('Remove this payment?', 'حذف هذه الدفعة؟')),
+        content: Text(context.tr(
+          'Use this only for a payment recorded by mistake. The invoice balance will be recalculated.',
+          'استخدم هذا فقط لدفعة سُجّلت بالخطأ. سيُعاد حساب رصيد الفاتورة.',
+        )),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(context.tr('Cancel', 'إلغاء'))),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.negative),
+            child: Text(context.tr('Remove', 'حذف')),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    final String? error = await context.read<InvoiceDetailCubit>().deletePayment(p.id);
+    if (!context.mounted) return;
+    if (error != null) AppSnackbar.error(context, error);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final canShare = invoice.isShareable;
-    final canVoid = invoice.status != InvoiceStatus.voided;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final String locale = context.isArabic ? 'ar' : 'en';
+    final DateFormat dateFmt = DateFormat.yMMMd(locale);
 
     return Scaffold(
       appBar: RaqimoAppBar(
         title: invoice.invoiceNumber,
         actions: [
-          if (canShare)
-            shareLoading
+          if (invoice.isShareable)
+            state.shareLoading
                 ? const Padding(
                     padding: EdgeInsets.all(16),
-                    child: SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
+                    child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
                   )
                 : IconButton(
                     icon: const Icon(Icons.share_outlined),
-                    tooltip: 'Share',
+                    tooltip: context.tr('Share', 'مشاركة'),
                     onPressed: () => _share(context),
                   ),
-          if (canVoid)
+          if (invoice.status != InvoiceStatus.voided)
+            state.pdfLoading
+                ? const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                  )
+                : IconButton(
+                    icon: const Icon(Icons.picture_as_pdf_outlined),
+                    tooltip: 'PDF',
+                    onPressed: () => _pdf(context),
+                  ),
+          if (invoice.canVoid)
             PopupMenuButton<String>(
               onSelected: (v) {
-                if (v == 'void') {
-                  _void(context);
-                } else {
-                  _setStatus(context, v);
-                }
+                if (v == 'void') _void(context);
               },
               itemBuilder: (_) => <PopupMenuEntry<String>>[
-                if (invoice.status != InvoiceStatus.draft)
-                  const PopupMenuItem<String>(
-                      value: 'draft', child: Text('Mark as Draft')),
-                if (invoice.status != InvoiceStatus.sent)
-                  const PopupMenuItem<String>(
-                      value: 'sent', child: Text('Mark as Sent')),
-                if (invoice.status != InvoiceStatus.overdue)
-                  const PopupMenuItem<String>(
-                      value: 'overdue', child: Text('Mark as Overdue')),
-                const PopupMenuDivider(),
-                const PopupMenuItem<String>(
+                PopupMenuItem<String>(
                   value: 'void',
-                  child: Text('Void invoice',
-                      style: TextStyle(color: AppColors.negative)),
+                  child: Text(context.tr('Void invoice', 'إلغاء الفاتورة'), style: const TextStyle(color: AppColors.negative)),
                 ),
               ],
             ),
         ],
       ),
-      body: CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.all(16),
-            sliver: SliverList.list(children: [
-              _StatusRow(invoice: invoice),
-              const SizedBox(height: 16),
-              if (invoice.customer != null) ...[
-                _InfoCard(
-                  title: 'Customer',
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(invoice.customer!.name,
-                          style: Theme.of(context).textTheme.titleMedium),
-                      if (invoice.customer!.company != null) ...[
-                        const SizedBox(height: 2),
-                        Text(invoice.customer!.company!,
-                            style: Theme.of(context).textTheme.bodySmall),
-                      ],
-                      if (invoice.customer!.phone != null) ...[
-                        const SizedBox(height: 2),
-                        Text(invoice.customer!.phone!,
-                            style: Theme.of(context).textTheme.bodySmall),
-                      ],
-                    ],
-                  ),
+      body: RefreshIndicator(
+        onRefresh: () => context.read<InvoiceDetailCubit>().load(invoice.id, quiet: true),
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            _StatusRow(invoice: invoice),
+            if (invoice.isDraft) ...[
+              const SizedBox(height: 12),
+              _Banner(
+                icon: Icons.edit_note,
+                text: context.tr(
+                  "This is a draft. It isn't counted as money owed and has no link until you send it.",
+                  'هذه مسودة. لا تُحسب كمبلغ مستحق ولا رابط لها حتى تصدرها.',
                 ),
-                const SizedBox(height: 12),
-              ],
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  icon: const Icon(Icons.send_outlined),
+                  label: Text(context.tr('Send invoice', 'إصدار الفاتورة')),
+                  onPressed: () => _send(context),
+                ),
+              ),
+            ],
+            const SizedBox(height: 16),
+            if (invoice.customer != null) ...[
               _InfoCard(
-                title: 'Dates',
-                child: Row(children: [
+                title: context.tr('Customer', 'العميل'),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(
+                    context.isArabic && (invoice.customer!.nameAr?.isNotEmpty ?? false)
+                        ? invoice.customer!.nameAr!
+                        : invoice.customer!.name,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  if (invoice.customer!.company != null) ...[
+                    const SizedBox(height: 2),
+                    Text(invoice.customer!.company!, style: Theme.of(context).textTheme.bodySmall),
+                  ],
+                  if (invoice.customer!.phone != null) ...[
+                    const SizedBox(height: 2),
+                    Text(invoice.customer!.phone!, textDirection: TextDirection.ltr, style: Theme.of(context).textTheme.bodySmall),
+                  ],
+                ]),
+              ),
+              const SizedBox(height: 12),
+            ],
+            _InfoCard(
+              title: context.tr('Dates', 'التواريخ'),
+              child: Row(children: [
+                Expanded(child: _LabelValue(label: context.tr('Issued', 'تاريخ الإصدار'), value: dateFmt.format(invoice.issueDate))),
+                if (invoice.dueDate != null)
                   Expanded(
                     child: _LabelValue(
-                      label: 'Issue date',
-                      value: DateFormat('MMM d, y').format(invoice.issueDate),
+                      label: context.tr('Due', 'تاريخ الاستحقاق'),
+                      value: dateFmt.format(invoice.dueDate!),
+                      valueColor: invoice.status == InvoiceStatus.overdue ? AppColors.negative : null,
                     ),
                   ),
-                  if (invoice.dueDate != null)
+              ]),
+            ),
+            const SizedBox(height: 12),
+            _InfoCard(
+              title: context.tr('Items', 'البنود'),
+              child: Column(children: [
+                for (final item in invoice.items) ...[
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
-                      child: _LabelValue(
-                        label: 'Due date',
-                        value:
-                            DateFormat('MMM d, y').format(invoice.dueDate!),
-                        valueColor: invoice.dueDate!.isBefore(DateTime.now()) &&
-                                invoice.status != InvoiceStatus.paid
-                            ? AppColors.negative
-                            : null,
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(item.description),
+                        Text(
+                          '${_qty(item.quantity)} × ${formatMoney(item.unitPrice, currencyCode: invoice.currency)}',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ]),
+                    ),
+                    Text(formatMoney(item.lineTotal, currencyCode: invoice.currency)),
+                  ]),
+                  if (item != invoice.items.last) const Divider(height: 16),
+                ],
+              ]),
+            ),
+            const SizedBox(height: 12),
+            _TotalsCard(invoice: invoice, isDark: isDark),
+            if (invoice.canRecordPayment && invoice.outstanding > 0) ...[
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  icon: const Icon(Icons.check_circle_outline),
+                  label: Text(context.tr(
+                    'Record payment · ${formatMoney(invoice.outstanding, currencyCode: invoice.currency)}',
+                    'تسجيل دفعة · ${formatMoney(invoice.outstanding, currencyCode: invoice.currency)}',
+                  )),
+                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.positive, foregroundColor: Colors.white),
+                  onPressed: () => _recordPayment(context),
+                ),
+              ),
+            ],
+            if (state.payments.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              _InfoCard(
+                title: context.tr('Payments', 'المدفوعات'),
+                child: Column(children: [
+                  for (final Payment p in state.payments)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      dense: true,
+                      leading: const Icon(Icons.payments_outlined, color: AppColors.positive),
+                      title: Text(formatMoney(p.amount, currencyCode: p.currency)),
+                      subtitle: Text([
+                        dateFmt.format(p.paidAt),
+                        if (PaymentMethod.fromWire(p.method) case final PaymentMethod m)
+                          context.isArabic ? m.labelAr : m.label,
+                        if (p.reference != null && p.reference!.isNotEmpty) p.reference!,
+                      ].join(' · ')),
+                      trailing: IconButton(
+                        icon: const Icon(Icons.delete_outline, size: 20),
+                        tooltip: context.tr('Remove payment', 'حذف الدفعة'),
+                        onPressed: () => _deletePayment(context, p),
                       ),
                     ),
                 ]),
               ),
+            ],
+            if (invoice.notes != null && invoice.notes!.isNotEmpty) ...[
               const SizedBox(height: 12),
               _InfoCard(
-                title: 'Line items',
-                child: Column(
-                  children: [
-                    for (final item in invoice.items) ...[
-                      Row(children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(item.description),
-                              Text(
-                                '${_qty(item.quantity)} × ${formatMoney(item.unitPrice, currencyCode: invoice.currency)}',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Text(formatMoney(item.lineTotal,
-                            currencyCode: invoice.currency)),
-                      ]),
-                      if (item != invoice.items.last)
-                        const Divider(height: 16),
-                    ],
-                  ],
-                ),
+                title: context.tr('Notes', 'ملاحظات'),
+                child: Text(invoice.notes!, style: Theme.of(context).textTheme.bodyMedium),
               ),
+            ],
+            if (state.shareUrl != null) ...[
               const SizedBox(height: 12),
-              _TotalsCard(invoice: invoice, isDark: isDark),
-              if (invoice.outstanding > 0 &&
-                  invoice.status != InvoiceStatus.voided) ...[
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    icon: const Icon(Icons.check_circle_outline),
-                    label: Text(
-                      'Record payment · ${formatMoney(invoice.outstanding, currencyCode: invoice.currency)}',
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.positive,
-                      foregroundColor: Colors.white,
-                    ),
-                    onPressed: () => _recordPayment(context),
-                  ),
-                ),
-              ],
-              if (invoice.notes != null && invoice.notes!.isNotEmpty) ...[
-                const SizedBox(height: 12),
-                _InfoCard(
-                  title: 'Notes',
-                  child: Text(invoice.notes!,
-                      style: Theme.of(context).textTheme.bodyMedium),
-                ),
-              ],
-              if (shareUrl != null) ...[
-                const SizedBox(height: 12),
-                _ShareLinkCard(url: shareUrl!),
-              ],
-              const SizedBox(height: 32),
-            ]),
-          ),
-        ],
+              _ShareLinkCard(url: state.shareUrl!),
+            ],
+            if (state.events.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              _InfoCard(
+                title: context.tr('Activity', 'النشاط'),
+                child: Column(children: [
+                  for (final InvoiceEvent e in state.events) _EventRow(event: e),
+                ]),
+              ),
+            ],
+            const SizedBox(height: 32),
+          ],
+        ),
       ),
     );
   }
 
-  String _qty(double q) =>
-      q == q.truncateToDouble() ? q.toInt().toString() : q.toStringAsFixed(2);
+  String _qty(double q) => q == q.truncateToDouble() ? q.toInt().toString() : q.toStringAsFixed(2);
+}
+
+class _EventRow extends StatelessWidget {
+  const _EventRow({required this.event});
+  final InvoiceEvent event;
+
+  @override
+  Widget build(BuildContext context) {
+    final (IconData icon, String en, String ar, Color color) = switch (event.type) {
+      'created' => (Icons.note_add_outlined, 'Created', 'تم الإنشاء', Colors.grey),
+      'sent' => (Icons.send_outlined, 'Sent', 'تم الإصدار', AppColors.brand),
+      'delivered' => (Icons.mark_email_read_outlined, 'Shared${_via(event.channel)}', 'تمت المشاركة${_viaAr(event.channel)}', AppColors.brand),
+      'opened' || 'viewed' => (Icons.visibility_outlined, 'Opened by your customer', 'فتحها عميلك', Colors.teal),
+      'paid' => (Icons.check_circle_outline, 'Paid in full', 'سُددت بالكامل', AppColors.positive),
+      'partial_payment' || 'payment' => (Icons.payments_outlined, 'Payment received', 'تم استلام دفعة', AppColors.positive),
+      'overdue' => (Icons.warning_amber_outlined, 'Became overdue', 'أصبحت متأخرة', AppColors.negative),
+      'void' || 'voided' => (Icons.block_outlined, 'Voided', 'أُلغيت', AppColors.negative),
+      'reminder_sent' => (Icons.notifications_active_outlined, 'Reminder sent', 'تم إرسال تذكير', AppColors.brand),
+      _ => (Icons.circle_outlined, event.type, event.type, Colors.grey),
+    };
+    final String when = DateFormat.yMMMd(context.isArabic ? 'ar' : 'en').add_jm().format(event.createdAt);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(children: [
+        Icon(icon, size: 18, color: color),
+        const SizedBox(width: 10),
+        Expanded(child: Text(context.tr(en, ar))),
+        Text(when, style: Theme.of(context).textTheme.bodySmall),
+      ]),
+    );
+  }
+
+  static String _via(String? c) => switch (c) {
+        'whatsapp' => ' on WhatsApp',
+        'email' => ' by email',
+        'sms' => ' by SMS',
+        _ => '',
+      };
+  static String _viaAr(String? c) => switch (c) {
+        'whatsapp' => ' عبر واتساب',
+        'email' => ' بالبريد',
+        'sms' => ' برسالة',
+        _ => '',
+      };
+}
+
+class _Banner extends StatelessWidget {
+  const _Banner({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.amber.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.amber.withValues(alpha: 0.35)),
+      ),
+      child: Row(children: [
+        Icon(icon, color: Colors.amber.shade700, size: 20),
+        const SizedBox(width: 10),
+        Expanded(child: Text(text, style: Theme.of(context).textTheme.bodySmall)),
+      ]),
+    );
+  }
 }
 
 class _StatusRow extends StatelessWidget {
@@ -350,10 +479,7 @@ class _StatusRow extends StatelessWidget {
       const Spacer(),
       Text(
         formatMoney(invoice.total, currencyCode: invoice.currency),
-        style: Theme.of(context)
-            .textTheme
-            .headlineSmall
-            ?.copyWith(fontWeight: FontWeight.w700),
+        style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
       ),
     ]);
   }
@@ -371,25 +497,21 @@ class _TotalsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
       ),
       child: Column(children: [
-        _Row('Subtotal', invoice.subtotal, invoice.currency),
+        _Row(context.tr('Subtotal', 'المجموع'), invoice.subtotal, invoice.currency),
         if (invoice.discountAmount > 0)
-          _Row('Discount', -invoice.discountAmount, invoice.currency,
-              color: AppColors.positive),
+          _Row(context.tr('Discount', 'الخصم'), -invoice.discountAmount, invoice.currency, color: AppColors.positive),
         if (invoice.vatRate > 0)
-          _Row('Tax (${invoice.vatRate.toStringAsFixed(0)}%)',
+          _Row(context.tr('VAT (${invoice.vatRate.toStringAsFixed(0)}%)', 'الضريبة (${invoice.vatRate.toStringAsFixed(0)}%)'),
               invoice.vatAmount, invoice.currency),
         const Divider(height: 20),
-        _Row('Total', invoice.total, invoice.currency, bold: true),
+        _Row(context.tr('Total', 'الإجمالي'), invoice.total, invoice.currency, bold: true),
         if (invoice.amountPaid > 0) ...[
-          _Row('Paid', invoice.amountPaid, invoice.currency,
-              color: AppColors.positive),
-          _Row('Outstanding', invoice.outstanding, invoice.currency,
-              color: invoice.outstanding > 0 ? AppColors.negative : null,
-              bold: true),
+          _Row(context.tr('Paid', 'المدفوع'), invoice.amountPaid, invoice.currency, color: AppColors.positive),
+          _Row(context.tr('Still owed', 'المتبقي'), invoice.outstanding, invoice.currency,
+              color: invoice.outstanding > 0 ? AppColors.negative : null, bold: true),
         ],
       ]),
     );
@@ -397,8 +519,7 @@ class _TotalsCard extends StatelessWidget {
 }
 
 class _Row extends StatelessWidget {
-  const _Row(this.label, this.amount, this.currency,
-      {this.color, this.bold = false});
+  const _Row(this.label, this.amount, this.currency, {this.color, this.bold = false});
   final String label;
   final double amount;
   final String currency;
@@ -407,7 +528,7 @@ class _Row extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.bodyMedium?.copyWith(
+    final TextStyle? style = Theme.of(context).textTheme.bodyMedium?.copyWith(
           fontWeight: bold ? FontWeight.w600 : null,
           color: color,
         );
@@ -429,21 +550,16 @@ class _InfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(title,
-            style: Theme.of(context)
-                .textTheme
-                .labelMedium
-                ?.copyWith(color: Theme.of(context).colorScheme.primary)),
+        Text(title, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Theme.of(context).colorScheme.primary)),
         const SizedBox(height: 10),
         child,
       ]),
@@ -462,11 +578,7 @@ class _LabelValue extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label, style: Theme.of(context).textTheme.bodySmall),
       const SizedBox(height: 2),
-      Text(value,
-          style: Theme.of(context)
-              .textTheme
-              .bodyMedium
-              ?.copyWith(color: valueColor)),
+      Text(value, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: valueColor)),
     ]);
   }
 }
@@ -489,15 +601,17 @@ class _ShareLinkCard extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: Text(url,
+              textDirection: TextDirection.ltr,
               style: const TextStyle(color: AppColors.brand, fontSize: 12),
               maxLines: 2,
               overflow: TextOverflow.ellipsis),
         ),
         IconButton(
           icon: const Icon(Icons.copy_outlined, size: 18),
+          tooltip: context.tr('Copy link', 'نسخ الرابط'),
           onPressed: () {
             Clipboard.setData(ClipboardData(text: url));
-            AppSnackbar.success(context, 'Link copied to clipboard');
+            AppSnackbar.success(context, context.tr('Link copied', 'تم نسخ الرابط'));
           },
         ),
       ]),
@@ -507,20 +621,15 @@ class _ShareLinkCard extends StatelessWidget {
 
 /// Value returned by [_RecordPaymentSheet] when the owner confirms.
 class _PaymentResult {
-  const _PaymentResult({
-    required this.amount,
-    required this.method,
-    required this.paidAt,
-    this.reference,
-  });
+  const _PaymentResult({required this.amount, required this.method, required this.paidAt, this.reference});
   final double amount;
   final PaymentMethod method;
   final DateTime paidAt;
   final String? reference;
 }
 
-/// Bottom sheet to record a manual payment against an invoice. Amount is
-/// prefilled to the outstanding balance; the owner picks how they were paid.
+/// Records money the owner received outside Raqimo (InstaPay, cash, …).
+/// Amount defaults to the balance; the backend rejects overpayment too.
 class _RecordPaymentSheet extends StatefulWidget {
   const _RecordPaymentSheet({required this.invoice});
   final Invoice invoice;
@@ -530,9 +639,8 @@ class _RecordPaymentSheet extends StatefulWidget {
 }
 
 class _RecordPaymentSheetState extends State<_RecordPaymentSheet> {
-  late final TextEditingController _amountController = TextEditingController(
-    text: widget.invoice.outstanding.toStringAsFixed(2),
-  );
+  late final TextEditingController _amountController =
+      TextEditingController(text: widget.invoice.outstanding.toStringAsFixed(2));
   final TextEditingController _referenceController = TextEditingController();
   PaymentMethod _method = PaymentMethod.instapay;
   DateTime _paidAt = DateTime.now();
@@ -546,24 +654,18 @@ class _RecordPaymentSheetState extends State<_RecordPaymentSheet> {
   }
 
   void _submit() {
-    final double? amount = double.tryParse(_amountController.text.trim());
+    final double? amount = double.tryParse(_amountController.text.trim().replaceAll(',', ''));
     if (amount == null || amount <= 0) {
-      setState(() => _amountError = 'Enter a valid amount');
+      setState(() => _amountError = context.tr('Enter a valid amount', 'أدخل مبلغًا صحيحًا'));
       return;
     }
-    if (amount > widget.invoice.outstanding + 0.01) {
-      setState(() => _amountError =
-          'Cannot exceed outstanding ${formatMoney(widget.invoice.outstanding, currencyCode: widget.invoice.currency)}');
+    if (amount > widget.invoice.outstanding + 0.005) {
+      final String max = formatMoney(widget.invoice.outstanding, currencyCode: widget.invoice.currency);
+      setState(() => _amountError = context.tr('More than the $max still owed', 'أكبر من المتبقي $max'));
       return;
     }
-    Navigator.of(context).pop(_PaymentResult(
-      amount: amount,
-      method: _method,
-      paidAt: _paidAt,
-      reference: _referenceController.text.trim().isEmpty
-          ? null
-          : _referenceController.text.trim(),
-    ));
+    final String ref = _referenceController.text.trim();
+    Navigator.of(context).pop(_PaymentResult(amount: amount, method: _method, paidAt: _paidAt, reference: ref.isEmpty ? null : ref));
   }
 
   Future<void> _pickDate() async {
@@ -580,112 +682,95 @@ class _RecordPaymentSheetState extends State<_RecordPaymentSheet> {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      padding: EdgeInsets.only(
-        left: 20,
-        right: 20,
-        top: 16,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 24,
-      ),
+      padding: EdgeInsets.only(left: 20, right: 20, top: 16, bottom: MediaQuery.of(context).viewInsets.bottom + 24),
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey.withValues(alpha: 0.4),
-                borderRadius: BorderRadius.circular(2),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(color: Colors.grey.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2)),
               ),
             ),
-          ),
-          const SizedBox(height: 18),
-          Text('Record payment',
-              style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 4),
-          Text(
-            'Invoice ${widget.invoice.invoiceNumber}',
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 18),
-          TextField(
-            controller: _amountController,
-            keyboardType:
-                const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(
-              labelText: 'Amount',
-              prefixText: '${widget.invoice.currency} ',
-              errorText: _amountError,
-              border: const OutlineInputBorder(),
+            const SizedBox(height: 18),
+            Text(context.tr('Record payment', 'تسجيل دفعة'), style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(context.tr('Invoice ${widget.invoice.invoiceNumber}', 'الفاتورة ${widget.invoice.invoiceNumber}'),
+                style: Theme.of(context).textTheme.bodySmall),
+            const SizedBox(height: 18),
+            TextField(
+              controller: _amountController,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(
+                labelText: context.tr('Amount received', 'المبلغ المستلم'),
+                prefixText: '${widget.invoice.currency} ',
+                errorText: _amountError,
+                border: const OutlineInputBorder(),
+              ),
+              onChanged: (_) {
+                if (_amountError != null) setState(() => _amountError = null);
+              },
             ),
-            onChanged: (_) {
-              if (_amountError != null) setState(() => _amountError = null);
-            },
-          ),
-          const SizedBox(height: 16),
-          Text('Method', style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: <Widget>[
-              for (final PaymentMethod m in PaymentMethod.values)
-                ChoiceChip(
-                  label: Text(m.label),
-                  selected: _method == m,
-                  onSelected: (_) => setState(() => _method = m),
-                ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: OutlinedButton.icon(
-                  icon: const Icon(Icons.calendar_today_outlined, size: 18),
-                  label: Text(
-                    '${_paidAt.year}-${_paidAt.month.toString().padLeft(2, '0')}-${_paidAt.day.toString().padLeft(2, '0')}',
+            const SizedBox(height: 16),
+            Text(context.tr('How were you paid?', 'كيف تم الدفع؟'), style: Theme.of(context).textTheme.bodySmall),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                for (final PaymentMethod m in PaymentMethod.values)
+                  ChoiceChip(
+                    label: Text(context.isArabic ? m.labelAr : m.label),
+                    selected: _method == m,
+                    onSelected: (_) => setState(() => _method = m),
                   ),
-                  onPressed: _pickDate,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _referenceController,
-            decoration: const InputDecoration(
-              labelText: 'Reference (optional)',
-              hintText: 'Transaction ID, note…',
-              border: OutlineInputBorder(),
+              ],
             ),
-          ),
-          const SizedBox(height: 20),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.positive,
-                foregroundColor: Colors.white,
-              ),
-              onPressed: _submit,
-              child: const Text('Confirm payment'),
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.calendar_today_outlined, size: 18),
+              label: Text(DateFormat.yMMMd(context.isArabic ? 'ar' : 'en').format(_paidAt)),
+              onPressed: _pickDate,
             ),
-          ),
-        ],
+            const SizedBox(height: 12),
+            TextField(
+              controller: _referenceController,
+              maxLength: 120,
+              decoration: InputDecoration(
+                labelText: context.tr('Reference (optional)', 'المرجع (اختياري)'),
+                hintText: context.tr('Transaction ID, note…', 'رقم العملية، ملاحظة…'),
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: AppColors.positive, foregroundColor: Colors.white),
+                onPressed: _submit,
+                child: Text(context.tr('Save payment', 'حفظ الدفعة')),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
 class _ShareSheet extends StatelessWidget {
-  const _ShareSheet({required this.url});
+  const _ShareSheet({required this.url, required this.message, required this.onShared, this.phone});
   final String url;
+  final String message;
+  final String? phone;
+  final Future<void> Function(String channel) onShared;
 
   @override
   Widget build(BuildContext context) {
@@ -693,37 +778,28 @@ class _ShareSheet extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Container(
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade300,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
+          Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2))),
           const SizedBox(height: 20),
           const Icon(Icons.share_outlined, size: 40, color: AppColors.brand),
           const SizedBox(height: 12),
-          Text('Invoice share link',
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(context.tr('Invoice link for your customer', 'رابط الفاتورة لعميلك'), style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(
+            context.tr("You'll see in Activity when they open it.", 'سترى في النشاط متى يفتحها.'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
           const SizedBox(height: 8),
-          Text(url,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall),
+          Text(url, textAlign: TextAlign.center, textDirection: TextDirection.ltr, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF25D366), // WhatsApp green
-                foregroundColor: Colors.white,
-              ),
+              style: FilledButton.styleFrom(backgroundColor: const Color(0xFF25D366), foregroundColor: Colors.white),
               icon: const Icon(Icons.chat_outlined),
-              label: const Text('Send via WhatsApp'),
+              label: Text(context.tr('Send on WhatsApp', 'إرسال عبر واتساب')),
               onPressed: () async {
-                final Uri wa = Uri.parse(
-                    'https://wa.me/?text=${Uri.encodeComponent('Here is your invoice: $url')}');
-                await launchUrl(wa, mode: LaunchMode.externalApplication);
+                final bool opened = await launchUrl(whatsAppUri(message, phone: phone), mode: LaunchMode.externalApplication);
+                if (opened) await onShared('whatsapp');
                 if (context.mounted) Navigator.of(context).pop();
               },
             ),
@@ -733,10 +809,11 @@ class _ShareSheet extends StatelessWidget {
             width: double.infinity,
             child: OutlinedButton.icon(
               icon: const Icon(Icons.ios_share),
-              label: const Text('Share…'),
-              onPressed: () {
+              label: Text(context.tr('Share…', 'مشاركة…')),
+              onPressed: () async {
                 Navigator.of(context).pop();
-                Share.share('Here is your invoice: $url');
+                final ShareResult r = await Share.share(message);
+                if (r.status == ShareResultStatus.success) await onShared('manual');
               },
             ),
           ),
@@ -745,11 +822,11 @@ class _ShareSheet extends StatelessWidget {
             width: double.infinity,
             child: TextButton.icon(
               icon: const Icon(Icons.copy_outlined),
-              label: const Text('Copy link'),
+              label: Text(context.tr('Copy link', 'نسخ الرابط')),
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: url));
                 Navigator.of(context).pop();
-                AppSnackbar.success(context, 'Link copied to clipboard');
+                AppSnackbar.success(context, context.tr('Link copied', 'تم نسخ الرابط'));
               },
             ),
           ),

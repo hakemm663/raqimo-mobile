@@ -1,7 +1,9 @@
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/error/api_failure.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/expense.dart';
+import '../../domain/entities/receipt_draft.dart';
 import '../../domain/repositories/expense_repository.dart';
 import '../datasources/expense_remote_data_source.dart';
 
@@ -14,7 +16,7 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
     try {
       return right(await _remote.getExpenses(category: category, limit: limit));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -24,7 +26,7 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
   Future<Either<Failure, Expense>> createExpense({
     required String description,
     required double amount,
-    required String currency,
+    String? currency,
     required DateTime spentAt,
     String? category,
     String? receiptUrl,
@@ -39,7 +41,7 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
         receiptUrl: receiptUrl,
       ));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -64,7 +66,7 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
         receiptUrl: receiptUrl,
       ));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -76,7 +78,31 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
       await _remote.deleteExpense(id);
       return right(unit);
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
+    } catch (e) {
+      return left(UnknownFailure(debugMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ReceiptDraft>> scanReceipt(List<int> bytes, String contentType) =>
+      _guard(() => _remote.scanReceipt(bytes, contentType));
+
+  @override
+  Future<Either<Failure, Unit>> attachReceipt(String expenseId, List<int> bytes, String contentType) =>
+      _guard(() async {
+        await _remote.attachReceipt(expenseId, bytes, contentType);
+        return unit;
+      });
+
+  @override
+  Future<Either<Failure, String>> receiptUrl(String expenseId) => _guard(() => _remote.receiptUrl(expenseId));
+
+  Future<Either<Failure, T>> _guard<T>(Future<T> Function() run) async {
+    try {
+      return right(await run());
+    } on BackendApiException catch (e) {
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }

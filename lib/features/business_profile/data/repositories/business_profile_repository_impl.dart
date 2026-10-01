@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/error/api_failure.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/business_profile.dart';
 import '../../domain/repositories/business_profile_repository.dart';
@@ -17,7 +18,7 @@ class BusinessProfileRepositoryImpl implements BusinessProfileRepository {
     try {
       return right(await _remote.getProfile(businessId));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -31,7 +32,7 @@ class BusinessProfileRepositoryImpl implements BusinessProfileRepository {
     try {
       return right(await _remote.updateProfile(businessId, payload));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -52,7 +53,7 @@ class BusinessProfileRepositoryImpl implements BusinessProfileRepository {
         bytes: bytes,
       ));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -64,7 +65,7 @@ class BusinessProfileRepositoryImpl implements BusinessProfileRepository {
       await _remote.deleteLogo(businessId);
       return right(unit);
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }

@@ -62,7 +62,9 @@ import '../../features/invoices/domain/usecases/create_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoices.dart';
 import '../../features/invoices/domain/usecases/share_invoice.dart';
-import '../../features/invoices/domain/usecases/update_invoice_status.dart';
+import '../../features/invoices/domain/usecases/invoice_actions.dart';
+import '../../features/payments/domain/usecases/delete_payment.dart';
+import '../../features/expenses/domain/usecases/receipts.dart';
 import '../../features/invoices/domain/usecases/void_invoice.dart';
 import '../../features/invoices/presentation/cubit/create_invoice_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoice_detail_cubit.dart';
@@ -241,12 +243,15 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<CreateInvoice>(() => CreateInvoice(getIt()))
     ..registerLazySingleton<VoidInvoice>(() => VoidInvoice(getIt()))
     ..registerLazySingleton<ShareInvoice>(() => ShareInvoice(getIt()))
-    ..registerLazySingleton<UpdateInvoiceStatus>(
-        () => UpdateInvoiceStatus(getIt()))
+    ..registerLazySingleton<SendInvoice>(() => SendInvoice(getIt()))
+    ..registerLazySingleton<GetInvoiceTimeline>(() => GetInvoiceTimeline(getIt()))
+    ..registerLazySingleton<DownloadInvoicePdf>(() => DownloadInvoicePdf(getIt()))
+    ..registerLazySingleton<RecordInvoiceShared>(() => RecordInvoiceShared(getIt()))
     ..registerFactory<InvoicesCubit>(() => InvoicesCubit(getIt()))
     ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(getIt()))
     ..registerFactory<InvoiceDetailCubit>(
-      () => InvoiceDetailCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
+      () => InvoiceDetailCubit(getIt(), getIt(), getIt(), getIt(), getIt(),
+          getIt(), getIt(), getIt(), getIt(), getIt()),
     );
 
   // Payments feature (manual mark-as-paid — no gateway on invoices)
@@ -258,7 +263,8 @@ void configureDependencies(SharedPreferences prefs) {
       () => PaymentRepositoryImpl(getIt()),
     )
     ..registerLazySingleton<RecordPayment>(() => RecordPayment(getIt()))
-    ..registerLazySingleton<GetPayments>(() => GetPayments(getIt()));
+    ..registerLazySingleton<GetPayments>(() => GetPayments(getIt()))
+    ..registerLazySingleton<DeletePayment>(() => DeletePayment(getIt()));
 
   // Reports / Analysis feature
   getIt
@@ -318,8 +324,11 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<CreateExpense>(() => CreateExpense(getIt()))
     ..registerLazySingleton<UpdateExpense>(() => UpdateExpense(getIt()))
     ..registerLazySingleton<DeleteExpense>(() => DeleteExpense(getIt()))
-    ..registerFactory<ExpensesCubit>(() => ExpensesCubit(getIt(), getIt()))
-    ..registerFactory<CreateExpenseCubit>(() => CreateExpenseCubit(getIt()));
+    ..registerLazySingleton<ScanReceipt>(() => ScanReceipt(getIt()))
+    ..registerLazySingleton<AttachReceipt>(() => AttachReceipt(getIt()))
+    ..registerLazySingleton<GetReceiptUrl>(() => GetReceiptUrl(getIt()))
+    ..registerFactory<ExpensesCubit>(() => ExpensesCubit(getIt(), getIt(), getIt()))
+    ..registerFactory<CreateExpenseCubit>(() => CreateExpenseCubit(getIt(), getIt(), getIt()));
 
   // Business profile / settings feature (edits the active business record)
   getIt

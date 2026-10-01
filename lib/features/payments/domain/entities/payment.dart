@@ -21,22 +21,36 @@ class Payment {
   });
 }
 
-/// The payout channels a business owner can collect through. Rendered as the
-/// method options when recording a payment.
+/// How the money arrived. Mirrors the backend `PAYMENT_METHODS`.
 enum PaymentMethod {
   instapay,
   bankTransfer,
   wallet,
   cash,
+  card,
+  cheque,
   other;
 
   /// The wire value sent to the backend `method` field.
   String get wire => switch (this) {
         PaymentMethod.instapay => 'instapay',
         PaymentMethod.bankTransfer => 'bank_transfer',
-        PaymentMethod.wallet => 'wallet',
+        PaymentMethod.wallet => 'mobile_wallet',
         PaymentMethod.cash => 'cash',
+        PaymentMethod.card => 'card',
+        PaymentMethod.cheque => 'cheque',
         PaymentMethod.other => 'other',
+      };
+
+  static PaymentMethod? fromWire(String? v) => switch (v) {
+        'instapay' => PaymentMethod.instapay,
+        'bank_transfer' => PaymentMethod.bankTransfer,
+        'mobile_wallet' || 'wallet' => PaymentMethod.wallet,
+        'cash' => PaymentMethod.cash,
+        'card' => PaymentMethod.card,
+        'cheque' => PaymentMethod.cheque,
+        'other' => PaymentMethod.other,
+        _ => null,
       };
 
   String get label => switch (this) {
@@ -44,6 +58,18 @@ enum PaymentMethod {
         PaymentMethod.bankTransfer => 'Bank transfer',
         PaymentMethod.wallet => 'Mobile wallet',
         PaymentMethod.cash => 'Cash',
+        PaymentMethod.card => 'Card',
+        PaymentMethod.cheque => 'Cheque',
         PaymentMethod.other => 'Other',
+      };
+
+  String get labelAr => switch (this) {
+        PaymentMethod.instapay => 'إنستاباي',
+        PaymentMethod.bankTransfer => 'تحويل بنكي',
+        PaymentMethod.wallet => 'محفظة إلكترونية',
+        PaymentMethod.cash => 'نقدًا',
+        PaymentMethod.card => 'بطاقة',
+        PaymentMethod.cheque => 'شيك',
+        PaymentMethod.other => 'أخرى',
       };
 }

@@ -1,3 +1,4 @@
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/injection.dart';
@@ -74,6 +75,15 @@ class _ExpensesView extends StatelessWidget {
                               const SizedBox(height: 4),
                           itemBuilder: (_, i) => ExpenseTile(
                             expense: expenses[i],
+                            onOpenReceipt: () async {
+                              final (String? url, String? err) =
+                                  await context.read<ExpensesCubit>().receiptUrl(expenses[i].id);
+                              if (url != null) {
+                                await launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
+                              } else if (err != null && context.mounted) {
+                                AppSnackbar.error(context, err);
+                              }
+                            },
                             onDelete: () async {
                               final String? err = await context
                                   .read<ExpensesCubit>()

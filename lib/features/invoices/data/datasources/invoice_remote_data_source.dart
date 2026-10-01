@@ -1,6 +1,6 @@
 import '../../../../core/api/backend_api_client.dart';
 import '../../../../core/api/api_response.dart';
-import '../../domain/entities/invoice.dart';
+import '../../domain/entities/invoice_event.dart';
 import '../../domain/entities/invoice_line_item.dart';
 import '../models/invoice_detail_model.dart';
 import '../models/invoice_list_item_model.dart';
@@ -18,9 +18,14 @@ abstract interface class InvoiceRemoteDataSource {
     DateTime? dueDate,
     DateTime? issueDate,
   });
-  Future<Invoice> updateInvoice(String id, {String? status});
+  /// Draft → sent. Returns the public link.
+  Future<String?> sendInvoice(String id);
   Future<void> voidInvoice(String id);
   Future<String> shareInvoice(String id);
+  Future<List<InvoiceEvent>> getTimeline(String id);
+  Future<List<int>> downloadPdf(String id);
+  /// Records that the owner shared the link (adds "delivered" to the timeline).
+  Future<void> recordShared(String id, String channel);
 }
 
 class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
@@ -80,11 +85,9 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
   }
 
   @override
-  Future<Invoice> updateInvoice(String id, {String? status}) async {
-    final dynamic data = await _client.patch('/invoices/$id', body: {
-      if (status != null) 'status': status,
-    });
-    return InvoiceDetailModel.fromJson(unwrapObject(data));
+  Future<String?> sendInvoice(String id) async {
+    final dynamic data = await _client.post('/invoices/$id/send');
+    return data is Map<String, dynamic> ? data['url'] as String? : null;
   }
 
   @override
@@ -96,5 +99,29 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
   Future<String> shareInvoice(String id) async {
     final dynamic data = await _client.post('/invoices/$id/share');
     return (data as Map<String, dynamic>)['url'] as String;
+  }
+
+  @override
+  Future<List<InvoiceEvent>> getTimeline(String id) async {
+    final dynamic data = await _client.get('/invoices/$id/timeline');
+    return unwrapList(data)
+        .map((dynamic e) {
+          final Map<String, dynamic> m = e as Map<String, dynamic>;
+          return InvoiceEvent(
+            id: m['id'] as String? ?? '',
+            type: m['type'] as String? ?? '',
+            channel: m['channel'] as String?,
+            createdAt: DateTime.tryParse(m['created_at'] as String? ?? '')?.toLocal() ?? DateTime.now(),
+          );
+        })
+        .toList(growable: false);
+  }
+
+  @override
+  Future<List<int>> downloadPdf(String id) => _client.getBytes('/invoices/$id/pdf');
+
+  @override
+  Future<void> recordShared(String id, String channel) async {
+    await _client.post('/invoices/$id/shared', body: {'channel': channel});
   }
 }

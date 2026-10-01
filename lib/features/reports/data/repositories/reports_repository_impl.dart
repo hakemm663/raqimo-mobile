@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/error/api_failure.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/report_summary.dart';
 import '../../domain/repositories/reports_repository.dart';
@@ -15,7 +16,7 @@ class ReportsRepositoryImpl implements ReportsRepository {
     try {
       return right(await _remote.getSummary(from: from, to: to));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -27,7 +28,7 @@ class ReportsRepositoryImpl implements ReportsRepository {
     try {
       return right(await _remote.getSeries(from: from, to: to));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -39,7 +40,7 @@ class ReportsRepositoryImpl implements ReportsRepository {
     try {
       return right(await _remote.getTopCustomers(from: from, to: to));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -51,7 +52,7 @@ class ReportsRepositoryImpl implements ReportsRepository {
     try {
       return right(await _remote.getExpensesByCategory(from: from, to: to));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -62,7 +63,7 @@ class ReportsRepositoryImpl implements ReportsRepository {
     try {
       return right(await _remote.getReceivablesAging());
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -74,7 +75,7 @@ class ReportsRepositoryImpl implements ReportsRepository {
     try {
       return right(await _remote.getCashFlowForecast(days: days));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -85,7 +86,7 @@ class ReportsRepositoryImpl implements ReportsRepository {
     try {
       return right(await _remote.getMonthlyPosition());
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
