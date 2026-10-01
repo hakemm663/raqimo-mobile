@@ -44,6 +44,17 @@ class BusinessContextCubit extends Cubit<BusinessContextState> {
     return 'EGP';
   }
 
+  /// Default VAT % of the active business (0 before one is resolved).
+  double get defaultVatRate {
+    final BusinessContextState s = state;
+    if (s is BusinessContextLoaded) {
+      for (final BusinessSummary b in s.allBusinesses) {
+        if (b.id == s.businessId) return b.defaultVatRate;
+      }
+    }
+    return 0;
+  }
+
   Future<void> load() async {
     emit(const BusinessContextLoading());
     final Either<Failure, List<BusinessSummary>> result = await _getBusinesses(const NoParams());

@@ -12,7 +12,9 @@ class CreateInvoiceCubit extends Cubit<CreateInvoiceState> {
   final CreateInvoice _createInvoice;
   Invoice? _createdInvoice;
 
-  CreateInvoiceCubit(this._createInvoice) : super(const CreateInvoiceState());
+  /// [currency] and [vatRate] are the active business's defaults.
+  CreateInvoiceCubit(this._createInvoice, {String currency = 'EGP', double vatRate = 0})
+      : super(CreateInvoiceState(currencyCode: currency, vatRate: vatRate, applyVat: vatRate > 0));
 
   Invoice? get createdInvoice => _createdInvoice;
 
@@ -36,7 +38,7 @@ class CreateInvoiceCubit extends Cubit<CreateInvoiceState> {
       customerId: state.customer?.id,
       currency: state.currencyCode,
       discountAmount: state.discount,
-      vatRate: state.applyVat ? 14.0 : 0.0,
+      vatRate: state.applyVat ? state.vatRate : 0.0,
       items: state.items,
       notes: state.notes,
       dueDate: state.dueAt,

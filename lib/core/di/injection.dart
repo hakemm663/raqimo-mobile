@@ -253,7 +253,11 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<DownloadInvoicePdf>(() => DownloadInvoicePdf(getIt()))
     ..registerLazySingleton<RecordInvoiceShared>(() => RecordInvoiceShared(getIt()))
     ..registerFactory<InvoicesCubit>(() => InvoicesCubit(getIt()))
-    ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(getIt()))
+    ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(
+          getIt(),
+          currency: getIt<BusinessContextCubit>().currencyCode,
+          vatRate: getIt<BusinessContextCubit>().defaultVatRate,
+        ))
     ..registerFactory<InvoiceDetailCubit>(
       () => InvoiceDetailCubit(getIt(), getIt(), getIt(), getIt(), getIt(),
           getIt(), getIt(), getIt(), getIt(), getIt()),

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' hide TextDirection;
+import '../../../../core/l10n/tr.dart';
+import 'invoice_detail_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
@@ -58,14 +61,23 @@ class _CreateInvoiceView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const RaqimoAppBar(title: 'New invoice'),
+      appBar: RaqimoAppBar(title: context.tr('New invoice', 'فاتورة جديدة')),
       body: BlocConsumer<CreateInvoiceCubit, CreateInvoiceState>(
         listener: (BuildContext context, CreateInvoiceState state) {
           if (state.submission is FormFailure) {
             AppSnackbar.error(
                 context, (state.submission as FormFailure).message);
           } else if (state.submission is FormSuccess) {
-            Navigator.of(context).pop(true);
+            // Straight to the invoice so the owner can share it right away.
+            final created = context.read<CreateInvoiceCubit>().createdInvoice;
+            if (created != null) {
+              Navigator.of(context).pushReplacement(
+                MaterialPageRoute<void>(builder: (_) => InvoiceDetailPage(invoiceId: created.id)),
+                result: true,
+              );
+            } else {
+              Navigator.of(context).pop(true);
+            }
           }
         },
         builder: (BuildContext context, CreateInvoiceState state) {
@@ -76,18 +88,18 @@ class _CreateInvoiceView extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               children: <Widget>[
                 _SectionCard(
-                  title: 'Customer',
+                  title: context.tr('Customer', 'العميل'),
                   child: ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.person_outline),
-                    title: Text(state.customer?.name ?? 'Select a customer'),
+                    title: Text(state.customer?.name ?? context.tr('Select a customer', 'اختر عميلًا')),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _pickCustomer(context),
                   ),
                 ),
                 const SizedBox(height: 12),
                 _SectionCard(
-                  title: 'Currency',
+                  title: context.tr('Currency', 'العملة'),
                   child: DropdownButtonFormField<String>(
                     initialValue: state.currencyCode,
                     items: supportedCurrencies
@@ -101,16 +113,16 @@ class _CreateInvoiceView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _SectionCard(
-                  title: 'Items',
+                  title: context.tr('Items', 'البنود'),
                   trailing: TextButton.icon(
                     onPressed: () => _addItem(context),
                     icon: const Icon(Icons.add),
-                    label: const Text('Add item'),
+                    label: Text(context.tr('Add item', 'إضافة بند')),
                   ),
                   child: state.items.isEmpty
-                      ? const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 8),
-                          child: Text('No items yet — add at least one to continue.'),
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Text(context.tr('No items yet — add at least one to continue.', 'لا بنود بعد — أضف بندًا واحدًا على الأقل.')),
                         )
                       : Column(
                           children: <Widget>[
@@ -138,38 +150,48 @@ class _CreateInvoiceView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _SectionCard(
-                  title: 'Discount & tax',
+                  title: context.tr('Discount & VAT', 'الخصم والضريبة'),
                   child: Column(
                     children: <Widget>[
                       TextFormField(
                         initialValue: state.discount == 0 ? '' : state.discount.toString(),
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
                         decoration: InputDecoration(
-                          labelText: 'Discount (${state.currencyCode})',
+                          labelText: context.tr('Discount (${state.currencyCode})', 'الخصم (${state.currencyCode})'),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                         ),
                         onChanged: (String v) => cubit.setDiscount(double.tryParse(v) ?? 0),
                       ),
-                      SwitchListTile.adaptive(
-                        contentPadding: EdgeInsets.zero,
-                        title: const Text('Add tax'),
-                        subtitle: const Text('Optional — adds a tax line to the total'),
-                        value: state.applyVat,
-                        onChanged: cubit.toggleVat,
-                      ),
+                      if (state.vatRate > 0)
+                        SwitchListTile.adaptive(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(context.tr('Add VAT (${_pct(state.vatRate)}%)', 'إضافة ضريبة (${_pct(state.vatRate)}%)')),
+                          subtitle: Text(context.tr('Your business rate — change it in Business profile', 'نسبة نشاطك — غيّرها من ملف النشاط')),
+                          value: state.applyVat,
+                          onChanged: cubit.toggleVat,
+                        )
+                      else
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            context.tr('No VAT is added. To charge VAT, set your rate in Business profile.',
+                                'لا تُضاف ضريبة. لفرض ضريبة، حدّد نسبتك في ملف النشاط.'),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 12),
                 _SectionCard(
-                  title: 'Due date',
+                  title: context.tr('Due date', 'تاريخ الاستحقاق'),
                   child: ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.event_outlined),
                     title: Text(
                       state.dueAt == null
-                          ? 'No due date set'
-                          : '${state.dueAt!.year}-${state.dueAt!.month.toString().padLeft(2, '0')}-${state.dueAt!.day.toString().padLeft(2, '0')}',
+                          ? context.tr('No due date', 'بدون تاريخ استحقاق')
+                          : DateFormat.yMMMd(context.isArabic ? 'ar' : 'en').format(state.dueAt!),
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _pickDueDate(context),
@@ -177,11 +199,11 @@ class _CreateInvoiceView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _SectionCard(
-                  title: 'Notes (optional)',
+                  title: context.tr('Notes (optional)', 'ملاحظات (اختياري)'),
                   child: TextFormField(
                     maxLines: 2,
                     decoration: InputDecoration(
-                      hintText: 'Payment terms, thank-you note, etc.',
+                      hintText: context.tr('Payment terms, thank-you note…', 'شروط الدفع، رسالة شكر…'),
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                     onChanged: cubit.setNotes,
@@ -193,12 +215,12 @@ class _CreateInvoiceView extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       children: <Widget>[
-                        _TotalsRow('Subtotal', state.subtotal, state.currencyCode),
+                        _TotalsRow(context.tr('Subtotal', 'المجموع'), state.subtotal, state.currencyCode),
                         if (state.discount > 0)
-                          _TotalsRow('Discount', -state.discount, state.currencyCode),
-                        if (state.applyVat) _TotalsRow('Tax', state.tax, state.currencyCode),
+                          _TotalsRow(context.tr('Discount', 'الخصم'), -state.discount, state.currencyCode),
+                        if (state.applyVat) _TotalsRow(context.tr('VAT', 'الضريبة'), state.tax, state.currencyCode),
                         const Divider(),
-                        _TotalsRow('Total', state.total, state.currencyCode, emphasize: true),
+                        _TotalsRow(context.tr('Total', 'الإجمالي'), state.total, state.currencyCode, emphasize: true),
                       ],
                     ),
                   ),
@@ -212,12 +234,11 @@ class _CreateInvoiceView extends StatelessWidget {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Create & share invoice'),
+                      : Text(context.tr('Create invoice', 'إنشاء الفاتورة')),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'PDF and WhatsApp sharing come in a later phase — this saves '
-                  'the invoice to your account.',
+                  context.tr('Next you can share it by link, WhatsApp or PDF.', 'بعدها يمكنك مشاركتها برابط أو واتساب أو PDF.'),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
@@ -311,7 +332,7 @@ class _AddItemDialogState extends State<_AddItemDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog.adaptive(
-      title: const Text('Add item'),
+      title: Text(context.tr('Add item', 'إضافة بند')),
       content: Form(
         key: _formKey,
         child: Column(
@@ -319,20 +340,20 @@ class _AddItemDialogState extends State<_AddItemDialog> {
           children: <Widget>[
             TextFormField(
               controller: _description,
-              decoration: const InputDecoration(labelText: 'Description'),
+              decoration: InputDecoration(labelText: context.tr('Description', 'الوصف')),
               validator: (String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
             ),
             TextFormField(
               controller: _quantity,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Quantity'),
+              decoration: InputDecoration(labelText: context.tr('Quantity', 'الكمية')),
               validator: (String? v) =>
                   (double.tryParse(v ?? '') ?? 0) <= 0 ? 'Enter a quantity' : null,
             ),
             TextFormField(
               controller: _unitPrice,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Unit price'),
+              decoration: InputDecoration(labelText: context.tr('Unit price', 'سعر الوحدة')),
               validator: (String? v) =>
                   (double.tryParse(v ?? '') ?? -1) < 0 ? 'Enter a price' : null,
             ),
@@ -340,7 +361,7 @@ class _AddItemDialogState extends State<_AddItemDialog> {
         ),
       ),
       actions: <Widget>[
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(context.tr('Cancel', 'إلغاء'))),
         ElevatedButton(
           onPressed: () {
             if (_formKey.currentState!.validate()) {
@@ -353,9 +374,11 @@ class _AddItemDialogState extends State<_AddItemDialog> {
               );
             }
           },
-          child: const Text('Add'),
+          child: Text(context.tr('Add', 'إضافة')),
         ),
       ],
     );
   }
 }
+
+String _pct(double r) => r == r.truncateToDouble() ? r.toStringAsFixed(0) : r.toStringAsFixed(1);
