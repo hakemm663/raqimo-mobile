@@ -28,7 +28,7 @@
 		<key>CFBundleInfoDictionaryVersion</key>
 		<string>6.0</string>
 		<key>CFBundleName</key>
-		<string>raqimo</string>
+		<string>Raqimo</string>
 		<key>CFBundlePackageType</key>
 		<string>APPL</string>
 		<key>CFBundleShortVersionString</key>
@@ -91,5 +91,13 @@
 		<string>Raqimo uses your photos so you can choose a business logo or attach a receipt to an expense.</string>
 		<key>NSCameraUsageDescription</key>
 		<string>Raqimo uses the camera so you can photograph a receipt and attach it to an expense.</string>
-	</dict>
+		<!-- Only standard HTTPS/TLS is used, so no export-compliance documents. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<!-- Firebase Cloud Messaging delivers push in the background. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+</dict>
 </plist>

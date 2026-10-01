@@ -1,0 +1,88 @@
+# Raqimo mobile — release checklist (Google Play + App Store)
+
+Bundle / application id: `com.raqimo.app` (Android and iOS). Version comes from
+`pubspec.yaml` (`version: <name>+<build>`); bump the build number for every
+store upload.
+
+## 1. Build-time configuration (never committed)
+
+Create `dart_defines.json` from `dart_defines.example.json` (gitignored — keep it in your password manager / CI
+secrets) and pass it to every release build:
+
+```json
+{
+  "SUPABASE_URL": "https://<project>.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_…",
+  "BACKEND_URL": "https://api.raqmio.com/api/v1",
+  "GOOGLE_SERVER_CLIENT_ID": "…apps.googleusercontent.com",
+  "GOOGLE_IOS_CLIENT_ID": "…apps.googleusercontent.com"
+}
+```
+
+Only public, RLS-scoped values belong here. No service-role key, no Groq,
+Paymob or Firebase server keys — those live on the backend only.
+
+Firebase (push): download from the Firebase console (project
+`hasebha-b398b`) and drop in — both are gitignored:
+
+- `android/app/google-services.json`
+- `ios/Runner/GoogleService-Info.plist`
+
+Without them the app runs normally; only push is off (the in-app inbox still
+works).
+
+## 2. Android (Play Console)
+
+1. Create the upload keystore once and keep it safe (losing it means you
+   can't update the app):
+   ```
+   keytool -genkey -v -keystore ~/raqimo-upload.jks -keyalg RSA -keysize 2048 \
+     -validity 10000 -alias upload
+   ```
+2. `android/key.properties` (gitignored):
+   ```
+   storeFile=/absolute/path/raqimo-upload.jks
+   storePassword=…
+   keyAlias=upload
+   keyPassword=…
+   ```
+   Without this file a release build is signed with the debug key, which
+   Play rejects — that is the guard.
+3. Build: `flutter build appbundle --release --dart-define-from-file=dart_defines.json`
+4. Upload `build/app/outputs/bundle/release/app-release.aab`. Enable Play App
+   Signing.
+5. Data safety form: account (email, name), business & financial records
+   the user enters, photos only when the user attaches a receipt/logo,
+   microphone only for voice input, push token. Data is encrypted in transit,
+   the user can delete their account in-app (Profile → Account → Delete).
+
+Permissions declared: `INTERNET`, `RECORD_AUDIO` (voice input in Raqimo AI),
+`POST_NOTIFICATIONS` (Android 13+ alerts). The camera is opened through the
+system picker, so no `CAMERA` permission is needed.
+
+## 3. iOS (App Store Connect)
+
+1. Xcode → Runner → Signing & Capabilities: select the team, keep automatic
+   signing, add **Push Notifications** and **Background Modes → Remote
+   notifications** (Info.plist already declares `remote-notification`).
+2. Upload the APNs auth key (.p8) to Firebase → Project settings → Cloud
+   Messaging, so FCM can deliver to iOS.
+3. Build: `flutter build ipa --release --dart-define-from-file=dart_defines.json`
+   then upload with Transporter or Xcode Organizer.
+4. Privacy nutrition labels: same data as the Play data-safety form; no
+   tracking. `ITSAppUsesNonExemptEncryption` is `false` (HTTPS only).
+5. Review notes: give Apple a demo account with sample data, and mention
+   account deletion is in Profile → Account.
+
+Usage descriptions present: camera (receipt photos), photo library (logo /
+receipt), microphone + speech recognition (talk to Raqimo AI).
+
+## 4. Before every release
+
+- `flutter analyze` → no issues
+- `flutter test` → all green
+- Smoke test on a real device against production: sign in, create invoice →
+  share link on WhatsApp → open the link in a browser → the invoice timeline
+  shows "Opened", the inbox shows a notification; record a payment → status
+  becomes Paid on web too; record an expense with a receipt photo; ask Raqimo
+  AI "How much am I waiting to collect?" and compare with Home.
