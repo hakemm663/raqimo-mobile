@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/business/business_context.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
@@ -98,6 +99,7 @@ class _CustomersListView extends StatelessWidget {
                           final Customer customer = customers[i];
                           return CustomerTile(
                             customer: customer,
+                            currency: getIt<BusinessContextCubit>().currencyCode,
                             onTap: _isPicker
                                 ? () {
                                     onSelect!(customer);

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -133,6 +134,7 @@ class _ProfileView extends StatelessWidget {
     if (ok == true) {
       // Profile is a go_router route, so signing out flips auth state and the
       // redirect replaces the whole stack with /sign-in.
+      await getIt<NotificationsCubit>().unregisterDevice();
       await authCubit.signOut();
     }
   }

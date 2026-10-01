@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:go_router/go_router.dart';
+
+import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
+import '../l10n/tr.dart';
 import '../settings/cubit/locale_cubit.dart';
 import '../settings/cubit/theme_cubit.dart';
 import '../theme/app_colors.dart';
-import 'app_snackbar.dart';
 
 /// The top-bar action controls — theme toggle, notifications and EN/AR toggle —
 /// each in its OWN round brand-gradient chip (mirroring the bottom nav bar),
@@ -108,10 +111,15 @@ class _NotificationButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final int unread = context.select<NotificationsCubit, int>((NotificationsCubit c) => c.state.unread);
     return _ActionChip(
-      tooltip: 'Notifications',
-      onTap: () => AppSnackbar.info(context, 'No new notifications yet'),
-      child: const Icon(Icons.notifications_none_rounded, size: 20),
+      tooltip: context.tr('Notifications', 'الإشعارات'),
+      onTap: () => context.push('/notifications'),
+      child: Badge(
+        isLabelVisible: unread > 0,
+        label: Text(unread > 9 ? '9+' : '$unread'),
+        child: Icon(unread > 0 ? Icons.notifications_active_outlined : Icons.notifications_none_rounded, size: 20),
+      ),
     );
   }
 }

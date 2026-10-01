@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/tr.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/money_formatter.dart';
 import '../../domain/entities/customer.dart';
 
 /// Premium customer row: gradient avatar chip, name, and contact line, in a
 /// tappable card matching the invoice/expense list treatment.
 class CustomerTile extends StatelessWidget {
-  const CustomerTile({required this.customer, this.onTap, super.key});
+  const CustomerTile({required this.customer, this.onTap, this.currency = 'EGP', super.key});
 
   final Customer customer;
   final VoidCallback? onTap;
+
+  /// The business currency the balance is reported in.
+  final String currency;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +67,7 @@ class CustomerTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text(customer.name,
+                      Text(context.isArabic && (customer.nameAr?.isNotEmpty ?? false) ? customer.nameAr! : customer.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context)
@@ -79,7 +84,20 @@ class CustomerTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (onTap != null)
+                if (customer.outstanding > 0)
+                  Column(crossAxisAlignment: CrossAxisAlignment.end, children: <Widget>[
+                    Text(formatMoney(customer.outstanding, currencyCode: currency),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w700, color: AppColors.negative)),
+                    Text(
+                      customer.overdueInvoices > 0
+                          ? context.tr('${customer.overdueInvoices} overdue', '${customer.overdueInvoices} متأخرة')
+                          : context.tr('Owes you', 'مستحق'),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: customer.overdueInvoices > 0 ? Colors.orange : null),
+                    ),
+                  ])
+                else if (onTap != null)
                   const Icon(Icons.chevron_right, size: 20),
               ],
             ),

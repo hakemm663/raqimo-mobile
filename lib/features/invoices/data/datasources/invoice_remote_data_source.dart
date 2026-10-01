@@ -34,10 +34,9 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
 
   @override
   Future<List<InvoiceListItemModel>> getInvoices({String? status, int? limit}) async {
-    final dynamic data = await _client.get(
-      '/invoices',
-      query: {'status': status, if (limit != null) 'limit': '$limit'},
-    );
+    final dynamic data = limit != null
+        ? await _client.get('/invoices', query: {'status': status, 'limit': '$limit'})
+        : await _client.getAll('/invoices', query: {'status': status});
     final List<dynamic> list =
         unwrapList(data);
     return list

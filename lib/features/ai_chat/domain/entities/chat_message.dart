@@ -8,11 +8,22 @@ class AiProposal {
   final String tool; // create_invoice | record_expense | record_payment
   final Map<String, dynamic> arguments;
 
+  /// One-line description written by the backend in the owner's language.
+  final String? summary;
+
+  /// Anything that would stop this from saving (missing price, unknown
+  /// invoice, …). Confirm stays disabled while this is non-empty.
+  final List<String> problems;
+
   const AiProposal({
     required this.id,
     required this.tool,
     required this.arguments,
+    this.summary,
+    this.problems = const <String>[],
   });
+
+  bool get canConfirm => problems.isEmpty;
 }
 
 /// One turn in the AI Accountant conversation. Assistant turns may carry

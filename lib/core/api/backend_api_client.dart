@@ -55,8 +55,29 @@ class BackendApiClient {
         body: body != null ? jsonEncode(body) : null,
       ));
 
-  Future<dynamic> delete(String path) =>
-      _send(() async => http.delete(_uri(path), headers: _headers()));
+  Future<dynamic> delete(String path, {Object? body}) => _send(() async => http.delete(
+        _uri(path),
+        headers: _headers(),
+        body: body != null ? jsonEncode(body) : null,
+      ));
+
+  /// Every row of a paginated list endpoint (`{ data, pagination: { total } }`),
+  /// fetched 100 at a time — list endpoints default to 25 rows, which would
+  /// silently hide older invoices/customers/expenses. Capped at [max].
+  Future<List<dynamic>> getAll(String path, {Map<String, String?>? query, int max = 2000}) async {
+    final List<dynamic> out = <dynamic>[];
+    int offset = 0;
+    while (true) {
+      final dynamic page = await get(path, query: <String, String?>{...?query, 'limit': '100', 'offset': '$offset'});
+      final List<dynamic> rows = page is List ? page : (page is Map && page['data'] is List ? page['data'] as List<dynamic> : const <dynamic>[]);
+      out.addAll(rows);
+      final dynamic pagination = page is Map ? page['pagination'] : null;
+      final int total = pagination is Map ? ((pagination['total'] as num?)?.toInt() ?? out.length) : out.length;
+      offset += rows.length;
+      if (rows.isEmpty || offset >= total || out.length >= max) break;
+    }
+    return out;
+  }
 
   /// Raw bytes (e.g. the invoice PDF). Same auth, refresh and error mapping as
   /// the JSON calls; errors still arrive as the JSON error envelope.

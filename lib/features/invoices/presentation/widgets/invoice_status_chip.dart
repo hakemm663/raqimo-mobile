@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/tr.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../domain/entities/invoice_status.dart';
 
@@ -18,14 +19,14 @@ class InvoiceStatusChip extends StatelessWidget {
           AppColors.darkTextSecondary,
       };
 
-  String get _label => switch (status) {
-        InvoiceStatus.draft => 'Draft',
-        InvoiceStatus.sent => 'Sent',
-        InvoiceStatus.partial => 'Partial',
-        InvoiceStatus.paid => 'Paid',
-        InvoiceStatus.overdue => 'Overdue',
-        InvoiceStatus.cancelled => 'Cancelled',
-        InvoiceStatus.voided => 'Void',
+  (String, String) get _label => switch (status) {
+        InvoiceStatus.draft => ('Draft', 'مسودة'),
+        InvoiceStatus.sent => ('Sent', 'مُصدرة'),
+        InvoiceStatus.partial => ('Partly paid', 'مدفوعة جزئيًا'),
+        InvoiceStatus.paid => ('Paid', 'مدفوعة'),
+        InvoiceStatus.overdue => ('Overdue', 'متأخرة'),
+        InvoiceStatus.cancelled => ('Cancelled', 'ملغاة'),
+        InvoiceStatus.voided => ('Void', 'ملغاة'),
       };
 
   @override
@@ -37,7 +38,7 @@ class InvoiceStatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        _label,
+        context.tr(_label.$1, _label.$2),
         style: TextStyle(color: _color, fontSize: 12, fontWeight: FontWeight.w600),
       ),
     );

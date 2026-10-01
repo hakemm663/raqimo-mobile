@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/tr.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
@@ -29,15 +30,17 @@ class InvoicesListPage extends StatelessWidget {
 
 /// Client-side status filters (snappy; the full list is already loaded).
 enum _Filter {
-  all('All', null),
-  sent('Sent', InvoiceStatus.sent),
-  partial('Partial', InvoiceStatus.partial),
-  paid('Paid', InvoiceStatus.paid),
-  overdue('Overdue', InvoiceStatus.overdue),
-  draft('Draft', InvoiceStatus.draft);
+  all('All', 'الكل', null),
+  overdue('Overdue', 'متأخرة', InvoiceStatus.overdue),
+  sent('Sent', 'مُصدرة', InvoiceStatus.sent),
+  partial('Partly paid', 'مدفوعة جزئيًا', InvoiceStatus.partial),
+  paid('Paid', 'مدفوعة', InvoiceStatus.paid),
+  draft('Draft', 'مسودة', InvoiceStatus.draft),
+  voided('Void', 'ملغاة', InvoiceStatus.voided);
 
-  const _Filter(this.label, this.status);
+  const _Filter(this.label, this.labelAr, this.status);
   final String label;
+  final String labelAr;
   final InvoiceStatus? status;
 }
 
@@ -155,7 +158,7 @@ class _LoadedList extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(top: 60),
                 child: Center(
-                  child: Text('No ${filter.label.toLowerCase()} invoices',
+                  child: Text(context.tr('No ${filter.label.toLowerCase()} invoices', 'لا توجد فواتير (${filter.labelAr})'),
                       style: Theme.of(context).textTheme.bodyMedium),
                 ),
               ),
@@ -252,11 +255,10 @@ class _FilterBar extends StatelessWidget {
         children: <Widget>[
           for (final _Filter f in _Filter.values)
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: ChoiceChip(
-                label: Text(f == _Filter.all
-                    ? 'All ${invoices.length}'
-                    : '${f.label} ${invoices.where((InvoiceListItem i) => i.status == f.status).length}'),
+                label: Text(
+                    '${context.tr(f.label, f.labelAr)} ${f == _Filter.all ? invoices.length : invoices.where((InvoiceListItem i) => i.status == f.status).length}'),
                 selected: selected == f,
                 onSelected: (_) => onSelect(f),
               ),

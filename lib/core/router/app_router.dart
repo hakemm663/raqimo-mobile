@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/notifications/presentation/pages/notifications_page.dart';
+
 import '../widgets/app_shell.dart';
 import '../../features/ai_chat/presentation/pages/ai_chat_page.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
@@ -106,6 +108,11 @@ GoRouter buildAppRouter(
         // the Home quick actions: create invoice / record expense / check-up).
         builder: (_, GoRouterState state) =>
             AiChatPage(initialPrompt: state.extra is String ? state.extra as String : null),
+      ),
+      GoRoute(
+        path: '/notifications',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (_, __) => const NotificationsPage(),
       ),
       GoRoute(
         path: '/profile',

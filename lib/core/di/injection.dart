@@ -65,6 +65,11 @@ import '../../features/invoices/domain/usecases/share_invoice.dart';
 import '../../features/invoices/domain/usecases/invoice_actions.dart';
 import '../../features/payments/domain/usecases/delete_payment.dart';
 import '../../features/expenses/domain/usecases/receipts.dart';
+import '../../features/notifications/data/datasources/notifications_remote_data_source.dart';
+import '../../features/notifications/data/repositories/notifications_repository_impl.dart';
+import '../../features/notifications/domain/repositories/notifications_repository.dart';
+import '../../features/notifications/domain/usecases/notifications_usecases.dart';
+import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
 import '../../features/invoices/domain/usecases/void_invoice.dart';
 import '../../features/invoices/presentation/cubit/create_invoice_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoice_detail_cubit.dart';
@@ -312,6 +317,19 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerFactory<SubscriptionCubit>(
       () => SubscriptionCubit(getIt(), getIt(), getIt(), getIt()),
     );
+
+  // Notifications inbox + push registration (one app-wide cubit for badge + page)
+  getIt
+    ..registerLazySingleton<NotificationsRemoteDataSource>(() => NotificationsRemoteDataSourceImpl(getIt()))
+    ..registerLazySingleton<NotificationsRepository>(() => NotificationsRepositoryImpl(getIt()))
+    ..registerLazySingleton<GetNotifications>(() => GetNotifications(getIt()))
+    ..registerLazySingleton<MarkNotificationRead>(() => MarkNotificationRead(getIt()))
+    ..registerLazySingleton<MarkAllNotificationsRead>(() => MarkAllNotificationsRead(getIt()))
+    ..registerLazySingleton<RegisterPushDevice>(() => RegisterPushDevice(getIt()))
+    ..registerLazySingleton<UnregisterPushDevice>(() => UnregisterPushDevice(getIt()))
+    ..registerLazySingleton<WatchPushes>(() => WatchPushes(getIt()))
+    ..registerLazySingleton<NotificationsCubit>(
+        () => NotificationsCubit(getIt(), getIt(), getIt(), getIt(), getIt(), getIt()));
 
   // Expenses feature
   getIt

@@ -41,10 +41,9 @@ class ExpenseRemoteDataSourceImpl implements ExpenseRemoteDataSource {
 
   @override
   Future<List<ExpenseModel>> getExpenses({String? category, int? limit}) async {
-    final dynamic data = await _client.get(
-      '/expenses',
-      query: {'category': category, if (limit != null) 'limit': '$limit'},
-    );
+    final dynamic data = limit != null
+        ? await _client.get('/expenses', query: {'category': category, 'limit': '$limit'})
+        : await _client.getAll('/expenses', query: {'category': category});
     final List<dynamic> list =
         data is List ? data : (data['data'] as List<dynamic>? ?? []);
     return list
