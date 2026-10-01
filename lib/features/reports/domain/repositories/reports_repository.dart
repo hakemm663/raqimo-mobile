@@ -14,8 +14,8 @@ abstract interface class ReportsRepository {
   });
 
   Future<Either<Failure, List<TopCustomer>>> getTopCustomers({
-    required DateTime from,
-    required DateTime to,
+    DateTime? from,
+    DateTime? to,
   });
 
   Future<Either<Failure, List<ExpenseByCategory>>> getExpensesByCategory({
@@ -24,4 +24,8 @@ abstract interface class ReportsRepository {
   });
 
   Future<Either<Failure, List<AgingBucket>>> getReceivablesAging();
+
+  Future<Either<Failure, CashFlowForecast>> getCashFlowForecast({int days});
+
+  Future<Either<Failure, MonthlyPosition>> getMonthlyPosition();
 }

@@ -19,19 +19,26 @@ import '../widgets/typing_indicator.dart';
 /// shared ai-accountant Edge Function (see supabase/functions/
 /// ai-accountant) also used by the web dashboard.
 class AiChatPage extends StatelessWidget {
-  const AiChatPage({super.key});
+  const AiChatPage({this.initialPrompt, super.key});
+
+  /// Optional message to auto-send when the screen opens — used by the Home
+  /// quick actions ("Create invoice", "Record expense", "Business check-up")
+  /// so the owner lands on the AI already working on their request.
+  final String? initialPrompt;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ChatCubit>(
       create: (_) => getIt<ChatCubit>(),
-      child: const _AiChatView(),
+      child: _AiChatView(initialPrompt: initialPrompt),
     );
   }
 }
 
 class _AiChatView extends StatefulWidget {
-  const _AiChatView();
+  const _AiChatView({this.initialPrompt});
+
+  final String? initialPrompt;
 
   @override
   State<_AiChatView> createState() => _AiChatViewState();
@@ -43,6 +50,7 @@ class _AiChatViewState extends State<_AiChatView> {
   final stt.SpeechToText _speech = stt.SpeechToText();
   bool _speechAvailable = false;
   bool _listening = false;
+  bool _sentInitial = false;
 
   @override
   void initState() {
@@ -131,6 +139,18 @@ class _AiChatViewState extends State<_AiChatView> {
           }
           if (state is ChatLoaded && state.sendError != null) {
             AppSnackbar.error(context, state.sendError!);
+          }
+          // Auto-send the starter prompt once the chat is ready, exactly once.
+          final String? prompt = widget.initialPrompt;
+          if (!_sentInitial &&
+              prompt != null &&
+              prompt.trim().isNotEmpty &&
+              state is ChatLoaded &&
+              !state.sending) {
+            _sentInitial = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) _send(prompt);
+            });
           }
         },
         builder: (BuildContext context, ChatState state) {

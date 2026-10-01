@@ -3,7 +3,7 @@ import '../../../../core/error/failures.dart';
 import '../entities/expense.dart';
 
 abstract interface class ExpenseRepository {
-  Future<Either<Failure, List<Expense>>> getExpenses({String? category});
+  Future<Either<Failure, List<Expense>>> getExpenses({String? category, int? limit});
 
   Future<Either<Failure, Expense>> createExpense({
     required String description,

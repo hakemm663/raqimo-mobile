@@ -13,9 +13,9 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
 
   @override
   Future<Either<Failure, List<InvoiceListItem>>> getInvoices(
-      {String? status}) async {
+      {String? status, int? limit}) async {
     try {
-      return right(await _remote.getInvoices(status: status));
+      return right(await _remote.getInvoices(status: status, limit: limit));
     } on BackendApiException catch (e) {
       return left(ServerFailure(debugMessage: e.message));
     } catch (e) {

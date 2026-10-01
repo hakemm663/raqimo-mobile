@@ -35,7 +35,7 @@ class ReportsRepositoryImpl implements ReportsRepository {
 
   @override
   Future<Either<Failure, List<TopCustomer>>> getTopCustomers(
-      {required DateTime from, required DateTime to}) async {
+      {DateTime? from, DateTime? to}) async {
     try {
       return right(await _remote.getTopCustomers(from: from, to: to));
     } on BackendApiException catch (e) {
@@ -61,6 +61,29 @@ class ReportsRepositoryImpl implements ReportsRepository {
   Future<Either<Failure, List<AgingBucket>>> getReceivablesAging() async {
     try {
       return right(await _remote.getReceivablesAging());
+    } on BackendApiException catch (e) {
+      return left(ServerFailure(debugMessage: e.message));
+    } catch (e) {
+      return left(UnknownFailure(debugMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, CashFlowForecast>> getCashFlowForecast(
+      {int days = 90}) async {
+    try {
+      return right(await _remote.getCashFlowForecast(days: days));
+    } on BackendApiException catch (e) {
+      return left(ServerFailure(debugMessage: e.message));
+    } catch (e) {
+      return left(UnknownFailure(debugMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, MonthlyPosition>> getMonthlyPosition() async {
+    try {
+      return right(await _remote.getMonthlyPosition());
     } on BackendApiException catch (e) {
       return left(ServerFailure(debugMessage: e.message));
     } catch (e) {

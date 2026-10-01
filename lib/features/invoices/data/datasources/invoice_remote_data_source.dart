@@ -6,7 +6,7 @@ import '../models/invoice_detail_model.dart';
 import '../models/invoice_list_item_model.dart';
 
 abstract interface class InvoiceRemoteDataSource {
-  Future<List<InvoiceListItemModel>> getInvoices({String? status});
+  Future<List<InvoiceListItemModel>> getInvoices({String? status, int? limit});
   Future<InvoiceDetailModel> getInvoice(String id);
   Future<InvoiceDetailModel> createInvoice({
     String? customerId,
@@ -28,10 +28,10 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
   final BackendApiClient _client;
 
   @override
-  Future<List<InvoiceListItemModel>> getInvoices({String? status}) async {
+  Future<List<InvoiceListItemModel>> getInvoices({String? status, int? limit}) async {
     final dynamic data = await _client.get(
       '/invoices',
-      query: {'status': status},
+      query: {'status': status, if (limit != null) 'limit': '$limit'},
     );
     final List<dynamic> list =
         unwrapList(data);

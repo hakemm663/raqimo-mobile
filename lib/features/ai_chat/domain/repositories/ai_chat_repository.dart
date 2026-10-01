@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/error/failures.dart';
+import '../entities/ai_alert.dart';
 import '../entities/ai_ask_result.dart';
 import '../entities/chat_message.dart';
 
@@ -19,4 +20,7 @@ abstract interface class AiChatRepository {
 
   /// Cancel a pending proposal without executing it (POST /ai/reject/:id).
   Future<Either<Failure, Unit>> reject(String proposalId);
+
+  /// Proactive CFO alerts (GET /ai/alerts) — pure Postgres, no model call.
+  Future<Either<Failure, List<AiAlert>>> getAlerts();
 }

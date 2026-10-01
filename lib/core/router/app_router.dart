@@ -10,7 +10,7 @@ import '../../features/auth/presentation/pages/otp_verification_page.dart';
 import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/auth/presentation/pages/sign_in_page.dart';
 import '../../features/auth/presentation/pages/sign_up_page.dart';
-import '../../features/dashboard/presentation/pages/dashboard_page.dart';
+import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/invoices/presentation/pages/invoices_list_page.dart';
 import '../../features/more/presentation/pages/more_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
@@ -102,7 +102,10 @@ GoRouter buildAppRouter(
       GoRoute(
         path: '/ai-chat',
         parentNavigatorKey: rootNavigatorKey,
-        builder: (_, __) => const AiChatPage(),
+        // An optional String `extra` is auto-sent as the first message (used by
+        // the Home quick actions: create invoice / record expense / check-up).
+        builder: (_, GoRouterState state) =>
+            AiChatPage(initialPrompt: state.extra is String ? state.extra as String : null),
       ),
       GoRoute(
         path: '/profile',
@@ -124,7 +127,7 @@ GoRouter buildAppRouter(
         branches: <StatefulShellBranch>[
           StatefulShellBranch(
             routes: <RouteBase>[
-              GoRoute(path: '/home', builder: (_, __) => const DashboardPage())
+              GoRoute(path: '/home', builder: (_, __) => const HomePage())
             ],
           ),
           StatefulShellBranch(

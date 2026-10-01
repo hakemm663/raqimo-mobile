@@ -5,7 +5,10 @@ import '../entities/invoice_line_item.dart';
 import '../entities/invoice_list_item.dart';
 
 abstract interface class InvoiceRepository {
-  Future<Either<Failure, List<InvoiceListItem>>> getInvoices({String? status});
+  Future<Either<Failure, List<InvoiceListItem>>> getInvoices({
+    String? status,
+    int? limit,
+  });
 
   Future<Either<Failure, Invoice>> getInvoice(String id);
 
