@@ -387,7 +387,8 @@ class _LoadedView extends StatelessWidget {
               _InfoCard(
                 title: context.tr('Activity', 'النشاط'),
                 child: Column(children: [
-                  for (final InvoiceEvent e in state.events) _EventRow(event: e),
+                  for (final _DisplayEvent e in _collapseEvents(state.events))
+                    _EventRow(display: e),
                 ]),
               ),
             ],
@@ -401,35 +402,163 @@ class _LoadedView extends StatelessWidget {
   String _qty(double q) => q == q.truncateToDouble() ? q.toInt().toString() : q.toStringAsFixed(2);
 }
 
-class _EventRow extends StatelessWidget {
-  const _EventRow({required this.event});
+// ─── Activity feed helpers ────────────────────────────────────────────────────
+
+/// Presentation-layer wrapper: either one event or N consecutive view events
+/// collapsed into a single "Opened 5×, last …" row.
+sealed class _DisplayEvent {
+  const _DisplayEvent();
+}
+
+class _SingleEvent extends _DisplayEvent {
+  const _SingleEvent(this.event);
   final InvoiceEvent event;
+}
+
+class _CollapsedViews extends _DisplayEvent {
+  const _CollapsedViews({required this.count, required this.lastAt});
+  final int count;
+  final DateTime lastAt;
+}
+
+/// Merge consecutive `opened`/`viewed` events into a single [_CollapsedViews].
+/// Other events pass through as [_SingleEvent].
+List<_DisplayEvent> _collapseEvents(List<InvoiceEvent> raw) {
+  final List<_DisplayEvent> result = <_DisplayEvent>[];
+  for (final InvoiceEvent e in raw) {
+    final bool isView = e.type == 'opened' || e.type == 'viewed';
+    if (isView && result.isNotEmpty && result.last is _CollapsedViews) {
+      final _CollapsedViews prev = result.last as _CollapsedViews;
+      result[result.length - 1] = _CollapsedViews(
+        count: prev.count + 1,
+        lastAt: e.createdAt.isAfter(prev.lastAt) ? e.createdAt : prev.lastAt,
+      );
+    } else if (isView) {
+      result.add(_CollapsedViews(count: 1, lastAt: e.createdAt));
+    } else {
+      result.add(_SingleEvent(e));
+    }
+  }
+  return result;
+}
+
+// ─── Activity row widget ──────────────────────────────────────────────────────
+
+class _EventRow extends StatelessWidget {
+  const _EventRow({required this.display});
+
+  final _DisplayEvent display;
 
   @override
   Widget build(BuildContext context) {
-    final (IconData icon, String en, String ar, Color color) = switch (event.type) {
-      'created' => (Icons.note_add_outlined, 'Created', 'تم الإنشاء', Colors.grey),
-      'sent' => (Icons.send_outlined, 'Sent', 'تم الإصدار', AppColors.brand),
-      'delivered' => (Icons.mark_email_read_outlined, 'Shared${_via(event.channel)}', 'تمت المشاركة${_viaAr(event.channel)}', AppColors.brand),
-      'opened' || 'viewed' => (Icons.visibility_outlined, 'Opened by your customer', 'فتحها عميلك', Colors.teal),
-      'paid' => (Icons.check_circle_outline, 'Paid in full', 'سُددت بالكامل', AppColors.positive),
-      'partial_payment' || 'payment' => (Icons.payments_outlined, 'Payment received', 'تم استلام دفعة', AppColors.positive),
-      'overdue' => (Icons.warning_amber_outlined, 'Became overdue', 'أصبحت متأخرة', AppColors.negative),
-      'void' || 'voided' => (Icons.block_outlined, 'Voided', 'أُلغيت', AppColors.negative),
-      'reminder_sent' => (Icons.notifications_active_outlined, 'Reminder sent', 'تم إرسال تذكير', AppColors.brand),
-      _ => (Icons.circle_outlined, event.type, event.type, Colors.grey),
+    final bool ar = context.isArabic;
+    final DateFormat fmt = DateFormat.yMMMd(ar ? 'ar' : 'en').add_jm();
+
+    return switch (display) {
+      _CollapsedViews(:final int count, :final DateTime lastAt) => _row(
+          context: context,
+          icon: Icons.visibility_outlined,
+          color: Colors.teal,
+          label: ar
+              ? (count == 1
+                  ? 'فتحها عميلك'
+                  : 'فتحها عميلك $count مرات، آخرها')
+              : (count == 1 ? 'Opened by your customer' : 'Opened $count×, last'),
+          when: fmt.format(lastAt),
+        ),
+      _SingleEvent(:final InvoiceEvent event) => _row(
+          context: context,
+          icon: _icon(event.type),
+          color: _color(event.type),
+          label: ar
+              ? _labelAr(event.type, event.channel)
+              : _labelEn(event.type, event.channel),
+          when: fmt.format(event.createdAt),
+        ),
     };
-    final String when = DateFormat.yMMMd(context.isArabic ? 'ar' : 'en').add_jm().format(event.createdAt);
+  }
+
+  /// Icon + label on first line; timestamp indented on second line so they
+  /// never collide even at large text scales.
+  static Widget _row({
+    required BuildContext context,
+    required IconData icon,
+    required Color color,
+    required String label,
+    required String when,
+  }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(children: [
-        Icon(icon, size: 18, color: color),
-        const SizedBox(width: 10),
-        Expanded(child: Text(context.tr(en, ar))),
-        Text(when, style: Theme.of(context).textTheme.bodySmall),
-      ]),
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Icon(icon, size: 17, color: color),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(label),
+                const SizedBox(height: 2),
+                Text(when, style: Theme.of(context).textTheme.bodySmall),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
+
+  static IconData _icon(String type) => switch (type) {
+        'created' => Icons.note_add_outlined,
+        'sent' => Icons.send_outlined,
+        'delivered' => Icons.mark_email_read_outlined,
+        'downloaded' => Icons.download_outlined,
+        'paid' => Icons.check_circle_outline,
+        'partial_payment' || 'payment' => Icons.payments_outlined,
+        'overdue' => Icons.warning_amber_outlined,
+        'void' || 'voided' => Icons.block_outlined,
+        'reminder_sent' => Icons.notifications_active_outlined,
+        _ => Icons.circle_outlined,
+      };
+
+  static Color _color(String type) => switch (type) {
+        'created' => Colors.grey,
+        'sent' || 'delivered' || 'reminder_sent' => AppColors.brand,
+        'downloaded' => Colors.teal,
+        'paid' || 'partial_payment' || 'payment' => AppColors.positive,
+        'overdue' || 'void' || 'voided' => AppColors.negative,
+        _ => Colors.grey,
+      };
+
+  static String _labelEn(String type, String? channel) => switch (type) {
+        'created' => 'Created',
+        'sent' => 'Sent',
+        'delivered' => 'Shared${_via(channel)}',
+        'downloaded' => 'Downloaded by your customer',
+        'paid' => 'Paid in full',
+        'partial_payment' || 'payment' => 'Payment received',
+        'overdue' => 'Became overdue',
+        'void' || 'voided' => 'Voided',
+        'reminder_sent' => 'Reminder sent',
+        _ => type,
+      };
+
+  static String _labelAr(String type, String? channel) => switch (type) {
+        'created' => 'تم الإنشاء',
+        'sent' => 'تم الإصدار',
+        'delivered' => 'تمت المشاركة${_viaAr(channel)}',
+        'downloaded' => 'حمّلها عميلك',
+        'paid' => 'سُددت بالكامل',
+        'partial_payment' || 'payment' => 'تم استلام دفعة',
+        'overdue' => 'أصبحت متأخرة',
+        'void' || 'voided' => 'أُلغيت',
+        'reminder_sent' => 'تم إرسال تذكير',
+        _ => type,
+      };
 
   static String _via(String? c) => switch (c) {
         'whatsapp' => ' on WhatsApp',
@@ -437,6 +566,7 @@ class _EventRow extends StatelessWidget {
         'sms' => ' by SMS',
         _ => '',
       };
+
   static String _viaAr(String? c) => switch (c) {
         'whatsapp' => ' عبر واتساب',
         'email' => ' بالبريد',
