@@ -41,6 +41,9 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, Unit>> signInWithGoogle() => _guardUnit(_remote.signInWithGoogle);
 
   @override
+  Future<Either<Failure, Unit>> signInWithApple() => _guardUnit(_remote.signInWithApple);
+
+  @override
   Future<Either<Failure, Unit>> sendPasswordResetEmail(String email) =>
       _guardUnit(() => _remote.sendPasswordResetEmail(email));
 

@@ -1,4 +1,8 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/api/backend_api_client.dart';
@@ -18,6 +22,12 @@ abstract interface class AuthRemoteDataSource {
   });
 
   Future<void> signInWithGoogle();
+
+  /// Runs the native Apple ID sign-in flow and exchanges the resulting
+  /// identity token + raw nonce for a Supabase session. Available on iOS 13+
+  /// / macOS 10.15+; check [SignInWithApple.isAvailable] before calling.
+  /// On success the new session arrives via [watchAuthState].
+  Future<void> signInWithApple();
 
   /// Sends the password-recovery email. The project's recovery email
   /// template embeds a numeric OTP (`{{ .Token }}`), so the user gets a
@@ -131,6 +141,60 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       idToken: idToken,
       accessToken: auth.accessToken,
     );
+  }
+
+  @override
+  Future<void> signInWithApple() async {
+    // Apple Sign-In is only available on Apple platforms (iOS 13+ / macOS 10.15+).
+    // The presentation layer gates the button to iOS-only, but guard here as a
+    // safety net for any unexpected call path.
+    if (!await SignInWithApple.isAvailable()) {
+      throw const AuthException(
+        'Sign in with Apple is not available on this platform.',
+      );
+    }
+
+    // Generate a cryptographically secure nonce; pass its SHA-256 hash to
+    // Apple so the resulting ID token is bound to this specific request
+    // (anti-replay). Supabase receives the RAW nonce to verify the binding.
+    final String rawNonce = generateNonce();
+    final String hashedNonce =
+        sha256.convert(utf8.encode(rawNonce)).toString();
+
+    try {
+      final AuthorizationCredentialAppleID credential =
+          await SignInWithApple.getAppleIDCredential(
+        scopes: <AppleIDAuthorizationScopes>[
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+        nonce: hashedNonce,
+      );
+
+      final String? idToken = credential.identityToken;
+      if (idToken == null) {
+        throw const AuthException(
+          'Apple sign-in failed: no identity token returned. '
+          'Check the Apple Sign-In capability and entitlement.',
+        );
+      }
+
+      await _client.auth.signInWithIdToken(
+        provider: OAuthProvider.apple,
+        idToken: idToken,
+        nonce: rawNonce,
+      );
+    } on AuthException {
+      rethrow;
+    } on SignInWithAppleAuthorizationException catch (e) {
+      throw AuthException(
+        e.code == AuthorizationErrorCode.canceled
+            ? 'Apple sign-in was cancelled.'
+            : 'Apple sign-in failed (${e.code.name}).',
+      );
+    }
+    // Any other platform exception propagates to the repository guard
+    // (AuthRepositoryImpl._guardUnit) as UnknownFailure.
   }
 
   @override

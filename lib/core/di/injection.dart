@@ -15,6 +15,7 @@ import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/delete_account.dart';
 import '../../features/auth/domain/usecases/send_password_reset_email.dart';
 import '../../features/auth/domain/usecases/sign_in_with_email.dart';
+import '../../features/auth/domain/usecases/sign_in_with_apple.dart';
 import '../../features/auth/domain/usecases/sign_in_with_google.dart';
 import '../../features/auth/domain/usecases/sign_out.dart';
 import '../../features/auth/domain/usecases/sign_up_with_email.dart';
@@ -169,6 +170,7 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<SignInWithEmail>(() => SignInWithEmail(getIt()))
     ..registerLazySingleton<SignUpWithEmail>(() => SignUpWithEmail(getIt()))
     ..registerLazySingleton<SignInWithGoogle>(() => SignInWithGoogle(getIt()))
+    ..registerLazySingleton<SignInWithApple>(() => SignInWithApple(getIt()))
     ..registerLazySingleton<SendPasswordResetEmail>(
         () => SendPasswordResetEmail(getIt()))
     ..registerLazySingleton<VerifyPasswordResetOtp>(
@@ -179,7 +181,7 @@ void configureDependencies(SharedPreferences prefs) {
     // Single instance — the router reads authCubit.state directly.
     ..registerLazySingleton<AuthCubit>(() => AuthCubit(getIt(), getIt()))
     // Factories — a fresh cubit per visit to each form page.
-    ..registerFactory<SignInCubit>(() => SignInCubit(getIt(), getIt()))
+    ..registerFactory<SignInCubit>(() => SignInCubit(getIt(), getIt(), getIt()))
     ..registerFactory<SignUpCubit>(() => SignUpCubit(getIt(), getIt()))
     ..registerFactory<ForgotPasswordCubit>(() => ForgotPasswordCubit(getIt()))
     ..registerFactory<OtpVerificationCubit>(() => OtpVerificationCubit(getIt()))

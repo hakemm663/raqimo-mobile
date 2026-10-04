@@ -63,6 +63,15 @@ dependencies:
   # provider must have "Skip nonce checks" enabled (see README / auth notes).
   google_sign_in: ^6.2.1
 
+  # Native Apple Sign-In (App Store 4.8 mandatory on iOS when another social
+  # provider is offered). Uses a per-request SHA-256 nonce for anti-replay
+  # protection; see auth_remote_data_source.dart for the full flow.
+  sign_in_with_apple: ^6.1.3
+
+  # SHA-256 nonce hashing for Sign in with Apple (crypto is a transitive dep
+  # of supabase_flutter; listed directly so we can import dart:crypto via it).
+  crypto: ^3.0.5
+
   # Open external URLs (Paymob checkout, invoice links, WhatsApp) + share sheet
   url_launcher: ^6.3.0
   share_plus: ^10.0.0
