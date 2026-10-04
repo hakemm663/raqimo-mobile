@@ -853,6 +853,18 @@ class _SummaryBlock extends StatelessWidget {
   final HomeSummary data;
   final bool isArabic;
 
+  /// Correct Arabic plural form for invoice counts:
+  ///   1 → فاتورة (singular)
+  ///   2 → فاتورتين (dual)
+  ///   3–10 → فواتير (sound plural)
+  ///   11+ → فاتورة (counted noun stays singular in formal Arabic)
+  static String _invoiceCountAr(int n) {
+    if (n == 1) return 'فاتورة';
+    if (n == 2) return 'فاتورتين';
+    if (n >= 3 && n <= 10) return 'فواتير';
+    return 'فاتورة';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -899,8 +911,8 @@ class _SummaryBlock extends StatelessWidget {
             amount: data.outstanding,
             currencyCode: data.currencyCode,
             changeLabel: isArabic
-                ? 'على ${data.outstandingInvoiceCount} فاتورة'
-                : 'across ${data.outstandingInvoiceCount} invoices',
+                ? 'على ${data.outstandingInvoiceCount} ${_invoiceCountAr(data.outstandingInvoiceCount)}'
+                : 'across ${data.outstandingInvoiceCount} ${data.outstandingInvoiceCount == 1 ? 'invoice' : 'invoices'}',
             accent: AppColors.warning,
             icon: Icons.hourglass_empty_rounded,
           ),
