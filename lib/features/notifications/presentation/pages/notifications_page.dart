@@ -114,23 +114,43 @@ class _NotificationTile extends StatelessWidget {
   final AppNotification n;
   final VoidCallback onTap;
 
+  /// Strip leading/trailing emoji codepoints from a notification title so
+  /// the backend's catalog copy is shown exactly once (without the emoji the
+  /// backend may embed). The icon in the leading avatar already signals the
+  /// type, so the emoji in the text is redundant.
+  static String _cleanTitle(String raw) =>
+      raw.replaceAll(RegExp(r'[\u{1F000}-\u{1FFFF}\u{2600}-\u{27FF}]+', unicode: true), '').trim();
+
   @override
   Widget build(BuildContext context) {
     final (IconData icon, Color color) = switch (n.type) {
       'payment_received' => (Icons.payments_outlined, AppColors.positive),
       'invoice_viewed' => (Icons.visibility_outlined, Colors.teal),
-      'overdue_alert' || 'overdue_digest' => (Icons.warning_amber_rounded, AppColors.negative),
+      'overdue_alert' || 'overdue_digest' =>
+        (Icons.warning_amber_rounded, AppColors.negative),
       'installment_due' => (Icons.event_outlined, AppColors.brand),
-      'subscription_activated' => (Icons.workspace_premium_outlined, AppColors.brand),
+      'subscription_activated' =>
+        (Icons.workspace_premium_outlined, AppColors.brand),
       _ => (Icons.notifications_none_rounded, Colors.grey),
     };
     final bool ar = context.isArabic;
+    // Use backend catalog copy; strip any embedded emoji (§1.10).
+    final String title = _cleanTitle(ar ? n.titleAr : n.titleEn);
+    final String body = ar ? n.bodyAr : n.bodyEn;
     return ListTile(
       onTap: onTap,
-      leading: CircleAvatar(backgroundColor: color.withValues(alpha: 0.12), child: Icon(icon, color: color, size: 20)),
-      title: Text(ar ? n.titleAr : n.titleEn,
-          style: TextStyle(fontWeight: n.isRead ? FontWeight.w500 : FontWeight.w700)),
-      subtitle: Text(ar ? n.bodyAr : n.bodyEn, maxLines: 2, overflow: TextOverflow.ellipsis),
+      tileColor: n.isRead
+          ? null
+          : AppColors.brand.withValues(alpha: 0.05),
+      leading: CircleAvatar(
+        backgroundColor: color.withValues(alpha: 0.12),
+        child: Icon(icon, color: color, size: 20),
+      ),
+      title: Text(
+        title,
+        style: TextStyle(fontWeight: n.isRead ? FontWeight.w500 : FontWeight.w700),
+      ),
+      subtitle: Text(body, maxLines: 2, overflow: TextOverflow.ellipsis),
       trailing: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -138,7 +158,14 @@ class _NotificationTile extends StatelessWidget {
           Text(_ago(context, n.createdAt), style: Theme.of(context).textTheme.bodySmall),
           if (!n.isRead) ...<Widget>[
             const SizedBox(height: 6),
-            Container(width: 8, height: 8, decoration: const BoxDecoration(color: AppColors.brand, shape: BoxShape.circle)),
+            Container(
+              width: 8,
+              height: 8,
+              decoration: const BoxDecoration(
+                color: AppColors.brand,
+                shape: BoxShape.circle,
+              ),
+            ),
           ],
         ],
       ),
