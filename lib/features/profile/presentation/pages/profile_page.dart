@@ -9,7 +9,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/settings/cubit/locale_cubit.dart';
 import '../../../../core/settings/cubit/theme_cubit.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/raqimo_header.dart';
+import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../auth/domain/entities/app_user.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
@@ -37,76 +37,68 @@ class _ProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: <Widget>[
-            const RaqimoHeader(title: 'Profile'),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
-                children: <Widget>[
-                  const _UserHeaderCard(),
-                  const SizedBox(height: 24),
-                  SectionCard(
-                    title: 'Account',
-                    icon: Icons.manage_accounts_outlined,
-                    childrenPadding: EdgeInsets.zero,
-                    children: <Widget>[
-                      _NavTile(
-                        icon: Icons.badge_outlined,
-                        color: AppColors.brand,
-                        title: 'Account & security',
-                        subtitle: 'Owner details, contact & delete account',
-                        onTap: () => context.push('/account'),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  const SectionCard(
-                    title: 'Appearance',
-                    icon: Icons.palette_outlined,
-                    childrenPadding: EdgeInsets.symmetric(vertical: 4),
-                    children: <Widget>[_ThemeTile(), _LocaleTile()],
-                  ),
-                  const SizedBox(height: 20),
-                  SectionCard(
-                    title: 'App info',
-                    icon: Icons.info_outline,
-                    childrenPadding: const EdgeInsets.symmetric(vertical: 4),
-                    children: <Widget>[
-                      const ListTile(
-                        leading: Icon(Icons.tag_outlined),
-                        title: Text('Version'),
-                        trailing:
-                            Text('0.1.0', style: TextStyle(color: AppColors.brand)),
-                      ),
-                      ListTile(
-                        leading: const Icon(Icons.shield_outlined),
-                        title: const Text('Privacy Policy'),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () {},
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.negative,
-                      side: const BorderSide(color: AppColors.negative),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14)),
-                    ),
-                    onPressed: () => _confirmSignOut(context),
-                    icon: const Icon(Icons.logout),
-                    label: const Text('Sign out'),
-                  ),
-                ],
+      // Pushed via root navigator — no brand cluster, just back + title.
+      appBar: const RaqimoAppBar(title: 'Profile'),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+        children: <Widget>[
+          const _UserHeaderCard(),
+          const SizedBox(height: 24),
+          SectionCard(
+            title: 'Account',
+            icon: Icons.manage_accounts_outlined,
+            childrenPadding: EdgeInsets.zero,
+            children: <Widget>[
+              _NavTile(
+                icon: Icons.badge_outlined,
+                color: AppColors.brand,
+                title: 'Account & security',
+                subtitle: 'Owner details, contact & delete account',
+                onTap: () => context.push('/account'),
               ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          const SectionCard(
+            title: 'Appearance',
+            icon: Icons.palette_outlined,
+            childrenPadding: EdgeInsets.symmetric(vertical: 4),
+            children: <Widget>[_ThemeTile(), _LocaleTile()],
+          ),
+          const SizedBox(height: 20),
+          SectionCard(
+            title: 'App info',
+            icon: Icons.info_outline,
+            childrenPadding: const EdgeInsets.symmetric(vertical: 4),
+            children: <Widget>[
+              const ListTile(
+                leading: Icon(Icons.tag_outlined),
+                title: Text('Version'),
+                trailing:
+                    Text('0.1.0', style: TextStyle(color: AppColors.brand)),
+              ),
+              ListTile(
+                leading: const Icon(Icons.shield_outlined),
+                title: const Text('Privacy Policy'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {},
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.negative,
+              side: const BorderSide(color: AppColors.negative),
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14)),
             ),
-          ],
-        ),
+            onPressed: () => _confirmSignOut(context),
+            icon: const Icon(Icons.logout),
+            label: const Text('Sign out'),
+          ),
+        ],
       ),
     );
   }

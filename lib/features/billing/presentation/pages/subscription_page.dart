@@ -6,7 +6,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
-import '../../../../core/widgets/raqimo_header.dart';
+import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../domain/entities/plan.dart';
 import '../../domain/entities/subscription.dart';
 import '../cubit/subscription_cubit.dart';
@@ -66,42 +66,34 @@ class _SubscriptionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: <Widget>[
-            const RaqimoHeader(title: 'Subscription'),
-            Expanded(
-              child: BlocBuilder<SubscriptionCubit, SubscriptionState>(
-                builder: (BuildContext context, SubscriptionState state) {
-                  return switch (state) {
-                    SubscriptionLoading() =>
-                      const Center(child: CircularProgressIndicator()),
-                    SubscriptionError(:final message) => Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Text(message),
-                            const SizedBox(height: 12),
-                            ElevatedButton(
-                              onPressed: () =>
-                                  context.read<SubscriptionCubit>().load(),
-                              child: const Text('Retry'),
-                            ),
-                          ],
-                        ),
-                      ),
-                    SubscriptionLoaded() => _Loaded(
-                        state: state,
-                        perks: _perks,
-                        onUpgrade: (Plan p) => _upgrade(context, p),
-                      ),
-                  };
-                },
+      // Pushed detail route: RaqimoAppBar (back + title only; no brand cluster).
+      appBar: const RaqimoAppBar(title: 'Subscription'),
+      body: BlocBuilder<SubscriptionCubit, SubscriptionState>(
+        builder: (BuildContext context, SubscriptionState state) {
+          return switch (state) {
+            SubscriptionLoading() =>
+              const Center(child: CircularProgressIndicator()),
+            SubscriptionError(:final message) => Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(message),
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: () =>
+                          context.read<SubscriptionCubit>().load(),
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
+            SubscriptionLoaded() => _Loaded(
+                state: state,
+                perks: _perks,
+                onUpgrade: (Plan p) => _upgrade(context, p),
+              ),
+          };
+        },
       ),
     );
   }

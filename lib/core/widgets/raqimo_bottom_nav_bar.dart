@@ -34,6 +34,26 @@ class RaqimoBottomNavBar extends StatelessWidget {
   final ValueChanged<int> onTap;
   final VoidCallback onAiTap;
 
+  // ── FAB clearance ────────────────────────────────────────────────────────
+  // The pill is 62 px tall with an 8 px bottom margin from SafeArea edge = 70 px
+  // total above the device's bottom safe area.  Every nested Scaffold that
+  // renders a FAB inside AppShell (extendBody: true) must lift the FAB by
+  // [safeArea + kNavPillTotalHeight] so it floats visibly above the pill.
+  static const double kNavPillTotalHeight = 70.0;
+
+  /// Padding to apply to a [FloatingActionButton] widget so it clears the nav
+  /// pill on every device.  Wrap the FAB:
+  /// ```dart
+  /// floatingActionButton: Padding(
+  ///   padding: RaqimoBottomNavBar.fabPadding(context),
+  ///   child: GradientFab(...),
+  /// ),
+  /// ```
+  static EdgeInsets fabPadding(BuildContext context) => EdgeInsets.only(
+        bottom:
+            MediaQuery.viewPaddingOf(context).bottom + kNavPillTotalHeight,
+      );
+
   static const _NavItemData _home = _NavItemData(
       icon: Icons.home_outlined, selectedIcon: Icons.home);
   static const _NavItemData _invoices = _NavItemData(

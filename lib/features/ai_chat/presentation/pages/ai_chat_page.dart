@@ -7,7 +7,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_snackbar.dart';
-import '../../../../core/widgets/raqimo_header.dart';
+import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../cubit/chat_cubit.dart';
 import '../cubit/chat_state.dart';
 import '../widgets/chat_bubble.dart';
@@ -119,13 +119,11 @@ class _AiChatViewState extends State<_AiChatView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Pushed from root navigator — no brand cluster, just back + title.
+      appBar: const RaqimoAppBar(title: 'Raqimo AI'),
       body: SafeArea(
-        child: Column(
-          children: <Widget>[
-            const RaqimoHeader(title: 'Raqimo AI'),
-            Expanded(child: _body(context)),
-          ],
-        ),
+        top: false,
+        child: _body(context),
       ),
     );
   }
