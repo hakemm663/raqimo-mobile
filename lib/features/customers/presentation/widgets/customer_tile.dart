@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/tr.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/widgets/pressable_card.dart';
 import '../../domain/entities/customer.dart';
 
 /// Premium customer row: gradient avatar chip, name, and contact line, in a
@@ -17,7 +18,6 @@ class CustomerTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final String initial =
         customer.name.isEmpty ? '?' : customer.name[0].toUpperCase();
     final String? contact = <String>[
@@ -30,22 +30,9 @@ class CustomerTile extends StatelessWidget {
             if (customer.email != null) customer.email!,
           ].join(' · ');
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      child: Material(
-        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-        borderRadius: BorderRadius.circular(14),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                  color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
-            ),
-            child: Row(
+    return PressableCard(
+      onTap: onTap,
+      child: Row(
               children: <Widget>[
                 Container(
                   width: 44,
@@ -101,9 +88,6 @@ class CustomerTile extends StatelessWidget {
                   const Icon(Icons.chevron_right, size: 20),
               ],
             ),
-          ),
-        ),
-      ),
     );
   }
 }
