@@ -72,10 +72,14 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
       'issueDate': fmtDate(issueDate ?? DateTime.now()),
       if (dueDate != null) 'dueDate': fmtDate(dueDate),
       'items': items
-          .map((i) => {
+          .map((i) => <String, dynamic>{
                 'description': i.description,
+                if (i.descriptionAr != null && i.descriptionAr!.isNotEmpty)
+                  'descriptionAr': i.descriptionAr,
                 'quantity': i.quantity,
                 'unitPrice': i.unitPrice,
+                if (i.productId != null) 'productId': i.productId,
+                if (i.costPrice != null) 'costPrice': i.costPrice,
               })
           .toList(),
       if (notes != null && notes.isNotEmpty) 'notes': notes,

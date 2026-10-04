@@ -55,6 +55,12 @@ class BackendApiClient {
         body: body != null ? jsonEncode(body) : null,
       ));
 
+  Future<dynamic> put(String path, {Object? body}) => _send(() async => http.put(
+        _uri(path),
+        headers: _headers(),
+        body: body != null ? jsonEncode(body) : null,
+      ));
+
   Future<dynamic> delete(String path, {Object? body}) => _send(() async => http.delete(
         _uri(path),
         headers: _headers(),
