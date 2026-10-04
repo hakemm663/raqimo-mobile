@@ -5,6 +5,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/animated_count_text.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 import '../../../../core/widgets/raqimo_header.dart';
 import '../cubit/reports_cubit.dart';
 import '../cubit/reports_state.dart';
@@ -44,7 +45,8 @@ class _ReportsView extends StatelessWidget {
                   child: RefreshIndicator(
                     onRefresh: () => context.read<ReportsCubit>().load(period),
                     child: ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 108),
+                      padding: EdgeInsets.fromLTRB(16, 8, 16,
+                          RaqimoBottomNavBar.listClearance(context)),
                       children: <Widget>[
                         Text('Your business, by the numbers',
                             style: Theme.of(context)

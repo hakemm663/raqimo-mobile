@@ -12,6 +12,7 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/whatsapp.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 import '../../../payments/domain/entities/payment.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/invoice_event.dart';
@@ -89,6 +90,7 @@ class _LoadedView extends StatelessWidget {
     }
     await showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       builder: (_) => _ShareSheet(
         url: url,
         message: _message(context, url),
@@ -248,7 +250,8 @@ class _LoadedView extends StatelessWidget {
       body: RefreshIndicator(
         onRefresh: () => context.read<InvoiceDetailCubit>().load(invoice.id, quiet: true),
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.fromLTRB(
+              16, 16, 16, RaqimoBottomNavBar.listClearance(context)),
           children: [
             _StatusRow(invoice: invoice),
             if (invoice.isDraft) ...[
@@ -392,7 +395,6 @@ class _LoadedView extends StatelessWidget {
                 ]),
               ),
             ],
-            const SizedBox(height: 32),
           ],
         ),
       ),

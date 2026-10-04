@@ -7,6 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/animated_count_text.dart';
 import '../../../../core/widgets/skeleton.dart';
 import '../../../../core/widgets/gradient_fab.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 import '../../../../core/widgets/raqimo_header.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
 import '../../domain/entities/invoice_list_item.dart';
@@ -155,14 +156,8 @@ class _InvoicesListViewState extends State<_InvoicesListView> {
           ],
         ),
       ),
-      // Lift the FAB above the floating nav pill (62 px) + its bottom margin
-      // (8 px) + device safe area. Without this the FAB hides under the pill
-      // because AppShell uses extendBody: true and this is a nested Scaffold
-      // whose body runs to the physical screen bottom.
       floatingActionButton: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewPaddingOf(context).bottom + 70,
-        ),
+        padding: RaqimoBottomNavBar.fabPadding(context),
         child: GradientFab(
           heroTag: 'fab_create_invoice',
           icon: Icons.add,
@@ -263,7 +258,10 @@ class _LoadedList extends StatelessWidget {
                 onReturn: () => context.read<InvoicesCubit>().load(),
               ),
             ),
-          const SliverToBoxAdapter(child: SizedBox(height: 108)),
+          SliverPadding(
+            padding: EdgeInsets.only(
+                bottom: RaqimoBottomNavBar.listClearance(context)),
+          ),
         ],
       ),
     );

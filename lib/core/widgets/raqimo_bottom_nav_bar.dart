@@ -54,6 +54,18 @@ class RaqimoBottomNavBar extends StatelessWidget {
             MediaQuery.viewPaddingOf(context).bottom + kNavPillTotalHeight,
       );
 
+  /// Extra bottom space that scrollable content must add so the LAST item
+  /// clears the floating nav pill with a comfortable gap.  Use as the
+  /// [ListView.padding] bottom value or as a trailing [SliverPadding]:
+  /// ```dart
+  /// ListView(
+  ///   padding: EdgeInsets.fromLTRB(16, 8, 16,
+  ///       RaqimoBottomNavBar.listClearance(context)),
+  /// )
+  /// ```
+  static double listClearance(BuildContext context) =>
+      MediaQuery.viewPaddingOf(context).bottom + kNavPillTotalHeight + 24;
+
   static const _NavItemData _home = _NavItemData(
       icon: Icons.home_outlined, selectedIcon: Icons.home);
   static const _NavItemData _invoices = _NavItemData(

@@ -94,7 +94,9 @@ class _CustomersListView extends StatelessWidget {
               ),
             CustomersLoaded(:final List<Customer> customers) =>
               ListView.builder(
-                padding: const EdgeInsets.only(top: 4, bottom: 108),
+                padding: EdgeInsets.only(
+                    top: 4,
+                    bottom: RaqimoBottomNavBar.listClearance(context)),
                 itemCount: customers.length,
                 itemBuilder: (BuildContext context, int i) {
                   final Customer customer = customers[i];

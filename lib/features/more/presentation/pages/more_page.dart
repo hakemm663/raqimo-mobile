@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 import '../../../billing/presentation/pages/subscription_page.dart';
 import '../../../business_profile/presentation/pages/business_profile_page.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
@@ -20,7 +21,8 @@ class MorePage extends StatelessWidget {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+          padding: EdgeInsets.fromLTRB(
+              16, 12, 16, RaqimoBottomNavBar.listClearance(context)),
           children: <Widget>[
             Text('More', style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: 2),

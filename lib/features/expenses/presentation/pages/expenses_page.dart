@@ -92,8 +92,9 @@ class _ExpensesView extends StatelessWidget {
                     },
                   ),
                 ),
-                const SliverPadding(
-                    padding: EdgeInsets.only(bottom: 108)),
+                SliverPadding(
+                    padding: EdgeInsets.only(
+                        bottom: RaqimoBottomNavBar.listClearance(context))),
               ]),
             ),
         },
