@@ -45,11 +45,40 @@ android {
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
-        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
+        // is added automatically by Flutter. (https://developer.android.com/stories/build/configure-apk-splits#configure-APK-versions)
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Fallback app label for builds that don't specify a flavor.
+        // Flavors override this via their own manifestPlaceholders.
+        manifestPlaceholders["app_label"] = "Raqimo"
+    }
+
+    // ── Flavors ──────────────────────────────────────────────────────────────
+    // Two flavors: `dev` (daily development) and `prod` (store / release).
+    // Usage:
+    //   flutter run   --flavor dev  --dart-define-from-file=dart_defines.dev.json
+    //   flutter run   --flavor prod --dart-define-from-file=dart_defines.json
+    //   flutter build apk --flavor dev  --dart-define-from-file=dart_defines.dev.json
+    //   flutter build apk --flavor prod --dart-define-from-file=dart_defines.json
+    //   flutter build appbundle --flavor prod --dart-define-from-file=dart_defines.json
+    flavorDimensions += "environment"
+
+    productFlavors {
+        create("dev") {
+            dimension = "environment"
+            // Side-loadable alongside the prod app; ".dev" suffix makes both
+            // installable at the same time on one device.
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            manifestPlaceholders["app_label"] = "Raqimo Dev"
+        }
+        create("prod") {
+            dimension = "environment"
+            // No suffix — identical to the default applicationId "com.raqimo.app".
+            manifestPlaceholders["app_label"] = "Raqimo"
+        }
     }
 
     signingConfigs {

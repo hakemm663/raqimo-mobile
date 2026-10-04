@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../invoices/presentation/pages/invoice_detail_page.dart';
 import '../../domain/entities/app_notification.dart';
 import '../cubit/notifications_cubit.dart';

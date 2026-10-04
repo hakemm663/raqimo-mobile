@@ -31,7 +31,46 @@ Firebase (push): download from the Firebase console (project
 Without them the app runs normally; only push is off (the in-app inbox still
 works).
 
-## 2. Android (Play Console)
+## 2. Android flavors (`dev` / `prod`)
+
+Two product flavors are configured in `android/app/build.gradle.kts`.
+
+| Flavor | Application ID | App name | Use for |
+|--------|---------------|----------|---------|
+| `dev`  | `com.raqimo.app.dev` | Raqimo Dev | Daily development / QA install alongside prod |
+| `prod` | `com.raqimo.app`     | Raqimo     | Store / release builds |
+
+Create `dart_defines.dev.json` from `dart_defines.dev.json.example` for the
+dev flavor (gitignored).
+
+**Run (hot-reload):**
+```bash
+# dev
+flutter run --flavor dev  --dart-define-from-file=dart_defines.dev.json
+
+# prod (release-like, no hot reload)
+flutter run --flavor prod --dart-define-from-file=dart_defines.json
+```
+
+**Build APK:**
+```bash
+flutter build apk --debug   --flavor dev  --dart-define-from-file=dart_defines.dev.json
+flutter build apk --release --flavor prod --dart-define-from-file=dart_defines.json
+```
+
+**Build App Bundle (Play Store):**
+```bash
+flutter build appbundle --release --flavor prod --dart-define-from-file=dart_defines.json
+```
+
+**Default (no flavor) — still works for quick local debug:**
+```bash
+flutter build apk --debug --dart-define-from-file=dart_defines.json
+```
+
+---
+
+## 3. Android (Play Console)
 
 1. Create the upload keystore once and keep it safe (losing it means you
    can't update the app):
@@ -48,8 +87,8 @@ works).
    ```
    Without this file a release build is signed with the debug key, which
    Play rejects — that is the guard.
-3. Build: `flutter build appbundle --release --dart-define-from-file=dart_defines.json`
-4. Upload `build/app/outputs/bundle/release/app-release.aab`. Enable Play App
+3. Build: `flutter build appbundle --release --flavor prod --dart-define-from-file=dart_defines.json`
+4. Upload `build/app/outputs/bundle/release/app-prod-release.aab`. Enable Play App
    Signing.
 5. Data safety form: account (email, name), business & financial records
    the user enters, photos only when the user attaches a receipt/logo,
