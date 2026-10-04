@@ -1,6 +1,9 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
@@ -68,6 +71,11 @@ class _SignInViewState extends State<_SignInView> {
   void _google() {
     getIt<LocalSettingsStore>().setRememberMe(_rememberMe);
     context.read<SignInCubit>().submitWithGoogle();
+  }
+
+  void _apple() {
+    getIt<LocalSettingsStore>().setRememberMe(_rememberMe);
+    context.read<SignInCubit>().submitWithApple();
   }
 
   @override
@@ -181,6 +189,24 @@ class _SignInViewState extends State<_SignInView> {
               );
             },
           ),
+          // iOS-only: Sign in with Apple (App Store 4.8 requirement).
+          // The button uses the native platform style and auto-adapts to
+          // dark/light mode via SignInWithAppleButton.style parameter.
+          if (Platform.isIOS) ...<Widget>[
+            const SizedBox(height: 12),
+            BlocBuilder<SignInCubit, FormSubmissionState>(
+              builder: (BuildContext context, FormSubmissionState state) {
+                return SignInWithAppleButton(
+                  onPressed: state is FormSubmitting ? () {} : _apple,
+                  style: Theme.of(context).brightness == Brightness.dark
+                      ? SignInWithAppleButtonStyle.white
+                      : SignInWithAppleButtonStyle.black,
+                  borderRadius: const BorderRadius.all(Radius.circular(14)),
+                  height: 54,
+                );
+              },
+            ),
+          ],
           const SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,

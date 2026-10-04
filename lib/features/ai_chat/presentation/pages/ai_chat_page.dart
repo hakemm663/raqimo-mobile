@@ -56,6 +56,19 @@ class _AiChatViewState extends State<_AiChatView> {
   void initState() {
     super.initState();
     _initSpeech();
+    // Auto-send the starter prompt exactly once — after the first frame so
+    // BlocProvider has created the ChatCubit and it is available via context.
+    // The BlocConsumer.listener fires only on STATE CHANGES (not initial state),
+    // so relying on it misses the ChatLoaded() initial emission.
+    final String? prompt = widget.initialPrompt;
+    if (prompt != null && prompt.trim().isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !_sentInitial) {
+          _sentInitial = true;
+          _send(prompt);
+        }
+      });
+    }
   }
 
   Future<void> _initSpeech() async {
@@ -138,18 +151,8 @@ class _AiChatViewState extends State<_AiChatView> {
           if (state is ChatLoaded && state.sendError != null) {
             AppSnackbar.error(context, state.sendError!);
           }
-          // Auto-send the starter prompt once the chat is ready, exactly once.
-          final String? prompt = widget.initialPrompt;
-          if (!_sentInitial &&
-              prompt != null &&
-              prompt.trim().isNotEmpty &&
-              state is ChatLoaded &&
-              !state.sending) {
-            _sentInitial = true;
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted) _send(prompt);
-            });
-          }
+          // Auto-send is handled in initState (post-frame callback) to catch
+          // the ChatLoaded initial state that BlocConsumer.listener misses.
         },
         builder: (BuildContext context, ChatState state) {
           return switch (state) {

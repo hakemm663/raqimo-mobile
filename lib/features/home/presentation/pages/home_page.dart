@@ -441,10 +441,15 @@ class _SectionSeparator extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// "Get paid faster" — a premium quick-actions module that turns insight into
-// action. Sits between the KPI grid and the intelligence cards. Every button
-// navigates to where the action lives today (see route notes); deeper flows
-// (reminder composer, share sheet, record-payment sheet) are wired later.
+// "Get paid faster" — premium quick-actions module. Each button is only
+// shown when there is actionable data (web "no dead cards" pattern):
+//   • "Send a reminder"  → visible when outstandingInvoiceCount > 0
+//   • "Share an invoice" → visible when outstanding > 0
+//   • "Record a payment" → visible when outstanding > 0
+// All three navigate to the invoices list where the owner picks the invoice.
+// Deep-link to a SPECIFIC invoice (top overdue ID) requires HomeSummary to
+// carry a `topOverdueInvoiceId` field — listed for the lead as a domain/
+// backend change (see BACKEND_REQUESTS.md).
 // ─────────────────────────────────────────────────────────────────────────
 
 class _GetPaidFasterRow extends StatelessWidget {
@@ -453,50 +458,72 @@ class _GetPaidFasterRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.only(left: 2, bottom: 10),
-          child: Text(
-            isArabic ? '💸 اقبض أسرع' : '💸 Get paid faster',
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
-                ?.copyWith(fontWeight: FontWeight.w800),
-          ),
-        ),
-        Row(
+    return BlocSelector<HomeCubit, HomeState, HomeSummary?>(
+      selector: (HomeState s) {
+        final HomeSection<HomeSummary> sec = s.summary;
+        return sec is SectionData<HomeSummary> ? sec.data : null;
+      },
+      builder: (BuildContext context, HomeSummary? summary) {
+        // Hide the entire module when there is nothing outstanding — no dead
+        // cards (matches the web CfoSnapshot "no dead cards" principle).
+        if (summary == null || summary.outstanding <= 0) {
+          return const SizedBox.shrink();
+        }
+
+        final bool hasOverdue = summary.outstandingInvoiceCount > 0;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Expanded(
-              child: _QuickAction(
-                icon: Icons.notifications_active_rounded,
-                label: isArabic ? 'ابعت تذكير' : 'Send a reminder',
-                accent: AppColors.warning,
-                onTap: () => context.go('/invoices'),
+            Padding(
+              padding: const EdgeInsets.only(left: 2, bottom: 10),
+              child: Text(
+                isArabic ? '💸 اقبض أسرع' : '💸 Get paid faster',
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
               ),
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _QuickAction(
-                icon: Icons.ios_share_rounded,
-                label: isArabic ? 'ابعت فاتورة' : 'Share an invoice',
-                accent: AppColors.brandBlue,
-                onTap: () => context.go('/invoices'),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _QuickAction(
-                icon: Icons.price_check_rounded,
-                label: isArabic ? 'سجّل دفعة' : 'Record a payment',
-                accent: AppColors.positive,
-                onTap: () => context.go('/invoices'),
-              ),
+            Row(
+              children: <Widget>[
+                // "Send a reminder" — only when there are overdue/outstanding
+                // invoices. Navigates to the invoices list; the owner selects
+                // the invoice to remind.  To auto-open a specific invoice the
+                // backend must return the top overdue invoice ID in HomeSummary.
+                if (hasOverdue) ...<Widget>[
+                  Expanded(
+                    child: _QuickAction(
+                      icon: Icons.notifications_active_rounded,
+                      label: isArabic ? 'ابعت تذكير' : 'Send a reminder',
+                      accent: AppColors.warning,
+                      onTap: () => context.go('/invoices'),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                ],
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.ios_share_rounded,
+                    label: isArabic ? 'ابعت فاتورة' : 'Share an invoice',
+                    accent: AppColors.brandBlue,
+                    onTap: () => context.go('/invoices'),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.price_check_rounded,
+                    label: isArabic ? 'سجّل دفعة' : 'Record a payment',
+                    accent: AppColors.positive,
+                    onTap: () => context.go('/invoices'),
+                  ),
+                ),
+              ],
             ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 }
