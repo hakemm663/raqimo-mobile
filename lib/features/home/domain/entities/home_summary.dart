@@ -28,12 +28,15 @@ class HomeSummary {
   final double outstanding;
   final int outstandingInvoiceCount;
 
-  /// 0–100, capped by construction. Never exceeds 100.
-  final double collectionRate;
+  /// 0–100, capped by construction. **Null** when no invoices were issued in
+  /// the period (denominator = 0) — render "—", NEVER "0%" (METRICS.md §6-pre).
+  final double? collectionRate;
 
-  /// Hero change (kept non-null; the hero always renders a "vs last month"
-  /// line — 0 means no change).
-  final double netProfitChangePct;
+  /// Hero period-over-period change. **Null** when there is no prior basis
+  /// (prior period = 0 / period = all) — the hero HIDES the chip rather than
+  /// showing "No change". A present value, including a real `0`, is shown
+  /// ("No change") (METRICS.md §6).
+  final double? netProfitChangePct;
 
   /// Stat-card changes are nullable: null => the backend reported no figure,
   /// so the chip is HIDDEN (matching the web's `changeChip`). A present value,
@@ -51,8 +54,8 @@ class HomeSummary {
     required this.expenses,
     required this.outstanding,
     required this.outstandingInvoiceCount,
-    required this.collectionRate,
-    this.netProfitChangePct = 0,
+    this.collectionRate,
+    this.netProfitChangePct,
     this.revenueChangePct,
     this.collectedChangePct,
     this.expensesChangePct,

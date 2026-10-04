@@ -211,7 +211,8 @@ class _TodayCard extends StatelessWidget {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final bool overdue = s.outstanding > 0 && s.outstandingInvoiceCount > 0;
 
-    final String money = formatMoney(s.outstanding, currencyCode: s.currencyCode);
+    final String money =
+        formatMoney(s.outstanding, currencyCode: s.currencyCode);
     late final String headline;
     late final IconData icon;
     late final String actionLabel;
@@ -239,7 +240,8 @@ class _TodayCard extends StatelessWidget {
       icon = Icons.insights_rounded;
       actionLabel = isArabic ? 'اعمل فاتورة' : 'Create an invoice';
     } else {
-      final String kept = formatMoney(s.netProfit, currencyCode: s.currencyCode);
+      final String kept =
+          formatMoney(s.netProfit, currencyCode: s.currencyCode);
       headline = isArabic
           ? 'احتفظت بـ $kept الشهر ده. شغل حلو.'
           : 'You kept $kept this month. Nice work.';
@@ -329,7 +331,6 @@ class _TodayCard extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -584,8 +585,7 @@ class _IntelligenceHeader extends StatelessWidget {
           padding: const EdgeInsets.all(7),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            gradient:
-                const LinearGradient(colors: AppColors.wordmarkGradient),
+            gradient: const LinearGradient(colors: AppColors.wordmarkGradient),
           ),
           child: const Icon(Icons.auto_awesome_rounded,
               size: 16, color: Colors.white),
@@ -676,8 +676,7 @@ class _ReadinessSection extends StatelessWidget {
 }
 
 class _BestCustomersSection extends StatelessWidget {
-  const _BestCustomersSection(
-      {required this.currency, required this.isArabic});
+  const _BestCustomersSection({required this.currency, required this.isArabic});
   final String currency;
   final bool isArabic;
 
@@ -704,8 +703,7 @@ class _BestCustomersSection extends StatelessWidget {
 }
 
 class _MoneyOnTheWaySection extends StatelessWidget {
-  const _MoneyOnTheWaySection(
-      {required this.currency, required this.isArabic});
+  const _MoneyOnTheWaySection({required this.currency, required this.isArabic});
   final String currency;
   final bool isArabic;
 
@@ -732,8 +730,7 @@ class _MoneyOnTheWaySection extends StatelessWidget {
 }
 
 class _CashForecastSection extends StatelessWidget {
-  const _CashForecastSection(
-      {required this.currency, required this.isArabic});
+  const _CashForecastSection({required this.currency, required this.isArabic});
   final String currency;
   final bool isArabic;
 
@@ -918,19 +915,23 @@ class _SummaryBlock extends StatelessWidget {
 class _PaidRateCaption extends StatelessWidget {
   const _PaidRateCaption({required this.rate, required this.isArabic});
 
-  final double rate;
+  /// Null => no invoices issued in the period, so there is no rate to show.
+  final double? rate;
   final bool isArabic;
 
   @override
   Widget build(BuildContext context) {
+    final double? r = rate;
+    final String text = r == null
+        ? (isArabic
+            ? 'لا فواتير صادرة هذا الشهر بعد'
+            : 'No invoices issued yet this period')
+        : (isArabic
+            ? 'وصلك ${r.toStringAsFixed(0)}% من اللي فوترته'
+            : "You've been paid ${r.toStringAsFixed(0)}% of what you billed");
     return Align(
       alignment: AlignmentDirectional.centerStart,
-      child: Text(
-        isArabic
-            ? 'وصلك ${rate.toStringAsFixed(0)}% من اللي فوترته'
-            : "You've been paid ${rate.toStringAsFixed(0)}% of what you billed",
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
+      child: Text(text, style: Theme.of(context).textTheme.bodySmall),
     );
   }
 }

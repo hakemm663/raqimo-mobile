@@ -251,11 +251,15 @@ class _KpiCard extends StatelessWidget {
 
 class _CollectionRateCard extends StatelessWidget {
   const _CollectionRateCard({required this.rate});
-  final double rate; // 0..100
+
+  /// Null => no invoices issued in-period (denominator = 0): show "—",
+  /// never "0%" (METRICS.md §6-pre).
+  final double? rate;
 
   @override
   Widget build(BuildContext context) {
-    final double clamped = (rate / 100).clamp(0.0, 1.0);
+    final double? r = rate;
+    final double clamped = ((r ?? 0) / 100).clamp(0.0, 1.0);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -267,12 +271,17 @@ class _CollectionRateCard extends StatelessWidget {
                 Text('Collection rate',
                     style: Theme.of(context).textTheme.titleMedium),
                 const Spacer(),
-                AnimatedCountText(
-                  value: rate,
-                  formatter: (double v) => '${v.toStringAsFixed(0)}%',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700, color: AppColors.brand),
-                ),
+                if (r == null)
+                  Text('—',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700, color: AppColors.brand))
+                else
+                  AnimatedCountText(
+                    value: r,
+                    formatter: (double v) => '${v.toStringAsFixed(0)}%',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700, color: AppColors.brand),
+                  ),
               ],
             ),
             const SizedBox(height: 10),

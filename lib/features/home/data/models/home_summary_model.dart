@@ -28,7 +28,7 @@ class HomeSummaryModel extends HomeSummary {
     required super.expenses,
     required super.outstanding,
     required super.outstandingInvoiceCount,
-    required super.collectionRate,
+    super.collectionRate,
     super.netProfitChangePct,
     super.revenueChangePct,
     super.collectedChangePct,
@@ -38,6 +38,10 @@ class HomeSummaryModel extends HomeSummary {
 
   factory HomeSummaryModel.fromJson(Map<String, dynamic> json) {
     double num0(dynamic v) => (v as num?)?.toDouble() ?? 0;
+    // Nullable passthrough: absent/null stays null (no basis → "—" / hidden),
+    // a real value including 0 is preserved. Used for the figures whose null
+    // semantics the METRICS contract makes load-bearing.
+    double? numOrNull(dynamic v) => (v as num?)?.toDouble();
     // Treat a null/absent OR flat-zero change as "nothing to show" → the chip
     // hides instead of rendering a meaningless 0.0%.
     // NOTE: a real 0 change (prior == current) should NOT map to null per the
@@ -62,12 +66,16 @@ class HomeSummaryModel extends HomeSummary {
       collected: num0(json['collected']),
       expenses: num0(json['expenses']),
       outstanding: num0(json['outstanding']),
-      outstandingInvoiceCount: (json['outstanding_invoice_count'] as num?)?.toInt() ?? 0,
-      // TODO: make nullable once presentation is updated (CLIENT-1).
-      collectionRate: num0(json['collection_rate']),
-      // Hero always renders a "vs last month" line; 0 → "No change".
-      netProfitChangePct: num0(rawNetCashChangePct),
-      revenueChangePct: nz(json['invoiced_change_pct'] ?? json['revenue_change_pct']),
+      outstandingInvoiceCount:
+          (json['outstanding_invoice_count'] as num?)?.toInt() ?? 0,
+      // Null when the backend sends no rate (no invoices issued in-period) →
+      // presentation renders "—", never "0%" (METRICS.md §6-pre, CLIENT-1).
+      collectionRate: numOrNull(json['collection_rate']),
+      // Null when there is no prior basis → the hero hides its change chip.
+      // A present value (incl. a real 0 → "No change") is shown (METRICS.md §6).
+      netProfitChangePct: numOrNull(rawNetCashChangePct),
+      revenueChangePct:
+          nz(json['invoiced_change_pct'] ?? json['revenue_change_pct']),
       collectedChangePct: nz(json['collected_change_pct']),
       expensesChangePct: nz(json['expenses_change_pct']),
       currencyCode: json['currency_code'] as String? ?? 'EGP',
