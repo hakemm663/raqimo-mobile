@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'core/auth/secure_session_storage.dart';
 import 'core/config/supabase_config.dart';
 import 'core/di/injection.dart';
 import 'core/settings/local_settings_store.dart';
@@ -29,6 +30,12 @@ Future<void> main() async {
   await Supabase.initialize(
     url: SupabaseConfig.url,
     publishableKey: SupabaseConfig.publishableKey,
+    // Store the JWT in the OS keychain / Android Keystore instead of the
+    // default SharedPreferences (plain text). SecureSessionStorage implements
+    // the supabase_flutter LocalStorage interface — see core/auth/.
+    authOptions: const FlutterAuthClientOptions(
+      localStorage: SecureSessionStorage(),
+    ),
   );
 
   // Firebase is used for push notifications only (Cloud Messaging) —
