@@ -31,6 +31,12 @@ abstract final class AppSnackbar {
     final Color surface =
         isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface;
 
+    // Float above the frosted nav pill when inside the shell.
+    // Nav pill: 62 px height + 8 px bottom margin + device safe area.
+    // On screens without the nav this still lands above the home indicator.
+    final double snackBottom =
+        MediaQuery.viewPaddingOf(context).bottom + 78;
+
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
@@ -39,7 +45,7 @@ abstract final class AppSnackbar {
           backgroundColor: surface,
           elevation: 10,
           duration: const Duration(seconds: 3),
-          margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          margin: EdgeInsets.fromLTRB(16, 0, 16, snackBottom),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),

@@ -106,10 +106,19 @@ class _InvoicesListViewState extends State<_InvoicesListView> {
           ],
         ),
       ),
-      floatingActionButton: GradientFab(
-        heroTag: 'fab_create_invoice',
-        icon: Icons.add,
-        onPressed: () => _createInvoice(context),
+      // Lift the FAB above the floating nav pill (62 px) + its bottom margin
+      // (8 px) + device safe area. Without this the FAB hides under the pill
+      // because AppShell uses extendBody: true and this is a nested Scaffold
+      // whose body runs to the physical screen bottom.
+      floatingActionButton: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewPaddingOf(context).bottom + 70,
+        ),
+        child: GradientFab(
+          heroTag: 'fab_create_invoice',
+          icon: Icons.add,
+          onPressed: () => _createInvoice(context),
+        ),
       ),
     );
   }
