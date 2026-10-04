@@ -16,7 +16,11 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
 
   @override
   Future<HomeSummaryModel> getSummary() async {
-    final dynamic data = await _client.get('/reports/home-dashboard');
+    // Canonical v2 endpoint — returns net_cash, invoiced, and all *_change
+    // fields with correct null semantics (null when no prior basis).
+    // /reports/home-dashboard (v1) is kept for backward compat only and must
+    // NOT be used for new reads.
+    final dynamic data = await _client.get('/reports/home');
     return HomeSummaryModel.fromJson(unwrapObject(data));
   }
 }

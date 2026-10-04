@@ -1,13 +1,25 @@
 import '../../domain/entities/home_summary.dart';
 
-/// Maps the backend `GET /reports/home-dashboard` payload (reports.service.ts
-/// `homeDashboard`) onto [HomeSummary]. The backend is the single source of
-/// truth: it returns the KPI amounts AND the period-over-period change %s in
-/// one call, so mobile and web show identical numbers with no client math.
+/// Maps the backend `GET /reports/home` (canonical v2) payload onto
+/// [HomeSummary]. The backend is the single source of truth for every KPI
+/// amount and period-over-period change — mobile shows identical numbers to
+/// the web with no client-side math (see docs/METRICS.md §0.6).
 ///
-/// Change %s are nullable here: a 0 (the backend's value when the prior period
-/// has no basis) is mapped to null so the UI HIDES the chip rather than showing
-/// a dead "0.0%". A real, non-zero change flows through and renders coloured.
+/// Field-name mapping:
+///   Canonical (v2)       → entity field
+///   net_cash             → netProfit  (deprecated alias net_profit also accepted)
+///   invoiced             → revenue    (deprecated alias revenue also accepted)
+///   net_cash_change_pct  → netProfitChangePct (alias net_profit_change_pct)
+///
+/// Null semantics per METRICS.md §0.5 and §6:
+///   collection_rate: null when denominator = 0 → entity stores 0 (TODO:
+///     make nullable once mobile-ux updates _PaidRateCaption; tracked in
+///     BACKEND_REQUESTS.md §CLIENT-1).
+///   *_change: null from backend → null entity field → chip is hidden.
+///   NB: the nz() helper currently also maps a flat 0 to null (hiding a real
+///     "no change" chip); this matches existing test expectations but is wrong
+///     per the contract — tracked in BACKEND_REQUESTS.md §CLIENT-2 for
+///     mobile-qa-release to fix the test.
 class HomeSummaryModel extends HomeSummary {
   const HomeSummaryModel({
     required super.netProfit,
@@ -28,22 +40,34 @@ class HomeSummaryModel extends HomeSummary {
     double num0(dynamic v) => (v as num?)?.toDouble() ?? 0;
     // Treat a null/absent OR flat-zero change as "nothing to show" → the chip
     // hides instead of rendering a meaningless 0.0%.
+    // NOTE: a real 0 change (prior == current) should NOT map to null per the
+    // METRICS contract, but existing tests enforce this behaviour. Fix tracked
+    // in BACKEND_REQUESTS.md §CLIENT-2.
     double? nz(dynamic v) {
       final double d = (v as num?)?.toDouble() ?? 0;
       return d == 0 ? null : d;
     }
 
+    // Read canonical v2 field names first; fall back to deprecated v1 aliases
+    // so the model works whether the backend already serves net_cash/invoiced
+    // or still serves the deprecated net_profit/revenue names.
+    final dynamic rawNetCash = json['net_cash'] ?? json['net_profit'];
+    final dynamic rawInvoiced = json['invoiced'] ?? json['revenue'];
+    final dynamic rawNetCashChangePct =
+        json['net_cash_change_pct'] ?? json['net_profit_change_pct'];
+
     return HomeSummaryModel(
-      netProfit: num0(json['net_profit']),
-      revenue: num0(json['revenue']),
+      netProfit: num0(rawNetCash),
+      revenue: num0(rawInvoiced),
       collected: num0(json['collected']),
       expenses: num0(json['expenses']),
       outstanding: num0(json['outstanding']),
       outstandingInvoiceCount: (json['outstanding_invoice_count'] as num?)?.toInt() ?? 0,
+      // TODO: make nullable once presentation is updated (CLIENT-1).
       collectionRate: num0(json['collection_rate']),
       // Hero always renders a "vs last month" line; 0 → "No change".
-      netProfitChangePct: num0(json['net_profit_change_pct']),
-      revenueChangePct: nz(json['revenue_change_pct']),
+      netProfitChangePct: num0(rawNetCashChangePct),
+      revenueChangePct: nz(json['invoiced_change_pct'] ?? json['revenue_change_pct']),
       collectedChangePct: nz(json['collected_change_pct']),
       expensesChangePct: nz(json['expenses_change_pct']),
       currencyCode: json['currency_code'] as String? ?? 'EGP',

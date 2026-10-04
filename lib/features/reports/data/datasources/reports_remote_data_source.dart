@@ -44,10 +44,16 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
     } else {
       json = <String, dynamic>{};
     }
+    // Read canonical v2 field names first; fall back to deprecated v1 aliases.
+    // invoiced (canonical) / revenue (deprecated alias).
+    // net_cash (canonical) / net_profit (deprecated alias).
+    // collection_rate: null when no invoices were issued in-period (see
+    // METRICS.md §6-pre); currently stored as 0 pending entity/presentation
+    // update (tracked in BACKEND_REQUESTS.md §CLIENT-1).
     return ReportSummary(
-      revenue: (json['revenue'] as num? ?? 0).toDouble(),
+      revenue: ((json['invoiced'] ?? json['revenue']) as num? ?? 0).toDouble(),
       expenses: (json['expenses'] as num? ?? 0).toDouble(),
-      netProfit: (json['net_profit'] as num? ?? 0).toDouble(),
+      netProfit: ((json['net_cash'] ?? json['net_profit']) as num? ?? 0).toDouble(),
       collectionRate: (json['collection_rate'] as num? ?? 0).toDouble(),
       collected: (json['collected'] as num? ?? 0).toDouble(),
       outstanding: (json['outstanding'] as num? ?? 0).toDouble(),

@@ -56,5 +56,7 @@ class Invoice {
 
   /// Every issued, non-void invoice has a public link — overdue and partly
   /// paid ones are exactly the ones worth re-sharing as a reminder.
-  bool get isShareable => status != InvoiceStatus.draft && status != InvoiceStatus.voided && status != InvoiceStatus.cancelled;
+  /// DB statuses: draft | sent | partial | paid | overdue | void (→ voided).
+  /// `cancelled` is not a DB value (contract §A); the check is removed.
+  bool get isShareable => status != InvoiceStatus.draft && status != InvoiceStatus.voided;
 }
