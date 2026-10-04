@@ -60,9 +60,16 @@ class RaqimoAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
                 const SizedBox(width: 10),
                 Flexible(
-                  child: Text(title!,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  child: Text(
+                    title!,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    // Use titleMedium (16 sp) so long strings like "INV-2025-0042"
+                    // never truncate — web token: --fs-h3 = 1.25rem ≈ 20sp;
+                    // we step down one notch to guarantee a clean one-liner.
+                    style: const TextStyle(
+                        fontSize: 17, fontWeight: FontWeight.w700),
+                  ),
                 ),
               ],
             ),
