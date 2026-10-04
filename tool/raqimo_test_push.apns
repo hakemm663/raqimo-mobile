@@ -1,0 +1,13 @@
+{
+  "aps": {
+    "alert": {
+      "title": "Invoice #INV-042 opened",
+      "body": "Your customer just viewed your invoice."
+    },
+    "sound": "default",
+    "badge": 1,
+    "content-available": 1
+  },
+  "type": "invoice_viewed",
+  "invoice_id": "test-invoice-001"
+}

@@ -149,3 +149,237 @@ and available via `HomeCubit`.
 - Test coverage: `reports_remote_data_source_test.dart` → "reads the RPC columns
   `invoiced` and `outstanding` (not `total`)" passes with a representative payload ✓
 No action required.
+
+---
+
+## PUSH — Native QA To-Do List (real OS notifications)
+
+Tracked by: **mobile-architect** · Added: 2026-10-04  
+**Who does this work:** QA lead / native dev — the Dart layer is complete.
+
+---
+
+### §NATIVE-1 — Android: monochrome notification icon (**QA**)
+
+**File:** `android/app/src/main/res/drawable/ic_stat_raqimo.xml`  
+**What to add:** A monochrome white vector drawable, 24 dp viewbox, named
+`ic_stat_raqimo`. This is what Android renders in the status bar and the
+notification shade. Without it the launcher icon is used as a fallback — the
+notification still appears but may look slightly off on dark status bars.
+
+Recommended shape: Raqimo's wordmark or the "R" logomark reduced to a single
+white path. Export from Figma as "Android Vector Drawable" (24 × 24 dp, white
+fill only — no gradients, no transparency).
+
+Place the file at:
+```
+android/app/src/main/res/drawable/ic_stat_raqimo.xml
+```
+
+**Note:** The `AndroidNotificationDetails.icon` field in `push_service.dart`
+already references `'ic_stat_raqimo'`. Once the asset is in place, heads-up
+banners will display the branded icon.
+
+---
+
+### §NATIVE-2 — Android: default FCM small-icon meta-data (**QA**)
+
+**File:** `android/app/src/main/AndroidManifest.xml`  
+**Inside:** `<application …>` element  
+**Add these two `<meta-data>` entries** (after the existing `<activity>` element):
+
+```xml
+<!-- Default icon for FCM notification messages (system tray, lock screen) -->
+<meta-data
+    android:name="com.google.firebase.messaging.default_notification_icon"
+    android:resource="@drawable/ic_stat_raqimo" />
+
+<!-- Default accent colour for the notification icon badge -->
+<meta-data
+    android:name="com.google.firebase.messaging.default_notification_color"
+    android:resource="@color/notification_color" />
+```
+
+Also add `android/app/src/main/res/values/colors.xml` (create if missing):
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand blue — matches AppColors.primary in the Dart theme -->
+    <color name="notification_color">#2563EB</color>
+</resources>
+```
+
+**Why:** Without the meta-data FCM uses the app icon as the system notification
+icon, which Android may tint grey. With it, FCM notification messages (sent
+while the app is backgrounded or killed) show the Raqimo branded icon.
+
+---
+
+### §NATIVE-3 — Android: POST_NOTIFICATIONS permission (**CONFIRMED — no action**)
+
+`AndroidManifest.xml` already declares:
+```xml
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+```
+The FCM SDK requests the runtime permission on Android 13+ via
+`FirebaseMessaging.requestPermission()`, which `NotificationsRemoteDataSource.registerDevice()`
+calls. No further changes needed.
+
+---
+
+### §NATIVE-4 — iOS: APNs entitlement (**QA**)
+
+**File:** `ios/Runner/Runner.entitlements` (create if not present)  
+**Add:**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>aps-environment</key>
+    <string>development</string>
+</dict>
+</plist>
+```
+Change `development` to `production` before submitting to the App Store.
+
+Also ensure the entitlements file is referenced in the Xcode project:
+In Xcode → Runner target → Signing & Capabilities → add "Push Notifications"
+capability (this auto-creates/links the entitlements file if done via Xcode).
+
+---
+
+### §NATIVE-5 — iOS: UIBackgroundModes in Info.plist (**QA**)
+
+**File:** `ios/Runner/Info.plist`  
+**Add inside the root `<dict>`:**
+```xml
+<key>UIBackgroundModes</key>
+<array>
+    <string>remote-notification</string>
+</array>
+```
+This is required for the FCM background message handler to fire when the app
+is in the background (content-available push). Without it, background delivery
+is not guaranteed.
+
+---
+
+### §NATIVE-6 — iOS: AppDelegate.swift — register for remote notifications + FCM (**QA**)
+
+**File:** `ios/Runner/AppDelegate.swift`  
+Replace the default contents with the pattern below (preserving any existing
+plugin registration):
+
+```swift
+import UIKit
+import Flutter
+import FirebaseCore
+import FirebaseMessaging
+import UserNotifications
+
+@main
+@objc class AppDelegate: FlutterAppDelegate, UNUserNotificationCenterDelegate,
+    MessagingDelegate {
+
+  override func application(
+    _ application: UIApplication,
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+  ) -> Bool {
+    FirebaseApp.configure()
+
+    UNUserNotificationCenter.current().delegate = self
+    Messaging.messaging().delegate = self
+
+    // Register for remote (APNs) notifications
+    UIApplication.shared.registerForRemoteNotifications()
+
+    GeneratedPluginRegistrant.register(with: self)
+    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  // Called by iOS when APNs issues a device token — forward to Firebase so
+  // it can map the APNs token to an FCM token.
+  override func application(
+    _ application: UIApplication,
+    didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
+  ) {
+    Messaging.messaging().apnsToken = deviceToken
+  }
+
+  // Display the notification in the foreground (iOS 10+).
+  // flutter_local_notifications + FCM setForegroundNotificationPresentationOptions
+  // handle the actual display; this delegate method is required by iOS.
+  func userNotificationCenter(
+    _ center: UNUserNotificationCenter,
+    willPresent notification: UNNotification,
+    withCompletionHandler completionHandler:
+      @escaping (UNNotificationPresentationOptions) -> Void
+  ) {
+    completionHandler([.banner, .badge, .sound])
+  }
+}
+```
+
+**Why:** Without `UIApplication.shared.registerForRemoteNotifications()`, iOS
+never issues an APNs device token and FCM cannot register the device for push.
+Without `UNUserNotificationCenter.current().delegate = self`, the
+`willPresent` handler (which allows foreground banners on iOS) is not invoked.
+
+---
+
+### §NATIVE-7 — iOS: APNs Auth Key upload to Firebase console (**OWNER ACTION**)
+
+> **This action requires App Store Connect access — it is an owner/lead task,
+> not a QA task.**
+
+1. Go to [Apple Developer → Certificates, Identifiers & Profiles →
+   Keys](https://developer.apple.com/account/resources/authkeys/list).
+2. Create an **APNs Auth Key** (type: Apple Push Notifications service (APNs)).
+   Download the `.p8` file — it can only be downloaded once.
+3. In the [Firebase Console → Project Settings → Cloud Messaging →
+   iOS app configuration](https://console.firebase.google.com/), upload the
+   `.p8` key, enter the Key ID and Team ID.
+
+Without this step, Firebase cannot deliver push notifications to iOS devices.
+The simulator push test (`tool/send_test_push.sh`) bypasses APNs and works
+without this key — it is only needed for real devices and production builds.
+
+---
+
+### §NATIVE-8 — iOS: GoogleService-Info.plist in Xcode project (**QA**)
+
+Verify that `ios/Runner/GoogleService-Info.plist` is listed in the Xcode
+Runner target's "Copy Bundle Resources" build phase. Run `flutter run` and
+check that the Firebase init in `main.dart` does NOT print
+`"Firebase not configured yet"`.
+
+---
+
+## Simulator smoke test (iOS, day-1)
+
+After §NATIVE-4–8 are done:
+
+```bash
+# 1. Install the app on the booted iPhone 17 Pro sim
+flutter run --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_PUBLISHABLE_KEY=...
+
+# 2. Background the app (press Home / Cmd+Shift+H in Simulator)
+
+# 3. Fire the test push payload
+./tool/send_test_push.sh
+
+# Expected: a heads-up banner appears with the Raqimo app icon,
+# title "Invoice #INV-042 opened", and body text.
+# Tapping it should open the app and navigate to InvoiceDetailPage
+# for invoiceId "test-invoice-001".
+```
+
+**Foreground / Android emulator smoke test:**
+
+In a debug build, call `getIt<PushService>().showTestNotification()` from
+any Dart code (e.g. a hidden debug button, Flutter DevTools console, or a
+temporary `ElevatedButton.onPressed` in the home page). This calls
+`flutter_local_notifications` directly and bypasses FCM entirely — it works
+on the Android emulator even without Google Play services.
