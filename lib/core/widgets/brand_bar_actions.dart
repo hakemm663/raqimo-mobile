@@ -33,9 +33,13 @@ class BrandBarActions extends StatelessWidget {
   }
 }
 
-/// A single round gradient chip that frames one control.
-class _ActionChip extends StatelessWidget {
-  const _ActionChip({required this.child, this.onTap, this.tooltip});
+/// A single round gradient chip that frames one app-bar control.
+///
+/// Used by [BrandBarActions] for the theme/notifications/language toggles, and
+/// available to any screen that needs an additional app-bar icon action to match
+/// the same visual style (D3 — app-bar icon consistency).
+class AppBarActionChip extends StatelessWidget {
+  const AppBarActionChip({required this.child, this.onTap, this.tooltip, super.key});
 
   final Widget child;
   final VoidCallback? onTap;
@@ -91,7 +95,7 @@ class _ThemeToggle extends StatelessWidget {
         final bool isDark = mode == ThemeMode.dark ||
             (mode == ThemeMode.system &&
                 MediaQuery.platformBrightnessOf(context) == Brightness.dark);
-        return _ActionChip(
+        return AppBarActionChip(
           tooltip: 'Toggle theme',
           onTap: () => context.read<ThemeCubit>().toggle(),
           child: Icon(
@@ -112,7 +116,7 @@ class _NotificationButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final int unread = context.select<NotificationsCubit, int>((NotificationsCubit c) => c.state.unread);
-    return _ActionChip(
+    return AppBarActionChip(
       tooltip: context.tr('Notifications', 'الإشعارات'),
       onTap: () => context.push('/notifications'),
       child: Badge(
@@ -132,7 +136,7 @@ class _LocaleToggle extends StatelessWidget {
     return BlocBuilder<LocaleCubit, Locale>(
       builder: (BuildContext context, Locale locale) {
         final bool isArabic = locale.languageCode == 'ar';
-        return _ActionChip(
+        return AppBarActionChip(
           tooltip: 'Toggle language',
           onTap: () => context.read<LocaleCubit>().toggle(),
           child: Text(

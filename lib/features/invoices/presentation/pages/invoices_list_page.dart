@@ -8,6 +8,7 @@ import '../../../../core/widgets/animated_count_text.dart';
 import '../../../../core/widgets/skeleton.dart';
 import '../../../../core/widgets/gradient_fab.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
+import '../../../../core/widgets/brand_bar_actions.dart';
 import '../../../../core/widgets/raqimo_header.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
 import '../../domain/entities/invoice_list_item.dart';
@@ -97,14 +98,15 @@ class _InvoicesListViewState extends State<_InvoicesListView> {
             RaqimoHeader(
               title: context.tr('Invoices', 'الفواتير'),
               actions: <Widget>[
-                IconButton(
+                AppBarActionChip(
                   tooltip: context.tr('Customers', 'العملاء'),
-                  icon: const Icon(Icons.people_outline),
-                  onPressed: () => Navigator.of(context).push(
+                  onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
                         builder: (_) => const CustomersListPage()),
                   ),
+                  child: const Icon(Icons.people_outline, size: 20),
                 ),
+                const SizedBox(width: 8),
               ],
             ),
             // Search bar — sits between header and list so it doesn't scroll.
