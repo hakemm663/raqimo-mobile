@@ -6,13 +6,38 @@ on:
   pull_request:
 
 jobs:
-  analyze:
+  analyze-and-test:
+    name: Analyze, Format & Test
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter test
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # ── Static analysis ──────────────────────────────────────────────────
+      - name: flutter analyze
+        run: flutter analyze
+
+      # ── Format check (warning-only — does not fail the build yet) ────────
+      # Remove `|| true` once the existing 141-file drift is cleaned up and
+      # the team is ready to enforce formatting on every PR.
+      - name: dart format check
+        run: |
+          dart format --output=none --set-exit-if-changed . \
+            --exclude=build/ \
+            2>&1 | tee format-report.txt || true
+          CHANGED=$(grep -c "^Changed" format-report.txt || echo 0)
+          if [ "$CHANGED" -gt 0 ]; then
+            echo "::warning title=Format drift::$CHANGED file(s) are not dart-formatted. Run 'dart format .' locally to fix. (Build not failed — enforcement pending.)"
+          fi
+
+      # ── Unit + widget tests ───────────────────────────────────────────────
+      - name: flutter test
+        run: flutter test
