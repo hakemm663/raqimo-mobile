@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -67,7 +69,12 @@ Future<void> main() async {
   // background-message handler, foreground display, and tap → deep-link
   // routing. No-ops if Firebase is not configured, so the app is safe in CI
   // and on devices without google-services.json / GoogleService-Info.plist.
-  await getIt<PushService>().init();
+  //
+  // Fire-and-forget: push setup must NEVER gate app startup. On the iOS
+  // Simulator (no APNs) FCM readiness calls can stall indefinitely; awaiting
+  // them here would hold the native splash forever. The handlers register
+  // synchronously; only the cold-start lookup is deferred.
+  unawaited(getIt<PushService>().init());
 
   runApp(const RaqimoApp());
 }

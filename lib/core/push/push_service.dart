@@ -95,8 +95,11 @@ class PushService {
 
     // Cold-start tap (app was terminated, user tapped a notification that
     // relaunched it). Defer routing until the widget tree is ready.
-    final RemoteMessage? initial =
-        await FirebaseMessaging.instance.getInitialMessage();
+    // Timeout guards the iOS Simulator (no APNs), where this call can otherwise
+    // never complete; null just means "not launched from a notification".
+    final RemoteMessage? initial = await FirebaseMessaging.instance
+        .getInitialMessage()
+        .timeout(const Duration(seconds: 5), onTimeout: () => null);
     if (initial != null) {
       WidgetsBinding.instance
           .addPostFrameCallback((_) => _handleTap(initial));
