@@ -111,3 +111,41 @@ source does not read `meta`.
   3. Presentation to render view count on `viewed` rows  
 **Owner:** mobile-architect (entity + data source), mobile-ux (presentation)  
 **Priority:** P2 — timeline shows "Viewed" with no count.
+
+### §CLIENT-6 — Invoices-list banner: use backend-authoritative `outstanding` from `HomeSummary`
+**Root cause (data verification — 2026-10-04):**
+`invoices_list_page.dart` computes the banner's "Total outstanding" by folding over the
+loaded invoice list client-side:
+```dart
+final double outstanding = active.fold<double>(0, (s, i) => s + i.outstanding);
+```
+This diverges from the backend figure when:
+- The page hasn't fetched all invoices (limit/pagination);
+- Partial payments exist but `InvoiceListItem.amountPaid` doesn't match the
+  most recent payment (stale cache).
+
+**Backend availability confirmed:** `GET /reports/home` returns `outstanding`
+(point-in-time DB aggregate). `HomeSummary.outstanding` and
+`HomeSummary.outstandingInvoiceCount` are already populated in the domain entity
+and available via `HomeCubit`.
+
+**What must change (ux):**
+  Read `HomeSummary.outstanding` + `outstandingInvoiceCount` from a
+  `BlocSelector<HomeCubit, HomeSummaryState, ...>` inside `InvoicesListPage`
+  instead of the client-side fold, so the banner always shows the backend
+  snapshot figure (identical to the Home screen hero). The `InvoicesCubit`
+  and `InvoicesState` do NOT need to change.
+
+**Owner:** mobile-ux (presentation only — no data/domain change required)  
+**Priority:** P2 — banner can under-count when the list is paginated or payments are recent.
+
+### §DATA-1 — Top-customers mapping: VERIFIED CORRECT (no change needed)
+**Verification (2026-10-04):**
+- Endpoint path `/reports/top-customers` matches API_CONTRACT.md ✓
+- Column mapping: `invoiced` → `TopCustomer.total`, `outstanding` → `TopCustomer.outstanding` ✓
+  (old `total` alias kept as fallback; correct `invoiced` read first)
+- `listOf<TopCustomer>(results[2])` in `reports_cubit.dart`: `results[2]` is the third
+  `Future` in the `Future.wait` list = `_getTopCustomers` output ✓
+- Test coverage: `reports_remote_data_source_test.dart` → "reads the RPC columns
+  `invoiced` and `outstanding` (not `total`)" passes with a representative payload ✓
+No action required.
