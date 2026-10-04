@@ -7,6 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/widgets/raqimo_button.dart';
 import '../../domain/entities/plan.dart';
 import '../../domain/entities/subscription.dart';
 import '../cubit/subscription_cubit.dart';
@@ -319,24 +320,17 @@ class _PlanCard extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 14),
-          SizedBox(
-            width: double.infinity,
-            child: isCurrent
-                ? const OutlinedButton(
-                    onPressed: null, child: Text('Current plan'))
-                : (plan.isFree
-                    ? const SizedBox.shrink()
-                    : FilledButton(
-                        onPressed: busy ? null : onUpgrade,
-                        child: busy
-                            ? const SizedBox(
-                                height: 18,
-                                width: 18,
-                                child: CircularProgressIndicator(
-                                    strokeWidth: 2, color: Colors.white))
-                            : Text('Upgrade to ${plan.nameEn}'),
-                      )),
-          ),
+          if (isCurrent)
+            const RaqimoButton.outline(
+              onPressed: null,
+              label: 'Current plan',
+            )
+          else if (!plan.isFree)
+            RaqimoButton.filled(
+              onPressed: busy ? null : onUpgrade,
+              label: 'Upgrade to ${plan.nameEn}',
+              loading: busy,
+            ),
         ],
       ),
     );

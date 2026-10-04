@@ -8,6 +8,7 @@ import '../../../../core/l10n/tr.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/widgets/raqimo_button.dart';
 import '../../domain/entities/expense.dart';
 import '../../domain/entities/receipt_draft.dart';
 import '../../domain/usecases/receipts.dart';
@@ -187,14 +188,10 @@ class _CreateExpenseViewState extends State<_CreateExpenseView> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: (!state.canSubmit || submitting) ? null : () => cubit.submit(arabic: context.isArabic),
-                    child: submitting
-                        ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                        : Text(context.tr('Save expense', 'حفظ المصروف')),
-                  ),
+                RaqimoButton.filled(
+                  onPressed: (!state.canSubmit || submitting) ? null : () => cubit.submit(arabic: context.isArabic),
+                  label: context.tr('Save expense', 'حفظ المصروف'),
+                  loading: submitting,
                 ),
               ],
             ),
@@ -215,11 +212,10 @@ class _ReceiptCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ColorScheme cs = Theme.of(context).colorScheme;
     if (state.receipt == null) {
-      return OutlinedButton.icon(
+      return RaqimoButton.outline(
         onPressed: onAdd,
         icon: const Icon(Icons.document_scanner_outlined),
-        label: Text(context.tr('Scan or attach a receipt', 'امسح أو أرفق إيصالًا')),
-        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+        label: context.tr('Scan or attach a receipt', 'امسح أو أرفق إيصالًا'),
       );
     }
     return _Card(

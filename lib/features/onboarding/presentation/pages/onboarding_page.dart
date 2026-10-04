@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/settings/local_settings_store.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/raqimo_button.dart';
 
 class _Slide {
   final IconData icon;
@@ -120,14 +121,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
             ),
             Padding(
               padding: const EdgeInsets.all(24),
-              child: ElevatedButton(
+              child: RaqimoButton.filled(
                 onPressed: isLast
                     ? _finish
                     : () => _controller.nextPage(
                           duration: const Duration(milliseconds: 250),
                           curve: Curves.easeOut,
                         ),
-                child: Text(isLast ? 'Get started' : 'Next'),
+                label: isLast ? 'Get started' : 'Next',
               ),
             ),
           ],

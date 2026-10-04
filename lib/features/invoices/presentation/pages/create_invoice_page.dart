@@ -9,6 +9,7 @@ import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/widgets/raqimo_button.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
 import '../../domain/entities/invoice_line_item.dart';
 import '../cubit/create_invoice_cubit.dart';
@@ -258,16 +259,11 @@ class _CreateInvoiceView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 20),
-                ElevatedButton(
+                RaqimoButton.filled(
                   onPressed:
                       (!state.canSubmit || submitting) ? null : cubit.submit,
-                  child: submitting
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(context.tr('Create invoice', 'إنشاء الفاتورة')),
+                  label: context.tr('Create invoice', 'إنشاء الفاتورة'),
+                  loading: submitting,
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -581,16 +577,16 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                   Row(
                     children: <Widget>[
                       Expanded(
-                        child: OutlinedButton(
+                        child: RaqimoButton.outline(
                           onPressed: () => Navigator.of(context).pop(),
-                          child: Text(context.tr('Cancel', 'إلغاء')),
+                          label: context.tr('Cancel', 'إلغاء'),
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: FilledButton(
+                        child: RaqimoButton.filled(
                           onPressed: _submit,
-                          child: Text(context.tr('Add', 'إضافة')),
+                          label: context.tr('Add', 'إضافة'),
                         ),
                       ),
                     ],
