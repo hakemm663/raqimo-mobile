@@ -3,6 +3,7 @@ import '../../../../core/business/business_context.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
+import '../../../../core/l10n/tr.dart';
 import '../../../../core/widgets/gradient_fab.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
@@ -81,12 +82,13 @@ class _CustomersListView extends StatelessWidget {
                     children: <Widget>[
                       const Icon(Icons.people_outline, size: 48),
                       const SizedBox(height: 12),
-                      const Text('No customers yet',
+                      Text(context.tr('No customers yet', 'لا يوجد عملاء بعد'),
                           textAlign: TextAlign.center),
                       const SizedBox(height: 16),
                       ElevatedButton(
                         onPressed: () => _addCustomer(context),
-                        child: const Text('Add your first customer'),
+                        child: Text(context.tr(
+                            'Add your first customer', 'أضف أول عميل')),
                       ),
                     ],
                   ),
