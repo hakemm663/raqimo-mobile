@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!--
+      Raqimo "R" logomark — monochrome white, single path, no gradients.
+      Designed for Android status-bar / notification-shade display at 24 dp.
+      White fill only so the system can tint it appropriately on dark and
+      light backgrounds.
+    -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M4,2 L4,22 L8,22 L8,14 L13,14 L17,22 L21.5,22 L17,13.2
+                          C19.2,12.3 20.5,10.4 20.5,8 C20.5,4.7 18,2 14,2 Z
+                          M8,6 L13.5,6 C15.4,6 16.5,7 16.5,8.5
+                          C16.5,10 15.4,11 13.5,11 L8,11 Z" />
+</vector>
