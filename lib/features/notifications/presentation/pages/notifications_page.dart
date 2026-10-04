@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
-import '../../../../core/l10n/tr.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../invoices/presentation/pages/invoice_detail_page.dart';
 import '../../domain/entities/app_notification.dart';
@@ -50,7 +50,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: RaqimoAppBar(
-        title: context.tr('Notifications', 'الإشعارات'),
+        title: AppLocalizations.of(context)!.notificationsTitle,
         actions: <Widget>[
           BlocSelector<NotificationsCubit, NotificationsState, int>(
             selector: (NotificationsState s) => s.unread,
@@ -59,7 +59,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                 : TextButton(
                     onPressed: () =>
                         context.read<NotificationsCubit>().markAllRead(),
-                    child: Text(context.tr('Mark all read', 'قراءة الكل')),
+                    child: Text(AppLocalizations.of(context)!.markAllRead),
                   ),
           ),
         ],
@@ -106,7 +106,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                       onPressed: () =>
                           context.read<NotificationsCubit>().load(),
                       icon: const Icon(Icons.refresh_rounded, size: 18),
-                      label: Text(context.tr('Retry', 'إعادة المحاولة')),
+                      label: Text(AppLocalizations.of(context)!.retry),
                     ),
                   ],
                 ),
@@ -180,7 +180,7 @@ class _NotificationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (IconData icon, Color color) = _typeStyle(n.type);
-    final bool ar = context.isArabic;
+    final bool ar = Localizations.localeOf(context).languageCode == 'ar';
     final String title = _cleanTitle(ar ? n.titleAr : n.titleEn);
     final String body = ar ? n.bodyAr : n.bodyEn;
 
@@ -288,12 +288,14 @@ class _NotificationCard extends StatelessWidget {
   }
 
   String _ago(BuildContext context, DateTime t) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final Duration d = DateTime.now().difference(t);
-    if (d.inMinutes < 1) return context.tr('now', 'الآن');
-    if (d.inHours < 1) return context.tr('${d.inMinutes}m', '${d.inMinutes} د');
-    if (d.inDays < 1) return context.tr('${d.inHours}h', '${d.inHours} س');
-    if (d.inDays < 7) return context.tr('${d.inDays}d', '${d.inDays} ي');
-    return DateFormat.MMMd(context.isArabic ? 'ar' : 'en').format(t);
+    final String locale = Localizations.localeOf(context).languageCode;
+    if (d.inMinutes < 1) return l.timeAgoNow;
+    if (d.inHours < 1) return l.timeAgoMinutes(d.inMinutes);
+    if (d.inDays < 1) return l.timeAgoHours(d.inHours);
+    if (d.inDays < 7) return l.timeAgoDays(d.inDays);
+    return DateFormat.MMMd(locale).format(t);
   }
 }
 
@@ -307,7 +309,7 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool ar = context.isArabic;
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 40),
@@ -341,7 +343,7 @@ class _EmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              ar ? 'لا توجد إشعارات بعد' : 'No notifications yet',
+              l.notificationsEmptyTitle,
               style: Theme.of(context)
                   .textTheme
                   .titleMedium
@@ -350,9 +352,7 @@ class _EmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              ar
-                  ? 'شارك رابط فاتورة وسنخبرك هنا عندما يفتحها عميلك.'
-                  : "Share an invoice link and we'll tell you here when your customer opens it.",
+              l.notificationsEmptyBody,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: isDark
                         ? AppColors.darkTextSecondary

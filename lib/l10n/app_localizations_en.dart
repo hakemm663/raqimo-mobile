@@ -48,7 +48,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navAnalytics => 'Analytics';
 
   @override
-  String get navProfile => 'Profile';
+  String get navMore => 'More';
 
   @override
   String get navAiAccountant => 'AI Accountant';
@@ -140,4 +140,645 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authResetLinkSent => 'Check your email for a reset link.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get keep => 'Keep';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get soon => 'Soon';
+
+  @override
+  String get tooltipNotifications => 'Notifications';
+
+  @override
+  String get tooltipToggleTheme => 'Toggle theme';
+
+  @override
+  String get tooltipToggleLanguage => 'Toggle language';
+
+  @override
+  String get tooltipCustomers => 'Customers';
+
+  @override
+  String get tooltipShare => 'Share';
+
+  @override
+  String get tooltipCopyLink => 'Copy link';
+
+  @override
+  String get tooltipRemovePayment => 'Remove payment';
+
+  @override
+  String get tooltipRemoveReceipt => 'Remove receipt';
+
+  @override
+  String get tooltipClear => 'Clear';
+
+  @override
+  String get statusDraft => 'Draft';
+
+  @override
+  String get statusSent => 'Sent';
+
+  @override
+  String get statusPartlyPaid => 'Partly paid';
+
+  @override
+  String get statusPaid => 'Paid';
+
+  @override
+  String get statusOverdue => 'Overdue';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get statusVoided => 'Void';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterOverdue => 'Overdue';
+
+  @override
+  String get filterSent => 'Sent';
+
+  @override
+  String get filterPartlyPaid => 'Partly paid';
+
+  @override
+  String get filterPaid => 'Paid';
+
+  @override
+  String get filterDraft => 'Draft';
+
+  @override
+  String get filterVoided => 'Void';
+
+  @override
+  String get invoicesTitle => 'Invoices';
+
+  @override
+  String get searchInvoices => 'Search invoices…';
+
+  @override
+  String get clearSearch => 'Clear';
+
+  @override
+  String get totalOutstanding => 'Total outstanding';
+
+  @override
+  String get noInvoicesYet => 'No invoices yet';
+
+  @override
+  String get createFirstInvoice => 'Create your first invoice';
+
+  @override
+  String noResultsForQuery(String query) {
+    return 'No results for \"$query\"';
+  }
+
+  @override
+  String noFilteredInvoices(String filter) {
+    return 'No $filter invoices';
+  }
+
+  @override
+  String invoiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '1 invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newInvoice => 'New invoice';
+
+  @override
+  String get customer => 'Customer';
+
+  @override
+  String get selectCustomer => 'Select a customer';
+
+  @override
+  String get currency => 'Currency';
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String get addItem => 'Add item';
+
+  @override
+  String get discountAndVat => 'Discount & VAT';
+
+  @override
+  String get discountPercent => 'Discount %';
+
+  @override
+  String get applyVat => 'Apply VAT';
+
+  @override
+  String get vatRatePercent => 'VAT rate %';
+
+  @override
+  String get vatRateHint => '15 % standard';
+
+  @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get noDueDate => 'No due date';
+
+  @override
+  String get notesOptional => 'Notes (optional)';
+
+  @override
+  String get notesHint => 'Payment terms, thank-you note…';
+
+  @override
+  String get subtotal => 'Subtotal';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get vat => 'VAT';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get createInvoice => 'Create invoice';
+
+  @override
+  String get createInvoiceNote =>
+      'Next you can share it by link, WhatsApp or PDF.';
+
+  @override
+  String get itemDescription => 'Description';
+
+  @override
+  String get itemDescriptionHint => 'e.g. Consulting';
+
+  @override
+  String get required => 'Required';
+
+  @override
+  String get qty => 'Qty';
+
+  @override
+  String get enterQty => 'Enter qty';
+
+  @override
+  String get unitPrice => 'Unit price';
+
+  @override
+  String get enterPrice => 'Enter price';
+
+  @override
+  String get lineTotal => 'Line total: ';
+
+  @override
+  String get invoiceTitle => 'Invoice';
+
+  @override
+  String get voidInvoice => 'Void invoice';
+
+  @override
+  String get sendInvoice => 'Send invoice';
+
+  @override
+  String get voidInvoiceTitle => 'Void this invoice?';
+
+  @override
+  String get voidInvoiceBody =>
+      'This marks the invoice as void. Any payments remain. This action cannot be undone.';
+
+  @override
+  String get voidAction => 'Void';
+
+  @override
+  String get removePaymentTitle => 'Remove this payment?';
+
+  @override
+  String get removePaymentBody =>
+      'The invoice will go back to its previous state.';
+
+  @override
+  String get dates => 'Dates';
+
+  @override
+  String get issued => 'Issued';
+
+  @override
+  String get due => 'Due';
+
+  @override
+  String get payments => 'Payments';
+
+  @override
+  String get activity => 'Activity';
+
+  @override
+  String get paid => 'Paid';
+
+  @override
+  String get stillOwed => 'Still owed';
+
+  @override
+  String vatWithRate(String rate) {
+    return 'VAT ($rate%)';
+  }
+
+  @override
+  String get linkCopied => 'Link copied';
+
+  @override
+  String get couldNotCreateShareLink => 'Could not create a share link.';
+
+  @override
+  String get invoiceSentShareLink =>
+      'Invoice sent — share the link with your customer';
+
+  @override
+  String get invoiceVoided => 'Invoice voided';
+
+  @override
+  String get paymentRecorded => 'Payment recorded';
+
+  @override
+  String get recordPayment => 'Record payment';
+
+  @override
+  String invoiceRef(String number) {
+    return 'Invoice $number';
+  }
+
+  @override
+  String get amountReceived => 'Amount received';
+
+  @override
+  String get howPaid => 'How were you paid?';
+
+  @override
+  String get reference => 'Reference (optional)';
+
+  @override
+  String get referenceHint => 'Transaction ID, note…';
+
+  @override
+  String get savePayment => 'Save payment';
+
+  @override
+  String get invoiceLinkForCustomer => 'Invoice link for your customer';
+
+  @override
+  String get invoiceLinkNote => 'You\'ll see in Activity when they open it.';
+
+  @override
+  String get sendOnWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get shareEllipsis => 'Share…';
+
+  @override
+  String get enterValidAmount => 'Enter a valid amount';
+
+  @override
+  String moreThanOwed(String max) {
+    return 'More than the $max still owed';
+  }
+
+  @override
+  String get customersTitle => 'Customers';
+
+  @override
+  String get selectCustomerTitle => 'Select customer';
+
+  @override
+  String get noCustomersYet => 'No customers yet';
+
+  @override
+  String get addFirstCustomer => 'Add your first customer';
+
+  @override
+  String overdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overdue',
+      one: '1 overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get owesYou => 'Owes you';
+
+  @override
+  String get noCustomerActivity => 'No customer activity yet';
+
+  @override
+  String get noCustomer => 'No customer';
+
+  @override
+  String newCustomerSuffix(String name) {
+    return '$name (new customer)';
+  }
+
+  @override
+  String get expensesTitle => 'Expenses';
+
+  @override
+  String get totalThisPeriod => 'Total this period';
+
+  @override
+  String expenseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expenses',
+      one: '1 expense',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noExpensesYet => 'No expenses yet';
+
+  @override
+  String get trackExpensesBody =>
+      'Track your business expenses to see accurate profit & loss.';
+
+  @override
+  String get recordFirstExpense => 'Record first expense';
+
+  @override
+  String get recordExpense => 'Record expense';
+
+  @override
+  String get whatWasItFor => 'What was it for? *';
+
+  @override
+  String get amount => 'Amount *';
+
+  @override
+  String get amountInBusinessCurrency => 'In your business currency';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get selectCategory => 'Select category';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get saveExpense => 'Save expense';
+
+  @override
+  String get scanOrAttachReceipt => 'Scan or attach a receipt';
+
+  @override
+  String get receiptAttached => 'Receipt attached';
+
+  @override
+  String get readingReceipt => 'Reading the receipt…';
+
+  @override
+  String get receiptStoredPrivately =>
+      'Stored privately — only your team can see it.';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get chooseFromPhotos => 'Choose from photos';
+
+  @override
+  String get cameraPermissionError =>
+      'Couldn\'t open the camera or photos. Check Raqimo\'s permission in Settings.';
+
+  @override
+  String get receiptTooLarge => 'Receipts must be 8 MB or smaller.';
+
+  @override
+  String get analysisTitle => 'Analysis';
+
+  @override
+  String get analysisSubtitle => 'Your business, by the numbers';
+
+  @override
+  String get collectionRate => 'Collection rate';
+
+  @override
+  String get noCustomerActivityYet => 'No customer activity yet';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get timeAgoNow => 'now';
+
+  @override
+  String timeAgoMinutes(int minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String timeAgoHours(int hours) {
+    return '${hours}h';
+  }
+
+  @override
+  String timeAgoDays(int days) {
+    return '${days}d';
+  }
+
+  @override
+  String get moreTitle => 'More';
+
+  @override
+  String get moreSubtitle => 'Everything else in your business';
+
+  @override
+  String get sectionManage => 'MANAGE';
+
+  @override
+  String get sectionBusiness => 'BUSINESS';
+
+  @override
+  String get sectionAccount => 'ACCOUNT';
+
+  @override
+  String get menuExpenses => 'Expenses';
+
+  @override
+  String get menuExpensesSubtitle => 'Track what you spend';
+
+  @override
+  String get menuCustomers => 'Customers';
+
+  @override
+  String get menuCustomersSubtitle => 'Directory & statements';
+
+  @override
+  String get menuProducts => 'Products & services';
+
+  @override
+  String get menuProductsSubtitle => 'Reusable invoice line items';
+
+  @override
+  String get menuBusinessProfile => 'Business profile';
+
+  @override
+  String get menuBusinessProfileSubtitle => 'Details, tax & payment info';
+
+  @override
+  String get menuSubscription => 'Subscription';
+
+  @override
+  String get menuSubscriptionSubtitle => 'Plan, billing & upgrades';
+
+  @override
+  String get menuTeam => 'Team';
+
+  @override
+  String get menuTeamSubtitle => 'Invite & manage members';
+
+  @override
+  String get menuProfileSettings => 'Profile & settings';
+
+  @override
+  String get menuProfileSettingsSubtitle => 'Account, theme & language';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get sectionAccountTitle => 'Account';
+
+  @override
+  String get accountAndSecurity => 'Account & security';
+
+  @override
+  String get accountAndSecuritySubtitle =>
+      'Owner details, contact & delete account';
+
+  @override
+  String get sectionAppearance => 'Appearance';
+
+  @override
+  String get sectionAppInfo => 'App info';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutBody =>
+      'You will need to sign in again to access your account.';
+
+  @override
+  String get themeLabel => 'Theme';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get ownerBadge => 'Owner';
+
+  @override
+  String get businessOwner => 'Business owner';
+
+  @override
+  String get aiReview => 'Review';
+
+  @override
+  String get aiConfirmProceed => 'Tap Confirm to proceed.';
+
+  @override
+  String get aiMissingDetails =>
+      'Tell Raqimo AI the missing details to fix this.';
+
+  @override
+  String get aiItem => 'Item';
+
+  @override
+  String get aiDue => 'Due';
+
+  @override
+  String get aiBeforeVat => 'Before VAT';
+
+  @override
+  String get aiMissing => 'missing';
+
+  @override
+  String get aiMethod => 'Method';
+
+  @override
+  String get aiPriceQuestion => 'price?';
+
+  @override
+  String get notificationTypeInvoice => 'Invoices';
+
+  @override
+  String get notificationTypePayment => 'Payments';
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications yet';
+
+  @override
+  String get notificationsEmptyBody =>
+      'Share an invoice link and we\'ll tell you here when your customer opens it.';
 }

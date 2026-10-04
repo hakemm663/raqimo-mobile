@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
-import '../l10n/tr.dart';
+import '../../l10n/app_localizations.dart';
 import '../settings/cubit/locale_cubit.dart';
 import '../settings/cubit/theme_cubit.dart';
 import '../theme/app_colors.dart';
@@ -117,7 +117,7 @@ class _NotificationButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final int unread = context.select<NotificationsCubit, int>((NotificationsCubit c) => c.state.unread);
     return AppBarActionChip(
-      tooltip: context.tr('Notifications', 'الإشعارات'),
+      tooltip: AppLocalizations.of(context)!.tooltipNotifications,
       onTap: () => context.push('/notifications'),
       child: Badge(
         isLabelVisible: unread > 0,

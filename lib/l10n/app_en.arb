@@ -1,5 +1,6 @@
 {
   "@@locale": "en",
+
   "dashboardGreeting": "Good morning 👋",
   "netProfit": "Net Profit",
   "revenue": "Revenue",
@@ -14,7 +15,7 @@
   "navHome": "Home",
   "navInvoices": "Invoices",
   "navAnalytics": "Analytics",
-  "navProfile": "Profile",
+  "navMore": "More",
   "navAiAccountant": "AI Accountant",
 
   "onboardingSkip": "Skip",
@@ -45,5 +46,277 @@
   "authResetPasswordTitle": "Reset password",
   "authResetPasswordBody": "Enter your email and we'll send you a reset link.",
   "authSendResetLink": "Send reset link",
-  "authResetLinkSent": "Check your email for a reset link."
+  "authResetLinkSent": "Check your email for a reset link.",
+
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "save": "Save",
+  "confirm": "Confirm",
+  "keep": "Keep",
+  "remove": "Remove",
+  "add": "Add",
+  "close": "Close",
+  "edit": "Edit",
+  "done": "Done",
+  "ok": "OK",
+  "soon": "Soon",
+
+  "tooltipNotifications": "Notifications",
+  "tooltipToggleTheme": "Toggle theme",
+  "tooltipToggleLanguage": "Toggle language",
+  "tooltipCustomers": "Customers",
+  "tooltipShare": "Share",
+  "tooltipCopyLink": "Copy link",
+  "tooltipRemovePayment": "Remove payment",
+  "tooltipRemoveReceipt": "Remove receipt",
+  "tooltipClear": "Clear",
+
+  "statusDraft": "Draft",
+  "statusSent": "Sent",
+  "statusPartlyPaid": "Partly paid",
+  "statusPaid": "Paid",
+  "statusOverdue": "Overdue",
+  "statusCancelled": "Cancelled",
+  "statusVoided": "Void",
+
+  "filterAll": "All",
+  "filterOverdue": "Overdue",
+  "filterSent": "Sent",
+  "filterPartlyPaid": "Partly paid",
+  "filterPaid": "Paid",
+  "filterDraft": "Draft",
+  "filterVoided": "Void",
+
+  "invoicesTitle": "Invoices",
+  "searchInvoices": "Search invoices…",
+  "clearSearch": "Clear",
+  "totalOutstanding": "Total outstanding",
+  "noInvoicesYet": "No invoices yet",
+  "createFirstInvoice": "Create your first invoice",
+  "noResultsForQuery": "No results for \"{query}\"",
+  "@noResultsForQuery": {
+    "placeholders": {
+      "query": {"type": "String"}
+    }
+  },
+  "noFilteredInvoices": "No {filter} invoices",
+  "@noFilteredInvoices": {
+    "placeholders": {
+      "filter": {"type": "String"}
+    }
+  },
+  "invoiceCount": "{count, plural, one{1 invoice} other{{count} invoices}}",
+  "@invoiceCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+
+  "newInvoice": "New invoice",
+  "customer": "Customer",
+  "selectCustomer": "Select a customer",
+  "currency": "Currency",
+  "items": "Items",
+  "addItem": "Add item",
+  "discountAndVat": "Discount & VAT",
+  "discountPercent": "Discount %",
+  "applyVat": "Apply VAT",
+  "vatRatePercent": "VAT rate %",
+  "vatRateHint": "15 % standard",
+  "dueDate": "Due date",
+  "noDueDate": "No due date",
+  "notesOptional": "Notes (optional)",
+  "notesHint": "Payment terms, thank-you note…",
+  "subtotal": "Subtotal",
+  "discount": "Discount",
+  "vat": "VAT",
+  "total": "Total",
+  "createInvoice": "Create invoice",
+  "createInvoiceNote": "Next you can share it by link, WhatsApp or PDF.",
+  "itemDescription": "Description",
+  "itemDescriptionHint": "e.g. Consulting",
+  "required": "Required",
+  "qty": "Qty",
+  "enterQty": "Enter qty",
+  "unitPrice": "Unit price",
+  "enterPrice": "Enter price",
+  "lineTotal": "Line total: ",
+
+  "invoiceTitle": "Invoice",
+  "voidInvoice": "Void invoice",
+  "sendInvoice": "Send invoice",
+  "voidInvoiceTitle": "Void this invoice?",
+  "voidInvoiceBody": "This marks the invoice as void. Any payments remain. This action cannot be undone.",
+  "voidAction": "Void",
+  "removePaymentTitle": "Remove this payment?",
+  "removePaymentBody": "The invoice will go back to its previous state.",
+  "dates": "Dates",
+  "issued": "Issued",
+  "due": "Due",
+  "payments": "Payments",
+  "activity": "Activity",
+  "paid": "Paid",
+  "stillOwed": "Still owed",
+  "vatWithRate": "VAT ({rate}%)",
+  "@vatWithRate": {
+    "placeholders": {
+      "rate": {"type": "String"}
+    }
+  },
+  "linkCopied": "Link copied",
+  "couldNotCreateShareLink": "Could not create a share link.",
+  "invoiceSentShareLink": "Invoice sent — share the link with your customer",
+  "invoiceVoided": "Invoice voided",
+  "paymentRecorded": "Payment recorded",
+  "recordPayment": "Record payment",
+  "invoiceRef": "Invoice {number}",
+  "@invoiceRef": {
+    "placeholders": {
+      "number": {"type": "String"}
+    }
+  },
+  "amountReceived": "Amount received",
+  "howPaid": "How were you paid?",
+  "reference": "Reference (optional)",
+  "referenceHint": "Transaction ID, note…",
+  "savePayment": "Save payment",
+  "invoiceLinkForCustomer": "Invoice link for your customer",
+  "invoiceLinkNote": "You'll see in Activity when they open it.",
+  "sendOnWhatsApp": "Send on WhatsApp",
+  "shareEllipsis": "Share…",
+  "enterValidAmount": "Enter a valid amount",
+  "moreThanOwed": "More than the {max} still owed",
+  "@moreThanOwed": {
+    "placeholders": {
+      "max": {"type": "String"}
+    }
+  },
+
+  "customersTitle": "Customers",
+  "selectCustomerTitle": "Select customer",
+  "noCustomersYet": "No customers yet",
+  "addFirstCustomer": "Add your first customer",
+  "overdueCount": "{count, plural, one{1 overdue} other{{count} overdue}}",
+  "@overdueCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "owesYou": "Owes you",
+  "noCustomerActivity": "No customer activity yet",
+  "noCustomer": "No customer",
+  "newCustomerSuffix": "{name} (new customer)",
+  "@newCustomerSuffix": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+
+  "expensesTitle": "Expenses",
+  "totalThisPeriod": "Total this period",
+  "expenseCount": "{count, plural, one{1 expense} other{{count} expenses}}",
+  "@expenseCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "noExpensesYet": "No expenses yet",
+  "trackExpensesBody": "Track your business expenses to see accurate profit & loss.",
+  "recordFirstExpense": "Record first expense",
+  "recordExpense": "Record expense",
+  "whatWasItFor": "What was it for? *",
+  "amount": "Amount *",
+  "amountInBusinessCurrency": "In your business currency",
+  "category": "Category",
+  "selectCategory": "Select category",
+  "today": "Today",
+  "date": "Date",
+  "saveExpense": "Save expense",
+  "scanOrAttachReceipt": "Scan or attach a receipt",
+  "receiptAttached": "Receipt attached",
+  "readingReceipt": "Reading the receipt…",
+  "receiptStoredPrivately": "Stored privately — only your team can see it.",
+  "takePhoto": "Take a photo",
+  "chooseFromPhotos": "Choose from photos",
+  "cameraPermissionError": "Couldn't open the camera or photos. Check Raqimo's permission in Settings.",
+  "receiptTooLarge": "Receipts must be 8 MB or smaller.",
+
+  "analysisTitle": "Analysis",
+  "analysisSubtitle": "Your business, by the numbers",
+  "collectionRate": "Collection rate",
+  "noCustomerActivityYet": "No customer activity yet",
+
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all read",
+  "timeAgoNow": "now",
+  "timeAgoMinutes": "{minutes}m",
+  "@timeAgoMinutes": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "timeAgoHours": "{hours}h",
+  "@timeAgoHours": {
+    "placeholders": {
+      "hours": {"type": "int"}
+    }
+  },
+  "timeAgoDays": "{days}d",
+  "@timeAgoDays": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+
+  "moreTitle": "More",
+  "moreSubtitle": "Everything else in your business",
+  "sectionManage": "MANAGE",
+  "sectionBusiness": "BUSINESS",
+  "sectionAccount": "ACCOUNT",
+  "menuExpenses": "Expenses",
+  "menuExpensesSubtitle": "Track what you spend",
+  "menuCustomers": "Customers",
+  "menuCustomersSubtitle": "Directory & statements",
+  "menuProducts": "Products & services",
+  "menuProductsSubtitle": "Reusable invoice line items",
+  "menuBusinessProfile": "Business profile",
+  "menuBusinessProfileSubtitle": "Details, tax & payment info",
+  "menuSubscription": "Subscription",
+  "menuSubscriptionSubtitle": "Plan, billing & upgrades",
+  "menuTeam": "Team",
+  "menuTeamSubtitle": "Invite & manage members",
+  "menuProfileSettings": "Profile & settings",
+  "menuProfileSettingsSubtitle": "Account, theme & language",
+
+  "profileTitle": "Profile",
+  "sectionAccountTitle": "Account",
+  "accountAndSecurity": "Account & security",
+  "accountAndSecuritySubtitle": "Owner details, contact & delete account",
+  "sectionAppearance": "Appearance",
+  "sectionAppInfo": "App info",
+  "version": "Version",
+  "privacyPolicy": "Privacy Policy",
+  "signOut": "Sign out",
+  "signOutTitle": "Sign out?",
+  "signOutBody": "You will need to sign in again to access your account.",
+  "themeLabel": "Theme",
+  "languageLabel": "Language",
+  "ownerBadge": "Owner",
+  "businessOwner": "Business owner",
+
+  "aiReview": "Review",
+  "aiConfirmProceed": "Tap Confirm to proceed.",
+  "aiMissingDetails": "Tell Raqimo AI the missing details to fix this.",
+  "aiItem": "Item",
+  "aiDue": "Due",
+  "aiBeforeVat": "Before VAT",
+  "aiMissing": "missing",
+  "aiMethod": "Method",
+  "aiPriceQuestion": "price?",
+
+  "notificationTypeInvoice": "Invoices",
+  "notificationTypePayment": "Payments",
+
+  "notificationsEmptyTitle": "No notifications yet",
+  "notificationsEmptyBody": "Share an invoice link and we'll tell you here when your customer opens it."
 }

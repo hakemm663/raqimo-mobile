@@ -48,7 +48,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navAnalytics => 'التحليلات';
 
   @override
-  String get navProfile => 'الملف الشخصي';
+  String get navMore => 'المزيد';
 
   @override
   String get navAiAccountant => 'المحاسب الذكي';
@@ -141,4 +141,649 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get authResetLinkSent =>
       'تحقق من بريدك الإلكتروني للحصول على رابط إعادة التعيين.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get keep => 'إبقاء';
+
+  @override
+  String get remove => 'حذف';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String get ok => 'موافق';
+
+  @override
+  String get soon => 'قريبًا';
+
+  @override
+  String get tooltipNotifications => 'الإشعارات';
+
+  @override
+  String get tooltipToggleTheme => 'تبديل المظهر';
+
+  @override
+  String get tooltipToggleLanguage => 'تبديل اللغة';
+
+  @override
+  String get tooltipCustomers => 'العملاء';
+
+  @override
+  String get tooltipShare => 'مشاركة';
+
+  @override
+  String get tooltipCopyLink => 'نسخ الرابط';
+
+  @override
+  String get tooltipRemovePayment => 'حذف الدفعة';
+
+  @override
+  String get tooltipRemoveReceipt => 'إزالة الإيصال';
+
+  @override
+  String get tooltipClear => 'مسح';
+
+  @override
+  String get statusDraft => 'مسودة';
+
+  @override
+  String get statusSent => 'مُصدرة';
+
+  @override
+  String get statusPartlyPaid => 'مدفوعة جزئيًا';
+
+  @override
+  String get statusPaid => 'مدفوعة';
+
+  @override
+  String get statusOverdue => 'متأخرة';
+
+  @override
+  String get statusCancelled => 'ملغاة';
+
+  @override
+  String get statusVoided => 'ملغاة';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get filterOverdue => 'متأخرة';
+
+  @override
+  String get filterSent => 'مُصدرة';
+
+  @override
+  String get filterPartlyPaid => 'مدفوعة جزئيًا';
+
+  @override
+  String get filterPaid => 'مدفوعة';
+
+  @override
+  String get filterDraft => 'مسودة';
+
+  @override
+  String get filterVoided => 'ملغاة';
+
+  @override
+  String get invoicesTitle => 'الفواتير';
+
+  @override
+  String get searchInvoices => 'ابحث عن فاتورة…';
+
+  @override
+  String get clearSearch => 'مسح';
+
+  @override
+  String get totalOutstanding => 'إجمالي المستحقات';
+
+  @override
+  String get noInvoicesYet => 'لا توجد فواتير بعد';
+
+  @override
+  String get createFirstInvoice => 'أنشئ فاتورتك الأولى';
+
+  @override
+  String noResultsForQuery(String query) {
+    return 'لا نتائج لـ \"$query\"';
+  }
+
+  @override
+  String noFilteredInvoices(String filter) {
+    return 'لا توجد فواتير ($filter)';
+  }
+
+  @override
+  String invoiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فاتورة',
+      many: '$count فاتورة',
+      few: '$count فواتير',
+      two: 'فاتورتان',
+      one: 'فاتورة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newInvoice => 'فاتورة جديدة';
+
+  @override
+  String get customer => 'العميل';
+
+  @override
+  String get selectCustomer => 'اختر عميلًا';
+
+  @override
+  String get currency => 'العملة';
+
+  @override
+  String get items => 'البنود';
+
+  @override
+  String get addItem => 'إضافة بند';
+
+  @override
+  String get discountAndVat => 'الخصم والضريبة';
+
+  @override
+  String get discountPercent => 'نسبة الخصم %';
+
+  @override
+  String get applyVat => 'تطبيق الضريبة';
+
+  @override
+  String get vatRatePercent => 'نسبة الضريبة %';
+
+  @override
+  String get vatRateHint => '15% المعتاد';
+
+  @override
+  String get dueDate => 'تاريخ الاستحقاق';
+
+  @override
+  String get noDueDate => 'بدون تاريخ استحقاق';
+
+  @override
+  String get notesOptional => 'ملاحظات (اختياري)';
+
+  @override
+  String get notesHint => 'شروط الدفع، رسالة شكر…';
+
+  @override
+  String get subtotal => 'المجموع';
+
+  @override
+  String get discount => 'الخصم';
+
+  @override
+  String get vat => 'الضريبة';
+
+  @override
+  String get total => 'الإجمالي';
+
+  @override
+  String get createInvoice => 'إنشاء الفاتورة';
+
+  @override
+  String get createInvoiceNote =>
+      'بعدها يمكنك مشاركتها برابط أو واتساب أو PDF.';
+
+  @override
+  String get itemDescription => 'الوصف';
+
+  @override
+  String get itemDescriptionHint => 'مثال: استشارات';
+
+  @override
+  String get required => 'مطلوب';
+
+  @override
+  String get qty => 'الكمية';
+
+  @override
+  String get enterQty => 'أدخل الكمية';
+
+  @override
+  String get unitPrice => 'سعر الوحدة';
+
+  @override
+  String get enterPrice => 'أدخل السعر';
+
+  @override
+  String get lineTotal => 'إجمالي البند: ';
+
+  @override
+  String get invoiceTitle => 'الفاتورة';
+
+  @override
+  String get voidInvoice => 'إلغاء الفاتورة';
+
+  @override
+  String get sendInvoice => 'إصدار الفاتورة';
+
+  @override
+  String get voidInvoiceTitle => 'إلغاء هذه الفاتورة؟';
+
+  @override
+  String get voidInvoiceBody =>
+      'سيُعلَّم على الفاتورة بأنها ملغاة. تبقى الدفعات كما هي. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get voidAction => 'إلغاء الفاتورة';
+
+  @override
+  String get removePaymentTitle => 'حذف هذه الدفعة؟';
+
+  @override
+  String get removePaymentBody => 'ستعود الفاتورة إلى حالتها السابقة.';
+
+  @override
+  String get dates => 'التواريخ';
+
+  @override
+  String get issued => 'تاريخ الإصدار';
+
+  @override
+  String get due => 'تاريخ الاستحقاق';
+
+  @override
+  String get payments => 'المدفوعات';
+
+  @override
+  String get activity => 'النشاط';
+
+  @override
+  String get paid => 'المدفوع';
+
+  @override
+  String get stillOwed => 'المتبقي';
+
+  @override
+  String vatWithRate(String rate) {
+    return 'الضريبة ($rate%)';
+  }
+
+  @override
+  String get linkCopied => 'تم نسخ الرابط';
+
+  @override
+  String get couldNotCreateShareLink => 'تعذّر إنشاء الرابط.';
+
+  @override
+  String get invoiceSentShareLink => 'تم إصدار الفاتورة — شارك الرابط مع عميلك';
+
+  @override
+  String get invoiceVoided => 'تم إلغاء الفاتورة';
+
+  @override
+  String get paymentRecorded => 'تم تسجيل الدفعة';
+
+  @override
+  String get recordPayment => 'تسجيل دفعة';
+
+  @override
+  String invoiceRef(String number) {
+    return 'الفاتورة $number';
+  }
+
+  @override
+  String get amountReceived => 'المبلغ المستلم';
+
+  @override
+  String get howPaid => 'كيف تم الدفع؟';
+
+  @override
+  String get reference => 'المرجع (اختياري)';
+
+  @override
+  String get referenceHint => 'رقم العملية، ملاحظة…';
+
+  @override
+  String get savePayment => 'حفظ الدفعة';
+
+  @override
+  String get invoiceLinkForCustomer => 'رابط الفاتورة لعميلك';
+
+  @override
+  String get invoiceLinkNote => 'سترى في النشاط متى يفتحها.';
+
+  @override
+  String get sendOnWhatsApp => 'إرسال عبر واتساب';
+
+  @override
+  String get shareEllipsis => 'مشاركة…';
+
+  @override
+  String get enterValidAmount => 'أدخل مبلغًا صحيحًا';
+
+  @override
+  String moreThanOwed(String max) {
+    return 'أكبر من المتبقي $max';
+  }
+
+  @override
+  String get customersTitle => 'العملاء';
+
+  @override
+  String get selectCustomerTitle => 'اختر عميلًا';
+
+  @override
+  String get noCustomersYet => 'لا يوجد عملاء بعد';
+
+  @override
+  String get addFirstCustomer => 'أضف أول عميل';
+
+  @override
+  String overdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count متأخرة',
+      many: '$count متأخرة',
+      few: '$count متأخرة',
+      two: '2 متأخرة',
+      one: '1 متأخرة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get owesYou => 'مستحق';
+
+  @override
+  String get noCustomerActivity => 'لا نشاط للعملاء بعد';
+
+  @override
+  String get noCustomer => 'بدون عميل';
+
+  @override
+  String newCustomerSuffix(String name) {
+    return '$name (عميل جديد)';
+  }
+
+  @override
+  String get expensesTitle => 'المصروفات';
+
+  @override
+  String get totalThisPeriod => 'الإجمالي هذه الفترة';
+
+  @override
+  String expenseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مصروف',
+      many: '$count مصروف',
+      few: '$count مصروفات',
+      two: 'مصروفان',
+      one: 'مصروف واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noExpensesYet => 'لا توجد مصروفات بعد';
+
+  @override
+  String get trackExpensesBody =>
+      'سجّل مصروفات نشاطك لمعرفة الربح والخسارة بدقة.';
+
+  @override
+  String get recordFirstExpense => 'سجّل أول مصروف';
+
+  @override
+  String get recordExpense => 'تسجيل مصروف';
+
+  @override
+  String get whatWasItFor => 'على ماذا أنفقت؟ *';
+
+  @override
+  String get amount => 'المبلغ *';
+
+  @override
+  String get amountInBusinessCurrency => 'بعملة نشاطك';
+
+  @override
+  String get category => 'الفئة';
+
+  @override
+  String get selectCategory => 'اختر الفئة';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get date => 'التاريخ';
+
+  @override
+  String get saveExpense => 'حفظ المصروف';
+
+  @override
+  String get scanOrAttachReceipt => 'امسح أو أرفق إيصالًا';
+
+  @override
+  String get receiptAttached => 'تم إرفاق الإيصال';
+
+  @override
+  String get readingReceipt => 'جارٍ قراءة الإيصال…';
+
+  @override
+  String get receiptStoredPrivately => 'يُحفظ بشكل خاص — يراه فريقك فقط.';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get chooseFromPhotos => 'اختيار من الصور';
+
+  @override
+  String get cameraPermissionError =>
+      'تعذّر فتح الكاميرا أو الصور. تحقق من صلاحيات رقيمو في الإعدادات.';
+
+  @override
+  String get receiptTooLarge => 'يجب ألا يتجاوز الإيصال 8 ميجابايت.';
+
+  @override
+  String get analysisTitle => 'التحليل';
+
+  @override
+  String get analysisSubtitle => 'أعمالك بالأرقام';
+
+  @override
+  String get collectionRate => 'معدل التحصيل';
+
+  @override
+  String get noCustomerActivityYet => 'لا نشاط للعملاء بعد';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get markAllRead => 'قراءة الكل';
+
+  @override
+  String get timeAgoNow => 'الآن';
+
+  @override
+  String timeAgoMinutes(int minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String timeAgoHours(int hours) {
+    return '$hours س';
+  }
+
+  @override
+  String timeAgoDays(int days) {
+    return '$days ي';
+  }
+
+  @override
+  String get moreTitle => 'المزيد';
+
+  @override
+  String get moreSubtitle => 'كل شيء آخر في نشاطك التجاري';
+
+  @override
+  String get sectionManage => 'الإدارة';
+
+  @override
+  String get sectionBusiness => 'الأعمال';
+
+  @override
+  String get sectionAccount => 'الحساب';
+
+  @override
+  String get menuExpenses => 'المصروفات';
+
+  @override
+  String get menuExpensesSubtitle => 'تتبع ما تنفقه';
+
+  @override
+  String get menuCustomers => 'العملاء';
+
+  @override
+  String get menuCustomersSubtitle => 'الدليل والكشوفات';
+
+  @override
+  String get menuProducts => 'المنتجات والخدمات';
+
+  @override
+  String get menuProductsSubtitle => 'بنود جاهزة للفواتير';
+
+  @override
+  String get menuBusinessProfile => 'الملف التجاري';
+
+  @override
+  String get menuBusinessProfileSubtitle => 'التفاصيل والضريبة وبيانات الدفع';
+
+  @override
+  String get menuSubscription => 'الاشتراك';
+
+  @override
+  String get menuSubscriptionSubtitle => 'الخطة والفوترة والترقيات';
+
+  @override
+  String get menuTeam => 'الفريق';
+
+  @override
+  String get menuTeamSubtitle => 'دعوة وإدارة الأعضاء';
+
+  @override
+  String get menuProfileSettings => 'الملف الشخصي والإعدادات';
+
+  @override
+  String get menuProfileSettingsSubtitle => 'الحساب والمظهر واللغة';
+
+  @override
+  String get profileTitle => 'الملف الشخصي';
+
+  @override
+  String get sectionAccountTitle => 'الحساب';
+
+  @override
+  String get accountAndSecurity => 'الحساب والأمان';
+
+  @override
+  String get accountAndSecuritySubtitle => 'تفاصيل المالك والتواصل وحذف الحساب';
+
+  @override
+  String get sectionAppearance => 'المظهر';
+
+  @override
+  String get sectionAppInfo => 'معلومات التطبيق';
+
+  @override
+  String get version => 'الإصدار';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get signOutTitle => 'تسجيل الخروج؟';
+
+  @override
+  String get signOutBody =>
+      'ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى حسابك.';
+
+  @override
+  String get themeLabel => 'السمة';
+
+  @override
+  String get languageLabel => 'اللغة';
+
+  @override
+  String get ownerBadge => 'مالك';
+
+  @override
+  String get businessOwner => 'صاحب النشاط التجاري';
+
+  @override
+  String get aiReview => 'راجِع';
+
+  @override
+  String get aiConfirmProceed => 'اضغط تأكيد للمتابعة.';
+
+  @override
+  String get aiMissingDetails => 'أخبر رقيمو AI بالتفاصيل الناقصة لتصحيح ذلك.';
+
+  @override
+  String get aiItem => 'بند';
+
+  @override
+  String get aiDue => 'الاستحقاق';
+
+  @override
+  String get aiBeforeVat => 'قبل الضريبة';
+
+  @override
+  String get aiMissing => 'غير محدد';
+
+  @override
+  String get aiMethod => 'الطريقة';
+
+  @override
+  String get aiPriceQuestion => 'السعر؟';
+
+  @override
+  String get notificationTypeInvoice => 'الفواتير';
+
+  @override
+  String get notificationTypePayment => 'المدفوعات';
+
+  @override
+  String get notificationsEmptyTitle => 'لا توجد إشعارات بعد';
+
+  @override
+  String get notificationsEmptyBody =>
+      'شارك رابط فاتورة وسنخبرك هنا عندما يفتحها عميلك.';
 }

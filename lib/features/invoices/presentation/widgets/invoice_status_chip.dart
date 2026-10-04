@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../core/l10n/tr.dart';
+
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/invoice_status.dart';
 
 class InvoiceStatusChip extends StatelessWidget {
@@ -19,18 +20,19 @@ class InvoiceStatusChip extends StatelessWidget {
           AppColors.darkTextSecondary,
       };
 
-  (String, String) get _label => switch (status) {
-        InvoiceStatus.draft => ('Draft', 'مسودة'),
-        InvoiceStatus.sent => ('Sent', 'مُصدرة'),
-        InvoiceStatus.partial => ('Partly paid', 'مدفوعة جزئيًا'),
-        InvoiceStatus.paid => ('Paid', 'مدفوعة'),
-        InvoiceStatus.overdue => ('Overdue', 'متأخرة'),
-        InvoiceStatus.cancelled => ('Cancelled', 'ملغاة'),
-        InvoiceStatus.voided => ('Void', 'ملغاة'),
+  String _label(AppLocalizations l) => switch (status) {
+        InvoiceStatus.draft => l.statusDraft,
+        InvoiceStatus.sent => l.statusSent,
+        InvoiceStatus.partial => l.statusPartlyPaid,
+        InvoiceStatus.paid => l.statusPaid,
+        InvoiceStatus.overdue => l.statusOverdue,
+        InvoiceStatus.cancelled => l.statusCancelled,
+        InvoiceStatus.voided => l.statusVoided,
       };
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
@@ -38,7 +40,7 @@ class InvoiceStatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        context.tr(_label.$1, _label.$2),
+        _label(l),
         style: TextStyle(color: _color, fontSize: 12, fontWeight: FontWeight.w600),
       ),
     );

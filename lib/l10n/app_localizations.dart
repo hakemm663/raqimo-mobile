@@ -176,11 +176,11 @@ abstract class AppLocalizations {
   /// **'Analytics'**
   String get navAnalytics;
 
-  /// No description provided for @navProfile.
+  /// No description provided for @navMore.
   ///
   /// In en, this message translates to:
-  /// **'Profile'**
-  String get navProfile;
+  /// **'More'**
+  String get navMore;
 
   /// No description provided for @navAiAccountant.
   ///
@@ -355,6 +355,1182 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your email for a reset link.'**
   String get authResetLinkSent;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @keep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get keep;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon'**
+  String get soon;
+
+  /// No description provided for @tooltipNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get tooltipNotifications;
+
+  /// No description provided for @tooltipToggleTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle theme'**
+  String get tooltipToggleTheme;
+
+  /// No description provided for @tooltipToggleLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle language'**
+  String get tooltipToggleLanguage;
+
+  /// No description provided for @tooltipCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get tooltipCustomers;
+
+  /// No description provided for @tooltipShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get tooltipShare;
+
+  /// No description provided for @tooltipCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get tooltipCopyLink;
+
+  /// No description provided for @tooltipRemovePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove payment'**
+  String get tooltipRemovePayment;
+
+  /// No description provided for @tooltipRemoveReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove receipt'**
+  String get tooltipRemoveReceipt;
+
+  /// No description provided for @tooltipClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get tooltipClear;
+
+  /// No description provided for @statusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get statusDraft;
+
+  /// No description provided for @statusSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get statusSent;
+
+  /// No description provided for @statusPartlyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid'**
+  String get statusPartlyPaid;
+
+  /// No description provided for @statusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get statusPaid;
+
+  /// No description provided for @statusOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get statusOverdue;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
+
+  /// No description provided for @statusVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Void'**
+  String get statusVoided;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get filterOverdue;
+
+  /// No description provided for @filterSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get filterSent;
+
+  /// No description provided for @filterPartlyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid'**
+  String get filterPartlyPaid;
+
+  /// No description provided for @filterPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get filterPaid;
+
+  /// No description provided for @filterDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get filterDraft;
+
+  /// No description provided for @filterVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Void'**
+  String get filterVoided;
+
+  /// No description provided for @invoicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get invoicesTitle;
+
+  /// No description provided for @searchInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Search invoices…'**
+  String get searchInvoices;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearSearch;
+
+  /// No description provided for @totalOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Total outstanding'**
+  String get totalOutstanding;
+
+  /// No description provided for @noInvoicesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices yet'**
+  String get noInvoicesYet;
+
+  /// No description provided for @createFirstInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first invoice'**
+  String get createFirstInvoice;
+
+  /// No description provided for @noResultsForQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'No results for \"{query}\"'**
+  String noResultsForQuery(String query);
+
+  /// No description provided for @noFilteredInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'No {filter} invoices'**
+  String noFilteredInvoices(String filter);
+
+  /// No description provided for @invoiceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 invoice} other{{count} invoices}}'**
+  String invoiceCount(int count);
+
+  /// No description provided for @newInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'New invoice'**
+  String get newInvoice;
+
+  /// No description provided for @customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get customer;
+
+  /// No description provided for @selectCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a customer'**
+  String get selectCustomer;
+
+  /// No description provided for @currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get currency;
+
+  /// No description provided for @items.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get items;
+
+  /// No description provided for @addItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get addItem;
+
+  /// No description provided for @discountAndVat.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount & VAT'**
+  String get discountAndVat;
+
+  /// No description provided for @discountPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount %'**
+  String get discountPercent;
+
+  /// No description provided for @applyVat.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply VAT'**
+  String get applyVat;
+
+  /// No description provided for @vatRatePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT rate %'**
+  String get vatRatePercent;
+
+  /// No description provided for @vatRateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'15 % standard'**
+  String get vatRateHint;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get dueDate;
+
+  /// No description provided for @noDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get noDueDate;
+
+  /// No description provided for @notesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get notesOptional;
+
+  /// No description provided for @notesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment terms, thank-you note…'**
+  String get notesHint;
+
+  /// No description provided for @subtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get subtotal;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
+
+  /// No description provided for @vat.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get vat;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @createInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Create invoice'**
+  String get createInvoice;
+
+  /// No description provided for @createInvoiceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Next you can share it by link, WhatsApp or PDF.'**
+  String get createInvoiceNote;
+
+  /// No description provided for @itemDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get itemDescription;
+
+  /// No description provided for @itemDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Consulting'**
+  String get itemDescriptionHint;
+
+  /// No description provided for @required.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get required;
+
+  /// No description provided for @qty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get qty;
+
+  /// No description provided for @enterQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter qty'**
+  String get enterQty;
+
+  /// No description provided for @unitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price'**
+  String get unitPrice;
+
+  /// No description provided for @enterPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter price'**
+  String get enterPrice;
+
+  /// No description provided for @lineTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Line total: '**
+  String get lineTotal;
+
+  /// No description provided for @invoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get invoiceTitle;
+
+  /// No description provided for @voidInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Void invoice'**
+  String get voidInvoice;
+
+  /// No description provided for @sendInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invoice'**
+  String get sendInvoice;
+
+  /// No description provided for @voidInvoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Void this invoice?'**
+  String get voidInvoiceTitle;
+
+  /// No description provided for @voidInvoiceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This marks the invoice as void. Any payments remain. This action cannot be undone.'**
+  String get voidInvoiceBody;
+
+  /// No description provided for @voidAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Void'**
+  String get voidAction;
+
+  /// No description provided for @removePaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this payment?'**
+  String get removePaymentTitle;
+
+  /// No description provided for @removePaymentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice will go back to its previous state.'**
+  String get removePaymentBody;
+
+  /// No description provided for @dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get dates;
+
+  /// No description provided for @issued.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued'**
+  String get issued;
+
+  /// No description provided for @due.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get due;
+
+  /// No description provided for @payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get payments;
+
+  /// No description provided for @activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get activity;
+
+  /// No description provided for @paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paid;
+
+  /// No description provided for @stillOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owed'**
+  String get stillOwed;
+
+  /// No description provided for @vatWithRate.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT ({rate}%)'**
+  String vatWithRate(String rate);
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get linkCopied;
+
+  /// No description provided for @couldNotCreateShareLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create a share link.'**
+  String get couldNotCreateShareLink;
+
+  /// No description provided for @invoiceSentShareLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice sent — share the link with your customer'**
+  String get invoiceSentShareLink;
+
+  /// No description provided for @invoiceVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice voided'**
+  String get invoiceVoided;
+
+  /// No description provided for @paymentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded'**
+  String get paymentRecorded;
+
+  /// No description provided for @recordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get recordPayment;
+
+  /// No description provided for @invoiceRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number}'**
+  String invoiceRef(String number);
+
+  /// No description provided for @amountReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received'**
+  String get amountReceived;
+
+  /// No description provided for @howPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'How were you paid?'**
+  String get howPaid;
+
+  /// No description provided for @reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference (optional)'**
+  String get reference;
+
+  /// No description provided for @referenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction ID, note…'**
+  String get referenceHint;
+
+  /// No description provided for @savePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Save payment'**
+  String get savePayment;
+
+  /// No description provided for @invoiceLinkForCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice link for your customer'**
+  String get invoiceLinkForCustomer;
+
+  /// No description provided for @invoiceLinkNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll see in Activity when they open it.'**
+  String get invoiceLinkNote;
+
+  /// No description provided for @sendOnWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get sendOnWhatsApp;
+
+  /// No description provided for @shareEllipsis.
+  ///
+  /// In en, this message translates to:
+  /// **'Share…'**
+  String get shareEllipsis;
+
+  /// No description provided for @enterValidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get enterValidAmount;
+
+  /// No description provided for @moreThanOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'More than the {max} still owed'**
+  String moreThanOwed(String max);
+
+  /// No description provided for @customersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get customersTitle;
+
+  /// No description provided for @selectCustomerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select customer'**
+  String get selectCustomerTitle;
+
+  /// No description provided for @noCustomersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No customers yet'**
+  String get noCustomersYet;
+
+  /// No description provided for @addFirstCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first customer'**
+  String get addFirstCustomer;
+
+  /// No description provided for @overdueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 overdue} other{{count} overdue}}'**
+  String overdueCount(int count);
+
+  /// No description provided for @owesYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Owes you'**
+  String get owesYou;
+
+  /// No description provided for @noCustomerActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No customer activity yet'**
+  String get noCustomerActivity;
+
+  /// No description provided for @noCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'No customer'**
+  String get noCustomer;
+
+  /// No description provided for @newCustomerSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (new customer)'**
+  String newCustomerSuffix(String name);
+
+  /// No description provided for @expensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expensesTitle;
+
+  /// No description provided for @totalThisPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Total this period'**
+  String get totalThisPeriod;
+
+  /// No description provided for @expenseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 expense} other{{count} expenses}}'**
+  String expenseCount(int count);
+
+  /// No description provided for @noExpensesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses yet'**
+  String get noExpensesYet;
+
+  /// No description provided for @trackExpensesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your business expenses to see accurate profit & loss.'**
+  String get trackExpensesBody;
+
+  /// No description provided for @recordFirstExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Record first expense'**
+  String get recordFirstExpense;
+
+  /// No description provided for @recordExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Record expense'**
+  String get recordExpense;
+
+  /// No description provided for @whatWasItFor.
+  ///
+  /// In en, this message translates to:
+  /// **'What was it for? *'**
+  String get whatWasItFor;
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount *'**
+  String get amount;
+
+  /// No description provided for @amountInBusinessCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'In your business currency'**
+  String get amountInBusinessCurrency;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @selectCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select category'**
+  String get selectCategory;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @saveExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Save expense'**
+  String get saveExpense;
+
+  /// No description provided for @scanOrAttachReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan or attach a receipt'**
+  String get scanOrAttachReceipt;
+
+  /// No description provided for @receiptAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt attached'**
+  String get receiptAttached;
+
+  /// No description provided for @readingReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the receipt…'**
+  String get readingReceipt;
+
+  /// No description provided for @receiptStoredPrivately.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored privately — only your team can see it.'**
+  String get receiptStoredPrivately;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from photos'**
+  String get chooseFromPhotos;
+
+  /// No description provided for @cameraPermissionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the camera or photos. Check Raqimo\'s permission in Settings.'**
+  String get cameraPermissionError;
+
+  /// No description provided for @receiptTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts must be 8 MB or smaller.'**
+  String get receiptTooLarge;
+
+  /// No description provided for @analysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get analysisTitle;
+
+  /// No description provided for @analysisSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your business, by the numbers'**
+  String get analysisSubtitle;
+
+  /// No description provided for @collectionRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection rate'**
+  String get collectionRate;
+
+  /// No description provided for @noCustomerActivityYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No customer activity yet'**
+  String get noCustomerActivityYet;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @timeAgoNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get timeAgoNow;
+
+  /// No description provided for @timeAgoMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m'**
+  String timeAgoMinutes(int minutes);
+
+  /// No description provided for @timeAgoHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h'**
+  String timeAgoHours(int hours);
+
+  /// No description provided for @timeAgoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d'**
+  String timeAgoDays(int days);
+
+  /// No description provided for @moreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreTitle;
+
+  /// No description provided for @moreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else in your business'**
+  String get moreSubtitle;
+
+  /// No description provided for @sectionManage.
+  ///
+  /// In en, this message translates to:
+  /// **'MANAGE'**
+  String get sectionManage;
+
+  /// No description provided for @sectionBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'BUSINESS'**
+  String get sectionBusiness;
+
+  /// No description provided for @sectionAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'ACCOUNT'**
+  String get sectionAccount;
+
+  /// No description provided for @menuExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get menuExpenses;
+
+  /// No description provided for @menuExpensesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track what you spend'**
+  String get menuExpensesSubtitle;
+
+  /// No description provided for @menuCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get menuCustomers;
+
+  /// No description provided for @menuCustomersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Directory & statements'**
+  String get menuCustomersSubtitle;
+
+  /// No description provided for @menuProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products & services'**
+  String get menuProducts;
+
+  /// No description provided for @menuProductsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reusable invoice line items'**
+  String get menuProductsSubtitle;
+
+  /// No description provided for @menuBusinessProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Business profile'**
+  String get menuBusinessProfile;
+
+  /// No description provided for @menuBusinessProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Details, tax & payment info'**
+  String get menuBusinessProfileSubtitle;
+
+  /// No description provided for @menuSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get menuSubscription;
+
+  /// No description provided for @menuSubscriptionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan, billing & upgrades'**
+  String get menuSubscriptionSubtitle;
+
+  /// No description provided for @menuTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get menuTeam;
+
+  /// No description provided for @menuTeamSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite & manage members'**
+  String get menuTeamSubtitle;
+
+  /// No description provided for @menuProfileSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile & settings'**
+  String get menuProfileSettings;
+
+  /// No description provided for @menuProfileSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account, theme & language'**
+  String get menuProfileSettingsSubtitle;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @sectionAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get sectionAccountTitle;
+
+  /// No description provided for @accountAndSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & security'**
+  String get accountAndSecurity;
+
+  /// No description provided for @accountAndSecuritySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner details, contact & delete account'**
+  String get accountAndSecuritySubtitle;
+
+  /// No description provided for @sectionAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get sectionAppearance;
+
+  /// No description provided for @sectionAppInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'App info'**
+  String get sectionAppInfo;
+
+  /// No description provided for @version.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get version;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to sign in again to access your account.'**
+  String get signOutBody;
+
+  /// No description provided for @themeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeLabel;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// No description provided for @ownerBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get ownerBadge;
+
+  /// No description provided for @businessOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Business owner'**
+  String get businessOwner;
+
+  /// No description provided for @aiReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get aiReview;
+
+  /// No description provided for @aiConfirmProceed.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Confirm to proceed.'**
+  String get aiConfirmProceed;
+
+  /// No description provided for @aiMissingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell Raqimo AI the missing details to fix this.'**
+  String get aiMissingDetails;
+
+  /// No description provided for @aiItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get aiItem;
+
+  /// No description provided for @aiDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get aiDue;
+
+  /// No description provided for @aiBeforeVat.
+  ///
+  /// In en, this message translates to:
+  /// **'Before VAT'**
+  String get aiBeforeVat;
+
+  /// No description provided for @aiMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'missing'**
+  String get aiMissing;
+
+  /// No description provided for @aiMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get aiMethod;
+
+  /// No description provided for @aiPriceQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'price?'**
+  String get aiPriceQuestion;
+
+  /// No description provided for @notificationTypeInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get notificationTypeInvoice;
+
+  /// No description provided for @notificationTypePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get notificationTypePayment;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share an invoice link and we\'ll tell you here when your customer opens it.'**
+  String get notificationsEmptyBody;
 }
 
 class _AppLocalizationsDelegate
