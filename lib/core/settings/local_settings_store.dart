@@ -14,6 +14,10 @@ class LocalSettingsStore {
   static const String _onboardingSeenKey = 'settings.onboardingSeen';
   static const String _rememberMeKey = 'settings.rememberMe';
 
+  // -- Notification settings --
+  static const String _notifMasterKey = 'settings.notif.master';
+  static const String _notifPrefix = 'settings.notif.type.';
+
   String? get themeMode => _prefs.getString(_themeModeKey);
   Future<void> setThemeMode(String value) => _prefs.setString(_themeModeKey, value);
 
@@ -28,4 +32,19 @@ class LocalSettingsStore {
   /// (stay signed in), matching standard mobile behaviour.
   bool get rememberMe => _prefs.getBool(_rememberMeKey) ?? true;
   Future<void> setRememberMe(bool value) => _prefs.setBool(_rememberMeKey, value);
+
+  // -- Notification settings --
+
+  /// Master push toggle. Defaults to true (opt-in). When false, the FCM token
+  /// is unregistered from the backend and all per-type toggles are ignored.
+  bool get notificationsEnabled => _prefs.getBool(_notifMasterKey) ?? true;
+  Future<void> setNotificationsEnabled(bool value) =>
+      _prefs.setBool(_notifMasterKey, value);
+
+  /// Per-type toggle keyed by the backend notification type string.
+  /// Defaults to true (all types on) — matches the backend behaviour.
+  bool getNotificationTypeEnabled(String type) =>
+      _prefs.getBool('$_notifPrefix$type') ?? true;
+  Future<void> setNotificationTypeEnabled(String type, bool value) =>
+      _prefs.setBool('$_notifPrefix$type', value);
 }

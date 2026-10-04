@@ -2,6 +2,13 @@ import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../features/products/data/datasources/product_remote_data_source.dart';
+import '../../features/products/data/repositories/product_repository_impl.dart';
+import '../../features/products/domain/repositories/product_repository.dart';
+import '../../features/products/domain/usecases/product_usecases.dart';
+import '../../features/notifications/domain/usecases/notification_settings_usecases.dart';
+import '../../features/reports/domain/usecases/get_fiscal_settings.dart';
+import '../../features/reports/domain/usecases/update_fiscal_settings.dart';
 import '../../features/ai_chat/data/datasources/ai_chat_remote_data_source.dart';
 import '../../features/ai_chat/data/repositories/ai_chat_repository_impl.dart';
 import '../../features/ai_chat/domain/repositories/ai_chat_repository.dart';
@@ -388,6 +395,39 @@ void configureDependencies(SharedPreferences prefs) {
   getIt.registerLazySingleton<PushService>(
     () => PushService(navigatorKey: rootNavigatorKey),
   );
+
+  // Products & Services feature
+  getIt
+    ..registerLazySingleton<ProductRemoteDataSource>(
+      () => ProductRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<ProductRepository>(
+      () => ProductRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<GetProducts>(() => GetProducts(getIt()))
+    ..registerLazySingleton<GetProduct>(() => GetProduct(getIt()))
+    ..registerLazySingleton<GetProductInsights>(() => GetProductInsights(getIt()))
+    ..registerLazySingleton<CreateProduct>(() => CreateProduct(getIt()))
+    ..registerLazySingleton<UpdateProduct>(() => UpdateProduct(getIt()))
+    ..registerLazySingleton<DeleteProduct>(() => DeleteProduct(getIt()));
+
+  // Notification settings (prefs-backed — no extra cubit; use cases used by ux directly)
+  getIt
+    ..registerLazySingleton<GetNotificationSettings>(
+      () => GetNotificationSettings(getIt(), getIt()),
+    )
+    ..registerLazySingleton<UpdateNotificationMaster>(
+      () => UpdateNotificationMaster(getIt(), getIt(), getIt()),
+    )
+    ..registerLazySingleton<UpdateNotificationType>(
+      () => UpdateNotificationType(getIt()),
+    );
+
+  // Fiscal settings (wired into ReportsRepository — registered above)
+  getIt
+    ..registerLazySingleton<GetFiscalSettings>(() => GetFiscalSettings(getIt()))
+    ..registerLazySingleton<UpdateFiscalSettings>(
+        () => UpdateFiscalSettings(getIt()));
 
   // AI Accountant feature
   getIt

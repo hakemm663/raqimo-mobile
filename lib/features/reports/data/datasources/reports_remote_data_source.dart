@@ -1,4 +1,5 @@
 import '../../../../core/api/backend_api_client.dart';
+import '../../domain/entities/fiscal_settings.dart';
 import '../../domain/entities/report_summary.dart';
 
 abstract interface class ReportsRemoteDataSource {
@@ -15,6 +16,9 @@ abstract interface class ReportsRemoteDataSource {
 
   /// Monthly income-vs-spend position (burn-rate signal).
   Future<MonthlyPosition> getMonthlyPosition();
+
+  Future<FiscalSettings> getFiscalSettings();
+  Future<FiscalSettings> updateFiscalSettings(FiscalSettings settings);
 }
 
 class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
@@ -181,5 +185,28 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
       expectedInflow90d: (json['expected_inflow_90d'] as num? ?? 0).toDouble(),
       currencyCode: json['currency'] as String? ?? 'EGP',
     );
+  }
+
+  @override
+  Future<FiscalSettings> getFiscalSettings() async {
+    final dynamic data = await _client.get('/reports/fiscal-settings');
+    final Map<String, dynamic> json =
+        data is Map ? data.cast<String, dynamic>() : <String, dynamic>{};
+    return FiscalSettings.fromJson(json);
+  }
+
+  @override
+  Future<FiscalSettings> updateFiscalSettings(FiscalSettings settings) async {
+    final dynamic data = await _client.put(
+      '/reports/fiscal-settings',
+      body: settings.toUpdatePayload(),
+    );
+    final Map<String, dynamic> json =
+        data is Map ? data.cast<String, dynamic>() : settings.toUpdatePayload();
+    // Backend may return the updated object or just {}; if empty, return
+    // what we sent (optimistic).
+    return json.containsKey('business_id') || json.containsKey('currency')
+        ? FiscalSettings.fromJson(json)
+        : settings;
   }
 }

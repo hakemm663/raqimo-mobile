@@ -357,6 +357,54 @@ check that the Firebase init in `main.dart` does NOT print
 
 ---
 
+---
+
+## §F1 PRODUCTS — data/domain complete (2026-10-05)
+
+The full products data/domain layer is now implemented.
+
+**Endpoints wired:**
+- `GET /products` → `GetProducts(GetProductsParams)`
+- `GET /products/insights` → `GetProductInsights(NoParams)`
+- `GET /products/:id` → `GetProduct(String)`
+- `POST /products` → `CreateProduct(Product)`
+- `PATCH /products/:id` → `UpdateProduct(UpdateProductParams)`
+- `DELETE /products/:id` → `DeleteProduct(String)` — backend archives if sold
+
+**Invoice line-item product linking:** `InvoiceLineItem` now carries `productId?`
+and `costPrice?`. The `CreateInvoice` use case passes both to the backend.
+UX: when the user picks a saved product in the "Add line item" sheet, populate
+`productId` and `costPrice` from `Product.id` and `Product.costPrice`.
+
+**No missing backend endpoints.** All endpoints listed in API_CONTRACT.md are
+available and correctly wired.
+
+## §F3 NOTIFICATION SETTINGS — data complete (2026-10-05)
+
+Prefs-backed settings store implemented. No backend endpoint exists for
+per-type notification preferences — they are stored locally in SharedPreferences.
+
+**Master toggle** (`settings.notif.master`) → registers or unregisters FCM token.
+**Per-type toggles** (`settings.notif.type.<type>`) → local only.
+
+**UX responsibility:** When a per-type notification arrives in
+`FirebaseMessaging.onMessage` and its `NotificationType` is toggled off in prefs,
+the UI should suppress the `flutter_local_notifications` display call.
+
+**No BACKEND action needed for per-type prefs.** The 8 types are defined by the
+DB CHECK constraint and will never change without a migration.
+
+## §F4 FISCAL SETTINGS — data complete (2026-10-05)
+
+**Endpoints wired:**
+- `GET /reports/fiscal-settings` → `GetFiscalSettings(NoParams)` → `FiscalSettings`
+- `PUT /reports/fiscal-settings` → `UpdateFiscalSettings(FiscalSettings)`
+
+`FiscalSettings` fields: `businessId`, `fiscalYearStartMonth` (1–12),
+`monthlyBudget` (nullable), `currency`.
+
+---
+
 ## Simulator smoke test (iOS, day-1)
 
 After §NATIVE-4–8 are done:

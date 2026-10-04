@@ -2,6 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import '../../../../core/api/backend_api_client.dart';
 import '../../../../core/error/api_failure.dart';
 import '../../../../core/error/failures.dart';
+import '../../domain/entities/fiscal_settings.dart';
 import '../../domain/entities/report_summary.dart';
 import '../../domain/repositories/reports_repository.dart';
 import '../datasources/reports_remote_data_source.dart';
@@ -85,6 +86,25 @@ class ReportsRepositoryImpl implements ReportsRepository {
   Future<Either<Failure, MonthlyPosition>> getMonthlyPosition() async {
     try {
       return right(await _remote.getMonthlyPosition());
+    } on BackendApiException catch (e) {
+      return left(failureFromApi(e));
+    } catch (e) {
+      return left(UnknownFailure(debugMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, FiscalSettings>> getFiscalSettings() =>
+      _guard(() => _remote.getFiscalSettings());
+
+  @override
+  Future<Either<Failure, FiscalSettings>> updateFiscalSettings(
+          FiscalSettings settings) =>
+      _guard(() => _remote.updateFiscalSettings(settings));
+
+  Future<Either<Failure, T>> _guard<T>(Future<T> Function() run) async {
+    try {
+      return right(await run());
     } on BackendApiException catch (e) {
       return left(failureFromApi(e));
     } catch (e) {

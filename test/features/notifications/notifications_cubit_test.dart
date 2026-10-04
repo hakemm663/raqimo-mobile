@@ -34,6 +34,8 @@ class _FakeRepo implements NotificationsRepository {
   Future<Either<Failure, Unit>> unregisterDevice() async => right(unit);
   @override
   Stream<void> get pushes => const Stream<void>.empty();
+  @override
+  Future<bool> isOsPermissionGranted() async => true;
 }
 
 NotificationsCubit _cubit(_FakeRepo r) => NotificationsCubit(GetNotifications(r), MarkNotificationRead(r),

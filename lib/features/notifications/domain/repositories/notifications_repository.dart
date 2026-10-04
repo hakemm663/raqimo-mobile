@@ -16,4 +16,8 @@ abstract interface class NotificationsRepository {
 
   /// Foreground push messages, as a refresh signal.
   Stream<void> get pushes;
+
+  /// Whether the OS has granted notification permission. Returns false when
+  /// Firebase is not configured (e.g. dev builds without google-services).
+  Future<bool> isOsPermissionGranted();
 }

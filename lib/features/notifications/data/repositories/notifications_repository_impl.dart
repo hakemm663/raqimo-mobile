@@ -40,6 +40,9 @@ class NotificationsRepositoryImpl implements NotificationsRepository {
   @override
   Stream<void> get pushes => _remote.pushes;
 
+  @override
+  Future<bool> isOsPermissionGranted() => _remote.isOsPermissionGranted();
+
   Future<Either<Failure, T>> _guard<T>(Future<T> Function() run) async {
     try {
       return right(await run());

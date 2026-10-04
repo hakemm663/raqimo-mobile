@@ -14,6 +14,7 @@ abstract interface class NotificationsRemoteDataSource {
   Future<void> registerDevice();
   Future<void> unregisterDevice();
   Stream<void> get pushes;
+  Future<bool> isOsPermissionGranted();
 }
 
 class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource {
@@ -82,4 +83,17 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
   @override
   Stream<void> get pushes =>
       _pushAvailable ? FirebaseMessaging.onMessage.map((_) {}) : const Stream<void>.empty();
+
+  @override
+  Future<bool> isOsPermissionGranted() async {
+    if (!_pushAvailable) return false;
+    try {
+      final NotificationSettings s =
+          await FirebaseMessaging.instance.getNotificationSettings();
+      return s.authorizationStatus == AuthorizationStatus.authorized ||
+          s.authorizationStatus == AuthorizationStatus.provisional;
+    } catch (_) {
+      return false;
+    }
+  }
 }
