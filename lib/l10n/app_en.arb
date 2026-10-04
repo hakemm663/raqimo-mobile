@@ -125,6 +125,7 @@
   "vatRateHint": "15 % standard",
   "dueDate": "Due date",
   "noDueDate": "No due date",
+  "notes": "Notes",
   "notesOptional": "Notes (optional)",
   "notesHint": "Payment terms, thank-you note…",
   "subtotal": "Subtotal",
@@ -318,5 +319,22 @@
   "notificationTypePayment": "Payments",
 
   "notificationsEmptyTitle": "No notifications yet",
-  "notificationsEmptyBody": "Share an invoice link and we'll tell you here when your customer opens it."
+  "notificationsEmptyBody": "Share an invoice link and we'll tell you here when your customer opens it.",
+
+  "invoiceDraftBannerText": "This is a draft. It isn't counted as money owed and has no link until you send it.",
+  "whatsAppInvoiceMessage": "Hi {name}, here is your invoice {number} for {amount}:\n{url}",
+  "@whatsAppInvoiceMessage": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "number": {"type": "String"},
+      "amount": {"type": "String"},
+      "url": {"type": "String"}
+    }
+  },
+  "recordPaymentSubtitle": "Invoice {number}",
+  "@recordPaymentSubtitle": {
+    "placeholders": {
+      "number": {"type": "String"}
+    }
+  }
 }

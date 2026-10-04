@@ -6,8 +6,8 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/injection.dart';
-import '../../../../core/l10n/tr.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/whatsapp.dart';
 import '../../../../core/widgets/app_snackbar.dart';
@@ -43,7 +43,7 @@ class _InvoiceDetailView extends StatelessWidget {
       builder: (context, state) => switch (state) {
         InvoiceDetailLoading() => const Scaffold(body: Center(child: CircularProgressIndicator())),
         InvoiceDetailError(:final message) => Scaffold(
-            appBar: RaqimoAppBar(title: context.tr('Invoice', 'الفاتورة')),
+            appBar: RaqimoAppBar(title: AppLocalizations.of(context)!.invoiceTitle),
             body: Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
@@ -52,7 +52,7 @@ class _InvoiceDetailView extends StatelessWidget {
                   const SizedBox(height: 12),
                   ElevatedButton(
                     onPressed: () => context.read<InvoiceDetailCubit>().retry(),
-                    child: Text(context.tr('Retry', 'إعادة المحاولة')),
+                    child: Text(AppLocalizations.of(context)!.retry),
                   ),
                 ]),
               ),
@@ -74,10 +74,7 @@ class _LoadedView extends StatelessWidget {
     final String amount = formatMoney(invoice.outstanding > 0 ? invoice.outstanding : invoice.total,
         currencyCode: invoice.currency);
     final String name = invoice.customer?.name ?? '';
-    return context.tr(
-      'Hi $name, here is your invoice ${invoice.invoiceNumber} for $amount:\n$url',
-      'مرحبًا $name، هذه فاتورتك رقم ${invoice.invoiceNumber} بقيمة $amount:\n$url',
-    );
+    return AppLocalizations.of(context)!.whatsAppInvoiceMessage(name, invoice.invoiceNumber, amount, url);
   }
 
   Future<void> _share(BuildContext context) async {
@@ -85,7 +82,7 @@ class _LoadedView extends StatelessWidget {
     final (String? url, String? error) = await cubit.share();
     if (!context.mounted) return;
     if (url == null) {
-      AppSnackbar.error(context, error ?? context.tr('Could not create a share link.', 'تعذّر إنشاء الرابط.'));
+      AppSnackbar.error(context, error ?? AppLocalizations.of(context)!.couldNotCreateShareLink);
       return;
     }
     await showModalBottomSheet<void>(
@@ -108,7 +105,7 @@ class _LoadedView extends StatelessWidget {
       AppSnackbar.error(context, error);
       return;
     }
-    AppSnackbar.success(context, context.tr('Invoice sent — share the link with your customer', 'تم إصدار الفاتورة — شارك الرابط مع عميلك'));
+    AppSnackbar.success(context, AppLocalizations.of(context)!.invoiceSentShareLink);
   }
 
   Future<void> _pdf(BuildContext context) async {
@@ -127,17 +124,14 @@ class _LoadedView extends StatelessWidget {
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog.adaptive(
-        title: Text(context.tr('Void this invoice?', 'إلغاء هذه الفاتورة؟')),
-        content: Text(context.tr(
-          'It stays in your records as void and no longer counts as money owed. This cannot be undone.',
-          'ستبقى في سجلاتك كفاتورة ملغاة ولن تُحسب كمبلغ مستحق. لا يمكن التراجع عن ذلك.',
-        )),
+        title: Text(AppLocalizations.of(context)!.voidInvoiceTitle),
+        content: Text(AppLocalizations.of(context)!.voidInvoiceBody),
         actions: [
-          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(context.tr('Keep', 'إبقاء'))),
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(AppLocalizations.of(context)!.keep)),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             style: TextButton.styleFrom(foregroundColor: AppColors.negative),
-            child: Text(context.tr('Void', 'إلغاء الفاتورة')),
+            child: Text(AppLocalizations.of(context)!.voidAction),
           ),
         ],
       ),
@@ -148,7 +142,7 @@ class _LoadedView extends StatelessWidget {
     if (error != null) {
       AppSnackbar.error(context, error);
     } else {
-      AppSnackbar.success(context, context.tr('Invoice voided', 'تم إلغاء الفاتورة'));
+      AppSnackbar.success(context, AppLocalizations.of(context)!.invoiceVoided);
     }
   }
 
@@ -170,7 +164,7 @@ class _LoadedView extends StatelessWidget {
     );
     if (!context.mounted) return;
     if (error == null) {
-      AppSnackbar.success(context, context.tr('Payment recorded', 'تم تسجيل الدفعة'));
+      AppSnackbar.success(context, AppLocalizations.of(context)!.paymentRecorded);
     } else {
       AppSnackbar.error(context, error);
     }
@@ -180,17 +174,14 @@ class _LoadedView extends StatelessWidget {
     final bool? ok = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog.adaptive(
-        title: Text(context.tr('Remove this payment?', 'حذف هذه الدفعة؟')),
-        content: Text(context.tr(
-          'Use this only for a payment recorded by mistake. The invoice balance will be recalculated.',
-          'استخدم هذا فقط لدفعة سُجّلت بالخطأ. سيُعاد حساب رصيد الفاتورة.',
-        )),
+        title: Text(AppLocalizations.of(context)!.removePaymentTitle),
+        content: Text(AppLocalizations.of(context)!.removePaymentBody),
         actions: [
-          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(context.tr('Cancel', 'إلغاء'))),
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(AppLocalizations.of(context)!.cancel)),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             style: TextButton.styleFrom(foregroundColor: AppColors.negative),
-            child: Text(context.tr('Remove', 'حذف')),
+            child: Text(AppLocalizations.of(context)!.remove),
           ),
         ],
       ),
@@ -203,8 +194,9 @@ class _LoadedView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final String locale = context.isArabic ? 'ar' : 'en';
+    final String locale = Localizations.localeOf(context).languageCode;
     final DateFormat dateFmt = DateFormat.yMMMd(locale);
 
     return Scaffold(
@@ -219,7 +211,7 @@ class _LoadedView extends StatelessWidget {
                   )
                 : IconButton(
                     icon: const Icon(Icons.share_outlined),
-                    tooltip: context.tr('Share', 'مشاركة'),
+                    tooltip: l.tooltipShare,
                     onPressed: () => _share(context),
                   ),
           if (invoice.status != InvoiceStatus.voided)
@@ -241,7 +233,7 @@ class _LoadedView extends StatelessWidget {
               itemBuilder: (_) => <PopupMenuEntry<String>>[
                 PopupMenuItem<String>(
                   value: 'void',
-                  child: Text(context.tr('Void invoice', 'إلغاء الفاتورة'), style: const TextStyle(color: AppColors.negative)),
+                  child: Text(l.voidInvoice, style: const TextStyle(color: AppColors.negative)),
                 ),
               ],
             ),
@@ -258,17 +250,14 @@ class _LoadedView extends StatelessWidget {
               const SizedBox(height: 12),
               _Banner(
                 icon: Icons.edit_note,
-                text: context.tr(
-                  "This is a draft. It isn't counted as money owed and has no link until you send it.",
-                  'هذه مسودة. لا تُحسب كمبلغ مستحق ولا رابط لها حتى تصدرها.',
-                ),
+                text: l.invoiceDraftBannerText,
               ),
               const SizedBox(height: 10),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
                   icon: const Icon(Icons.send_outlined),
-                  label: Text(context.tr('Send invoice', 'إصدار الفاتورة')),
+                  label: Text(l.sendInvoice),
                   onPressed: () => _send(context),
                 ),
               ),
@@ -276,10 +265,10 @@ class _LoadedView extends StatelessWidget {
             const SizedBox(height: 16),
             if (invoice.customer != null) ...[
               _InfoCard(
-                title: context.tr('Customer', 'العميل'),
+                title: l.customer,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(
-                    context.isArabic && (invoice.customer!.nameAr?.isNotEmpty ?? false)
+                    locale == 'ar' && (invoice.customer!.nameAr?.isNotEmpty ?? false)
                         ? invoice.customer!.nameAr!
                         : invoice.customer!.name,
                     style: Theme.of(context).textTheme.titleMedium,
@@ -297,13 +286,13 @@ class _LoadedView extends StatelessWidget {
               const SizedBox(height: 12),
             ],
             _InfoCard(
-              title: context.tr('Dates', 'التواريخ'),
+              title: l.dates,
               child: Row(children: [
-                Expanded(child: _LabelValue(label: context.tr('Issued', 'تاريخ الإصدار'), value: dateFmt.format(invoice.issueDate))),
+                Expanded(child: _LabelValue(label: l.issued, value: dateFmt.format(invoice.issueDate))),
                 if (invoice.dueDate != null)
                   Expanded(
                     child: _LabelValue(
-                      label: context.tr('Due', 'تاريخ الاستحقاق'),
+                      label: l.dueDate,
                       value: dateFmt.format(invoice.dueDate!),
                       valueColor: invoice.status == InvoiceStatus.overdue ? AppColors.negative : null,
                     ),
@@ -312,7 +301,7 @@ class _LoadedView extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             _InfoCard(
-              title: context.tr('Items', 'البنود'),
+              title: l.items,
               child: Column(children: [
                 for (final item in invoice.items) ...[
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -339,10 +328,7 @@ class _LoadedView extends StatelessWidget {
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   icon: const Icon(Icons.check_circle_outline),
-                  label: Text(context.tr(
-                    'Record payment · ${formatMoney(invoice.outstanding, currencyCode: invoice.currency)}',
-                    'تسجيل دفعة · ${formatMoney(invoice.outstanding, currencyCode: invoice.currency)}',
-                  )),
+                  label: Text('${l.recordPayment} · ${formatMoney(invoice.outstanding, currencyCode: invoice.currency)}'),
                   style: ElevatedButton.styleFrom(backgroundColor: AppColors.positive, foregroundColor: Colors.white),
                   onPressed: () => _recordPayment(context),
                 ),
@@ -351,7 +337,7 @@ class _LoadedView extends StatelessWidget {
             if (state.payments.isNotEmpty) ...[
               const SizedBox(height: 12),
               _InfoCard(
-                title: context.tr('Payments', 'المدفوعات'),
+                title: l.payments,
                 child: Column(children: [
                   for (final Payment p in state.payments)
                     ListTile(
@@ -362,12 +348,12 @@ class _LoadedView extends StatelessWidget {
                       subtitle: Text([
                         dateFmt.format(p.paidAt),
                         if (PaymentMethod.fromWire(p.method) case final PaymentMethod m)
-                          context.isArabic ? m.labelAr : m.label,
+                          locale == 'ar' ? m.labelAr : m.label,
                         if (p.reference != null && p.reference!.isNotEmpty) p.reference!,
                       ].join(' · ')),
                       trailing: IconButton(
                         icon: const Icon(Icons.delete_outline, size: 20),
-                        tooltip: context.tr('Remove payment', 'حذف الدفعة'),
+                        tooltip: l.tooltipRemovePayment,
                         onPressed: () => _deletePayment(context, p),
                       ),
                     ),
@@ -377,7 +363,7 @@ class _LoadedView extends StatelessWidget {
             if (invoice.notes != null && invoice.notes!.isNotEmpty) ...[
               const SizedBox(height: 12),
               _InfoCard(
-                title: context.tr('Notes', 'ملاحظات'),
+                title: l.notes,
                 child: Text(invoice.notes!, style: Theme.of(context).textTheme.bodyMedium),
               ),
             ],
@@ -388,7 +374,7 @@ class _LoadedView extends StatelessWidget {
             if (state.events.isNotEmpty) ...[
               const SizedBox(height: 12),
               _InfoCard(
-                title: context.tr('Activity', 'النشاط'),
+                title: l.activity,
                 child: Column(children: [
                   for (final _DisplayEvent e in _collapseEvents(state.events))
                     _EventRow(display: e),
@@ -453,7 +439,7 @@ class _EventRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool ar = context.isArabic;
+    final bool ar = Localizations.localeOf(context).languageCode == 'ar';
     final DateFormat fmt = DateFormat.yMMMd(ar ? 'ar' : 'en').add_jm();
 
     return switch (display) {
@@ -631,21 +617,24 @@ class _TotalsCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
       ),
-      child: Column(children: [
-        _Row(context.tr('Subtotal', 'المجموع'), invoice.subtotal, invoice.currency),
-        if (invoice.discountAmount > 0)
-          _Row(context.tr('Discount', 'الخصم'), -invoice.discountAmount, invoice.currency, color: AppColors.positive),
-        if (invoice.vatRate > 0)
-          _Row(context.tr('VAT (${invoice.vatRate.toStringAsFixed(0)}%)', 'الضريبة (${invoice.vatRate.toStringAsFixed(0)}%)'),
-              invoice.vatAmount, invoice.currency),
-        const Divider(height: 20),
-        _Row(context.tr('Total', 'الإجمالي'), invoice.total, invoice.currency, bold: true),
-        if (invoice.amountPaid > 0) ...[
-          _Row(context.tr('Paid', 'المدفوع'), invoice.amountPaid, invoice.currency, color: AppColors.positive),
-          _Row(context.tr('Still owed', 'المتبقي'), invoice.outstanding, invoice.currency,
-              color: invoice.outstanding > 0 ? AppColors.negative : null, bold: true),
-        ],
-      ]),
+      child: Builder(builder: (BuildContext context) {
+        final AppLocalizations l = AppLocalizations.of(context)!;
+        return Column(children: [
+          _Row(l.subtotal, invoice.subtotal, invoice.currency),
+          if (invoice.discountAmount > 0)
+            _Row(l.discount, -invoice.discountAmount, invoice.currency, color: AppColors.positive),
+          if (invoice.vatRate > 0)
+            _Row(l.vatWithRate(invoice.vatRate.toStringAsFixed(0)),
+                invoice.vatAmount, invoice.currency),
+          const Divider(height: 20),
+          _Row(l.total, invoice.total, invoice.currency, bold: true),
+          if (invoice.amountPaid > 0) ...[
+            _Row(l.paid, invoice.amountPaid, invoice.currency, color: AppColors.positive),
+            _Row(l.stillOwed, invoice.outstanding, invoice.currency,
+                color: invoice.outstanding > 0 ? AppColors.negative : null, bold: true),
+          ],
+        ]);
+      }),
     );
   }
 }
@@ -740,10 +729,10 @@ class _ShareLinkCard extends StatelessWidget {
         ),
         IconButton(
           icon: const Icon(Icons.copy_outlined, size: 18),
-          tooltip: context.tr('Copy link', 'نسخ الرابط'),
+          tooltip: AppLocalizations.of(context)!.tooltipCopyLink,
           onPressed: () {
             Clipboard.setData(ClipboardData(text: url));
-            AppSnackbar.success(context, context.tr('Link copied', 'تم نسخ الرابط'));
+            AppSnackbar.success(context, AppLocalizations.of(context)!.linkCopied);
           },
         ),
       ]),
@@ -786,14 +775,15 @@ class _RecordPaymentSheetState extends State<_RecordPaymentSheet> {
   }
 
   void _submit() {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final double? amount = double.tryParse(_amountController.text.trim().replaceAll(',', ''));
     if (amount == null || amount <= 0) {
-      setState(() => _amountError = context.tr('Enter a valid amount', 'أدخل مبلغًا صحيحًا'));
+      setState(() => _amountError = l.enterValidAmount);
       return;
     }
     if (amount > widget.invoice.outstanding + 0.005) {
       final String max = formatMoney(widget.invoice.outstanding, currencyCode: widget.invoice.currency);
-      setState(() => _amountError = context.tr('More than the $max still owed', 'أكبر من المتبقي $max'));
+      setState(() => _amountError = l.moreThanOwed(max));
       return;
     }
     final String ref = _referenceController.text.trim();
@@ -832,64 +822,74 @@ class _RecordPaymentSheetState extends State<_RecordPaymentSheet> {
               ),
             ),
             const SizedBox(height: 18),
-            Text(context.tr('Record payment', 'تسجيل دفعة'), style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 4),
-            Text(context.tr('Invoice ${widget.invoice.invoiceNumber}', 'الفاتورة ${widget.invoice.invoiceNumber}'),
-                style: Theme.of(context).textTheme.bodySmall),
-            const SizedBox(height: 18),
-            TextField(
-              controller: _amountController,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(
-                labelText: context.tr('Amount received', 'المبلغ المستلم'),
-                prefixText: '${widget.invoice.currency} ',
-                errorText: _amountError,
-                border: const OutlineInputBorder(),
-              ),
-              onChanged: (_) {
-                if (_amountError != null) setState(() => _amountError = null);
-              },
-            ),
-            const SizedBox(height: 16),
-            Text(context.tr('How were you paid?', 'كيف تم الدفع؟'), style: Theme.of(context).textTheme.bodySmall),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: <Widget>[
-                for (final PaymentMethod m in PaymentMethod.values)
-                  ChoiceChip(
-                    label: Text(context.isArabic ? m.labelAr : m.label),
-                    selected: _method == m,
-                    onSelected: (_) => setState(() => _method = m),
+            Builder(builder: (BuildContext ctx) {
+              final AppLocalizations l = AppLocalizations.of(ctx)!;
+              final String locale = Localizations.localeOf(ctx).languageCode;
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(l.recordPayment, style: Theme.of(ctx).textTheme.titleMedium),
+                  const SizedBox(height: 4),
+                  Text(l.recordPaymentSubtitle(widget.invoice.invoiceNumber),
+                      style: Theme.of(ctx).textTheme.bodySmall),
+                  const SizedBox(height: 18),
+                  TextField(
+                    controller: _amountController,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    decoration: InputDecoration(
+                      labelText: l.amountReceived,
+                      prefixText: '${widget.invoice.currency} ',
+                      errorText: _amountError,
+                      border: const OutlineInputBorder(),
+                    ),
+                    onChanged: (_) {
+                      if (_amountError != null) setState(() => _amountError = null);
+                    },
                   ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.calendar_today_outlined, size: 18),
-              label: Text(DateFormat.yMMMd(context.isArabic ? 'ar' : 'en').format(_paidAt)),
-              onPressed: _pickDate,
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _referenceController,
-              maxLength: 120,
-              decoration: InputDecoration(
-                labelText: context.tr('Reference (optional)', 'المرجع (اختياري)'),
-                hintText: context.tr('Transaction ID, note…', 'رقم العملية، ملاحظة…'),
-                border: const OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(backgroundColor: AppColors.positive, foregroundColor: Colors.white),
-                onPressed: _submit,
-                child: Text(context.tr('Save payment', 'حفظ الدفعة')),
-              ),
-            ),
+                  const SizedBox(height: 16),
+                  Text(l.howPaid, style: Theme.of(ctx).textTheme.bodySmall),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      for (final PaymentMethod m in PaymentMethod.values)
+                        ChoiceChip(
+                          label: Text(locale == 'ar' ? m.labelAr : m.label),
+                          selected: _method == m,
+                          onSelected: (_) => setState(() => _method = m),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.calendar_today_outlined, size: 18),
+                    label: Text(DateFormat.yMMMd(locale).format(_paidAt)),
+                    onPressed: _pickDate,
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _referenceController,
+                    maxLength: 120,
+                    decoration: InputDecoration(
+                      labelText: l.reference,
+                      hintText: l.referenceHint,
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.positive, foregroundColor: Colors.white),
+                      onPressed: _submit,
+                      child: Text(l.savePayment),
+                    ),
+                  ),
+                ],
+              );
+            }),
           ],
         ),
       ),
@@ -914,10 +914,10 @@ class _ShareSheet extends StatelessWidget {
           const SizedBox(height: 20),
           const Icon(Icons.share_outlined, size: 40, color: AppColors.brand),
           const SizedBox(height: 12),
-          Text(context.tr('Invoice link for your customer', 'رابط الفاتورة لعميلك'), style: Theme.of(context).textTheme.titleMedium),
+          Text(AppLocalizations.of(context)!.invoiceLinkForCustomer, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(
-            context.tr("You'll see in Activity when they open it.", 'سترى في النشاط متى يفتحها.'),
+            AppLocalizations.of(context)!.invoiceLinkNote,
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 8),
@@ -928,7 +928,7 @@ class _ShareSheet extends StatelessWidget {
             child: FilledButton.icon(
               style: FilledButton.styleFrom(backgroundColor: const Color(0xFF25D366), foregroundColor: Colors.white),
               icon: const Icon(Icons.chat_outlined),
-              label: Text(context.tr('Send on WhatsApp', 'إرسال عبر واتساب')),
+              label: Text(AppLocalizations.of(context)!.sendOnWhatsApp),
               onPressed: () async {
                 final bool opened = await launchUrl(whatsAppUri(message, phone: phone), mode: LaunchMode.externalApplication);
                 if (opened) await onShared('whatsapp');
@@ -941,7 +941,7 @@ class _ShareSheet extends StatelessWidget {
             width: double.infinity,
             child: OutlinedButton.icon(
               icon: const Icon(Icons.ios_share),
-              label: Text(context.tr('Share…', 'مشاركة…')),
+              label: Text(AppLocalizations.of(context)!.shareEllipsis),
               onPressed: () async {
                 Navigator.of(context).pop();
                 final ShareResult r = await Share.share(message);
@@ -954,11 +954,11 @@ class _ShareSheet extends StatelessWidget {
             width: double.infinity,
             child: TextButton.icon(
               icon: const Icon(Icons.copy_outlined),
-              label: Text(context.tr('Copy link', 'نسخ الرابط')),
+              label: Text(AppLocalizations.of(context)!.tooltipCopyLink),
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: url));
                 Navigator.of(context).pop();
-                AppSnackbar.success(context, context.tr('Link copied', 'تم نسخ الرابط'));
+                AppSnackbar.success(context, AppLocalizations.of(context)!.linkCopied);
               },
             ),
           ),

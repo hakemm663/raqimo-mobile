@@ -325,6 +325,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDueDate => 'No due date';
 
   @override
+  String get notes => 'Notes';
+
+  @override
   String get notesOptional => 'Notes (optional)';
 
   @override
@@ -781,4 +784,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationsEmptyBody =>
       'Share an invoice link and we\'ll tell you here when your customer opens it.';
+
+  @override
+  String get invoiceDraftBannerText =>
+      'This is a draft. It isn\'t counted as money owed and has no link until you send it.';
+
+  @override
+  String whatsAppInvoiceMessage(
+      String name, String number, String amount, String url) {
+    return 'Hi $name, here is your invoice $number for $amount:\n$url';
+  }
+
+  @override
+  String recordPaymentSubtitle(String number) {
+    return 'Invoice $number';
+  }
 }

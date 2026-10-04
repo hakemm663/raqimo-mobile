@@ -110,6 +110,7 @@
   "vatRateHint": "15% المعتاد",
   "dueDate": "تاريخ الاستحقاق",
   "noDueDate": "بدون تاريخ استحقاق",
+  "notes": "ملاحظات",
   "notesOptional": "ملاحظات (اختياري)",
   "notesHint": "شروط الدفع، رسالة شكر…",
   "subtotal": "المجموع",
@@ -258,5 +259,22 @@
   "notificationTypePayment": "المدفوعات",
 
   "notificationsEmptyTitle": "لا توجد إشعارات بعد",
-  "notificationsEmptyBody": "شارك رابط فاتورة وسنخبرك هنا عندما يفتحها عميلك."
+  "notificationsEmptyBody": "شارك رابط فاتورة وسنخبرك هنا عندما يفتحها عميلك.",
+
+  "invoiceDraftBannerText": "هذه مسودة. لا تُحسب كمبلغ مستحق ولا رابط لها حتى تصدرها.",
+  "whatsAppInvoiceMessage": "مرحبًا {name}، هذه فاتورتك رقم {number} بقيمة {amount}:\n{url}",
+  "@whatsAppInvoiceMessage": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "number": {"type": "String"},
+      "amount": {"type": "String"},
+      "url": {"type": "String"}
+    }
+  },
+  "recordPaymentSubtitle": "الفاتورة {number}",
+  "@recordPaymentSubtitle": {
+    "placeholders": {
+      "number": {"type": "String"}
+    }
+  }
 }

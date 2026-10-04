@@ -698,6 +698,12 @@ abstract class AppLocalizations {
   /// **'No due date'**
   String get noDueDate;
 
+  /// No description provided for @notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notes;
+
   /// No description provided for @notesOptional.
   ///
   /// In en, this message translates to:
@@ -1531,6 +1537,25 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share an invoice link and we\'ll tell you here when your customer opens it.'**
   String get notificationsEmptyBody;
+
+  /// No description provided for @invoiceDraftBannerText.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a draft. It isn\'t counted as money owed and has no link until you send it.'**
+  String get invoiceDraftBannerText;
+
+  /// No description provided for @whatsAppInvoiceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi {name}, here is your invoice {number} for {amount}:\n{url}'**
+  String whatsAppInvoiceMessage(
+      String name, String number, String amount, String url);
+
+  /// No description provided for @recordPaymentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {number}'**
+  String recordPaymentSubtitle(String number);
 }
 
 class _AppLocalizationsDelegate

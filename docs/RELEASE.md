@@ -116,7 +116,78 @@ system picker, so no `CAMERA` permission is needed.
 Usage descriptions present: camera (receipt photos), photo library (logo /
 receipt), microphone + speech recognition (talk to Raqimo AI).
 
-## 4. Before every release
+## 4. Fastlane + Firebase App Distribution (G2)
+
+Fastlane files live under `android/fastlane/` and `ios/fastlane/`. A shared
+`Gemfile` and `fastlane/Pluginfile` at the repo root declare the dependencies.
+
+### One-time setup
+
+```bash
+# Install Fastlane (skip if already installed)
+brew install fastlane
+
+# Install the Firebase App Distribution plugin (run from repo root)
+fastlane add_plugin firebase_app_distribution
+
+# Get a Firebase CI token (used in CI secrets, not committed)
+firebase login:ci
+```
+
+Firebase App Distribution is in Firebase project **`hasebha-b398b`**.
+Obtain the Android and iOS App IDs from Firebase console →
+Project settings → General → Your apps → App ID.
+
+### Required secrets (CI environment variables — never committed)
+
+| Variable | Description |
+|----------|-------------|
+| `FIREBASE_TOKEN` | Output of `firebase login:ci` (or use service-account approach) |
+| `GOOGLE_APPLICATION_CREDENTIALS` | Path to Firebase service-account JSON (preferred for CI) |
+| `FIREBASE_ANDROID_APP_ID` | Android App ID, format `1:XXXXXXXXX:android:XXXXXXXX` |
+| `FIREBASE_IOS_APP_ID` | iOS App ID, format `1:XXXXXXXXX:ios:XXXXXXXX` |
+| `FIREBASE_TESTER_GROUPS` | Comma-separated tester group aliases, e.g. `qa-team` |
+| `DART_DEFINES_FILE` | Path to dart_defines.json (defaults to repo root) |
+
+For iOS distribution: `MATCH_GIT_URL` + `MATCH_PASSWORD` are also needed once
+code-signing profiles are set up with `fastlane match`.
+
+### Running the lanes
+
+```bash
+# Android: prod AAB → Firebase App Distribution tester group
+cd android
+fastlane beta
+
+# Android: dev debug APK → Firebase App Distribution (fast iteration)
+cd android
+fastlane beta_dev
+
+# iOS: prod IPA → Firebase App Distribution (requires signing setup first)
+cd ios
+fastlane beta
+
+# iOS: TestFlight upload (stub — uncomment in ios/fastlane/Fastfile when ready)
+cd ios
+fastlane upload_tf
+```
+
+### iOS signing — owner action required
+
+Full iOS distribution requires the Apple Developer account:
+1. Log in at [developer.apple.com](https://developer.apple.com).
+2. Create App IDs for `com.raqimo.app` and `com.raqimo.app.dev`.
+3. Set up `fastlane match` with a private git repo for certificates (recommended),
+   or configure manual profiles in Xcode → Signing & Capabilities.
+4. Add `MATCH_GIT_URL` and `MATCH_PASSWORD` to CI secrets.
+5. Uncomment the `sync_code_signing` line in `ios/fastlane/Fastfile`.
+
+Until signing is configured, the iOS `beta` lane will fail at the `build_app`
+step. The lane skeleton is in place; signing is the only missing piece.
+
+---
+
+## 5. Before every release
 
 - `flutter analyze` → no issues
 - `flutter test` → all green

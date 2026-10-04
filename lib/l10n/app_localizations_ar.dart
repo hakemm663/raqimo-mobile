@@ -329,6 +329,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noDueDate => 'بدون تاريخ استحقاق';
 
   @override
+  String get notes => 'ملاحظات';
+
+  @override
   String get notesOptional => 'ملاحظات (اختياري)';
 
   @override
@@ -786,4 +789,19 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notificationsEmptyBody =>
       'شارك رابط فاتورة وسنخبرك هنا عندما يفتحها عميلك.';
+
+  @override
+  String get invoiceDraftBannerText =>
+      'هذه مسودة. لا تُحسب كمبلغ مستحق ولا رابط لها حتى تصدرها.';
+
+  @override
+  String whatsAppInvoiceMessage(
+      String name, String number, String amount, String url) {
+    return 'مرحبًا $name، هذه فاتورتك رقم $number بقيمة $amount:\n$url';
+  }
+
+  @override
+  String recordPaymentSubtitle(String number) {
+    return 'الفاتورة $number';
+  }
 }
