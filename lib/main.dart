@@ -8,6 +8,7 @@ import 'app.dart';
 import 'core/auth/secure_session_storage.dart';
 import 'core/config/supabase_config.dart';
 import 'core/di/injection.dart';
+import 'core/push/push_service.dart';
 import 'core/settings/local_settings_store.dart';
 
 Future<void> main() async {
@@ -61,6 +62,12 @@ Future<void> main() async {
       Supabase.instance.client.auth.currentSession != null) {
     await Supabase.instance.client.auth.signOut();
   }
+
+  // Initialise OS push plumbing: Android channel, iOS foreground options,
+  // background-message handler, foreground display, and tap → deep-link
+  // routing. No-ops if Firebase is not configured, so the app is safe in CI
+  // and on devices without google-services.json / GoogleService-Info.plist.
+  await getIt<PushService>().init();
 
   runApp(const RaqimoApp());
 }

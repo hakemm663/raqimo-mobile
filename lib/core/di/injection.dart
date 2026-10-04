@@ -110,6 +110,8 @@ import '../../features/business_profile/domain/usecases/upload_business_logo.dar
 import '../../features/business_profile/presentation/cubit/business_profile_cubit.dart';
 import '../api/backend_api_client.dart';
 import '../business/business_context.dart';
+import '../push/push_service.dart';
+import '../router/app_router.dart';
 import '../business/data/datasources/business_remote_data_source.dart';
 import '../business/data/repositories/business_repository_impl.dart';
 import '../business/domain/repositories/business_repository.dart';
@@ -378,6 +380,13 @@ void configureDependencies(SharedPreferences prefs) {
   // business-profile use cases and the auth delete-account use case.
   getIt.registerFactory<AccountCubit>(
     () => AccountCubit(getIt(), getIt(), getIt()),
+  );
+
+  // Push service — orchestrates Android channel, iOS foreground options,
+  // foreground notification display, and deep-link tap routing.
+  // Registered as a lazy singleton so main.dart can call init() after DI.
+  getIt.registerLazySingleton<PushService>(
+    () => PushService(navigatorKey: rootNavigatorKey),
   );
 
   // AI Accountant feature

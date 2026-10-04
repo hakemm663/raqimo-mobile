@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/invoices/presentation/pages/invoice_detail_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 
 import '../widgets/app_shell.dart';
@@ -113,6 +114,15 @@ GoRouter buildAppRouter(
         path: '/notifications',
         parentNavigatorKey: rootNavigatorKey,
         builder: (_, __) => const NotificationsPage(),
+      ),
+      // Deep-link target for push-notification taps that carry an invoice_id.
+      // Allows PushService to navigate here directly from a cold-start or
+      // background-tap without going through the notifications inbox list.
+      GoRoute(
+        path: '/invoice/:id',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (_, GoRouterState state) =>
+            InvoiceDetailPage(invoiceId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/profile',
