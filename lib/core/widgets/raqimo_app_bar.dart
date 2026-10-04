@@ -2,16 +2,36 @@ import 'package:flutter/material.dart';
 
 import 'brand_bar_actions.dart';
 
-/// Standard app bar: contextual back button (only when there's somewhere
-/// to go back to), the app-icon chip + title, and the brand action cluster
-/// (theme · notifications · EN/AR) grouped in a nav-bar-style pill.
+/// Standard app bar for push routes (detail / form screens).
+///
+/// - Back button appears automatically when there's somewhere to pop.
+/// - [actions] are screen-specific (max 2 to avoid truncation) placed in an
+///   overflow `PopupMenuButton` when warranted — or pass them directly.
+/// - [showBrandActions] defaults to **false** (correct for every detail screen).
+///   Set to `true` only for the two primary tabs that own the brand cluster
+///   (Home, More) if they ever adopt this widget instead of [RaqimoHeader].
+///   Primary tab headers should use [RaqimoHeader] with its `showToggles` param.
+///
+/// The [BrandBarActions] cluster (theme · bell · EN/AR) is intentionally
+/// absent from detail screens: three extra 42 px chips truncate long titles
+/// like "INV-2025-0042" at any text scale.
 class RaqimoAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const RaqimoAppBar({this.title, this.actions = const <Widget>[], super.key});
+  const RaqimoAppBar({
+    this.title,
+    this.actions = const <Widget>[],
+    this.showBrandActions = false,
+    super.key,
+  });
 
   final String? title;
 
-  /// Extra actions specific to a screen, placed before the action cluster.
+  /// Screen-specific actions placed in the trailing slot.
+  /// Keep to ≤2 to avoid crowding; use a [PopupMenuButton] for overflow.
   final List<Widget> actions;
+
+  /// Set `true` only on tabs that own the global brand cluster.
+  /// Default [false] so all detail screens stay clean.
+  final bool showBrandActions;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -48,8 +68,10 @@ class RaqimoAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
       actions: <Widget>[
         ...actions,
-        const BrandBarActions(),
-        const SizedBox(width: 12),
+        if (showBrandActions) ...<Widget>[
+          const BrandBarActions(),
+          const SizedBox(width: 12),
+        ],
       ],
     );
   }
