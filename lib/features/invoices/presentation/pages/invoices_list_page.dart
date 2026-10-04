@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../core/l10n/tr.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/gradient_fab.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 import '../../../../core/widgets/brand_bar_actions.dart';
 import '../../../../core/widgets/raqimo_header.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
 import '../../domain/entities/invoice_list_item.dart';
 import '../../domain/entities/invoice_status.dart';
@@ -32,18 +32,26 @@ class InvoicesListPage extends StatelessWidget {
 
 /// Client-side status filters (snappy; the full list is already loaded).
 enum _Filter {
-  all('All', 'الكل', null),
-  overdue('Overdue', 'متأخرة', InvoiceStatus.overdue),
-  sent('Sent', 'مُصدرة', InvoiceStatus.sent),
-  partial('Partly paid', 'مدفوعة جزئيًا', InvoiceStatus.partial),
-  paid('Paid', 'مدفوعة', InvoiceStatus.paid),
-  draft('Draft', 'مسودة', InvoiceStatus.draft),
-  voided('Void', 'ملغاة', InvoiceStatus.voided);
+  all(null),
+  overdue(InvoiceStatus.overdue),
+  sent(InvoiceStatus.sent),
+  partial(InvoiceStatus.partial),
+  paid(InvoiceStatus.paid),
+  draft(InvoiceStatus.draft),
+  voided(InvoiceStatus.voided);
 
-  const _Filter(this.label, this.labelAr, this.status);
-  final String label;
-  final String labelAr;
+  const _Filter(this.status);
   final InvoiceStatus? status;
+
+  String label(AppLocalizations l) => switch (this) {
+        _Filter.all => l.filterAll,
+        _Filter.overdue => l.filterOverdue,
+        _Filter.sent => l.filterSent,
+        _Filter.partial => l.filterPartlyPaid,
+        _Filter.paid => l.filterPaid,
+        _Filter.draft => l.filterDraft,
+        _Filter.voided => l.filterVoided,
+      };
 }
 
 class _InvoicesListView extends StatefulWidget {
@@ -96,10 +104,10 @@ class _InvoicesListViewState extends State<_InvoicesListView> {
         child: Column(
           children: <Widget>[
             RaqimoHeader(
-              title: context.tr('Invoices', 'الفواتير'),
+              title: AppLocalizations.of(context)!.invoicesTitle,
               actions: <Widget>[
                 AppBarActionChip(
-                  tooltip: context.tr('Customers', 'العملاء'),
+                  tooltip: AppLocalizations.of(context)!.tooltipCustomers,
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
                         builder: (_) => const CustomersListPage()),
@@ -115,12 +123,12 @@ class _InvoicesListViewState extends State<_InvoicesListView> {
               child: TextField(
                 controller: _searchCtrl,
                 decoration: InputDecoration(
-                  hintText: context.tr('Search invoices…', 'ابحث عن فاتورة…'),
+                  hintText: AppLocalizations.of(context)!.searchInvoices,
                   prefixIcon: const Icon(Icons.search_rounded, size: 20),
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
                           icon: const Icon(Icons.clear_rounded, size: 18),
-                          tooltip: context.tr('Clear', 'مسح'),
+                          tooltip: AppLocalizations.of(context)!.clearSearch,
                           onPressed: () => _searchCtrl.clear(),
                         )
                       : null,
@@ -239,15 +247,16 @@ class _LoadedList extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(top: 60),
                 child: Center(
-                  child: Text(
-                    searchQuery.isNotEmpty
-                        ? context.tr(
-                            'No results for "$searchQuery"',
-                            'لا نتائج لـ "$searchQuery"')
-                        : context.tr(
-                            'No ${filter.label.toLowerCase()} invoices',
-                            'لا توجد فواتير (${filter.labelAr})'),
-                    style: Theme.of(context).textTheme.bodyMedium,
+                  child: Builder(
+                    builder: (BuildContext context) {
+                      final AppLocalizations l = AppLocalizations.of(context)!;
+                      return Text(
+                        searchQuery.isNotEmpty
+                            ? l.noResultsForQuery(searchQuery)
+                            : l.noFilteredInvoices(filter.label(l).toLowerCase()),
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      );
+                    },
                   ),
                 ),
               ),
@@ -299,7 +308,7 @@ class _OutstandingBanner extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text('Total outstanding',
+              Text(AppLocalizations.of(context)!.totalOutstanding,
                   style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 4),
               AnimatedCountText.money(
@@ -321,7 +330,8 @@ class _OutstandingBanner extends StatelessWidget {
                       .textTheme
                       .headlineMedium
                       ?.copyWith(fontWeight: FontWeight.w800)),
-              Text('invoices', style: Theme.of(context).textTheme.bodySmall),
+              Text(AppLocalizations.of(context)!.invoiceCount(count),
+                  style: Theme.of(context).textTheme.bodySmall),
             ],
           ),
         ],
@@ -359,7 +369,7 @@ class _FilterBar extends StatelessWidget {
               padding: const EdgeInsetsDirectional.only(end: 8),
               child: ChoiceChip(
                 label: Text(
-                  '${context.tr(f.label, f.labelAr)} '
+                  '${f.label(AppLocalizations.of(context)!)} '
                   '${f == _Filter.all
                       // "All" count = active (non-voided) invoices only.
                       ? active.length
@@ -390,11 +400,12 @@ class _EmptyView extends StatelessWidget {
           children: <Widget>[
             const Icon(Icons.receipt_long_outlined, size: 48),
             const SizedBox(height: 12),
-            const Text('No invoices yet', textAlign: TextAlign.center),
+            Text(AppLocalizations.of(context)!.noInvoicesYet,
+                textAlign: TextAlign.center),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: onCreate,
-              child: const Text('Create your first invoice'),
+              child: Text(AppLocalizations.of(context)!.createFirstInvoice),
             ),
           ],
         ),
@@ -417,7 +428,7 @@ class _ErrorView extends StatelessWidget {
           const SizedBox(height: 12),
           ElevatedButton(
             onPressed: () => context.read<InvoicesCubit>().load(),
-            child: const Text('Retry'),
+            child: Text(AppLocalizations.of(context)!.retry),
           ),
         ],
       ),

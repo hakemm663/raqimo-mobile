@@ -3,8 +3,8 @@ import '../../../../core/business/business_context.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
-import '../../../../core/l10n/tr.dart';
 import '../../../../core/widgets/gradient_fab.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 import '../../domain/entities/customer.dart';
@@ -63,7 +63,9 @@ class _CustomersListView extends StatelessWidget {
       // brand cluster (theme·bell·AR) must not appear; a back button + title is
       // all that belongs here (CLAUDE.md §P1-2).
       appBar: RaqimoAppBar(
-        title: _isPicker ? 'Select customer' : 'Customers',
+        title: _isPicker
+            ? AppLocalizations.of(context)!.selectCustomerTitle
+            : AppLocalizations.of(context)!.customersTitle,
       ),
       body: BlocBuilder<CustomersCubit, CustomersState>(
         builder: (BuildContext context, CustomersState state) {
@@ -82,13 +84,12 @@ class _CustomersListView extends StatelessWidget {
                     children: <Widget>[
                       const Icon(Icons.people_outline, size: 48),
                       const SizedBox(height: 12),
-                      Text(context.tr('No customers yet', 'لا يوجد عملاء بعد'),
+                      Text(AppLocalizations.of(context)!.noCustomersYet,
                           textAlign: TextAlign.center),
                       const SizedBox(height: 16),
                       ElevatedButton(
                         onPressed: () => _addCustomer(context),
-                        child: Text(context.tr(
-                            'Add your first customer', 'أضف أول عميل')),
+                        child: Text(AppLocalizations.of(context)!.addFirstCustomer),
                       ),
                     ],
                   ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../core/l10n/tr.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/pressable_card.dart';
 import '../../domain/entities/customer.dart';
@@ -18,6 +18,8 @@ class CustomerTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final bool ar = Localizations.localeOf(context).languageCode == 'ar';
     final String initial =
         customer.name.isEmpty ? '?' : customer.name[0].toUpperCase();
     final String? contact = <String>[
@@ -54,7 +56,7 @@ class CustomerTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text(context.isArabic && (customer.nameAr?.isNotEmpty ?? false) ? customer.nameAr! : customer.name,
+                      Text(ar && (customer.nameAr?.isNotEmpty ?? false) ? customer.nameAr! : customer.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context)
@@ -78,8 +80,8 @@ class CustomerTile extends StatelessWidget {
                             fontWeight: FontWeight.w700, color: AppColors.negative)),
                     Text(
                       customer.overdueInvoices > 0
-                          ? context.tr('${customer.overdueInvoices} overdue', '${customer.overdueInvoices} متأخرة')
-                          : context.tr('Owes you', 'مستحق'),
+                          ? l.overdueCount(customer.overdueInvoices)
+                          : l.owesYou,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: customer.overdueInvoices > 0 ? Colors.orange : null),
                     ),
