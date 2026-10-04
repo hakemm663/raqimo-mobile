@@ -54,6 +54,29 @@ class _InvoicesListView extends StatefulWidget {
 class _InvoicesListViewState extends State<_InvoicesListView> {
   _Filter _filter = _Filter.all;
 
+  /// Search field controller — created in State, never in build().
+  final TextEditingController _searchCtrl = TextEditingController();
+  String _searchQuery = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _searchCtrl.addListener(_onSearch);
+  }
+
+  void _onSearch() {
+    final String q = _searchCtrl.text.trim().toLowerCase();
+    if (q != _searchQuery) setState(() => _searchQuery = q);
+  }
+
+  @override
+  void dispose() {
+    _searchCtrl
+      ..removeListener(_onSearch)
+      ..dispose();
+    super.dispose();
+  }
+
   Future<void> _createInvoice(BuildContext context) async {
     final bool? created = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(builder: (_) => const CreateInvoicePage()),
@@ -71,10 +94,10 @@ class _InvoicesListViewState extends State<_InvoicesListView> {
         child: Column(
           children: <Widget>[
             RaqimoHeader(
-              title: 'Invoices',
+              title: context.tr('Invoices', 'الفواتير'),
               actions: <Widget>[
                 IconButton(
-                  tooltip: 'Customers',
+                  tooltip: context.tr('Customers', 'العملاء'),
                   icon: const Icon(Icons.people_outline),
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
@@ -82,6 +105,31 @@ class _InvoicesListViewState extends State<_InvoicesListView> {
                   ),
                 ),
               ],
+            ),
+            // Search bar — sits between header and list so it doesn't scroll.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              child: TextField(
+                controller: _searchCtrl,
+                decoration: InputDecoration(
+                  hintText: context.tr('Search invoices…', 'ابحث عن فاتورة…'),
+                  prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                  suffixIcon: _searchQuery.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear_rounded, size: 18),
+                          tooltip: context.tr('Clear', 'مسح'),
+                          onPressed: () => _searchCtrl.clear(),
+                        )
+                      : null,
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                  filled: true,
+                ),
+              ),
             ),
             Expanded(
               child: BlocBuilder<InvoicesCubit, InvoicesState>(
@@ -98,6 +146,7 @@ class _InvoicesListViewState extends State<_InvoicesListView> {
                         invoices: invoices,
                         filter: _filter,
                         onFilter: (f) => setState(() => _filter = f),
+                        searchQuery: _searchQuery,
                       ),
                   };
                 },
@@ -129,21 +178,42 @@ class _LoadedList extends StatelessWidget {
     required this.invoices,
     required this.filter,
     required this.onFilter,
+    required this.searchQuery,
   });
 
   final List<InvoiceListItem> invoices;
   final _Filter filter;
   final ValueChanged<_Filter> onFilter;
+  final String searchQuery;
+
+  /// Non-voided invoices — used for the banner count and outstanding total
+  /// so voided invoices do not inflate these figures.
+  List<InvoiceListItem> _activeInvoices() => invoices
+      .where((InvoiceListItem i) => i.status != InvoiceStatus.voided)
+      .toList();
 
   @override
   Widget build(BuildContext context) {
+    final List<InvoiceListItem> active = _activeInvoices();
+
+    // Outstanding total and header count exclude voided invoices (§1.9).
     final double outstanding =
-        invoices.fold<double>(0, (double s, InvoiceListItem i) => s + i.outstanding);
+        active.fold<double>(0, (double s, InvoiceListItem i) => s + i.outstanding);
     final String currency =
         invoices.isNotEmpty ? invoices.first.currencyCode : 'EGP';
-    final List<InvoiceListItem> filtered = filter.status == null
+
+    // Filter by status first, then apply search query.
+    final List<InvoiceListItem> byStatus = filter.status == null
         ? invoices
         : invoices.where((InvoiceListItem i) => i.status == filter.status).toList();
+
+    final List<InvoiceListItem> filtered = searchQuery.isEmpty
+        ? byStatus
+        : byStatus.where((InvoiceListItem i) {
+            final String q = searchQuery;
+            return i.invoiceNumber.toLowerCase().contains(q) ||
+                (i.customerName?.toLowerCase().contains(q) ?? false);
+          }).toList();
 
     return RefreshIndicator(
       onRefresh: () => context.read<InvoicesCubit>().load(),
@@ -152,23 +222,36 @@ class _LoadedList extends StatelessWidget {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+              // count = active (non-voided) invoices; outstanding excludes void.
               child: _OutstandingBanner(
                   outstanding: outstanding,
                   currency: currency,
-                  count: invoices.length),
+                  count: active.length),
             ),
           ),
           SliverToBoxAdapter(
+            // Pass the full list so the 'Void' chip still shows its count.
             child: _FilterBar(
-                invoices: invoices, selected: filter, onSelect: onFilter),
+                invoices: invoices,
+                active: active,
+                selected: filter,
+                onSelect: onFilter),
           ),
           if (filtered.isEmpty)
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.only(top: 60),
                 child: Center(
-                  child: Text(context.tr('No ${filter.label.toLowerCase()} invoices', 'لا توجد فواتير (${filter.labelAr})'),
-                      style: Theme.of(context).textTheme.bodyMedium),
+                  child: Text(
+                    searchQuery.isNotEmpty
+                        ? context.tr(
+                            'No results for "$searchQuery"',
+                            'لا نتائج لـ "$searchQuery"')
+                        : context.tr(
+                            'No ${filter.label.toLowerCase()} invoices',
+                            'لا توجد فواتير (${filter.labelAr})'),
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
                 ),
               ),
             )
@@ -248,9 +331,18 @@ class _OutstandingBanner extends StatelessWidget {
 }
 
 class _FilterBar extends StatelessWidget {
-  const _FilterBar(
-      {required this.invoices, required this.selected, required this.onSelect});
+  const _FilterBar({
+    required this.invoices,
+    required this.active,
+    required this.selected,
+    required this.onSelect,
+  });
+
+  /// Full list (including void) — needed for the Void filter chip count.
   final List<InvoiceListItem> invoices;
+
+  /// Non-voided invoices — used for the "All" count so void doesn't inflate it.
+  final List<InvoiceListItem> active;
   final _Filter selected;
   final ValueChanged<_Filter> onSelect;
 
@@ -267,7 +359,13 @@ class _FilterBar extends StatelessWidget {
               padding: const EdgeInsetsDirectional.only(end: 8),
               child: ChoiceChip(
                 label: Text(
-                    '${context.tr(f.label, f.labelAr)} ${f == _Filter.all ? invoices.length : invoices.where((InvoiceListItem i) => i.status == f.status).length}'),
+                  '${context.tr(f.label, f.labelAr)} '
+                  '${f == _Filter.all
+                      // "All" count = active (non-voided) invoices only.
+                      ? active.length
+                      // Voided and other status chips count from full list.
+                      : invoices.where((InvoiceListItem i) => i.status == f.status).length}',
+                ),
                 selected: selected == f,
                 onSelected: (_) => onSelect(f),
               ),
