@@ -11,6 +11,8 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_button.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
+import '../../../products/domain/entities/product.dart';
+import '../../../products/presentation/pages/products_page.dart';
 import '../../domain/entities/invoice_line_item.dart';
 import '../cubit/create_invoice_cubit.dart';
 import '../cubit/create_invoice_state.dart';
@@ -369,6 +371,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
 
   double _lineTotal = 0;
   bool _submitted = false;
+  Product? _pickedProduct;
 
   @override
   void initState() {
@@ -384,6 +387,24 @@ class _AddItemSheetState extends State<_AddItemSheet> {
     if (total != _lineTotal) setState(() => _lineTotal = total);
   }
 
+  Future<void> _openProductPicker() async {
+    final Product? product = await showModalBottomSheet<Product>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => const ProductPickerSheet(),
+    );
+    if (product != null) {
+      setState(() => _pickedProduct = product);
+      _description.text = product.name;
+      _unitPrice.text = product.unitPrice.toStringAsFixed(2);
+      _recalc();
+    }
+  }
+
   void _submit() {
     setState(() => _submitted = true);
     if (_formKey.currentState!.validate()) {
@@ -392,6 +413,8 @@ class _AddItemSheetState extends State<_AddItemSheet> {
           description: _description.text.trim(),
           quantity: double.parse(_quantity.text),
           unitPrice: double.parse(_unitPrice.text),
+          productId: _pickedProduct?.id,
+          costPrice: _pickedProduct?.costPrice,
         ),
       );
     }
@@ -449,7 +472,26 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                     ),
                   ),
                   Text(l.addItem, style: theme.textTheme.titleLarge),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 12),
+                  // ── Pick a saved product (fills description + price) ───
+                  OutlinedButton.icon(
+                    onPressed: _openProductPicker,
+                    icon: const Icon(Icons.inventory_2_outlined, size: 18),
+                    label: Text(l.pickSavedProduct),
+                    style: OutlinedButton.styleFrom(
+                      alignment: AlignmentDirectional.centerStart,
+                    ),
+                  ),
+                  if (_pickedProduct != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        _pickedProduct!.name,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.primary),
+                      ),
+                    ),
+                  const SizedBox(height: 12),
                   Autocomplete<String>(
                     optionsBuilder: (TextEditingValue value) {
                       if (value.text.isEmpty) {

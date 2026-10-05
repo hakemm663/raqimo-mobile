@@ -449,5 +449,50 @@
   "homeCashForecast": "🚀 Money on its way",
   "homeMonthlyPosition": "📊 How this month's going",
   "homeSmartTips": "💡 Smart tips",
-  "homeSmartTipsEmpty": "Nothing to flag right now — you're on track."
+  "homeSmartTipsEmpty": "Nothing to flag right now — you're on track.",
+
+  "productsTitle": "Products & Services",
+  "productsSubtitle": "Reusable invoice line items",
+  "productsTracked": "Products tracked",
+  "unitsSold": "Units sold",
+  "totalRevenueStat": "Total revenue",
+  "topByRevenue": "Top by revenue",
+  "highestMargin": "Highest margin",
+  "notSellingLately": "Not selling lately",
+  "addCostPrompt": "Add a cost price to see real profit margin",
+  "addCostBody": "{count, plural, one{1 product has} other{{count} products have}} sales but no cost set.",
+  "@addCostBody": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "productName": "Product name",
+  "productNameAr": "Name in Arabic (optional)",
+  "costPriceOptional": "Cost price (optional)",
+  "costPriceHint": "Your buying price — not shown to customers",
+  "unitLabel": "Unit",
+  "addProduct": "Add product",
+  "editProduct": "Edit product",
+  "saveProduct": "Save",
+  "noProductsYet": "No products yet",
+  "addFirstProduct": "Add your first product or service",
+  "deleteProductTitle": "Delete this product?",
+  "deleteProductBody": "If it's been used in invoices it will be archived, not deleted.",
+  "marginLabel": "{pct}% margin",
+  "@marginLabel": {
+    "placeholders": {
+      "pct": {"type": "String"}
+    }
+  },
+  "soldCount": "{count, plural, one{sold once} other{sold {count}×}}",
+  "@soldCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "neverSold": "never sold",
+  "pickSavedProduct": "Pick a saved product",
+  "searchProducts": "Search products…",
+  "productPrivateCost": "Private — not shown to customers",
+  "noActiveProducts": "No products match your search."
 }

@@ -1880,6 +1880,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing to flag right now — you\'re on track.'**
   String get homeSmartTipsEmpty;
+
+  /// No description provided for @productsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Products & Services'**
+  String get productsTitle;
+
+  /// No description provided for @productsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reusable invoice line items'**
+  String get productsSubtitle;
+
+  /// No description provided for @productsTracked.
+  ///
+  /// In en, this message translates to:
+  /// **'Products tracked'**
+  String get productsTracked;
+
+  /// No description provided for @unitsSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Units sold'**
+  String get unitsSold;
+
+  /// No description provided for @totalRevenueStat.
+  ///
+  /// In en, this message translates to:
+  /// **'Total revenue'**
+  String get totalRevenueStat;
+
+  /// No description provided for @topByRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Top by revenue'**
+  String get topByRevenue;
+
+  /// No description provided for @highestMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest margin'**
+  String get highestMargin;
+
+  /// No description provided for @notSellingLately.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selling lately'**
+  String get notSellingLately;
+
+  /// No description provided for @addCostPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a cost price to see real profit margin'**
+  String get addCostPrompt;
+
+  /// No description provided for @addCostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 product has} other{{count} products have}} sales but no cost set.'**
+  String addCostBody(int count);
+
+  /// No description provided for @productName.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name'**
+  String get productName;
+
+  /// No description provided for @productNameAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Name in Arabic (optional)'**
+  String get productNameAr;
+
+  /// No description provided for @costPriceOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost price (optional)'**
+  String get costPriceOptional;
+
+  /// No description provided for @costPriceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your buying price — not shown to customers'**
+  String get costPriceHint;
+
+  /// No description provided for @unitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get unitLabel;
+
+  /// No description provided for @addProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add product'**
+  String get addProduct;
+
+  /// No description provided for @editProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit product'**
+  String get editProduct;
+
+  /// No description provided for @saveProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveProduct;
+
+  /// No description provided for @noProductsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No products yet'**
+  String get noProductsYet;
+
+  /// No description provided for @addFirstProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first product or service'**
+  String get addFirstProduct;
+
+  /// No description provided for @deleteProductTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this product?'**
+  String get deleteProductTitle;
+
+  /// No description provided for @deleteProductBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If it\'s been used in invoices it will be archived, not deleted.'**
+  String get deleteProductBody;
+
+  /// No description provided for @marginLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% margin'**
+  String marginLabel(String pct);
+
+  /// No description provided for @soldCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{sold once} other{sold {count}×}}'**
+  String soldCount(int count);
+
+  /// No description provided for @neverSold.
+  ///
+  /// In en, this message translates to:
+  /// **'never sold'**
+  String get neverSold;
+
+  /// No description provided for @pickSavedProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a saved product'**
+  String get pickSavedProduct;
+
+  /// No description provided for @searchProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products…'**
+  String get searchProducts;
+
+  /// No description provided for @productPrivateCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Private — not shown to customers'**
+  String get productPrivateCost;
+
+  /// No description provided for @noActiveProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'No products match your search.'**
+  String get noActiveProducts;
 }
 
 class _AppLocalizationsDelegate

@@ -389,5 +389,50 @@
   "homeCashForecast": "🚀 فلوس جاية ليك",
   "homeMonthlyPosition": "📊 الشهر ماشي إزاي",
   "homeSmartTips": "💡 نصائح ذكية",
-  "homeSmartTipsEmpty": "مفيش حاجة تقلق دلوقتي. إنت ماشي صح."
+  "homeSmartTipsEmpty": "مفيش حاجة تقلق دلوقتي. إنت ماشي صح.",
+
+  "productsTitle": "المنتجات والخدمات",
+  "productsSubtitle": "بنود جاهزة للفواتير",
+  "productsTracked": "المنتجات المسجّلة",
+  "unitsSold": "الوحدات المباعة",
+  "totalRevenueStat": "إجمالي الإيراد",
+  "topByRevenue": "الأعلى إيرادًا",
+  "highestMargin": "أعلى هامش ربح",
+  "notSellingLately": "لم تُباع مؤخرًا",
+  "addCostPrompt": "أضف سعر التكلفة لمعرفة هامش الربح الحقيقي",
+  "addCostBody": "{count, plural, one{منتج واحد يحتاج سعر التكلفة} two{منتجان يحتاجان سعر التكلفة} few{{count} منتجات تحتاج سعر التكلفة} many{{count} منتج يحتاج سعر التكلفة} other{{count} منتج يحتاج سعر التكلفة}}",
+  "@addCostBody": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "productName": "اسم المنتج",
+  "productNameAr": "الاسم بالعربية (اختياري)",
+  "costPriceOptional": "سعر التكلفة (اختياري)",
+  "costPriceHint": "سعر الشراء — لا يظهر للعملاء",
+  "unitLabel": "الوحدة",
+  "addProduct": "إضافة منتج",
+  "editProduct": "تعديل المنتج",
+  "saveProduct": "حفظ",
+  "noProductsYet": "لا منتجات بعد",
+  "addFirstProduct": "أضف أول منتج أو خدمة",
+  "deleteProductTitle": "حذف هذا المنتج؟",
+  "deleteProductBody": "إذا استُخدم في فواتير سيُؤرشَف بدلًا من الحذف.",
+  "marginLabel": "هامش {pct}%",
+  "@marginLabel": {
+    "placeholders": {
+      "pct": {"type": "String"}
+    }
+  },
+  "soldCount": "{count, plural, one{بِيع مرة} two{بِيع مرتين} few{بِيع {count} مرات} many{بِيع {count} مرة} other{بِيع {count} مرة}}",
+  "@soldCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "neverSold": "لم يُبَع بعد",
+  "pickSavedProduct": "اختر منتجًا محفوظًا",
+  "searchProducts": "ابحث عن منتج…",
+  "productPrivateCost": "خاص — لا يظهر للعملاء",
+  "noActiveProducts": "لا منتجات تطابق بحثك."
 }

@@ -7,6 +7,7 @@ import '../../../billing/presentation/pages/subscription_page.dart';
 import '../../../business_profile/presentation/pages/business_profile_page.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
 import '../../../expenses/presentation/pages/expenses_page.dart';
+import '../../../products/presentation/pages/products_page.dart';
 
 /// The "More" hub — a launcher for the destinations that don't warrant a
 /// permanent bottom-nav slot: Expenses, Customers, Products, Team, Billing,
@@ -52,12 +53,12 @@ class MorePage extends StatelessWidget {
                   subtitle: 'Directory & statements',
                   onTap: () => _push(context, const CustomersListPage()),
                 ),
-                const _MoreTile(
+                _MoreTile(
                   icon: Icons.inventory_2_outlined,
                   color: AppColors.brand,
                   label: 'Products & services',
                   subtitle: 'Reusable invoice line items',
-                  soon: true,
+                  onTap: () => _push(context, const ProductsPage()),
                 ),
               ],
             ),

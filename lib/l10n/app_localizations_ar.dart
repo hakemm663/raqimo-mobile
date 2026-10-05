@@ -997,4 +997,116 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeSmartTipsEmpty => 'مفيش حاجة تقلق دلوقتي. إنت ماشي صح.';
+
+  @override
+  String get productsTitle => 'المنتجات والخدمات';
+
+  @override
+  String get productsSubtitle => 'بنود جاهزة للفواتير';
+
+  @override
+  String get productsTracked => 'المنتجات المسجّلة';
+
+  @override
+  String get unitsSold => 'الوحدات المباعة';
+
+  @override
+  String get totalRevenueStat => 'إجمالي الإيراد';
+
+  @override
+  String get topByRevenue => 'الأعلى إيرادًا';
+
+  @override
+  String get highestMargin => 'أعلى هامش ربح';
+
+  @override
+  String get notSellingLately => 'لم تُباع مؤخرًا';
+
+  @override
+  String get addCostPrompt => 'أضف سعر التكلفة لمعرفة هامش الربح الحقيقي';
+
+  @override
+  String addCostBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منتج يحتاج سعر التكلفة',
+      many: '$count منتج يحتاج سعر التكلفة',
+      few: '$count منتجات تحتاج سعر التكلفة',
+      two: 'منتجان يحتاجان سعر التكلفة',
+      one: 'منتج واحد يحتاج سعر التكلفة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get productName => 'اسم المنتج';
+
+  @override
+  String get productNameAr => 'الاسم بالعربية (اختياري)';
+
+  @override
+  String get costPriceOptional => 'سعر التكلفة (اختياري)';
+
+  @override
+  String get costPriceHint => 'سعر الشراء — لا يظهر للعملاء';
+
+  @override
+  String get unitLabel => 'الوحدة';
+
+  @override
+  String get addProduct => 'إضافة منتج';
+
+  @override
+  String get editProduct => 'تعديل المنتج';
+
+  @override
+  String get saveProduct => 'حفظ';
+
+  @override
+  String get noProductsYet => 'لا منتجات بعد';
+
+  @override
+  String get addFirstProduct => 'أضف أول منتج أو خدمة';
+
+  @override
+  String get deleteProductTitle => 'حذف هذا المنتج؟';
+
+  @override
+  String get deleteProductBody =>
+      'إذا استُخدم في فواتير سيُؤرشَف بدلًا من الحذف.';
+
+  @override
+  String marginLabel(String pct) {
+    return 'هامش $pct%';
+  }
+
+  @override
+  String soldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بِيع $count مرة',
+      many: 'بِيع $count مرة',
+      few: 'بِيع $count مرات',
+      two: 'بِيع مرتين',
+      one: 'بِيع مرة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get neverSold => 'لم يُبَع بعد';
+
+  @override
+  String get pickSavedProduct => 'اختر منتجًا محفوظًا';
+
+  @override
+  String get searchProducts => 'ابحث عن منتج…';
+
+  @override
+  String get productPrivateCost => 'خاص — لا يظهر للعملاء';
+
+  @override
+  String get noActiveProducts => 'لا منتجات تطابق بحثك.';
 }

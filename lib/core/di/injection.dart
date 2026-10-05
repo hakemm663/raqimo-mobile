@@ -6,6 +6,7 @@ import '../../features/products/data/datasources/product_remote_data_source.dart
 import '../../features/products/data/repositories/product_repository_impl.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
 import '../../features/products/domain/usecases/product_usecases.dart';
+import '../../features/products/presentation/cubit/products_cubit.dart';
 import '../../features/notifications/domain/usecases/notification_settings_usecases.dart';
 import '../../features/reports/domain/usecases/get_fiscal_settings.dart';
 import '../../features/reports/domain/usecases/update_fiscal_settings.dart';
@@ -409,7 +410,16 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<GetProductInsights>(() => GetProductInsights(getIt()))
     ..registerLazySingleton<CreateProduct>(() => CreateProduct(getIt()))
     ..registerLazySingleton<UpdateProduct>(() => UpdateProduct(getIt()))
-    ..registerLazySingleton<DeleteProduct>(() => DeleteProduct(getIt()));
+    ..registerLazySingleton<DeleteProduct>(() => DeleteProduct(getIt()))
+    ..registerFactory<ProductsCubit>(
+      () => ProductsCubit(
+        getProducts: getIt(),
+        getProductInsights: getIt(),
+        createProduct: getIt(),
+        updateProduct: getIt(),
+        deleteProduct: getIt(),
+      ),
+    );
 
   // Notification settings (prefs-backed — no extra cubit; use cases used by ux directly)
   getIt

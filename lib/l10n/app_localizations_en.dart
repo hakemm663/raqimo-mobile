@@ -993,4 +993,110 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeSmartTipsEmpty =>
       'Nothing to flag right now — you\'re on track.';
+
+  @override
+  String get productsTitle => 'Products & Services';
+
+  @override
+  String get productsSubtitle => 'Reusable invoice line items';
+
+  @override
+  String get productsTracked => 'Products tracked';
+
+  @override
+  String get unitsSold => 'Units sold';
+
+  @override
+  String get totalRevenueStat => 'Total revenue';
+
+  @override
+  String get topByRevenue => 'Top by revenue';
+
+  @override
+  String get highestMargin => 'Highest margin';
+
+  @override
+  String get notSellingLately => 'Not selling lately';
+
+  @override
+  String get addCostPrompt => 'Add a cost price to see real profit margin';
+
+  @override
+  String addCostBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products have',
+      one: '1 product has',
+    );
+    return '$_temp0 sales but no cost set.';
+  }
+
+  @override
+  String get productName => 'Product name';
+
+  @override
+  String get productNameAr => 'Name in Arabic (optional)';
+
+  @override
+  String get costPriceOptional => 'Cost price (optional)';
+
+  @override
+  String get costPriceHint => 'Your buying price — not shown to customers';
+
+  @override
+  String get unitLabel => 'Unit';
+
+  @override
+  String get addProduct => 'Add product';
+
+  @override
+  String get editProduct => 'Edit product';
+
+  @override
+  String get saveProduct => 'Save';
+
+  @override
+  String get noProductsYet => 'No products yet';
+
+  @override
+  String get addFirstProduct => 'Add your first product or service';
+
+  @override
+  String get deleteProductTitle => 'Delete this product?';
+
+  @override
+  String get deleteProductBody =>
+      'If it\'s been used in invoices it will be archived, not deleted.';
+
+  @override
+  String marginLabel(String pct) {
+    return '$pct% margin';
+  }
+
+  @override
+  String soldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sold $count×',
+      one: 'sold once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get neverSold => 'never sold';
+
+  @override
+  String get pickSavedProduct => 'Pick a saved product';
+
+  @override
+  String get searchProducts => 'Search products…';
+
+  @override
+  String get productPrivateCost => 'Private — not shown to customers';
+
+  @override
+  String get noActiveProducts => 'No products match your search.';
 }
