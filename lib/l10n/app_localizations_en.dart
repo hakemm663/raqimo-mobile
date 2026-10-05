@@ -1105,6 +1105,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'The PDF couldn\'t be created. Please try again.';
 
   @override
+  String get reportsInBriefTitle => 'This Period in Brief';
+
+  @override
+  String get reportsTopCustomers => 'Top Customers';
+
+  @override
+  String get reportsExpensesByCategory => 'Expenses by Category';
+
+  @override
+  String get reportsReceivablesAging => 'Receivables Aging';
+
+  @override
+  String get reportsNoCustomerActivity => 'No customer activity yet';
+
+  @override
+  String get reportsNoActivity => 'No activity in this period yet';
+
+  @override
+  String get reportsLoadError => 'Could not load reports.';
+
+  @override
   String get notifSettingsTitle => 'Notification Settings';
 
   @override

@@ -438,6 +438,14 @@
 
   "pdfCouldNotBeCreated": "تعذّر إنشاء ملف PDF. يرجى المحاولة مرة أخرى.",
 
+  "reportsInBriefTitle": "ملخص هذه الفترة",
+  "reportsTopCustomers": "أبرز العملاء",
+  "reportsExpensesByCategory": "المصروفات حسب الفئة",
+  "reportsReceivablesAging": "تقادم المستحقات",
+  "reportsNoCustomerActivity": "لا نشاط للعملاء بعد",
+  "reportsNoActivity": "لا نشاط في هذه الفترة بعد",
+  "reportsLoadError": "تعذّر تحميل التقارير.",
+
   "notifSettingsTitle": "إعدادات الإشعارات",
   "notifSettingsMasterLabel": "إشعارات الدفع",
   "notifSettingsMasterSubtitle": "تلقّ إشعارات على هذا الجهاز",

@@ -52,7 +52,7 @@ class ReportSeriesChart extends StatelessWidget {
   LineChartBarData _line(List<FlSpot> spots, Color color) {
     return LineChartBarData(
       spots: spots,
-      isCurved: true,
+      isCurved: false,
       color: color,
       barWidth: 3,
       dotData: const FlDotData(show: false),

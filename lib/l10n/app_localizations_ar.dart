@@ -1115,6 +1115,27 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر إنشاء ملف PDF. يرجى المحاولة مرة أخرى.';
 
   @override
+  String get reportsInBriefTitle => 'ملخص هذه الفترة';
+
+  @override
+  String get reportsTopCustomers => 'أبرز العملاء';
+
+  @override
+  String get reportsExpensesByCategory => 'المصروفات حسب الفئة';
+
+  @override
+  String get reportsReceivablesAging => 'تقادم المستحقات';
+
+  @override
+  String get reportsNoCustomerActivity => 'لا نشاط للعملاء بعد';
+
+  @override
+  String get reportsNoActivity => 'لا نشاط في هذه الفترة بعد';
+
+  @override
+  String get reportsLoadError => 'تعذّر تحميل التقارير.';
+
+  @override
   String get notifSettingsTitle => 'إعدادات الإشعارات';
 
   @override

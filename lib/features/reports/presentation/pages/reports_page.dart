@@ -8,6 +8,7 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/animated_count_text.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 import '../../../../core/widgets/raqimo_header.dart';
+import '../../domain/entities/report_summary.dart';
 import '../cubit/reports_cubit.dart';
 import '../cubit/reports_state.dart';
 import '../widgets/report_charts.dart';
@@ -95,7 +96,7 @@ class _ReportsView extends StatelessWidget {
                 const SizedBox(height: 12),
                 ElevatedButton(
                   onPressed: () => context.read<ReportsCubit>().load(),
-                  child: const Text('Retry'),
+                  child: Text(AppLocalizations.of(context)!.retry),
                 ),
               ],
             ),
@@ -106,9 +107,13 @@ class _ReportsView extends StatelessWidget {
   }
 
   List<Widget> _sections(BuildContext context, ReportsLoaded d) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final String cur = d.currencyCode;
     return <Widget>[
-      // KPI grid
+      // ── This period in brief AI-style card ────────────────────────────
+      _BriefCard(summary: d.summary, currencyCode: cur),
+      const SizedBox(height: 12),
+      // ── 4 KPI tiles ───────────────────────────────────────────────────
       GridView.count(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -118,25 +123,25 @@ class _ReportsView extends StatelessWidget {
         childAspectRatio: 1.5,
         children: <Widget>[
           _KpiCard(
-              label: 'Revenue',
+              label: l.revenue,
               amount: d.summary.revenue,
               currencyCode: cur,
               accent: AppColors.brandBlue,
               icon: Icons.trending_up_rounded),
           _KpiCard(
-              label: 'Net Profit',
+              label: l.netProfit,
               amount: d.summary.netProfit,
               currencyCode: cur,
               accent: AppColors.positive,
               icon: Icons.savings_outlined),
           _KpiCard(
-              label: 'Collected',
+              label: l.collected,
               amount: d.summary.collected,
               currencyCode: cur,
               accent: AppColors.brand,
               icon: Icons.check_circle_outline),
           _KpiCard(
-              label: 'Outstanding',
+              label: l.outstanding,
               amount: d.summary.outstanding,
               currencyCode: cur,
               accent: AppColors.warning,
@@ -144,26 +149,31 @@ class _ReportsView extends StatelessWidget {
         ],
       ),
       const SizedBox(height: 12),
+      // ── Collection rate meter ─────────────────────────────────────────
       _CollectionRateCard(rate: d.summary.collectionRate),
       const SizedBox(height: 12),
+      // ── Money in vs out (straight lines, clamped ≥0) ─────────────────
       _Section(
-        title: 'Income vs Expenses',
+        title: l.incomeVsExpenses,
         child: ReportSeriesChart(series: d.series),
       ),
       const SizedBox(height: 12),
+      // ── Best customers ────────────────────────────────────────────────
       _Section(
-        title: 'Expenses by category',
+        title: l.reportsTopCustomers,
+        child: _TopCustomers(data: d, currencyCode: cur),
+      ),
+      const SizedBox(height: 12),
+      // ── Expenses donut ────────────────────────────────────────────────
+      _Section(
+        title: l.reportsExpensesByCategory,
         child: ExpenseCategoryDonut(
             categories: d.expensesByCategory, currencyCode: cur),
       ),
       const SizedBox(height: 12),
+      // ── Aging ─────────────────────────────────────────────────────────
       _Section(
-        title: 'Top customers',
-        child: _TopCustomers(data: d, currencyCode: cur),
-      ),
-      const SizedBox(height: 12),
-      _Section(
-        title: 'Receivables aging',
+        title: l.reportsReceivablesAging,
         child: AgingBars(buckets: d.aging, currencyCode: cur),
       ),
     ];
@@ -271,7 +281,7 @@ class _CollectionRateCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Text('Collection rate',
+                Text(AppLocalizations.of(context)!.collectionRate,
                     style: Theme.of(context).textTheme.titleMedium),
                 const Spacer(),
                 if (r == null)
@@ -325,7 +335,7 @@ class _TopCustomers extends StatelessWidget {
       return SizedBox(
         height: 60,
         child: Center(
-          child: Text('No customer activity yet',
+          child: Text(AppLocalizations.of(context)!.reportsNoCustomerActivity,
               style: Theme.of(context).textTheme.bodySmall),
         ),
       );
@@ -386,6 +396,114 @@ class _Section extends StatelessWidget {
             child,
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// "This Period in Brief" — a gradient card with a plain-language summary
+/// computed from [ReportSummary]. Mirrors the web's "this month in brief" AI
+/// insight card but is fully client-side (no extra API call).
+class _BriefCard extends StatelessWidget {
+  const _BriefCard({required this.summary, required this.currencyCode});
+  final ReportSummary summary;
+  final String currencyCode;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final bool isArabic =
+        Localizations.localeOf(context).languageCode == 'ar';
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final String revenue =
+        formatMoney(summary.revenue, currencyCode: currencyCode);
+    final String collected =
+        formatMoney(summary.collected, currencyCode: currencyCode);
+    final String profit =
+        formatMoney(summary.netProfit.abs(), currencyCode: currencyCode);
+    final bool isLoss = summary.netProfit < 0;
+    final double rate =
+        summary.collectionRate.clamp(0.0, 100.0);
+
+    // Build a 1-2 sentence plain-language insight.
+    final String rateLine = isArabic
+        ? 'جمعت $collected (${rate.toStringAsFixed(0)}%)'
+        : 'Collected $collected (${rate.toStringAsFixed(0)}%)';
+    final String profitLine = isArabic
+        ? (isLoss
+            ? 'خسارة صافية: $profit'
+            : 'ربح صافٍ: $profit')
+        : (isLoss
+            ? 'Net loss: $profit'
+            : 'Net profit: $profit');
+    final String revLine = isArabic
+        ? 'إيرادات هذه الفترة: $revenue'
+        : 'Revenue this period: $revenue';
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: <Color>[
+            AppColors.brandBlue.withValues(alpha: isDark ? 0.22 : 0.10),
+            AppColors.brandTeal.withValues(alpha: isDark ? 0.18 : 0.07),
+            AppColors.positive.withValues(alpha: isDark ? 0.14 : 0.05),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(16),
+        border:
+            Border.all(color: AppColors.brand.withValues(alpha: 0.22)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Container(
+                padding: const EdgeInsets.all(7),
+                decoration: BoxDecoration(
+                  color: AppColors.brand.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(Icons.auto_awesome,
+                    size: 16, color: AppColors.brand),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                l.reportsInBriefTitle,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.brand,
+                    ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            revLine,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            rateLine,
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            profitLine,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color:
+                      isLoss ? AppColors.negative : AppColors.positive,
+                  fontWeight: FontWeight.w600,
+                ),
+          ),
+        ],
       ),
     );
   }

@@ -2061,6 +2061,48 @@ abstract class AppLocalizations {
   /// **'The PDF couldn\'t be created. Please try again.'**
   String get pdfCouldNotBeCreated;
 
+  /// No description provided for @reportsInBriefTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This Period in Brief'**
+  String get reportsInBriefTitle;
+
+  /// No description provided for @reportsTopCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Customers'**
+  String get reportsTopCustomers;
+
+  /// No description provided for @reportsExpensesByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses by Category'**
+  String get reportsExpensesByCategory;
+
+  /// No description provided for @reportsReceivablesAging.
+  ///
+  /// In en, this message translates to:
+  /// **'Receivables Aging'**
+  String get reportsReceivablesAging;
+
+  /// No description provided for @reportsNoCustomerActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No customer activity yet'**
+  String get reportsNoCustomerActivity;
+
+  /// No description provided for @reportsNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity in this period yet'**
+  String get reportsNoActivity;
+
+  /// No description provided for @reportsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load reports.'**
+  String get reportsLoadError;
+
   /// No description provided for @notifSettingsTitle.
   ///
   /// In en, this message translates to:

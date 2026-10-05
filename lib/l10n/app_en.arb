@@ -498,6 +498,14 @@
 
   "pdfCouldNotBeCreated": "The PDF couldn't be created. Please try again.",
 
+  "reportsInBriefTitle": "This Period in Brief",
+  "reportsTopCustomers": "Top Customers",
+  "reportsExpensesByCategory": "Expenses by Category",
+  "reportsReceivablesAging": "Receivables Aging",
+  "reportsNoCustomerActivity": "No customer activity yet",
+  "reportsNoActivity": "No activity in this period yet",
+  "reportsLoadError": "Could not load reports.",
+
   "notifSettingsTitle": "Notification Settings",
   "notifSettingsMasterLabel": "Push notifications",
   "notifSettingsMasterSubtitle": "Receive notifications on this device",
