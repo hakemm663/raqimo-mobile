@@ -833,4 +833,168 @@ class AppLocalizationsAr extends AppLocalizations {
   String recordPaymentSubtitle(String number) {
     return 'الفاتورة $number';
   }
+
+  @override
+  String get greetingMorning => 'صباح الخير';
+
+  @override
+  String get greetingAfternoon => 'مساء الخير';
+
+  @override
+  String get greetingEvening => 'مساء الخير';
+
+  @override
+  String homeSubtitleBusiness(String name) {
+    return 'إليك ملخص $name اليوم';
+  }
+
+  @override
+  String get homeSubtitleDefault => 'إليك ملخص أعمالك اليوم';
+
+  @override
+  String get homeMoneyKept => 'اللي احتفظت بيه';
+
+  @override
+  String get homeLossLabel => 'خسارة';
+
+  @override
+  String get homeMoneyKeptCaption => 'اللي وصلك ناقص اللي صرفته';
+
+  @override
+  String get homeNoChangeVsLastMonth => 'زي الشهر اللي فات';
+
+  @override
+  String homeChangeVsLastMonth(String change) {
+    return '$change عن الشهر اللي فات';
+  }
+
+  @override
+  String get homeToday => 'أهم حاجة النهارده';
+
+  @override
+  String homeTodayOverdueHeadline(String money) {
+    return 'ليك $money — تذكير بسيط ممكن يجيبهم.';
+  }
+
+  @override
+  String homeTodayIncomingHeadline(String amount) {
+    return 'فيه $amount جايالك خلال 90 يوم.';
+  }
+
+  @override
+  String homeTodayLossHeadline(String amount) {
+    return 'صرفت $amount أكتر من اللي كسبته الشهر ده.';
+  }
+
+  @override
+  String homeTodayProfitHeadline(String amount) {
+    return 'احتفظت بـ $amount الشهر ده. شغل حلو.';
+  }
+
+  @override
+  String get homeTodaySeeWhoOwes => 'شوف مين عليه فلوس';
+
+  @override
+  String get homeTodayOpenInvoices => 'افتح الفواتير';
+
+  @override
+  String get homeTodayCreateInvoice => 'اعمل فاتورة';
+
+  @override
+  String get homeLetAiDoIt => 'خلّي رقيمو يعملها';
+
+  @override
+  String get homeAiCreateInvoiceLabel => 'اعمل فاتورة';
+
+  @override
+  String get homeAiRecordExpenseLabel => 'سجّل مصروف';
+
+  @override
+  String get homeAiBusinessCheckupLabel => 'فحص سريع';
+
+  @override
+  String get homeAiCreateInvoicePrompt => 'اعمل فاتورة جديدة';
+
+  @override
+  String get homeAiRecordExpensePrompt => 'سجّل مصروف جديد';
+
+  @override
+  String get homeAiCheckupPrompt =>
+      'اعمللي فحص سريع لشغلي — إيه اللي محتاج أركز عليه دلوقتي؟';
+
+  @override
+  String get homeGetPaidFaster => '💸 اقبض أسرع';
+
+  @override
+  String get homeSendReminder => 'ابعت تذكير';
+
+  @override
+  String get homeShareInvoice => 'ابعت فاتورة';
+
+  @override
+  String get homeRecordPaymentAction => 'سجّل دفعة';
+
+  @override
+  String get homeRaqimoIntelligence => 'ذكاء رقيمو';
+
+  @override
+  String get homeRaqimoIntelligenceSubtitle => 'إجابات جاهزة ليك';
+
+  @override
+  String get homeMoneyBilled => 'اللي فوترته';
+
+  @override
+  String get homeMoneyIn => 'اللي وصلك';
+
+  @override
+  String get homeMoneySpent => 'اللي صرفته';
+
+  @override
+  String get homePeopleOweYou => 'اللي ليك عند الناس';
+
+  @override
+  String homeAcrossInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'على $count فاتورة',
+      many: 'على $count فاتورة',
+      few: 'على $count فواتير',
+      two: 'على فاتورتين',
+      one: 'على $count فاتورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePaidRateNone => 'لا فواتير صادرة هذا الشهر بعد';
+
+  @override
+  String homePaidRate(String rate) {
+    return 'وصلك $rate% من اللي فوترته';
+  }
+
+  @override
+  String get homeBestCustomers => '🏆 أفضل عملائك';
+
+  @override
+  String get homeBestCustomersEmpty => 'لسه مفيش نشاط عملاء في الفترة دي.';
+
+  @override
+  String get homeMoneyOnTheWay => '📅 امتى هتقبض';
+
+  @override
+  String get homeMoneyOnTheWayEmpty => 'مفيش فلوس متأخرة — كله تمام.';
+
+  @override
+  String get homeCashForecast => '🚀 فلوس جاية ليك';
+
+  @override
+  String get homeMonthlyPosition => '📊 الشهر ماشي إزاي';
+
+  @override
+  String get homeSmartTips => '💡 نصائح ذكية';
+
+  @override
+  String get homeSmartTipsEmpty => 'مفيش حاجة تقلق دلوقتي. إنت ماشي صح.';
 }

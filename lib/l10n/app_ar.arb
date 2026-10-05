@@ -294,5 +294,100 @@
     "placeholders": {
       "number": {"type": "String"}
     }
-  }
+  },
+
+  "greetingMorning": "صباح الخير",
+  "greetingAfternoon": "مساء الخير",
+  "greetingEvening": "مساء الخير",
+  "homeSubtitleBusiness": "إليك ملخص {name} اليوم",
+  "@homeSubtitleBusiness": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "homeSubtitleDefault": "إليك ملخص أعمالك اليوم",
+
+  "homeMoneyKept": "اللي احتفظت بيه",
+  "homeLossLabel": "خسارة",
+  "homeMoneyKeptCaption": "اللي وصلك ناقص اللي صرفته",
+  "homeNoChangeVsLastMonth": "زي الشهر اللي فات",
+  "homeChangeVsLastMonth": "{change} عن الشهر اللي فات",
+  "@homeChangeVsLastMonth": {
+    "placeholders": {
+      "change": {"type": "String"}
+    }
+  },
+
+  "homeToday": "أهم حاجة النهارده",
+  "homeTodayOverdueHeadline": "ليك {money} — تذكير بسيط ممكن يجيبهم.",
+  "@homeTodayOverdueHeadline": {
+    "placeholders": {
+      "money": {"type": "String"}
+    }
+  },
+  "homeTodayIncomingHeadline": "فيه {amount} جايالك خلال 90 يوم.",
+  "@homeTodayIncomingHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodayLossHeadline": "صرفت {amount} أكتر من اللي كسبته الشهر ده.",
+  "@homeTodayLossHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodayProfitHeadline": "احتفظت بـ {amount} الشهر ده. شغل حلو.",
+  "@homeTodayProfitHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodaySeeWhoOwes": "شوف مين عليه فلوس",
+  "homeTodayOpenInvoices": "افتح الفواتير",
+  "homeTodayCreateInvoice": "اعمل فاتورة",
+
+  "homeLetAiDoIt": "خلّي رقيمو يعملها",
+  "homeAiCreateInvoiceLabel": "اعمل فاتورة",
+  "homeAiRecordExpenseLabel": "سجّل مصروف",
+  "homeAiBusinessCheckupLabel": "فحص سريع",
+  "homeAiCreateInvoicePrompt": "اعمل فاتورة جديدة",
+  "homeAiRecordExpensePrompt": "سجّل مصروف جديد",
+  "homeAiCheckupPrompt": "اعمللي فحص سريع لشغلي — إيه اللي محتاج أركز عليه دلوقتي؟",
+
+  "homeGetPaidFaster": "💸 اقبض أسرع",
+  "homeSendReminder": "ابعت تذكير",
+  "homeShareInvoice": "ابعت فاتورة",
+  "homeRecordPaymentAction": "سجّل دفعة",
+
+  "homeRaqimoIntelligence": "ذكاء رقيمو",
+  "homeRaqimoIntelligenceSubtitle": "إجابات جاهزة ليك",
+
+  "homeMoneyBilled": "اللي فوترته",
+  "homeMoneyIn": "اللي وصلك",
+  "homeMoneySpent": "اللي صرفته",
+  "homePeopleOweYou": "اللي ليك عند الناس",
+  "homeAcrossInvoices": "{count, plural, one{على {count} فاتورة} two{على فاتورتين} few{على {count} فواتير} many{على {count} فاتورة} other{على {count} فاتورة}}",
+  "@homeAcrossInvoices": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+
+  "homePaidRateNone": "لا فواتير صادرة هذا الشهر بعد",
+  "homePaidRate": "وصلك {rate}% من اللي فوترته",
+  "@homePaidRate": {
+    "placeholders": {
+      "rate": {"type": "String"}
+    }
+  },
+
+  "homeBestCustomers": "🏆 أفضل عملائك",
+  "homeBestCustomersEmpty": "لسه مفيش نشاط عملاء في الفترة دي.",
+  "homeMoneyOnTheWay": "📅 امتى هتقبض",
+  "homeMoneyOnTheWayEmpty": "مفيش فلوس متأخرة — كله تمام.",
+  "homeCashForecast": "🚀 فلوس جاية ليك",
+  "homeMonthlyPosition": "📊 الشهر ماشي إزاي",
+  "homeSmartTips": "💡 نصائح ذكية",
+  "homeSmartTipsEmpty": "مفيش حاجة تقلق دلوقتي. إنت ماشي صح."
 }

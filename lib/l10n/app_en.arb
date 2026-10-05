@@ -354,5 +354,100 @@
     "placeholders": {
       "number": {"type": "String"}
     }
-  }
+  },
+
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "homeSubtitleBusiness": "Here's your {name} summary today",
+  "@homeSubtitleBusiness": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "homeSubtitleDefault": "Here's your business summary today",
+
+  "homeMoneyKept": "Money you kept",
+  "homeLossLabel": "LOSS",
+  "homeMoneyKeptCaption": "What came in, minus what you spent",
+  "homeNoChangeVsLastMonth": "No change vs last month",
+  "homeChangeVsLastMonth": "{change} vs last month",
+  "@homeChangeVsLastMonth": {
+    "placeholders": {
+      "change": {"type": "String"}
+    }
+  },
+
+  "homeToday": "Today",
+  "homeTodayOverdueHeadline": "You're owed {money} — a quick nudge could bring it in.",
+  "@homeTodayOverdueHeadline": {
+    "placeholders": {
+      "money": {"type": "String"}
+    }
+  },
+  "homeTodayIncomingHeadline": "{amount} is on its way over the next 90 days.",
+  "@homeTodayIncomingHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodayLossHeadline": "You spent {amount} more than you made this month.",
+  "@homeTodayLossHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodayProfitHeadline": "You kept {amount} this month. Nice work.",
+  "@homeTodayProfitHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodaySeeWhoOwes": "See who owes you",
+  "homeTodayOpenInvoices": "Open invoices",
+  "homeTodayCreateInvoice": "Create an invoice",
+
+  "homeLetAiDoIt": "Let Raqimo AI do it",
+  "homeAiCreateInvoiceLabel": "Create invoice",
+  "homeAiRecordExpenseLabel": "Record expense",
+  "homeAiBusinessCheckupLabel": "Business check-up",
+  "homeAiCreateInvoicePrompt": "Create a new invoice",
+  "homeAiRecordExpensePrompt": "Record a new expense",
+  "homeAiCheckupPrompt": "Give me a quick check-up of my business — what needs my attention right now?",
+
+  "homeGetPaidFaster": "💸 Get paid faster",
+  "homeSendReminder": "Send a reminder",
+  "homeShareInvoice": "Share an invoice",
+  "homeRecordPaymentAction": "Record a payment",
+
+  "homeRaqimoIntelligence": "Raqimo Intelligence",
+  "homeRaqimoIntelligenceSubtitle": "Answers, worked out for you",
+
+  "homeMoneyBilled": "Money you billed",
+  "homeMoneyIn": "Money you got in",
+  "homeMoneySpent": "Money you spent",
+  "homePeopleOweYou": "People who owe you",
+  "homeAcrossInvoices": "{count, plural, one{across 1 invoice} other{across {count} invoices}}",
+  "@homeAcrossInvoices": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+
+  "homePaidRateNone": "No invoices issued yet this period",
+  "homePaidRate": "You've been paid {rate}% of what you billed",
+  "@homePaidRate": {
+    "placeholders": {
+      "rate": {"type": "String"}
+    }
+  },
+
+  "homeBestCustomers": "🏆 Your best customers",
+  "homeBestCustomersEmpty": "No customer activity in this period yet.",
+  "homeMoneyOnTheWay": "📅 When you'll get paid",
+  "homeMoneyOnTheWayEmpty": "Nothing outstanding — you're all caught up.",
+  "homeCashForecast": "🚀 Money on its way",
+  "homeMonthlyPosition": "📊 How this month's going",
+  "homeSmartTips": "💡 Smart tips",
+  "homeSmartTipsEmpty": "Nothing to flag right now — you're on track."
 }

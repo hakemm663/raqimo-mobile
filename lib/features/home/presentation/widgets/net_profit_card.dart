@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/animated_count_text.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/home_summary.dart';
 
 /// The hero card at the top of the Home screen: net profit on a premium
@@ -19,7 +20,7 @@ class NetProfitCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool ar = Localizations.localeOf(context).languageCode == 'ar';
+    final AppLocalizations l = AppLocalizations.of(context)!;
     // Null => no prior basis (e.g. first month): HIDE the chip and omit the
     // trend from the spoken label, rather than claiming "No change".
     final double? pct = summary.netProfitChangePct;
@@ -33,16 +34,12 @@ class NetProfitCard extends StatelessWidget {
     // animating count digits mid-tween.
     final String moneyLabel =
         formatMoney(summary.netProfit, currencyCode: summary.currencyCode);
-    final String meaning = ar ? 'اللي احتفظت بيه' : 'Money you kept';
+    final String meaning = l.homeMoneyKept;
     final String? trend = !hasChange
         ? null
         : flat
-            ? (ar
-                ? 'من غير تغيير عن الشهر اللي فات'
-                : 'no change vs last month')
-            : (ar
-                ? '${formatChangePct(pct)} عن الشهر اللي فات'
-                : '${formatChangePct(pct)} vs last month');
+            ? l.homeNoChangeVsLastMonth
+            : l.homeChangeVsLastMonth(formatChangePct(pct));
     final String semanticLabel = trend == null
         ? '$meaning, $moneyLabel'
         : '$meaning, $moneyLabel, $trend';
@@ -51,12 +48,12 @@ class NetProfitCard extends StatelessWidget {
       container: true,
       label: semanticLabel,
       excludeSemantics: true,
-      child: _buildCard(context, ar, pct, hasChange, flat, up, isLoss),
+      child: _buildCard(context, l, pct, hasChange, flat, up, isLoss),
     );
   }
 
-  Widget _buildCard(BuildContext context, bool ar, double? pct, bool hasChange,
-      bool flat, bool up, bool isLoss) {
+  Widget _buildCard(BuildContext context, AppLocalizations l, double? pct,
+      bool hasChange, bool flat, bool up, bool isLoss) {
     return Container(
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
@@ -100,7 +97,7 @@ class NetProfitCard extends StatelessWidget {
                       size: 16, color: Colors.white.withValues(alpha: 0.9)),
                   const SizedBox(width: 6),
                   Text(
-                    ar ? 'اللي احتفظت بيه' : 'Money you kept',
+                    l.homeMoneyKept,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.92),
                       fontSize: 14,
@@ -118,7 +115,7 @@ class NetProfitCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        ar ? 'خسارة' : 'LOSS',
+                        l.homeLossLabel,
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 10,
@@ -149,9 +146,7 @@ class NetProfitCard extends StatelessWidget {
               // Plain-language reminder that this is cash kept (collected −
               // spent), so the hero never reads as revenue − expenses.
               Text(
-                ar
-                    ? 'اللي وصلك ناقص اللي صرفته'
-                    : 'What came in, minus what you spent',
+                l.homeMoneyKeptCaption,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.75),
                   fontSize: 12,
@@ -184,12 +179,8 @@ class NetProfitCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         flat
-                            ? (ar
-                                ? 'زي الشهر اللي فات'
-                                : 'No change vs last month')
-                            : (ar
-                                ? '${formatChangePct(pct!)} عن الشهر اللي فات'
-                                : '${formatChangePct(pct!)} vs last month'),
+                            ? l.homeNoChangeVsLastMonth
+                            : l.homeChangeVsLastMonth(formatChangePct(pct!)),
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 13,

@@ -1604,6 +1604,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoice {number}'**
   String recordPaymentSubtitle(String number);
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greetingAfternoon;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greetingEvening;
+
+  /// No description provided for @homeSubtitleBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s your {name} summary today'**
+  String homeSubtitleBusiness(String name);
+
+  /// No description provided for @homeSubtitleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s your business summary today'**
+  String get homeSubtitleDefault;
+
+  /// No description provided for @homeMoneyKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you kept'**
+  String get homeMoneyKept;
+
+  /// No description provided for @homeLossLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'LOSS'**
+  String get homeLossLabel;
+
+  /// No description provided for @homeMoneyKeptCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'What came in, minus what you spent'**
+  String get homeMoneyKeptCaption;
+
+  /// No description provided for @homeNoChangeVsLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No change vs last month'**
+  String get homeNoChangeVsLastMonth;
+
+  /// No description provided for @homeChangeVsLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} vs last month'**
+  String homeChangeVsLastMonth(String change);
+
+  /// No description provided for @homeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get homeToday;
+
+  /// No description provided for @homeTodayOverdueHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re owed {money} — a quick nudge could bring it in.'**
+  String homeTodayOverdueHeadline(String money);
+
+  /// No description provided for @homeTodayIncomingHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is on its way over the next 90 days.'**
+  String homeTodayIncomingHeadline(String amount);
+
+  /// No description provided for @homeTodayLossHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent {amount} more than you made this month.'**
+  String homeTodayLossHeadline(String amount);
+
+  /// No description provided for @homeTodayProfitHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'You kept {amount} this month. Nice work.'**
+  String homeTodayProfitHeadline(String amount);
+
+  /// No description provided for @homeTodaySeeWhoOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'See who owes you'**
+  String get homeTodaySeeWhoOwes;
+
+  /// No description provided for @homeTodayOpenInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Open invoices'**
+  String get homeTodayOpenInvoices;
+
+  /// No description provided for @homeTodayCreateInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an invoice'**
+  String get homeTodayCreateInvoice;
+
+  /// No description provided for @homeLetAiDoIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Let Raqimo AI do it'**
+  String get homeLetAiDoIt;
+
+  /// No description provided for @homeAiCreateInvoiceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Create invoice'**
+  String get homeAiCreateInvoiceLabel;
+
+  /// No description provided for @homeAiRecordExpenseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Record expense'**
+  String get homeAiRecordExpenseLabel;
+
+  /// No description provided for @homeAiBusinessCheckupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Business check-up'**
+  String get homeAiBusinessCheckupLabel;
+
+  /// No description provided for @homeAiCreateInvoicePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new invoice'**
+  String get homeAiCreateInvoicePrompt;
+
+  /// No description provided for @homeAiRecordExpensePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a new expense'**
+  String get homeAiRecordExpensePrompt;
+
+  /// No description provided for @homeAiCheckupPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Give me a quick check-up of my business — what needs my attention right now?'**
+  String get homeAiCheckupPrompt;
+
+  /// No description provided for @homeGetPaidFaster.
+  ///
+  /// In en, this message translates to:
+  /// **'💸 Get paid faster'**
+  String get homeGetPaidFaster;
+
+  /// No description provided for @homeSendReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a reminder'**
+  String get homeSendReminder;
+
+  /// No description provided for @homeShareInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Share an invoice'**
+  String get homeShareInvoice;
+
+  /// No description provided for @homeRecordPaymentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a payment'**
+  String get homeRecordPaymentAction;
+
+  /// No description provided for @homeRaqimoIntelligence.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo Intelligence'**
+  String get homeRaqimoIntelligence;
+
+  /// No description provided for @homeRaqimoIntelligenceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers, worked out for you'**
+  String get homeRaqimoIntelligenceSubtitle;
+
+  /// No description provided for @homeMoneyBilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you billed'**
+  String get homeMoneyBilled;
+
+  /// No description provided for @homeMoneyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you got in'**
+  String get homeMoneyIn;
+
+  /// No description provided for @homeMoneySpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you spent'**
+  String get homeMoneySpent;
+
+  /// No description provided for @homePeopleOweYou.
+  ///
+  /// In en, this message translates to:
+  /// **'People who owe you'**
+  String get homePeopleOweYou;
+
+  /// No description provided for @homeAcrossInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{across 1 invoice} other{across {count} invoices}}'**
+  String homeAcrossInvoices(int count);
+
+  /// No description provided for @homePaidRateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices issued yet this period'**
+  String get homePaidRateNone;
+
+  /// No description provided for @homePaidRate.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve been paid {rate}% of what you billed'**
+  String homePaidRate(String rate);
+
+  /// No description provided for @homeBestCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'🏆 Your best customers'**
+  String get homeBestCustomers;
+
+  /// No description provided for @homeBestCustomersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No customer activity in this period yet.'**
+  String get homeBestCustomersEmpty;
+
+  /// No description provided for @homeMoneyOnTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'📅 When you\'ll get paid'**
+  String get homeMoneyOnTheWay;
+
+  /// No description provided for @homeMoneyOnTheWayEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing outstanding — you\'re all caught up.'**
+  String get homeMoneyOnTheWayEmpty;
+
+  /// No description provided for @homeCashForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'🚀 Money on its way'**
+  String get homeCashForecast;
+
+  /// No description provided for @homeMonthlyPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'📊 How this month\'s going'**
+  String get homeMonthlyPosition;
+
+  /// No description provided for @homeSmartTips.
+  ///
+  /// In en, this message translates to:
+  /// **'💡 Smart tips'**
+  String get homeSmartTips;
+
+  /// No description provided for @homeSmartTipsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to flag right now — you\'re on track.'**
+  String get homeSmartTipsEmpty;
 }
 
 class _AppLocalizationsDelegate

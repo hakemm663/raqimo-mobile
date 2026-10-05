@@ -829,4 +829,168 @@ class AppLocalizationsEn extends AppLocalizations {
   String recordPaymentSubtitle(String number) {
     return 'Invoice $number';
   }
+
+  @override
+  String get greetingMorning => 'Good morning';
+
+  @override
+  String get greetingAfternoon => 'Good afternoon';
+
+  @override
+  String get greetingEvening => 'Good evening';
+
+  @override
+  String homeSubtitleBusiness(String name) {
+    return 'Here\'s your $name summary today';
+  }
+
+  @override
+  String get homeSubtitleDefault => 'Here\'s your business summary today';
+
+  @override
+  String get homeMoneyKept => 'Money you kept';
+
+  @override
+  String get homeLossLabel => 'LOSS';
+
+  @override
+  String get homeMoneyKeptCaption => 'What came in, minus what you spent';
+
+  @override
+  String get homeNoChangeVsLastMonth => 'No change vs last month';
+
+  @override
+  String homeChangeVsLastMonth(String change) {
+    return '$change vs last month';
+  }
+
+  @override
+  String get homeToday => 'Today';
+
+  @override
+  String homeTodayOverdueHeadline(String money) {
+    return 'You\'re owed $money — a quick nudge could bring it in.';
+  }
+
+  @override
+  String homeTodayIncomingHeadline(String amount) {
+    return '$amount is on its way over the next 90 days.';
+  }
+
+  @override
+  String homeTodayLossHeadline(String amount) {
+    return 'You spent $amount more than you made this month.';
+  }
+
+  @override
+  String homeTodayProfitHeadline(String amount) {
+    return 'You kept $amount this month. Nice work.';
+  }
+
+  @override
+  String get homeTodaySeeWhoOwes => 'See who owes you';
+
+  @override
+  String get homeTodayOpenInvoices => 'Open invoices';
+
+  @override
+  String get homeTodayCreateInvoice => 'Create an invoice';
+
+  @override
+  String get homeLetAiDoIt => 'Let Raqimo AI do it';
+
+  @override
+  String get homeAiCreateInvoiceLabel => 'Create invoice';
+
+  @override
+  String get homeAiRecordExpenseLabel => 'Record expense';
+
+  @override
+  String get homeAiBusinessCheckupLabel => 'Business check-up';
+
+  @override
+  String get homeAiCreateInvoicePrompt => 'Create a new invoice';
+
+  @override
+  String get homeAiRecordExpensePrompt => 'Record a new expense';
+
+  @override
+  String get homeAiCheckupPrompt =>
+      'Give me a quick check-up of my business — what needs my attention right now?';
+
+  @override
+  String get homeGetPaidFaster => '💸 Get paid faster';
+
+  @override
+  String get homeSendReminder => 'Send a reminder';
+
+  @override
+  String get homeShareInvoice => 'Share an invoice';
+
+  @override
+  String get homeRecordPaymentAction => 'Record a payment';
+
+  @override
+  String get homeRaqimoIntelligence => 'Raqimo Intelligence';
+
+  @override
+  String get homeRaqimoIntelligenceSubtitle => 'Answers, worked out for you';
+
+  @override
+  String get homeMoneyBilled => 'Money you billed';
+
+  @override
+  String get homeMoneyIn => 'Money you got in';
+
+  @override
+  String get homeMoneySpent => 'Money you spent';
+
+  @override
+  String get homePeopleOweYou => 'People who owe you';
+
+  @override
+  String homeAcrossInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'across $count invoices',
+      one: 'across 1 invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePaidRateNone => 'No invoices issued yet this period';
+
+  @override
+  String homePaidRate(String rate) {
+    return 'You\'ve been paid $rate% of what you billed';
+  }
+
+  @override
+  String get homeBestCustomers => '🏆 Your best customers';
+
+  @override
+  String get homeBestCustomersEmpty =>
+      'No customer activity in this period yet.';
+
+  @override
+  String get homeMoneyOnTheWay => '📅 When you\'ll get paid';
+
+  @override
+  String get homeMoneyOnTheWayEmpty =>
+      'Nothing outstanding — you\'re all caught up.';
+
+  @override
+  String get homeCashForecast => '🚀 Money on its way';
+
+  @override
+  String get homeMonthlyPosition => '📊 How this month\'s going';
+
+  @override
+  String get homeSmartTips => '💡 Smart tips';
+
+  @override
+  String get homeSmartTipsEmpty =>
+      'Nothing to flag right now — you\'re on track.';
 }

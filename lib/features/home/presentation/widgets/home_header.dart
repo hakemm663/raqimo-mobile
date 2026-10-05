@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/business/business_context.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/raqimo_header.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// The Home screen's pinned header: just the RAQIMO brand lockup (via the
 /// shared [RaqimoHeader]) with the theme/language toggles. Stays fixed under
@@ -27,18 +28,19 @@ class HomeHeader extends StatelessWidget {
 class HomeGreeting extends StatelessWidget {
   const HomeGreeting({super.key});
 
-  static String _greeting() {
+  static String _greeting(AppLocalizations l) {
     final int hour = DateTime.now().hour;
-    if (hour < 12) return 'Good morning';
-    if (hour < 17) return 'Good afternoon';
-    return 'Good evening';
+    if (hour < 12) return l.greetingMorning;
+    if (hour < 17) return l.greetingAfternoon;
+    return l.greetingEvening;
   }
 
   /// First name from the Supabase account (display_name / full_name), else
   /// the email's local part. Empty when we truly know nothing.
   static String _firstName() {
     final User? user = Supabase.instance.client.auth.currentUser;
-    final Map<String, dynamic> meta = user?.userMetadata ?? const <String, dynamic>{};
+    final Map<String, dynamic> meta =
+        user?.userMetadata ?? const <String, dynamic>{};
     final String? name =
         (meta['display_name'] as String?) ?? (meta['full_name'] as String?);
     if (name != null && name.trim().isNotEmpty) {
@@ -53,7 +55,9 @@ class HomeGreeting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final String name = _firstName();
+    final String greeting = _greeting(l);
     return Padding(
       padding: const EdgeInsets.only(top: 8, bottom: 12),
       child: Column(
@@ -63,7 +67,7 @@ class HomeGreeting extends StatelessWidget {
             children: <Widget>[
               Flexible(
                 child: Text(
-                  name.isEmpty ? _greeting() : '${_greeting()}, $name',
+                  name.isEmpty ? greeting : '$greeting, $name',
                   style: Theme.of(context).textTheme.headlineMedium,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -75,12 +79,13 @@ class HomeGreeting extends StatelessWidget {
           const SizedBox(height: 2),
           BlocBuilder<BusinessContextCubit, BusinessContextState>(
             builder: (BuildContext context, BusinessContextState state) {
+              final AppLocalizations bl = AppLocalizations.of(context)!;
               final String? businessName =
                   state is BusinessContextLoaded ? state.businessName : null;
               return Text(
                 businessName != null && businessName.isNotEmpty
-                    ? "Here's your $businessName summary today"
-                    : "Here's your business summary today",
+                    ? bl.homeSubtitleBusiness(businessName)
+                    : bl.homeSubtitleDefault,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).brightness == Brightness.dark
                           ? AppColors.darkTextSecondary
