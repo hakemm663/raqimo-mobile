@@ -43,7 +43,11 @@ class RaqimoAppBar extends StatelessWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: false,
       leading: canPop
           ? IconButton(
-              icon: const Icon(Icons.arrow_back),
+              icon: Icon(
+                Directionality.of(context) == TextDirection.rtl
+                    ? Icons.arrow_forward
+                    : Icons.arrow_back,
+              ),
               onPressed: () => Navigator.of(context).pop(),
             )
           : null,

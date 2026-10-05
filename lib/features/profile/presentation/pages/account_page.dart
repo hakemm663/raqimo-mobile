@@ -9,6 +9,7 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/gradient_button.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/section_card.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/entities/app_user.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../../auth/presentation/cubit/auth_state.dart';
@@ -74,8 +75,9 @@ class _AccountViewState extends State<_AccountView> {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: const RaqimoAppBar(title: 'Account'),
+      appBar: RaqimoAppBar(title: l.accountAndSecurity),
       body: SafeArea(
         child: BlocConsumer<AccountCubit, AccountState>(
           listener: (BuildContext context, AccountState state) {
@@ -84,7 +86,7 @@ class _AccountViewState extends State<_AccountView> {
               _seeded = true;
             }
             if (state is AccountReady && state.justSaved) {
-              AppSnackbar.success(context, 'Account updated');
+              AppSnackbar.success(context, l.accountUpdated);
             }
             if (state is AccountReady && state.saveError != null) {
               AppSnackbar.error(context, state.saveError!);
@@ -111,6 +113,7 @@ class _AccountViewState extends State<_AccountView> {
   }
 
   Widget _content(BuildContext context, AccountReady state) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     // Session identity comes from the AuthCubit (state observation), not the
     // auth SDK — the presentation layer never reaches into the data layer.
     final AuthState authState = context.watch<AuthCubit>().state;
@@ -124,34 +127,37 @@ class _AccountViewState extends State<_AccountView> {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: <Widget>[
           SectionCard(
-            title: 'Owner',
+            title: l.accountOwner,
             icon: Icons.person_outline,
             children: <Widget>[
-              _field(_ownerName, 'Owner name'),
-              _field(_ownerNameAr, 'Owner name (Arabic)',
+              _field(_ownerName, l.accountOwnerName),
+              _field(_ownerNameAr, l.accountOwnerNameAr,
                   textDirection: TextDirection.rtl),
             ],
           ),
           const SizedBox(height: 16),
           SectionCard(
-            title: 'Contact',
+            title: l.accountContact,
             icon: Icons.contact_mail_outlined,
             children: <Widget>[
-              _readOnly('Email', email.isEmpty ? '—' : email),
-              _field(_phone, 'Phone', keyboardType: TextInputType.phone),
+              _readOnly(l.authEmail, email.isEmpty ? '—' : email),
+              _field(_phone, l.accountPhone,
+                  keyboardType: TextInputType.phone),
             ],
           ),
           const SizedBox(height: 24),
           GradientButton(
             onPressed: state.saving ? null : _save,
-            label: 'Save changes',
+            label: l.saveChanges,
             loading: state.saving,
           ),
           const SizedBox(height: 24),
           SectionCard(
-            title: 'Sign-in methods',
+            title: l.accountSignInMethods,
             icon: Icons.shield_outlined,
-            children: <Widget>[_GoogleTile(linked: googleLinked, email: email)],
+            children: <Widget>[
+              _GoogleTile(linked: googleLinked, email: email),
+            ],
           ),
           const SizedBox(height: 24),
           _DangerZone(
@@ -216,6 +222,7 @@ class _GoogleTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: Container(
@@ -231,20 +238,21 @@ class _GoogleTile extends StatelessWidget {
           height: 22,
         ),
       ),
-      title: const Text('Google'),
+      title: Text(l.googleLabel),
       subtitle: Text(
         linked
-            ? (email.isEmpty ? 'Connected' : 'Connected — $email')
-            : 'Not connected',
+            ? (email.isEmpty ? l.googleConnected : l.googleConnectedEmail(email))
+            : l.googleNotConnected,
       ),
       trailing: linked
-          ? const Row(
+          ? Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Icon(Icons.check_circle, color: AppColors.positive, size: 18),
-                SizedBox(width: 6),
-                Text('Linked',
-                    style: TextStyle(
+                const Icon(Icons.check_circle,
+                    color: AppColors.positive, size: 18),
+                const SizedBox(width: 6),
+                Text(l.googleLinked,
+                    style: const TextStyle(
                         color: AppColors.positive,
                         fontWeight: FontWeight.w600)),
               ],
@@ -261,13 +269,14 @@ class _DangerZone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Padding(
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
-            'DANGER ZONE',
+            l.dangerZone,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: AppColors.negative,
                   fontWeight: FontWeight.w700,
@@ -285,16 +294,14 @@ class _DangerZone extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text('Delete your account',
+                Text(l.deleteAccountTitle,
                     style: Theme.of(context)
                         .textTheme
                         .bodyLarge
                         ?.copyWith(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 6),
                 Text(
-                  'This permanently deletes your account and every business you '
-                  'own — invoices, customers, expenses and payments. This cannot '
-                  'be undone.',
+                  l.deleteAccountBody,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 14),
@@ -314,7 +321,7 @@ class _DangerZone extends StatelessWidget {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.delete_outline),
-                    label: Text(deleting ? 'Deleting…' : 'Delete account'),
+                    label: Text(deleting ? l.accountDeleting : l.deleteAccountAction),
                   ),
                 ),
               ],
@@ -347,17 +354,16 @@ class _DeleteConfirmDialogState extends State<_DeleteConfirmDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final bool canDelete =
         _controller.text.trim().toLowerCase() == _phrase;
     return AlertDialog(
-      title: const Text('Delete account?'),
+      title: Text(l.deleteAccountDialogTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Text(
-            'This is permanent and cannot be undone. Type "delete" to confirm.',
-          ),
+          Text(l.deleteAccountDialogBody),
           const SizedBox(height: 16),
           TextField(
             controller: _controller,
@@ -376,12 +382,12 @@ class _DeleteConfirmDialogState extends State<_DeleteConfirmDialog> {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(l.cancel),
         ),
         TextButton(
           style: TextButton.styleFrom(foregroundColor: AppColors.negative),
           onPressed: canDelete ? () => Navigator.of(context).pop(true) : null,
-          child: const Text('Delete'),
+          child: Text(l.delete),
         ),
       ],
     );
@@ -395,6 +401,7 @@ class _LoadError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -409,7 +416,7 @@ class _LoadError extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Retry'),
+              label: Text(l.retry),
             ),
           ],
         ),

@@ -8,6 +8,7 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_button.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/plan.dart';
 import '../../domain/entities/subscription.dart';
 import '../cubit/subscription_cubit.dart';
@@ -29,28 +30,8 @@ class SubscriptionPage extends StatelessWidget {
 class _SubscriptionView extends StatelessWidget {
   const _SubscriptionView();
 
-  /// Per-plan selling points (the backend defines price/limit; copy lives here).
-  static const Map<String, List<String>> _perks = <String, List<String>>{
-    'free': <String>[
-      'Up to 10 invoices / month',
-      'Expense tracking',
-      'Basic dashboard',
-    ],
-    'pro': <String>[
-      'Unlimited invoices',
-      'AI Accountant (full access)',
-      'Advanced reports & analysis',
-      'PDF & WhatsApp invoice sharing',
-    ],
-    'business': <String>[
-      'Everything in Pro',
-      'Team members & roles',
-      'Priority support',
-      'Multi-business',
-    ],
-  };
-
   Future<void> _upgrade(BuildContext context, Plan plan) async {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final SubscriptionCubit cubit = context.read<SubscriptionCubit>();
     final String? url = await cubit.checkout(plan.id);
     if (!context.mounted) return;
@@ -60,16 +41,12 @@ class _SubscriptionView extends StatelessWidget {
       await showDialog<void>(
         context: context,
         builder: (BuildContext ctx) => AlertDialog.adaptive(
-          title: const Text('Upgrade your plan'),
-          content: const Text(
-            'Online checkout is temporarily unavailable.\n\n'
-            'Email us at raqimosupport@gmail.com and we\'ll upgrade your '
-            'account within one business day.',
-          ),
+          title: Text(l.subUpgradeDialogTitle),
+          content: Text(l.subCheckoutUnavailableBody),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('OK'),
+              child: Text(l.ok),
             ),
             TextButton(
               onPressed: () async {
@@ -78,12 +55,12 @@ class _SubscriptionView extends StatelessWidget {
                   scheme: 'mailto',
                   path: 'raqimosupport@gmail.com',
                   queryParameters: <String, String>{
-                    'subject': 'Upgrade to ${plan.nameEn}',
+                    'subject': l.subUpgradeTo(plan.nameEn),
                   },
                 );
                 await launchUrl(mail);
               },
-              child: const Text('Send email'),
+              child: Text(l.subSendEmail),
             ),
           ],
         ),
@@ -93,15 +70,16 @@ class _SubscriptionView extends StatelessWidget {
     final Uri uri = Uri.parse(url);
     final bool ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!ok && context.mounted) {
-      AppSnackbar.error(context, 'Could not open the payment page');
+      AppSnackbar.error(context, l.subCouldNotOpenPayment);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
       // Pushed detail route: RaqimoAppBar (back + title only; no brand cluster).
-      appBar: const RaqimoAppBar(title: 'Subscription'),
+      appBar: RaqimoAppBar(title: l.menuSubscription),
       body: BlocBuilder<SubscriptionCubit, SubscriptionState>(
         builder: (BuildContext context, SubscriptionState state) {
           return switch (state) {
@@ -114,15 +92,15 @@ class _SubscriptionView extends StatelessWidget {
                     Text(message),
                     const SizedBox(height: 12),
                     ElevatedButton(
-                      onPressed: () => context.read<SubscriptionCubit>().load(),
-                      child: const Text('Retry'),
+                      onPressed: () =>
+                          context.read<SubscriptionCubit>().load(),
+                      child: Text(l.retry),
                     ),
                   ],
                 ),
               ),
             SubscriptionLoaded() => _Loaded(
                 state: state,
-                perks: _perks,
                 onUpgrade: (Plan p) => _upgrade(context, p),
               ),
           };
@@ -133,14 +111,13 @@ class _SubscriptionView extends StatelessWidget {
 }
 
 class _Loaded extends StatelessWidget {
-  const _Loaded(
-      {required this.state, required this.perks, required this.onUpgrade});
+  const _Loaded({required this.state, required this.onUpgrade});
   final SubscriptionLoaded state;
-  final Map<String, List<String>> perks;
   final ValueChanged<Plan> onUpgrade;
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final Subscription sub = state.current;
     return ListView(
       padding: EdgeInsets.fromLTRB(
@@ -148,7 +125,7 @@ class _Loaded extends StatelessWidget {
       children: <Widget>[
         _CurrentPlanBanner(sub: sub),
         const SizedBox(height: 20),
-        Text('Choose your plan',
+        Text(l.subChoosePlan,
             style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 12),
         for (final Plan plan in state.plans)
@@ -156,7 +133,6 @@ class _Loaded extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 12),
             child: _PlanCard(
               plan: plan,
-              perks: perks[plan.id] ?? const <String>[],
               isCurrent: sub.plan == plan.id,
               busy: state.checkoutInProgressPlanId == plan.id,
               onUpgrade: () => onUpgrade(plan),
@@ -168,7 +144,7 @@ class _Loaded extends StatelessWidget {
             child: TextButton(
               onPressed: () => _confirmCancel(context),
               style: TextButton.styleFrom(foregroundColor: AppColors.negative),
-              child: const Text('Cancel subscription'),
+              child: Text(l.subCancelSubscription),
             ),
           ),
       ],
@@ -176,22 +152,21 @@ class _Loaded extends StatelessWidget {
   }
 
   Future<void> _confirmCancel(BuildContext context) async {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final SubscriptionCubit cubit = context.read<SubscriptionCubit>();
     final bool? ok = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog.adaptive(
-        title: const Text('Cancel subscription?'),
-        content: const Text(
-            'Your plan stays active until the end of the current period, then '
-            'reverts to Free.'),
+        title: Text(l.subCancelTitle),
+        content: Text(l.subCancelBody),
         actions: <Widget>[
           TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Keep plan')),
+              child: Text(l.subKeepPlan)),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: TextButton.styleFrom(foregroundColor: AppColors.negative),
-            child: const Text('Cancel plan'),
+            child: Text(l.subCancelPlan),
           ),
         ],
       ),
@@ -211,6 +186,7 @@ class _CurrentPlanBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final String planName = sub.plan[0].toUpperCase() + sub.plan.substring(1);
     return Container(
       padding: const EdgeInsets.all(20),
@@ -228,7 +204,7 @@ class _CurrentPlanBanner extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text('Current plan',
+          Text(l.subCurrentPlan,
               style: TextStyle(color: Colors.white.withValues(alpha: 0.9))),
           const SizedBox(height: 4),
           Text('$planName${sub.isActive ? '' : ' · ${sub.status}'}',
@@ -240,8 +216,8 @@ class _CurrentPlanBanner extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               sub.cancelAtPeriodEnd
-                  ? 'Ends ${_fmt(sub.currentPeriodEnd!)}'
-                  : 'Renews ${_fmt(sub.currentPeriodEnd!)}',
+                  ? l.subEnds(_fmt(sub.currentPeriodEnd!))
+                  : l.subRenews(_fmt(sub.currentPeriodEnd!)),
               style: TextStyle(color: Colors.white.withValues(alpha: 0.9)),
             ),
           ],
@@ -256,22 +232,44 @@ class _CurrentPlanBanner extends StatelessWidget {
 class _PlanCard extends StatelessWidget {
   const _PlanCard({
     required this.plan,
-    required this.perks,
     required this.isCurrent,
     required this.busy,
     required this.onUpgrade,
   });
 
   final Plan plan;
-  final List<String> perks;
   final bool isCurrent;
   final bool busy;
   final VoidCallback onUpgrade;
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final bool highlight = plan.id == 'pro';
+
+    // Per-plan selling points — localized.
+    final List<String> perks = switch (plan.id) {
+      'free' => <String>[
+          l.subFreeInvoiceLimit,
+          l.subFreeExpenseTracking,
+          l.subFreeDashboard,
+        ],
+      'pro' => <String>[
+          l.subProUnlimitedInvoices,
+          l.subProAi,
+          l.subProReports,
+          l.subProPdfSharing,
+        ],
+      'business' => <String>[
+          l.subBusinessEverything,
+          l.subBusinessTeam,
+          l.subBusinessPriority,
+          l.subBusinessMulti,
+        ],
+      _ => const <String>[],
+    };
+
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -305,8 +303,8 @@ class _PlanCard extends StatelessWidget {
                     color: AppColors.brand.withValues(alpha: 0.18),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: const Text('Popular',
-                      style: TextStyle(
+                  child: Text(l.subPopular,
+                      style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                           color: AppColors.brand)),
@@ -324,7 +322,7 @@ class _PlanCard extends StatelessWidget {
             children: <Widget>[
               Text(
                 plan.isFree
-                    ? 'Free'
+                    ? l.subFree
                     : formatMoney(plan.priceEgp, currencyCode: 'EGP'),
                 style: Theme.of(context)
                     .textTheme
@@ -332,7 +330,8 @@ class _PlanCard extends StatelessWidget {
                     ?.copyWith(fontWeight: FontWeight.w800),
               ),
               if (!plan.isFree)
-                Text(' / month', style: Theme.of(context).textTheme.bodySmall),
+                Text(l.subPerMonth,
+                    style: Theme.of(context).textTheme.bodySmall),
             ],
           ),
           const SizedBox(height: 12),
@@ -352,14 +351,14 @@ class _PlanCard extends StatelessWidget {
             ),
           const SizedBox(height: 14),
           if (isCurrent)
-            const RaqimoButton.outline(
+            RaqimoButton.outline(
               onPressed: null,
-              label: 'Current plan',
+              label: l.subCurrentPlanButton,
             )
           else if (!plan.isFree)
             RaqimoButton.filled(
               onPressed: busy ? null : onUpgrade,
-              label: 'Upgrade to ${plan.nameEn}',
+              label: l.subUpgradeTo(plan.nameEn),
               loading: busy,
             ),
         ],

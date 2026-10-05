@@ -8,8 +8,11 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/chat_message.dart';
 import '../cubit/chat_cubit.dart';
 import '../cubit/chat_state.dart';
+import '../services/ai_tts_service.dart';
 import '../widgets/chat_bubble.dart';
 import '../widgets/quick_suggestion_chips.dart';
 import '../widgets/typing_indicator.dart';
@@ -48,9 +51,15 @@ class _AiChatViewState extends State<_AiChatView> {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final stt.SpeechToText _speech = stt.SpeechToText();
+  final AiTtsService _tts = AiTtsService();
+
   bool _speechAvailable = false;
   bool _listening = false;
   bool _sentInitial = false;
+
+  /// Tracks the id of the last AI message that was handed to TTS so we
+  /// never speak the same turn twice (e.g., on a notice-dismiss rebuild).
+  String? _lastSpokenMessageId;
 
   @override
   void initState() {
@@ -58,8 +67,6 @@ class _AiChatViewState extends State<_AiChatView> {
     _initSpeech();
     // Auto-send the starter prompt exactly once — after the first frame so
     // BlocProvider has created the ChatCubit and it is available via context.
-    // The BlocConsumer.listener fires only on STATE CHANGES (not initial state),
-    // so relying on it misses the ChatLoaded() initial emission.
     final String? prompt = widget.initialPrompt;
     if (prompt != null && prompt.trim().isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -108,7 +115,8 @@ class _AiChatViewState extends State<_AiChatView> {
   void _send([String? text]) {
     final String message = (text ?? _controller.text).trim();
     if (message.isEmpty) return;
-    context.read<ChatCubit>().send(message);
+    final String locale = Localizations.localeOf(context).languageCode;
+    context.read<ChatCubit>().send(message, locale: locale);
     _controller.clear();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
@@ -126,14 +134,24 @@ class _AiChatViewState extends State<_AiChatView> {
     _controller.dispose();
     _scrollController.dispose();
     _speech.stop();
+    _tts.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
-      // Pushed from root navigator — no brand cluster, just back + title.
-      appBar: const RaqimoAppBar(title: 'Raqimo AI'),
+      appBar: RaqimoAppBar(
+        title: l.aiChatTitle,
+        actions: <Widget>[
+          IconButton(
+            icon: Icon(_tts.muted ? Icons.volume_off : Icons.volume_up),
+            tooltip: _tts.muted ? l.aiChatUnmute : l.aiChatMute,
+            onPressed: () => setState(() => _tts.toggleMute()),
+          ),
+        ],
+      ),
       body: SafeArea(
         top: false,
         child: _body(context),
@@ -142,14 +160,33 @@ class _AiChatViewState extends State<_AiChatView> {
   }
 
   Widget _body(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final String locale = Localizations.localeOf(context).languageCode;
+
     return BlocConsumer<ChatCubit, ChatState>(
         listener: (BuildContext context, ChatState state) {
           if (state is ChatLoaded && state.actionNotice != null) {
-            AppSnackbar.success(context, state.actionNotice!);
+            final String noticeText = switch (state.actionNotice!) {
+              ChatActionNotice.done => l.aiActionDone,
+              ChatActionNotice.cancelled => l.aiActionCancelled,
+            };
+            AppSnackbar.success(context, noticeText);
+            // Speak the action notice aloud.
+            _tts.speak(noticeText, languageCode: locale);
             context.read<ChatCubit>().dismissNotice();
           }
           if (state is ChatLoaded && state.sendError != null) {
             AppSnackbar.error(context, state.sendError!);
+          }
+          // TTS: speak the AI's reply once per new message.
+          if (state is ChatLoaded && !state.sending &&
+              state.messages.isNotEmpty) {
+            final ChatMessage last = state.messages.last;
+            if (last.role == ChatRole.assistant &&
+                last.id != _lastSpokenMessageId) {
+              _lastSpokenMessageId = last.id;
+              _tts.speak(last.content, languageCode: locale);
+            }
           }
           // Auto-send is handled in initState (post-frame callback) to catch
           // the ChatLoaded initial state that BlocConsumer.listener misses.
@@ -185,7 +222,9 @@ class _AiChatViewState extends State<_AiChatView> {
                     const Padding(
                       padding: EdgeInsets.fromLTRB(16, 0, 16, 4),
                       child: Align(
-                        alignment: Alignment.centerLeft,
+                        // AlignmentDirectional.centerStart keeps the typing
+                        // indicator at the AI side in both LTR and RTL.
+                        alignment: AlignmentDirectional.centerStart,
                         child: TypingIndicator(),
                       ),
                     ),
@@ -211,6 +250,7 @@ class _EmptyChatView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -218,15 +258,16 @@ class _EmptyChatView extends StatelessWidget {
         children: <Widget>[
           const Icon(Icons.auto_awesome, color: AppColors.brand, size: 40),
           const SizedBox(height: 16),
-          Text('Welcome 👋', style: Theme.of(context).textTheme.headlineMedium),
+          Text(l.aiChatWelcomeTitle,
+              style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 8),
           Text(
-            "I'm Raqimo AI, your specialist accountant. Try: \"create an "
-            'invoice for Ahmed Trading" or ask about this month\'s profit.',
+            l.aiChatWelcomeBody,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 20),
-          Text('Quick start:', style: Theme.of(context).textTheme.bodySmall),
+          Text(l.aiChatQuickStart,
+              style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 8),
           QuickSuggestionChips(onTap: onSuggestionTap),
         ],
@@ -252,6 +293,7 @@ class _ChatInputBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -265,8 +307,7 @@ class _ChatInputBar extends StatelessWidget {
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => onSend(),
                 decoration: InputDecoration(
-                  hintText:
-                      listening ? 'Listening…' : 'Ask your AI Accountant…',
+                  hintText: listening ? l.aiChatListening : l.aiChatHintText,
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(24)),
                   contentPadding:
@@ -276,8 +317,9 @@ class _ChatInputBar extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             IconButton(
-              tooltip:
-                  speechAvailable ? 'Voice input' : 'Voice input unavailable',
+              tooltip: speechAvailable
+                  ? l.aiChatVoiceInput
+                  : l.aiChatVoiceUnavailable,
               onPressed: speechAvailable ? onMicPressed : null,
               icon: Icon(
                 listening ? Icons.stop_circle : Icons.mic_none,

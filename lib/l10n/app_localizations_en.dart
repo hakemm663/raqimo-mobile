@@ -1148,4 +1148,391 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifSettingsOsInstructions =>
       'Go to Settings → Notifications → Raqimo and enable notifications.';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get profileYou => 'You';
+
+  @override
+  String get profileNotificationsSubtitle => 'Push alerts & per-type settings';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get accountOwner => 'Owner';
+
+  @override
+  String get accountContact => 'Contact';
+
+  @override
+  String get accountOwnerName => 'Owner name';
+
+  @override
+  String get accountOwnerNameAr => 'Owner name (Arabic)';
+
+  @override
+  String get accountPhone => 'Phone';
+
+  @override
+  String get accountSignInMethods => 'Sign-in methods';
+
+  @override
+  String get accountUpdated => 'Account updated';
+
+  @override
+  String get dangerZone => 'DANGER ZONE';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account';
+
+  @override
+  String get deleteAccountBody =>
+      'This permanently deletes your account and every business you own — invoices, customers, expenses and payments. This cannot be undone.';
+
+  @override
+  String get deleteAccountAction => 'Delete account';
+
+  @override
+  String get accountDeleting => 'Deleting…';
+
+  @override
+  String get deleteAccountDialogTitle => 'Delete account?';
+
+  @override
+  String get deleteAccountDialogBody =>
+      'This is permanent and cannot be undone. Type \"delete\" to confirm.';
+
+  @override
+  String get googleLabel => 'Google';
+
+  @override
+  String get googleConnected => 'Connected';
+
+  @override
+  String googleConnectedEmail(String email) {
+    return 'Connected — $email';
+  }
+
+  @override
+  String get googleNotConnected => 'Not connected';
+
+  @override
+  String get googleLinked => 'Linked';
+
+  @override
+  String get bpBusinessDetails => 'Business details';
+
+  @override
+  String get bpTaxRegistration => 'Tax & registration';
+
+  @override
+  String get bpPaymentDetails => 'Payment details';
+
+  @override
+  String get bpBusinessNameAr => 'Business name (Arabic)';
+
+  @override
+  String get bpAddress => 'Address';
+
+  @override
+  String get bpTaxNumber => 'Tax number';
+
+  @override
+  String get bpCommercialRegister => 'Commercial register';
+
+  @override
+  String get bpDefaultCurrency => 'Default currency';
+
+  @override
+  String get bpDefaultVatRate => 'Default VAT rate (%)';
+
+  @override
+  String get bpBankName => 'Bank name';
+
+  @override
+  String get bpBankAccountNumber => 'Bank account number';
+
+  @override
+  String get bpIban => 'IBAN';
+
+  @override
+  String get bpInstapayHandle => 'InstaPay handle';
+
+  @override
+  String get bpWalletNumber => 'Wallet number';
+
+  @override
+  String get bpLogoTitle => 'Business logo';
+
+  @override
+  String get bpLogoSubtitle =>
+      'PNG, JPG or WebP · up to 5 MB. Appears on your invoices.';
+
+  @override
+  String get bpChangeLogo => 'Change logo';
+
+  @override
+  String get bpAddLogo => 'Add logo';
+
+  @override
+  String bpGalleryError(String error) {
+    return 'Couldn\'t open the gallery: $error';
+  }
+
+  @override
+  String get bpLogoTooLarge => 'Logo must be 5 MB or smaller.';
+
+  @override
+  String get bpLogoFormat => 'Use a PNG, JPG or WebP image.';
+
+  @override
+  String get bpSaved => 'Business profile saved';
+
+  @override
+  String get vatRangeError => '0–100 only';
+
+  @override
+  String get subChoosePlan => 'Choose your plan';
+
+  @override
+  String get subCurrentPlan => 'Current plan';
+
+  @override
+  String subEnds(String date) {
+    return 'Ends $date';
+  }
+
+  @override
+  String subRenews(String date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String get subPopular => 'Popular';
+
+  @override
+  String get subFree => 'Free';
+
+  @override
+  String get subPerMonth => ' / month';
+
+  @override
+  String get subCurrentPlanButton => 'Current plan';
+
+  @override
+  String subUpgradeTo(String name) {
+    return 'Upgrade to $name';
+  }
+
+  @override
+  String get subCancelSubscription => 'Cancel subscription';
+
+  @override
+  String get subCancelTitle => 'Cancel subscription?';
+
+  @override
+  String get subCancelBody =>
+      'Your plan stays active until the end of the current period, then reverts to Free.';
+
+  @override
+  String get subKeepPlan => 'Keep plan';
+
+  @override
+  String get subCancelPlan => 'Cancel plan';
+
+  @override
+  String get subUpgradeDialogTitle => 'Upgrade your plan';
+
+  @override
+  String get subCheckoutUnavailableBody =>
+      'Online checkout is temporarily unavailable.\n\nEmail us at raqimosupport@gmail.com and we\'ll upgrade your account within one business day.';
+
+  @override
+  String get subSendEmail => 'Send email';
+
+  @override
+  String get subCouldNotOpenPayment => 'Could not open the payment page';
+
+  @override
+  String get subFreeInvoiceLimit => 'Up to 10 invoices / month';
+
+  @override
+  String get subFreeExpenseTracking => 'Expense tracking';
+
+  @override
+  String get subFreeDashboard => 'Basic dashboard';
+
+  @override
+  String get subProUnlimitedInvoices => 'Unlimited invoices';
+
+  @override
+  String get subProAi => 'AI Accountant (full access)';
+
+  @override
+  String get subProReports => 'Advanced reports & analysis';
+
+  @override
+  String get subProPdfSharing => 'PDF & WhatsApp invoice sharing';
+
+  @override
+  String get subBusinessEverything => 'Everything in Pro';
+
+  @override
+  String get subBusinessTeam => 'Team members & roles';
+
+  @override
+  String get subBusinessPriority => 'Priority support';
+
+  @override
+  String get subBusinessMulti => 'Multi-business';
+
+  @override
+  String get ppSubtitle => 'How Raqimo collects, uses, and protects your data.';
+
+  @override
+  String get ppSection1Title => '1. Information We Collect';
+
+  @override
+  String get ppSection1Body =>
+      'Raqimo collects information you provide directly:\n\n• Account data — your name, email address, and password when you create an account.\n• Business data — your business name, logo, tax number, and payment details you enter.\n• Transaction data — invoices, expenses, customers, products, and payments you create inside the app.\n• Device data — your device type, operating system version, and a push-notification token (FCM) so we can deliver alerts.';
+
+  @override
+  String get ppSection2Title => '2. How We Use Your Information';
+
+  @override
+  String get ppSection2Body =>
+      'We use your information solely to provide and improve Raqimo:\n\n• Delivering the features you request (invoicing, expenses, reports, AI insights).\n• Sending push notifications about invoice views, payments, and overdue alerts — only when you have enabled them.\n• Diagnosing errors and improving app reliability.\n• Processing your subscription through our payment partner.';
+
+  @override
+  String get ppSection3Title => '3. Data Storage and Security';
+
+  @override
+  String get ppSection3Body =>
+      'Your data is stored on Supabase (supabase.com), a SOC 2 Type II certified infrastructure provider hosted in the EU. All data is encrypted in transit (TLS 1.3) and at rest (AES-256). We never sell, rent, or trade your personal information.';
+
+  @override
+  String get ppSection4Title => '4. Third-Party Services';
+
+  @override
+  String get ppSection4Body =>
+      'Raqimo integrates with the following third parties:\n\n• Supabase — database and authentication.\n• Firebase Cloud Messaging — push notifications.\n• Paymob — subscription billing (card data never touches our servers).\n• Google Sign-In / Apple Sign-In — optional OAuth login.\n\nEach third party has its own privacy policy which governs the data they process.';
+
+  @override
+  String get ppSection5Title => '5. Data Retention';
+
+  @override
+  String get ppSection5Body =>
+      'We retain your data for as long as your account is active. If you delete your account, all personal data and business records are permanently erased within 30 days. Anonymised aggregate statistics may be retained for product analytics.';
+
+  @override
+  String get ppSection6Title => '6. Your Rights';
+
+  @override
+  String get ppSection6Body =>
+      'You may at any time:\n\n• Access — request a copy of your data.\n• Correct — update inaccurate information in the app.\n• Delete — remove your account and all associated data from the Account & security screen.\n• Portability — request an export of your data.\n\nTo exercise these rights, email raqimosupport@gmail.com.';
+
+  @override
+  String get ppSection7Title => '7. Children\'s Privacy';
+
+  @override
+  String get ppSection7Body =>
+      'Raqimo is designed for business use by adults. We do not knowingly collect personal information from anyone under the age of 18.';
+
+  @override
+  String get ppSection8Title => '8. Changes to This Policy';
+
+  @override
+  String get ppSection8Body =>
+      'We may update this privacy policy from time to time. When we do, we will update the \"Last updated\" date below and, for material changes, notify you via email or an in-app notice.';
+
+  @override
+  String get ppSection9Title => '9. Contact Us';
+
+  @override
+  String get ppSection9Body =>
+      'Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: raqimo.com';
+
+  @override
+  String get ppLastUpdated => 'Last updated: 1 October 2025';
+
+  @override
+  String get homeSendReminderPrompt =>
+      'Draft a payment reminder for my most overdue customer and help me send it.';
+
+  @override
+  String get homeShareInvoicePrompt =>
+      'Help me share my latest unpaid invoice with my customer.';
+
+  @override
+  String get homeRecordPaymentPrompt =>
+      'Help me record a payment on my top outstanding invoice.';
+
+  @override
+  String get aiChatTitle => 'Raqimo AI';
+
+  @override
+  String get aiChatWelcomeTitle => 'Welcome 👋';
+
+  @override
+  String get aiChatWelcomeBody =>
+      'I\'m Raqimo AI, your specialist accountant. Try: \"create an invoice for Ahmed Trading\" or ask about this month\'s profit.';
+
+  @override
+  String get aiChatQuickStart => 'Quick start:';
+
+  @override
+  String get aiChatHintText => 'Ask your AI Accountant…';
+
+  @override
+  String get aiChatListening => 'Listening…';
+
+  @override
+  String get aiChatVoiceInput => 'Voice input';
+
+  @override
+  String get aiChatVoiceUnavailable => 'Voice input unavailable';
+
+  @override
+  String get aiChatMute => 'Mute voice';
+
+  @override
+  String get aiChatUnmute => 'Unmute voice';
+
+  @override
+  String get aiChatSuggestion1 => 'Analyze this month\'s profit';
+
+  @override
+  String get aiChatSuggestion2 => 'Which invoices are overdue?';
+
+  @override
+  String get aiChatSuggestion3 =>
+      'Draft a WhatsApp reminder for my oldest unpaid invoice';
+
+  @override
+  String get aiChatSuggestion4 =>
+      'What should I focus on to improve cash flow?';
+
+  @override
+  String get aiActionDone => 'Done — saved to your books.';
+
+  @override
+  String get aiActionCancelled => 'Cancelled.';
+
+  @override
+  String get aiCouldNotReachAi => 'Could not reach the AI Accountant.';
+
+  @override
+  String get aiCouldNotComplete => 'Could not complete that action.';
+
+  @override
+  String get aiCouldNotCancel => 'Could not cancel that action.';
 }

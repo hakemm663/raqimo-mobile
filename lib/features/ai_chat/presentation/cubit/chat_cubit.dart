@@ -24,7 +24,9 @@ class ChatCubit extends Cubit<ChatState> {
   ChatCubit(this._askAi, this._confirmProposal, this._rejectProposal)
       : super(const ChatLoaded(<ChatMessage>[]));
 
-  Future<void> send(String text) async {
+  /// [locale] is the app's active BCP-47 language code ('en' or 'ar').
+  /// It is forwarded to the backend so the AI replies in the app's language.
+  Future<void> send(String text, {String locale = 'en'}) async {
     final ChatState current = state;
     final List<ChatMessage> existing =
         current is ChatLoaded ? current.messages : <ChatMessage>[];
@@ -43,10 +45,12 @@ class ChatCubit extends Cubit<ChatState> {
       question: text,
       conversationId: _conversationId,
       history: existing,
+      locale: locale,
     ));
 
     result.fold(
       // Keep the user's own message even if the AI call failed.
+      // fallback is English — §AI-ERR: inject locale for full localisation.
       (Failure f) => emit(ChatLoaded(
         <ChatMessage>[...existing, optimisticUserMessage],
         sending: false,
@@ -75,7 +79,7 @@ class ChatCubit extends Cubit<ChatState> {
       )),
       (_) => emit(_removeProposal(proposalId).copyWith(
         sending: false,
-        actionNotice: 'Done — saved to your books.',
+        actionNotice: ChatActionNotice.done,
       )),
     );
   }
@@ -93,7 +97,7 @@ class ChatCubit extends Cubit<ChatState> {
       )),
       (_) => emit(_removeProposal(proposalId).copyWith(
         sending: false,
-        actionNotice: 'Cancelled.',
+        actionNotice: ChatActionNotice.cancelled,
       )),
     );
   }

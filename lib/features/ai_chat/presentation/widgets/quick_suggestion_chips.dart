@@ -1,26 +1,29 @@
 import 'package:flutter/material.dart';
 
-/// Starter prompts shown when the conversation is empty — same idea as
-/// the web app's "أوامر سريعة للبدء" grid (analyze this month's profit,
-/// which invoices are overdue, log an expense, forecast revenue).
+import '../../../../l10n/app_localizations.dart';
+
+/// Starter prompts shown when the conversation is empty.
+///
+/// Strings are fully localized (EN + AR). In Arabic locale the chips send
+/// Arabic text, which the backend auto-detects and uses to reply in Arabic.
 class QuickSuggestionChips extends StatelessWidget {
   const QuickSuggestionChips({required this.onTap, super.key});
 
   final ValueChanged<String> onTap;
 
-  static const List<String> _suggestions = <String>[
-    'Analyze this month\'s profit',
-    'Which invoices are overdue?',
-    'Draft a WhatsApp reminder for my oldest unpaid invoice',
-    'What should I focus on to improve cash flow?',
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final List<String> suggestions = <String>[
+      l.aiChatSuggestion1,
+      l.aiChatSuggestion2,
+      l.aiChatSuggestion3,
+      l.aiChatSuggestion4,
+    ];
     return Wrap(
       spacing: 8,
       runSpacing: 8,
-      children: _suggestions
+      children: suggestions
           .map(
             (String s) => ActionChip(
               label: Text(s),

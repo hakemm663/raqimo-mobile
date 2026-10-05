@@ -5,6 +5,7 @@ abstract interface class AiChatRemoteDataSource {
     required String question,
     String? conversationId,
     List<Map<String, String>> history,
+    String locale,
   });
   Future<void> confirm(String proposalId);
   Future<void> reject(String proposalId);
@@ -20,9 +21,14 @@ class AiChatRemoteDataSourceImpl implements AiChatRemoteDataSource {
     required String question,
     String? conversationId,
     List<Map<String, String>> history = const <Map<String, String>>[],
+    String locale = 'en',
   }) async {
     final dynamic data = await _client.post('/ai/ask', body: {
       'question': question,
+      // NOTE(§AI-1): The backend AskDto must add `language?: 'ar' | 'en'` for
+      // this to take effect. Until then the backend auto-detects from question
+      // text. See docs/BACKEND_REQUESTS.md §AI-1.
+      'language': locale == 'ar' ? 'ar' : 'en',
       if (conversationId != null) 'conversationId': conversationId,
       if (history.isNotEmpty) 'history': history,
     });

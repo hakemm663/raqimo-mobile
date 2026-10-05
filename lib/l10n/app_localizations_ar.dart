@@ -1157,4 +1157,390 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notifSettingsOsInstructions =>
       'اذهب إلى الإعدادات ← الإشعارات ← رقيمو وفعّل الإشعارات.';
+
+  @override
+  String get saveChanges => 'حفظ التغييرات';
+
+  @override
+  String get profileYou => 'أنت';
+
+  @override
+  String get profileNotificationsSubtitle => 'تنبيهات ورسائل حسب النوع';
+
+  @override
+  String get themeSystem => 'تلقائي';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get accountOwner => 'المالك';
+
+  @override
+  String get accountContact => 'التواصل';
+
+  @override
+  String get accountOwnerName => 'اسم المالك';
+
+  @override
+  String get accountOwnerNameAr => 'اسم المالك (بالعربية)';
+
+  @override
+  String get accountPhone => 'رقم الهاتف';
+
+  @override
+  String get accountSignInMethods => 'طرق تسجيل الدخول';
+
+  @override
+  String get accountUpdated => 'تم تحديث الحساب';
+
+  @override
+  String get dangerZone => 'منطقة الخطر';
+
+  @override
+  String get deleteAccountTitle => 'حذف حسابك';
+
+  @override
+  String get deleteAccountBody =>
+      'هذا يحذف حسابك بشكل نهائي وكل نشاط تجاري تملكه — الفواتير والعملاء والمصروفات والمدفوعات. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get deleteAccountAction => 'حذف الحساب';
+
+  @override
+  String get accountDeleting => 'جارٍ الحذف…';
+
+  @override
+  String get deleteAccountDialogTitle => 'حذف الحساب؟';
+
+  @override
+  String get deleteAccountDialogBody =>
+      'هذا نهائي ولا يمكن التراجع عنه. اكتب \"delete\" للتأكيد.';
+
+  @override
+  String get googleLabel => 'جوجل';
+
+  @override
+  String get googleConnected => 'مرتبط';
+
+  @override
+  String googleConnectedEmail(String email) {
+    return 'مرتبط — $email';
+  }
+
+  @override
+  String get googleNotConnected => 'غير مرتبط';
+
+  @override
+  String get googleLinked => 'مرتبط';
+
+  @override
+  String get bpBusinessDetails => 'تفاصيل النشاط التجاري';
+
+  @override
+  String get bpTaxRegistration => 'الضريبة والتسجيل';
+
+  @override
+  String get bpPaymentDetails => 'بيانات الدفع';
+
+  @override
+  String get bpBusinessNameAr => 'اسم النشاط التجاري (بالعربية)';
+
+  @override
+  String get bpAddress => 'العنوان';
+
+  @override
+  String get bpTaxNumber => 'الرقم الضريبي';
+
+  @override
+  String get bpCommercialRegister => 'السجل التجاري';
+
+  @override
+  String get bpDefaultCurrency => 'العملة الافتراضية';
+
+  @override
+  String get bpDefaultVatRate => 'نسبة الضريبة الافتراضية (%)';
+
+  @override
+  String get bpBankName => 'اسم البنك';
+
+  @override
+  String get bpBankAccountNumber => 'رقم الحساب البنكي';
+
+  @override
+  String get bpIban => 'آيبان (IBAN)';
+
+  @override
+  String get bpInstapayHandle => 'معرّف InstaPay';
+
+  @override
+  String get bpWalletNumber => 'رقم المحفظة';
+
+  @override
+  String get bpLogoTitle => 'شعار النشاط التجاري';
+
+  @override
+  String get bpLogoSubtitle =>
+      'PNG أو JPG أو WebP · حتى 5 ميجابايت. يظهر على فواتيرك.';
+
+  @override
+  String get bpChangeLogo => 'تغيير الشعار';
+
+  @override
+  String get bpAddLogo => 'إضافة شعار';
+
+  @override
+  String bpGalleryError(String error) {
+    return 'تعذّر فتح المعرض: $error';
+  }
+
+  @override
+  String get bpLogoTooLarge => 'يجب ألا يتجاوز الشعار 5 ميجابايت.';
+
+  @override
+  String get bpLogoFormat => 'استخدم صورة PNG أو JPG أو WebP.';
+
+  @override
+  String get bpSaved => 'تم حفظ الملف التجاري';
+
+  @override
+  String get vatRangeError => 'من 0 إلى 100 فقط';
+
+  @override
+  String get subChoosePlan => 'اختر خطتك';
+
+  @override
+  String get subCurrentPlan => 'الخطة الحالية';
+
+  @override
+  String subEnds(String date) {
+    return 'تنتهي $date';
+  }
+
+  @override
+  String subRenews(String date) {
+    return 'تتجدد $date';
+  }
+
+  @override
+  String get subPopular => 'الأشهر';
+
+  @override
+  String get subFree => 'مجانية';
+
+  @override
+  String get subPerMonth => ' / شهر';
+
+  @override
+  String get subCurrentPlanButton => 'خطتك الحالية';
+
+  @override
+  String subUpgradeTo(String name) {
+    return 'الترقية إلى $name';
+  }
+
+  @override
+  String get subCancelSubscription => 'إلغاء الاشتراك';
+
+  @override
+  String get subCancelTitle => 'إلغاء الاشتراك؟';
+
+  @override
+  String get subCancelBody =>
+      'تبقى خطتك نشطة حتى نهاية الفترة الحالية، ثم تعود إلى المجانية.';
+
+  @override
+  String get subKeepPlan => 'إبقاء الخطة';
+
+  @override
+  String get subCancelPlan => 'إلغاء الخطة';
+
+  @override
+  String get subUpgradeDialogTitle => 'ترقية خطتك';
+
+  @override
+  String get subCheckoutUnavailableBody =>
+      'الدفع الإلكتروني غير متاح مؤقتًا.\n\nراسلنا على raqimosupport@gmail.com وسنرقّي حسابك خلال يوم عمل واحد.';
+
+  @override
+  String get subSendEmail => 'إرسال بريد';
+
+  @override
+  String get subCouldNotOpenPayment => 'تعذّر فتح صفحة الدفع';
+
+  @override
+  String get subFreeInvoiceLimit => 'حتى 10 فواتير / شهر';
+
+  @override
+  String get subFreeExpenseTracking => 'تتبع المصروفات';
+
+  @override
+  String get subFreeDashboard => 'لوحة تحكم أساسية';
+
+  @override
+  String get subProUnlimitedInvoices => 'فواتير غير محدودة';
+
+  @override
+  String get subProAi => 'محاسب ذكي (وصول كامل)';
+
+  @override
+  String get subProReports => 'تقارير وتحليلات متقدمة';
+
+  @override
+  String get subProPdfSharing => 'مشاركة الفواتير بـ PDF وواتساب';
+
+  @override
+  String get subBusinessEverything => 'كل مزايا Pro';
+
+  @override
+  String get subBusinessTeam => 'أعضاء الفريق والأدوار';
+
+  @override
+  String get subBusinessPriority => 'دعم بأولوية';
+
+  @override
+  String get subBusinessMulti => 'متعدد الأنشطة التجارية';
+
+  @override
+  String get ppSubtitle => 'كيف تجمع رقيمو بياناتك وتستخدمها وتحميها.';
+
+  @override
+  String get ppSection1Title => '١. المعلومات التي نجمعها';
+
+  @override
+  String get ppSection1Body =>
+      'تجمع رقيمو المعلومات التي تقدّمها مباشرةً:\n\n• بيانات الحساب — اسمك وبريدك الإلكتروني وكلمة المرور عند إنشاء الحساب.\n• بيانات النشاط التجاري — اسم نشاطك وشعاره ورقمك الضريبي وبيانات الدفع التي تُدخلها.\n• بيانات المعاملات — الفواتير والمصروفات والعملاء والمنتجات والمدفوعات التي تنشئها داخل التطبيق.\n• بيانات الجهاز — نوع جهازك وإصدار نظام التشغيل ورمز إشعار الدفع (FCM) لإيصال التنبيهات.';
+
+  @override
+  String get ppSection2Title => '٢. كيف نستخدم معلوماتك';
+
+  @override
+  String get ppSection2Body =>
+      'نستخدم معلوماتك فقط لتقديم رقيمو وتحسينها:\n\n• تقديم الميزات التي تطلبها (الفواتير والمصروفات والتقارير ورؤى الذكاء الاصطناعي).\n• إرسال إشعارات الدفع حول مشاهدات الفواتير والمدفوعات وتنبيهات التأخر — فقط عند تفعيلها.\n• تشخيص الأخطاء وتحسين موثوقية التطبيق.\n• معالجة اشتراكك عبر شريك الدفع.';
+
+  @override
+  String get ppSection3Title => '٣. تخزين البيانات والأمان';
+
+  @override
+  String get ppSection3Body =>
+      'تُخزَّن بياناتك على Supabase (supabase.com)، وهي بنية تحتية معتمدة بمعيار SOC 2 Type II وتعمل من الاتحاد الأوروبي. جميع البيانات مشفّرة أثناء النقل (TLS 1.3) وعند التخزين (AES-256). لا نبيع معلوماتك الشخصية أو نستأجرها أو نتاجر بها.';
+
+  @override
+  String get ppSection4Title => '٤. خدمات الطرف الثالث';
+
+  @override
+  String get ppSection4Body =>
+      'تتكامل رقيمو مع الأطراف الثالثة التالية:\n\n• Supabase — قاعدة البيانات والمصادقة.\n• Firebase Cloud Messaging — إشعارات الدفع.\n• Paymob — فوترة الاشتراكات (لا تصل بيانات البطاقة إلى خوادمنا).\n• تسجيل الدخول بجوجل / Apple — تسجيل دخول اختياري عبر OAuth.\n\nلكل طرف ثالث سياسة خصوصية خاصة به تحكم البيانات التي يعالجها.';
+
+  @override
+  String get ppSection5Title => '٥. الاحتفاظ بالبيانات';
+
+  @override
+  String get ppSection5Body =>
+      'نحتفظ ببياناتك طالما حسابك نشط. عند حذف حسابك، تُمحى جميع البيانات الشخصية وسجلات الأعمال نهائيًا خلال 30 يومًا. قد نحتفظ بإحصائيات مجمّعة ومجهولة الهوية لأغراض تحليل المنتج.';
+
+  @override
+  String get ppSection6Title => '٦. حقوقك';
+
+  @override
+  String get ppSection6Body =>
+      'يحق لك في أي وقت:\n\n• الوصول — طلب نسخة من بياناتك.\n• التصحيح — تحديث المعلومات غير الدقيقة داخل التطبيق.\n• الحذف — إزالة حسابك وجميع بياناته من شاشة الحساب والأمان.\n• قابلية النقل — طلب تصدير بياناتك.\n\nلممارسة هذه الحقوق، راسلنا على raqimosupport@gmail.com.';
+
+  @override
+  String get ppSection7Title => '٧. خصوصية الأطفال';
+
+  @override
+  String get ppSection7Body =>
+      'صُمِّمت رقيمو للاستخدام التجاري من قِبَل البالغين. لا نجمع عن قصد معلومات شخصية من أي شخص دون سن 18 عامًا.';
+
+  @override
+  String get ppSection8Title => '٨. التغييرات على هذه السياسة';
+
+  @override
+  String get ppSection8Body =>
+      'قد نحدّث سياسة الخصوصية هذه من وقت لآخر. عند ذلك، سنحدّث تاريخ «آخر تحديث» أدناه، وللتغييرات الجوهرية سنخطرك عبر البريد الإلكتروني أو إشعار داخل التطبيق.';
+
+  @override
+  String get ppSection9Title => '٩. تواصل معنا';
+
+  @override
+  String get ppSection9Body =>
+      'لأسئلتك وطلباتك وشكاواك حول سياسة الخصوصية:\n\nالبريد الإلكتروني: raqimosupport@gmail.com\nالموقع: raqimo.com';
+
+  @override
+  String get ppLastUpdated => 'آخر تحديث: 1 أكتوبر 2025';
+
+  @override
+  String get homeSendReminderPrompt =>
+      'ساعدني في كتابة تذكير بالدفع لأكثر عميل متأخر عندي وابعته له.';
+
+  @override
+  String get homeShareInvoicePrompt =>
+      'ساعدني في مشاركة آخر فاتورة غير مدفوعة مع عميلي.';
+
+  @override
+  String get homeRecordPaymentPrompt =>
+      'ساعدني في تسجيل دفعة على أكبر فاتورة مستحقة عندي.';
+
+  @override
+  String get aiChatTitle => 'رقيمو AI';
+
+  @override
+  String get aiChatWelcomeTitle => 'أهلاً 👋';
+
+  @override
+  String get aiChatWelcomeBody =>
+      'أنا رقيمو AI، محاسبك المتخصص. جرّب: \"اعمل فاتورة لأحمد للتجارة\" أو اسأل عن أرباح الشهر ده.';
+
+  @override
+  String get aiChatQuickStart => 'ابدأ بـ:';
+
+  @override
+  String get aiChatHintText => 'اسأل محاسبك الذكي…';
+
+  @override
+  String get aiChatListening => 'جارٍ الاستماع…';
+
+  @override
+  String get aiChatVoiceInput => 'إدخال صوتي';
+
+  @override
+  String get aiChatVoiceUnavailable => 'الإدخال الصوتي غير متاح';
+
+  @override
+  String get aiChatMute => 'كتم الصوت';
+
+  @override
+  String get aiChatUnmute => 'تشغيل الصوت';
+
+  @override
+  String get aiChatSuggestion1 => 'حلّل أرباح الشهر ده';
+
+  @override
+  String get aiChatSuggestion2 => 'أنهي الفواتير متأخرة؟';
+
+  @override
+  String get aiChatSuggestion3 => 'اكتب تذكير واتساب لأقدم فاتورة مش متدفعة';
+
+  @override
+  String get aiChatSuggestion4 =>
+      'إيه اللي المفروض أركز عليه عشان أحسّن التدفق النقدي؟';
+
+  @override
+  String get aiActionDone => 'تم — تم الحفظ في دفاترك.';
+
+  @override
+  String get aiActionCancelled => 'تم الإلغاء.';
+
+  @override
+  String get aiCouldNotReachAi => 'تعذّر الوصول إلى المحاسب الذكي.';
+
+  @override
+  String get aiCouldNotComplete => 'تعذّر إتمام الإجراء.';
+
+  @override
+  String get aiCouldNotCancel => 'تعذّر إلغاء الإجراء.';
 }

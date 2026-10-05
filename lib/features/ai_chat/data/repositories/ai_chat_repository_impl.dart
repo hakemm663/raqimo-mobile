@@ -20,6 +20,7 @@ class AiChatRepositoryImpl implements AiChatRepository {
     required String question,
     String? conversationId,
     List<ChatMessage> history = const <ChatMessage>[],
+    String locale = 'en',
   }) async {
     try {
       final Map<String, dynamic> data = await _remote.ask(
@@ -31,6 +32,7 @@ class AiChatRepositoryImpl implements AiChatRepository {
                   'content': m.content,
                 })
             .toList(growable: false),
+        locale: locale,
       );
       return right(AiAskResultModel.fromJson(data));
     } on BackendApiException catch (e) {

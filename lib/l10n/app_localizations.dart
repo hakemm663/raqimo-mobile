@@ -2144,6 +2144,720 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to Settings → Notifications → Raqimo and enable notifications.'**
   String get notifSettingsOsInstructions;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @profileYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get profileYou;
+
+  /// No description provided for @profileNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Push alerts & per-type settings'**
+  String get profileNotificationsSubtitle;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @accountOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get accountOwner;
+
+  /// No description provided for @accountContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get accountContact;
+
+  /// No description provided for @accountOwnerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner name'**
+  String get accountOwnerName;
+
+  /// No description provided for @accountOwnerNameAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner name (Arabic)'**
+  String get accountOwnerNameAr;
+
+  /// No description provided for @accountPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get accountPhone;
+
+  /// No description provided for @accountSignInMethods.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in methods'**
+  String get accountSignInMethods;
+
+  /// No description provided for @accountUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Account updated'**
+  String get accountUpdated;
+
+  /// No description provided for @dangerZone.
+  ///
+  /// In en, this message translates to:
+  /// **'DANGER ZONE'**
+  String get dangerZone;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account and every business you own — invoices, customers, expenses and payments. This cannot be undone.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountAction;
+
+  /// No description provided for @accountDeleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting…'**
+  String get accountDeleting;
+
+  /// No description provided for @deleteAccountDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get deleteAccountDialogTitle;
+
+  /// No description provided for @deleteAccountDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is permanent and cannot be undone. Type \"delete\" to confirm.'**
+  String get deleteAccountDialogBody;
+
+  /// No description provided for @googleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get googleLabel;
+
+  /// No description provided for @googleConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get googleConnected;
+
+  /// No description provided for @googleConnectedEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected — {email}'**
+  String googleConnectedEmail(String email);
+
+  /// No description provided for @googleNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get googleNotConnected;
+
+  /// No description provided for @googleLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked'**
+  String get googleLinked;
+
+  /// No description provided for @bpBusinessDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Business details'**
+  String get bpBusinessDetails;
+
+  /// No description provided for @bpTaxRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax & registration'**
+  String get bpTaxRegistration;
+
+  /// No description provided for @bpPaymentDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details'**
+  String get bpPaymentDetails;
+
+  /// No description provided for @bpBusinessNameAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Business name (Arabic)'**
+  String get bpBusinessNameAr;
+
+  /// No description provided for @bpAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get bpAddress;
+
+  /// No description provided for @bpTaxNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax number'**
+  String get bpTaxNumber;
+
+  /// No description provided for @bpCommercialRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial register'**
+  String get bpCommercialRegister;
+
+  /// No description provided for @bpDefaultCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Default currency'**
+  String get bpDefaultCurrency;
+
+  /// No description provided for @bpDefaultVatRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Default VAT rate (%)'**
+  String get bpDefaultVatRate;
+
+  /// No description provided for @bpBankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank name'**
+  String get bpBankName;
+
+  /// No description provided for @bpBankAccountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account number'**
+  String get bpBankAccountNumber;
+
+  /// No description provided for @bpIban.
+  ///
+  /// In en, this message translates to:
+  /// **'IBAN'**
+  String get bpIban;
+
+  /// No description provided for @bpInstapayHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'InstaPay handle'**
+  String get bpInstapayHandle;
+
+  /// No description provided for @bpWalletNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet number'**
+  String get bpWalletNumber;
+
+  /// No description provided for @bpLogoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Business logo'**
+  String get bpLogoTitle;
+
+  /// No description provided for @bpLogoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG, JPG or WebP · up to 5 MB. Appears on your invoices.'**
+  String get bpLogoSubtitle;
+
+  /// No description provided for @bpChangeLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Change logo'**
+  String get bpChangeLogo;
+
+  /// No description provided for @bpAddLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add logo'**
+  String get bpAddLogo;
+
+  /// No description provided for @bpGalleryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the gallery: {error}'**
+  String bpGalleryError(String error);
+
+  /// No description provided for @bpLogoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo must be 5 MB or smaller.'**
+  String get bpLogoTooLarge;
+
+  /// No description provided for @bpLogoFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a PNG, JPG or WebP image.'**
+  String get bpLogoFormat;
+
+  /// No description provided for @bpSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Business profile saved'**
+  String get bpSaved;
+
+  /// No description provided for @vatRangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'0–100 only'**
+  String get vatRangeError;
+
+  /// No description provided for @subChoosePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your plan'**
+  String get subChoosePlan;
+
+  /// No description provided for @subCurrentPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get subCurrentPlan;
+
+  /// No description provided for @subEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date}'**
+  String subEnds(String date);
+
+  /// No description provided for @subRenews.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews {date}'**
+  String subRenews(String date);
+
+  /// No description provided for @subPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get subPopular;
+
+  /// No description provided for @subFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get subFree;
+
+  /// No description provided for @subPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **' / month'**
+  String get subPerMonth;
+
+  /// No description provided for @subCurrentPlanButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get subCurrentPlanButton;
+
+  /// No description provided for @subUpgradeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to {name}'**
+  String subUpgradeTo(String name);
+
+  /// No description provided for @subCancelSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel subscription'**
+  String get subCancelSubscription;
+
+  /// No description provided for @subCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel subscription?'**
+  String get subCancelTitle;
+
+  /// No description provided for @subCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan stays active until the end of the current period, then reverts to Free.'**
+  String get subCancelBody;
+
+  /// No description provided for @subKeepPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep plan'**
+  String get subKeepPlan;
+
+  /// No description provided for @subCancelPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel plan'**
+  String get subCancelPlan;
+
+  /// No description provided for @subUpgradeDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade your plan'**
+  String get subUpgradeDialogTitle;
+
+  /// No description provided for @subCheckoutUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Online checkout is temporarily unavailable.\n\nEmail us at raqimosupport@gmail.com and we\'ll upgrade your account within one business day.'**
+  String get subCheckoutUnavailableBody;
+
+  /// No description provided for @subSendEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Send email'**
+  String get subSendEmail;
+
+  /// No description provided for @subCouldNotOpenPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the payment page'**
+  String get subCouldNotOpenPayment;
+
+  /// No description provided for @subFreeInvoiceLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 10 invoices / month'**
+  String get subFreeInvoiceLimit;
+
+  /// No description provided for @subFreeExpenseTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense tracking'**
+  String get subFreeExpenseTracking;
+
+  /// No description provided for @subFreeDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic dashboard'**
+  String get subFreeDashboard;
+
+  /// No description provided for @subProUnlimitedInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited invoices'**
+  String get subProUnlimitedInvoices;
+
+  /// No description provided for @subProAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Accountant (full access)'**
+  String get subProAi;
+
+  /// No description provided for @subProReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced reports & analysis'**
+  String get subProReports;
+
+  /// No description provided for @subProPdfSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF & WhatsApp invoice sharing'**
+  String get subProPdfSharing;
+
+  /// No description provided for @subBusinessEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in Pro'**
+  String get subBusinessEverything;
+
+  /// No description provided for @subBusinessTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team members & roles'**
+  String get subBusinessTeam;
+
+  /// No description provided for @subBusinessPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority support'**
+  String get subBusinessPriority;
+
+  /// No description provided for @subBusinessMulti.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-business'**
+  String get subBusinessMulti;
+
+  /// No description provided for @ppSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How Raqimo collects, uses, and protects your data.'**
+  String get ppSubtitle;
+
+  /// No description provided for @ppSection1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Information We Collect'**
+  String get ppSection1Title;
+
+  /// No description provided for @ppSection1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo collects information you provide directly:\n\n• Account data — your name, email address, and password when you create an account.\n• Business data — your business name, logo, tax number, and payment details you enter.\n• Transaction data — invoices, expenses, customers, products, and payments you create inside the app.\n• Device data — your device type, operating system version, and a push-notification token (FCM) so we can deliver alerts.'**
+  String get ppSection1Body;
+
+  /// No description provided for @ppSection2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'2. How We Use Your Information'**
+  String get ppSection2Title;
+
+  /// No description provided for @ppSection2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'We use your information solely to provide and improve Raqimo:\n\n• Delivering the features you request (invoicing, expenses, reports, AI insights).\n• Sending push notifications about invoice views, payments, and overdue alerts — only when you have enabled them.\n• Diagnosing errors and improving app reliability.\n• Processing your subscription through our payment partner.'**
+  String get ppSection2Body;
+
+  /// No description provided for @ppSection3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Data Storage and Security'**
+  String get ppSection3Title;
+
+  /// No description provided for @ppSection3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is stored on Supabase (supabase.com), a SOC 2 Type II certified infrastructure provider hosted in the EU. All data is encrypted in transit (TLS 1.3) and at rest (AES-256). We never sell, rent, or trade your personal information.'**
+  String get ppSection3Body;
+
+  /// No description provided for @ppSection4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Third-Party Services'**
+  String get ppSection4Title;
+
+  /// No description provided for @ppSection4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo integrates with the following third parties:\n\n• Supabase — database and authentication.\n• Firebase Cloud Messaging — push notifications.\n• Paymob — subscription billing (card data never touches our servers).\n• Google Sign-In / Apple Sign-In — optional OAuth login.\n\nEach third party has its own privacy policy which governs the data they process.'**
+  String get ppSection4Body;
+
+  /// No description provided for @ppSection5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'5. Data Retention'**
+  String get ppSection5Title;
+
+  /// No description provided for @ppSection5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'We retain your data for as long as your account is active. If you delete your account, all personal data and business records are permanently erased within 30 days. Anonymised aggregate statistics may be retained for product analytics.'**
+  String get ppSection5Body;
+
+  /// No description provided for @ppSection6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'6. Your Rights'**
+  String get ppSection6Title;
+
+  /// No description provided for @ppSection6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'You may at any time:\n\n• Access — request a copy of your data.\n• Correct — update inaccurate information in the app.\n• Delete — remove your account and all associated data from the Account & security screen.\n• Portability — request an export of your data.\n\nTo exercise these rights, email raqimosupport@gmail.com.'**
+  String get ppSection6Body;
+
+  /// No description provided for @ppSection7Title.
+  ///
+  /// In en, this message translates to:
+  /// **'7. Children\'s Privacy'**
+  String get ppSection7Title;
+
+  /// No description provided for @ppSection7Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo is designed for business use by adults. We do not knowingly collect personal information from anyone under the age of 18.'**
+  String get ppSection7Body;
+
+  /// No description provided for @ppSection8Title.
+  ///
+  /// In en, this message translates to:
+  /// **'8. Changes to This Policy'**
+  String get ppSection8Title;
+
+  /// No description provided for @ppSection8Body.
+  ///
+  /// In en, this message translates to:
+  /// **'We may update this privacy policy from time to time. When we do, we will update the \"Last updated\" date below and, for material changes, notify you via email or an in-app notice.'**
+  String get ppSection8Body;
+
+  /// No description provided for @ppSection9Title.
+  ///
+  /// In en, this message translates to:
+  /// **'9. Contact Us'**
+  String get ppSection9Title;
+
+  /// No description provided for @ppSection9Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: raqimo.com'**
+  String get ppSection9Body;
+
+  /// No description provided for @ppLastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: 1 October 2025'**
+  String get ppLastUpdated;
+
+  /// No description provided for @homeSendReminderPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft a payment reminder for my most overdue customer and help me send it.'**
+  String get homeSendReminderPrompt;
+
+  /// No description provided for @homeShareInvoicePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me share my latest unpaid invoice with my customer.'**
+  String get homeShareInvoicePrompt;
+
+  /// No description provided for @homeRecordPaymentPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me record a payment on my top outstanding invoice.'**
+  String get homeRecordPaymentPrompt;
+
+  /// No description provided for @aiChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo AI'**
+  String get aiChatTitle;
+
+  /// No description provided for @aiChatWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome 👋'**
+  String get aiChatWelcomeTitle;
+
+  /// No description provided for @aiChatWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m Raqimo AI, your specialist accountant. Try: \"create an invoice for Ahmed Trading\" or ask about this month\'s profit.'**
+  String get aiChatWelcomeBody;
+
+  /// No description provided for @aiChatQuickStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick start:'**
+  String get aiChatQuickStart;
+
+  /// No description provided for @aiChatHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your AI Accountant…'**
+  String get aiChatHintText;
+
+  /// No description provided for @aiChatListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get aiChatListening;
+
+  /// No description provided for @aiChatVoiceInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input'**
+  String get aiChatVoiceInput;
+
+  /// No description provided for @aiChatVoiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input unavailable'**
+  String get aiChatVoiceUnavailable;
+
+  /// No description provided for @aiChatMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute voice'**
+  String get aiChatMute;
+
+  /// No description provided for @aiChatUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute voice'**
+  String get aiChatUnmute;
+
+  /// No description provided for @aiChatSuggestion1.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze this month\'s profit'**
+  String get aiChatSuggestion1;
+
+  /// No description provided for @aiChatSuggestion2.
+  ///
+  /// In en, this message translates to:
+  /// **'Which invoices are overdue?'**
+  String get aiChatSuggestion2;
+
+  /// No description provided for @aiChatSuggestion3.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft a WhatsApp reminder for my oldest unpaid invoice'**
+  String get aiChatSuggestion3;
+
+  /// No description provided for @aiChatSuggestion4.
+  ///
+  /// In en, this message translates to:
+  /// **'What should I focus on to improve cash flow?'**
+  String get aiChatSuggestion4;
+
+  /// No description provided for @aiActionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done — saved to your books.'**
+  String get aiActionDone;
+
+  /// No description provided for @aiActionCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled.'**
+  String get aiActionCancelled;
+
+  /// No description provided for @aiCouldNotReachAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the AI Accountant.'**
+  String get aiCouldNotReachAi;
+
+  /// No description provided for @aiCouldNotComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete that action.'**
+  String get aiCouldNotComplete;
+
+  /// No description provided for @aiCouldNotCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel that action.'**
+  String get aiCouldNotCancel;
 }
 
 class _AppLocalizationsDelegate

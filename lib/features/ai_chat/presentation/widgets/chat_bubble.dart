@@ -4,10 +4,13 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../domain/entities/chat_message.dart';
 
-/// A single conversation turn. User turns are right-aligned brand bubbles;
-/// assistant turns are left-aligned with a Raqimo avatar, markdown-lite
+/// A single conversation turn. User turns are end-aligned brand bubbles;
+/// assistant turns are start-aligned with a Raqimo avatar, markdown-lite
 /// formatting, and — when the AI proposes a write — a rich review card that
 /// shows exactly what will be created before the user confirms.
+///
+/// All alignments use [AlignmentDirectional] / [BorderRadiusDirectional] so
+/// the layout mirrors correctly under Arabic RTL.
 class ChatBubble extends StatelessWidget {
   const ChatBubble({
     required this.message,
@@ -27,18 +30,20 @@ class ChatBubble extends StatelessWidget {
 
     if (isUser) {
       return Align(
-        alignment: Alignment.centerRight,
+        // Always trail toward the "user side" in whatever direction the app runs.
+        alignment: AlignmentDirectional.centerEnd,
         child: Container(
           constraints: BoxConstraints(maxWidth: maxW),
           margin: const EdgeInsets.symmetric(vertical: 5),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: const BoxDecoration(
             color: AppColors.brand,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(18),
-              topRight: Radius.circular(18),
-              bottomLeft: Radius.circular(18),
-              bottomRight: Radius.circular(4),
+            borderRadius: BorderRadiusDirectional.only(
+              topStart: Radius.circular(18),
+              topEnd: Radius.circular(18),
+              bottomStart: Radius.circular(18),
+              // "tail" points toward the trailing (user) side
+              bottomEnd: Radius.circular(4),
             ),
           ),
           child: Text(message.content,
@@ -47,10 +52,13 @@ class ChatBubble extends StatelessWidget {
       );
     }
 
-    // Assistant
+    // Assistant — avatar fixed at the physical start; content trails.
+    // textDirection: TextDirection.ltr keeps the avatar on the left even
+    // when the app locale is Arabic (conventional chat-app layout).
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
+        textDirection: TextDirection.ltr,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           const _AiAvatar(),
@@ -66,11 +74,12 @@ class ChatBubble extends StatelessWidget {
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                     decoration: BoxDecoration(
                       color: Theme.of(context).cardTheme.color,
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(4),
-                        topRight: Radius.circular(18),
-                        bottomLeft: Radius.circular(18),
-                        bottomRight: Radius.circular(18),
+                      borderRadius: const BorderRadiusDirectional.only(
+                        // "tail" points toward the avatar at the start
+                        topStart: Radius.circular(4),
+                        topEnd: Radius.circular(18),
+                        bottomStart: Radius.circular(18),
+                        bottomEnd: Radius.circular(18),
                       ),
                       border:
                           Border.all(color: Theme.of(context).dividerColor),
@@ -152,7 +161,8 @@ class _MarkdownLite extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.only(top: 6, right: 8, left: 2),
+            // end-padding separates the dot from the text in both LTR + RTL
+            padding: const EdgeInsetsDirectional.only(top: 6, end: 8, start: 2),
             child: Container(
                 width: 5,
                 height: 5,
@@ -168,7 +178,7 @@ class _MarkdownLite extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.only(right: 6),
+            padding: const EdgeInsetsDirectional.only(end: 6),
             child: Text('${numbered.group(1)}.',
                 style: base.copyWith(
                     fontWeight: FontWeight.w700, color: AppColors.brand)),

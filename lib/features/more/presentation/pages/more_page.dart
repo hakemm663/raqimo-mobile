@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../billing/presentation/pages/subscription_page.dart';
 import '../../../business_profile/presentation/pages/business_profile_page.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
@@ -18,6 +19,7 @@ class MorePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -25,10 +27,11 @@ class MorePage extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(
               16, 12, 16, RaqimoBottomNavBar.listClearance(context)),
           children: <Widget>[
-            Text('More', style: Theme.of(context).textTheme.headlineMedium),
+            Text(l.moreTitle,
+                style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: 2),
             Text(
-              'Everything else in your business',
+              l.moreSubtitle,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context).brightness == Brightness.dark
                         ? AppColors.darkTextSecondary
@@ -37,67 +40,67 @@ class MorePage extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             _MoreGroup(
-              title: 'MANAGE',
+              title: l.sectionManage,
               items: <Widget>[
                 _MoreTile(
                   icon: Icons.receipt_outlined,
                   color: AppColors.negative,
-                  label: 'Expenses',
-                  subtitle: 'Track what you spend',
+                  label: l.menuExpenses,
+                  subtitle: l.menuExpensesSubtitle,
                   onTap: () => _push(context, const ExpensesPage()),
                 ),
                 _MoreTile(
                   icon: Icons.people_outline,
                   color: AppColors.brandBlue,
-                  label: 'Customers',
-                  subtitle: 'Directory & statements',
+                  label: l.menuCustomers,
+                  subtitle: l.menuCustomersSubtitle,
                   onTap: () => _push(context, const CustomersListPage()),
                 ),
                 _MoreTile(
                   icon: Icons.inventory_2_outlined,
                   color: AppColors.brand,
-                  label: 'Products & services',
-                  subtitle: 'Reusable invoice line items',
+                  label: l.menuProducts,
+                  subtitle: l.menuProductsSubtitle,
                   onTap: () => _push(context, const ProductsPage()),
                 ),
               ],
             ),
             const SizedBox(height: 16),
             _MoreGroup(
-              title: 'BUSINESS',
+              title: l.sectionBusiness,
               items: <Widget>[
                 _MoreTile(
                   icon: Icons.storefront_outlined,
                   color: AppColors.brand,
-                  label: 'Business profile',
-                  subtitle: 'Details, tax & payment info',
+                  label: l.menuBusinessProfile,
+                  subtitle: l.menuBusinessProfileSubtitle,
                   onTap: () => _push(context, const BusinessProfilePage()),
                 ),
                 _MoreTile(
                   icon: Icons.workspace_premium_outlined,
                   color: AppColors.warning,
-                  label: 'Subscription',
-                  subtitle: 'Plan, billing & upgrades',
+                  label: l.menuSubscription,
+                  subtitle: l.menuSubscriptionSubtitle,
                   onTap: () => _push(context, const SubscriptionPage()),
                 ),
-                const _MoreTile(
+                _MoreTile(
                   icon: Icons.group_add_outlined,
                   color: AppColors.info,
-                  label: 'Team',
-                  subtitle: 'Invite & manage members',
+                  label: l.menuTeam,
+                  subtitle: l.menuTeamSubtitle,
                   soon: true,
                 ),
               ],
             ),
             const SizedBox(height: 16),
             _MoreGroup(
-              title: 'ACCOUNT',
+              title: l.sectionAccount,
               items: <Widget>[
                 _MoreTile(
                   icon: Icons.person_outline,
                   color: AppColors.brand,
-                  label: 'Profile & settings',
-                  subtitle: 'Account, theme & language',
+                  label: l.menuProfileSettings,
+                  subtitle: l.menuProfileSettingsSubtitle,
                   // go_router route (not imperative push) so sign-out's redirect
                   // can replace the stack cleanly — see ProfilePage._confirmSignOut.
                   onTap: () => context.push('/profile'),
@@ -170,6 +173,7 @@ class _MoreTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return ListTile(
       onTap: soon ? null : onTap,
       leading: Container(
@@ -193,8 +197,8 @@ class _MoreTile extends StatelessWidget {
                 color: AppColors.warning.withValues(alpha: 0.16),
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Text('Soon',
-                  style: TextStyle(
+              child: Text(l.soon,
+                  style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                       color: AppColors.warning)),

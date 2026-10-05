@@ -12,6 +12,42 @@ Items are grouped:
 
 ## BACKEND items
 
+### §AI-1 — Add `language` field to `AskDto` (2026-10-05)
+
+**Filed by:** mobile-ai workstream  
+**Symptom:** The mobile app sends `language: 'ar'` in POST `/ai/ask` body, but the
+backend's `AskDto` (src/modules/ai/ai.dto.ts) does **not** declare `language?`. Because
+`ValidationPipe` is configured with `whitelist: true` (see src/bootstrap.ts), the field
+is stripped before it reaches `AiService.ask()`.
+
+**Effect:** The backend falls back to detecting the reply language from Arabic Unicode
+characters in the question text (`/[؀-ۿ]/.test(question)`, see ai.service.ts
+line ~421). This works when the user types in Arabic, but fails when the user selects
+Arabic locale and sends an English-language question — the AI replies in English even
+though the app is in Arabic mode.
+
+**Ask:** Add `language?: 'ar' | 'en'` to `AskDto`:
+
+```typescript
+// src/modules/ai/ai.dto.ts
+export class AskDto {
+  // … existing fields …
+  @IsOptional() @IsIn(['ar', 'en']) language?: 'ar' | 'en';
+}
+```
+
+Then read it in `AiService.ask()` and incorporate it into the system prompt:
+```typescript
+const isAr = dto.language === 'ar' || /[؀-ۿ]/.test(question);
+```
+(Existing Arabic-detection regex stays as fallback for clients that don't send `language`.)
+
+**Owner:** backend team  
+**Priority:** P2 — chat replies in English when app is Arabic and the user typed an
+English question. Seeded home-card prompts (which send Arabic text) already work correctly.
+
+---
+
 ### §BACKEND-0 — FCM Android channel ID mismatch — BLOCKS OS banners (2026-10-05)
 
 **Symptom:** Push notifications are delivered (in-app inbox works, FCM token registers 200)

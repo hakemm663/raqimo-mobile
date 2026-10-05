@@ -20,6 +20,7 @@ import '../../../business_profile/domain/entities/business_profile.dart';
 import '../../../business_profile/presentation/cubit/business_profile_cubit.dart';
 import '../../../business_profile/presentation/cubit/business_profile_state.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -39,9 +40,10 @@ class _ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
       // Pushed via root navigator — no brand cluster, just back + title.
-      appBar: const RaqimoAppBar(title: 'Profile'),
+      appBar: RaqimoAppBar(title: l.profileTitle),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
             16, 4, 16, RaqimoBottomNavBar.listClearance(context)),
@@ -49,23 +51,23 @@ class _ProfileView extends StatelessWidget {
           const _UserHeaderCard(),
           const SizedBox(height: 24),
           SectionCard(
-            title: 'Account',
+            title: l.sectionAccountTitle,
             icon: Icons.manage_accounts_outlined,
             childrenPadding: EdgeInsets.zero,
             children: <Widget>[
               _NavTile(
                 icon: Icons.badge_outlined,
                 color: AppColors.brand,
-                title: 'Account & security',
-                subtitle: 'Owner details, contact & delete account',
+                title: l.accountAndSecurity,
+                subtitle: l.accountAndSecuritySubtitle,
                 onTap: () => context.push('/account'),
               ),
               const Divider(height: 1, indent: 60),
               _NavTile(
                 icon: Icons.notifications_outlined,
                 color: AppColors.info,
-                title: 'Notifications',
-                subtitle: 'Push alerts & per-type settings',
+                title: l.notificationsTitle,
+                subtitle: l.profileNotificationsSubtitle,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const NotificationSettingsPage(),
@@ -75,27 +77,27 @@ class _ProfileView extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 20),
-          const SectionCard(
-            title: 'Appearance',
+          SectionCard(
+            title: l.sectionAppearance,
             icon: Icons.palette_outlined,
-            childrenPadding: EdgeInsets.symmetric(vertical: 4),
-            children: <Widget>[_ThemeTile(), _LocaleTile()],
+            childrenPadding: const EdgeInsets.symmetric(vertical: 4),
+            children: const <Widget>[_ThemeTile(), _LocaleTile()],
           ),
           const SizedBox(height: 20),
           SectionCard(
-            title: 'App info',
+            title: l.sectionAppInfo,
             icon: Icons.info_outline,
             childrenPadding: const EdgeInsets.symmetric(vertical: 4),
             children: <Widget>[
-              const ListTile(
-                leading: Icon(Icons.tag_outlined),
-                title: Text('Version'),
+              ListTile(
+                leading: const Icon(Icons.tag_outlined),
+                title: Text(l.version),
                 trailing:
-                    Text('0.1.0', style: TextStyle(color: AppColors.brand)),
+                    const Text('0.1.0', style: TextStyle(color: AppColors.brand)),
               ),
               ListTile(
                 leading: const Icon(Icons.shield_outlined),
-                title: const Text('Privacy Policy'),
+                title: Text(l.privacyPolicy),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -116,7 +118,7 @@ class _ProfileView extends StatelessWidget {
             ),
             onPressed: () => _confirmSignOut(context),
             icon: const Icon(Icons.logout),
-            label: const Text('Sign out'),
+            label: Text(l.signOut),
           ),
         ],
       ),
@@ -124,21 +126,21 @@ class _ProfileView extends StatelessWidget {
   }
 
   Future<void> _confirmSignOut(BuildContext context) async {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final AuthCubit authCubit = context.read<AuthCubit>();
     final bool? ok = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog.adaptive(
-        title: const Text('Sign out?'),
-        content: const Text(
-            'You will need to sign in again to access your account.'),
+        title: Text(l.signOutTitle),
+        content: Text(l.signOutBody),
         actions: <Widget>[
           TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancel')),
+              child: Text(l.cancel)),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: TextButton.styleFrom(foregroundColor: AppColors.negative),
-            child: const Text('Sign out'),
+            child: Text(l.signOut),
           ),
         ],
       ),
@@ -159,6 +161,7 @@ class _UserHeaderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     // Session identity via AuthCubit (state observation) — not the auth SDK.
     final AuthState authState = context.watch<AuthCubit>().state;
     final AppUser? user = authState is Authenticated ? authState.user : null;
@@ -174,9 +177,9 @@ class _UserHeaderCard extends StatelessWidget {
             : sessionName;
         final String title = ownerName.isNotEmpty
             ? ownerName
-            : (email.isNotEmpty ? email : 'You');
+            : (email.isNotEmpty ? email : l.profileYou);
         final String subtitle =
-            ownerName.isNotEmpty && email.isNotEmpty ? email : 'Business owner';
+            ownerName.isNotEmpty && email.isNotEmpty ? email : l.businessOwner;
         final String initialSource = title;
         final String initial = initialSource.isNotEmpty
             ? initialSource.characters.first.toUpperCase()
@@ -235,7 +238,7 @@ class _UserHeaderCard extends StatelessWidget {
                           const Icon(Icons.verified_outlined,
                               size: 13, color: AppColors.positive),
                           const SizedBox(width: 5),
-                          Text('Owner',
+                          Text(l.ownerBadge,
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall
@@ -366,21 +369,22 @@ class _ThemeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return BlocBuilder<ThemeCubit, ThemeMode>(
       builder: (BuildContext context, ThemeMode mode) => ListTile(
         leading:
             Icon(mode == ThemeMode.dark ? Icons.dark_mode : Icons.light_mode),
-        title: const Text('Theme'),
+        title: Text(l.themeLabel),
         trailing: DropdownButton<ThemeMode>(
           value: mode,
           underline: const SizedBox.shrink(),
-          items: const <DropdownMenuItem<ThemeMode>>[
+          items: <DropdownMenuItem<ThemeMode>>[
             DropdownMenuItem<ThemeMode>(
-                value: ThemeMode.system, child: Text('System')),
+                value: ThemeMode.system, child: Text(l.themeSystem)),
             DropdownMenuItem<ThemeMode>(
-                value: ThemeMode.light, child: Text('Light')),
+                value: ThemeMode.light, child: Text(l.themeLight)),
             DropdownMenuItem<ThemeMode>(
-                value: ThemeMode.dark, child: Text('Dark')),
+                value: ThemeMode.dark, child: Text(l.themeDark)),
           ],
           onChanged: (ThemeMode? m) {
             if (m != null) context.read<ThemeCubit>().setMode(m);
@@ -396,10 +400,11 @@ class _LocaleTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return BlocBuilder<LocaleCubit, Locale>(
       builder: (BuildContext context, Locale locale) => ListTile(
         leading: const Icon(Icons.language),
-        title: const Text('Language'),
+        title: Text(l.languageLabel),
         trailing: DropdownButton<String>(
           value: locale.languageCode,
           underline: const SizedBox.shrink(),
