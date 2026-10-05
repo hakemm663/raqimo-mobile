@@ -83,6 +83,9 @@ dependencies:
   url_launcher: ^6.3.0
   share_plus: ^10.0.0
 
+  # Text-to-speech: read Raqimo AI replies aloud (Arabic/English voices).
+  flutter_tts: ^4.2.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

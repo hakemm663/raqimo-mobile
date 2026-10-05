@@ -1,45 +1,45 @@
-/// Text-to-speech service for AI chat responses.
+import 'package:flutter_tts/flutter_tts.dart';
+
+/// Text-to-speech for Raqimo AI replies.
 ///
-/// ## Activation (pubspec request §TTS-1)
-/// This is a **no-op stub** until `flutter_tts: ^4.2.0` is added to pubspec.
-/// Ask the lead to add the dependency, then replace each TODO block below
-/// with the real `FlutterTts` calls.
-///
-/// ## Behaviour when activated
-/// - Speaks the AI's reply aloud after each response arrives.
-/// - When a proposal action notice appears ("Done — saved to your books."),
-///   speaks the localized notice text.
-/// - Respects [muted]: toggles silence without stopping in-progress speech.
-/// - [languageCode] 'ar' uses Arabic voice ('ar-SA'), 'en' uses English
-///   ('en-US'). Flutter TTS will fall back to any available Arabic/English
-///   voice when the exact locale is not installed.
-/// - [dispose] stops speech and releases the engine.
+/// - Speaks the AI's reply (and action notices) aloud after each response.
+/// - [languageCode] 'ar' → Arabic voice ('ar-SA'), else English ('en-US');
+///   the engine falls back to any installed voice for that language.
+/// - [muted] silences output; toggling to muted also stops in-progress speech.
+/// - One engine instance is reused for the lifetime of the chat page.
 class AiTtsService {
+  final FlutterTts _tts = FlutterTts();
   bool _muted = false;
 
   bool get muted => _muted;
 
-  void toggleMute() => _muted = !_muted;
+  void toggleMute() {
+    _muted = !_muted;
+    if (_muted) _tts.stop();
+  }
 
   /// Speak [text] using the voice for [languageCode] ('ar' or 'en').
-  ///
-  /// No-op until flutter_tts is added to pubspec (see class doc).
   Future<void> speak(String text, {required String languageCode}) async {
     if (_muted || text.trim().isEmpty) return;
-    // TODO(lead §TTS-1): uncomment after adding flutter_tts: ^4.2.0
-    // final tts = FlutterTts();
-    // await tts.setLanguage(languageCode == 'ar' ? 'ar-SA' : 'en-US');
-    // await tts.setSpeechRate(0.5);
-    // await tts.speak(text);
+    try {
+      await _tts.setLanguage(languageCode == 'ar' ? 'ar-SA' : 'en-US');
+      await _tts.setSpeechRate(0.5);
+      await _tts.stop(); // interrupt any previous utterance
+      await _tts.speak(text);
+    } catch (_) {
+      // TTS is a non-critical enhancement; never let it break the chat.
+    }
   }
 
   /// Stop any currently playing speech.
   Future<void> stop() async {
-    // TODO(lead §TTS-1): await _tts.stop();
+    try {
+      await _tts.stop();
+    } catch (_) {}
   }
 
-  /// Release the TTS engine. Call from [State.dispose].
+  /// Release the engine. Call from [State.dispose].
   void dispose() {
-    // TODO(lead §TTS-1): _tts.stop();
+    _tts.stop();
   }
 }
