@@ -25,10 +25,10 @@ class AiChatRemoteDataSourceImpl implements AiChatRemoteDataSource {
   }) async {
     final dynamic data = await _client.post('/ai/ask', body: {
       'question': question,
-      // NOTE(§AI-1): The backend AskDto must add `language?: 'ar' | 'en'` for
-      // this to take effect. Until then the backend auto-detects from question
-      // text. See docs/BACKEND_REQUESTS.md §AI-1.
-      'language': locale == 'ar' ? 'ar' : 'en',
+      // The deployed backend AskDto rejects unknown fields (whitelist: true),
+      // so we must NOT send `language` — it 400s every request ("property
+      // language should not exist"). The backend auto-detects Arabic from the
+      // question text. Re-add once AskDto accepts `language?` (docs §AI-1).
       if (conversationId != null) 'conversationId': conversationId,
       if (history.isNotEmpty) 'history': history,
     });
