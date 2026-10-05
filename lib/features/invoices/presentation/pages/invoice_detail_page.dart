@@ -13,6 +13,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/whatsapp.dart';
 import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../core/widgets/brand_bar_actions.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 import '../../../payments/domain/entities/payment.dart';
@@ -217,38 +218,53 @@ class _LoadedView extends StatelessWidget {
     return Scaffold(
       appBar: RaqimoAppBar(
         title: invoice.invoiceNumber,
-        actions: [
-          if (invoice.isShareable)
+        actions: <Widget>[
+          if (invoice.isShareable) ...<Widget>[
             state.shareLoading
-                ? const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                ? const SizedBox(
+                    width: 42,
+                    height: 42,
+                    child: Center(
+                      child: SizedBox(
+                          width: 20, height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2)),
+                    ),
                   )
-                : IconButton(
-                    icon: const Icon(Icons.share_outlined),
+                : AppBarActionChip(
                     tooltip: l.tooltipShare,
-                    onPressed: () => _share(context),
+                    onTap: () => _share(context),
+                    child: const Icon(Icons.share_outlined, size: 20),
                   ),
-          if (invoice.status != InvoiceStatus.voided)
+            const SizedBox(width: 8),
+          ],
+          if (invoice.status != InvoiceStatus.voided) ...<Widget>[
             state.pdfLoading
-                ? const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                ? const SizedBox(
+                    width: 42,
+                    height: 42,
+                    child: Center(
+                      child: SizedBox(
+                          width: 20, height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2)),
+                    ),
                   )
-                : IconButton(
-                    icon: const Icon(Icons.picture_as_pdf_outlined),
+                : AppBarActionChip(
                     tooltip: 'PDF',
-                    onPressed: () => _pdf(context),
+                    onTap: () => _pdf(context),
+                    child: const Icon(Icons.picture_as_pdf_outlined, size: 20),
                   ),
+            const SizedBox(width: 8),
+          ],
           if (invoice.canVoid)
             PopupMenuButton<String>(
-              onSelected: (v) {
+              onSelected: (String v) {
                 if (v == 'void') _void(context);
               },
               itemBuilder: (_) => <PopupMenuEntry<String>>[
                 PopupMenuItem<String>(
                   value: 'void',
-                  child: Text(l.voidInvoice, style: const TextStyle(color: AppColors.negative)),
+                  child: Text(l.voidInvoice,
+                      style: const TextStyle(color: AppColors.negative)),
                 ),
               ],
             ),
