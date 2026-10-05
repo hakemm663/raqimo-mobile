@@ -191,22 +191,68 @@ code-signing profiles are set up with `fastlane match`.
 ### Running the lanes
 
 ```bash
-# Android: prod AAB → Firebase App Distribution tester group
+# Android: prod AAB → Firebase App Distribution "testers" group (12 email invites)
 cd android
-fastlane beta
+fastlane android distribute
+
+# Android: prod AAB → Firebase App Distribution (generic, uses FIREBASE_TESTER_GROUPS env)
+cd android
+fastlane android beta
 
 # Android: dev debug APK → Firebase App Distribution (fast iteration)
 cd android
-fastlane beta_dev
+fastlane android beta_dev
 
 # iOS: prod IPA → Firebase App Distribution (requires signing setup first)
 cd ios
-fastlane beta
+fastlane ios beta
 
 # iOS: TestFlight upload (stub — uncomment in ios/fastlane/Fastfile when ready)
 cd ios
-fastlane upload_tf
+fastlane ios upload_tf
 ```
+
+### Android — 12-tester invite via Firebase App Distribution
+
+This is the owner's step-by-step for adding 12 testers and distributing:
+
+**Step 1 — Create the "testers" group in Firebase Console (one-time)**
+1. Open [Firebase Console](https://console.firebase.google.com) → Project `hasebha-b398b`.
+2. Navigate to **App Distribution** → **Testers and Groups** tab.
+3. Click **Add group** → set alias `testers` (this must match the `groups:` field in the Fastfile).
+4. Click **Add testers**, then paste the 12 tester email addresses (comma-separated or one per line).
+5. Save. Firebase sends invite emails automatically — testers must accept before you can distribute.
+
+**Step 2 — Get a Firebase CI token (one-time)**
+```bash
+firebase login:ci
+# Copy the output token — store it as FIREBASE_TOKEN
+```
+Alternatively, download a Firebase service-account JSON (Firebase Console → Project settings →
+Service accounts → Generate new private key) and set `GOOGLE_APPLICATION_CREDENTIALS` to its path.
+
+**Step 3 — Set your Android App ID**
+From Firebase Console → Project settings → General → Your apps: copy the Android App ID.
+Format: `1:328141579622:android:3bb7fe234b72d6c3c5d4a7` (already in `google-services.json`).
+
+**Step 4 — Distribute**
+```bash
+export FIREBASE_TOKEN="<token from step 2>"
+export FIREBASE_ANDROID_APP_ID="1:328141579622:android:3bb7fe234b72d6c3c5d4a7"
+# dart_defines.json must be present at the repo root (gitignored — copy from your password manager)
+
+cd android
+fastlane android distribute
+```
+
+The lane:
+1. Builds `app-prod-release.aab` (signed with the debug key unless `android/key.properties` is present).
+2. Uploads the AAB to Firebase App Distribution with `groups: "testers"`.
+3. Firebase sends install-link emails to all members of the "testers" group.
+
+**Note:** An AAB signed with the debug key will install via Firebase App Distribution for testing
+but cannot be uploaded to the Play Store. Add `android/key.properties` (see §3 above) for a
+production-signed build.
 
 ### iOS signing — owner action required
 

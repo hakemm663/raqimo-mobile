@@ -244,6 +244,162 @@ flutter test integration_test/boot_smoke_test.dart \
 
 ---
 
+## G5 — Push Notification Banner Not Showing (2026-10-05)
+
+### Symptom
+Live backend creates a notification (in-app inbox works, token registers HTTP 200) but
+**no OS banner appears on Android or iOS** — no heads-up, no lock-screen card.
+
+### Root-cause analysis
+
+#### Android — channel ID mismatch (CONFIRMED bug)
+
+The backend (`raqimo-backend/src/modules/notifications/notifications.service.ts`, line 126)
+sends every FCM message with:
+
+```ts
+android: { priority: 'high', notification: { channelId: 'raqimo_main' } },
+```
+
+The Flutter app (`lib/core/push/push_service.dart`, line 30) creates and uses:
+
+```dart
+const String _kChannelId = 'raqimo_high';
+```
+
+When FCM delivers a notification message specifying `channelId: 'raqimo_main'`, Android
+looks for a channel with that id. The app only has `raqimo_high` registered. Android falls
+back to the app's default channel (created by the Flutter embedding), which has `IMPORTANCE_DEFAULT`
+(no heads-up banner, no sound). The notification is delivered silently to the notification
+shade — never as a banner.
+
+**Other Android checks (all pass):**
+- `POST_NOTIFICATIONS` declared in `AndroidManifest.xml` ✅
+- `android/app/google-services.json` package name: `com.raqimo.app` ✅ matches applicationId
+- Backend sends with `notification: { title, body }` block (NOT data-only) ✅ — OS auto-display eligible
+
+#### iOS — APNs key not uploaded (OWNER-ONLY gate)
+
+The backend sends a properly formed APNs payload (`apns.payload.aps.sound: 'default'`).
+However, **FCM cannot forward any message to iOS APNs without an APNs auth key (.p8) uploaded
+to Firebase → Project settings → Cloud Messaging → Apple app configuration**.
+Without this key, every iOS push is silently dropped by Firebase before reaching APNs.
+This is an Apple Developer account action — see §OWNER-ONLY below.
+
+**Note:** `ios/Runner/GoogleService-Info.plist` is gitignored (must be added by owner). The
+`PushService` in Flutter already has `setForegroundNotificationPresentationOptions(alert, badge,
+sound)` and `FirebaseMessaging.onBackgroundMessage` correctly wired.
+
+### Fix
+
+**Backend fix (no mobile change needed for Android):**
+In `raqimo-backend/src/modules/notifications/notifications.service.ts` line 126,
+change `channelId: 'raqimo_main'` → `channelId: 'raqimo_high'`:
+
+```ts
+// Before (broken):
+android: { priority: 'high', notification: { channelId: 'raqimo_main' } },
+
+// After (fixed):
+android: { priority: 'high', notification: { channelId: 'raqimo_high' } },
+```
+
+This single character change aligns the FCM channel with the app's registered high-importance
+channel and will immediately restore Android banner display on backgrounded/terminated app.
+
+**iOS fix (OWNER-ONLY):**
+1. In [Apple Developer Portal](https://developer.apple.com), create an APNs Auth Key (.p8) for
+   your Team ID.
+2. In Firebase Console → Project `hasebha-b398b` → Project settings → Cloud Messaging →
+   Apple app configuration: upload the .p8 key with the Key ID and Team ID.
+3. Ensure `ios/Runner/GoogleService-Info.plist` is present on the build machine (gitignored).
+
+**Status:** Android fix = backend one-liner (BACKEND_REQUESTS.md updated). iOS fix = owner-gated.
+
+---
+
+## G6 — Products Endpoint 500 (2026-10-05)
+
+### Symptom
+`GET /products` returns HTTP 500 for this business. In-app product list does not load.
+
+### Root-cause analysis
+
+The products service (`src/modules/products/products.service.ts`) and controller code are
+correct. The `BusinessScopeGuard` validates membership and always sets `req.businessId` before
+the service is called (400/403 for missing/invalid id), so a null-business path is ruled out.
+
+The 500 originates from a **database schema drift**: the `20260918150000_product_intelligence.sql`
+migration adds five columns to `public.products`:
+
+```sql
+alter table public.products add column if not exists cost_price    numeric(14,2);
+alter table public.products add column if not exists times_sold    int           not null default 0;
+alter table public.products add column if not exists total_qty     numeric(14,3) not null default 0;
+alter table public.products add column if not exists total_revenue numeric(14,2) not null default 0;
+alter table public.products add column if not exists last_sold_at  timestamptz;
+```
+
+If these columns are absent on the live Supabase project (migration not yet applied), the
+`insights()` method's explicit column select:
+
+```ts
+.select('id, name, name_ar, unit, unit_price, cost_price, times_sold, total_qty, total_revenue, last_sold_at')
+```
+
+triggers a PostgREST error `42703` (undefined column). The `dbError` function does not have
+`42703` in its mapped codes, so it logs the error and throws `BadRequestException` (400 in
+normal flow). However, if PostgREST wraps the error in a way that supabase-js surfaces as a
+thrown JavaScript Error (not as `{ data, error }`) before `if (error)` is reached, NestJS's
+default exception handler returns 500.
+
+A secondary possibility: the live database still holds the legacy Hasebha `products` table
+(from `_history_001_hasebha_core_schema.sql`) which lacks `is_active`, `unit`, and `vat_rate`.
+In that case `_baseline_live_schema.sql` shows no products table entry, meaning
+`20260909000100_reconcile_live_schema.sql`'s `CREATE TABLE IF NOT EXISTS public.products`
+was a **no-op** (the old table already existed) and the new columns were never added.
+The `list()` query's `.eq('is_active', true)` then fails.
+
+### Fix location (backend — no mobile change)
+
+1. **Verify migration status** on the live Supabase project (`hasebha-b398b`):
+   ```sql
+   select id from supabase_migrations.schema_migrations
+   where version = '20260918150000';
+   ```
+   If no row → the intelligence migration was never applied.
+
+2. **Apply the missing migration** via Supabase CLI or Dashboard SQL editor:
+   ```bash
+   supabase db push --project-ref <ref>
+   # or manually run supabase/migrations/20260918150000_product_intelligence.sql
+   ```
+
+3. **If the old Hasebha products table is the root** (missing is_active / unit / vat_rate):
+   Run `20260909000100_reconcile_live_schema.sql` column additions (safe — all `IF NOT EXISTS`).
+   The file already uses `CREATE TABLE IF NOT EXISTS` so it can be re-run safely.
+
+**Status:** Backend/DB fix required. No mobile code changes needed.
+
+---
+
+## G7 — Flavor Build Verification (2026-10-05)
+
+All four flavor builds executed on this branch. Results:
+
+| Platform | Flavor | Command | Result | Output |
+|----------|--------|---------|--------|--------|
+| Android | prod | `flutter build apk --release --flavor prod --dart-define-from-file=dart_defines.json` | **PASS** | `app-prod-release.apk` 71.5 MB |
+| Android | dev  | `flutter build apk --release --flavor dev --dart-define-from-file=dart_defines.dev.json` | **PASS** | `app-dev-release.apk` 71.5 MB |
+| iOS sim | prod | `flutter build ios --simulator --debug --flavor prod --dart-define-from-file=dart_defines.json` | **PASS** | `com.raqimo.app` |
+| iOS sim | dev  | `flutter build ios --simulator --debug --flavor dev --dart-define-from-file=dart_defines.dev.json` | **PASS** | `com.raqimo.app.dev` |
+
+All four builds succeed from a clean checkout on `feat/mobile-production-ready`.
+Build warnings (non-blocking) are unchanged from G3.5 — KGP deprecation, synthetic-package,
+SPM unsupported for two plugins.
+
+---
+
 ## Analyze / Test Baseline
 
 Run date: 2026-10-05

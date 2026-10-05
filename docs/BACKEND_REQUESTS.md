@@ -12,6 +12,70 @@ Items are grouped:
 
 ## BACKEND items
 
+### §BACKEND-0 — FCM Android channel ID mismatch — BLOCKS OS banners (2026-10-05)
+
+**Symptom:** Push notifications are delivered (in-app inbox works, FCM token registers 200)
+but no OS heads-up banner appears on Android.
+
+**Root cause (confirmed):**
+`raqimo-backend/src/modules/notifications/notifications.service.ts` line 126 sends:
+```ts
+android: { priority: 'high', notification: { channelId: 'raqimo_main' } },
+```
+The app only has channel `raqimo_high` registered (high importance = banner + sound).
+Android silently falls back to a low-importance default channel when `raqimo_main` is unknown.
+
+**Fix — one line in the backend:**
+```ts
+// notifications.service.ts line 126
+// Before:
+android: { priority: 'high', notification: { channelId: 'raqimo_main' } },
+// After:
+android: { priority: 'high', notification: { channelId: 'raqimo_high' } },
+```
+
+**No mobile change needed.** `raqimo_high` is already registered with `Importance.high`
+(heads-up + sound + vibration) by `PushService._initLocalNotifications()`.
+
+**Owner:** backend team  
+**Priority:** P0 — no Android push banners until this is deployed.
+
+---
+
+### §BACKEND-0b — Products endpoint returns 500 (2026-10-05)
+
+**Symptom:** `GET /products` returns HTTP 500 for at least one business.
+
+**Root cause (likely):**
+The `20260918150000_product_intelligence.sql` migration may not have been applied to the
+live Supabase project. This migration adds `cost_price`, `times_sold`, `total_qty`,
+`total_revenue`, `last_sold_at` to `public.products`. The `insights()` method's explicit
+column select triggers a `42703` (undefined column) error. In some supabase-js versions this
+surfaces as a thrown JavaScript Error before NestJS error handling kicks in → 500.
+
+**Verify:**
+```sql
+select version from supabase_migrations.schema_migrations
+where version = '20260918150000';
+```
+If no row → migration is missing.
+
+**Fix:**
+```bash
+supabase db push --project-ref <ref>
+# or: run supabase/migrations/20260918150000_product_intelligence.sql manually in the Dashboard SQL editor
+```
+
+**Alternative root cause:** If the original Hasebha `products` table is still in place
+(missing `is_active`, `unit`, `vat_rate`), the `reconcile_live_schema` migration was a no-op.
+Check `supabase/migrations/20260909000100_reconcile_live_schema.sql` and run the `ALTER TABLE`
+column additions manually for the products table.
+
+**Owner:** backend team  
+**Priority:** P1 — Products screen crashes for affected businesses.
+
+---
+
 ### §BACKEND-1 — PDF generation (§1.2 from AUDIT.md)
 **Symptom:** "PDF couldn't be created" on `GET /invoices/:id/pdf`.  
 **Ask:** Confirm the endpoint is stable and Arabic text is shaped correctly

@@ -49,6 +49,44 @@ platform :android do
     )
   end
 
+  # ── Distribute lane — prod AAB to "testers" group (12-tester invite flow) ──
+  # This is the primary tester-distribution lane. It always uploads to the
+  # "testers" group regardless of FIREBASE_TESTER_GROUPS so the owner can run
+  # it without setting environment variables.
+  #
+  # Prerequisites (one-time, owner-only):
+  #   1. In Firebase Console → App Distribution → Groups: create a group with
+  #      alias "testers" and add the 12 tester email addresses.
+  #   2. Set FIREBASE_ANDROID_APP_ID (e.g. "1:328141579622:android:3bb7fe234b72d6c3c5d4a7")
+  #   3. Set FIREBASE_TOKEN (from `firebase login:ci`) OR
+  #      GOOGLE_APPLICATION_CREDENTIALS (path to service-account JSON — preferred for CI).
+  #
+  # Usage:
+  #   cd android && fastlane android distribute
+  desc "Build prod release AAB and distribute to the 'testers' Firebase group"
+  lane :distribute do
+    dart_defines_file = ENV.fetch("DART_DEFINES_FILE", "../dart_defines.json")
+
+    gradle(
+      task: "bundle",
+      flavor: "prod",
+      build_type: "Release",
+      project_dir: "..",
+      properties: {
+        "dart-defines-from-file" => dart_defines_file,
+      },
+    )
+
+    firebase_app_distribution(
+      app: ENV.fetch("FIREBASE_ANDROID_APP_ID"),
+      groups: "testers",
+      release_notes: "Branch: #{`git rev-parse --abbrev-ref HEAD`.strip} · #{`git log -1 --pretty=%s`.strip}",
+      android_artifact_type: "AAB",
+      firebase_cli_token: ENV["FIREBASE_TOKEN"],
+      # service_credentials_file: ENV["GOOGLE_APPLICATION_CREDENTIALS"], # SA JSON approach (preferred for CI)
+    )
+  end
+
   # ── Dev APK lane — fast iteration distribution ────────────────────────────
   desc "Build dev debug APK and upload to Firebase App Distribution"
   lane :beta_dev do
