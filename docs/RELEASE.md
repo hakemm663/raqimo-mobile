@@ -99,18 +99,54 @@ Permissions declared: `INTERNET`, `RECORD_AUDIO` (voice input in Raqimo AI),
 `POST_NOTIFICATIONS` (Android 13+ alerts). The camera is opened through the
 system picker, so no `CAMERA` permission is needed.
 
-## 3. iOS (App Store Connect)
+## 3. iOS flavors (`dev` / `prod`)
+
+Two flavors are configured via Xcode schemes and build configurations.
+
+| Flavor | Bundle ID | Use for |
+|--------|-----------|---------|
+| `dev`  | `com.raqimo.app.dev` | Daily development / QA; runs alongside prod |
+| `prod` | `com.raqimo.app`     | App Store / TestFlight builds |
+
+Schemes: `dev.xcscheme` and `prod.xcscheme` in `ios/Runner.xcodeproj/xcshareddata/xcschemes/`.
+Build configurations: `Debug-dev`, `Release-dev`, `Profile-dev`, `Debug-prod`, `Release-prod`,
+`Profile-prod` in `ios/Runner.xcodeproj/project.pbxproj`.
+xcconfig files: `ios/Flutter/Debug-dev.xcconfig`, `Release-dev.xcconfig`, etc.
+
+**Run (hot-reload):**
+```bash
+# dev
+flutter run --flavor dev  --dart-define-from-file=dart_defines.dev.json
+
+# prod
+flutter run --flavor prod --dart-define-from-file=dart_defines.json
+```
+
+**Build for simulator (test locally):**
+```bash
+flutter build ios --simulator --debug --flavor dev  --dart-define-from-file=dart_defines.dev.json
+flutter build ios --simulator --debug --flavor prod --dart-define-from-file=dart_defines.json
+```
+
+**Build IPA (App Store):**
+```bash
+flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.json
+```
+
+### App Store Connect
 
 1. Xcode → Runner → Signing & Capabilities: select the team, keep automatic
    signing, add **Push Notifications** and **Background Modes → Remote
    notifications** (Info.plist already declares `remote-notification`).
-2. Upload the APNs auth key (.p8) to Firebase → Project settings → Cloud
+2. Create App IDs for `com.raqimo.app` and `com.raqimo.app.dev` in the Apple
+   Developer portal.
+3. Upload the APNs auth key (.p8) to Firebase → Project settings → Cloud
    Messaging, so FCM can deliver to iOS.
-3. Build: `flutter build ipa --release --dart-define-from-file=dart_defines.json`
+4. Build: `flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.json`
    then upload with Transporter or Xcode Organizer.
-4. Privacy nutrition labels: same data as the Play data-safety form; no
+5. Privacy nutrition labels: same data as the Play data-safety form; no
    tracking. `ITSAppUsesNonExemptEncryption` is `false` (HTTPS only).
-5. Review notes: give Apple a demo account with sample data, and mention
+6. Review notes: give Apple a demo account with sample data, and mention
    account deletion is in Profile → Account.
 
 Usage descriptions present: camera (receipt photos), photo library (logo /

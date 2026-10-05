@@ -182,6 +182,28 @@ Results from this session to be filled in here when completed by owner.
 
 ---
 
+## G1 — iOS Flavors (2026-10-05)
+
+**Status: DONE — verified working**
+
+Build configurations added to `ios/Runner.xcodeproj/project.pbxproj`:
+`Debug-dev`, `Release-dev`, `Profile-dev`, `Debug-prod`, `Release-prod`, `Profile-prod`
+
+Schemes created:
+- `ios/Runner.xcodeproj/xcshareddata/xcschemes/dev.xcscheme` (uses `Debug-dev` / `Release-dev` / `Profile-dev`)
+- `ios/Runner.xcodeproj/xcshareddata/xcschemes/prod.xcscheme` (uses `Debug-prod` / `Release-prod` / `Profile-prod`)
+
+xcconfig files: `ios/Flutter/Debug-dev.xcconfig`, `Release-dev.xcconfig`, `Profile-dev.xcconfig`,
+`Debug-prod.xcconfig`, `Release-prod.xcconfig`, `Profile-prod.xcconfig`
+
+| Command | Result |
+|---------|--------|
+| `flutter build ios --simulator --debug --dart-define-from-file=dart_defines.json` | PASS (no-flavor baseline unchanged) |
+| `flutter build ios --simulator --debug --flavor dev --dart-define-from-file=dart_defines.json` | PASS — `com.raqimo.app.dev` |
+| `flutter build ios --simulator --debug --flavor prod --dart-define-from-file=dart_defines.json` | PASS — `com.raqimo.app` |
+
+---
+
 ## G4 — CI Status
 
 **Workflow file:** `.github/workflows/ci.yml`  
