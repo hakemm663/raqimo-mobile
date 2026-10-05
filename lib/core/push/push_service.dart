@@ -27,7 +27,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 // Constants — shared between the channel declaration and show() calls so
 // Android always resolves the same channel.
 // ---------------------------------------------------------------------------
-const String _kChannelId = 'raqimo_high';
+const String _kChannelId = 'raqimo_main';
 const String _kChannelName = 'Raqimo Alerts';
 const String _kChannelDescription =
     'Invoice views, payments received and account alerts.';
