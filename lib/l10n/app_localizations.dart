@@ -2055,6 +2055,12 @@ abstract class AppLocalizations {
   /// **'No products match your search.'**
   String get noActiveProducts;
 
+  /// No description provided for @pdfCouldNotBeCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF couldn\'t be created. Please try again.'**
+  String get pdfCouldNotBeCreated;
+
   /// No description provided for @notifSettingsTitle.
   ///
   /// In en, this message translates to:

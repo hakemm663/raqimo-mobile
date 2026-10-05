@@ -496,6 +496,8 @@
   "productPrivateCost": "Private — not shown to customers",
   "noActiveProducts": "No products match your search.",
 
+  "pdfCouldNotBeCreated": "The PDF couldn't be created. Please try again.",
+
   "notifSettingsTitle": "Notification Settings",
   "notifSettingsMasterLabel": "Push notifications",
   "notifSettingsMasterSubtitle": "Receive notifications on this device",

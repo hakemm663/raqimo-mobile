@@ -1111,6 +1111,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noActiveProducts => 'لا منتجات تطابق بحثك.';
 
   @override
+  String get pdfCouldNotBeCreated =>
+      'تعذّر إنشاء ملف PDF. يرجى المحاولة مرة أخرى.';
+
+  @override
   String get notifSettingsTitle => 'إعدادات الإشعارات';
 
   @override

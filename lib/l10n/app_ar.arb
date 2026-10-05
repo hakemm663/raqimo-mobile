@@ -436,6 +436,8 @@
   "productPrivateCost": "خاص — لا يظهر للعملاء",
   "noActiveProducts": "لا منتجات تطابق بحثك.",
 
+  "pdfCouldNotBeCreated": "تعذّر إنشاء ملف PDF. يرجى المحاولة مرة أخرى.",
+
   "notifSettingsTitle": "إعدادات الإشعارات",
   "notifSettingsMasterLabel": "إشعارات الدفع",
   "notifSettingsMasterSubtitle": "تلقّ إشعارات على هذا الجهاز",

@@ -1101,6 +1101,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noActiveProducts => 'No products match your search.';
 
   @override
+  String get pdfCouldNotBeCreated =>
+      'The PDF couldn\'t be created. Please try again.';
+
+  @override
   String get notifSettingsTitle => 'Notification Settings';
 
   @override

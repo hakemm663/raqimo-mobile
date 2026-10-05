@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -109,15 +111,28 @@ class _LoadedView extends StatelessWidget {
   }
 
   Future<void> _pdf(BuildContext context) async {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final (List<int>? bytes, String? error) = await context.read<InvoiceDetailCubit>().pdf();
     if (!context.mounted) return;
     if (bytes == null) {
-      if (error != null) AppSnackbar.error(context, error);
+      AppSnackbar.error(context, error ?? l.pdfCouldNotBeCreated);
       return;
     }
-    await Share.shareXFiles(<XFile>[
-      XFile.fromData(Uint8List.fromList(bytes), mimeType: 'application/pdf', name: '${invoice.invoiceNumber}.pdf'),
-    ], subject: invoice.invoiceNumber);
+    // Write bytes to a named temp file so the share sheet can display a proper
+    // PDF preview (XFile.fromData is less reliable on iOS for document sharing).
+    try {
+      final String name = '${invoice.invoiceNumber}.pdf';
+      final File tmp = File('${Directory.systemTemp.path}/$name');
+      await tmp.writeAsBytes(bytes, flush: true);
+      await Share.shareXFiles(<XFile>[XFile(tmp.path)], subject: invoice.invoiceNumber);
+    } catch (_) {
+      // Fallback: share in-memory bytes (Android always works; iOS may skip preview).
+      if (!context.mounted) return;
+      await Share.shareXFiles(<XFile>[
+        XFile.fromData(Uint8List.fromList(bytes),
+            mimeType: 'application/pdf', name: '${invoice.invoiceNumber}.pdf'),
+      ], subject: invoice.invoiceNumber);
+    }
   }
 
   Future<void> _void(BuildContext context) async {
@@ -906,10 +921,13 @@ class _ShareSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+    // Use MediaQuery.viewPadding.bottom for the home indicator gap instead of
+    // SafeArea — which double-counts the inset inside a modal sheet and causes
+    // the 8.4 px bottom overflow on notched / dynamic-island devices.
+    final double bottomInset = MediaQuery.of(context).viewPadding.bottom;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(24, 16, 24, 16 + bottomInset),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
           Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2))),
           const SizedBox(height: 20),
           const Icon(Icons.share_outlined, size: 40, color: AppColors.brand),
@@ -963,7 +981,6 @@ class _ShareSheet extends StatelessWidget {
             ),
           ),
         ]),
-      ),
     );
   }
 }
