@@ -221,6 +221,29 @@ CI runs on every PR and on push to `main`/`development`:
 
 ---
 
+## P5 — Integration Test Expansion (2026-10-05)
+
+New files added under `integration_test/` (no `lib/` changes):
+
+| File | Purpose |
+|------|---------|
+| `integration_test/helpers/pump_helpers.dart` | Shared utilities: `pumpUntilFound`, `pumpUntilGone`, `pumpSettle`, `enterTextByLabel`. Extracted from inline duplicate in `app_e2e_test.dart`. |
+| `integration_test/boot_smoke_test.dart` | 9 new tests covering: app boot (no crash), sign-in screen structure, client-side form validation (empty/invalid email/short password/valid format), and "Forgot password?" navigation. No backend credentials required. |
+
+`integration_test/app_e2e_test.dart` updated to import `pump_helpers.dart` instead of duplicating `pumpUntilFound`.
+
+`dart analyze integration_test/` → 0 issues.  
+`flutter test` → 114 tests pass (unchanged — integration tests require a device/emulator).
+
+**Running boot_smoke_test.dart** (requires emulator/device):
+```bash
+flutter test integration_test/boot_smoke_test.dart \
+  --dart-define-from-file=dart_defines.json \
+  -d <emulator-id>
+```
+
+---
+
 ## Analyze / Test Baseline
 
 Run date: 2026-10-05

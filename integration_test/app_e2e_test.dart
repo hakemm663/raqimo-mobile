@@ -33,6 +33,8 @@ import 'package:integration_test/integration_test.dart';
 
 import 'package:raqimo/main.dart' as app;
 
+import 'helpers/pump_helpers.dart';
+
 // ---------------------------------------------------------------------------
 // Dart-define helpers — read from build-time injection; NOT from env vars.
 // ---------------------------------------------------------------------------
@@ -57,22 +59,6 @@ final _createCustomerFab = find.byKey(const Key('create_customer_fab'));
 final _createInvoiceFab = find.byKey(const Key('create_invoice_fab'));
 // ignore: unused_element
 final _notificationsBell = find.byKey(const Key('notifications_icon'));
-
-// ---------------------------------------------------------------------------
-// Utility: pump until a condition is true or timeout
-// ---------------------------------------------------------------------------
-Future<void> pumpUntilFound(
-  WidgetTester tester,
-  Finder finder, {
-  Duration timeout = const Duration(seconds: 15),
-}) async {
-  final end = DateTime.now().add(timeout);
-  while (DateTime.now().isBefore(end)) {
-    await tester.pump(const Duration(milliseconds: 300));
-    if (finder.evaluate().isNotEmpty) return;
-  }
-  throw TestFailure('Finder $finder not found within ${timeout.inSeconds}s');
-}
 
 // ---------------------------------------------------------------------------
 // Main
