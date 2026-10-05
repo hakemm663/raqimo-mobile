@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../core/l10n/tr.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../domain/entities/chat_message.dart';
 
@@ -208,11 +208,12 @@ class _ProposalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (String en, String ar, IconData icon) = switch (proposal.tool) {
-      'create_invoice' => ('New invoice', 'فاتورة جديدة', Icons.receipt_long),
-      'record_expense' => ('New expense', 'مصروف جديد', Icons.payments_outlined),
-      'record_payment' => ('Record a payment', 'تسجيل دفعة', Icons.check_circle_outline),
-      _ => ('Confirm action', 'تأكيد الإجراء', Icons.auto_awesome),
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final (String title, IconData icon) = switch (proposal.tool) {
+      'create_invoice' => (l.newInvoice, Icons.receipt_long),
+      'record_expense' => (l.newExpense, Icons.payments_outlined),
+      'record_payment' => (l.recordPayment, Icons.check_circle_outline),
+      _ => (l.confirmAction, Icons.auto_awesome),
     };
     return Container(
       constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.82),
@@ -231,12 +232,12 @@ class _ProposalCard extends StatelessWidget {
           Row(children: <Widget>[
             Icon(icon, size: 18, color: AppColors.brand),
             const SizedBox(width: 6),
-            Text(context.tr(en, ar), style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+            Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
             const Spacer(),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               decoration: BoxDecoration(color: AppColors.warning.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(20)),
-              child: Text(context.tr('Review', 'راجِع'),
+              child: Text(l.aiReview,
                   style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.warning)),
             ),
           ]),
@@ -262,7 +263,7 @@ class _ProposalCard extends StatelessWidget {
                     ]),
                   ),
                 const SizedBox(height: 4),
-                Text(context.tr('Tell Raqimo AI the missing details to fix this.', 'أخبر رقيمو AI بالتفاصيل الناقصة لتصحيح ذلك.'),
+                Text(l.aiMissingDetails,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic)),
               ]),
             ),
@@ -274,7 +275,7 @@ class _ProposalCard extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: onReject,
                   style: OutlinedButton.styleFrom(foregroundColor: AppColors.negative),
-                  child: Text(context.tr('Cancel', 'إلغاء')),
+                  child: Text(l.cancel),
                 ),
               ),
               const SizedBox(width: 10),
@@ -282,7 +283,7 @@ class _ProposalCard extends StatelessWidget {
                 child: FilledButton.icon(
                   onPressed: proposal.canConfirm ? onConfirm : null,
                   icon: const Icon(Icons.check, size: 18),
-                  label: Text(context.tr('Confirm', 'تأكيد')),
+                  label: Text(l.confirm),
                 ),
               ),
             ],
@@ -321,11 +322,12 @@ class _ProposalSummary extends StatelessWidget {
 
     String? money(dynamic v) => v is num ? formatMoney(v.toDouble(), currencyCode: currency) : null;
 
+    final AppLocalizations l = AppLocalizations.of(context)!;
     switch (proposal.tool) {
       case 'create_invoice':
         final String? name = a['customer_name'] as String?;
-        kv(context.tr('Customer', 'العميل'),
-            name == null ? context.tr('No customer', 'بدون عميل') : (a['new_customer'] == true ? context.tr('$name (new customer)', '$name (عميل جديد)') : name));
+        kv(l.customer,
+            name == null ? l.noCustomer : (a['new_customer'] == true ? l.newCustomerSuffix(name) : name));
         double subtotal = 0;
         final dynamic items = a['items'];
         if (items is List) {
@@ -334,30 +336,30 @@ class _ProposalSummary extends StatelessWidget {
             final num qty = (m['quantity'] as num?) ?? 1;
             final num? price = m['unit_price'] as num?;
             if (price != null) subtotal += qty * price;
-            kv(context.tr('Item', 'بند'), '${m['description'] ?? ''} × $qty — ${money(price) ?? context.tr('price?', 'السعر؟')}',
+            kv(l.aiItem, '${m['description'] ?? ''} × $qty — ${money(price) ?? l.aiPriceQuestion}',
                 color: price == null ? AppColors.warning : null);
           }
         }
         final num discount = (a['discount'] as num?) ?? 0;
-        if (discount > 0) kv(context.tr('Discount', 'الخصم'), money(discount));
-        kv(context.tr('Due', 'الاستحقاق'), a['due_date'] as String?);
-        kv(context.tr('Before VAT', 'قبل الضريبة'), money((subtotal - discount).clamp(0, double.infinity)));
+        if (discount > 0) kv(l.discount, money(discount));
+        kv(l.aiDue, a['due_date'] as String?);
+        kv(l.aiBeforeVat, money((subtotal - discount).clamp(0, double.infinity)));
       case 'record_expense':
-        kv(context.tr('Amount', 'المبلغ'), money(a['amount']) ?? context.tr('missing', 'غير محدد'));
-        kv(context.tr('Category', 'الفئة'), a['category'] as String?);
-        kv(context.tr('Description', 'الوصف'), a['description'] as String?);
-        kv(context.tr('Date', 'التاريخ'), a['spent_at'] as String?);
+        kv(l.labelAmount, money(a['amount']) ?? l.aiMissing);
+        kv(l.category, a['category'] as String?);
+        kv(l.itemDescription, a['description'] as String?);
+        kv(l.date, a['spent_at'] as String?);
       case 'record_payment':
-        kv(context.tr('Invoice', 'الفاتورة'), a['invoice_number'] as String?);
-        kv(context.tr('Amount', 'المبلغ'), money(a['amount']) ?? context.tr('missing', 'غير محدد'));
-        kv(context.tr('Method', 'الطريقة'), a['method'] as String?);
-        kv(context.tr('Date', 'التاريخ'), a['paid_at'] as String?);
+        kv(l.invoiceTitle, a['invoice_number'] as String?);
+        kv(l.labelAmount, money(a['amount']) ?? l.aiMissing);
+        kv(l.aiMethod, a['method'] as String?);
+        kv(l.date, a['paid_at'] as String?);
       default:
         if (proposal.summary != null) kv('', proposal.summary);
     }
 
     if (rows.isEmpty) {
-      return Text(proposal.summary ?? context.tr('Tap Confirm to proceed.', 'اضغط تأكيد للمتابعة.'),
+      return Text(proposal.summary ?? l.aiConfirmProceed,
           style: Theme.of(context).textTheme.bodyMedium);
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: rows);

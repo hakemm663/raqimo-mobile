@@ -4,8 +4,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../../../core/di/injection.dart';
-import '../../../../core/l10n/tr.dart';
 import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_button.dart';
@@ -58,22 +58,21 @@ class _CreateExpenseViewState extends State<_CreateExpenseView> {
 
   Future<void> _pickReceipt(ImageSource source) async {
     final CreateExpenseCubit cubit = context.read<CreateExpenseCubit>();
-    final bool arabic = context.isArabic;
+    final bool arabic = Localizations.localeOf(context).languageCode == 'ar';
     final XFile? file;
     try {
       // Downscaled JPEG: readable for the scanner, small enough to upload fast.
       file = await _picker.pickImage(source: source, maxWidth: 1600, imageQuality: 80, requestFullMetadata: false);
     } catch (_) {
       if (mounted) {
-        AppSnackbar.error(context, context.tr("Couldn't open the camera or photos. Check Raqimo's permission in Settings.",
-            'تعذّر فتح الكاميرا أو الصور. تحقّق من صلاحيات رقيمو في الإعدادات.'));
+        AppSnackbar.error(context, AppLocalizations.of(context)!.cameraPermissionError);
       }
       return;
     }
     if (file == null || !mounted) return;
     final List<int> bytes = await file.readAsBytes();
     if (bytes.length > AttachReceipt.maxBytes) {
-      if (mounted) AppSnackbar.error(context, context.tr('Receipts must be 8 MB or smaller.', 'يجب ألا يتجاوز الإيصال 8 ميجابايت.'));
+      if (mounted) AppSnackbar.error(context, AppLocalizations.of(context)!.receiptTooLarge);
       return;
     }
     final String type = switch (file.name.split('.').last.toLowerCase()) {
@@ -95,12 +94,12 @@ class _CreateExpenseViewState extends State<_CreateExpenseView> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(
             leading: const Icon(Icons.photo_camera_outlined),
-            title: Text(context.tr('Take a photo', 'التقاط صورة')),
+            title: Text(AppLocalizations.of(context)!.takePhoto),
             onTap: () => Navigator.of(sheetContext).pop(ImageSource.camera),
           ),
           ListTile(
             leading: const Icon(Icons.photo_library_outlined),
-            title: Text(context.tr('Choose from photos', 'اختيار من الصور')),
+            title: Text(AppLocalizations.of(context)!.chooseFromPhotos),
             onTap: () => Navigator.of(sheetContext).pop(ImageSource.gallery),
           ),
         ]),
@@ -111,9 +110,10 @@ class _CreateExpenseViewState extends State<_CreateExpenseView> {
 
   @override
   Widget build(BuildContext context) {
-    final String locale = context.isArabic ? 'ar' : 'en';
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final String locale = Localizations.localeOf(context).languageCode;
     return Scaffold(
-      appBar: RaqimoAppBar(title: context.tr('Record expense', 'تسجيل مصروف')),
+      appBar: RaqimoAppBar(title: l.recordExpense),
       body: BlocConsumer<CreateExpenseCubit, CreateExpenseState>(
         listenWhen: (a, b) => a.submission != b.submission,
         listener: (context, state) {
@@ -142,7 +142,7 @@ class _CreateExpenseViewState extends State<_CreateExpenseView> {
                     controller: _descCtrl,
                     maxLength: 300,
                     decoration: InputDecoration(
-                      labelText: context.tr('What was it for? *', 'على ماذا أنفقت؟ *'),
+                      labelText: l.whatWasItFor,
                       border: InputBorder.none,
                       counterText: '',
                     ),
@@ -156,8 +156,8 @@ class _CreateExpenseViewState extends State<_CreateExpenseView> {
                     controller: _amtCtrl,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
-                      labelText: context.tr('Amount *', 'المبلغ *'),
-                      helperText: context.tr('In your business currency', 'بعملة نشاطك'),
+                      labelText: l.amount,
+                      helperText: l.amountInBusinessCurrency,
                       border: InputBorder.none,
                     ),
                     onChanged: (v) => cubit.setAmount(double.tryParse(v.replaceAll(',', '')) ?? 0),
@@ -168,8 +168,8 @@ class _CreateExpenseViewState extends State<_CreateExpenseView> {
                   child: DropdownButtonFormField<String>(
                     key: ValueKey<String?>(state.category),
                     initialValue: state.category,
-                    decoration: InputDecoration(labelText: context.tr('Category', 'الفئة'), border: InputBorder.none),
-                    hint: Text(context.tr('Select category', 'اختر الفئة')),
+                    decoration: InputDecoration(labelText: l.category, border: InputBorder.none),
+                    hint: Text(l.selectCategory),
                     items: kExpenseCategories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
                     onChanged: cubit.setCategory,
                   ),
@@ -180,17 +180,17 @@ class _CreateExpenseViewState extends State<_CreateExpenseView> {
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.event_outlined),
                     title: Text(state.spentAt == null
-                        ? context.tr('Today', 'اليوم')
+                        ? l.today
                         : DateFormat.yMMMd(locale).format(state.spentAt!)),
-                    subtitle: Text(context.tr('Date', 'التاريخ')),
+                    subtitle: Text(l.date),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _pickDate(context),
                   ),
                 ),
                 const SizedBox(height: 24),
                 RaqimoButton.filled(
-                  onPressed: (!state.canSubmit || submitting) ? null : () => cubit.submit(arabic: context.isArabic),
-                  label: context.tr('Save expense', 'حفظ المصروف'),
+                  onPressed: (!state.canSubmit || submitting) ? null : () => cubit.submit(arabic: locale == 'ar'),
+                  label: l.saveExpense,
                   loading: submitting,
                 ),
               ],
@@ -215,9 +215,10 @@ class _ReceiptCard extends StatelessWidget {
       return RaqimoButton.outline(
         onPressed: onAdd,
         icon: const Icon(Icons.document_scanner_outlined),
-        label: context.tr('Scan or attach a receipt', 'امسح أو أرفق إيصالًا'),
+        label: AppLocalizations.of(context)!.scanOrAttachReceipt,
       );
     }
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return _Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -226,12 +227,12 @@ class _ReceiptCard extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(context.tr('Receipt attached', 'تم إرفاق الإيصال'), style: Theme.of(context).textTheme.titleSmall),
+              Text(l.receiptAttached, style: Theme.of(context).textTheme.titleSmall),
               const SizedBox(height: 2),
               Text(
                 state.scanning
-                    ? context.tr('Reading the receipt…', 'جارٍ قراءة الإيصال…')
-                    : state.scanNotice ?? context.tr('Stored privately — only your team can see it.', 'يُحفظ بشكل خاص — يراه فريقك فقط.'),
+                    ? l.readingReceipt
+                    : state.scanNotice ?? l.receiptStoredPrivately,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ]),
@@ -241,7 +242,7 @@ class _ReceiptCard extends StatelessWidget {
           else
             IconButton(
               icon: const Icon(Icons.close),
-              tooltip: context.tr('Remove receipt', 'إزالة الإيصال'),
+              tooltip: l.tooltipRemoveReceipt,
               onPressed: onRemove,
             ),
         ]),

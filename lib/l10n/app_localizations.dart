@@ -656,6 +656,12 @@ abstract class AppLocalizations {
   /// **'Add item'**
   String get addItem;
 
+  /// No description provided for @noItemsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No items yet — add at least one to continue.'**
+  String get noItemsYet;
+
   /// No description provided for @discountAndVat.
   ///
   /// In en, this message translates to:
@@ -667,6 +673,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discount %'**
   String get discountPercent;
+
+  /// No description provided for @discountCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount ({currency})'**
+  String discountCurrency(String currency);
+
+  /// No description provided for @addVatToggleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add VAT ({rate}%)'**
+  String addVatToggleTitle(String rate);
+
+  /// No description provided for @vatBusinessRateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your business rate — change it in Business profile'**
+  String get vatBusinessRateNote;
+
+  /// No description provided for @noVatNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT is added. To charge VAT, set your rate in Business profile.'**
+  String get noVatNote;
 
   /// No description provided for @applyVat.
   ///
@@ -1459,6 +1489,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Business owner'**
   String get businessOwner;
+
+  /// No description provided for @newExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'New expense'**
+  String get newExpense;
+
+  /// No description provided for @confirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm action'**
+  String get confirmAction;
+
+  /// No description provided for @labelAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get labelAmount;
 
   /// No description provided for @aiReview.
   ///

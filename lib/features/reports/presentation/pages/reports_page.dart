@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
-import '../../../../core/l10n/tr.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/animated_count_text.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
@@ -41,7 +41,7 @@ class _ReportsView extends StatelessWidget {
             };
             return Column(
               children: <Widget>[
-                RaqimoHeader(title: context.tr('Analysis', 'التحليل')),
+                RaqimoHeader(title: AppLocalizations.of(context)!.analysisTitle),
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: () => context.read<ReportsCubit>().load(period),
@@ -49,7 +49,7 @@ class _ReportsView extends StatelessWidget {
                       padding: EdgeInsets.fromLTRB(16, 8, 16,
                           RaqimoBottomNavBar.listClearance(context)),
                       children: <Widget>[
-                        Text(context.tr('Your business, by the numbers', 'أعمالك بالأرقام'),
+                        Text(AppLocalizations.of(context)!.analysisSubtitle,
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium

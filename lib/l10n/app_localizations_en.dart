@@ -304,10 +304,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addItem => 'Add item';
 
   @override
+  String get noItemsYet => 'No items yet — add at least one to continue.';
+
+  @override
   String get discountAndVat => 'Discount & VAT';
 
   @override
   String get discountPercent => 'Discount %';
+
+  @override
+  String discountCurrency(String currency) {
+    return 'Discount ($currency)';
+  }
+
+  @override
+  String addVatToggleTitle(String rate) {
+    return 'Add VAT ($rate%)';
+  }
+
+  @override
+  String get vatBusinessRateNote =>
+      'Your business rate — change it in Business profile';
+
+  @override
+  String get noVatNote =>
+      'No VAT is added. To charge VAT, set your rate in Business profile.';
 
   @override
   String get applyVat => 'Apply VAT';
@@ -743,6 +764,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessOwner => 'Business owner';
+
+  @override
+  String get newExpense => 'New expense';
+
+  @override
+  String get confirmAction => 'Confirm action';
+
+  @override
+  String get labelAmount => 'Amount';
 
   @override
   String get aiReview => 'Review';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
-import '../../../../core/l10n/tr.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'invoice_detail_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -66,8 +66,9 @@ class _CreateInvoiceView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: RaqimoAppBar(title: context.tr('New invoice', 'فاتورة جديدة')),
+      appBar: RaqimoAppBar(title: l.newInvoice),
       body: BlocConsumer<CreateInvoiceCubit, CreateInvoiceState>(
         listener: (BuildContext context, CreateInvoiceState state) {
           if (state.submission is FormFailure) {
@@ -88,6 +89,8 @@ class _CreateInvoiceView extends StatelessWidget {
           }
         },
         builder: (BuildContext context, CreateInvoiceState state) {
+          final AppLocalizations bl = AppLocalizations.of(context)!;
+          final String locale = Localizations.localeOf(context).languageCode;
           final CreateInvoiceCubit cubit = context.read<CreateInvoiceCubit>();
           final bool submitting = state.submission is FormSubmitting;
           return SafeArea(
@@ -95,19 +98,18 @@ class _CreateInvoiceView extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               children: <Widget>[
                 _SectionCard(
-                  title: context.tr('Customer', 'العميل'),
+                  title: bl.customer,
                   child: ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.person_outline),
-                    title: Text(state.customer?.name ??
-                        context.tr('Select a customer', 'اختر عميلًا')),
+                    title: Text(state.customer?.name ?? bl.selectCustomer),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _pickCustomer(context),
                   ),
                 ),
                 const SizedBox(height: 12),
                 _SectionCard(
-                  title: context.tr('Currency', 'العملة'),
+                  title: bl.currency,
                   child: DropdownButtonFormField<String>(
                     initialValue: state.currencyCode,
                     items: supportedCurrencies
@@ -122,18 +124,16 @@ class _CreateInvoiceView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _SectionCard(
-                  title: context.tr('Items', 'البنود'),
+                  title: bl.items,
                   trailing: TextButton.icon(
                     onPressed: () => _addItem(context),
                     icon: const Icon(Icons.add),
-                    label: Text(context.tr('Add item', 'إضافة بند')),
+                    label: Text(bl.addItem),
                   ),
                   child: state.items.isEmpty
                       ? Padding(
                           padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Text(context.tr(
-                              'No items yet — add at least one to continue.',
-                              'لا بنود بعد — أضف بندًا واحدًا على الأقل.')),
+                          child: Text(bl.noItemsYet),
                         )
                       : Column(
                           children: <Widget>[
@@ -162,7 +162,7 @@ class _CreateInvoiceView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _SectionCard(
-                  title: context.tr('Discount & VAT', 'الخصم والضريبة'),
+                  title: bl.discountAndVat,
                   child: Column(
                     children: <Widget>[
                       TextFormField(
@@ -172,9 +172,7 @@ class _CreateInvoiceView extends StatelessWidget {
                         keyboardType: const TextInputType.numberWithOptions(
                             decimal: true),
                         decoration: InputDecoration(
-                          labelText: context.tr(
-                              'Discount (${state.currencyCode})',
-                              'الخصم (${state.currencyCode})'),
+                          labelText: bl.discountCurrency(state.currencyCode),
                           border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12)),
                         ),
@@ -184,12 +182,8 @@ class _CreateInvoiceView extends StatelessWidget {
                       if (state.vatRate > 0)
                         SwitchListTile.adaptive(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(context.tr(
-                              'Add VAT (${_pct(state.vatRate)}%)',
-                              'إضافة ضريبة (${_pct(state.vatRate)}%)')),
-                          subtitle: Text(context.tr(
-                              'Your business rate — change it in Business profile',
-                              'نسبة نشاطك — غيّرها من ملف النشاط')),
+                          title: Text(bl.addVatToggleTitle(_pct(state.vatRate))),
+                          subtitle: Text(bl.vatBusinessRateNote),
                           value: state.applyVat,
                           onChanged: cubit.toggleVat,
                         )
@@ -197,9 +191,7 @@ class _CreateInvoiceView extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
                           child: Text(
-                            context.tr(
-                                'No VAT is added. To charge VAT, set your rate in Business profile.',
-                                'لا تُضاف ضريبة. لفرض ضريبة، حدّد نسبتك في ملف النشاط.'),
+                            bl.noVatNote,
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ),
@@ -208,15 +200,14 @@ class _CreateInvoiceView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _SectionCard(
-                  title: context.tr('Due date', 'تاريخ الاستحقاق'),
+                  title: bl.dueDate,
                   child: ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.event_outlined),
                     title: Text(
                       state.dueAt == null
-                          ? context.tr('No due date', 'بدون تاريخ استحقاق')
-                          : DateFormat.yMMMd(context.isArabic ? 'ar' : 'en')
-                              .format(state.dueAt!),
+                          ? bl.noDueDate
+                          : DateFormat.yMMMd(locale).format(state.dueAt!),
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _pickDueDate(context),
@@ -224,12 +215,11 @@ class _CreateInvoiceView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _SectionCard(
-                  title: context.tr('Notes (optional)', 'ملاحظات (اختياري)'),
+                  title: bl.notesOptional,
                   child: TextFormField(
                     maxLines: 2,
                     decoration: InputDecoration(
-                      hintText: context.tr('Payment terms, thank-you note…',
-                          'شروط الدفع، رسالة شكر…'),
+                      hintText: bl.notesHint,
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12)),
                     ),
@@ -242,17 +232,15 @@ class _CreateInvoiceView extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       children: <Widget>[
-                        _TotalsRow(context.tr('Subtotal', 'المجموع'),
-                            state.subtotal, state.currencyCode),
+                        _TotalsRow(bl.subtotal, state.subtotal,
+                            state.currencyCode),
                         if (state.discount > 0)
-                          _TotalsRow(context.tr('Discount', 'الخصم'),
-                              -state.discount, state.currencyCode),
-                        if (state.applyVat)
-                          _TotalsRow(context.tr('VAT', 'الضريبة'), state.tax,
+                          _TotalsRow(bl.discount, -state.discount,
                               state.currencyCode),
+                        if (state.applyVat)
+                          _TotalsRow(bl.vat, state.tax, state.currencyCode),
                         const Divider(),
-                        _TotalsRow(context.tr('Total', 'الإجمالي'), state.total,
-                            state.currencyCode,
+                        _TotalsRow(bl.total, state.total, state.currencyCode,
                             emphasize: true),
                       ],
                     ),
@@ -262,13 +250,12 @@ class _CreateInvoiceView extends StatelessWidget {
                 RaqimoButton.filled(
                   onPressed:
                       (!state.canSubmit || submitting) ? null : cubit.submit,
-                  label: context.tr('Create invoice', 'إنشاء الفاتورة'),
+                  label: bl.createInvoice,
                   loading: submitting,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  context.tr('Next you can share it by link, WhatsApp or PDF.',
-                      'بعدها يمكنك مشاركتها برابط أو واتساب أو PDF.'),
+                  bl.createInvoiceNote,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
@@ -422,6 +409,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     // Shift content above the keyboard without a layout jump.
     final double bottomPadding = MediaQuery.viewInsetsOf(context).bottom;
     final ThemeData theme = Theme.of(context);
@@ -460,8 +448,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                       ),
                     ),
                   ),
-                  Text(context.tr('Add item', 'إضافة بند'),
-                      style: theme.textTheme.titleLarge),
+                  Text(l.addItem, style: theme.textTheme.titleLarge),
                   const SizedBox(height: 20),
                   Autocomplete<String>(
                     optionsBuilder: (TextEditingValue value) {
@@ -497,9 +484,8 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                         focusNode: fieldFocusNode,
                         textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
-                          labelText: context.tr('Description', 'الوصف'),
-                          hintText:
-                              context.tr('e.g. Consulting', 'مثال: استشارات'),
+                          labelText: l.itemDescription,
+                          hintText: l.itemDescriptionHint,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -507,7 +493,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                         onFieldSubmitted: (_) => _qtyFocus.requestFocus(),
                         validator: (String? v) =>
                             (v == null || v.trim().isEmpty)
-                                ? context.tr('Required', 'مطلوب')
+                                ? l.required
                                 : null,
                       );
                     },
@@ -525,7 +511,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                               decimal: true),
                           textInputAction: TextInputAction.next,
                           decoration: InputDecoration(
-                            labelText: context.tr('Qty', 'الكمية'),
+                            labelText: l.qty,
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -533,7 +519,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                           onFieldSubmitted: (_) => _priceFocus.requestFocus(),
                           validator: (String? v) =>
                               (double.tryParse(v ?? '') ?? 0) <= 0
-                                  ? context.tr('Enter qty', 'أدخل الكمية')
+                                  ? l.enterQty
                                   : null,
                         ),
                       ),
@@ -547,7 +533,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                               decimal: true),
                           textInputAction: TextInputAction.done,
                           decoration: InputDecoration(
-                            labelText: context.tr('Unit price', 'سعر الوحدة'),
+                            labelText: l.unitPrice,
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -555,7 +541,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                           onFieldSubmitted: (_) => _submit(),
                           validator: (String? v) =>
                               (double.tryParse(v ?? '') ?? -1) < 0
-                                  ? context.tr('Enter price', 'أدخل السعر')
+                                  ? l.enterPrice
                                   : null,
                         ),
                       ),
@@ -566,7 +552,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                     Align(
                       alignment: AlignmentDirectional.centerEnd,
                       child: Text(
-                        context.tr('Line total: ', 'إجمالي البند: ') +
+                        l.lineTotal +
                             formatMoney(_lineTotal,
                                 currencyCode: widget.currencyCode),
                         style: theme.textTheme.bodySmall
@@ -579,14 +565,14 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                       Expanded(
                         child: RaqimoButton.outline(
                           onPressed: () => Navigator.of(context).pop(),
-                          label: context.tr('Cancel', 'إلغاء'),
+                          label: l.cancel,
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: RaqimoButton.filled(
                           onPressed: _submit,
-                          label: context.tr('Add', 'إضافة'),
+                          label: l.add,
                         ),
                       ),
                     ],

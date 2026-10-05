@@ -118,8 +118,23 @@
   "currency": "Currency",
   "items": "Items",
   "addItem": "Add item",
+  "noItemsYet": "No items yet — add at least one to continue.",
   "discountAndVat": "Discount & VAT",
   "discountPercent": "Discount %",
+  "discountCurrency": "Discount ({currency})",
+  "@discountCurrency": {
+    "placeholders": {
+      "currency": {"type": "String"}
+    }
+  },
+  "addVatToggleTitle": "Add VAT ({rate}%)",
+  "@addVatToggleTitle": {
+    "placeholders": {
+      "rate": {"type": "String"}
+    }
+  },
+  "vatBusinessRateNote": "Your business rate — change it in Business profile",
+  "noVatNote": "No VAT is added. To charge VAT, set your rate in Business profile.",
   "applyVat": "Apply VAT",
   "vatRatePercent": "VAT rate %",
   "vatRateHint": "15 % standard",
@@ -305,6 +320,9 @@
   "ownerBadge": "Owner",
   "businessOwner": "Business owner",
 
+  "newExpense": "New expense",
+  "confirmAction": "Confirm action",
+  "labelAmount": "Amount",
   "aiReview": "Review",
   "aiConfirmProceed": "Tap Confirm to proceed.",
   "aiMissingDetails": "Tell Raqimo AI the missing details to fix this.",

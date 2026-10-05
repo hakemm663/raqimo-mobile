@@ -308,10 +308,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addItem => 'إضافة بند';
 
   @override
+  String get noItemsYet => 'لا بنود بعد — أضف بندًا واحدًا على الأقل.';
+
+  @override
   String get discountAndVat => 'الخصم والضريبة';
 
   @override
   String get discountPercent => 'نسبة الخصم %';
+
+  @override
+  String discountCurrency(String currency) {
+    return 'الخصم ($currency)';
+  }
+
+  @override
+  String addVatToggleTitle(String rate) {
+    return 'إضافة ضريبة ($rate%)';
+  }
+
+  @override
+  String get vatBusinessRateNote => 'نسبة نشاطك — غيّرها من ملف النشاط';
+
+  @override
+  String get noVatNote =>
+      'لا تُضاف ضريبة. لفرض ضريبة، حدّد نسبتك في ملف النشاط.';
 
   @override
   String get applyVat => 'تطبيق الضريبة';
@@ -749,6 +769,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get businessOwner => 'صاحب النشاط التجاري';
+
+  @override
+  String get newExpense => 'مصروف جديد';
+
+  @override
+  String get confirmAction => 'تأكيد الإجراء';
+
+  @override
+  String get labelAmount => 'المبلغ';
 
   @override
   String get aiReview => 'راجِع';
