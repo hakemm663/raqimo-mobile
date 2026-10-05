@@ -32,39 +32,45 @@ class RaqimoHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool canPop = showBack ?? Navigator.of(context).canPop();
 
-    return Padding(
-      padding: EdgeInsets.fromLTRB(canPop ? 4 : 14, 8, 12, 4),
-      child: Row(
-        children: <Widget>[
-          if (canPop)
-            IconButton(
-              icon: const Icon(Icons.arrow_back),
-              onPressed: () => Navigator.of(context).maybePop(),
-              visualDensity: VisualDensity.compact,
-            ),
-          if (title == null)
-            const Padding(
-              padding: EdgeInsets.only(left: 8),
-              child: RaqimoBrandMark(),
-            )
-          else ...<Widget>[
-            const _AppIconChip(),
-            const SizedBox(width: 10),
-            Flexible(
-              child: Text(
-                title!,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
-                overflow: TextOverflow.ellipsis,
+    // Lock the header layout to LTR so the back button stays on the left
+    // and the action cluster stays on the right in every locale, including
+    // Arabic. Text within this header still renders in its native script.
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(canPop ? 4 : 14, 8, 12, 4),
+        child: Row(
+          children: <Widget>[
+            if (canPop)
+              IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () => Navigator.of(context).maybePop(),
+                visualDensity: VisualDensity.compact,
               ),
-            ),
+            if (title == null)
+              const Padding(
+                padding: EdgeInsets.only(left: 8),
+                child: RaqimoBrandMark(),
+              )
+            else ...<Widget>[
+              const _AppIconChip(),
+              const SizedBox(width: 10),
+              Flexible(
+                child: Text(
+                  title!,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+            const Spacer(),
+            ...actions,
+            if (showToggles) const BrandBarActions(),
           ],
-          const Spacer(),
-          ...actions,
-          if (showToggles) const BrandBarActions(),
-        ],
+        ),
       ),
     );
   }

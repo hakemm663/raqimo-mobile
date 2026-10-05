@@ -1543,4 +1543,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiCouldNotCancel => 'تعذّر إلغاء الإجراء.';
+
+  @override
+  String get expenseCatOfficeSupplies => 'مكتب ومستلزمات';
+
+  @override
+  String get expenseCatSalariesPayroll => 'رواتب وأجور';
+
+  @override
+  String get expenseCatMarketingAds => 'تسويق وإعلانات';
+
+  @override
+  String get expenseCatSoftwareSubscriptions => 'برامج واشتراكات';
+
+  @override
+  String get expenseCatTravelTransportation => 'سفر ومواصلات';
+
+  @override
+  String get expenseCatUtilitiesBills => 'مرافق وفواتير';
+
+  @override
+  String get expenseCatEquipment => 'معدات';
+
+  @override
+  String get expenseCatRent => 'إيجار';
+
+  @override
+  String get expenseCatLegalProfessional => 'قانوني ومهني';
+
+  @override
+  String get expenseCatOther => 'أخرى';
+
+  @override
+  String get deleteExpenseTitle => 'حذف المصروف؟';
+
+  @override
+  String deleteExpenseBody(String description) {
+    return 'هل تريد حذف \"$description\" نهائياً؟';
+  }
+
+  @override
+  String get receiptTooltip => 'إيصال';
+
+  @override
+  String get reportsThisMonth => 'هذا الشهر';
+
+  @override
+  String get reportsLastMonth => 'الشهر الماضي';
+
+  @override
+  String get reportsLast3Months => 'آخر 3 أشهر';
+
+  @override
+  String get reportsThisYear => 'هذا العام';
 }

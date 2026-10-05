@@ -1535,4 +1535,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiCouldNotCancel => 'Could not cancel that action.';
+
+  @override
+  String get expenseCatOfficeSupplies => 'Office & Supplies';
+
+  @override
+  String get expenseCatSalariesPayroll => 'Salaries & Payroll';
+
+  @override
+  String get expenseCatMarketingAds => 'Marketing & Ads';
+
+  @override
+  String get expenseCatSoftwareSubscriptions => 'Software & Subscriptions';
+
+  @override
+  String get expenseCatTravelTransportation => 'Travel & Transportation';
+
+  @override
+  String get expenseCatUtilitiesBills => 'Utilities & Bills';
+
+  @override
+  String get expenseCatEquipment => 'Equipment';
+
+  @override
+  String get expenseCatRent => 'Rent';
+
+  @override
+  String get expenseCatLegalProfessional => 'Legal & Professional';
+
+  @override
+  String get expenseCatOther => 'Other';
+
+  @override
+  String get deleteExpenseTitle => 'Delete expense?';
+
+  @override
+  String deleteExpenseBody(String description) {
+    return 'Remove \"$description\" permanently?';
+  }
+
+  @override
+  String get receiptTooltip => 'Receipt';
+
+  @override
+  String get reportsThisMonth => 'This month';
+
+  @override
+  String get reportsLastMonth => 'Last month';
+
+  @override
+  String get reportsLast3Months => 'Last 3 months';
+
+  @override
+  String get reportsThisYear => 'This year';
 }

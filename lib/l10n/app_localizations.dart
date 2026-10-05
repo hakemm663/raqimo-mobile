@@ -2858,6 +2858,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not cancel that action.'**
   String get aiCouldNotCancel;
+
+  /// No description provided for @expenseCatOfficeSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Office & Supplies'**
+  String get expenseCatOfficeSupplies;
+
+  /// No description provided for @expenseCatSalariesPayroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Salaries & Payroll'**
+  String get expenseCatSalariesPayroll;
+
+  /// No description provided for @expenseCatMarketingAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketing & Ads'**
+  String get expenseCatMarketingAds;
+
+  /// No description provided for @expenseCatSoftwareSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Software & Subscriptions'**
+  String get expenseCatSoftwareSubscriptions;
+
+  /// No description provided for @expenseCatTravelTransportation.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel & Transportation'**
+  String get expenseCatTravelTransportation;
+
+  /// No description provided for @expenseCatUtilitiesBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities & Bills'**
+  String get expenseCatUtilitiesBills;
+
+  /// No description provided for @expenseCatEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get expenseCatEquipment;
+
+  /// No description provided for @expenseCatRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get expenseCatRent;
+
+  /// No description provided for @expenseCatLegalProfessional.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal & Professional'**
+  String get expenseCatLegalProfessional;
+
+  /// No description provided for @expenseCatOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get expenseCatOther;
+
+  /// No description provided for @deleteExpenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete expense?'**
+  String get deleteExpenseTitle;
+
+  /// No description provided for @deleteExpenseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{description}\" permanently?'**
+  String deleteExpenseBody(String description);
+
+  /// No description provided for @receiptTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get receiptTooltip;
+
+  /// No description provided for @reportsThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get reportsThisMonth;
+
+  /// No description provided for @reportsLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get reportsLastMonth;
+
+  /// No description provided for @reportsLast3Months.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 months'**
+  String get reportsLast3Months;
+
+  /// No description provided for @reportsThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get reportsThisYear;
 }
 
 class _AppLocalizationsDelegate

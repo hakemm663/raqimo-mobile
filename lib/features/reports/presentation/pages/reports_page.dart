@@ -185,6 +185,16 @@ class _PeriodSelector extends StatelessWidget {
   final ReportsPeriod selected;
   final ValueChanged<ReportsPeriod> onSelect;
 
+  String _label(BuildContext context, ReportsPeriod period) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    return switch (period) {
+      ReportsPeriod.thisMonth => l.reportsThisMonth,
+      ReportsPeriod.lastMonth => l.reportsLastMonth,
+      ReportsPeriod.last3Months => l.reportsLast3Months,
+      ReportsPeriod.thisYear => l.reportsThisYear,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -195,7 +205,7 @@ class _PeriodSelector extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: 8),
               child: ChoiceChip(
-                label: Text(p.label),
+                label: Text(_label(context, p)),
                 selected: selected == p,
                 onSelected: (_) => onSelect(p),
               ),

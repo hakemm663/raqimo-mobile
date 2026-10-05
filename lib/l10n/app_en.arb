@@ -665,5 +665,28 @@
   "aiActionCancelled": "Cancelled.",
   "aiCouldNotReachAi": "Could not reach the AI Accountant.",
   "aiCouldNotComplete": "Could not complete that action.",
-  "aiCouldNotCancel": "Could not cancel that action."
+  "aiCouldNotCancel": "Could not cancel that action.",
+
+  "expenseCatOfficeSupplies": "Office & Supplies",
+  "expenseCatSalariesPayroll": "Salaries & Payroll",
+  "expenseCatMarketingAds": "Marketing & Ads",
+  "expenseCatSoftwareSubscriptions": "Software & Subscriptions",
+  "expenseCatTravelTransportation": "Travel & Transportation",
+  "expenseCatUtilitiesBills": "Utilities & Bills",
+  "expenseCatEquipment": "Equipment",
+  "expenseCatRent": "Rent",
+  "expenseCatLegalProfessional": "Legal & Professional",
+  "expenseCatOther": "Other",
+  "deleteExpenseTitle": "Delete expense?",
+  "deleteExpenseBody": "Remove \"{description}\" permanently?",
+  "@deleteExpenseBody": {
+    "placeholders": {
+      "description": {"type": "String"}
+    }
+  },
+  "receiptTooltip": "Receipt",
+  "reportsThisMonth": "This month",
+  "reportsLastMonth": "Last month",
+  "reportsLast3Months": "Last 3 months",
+  "reportsThisYear": "This year"
 }

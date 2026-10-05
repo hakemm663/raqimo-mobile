@@ -605,5 +605,28 @@
   "aiActionCancelled": "تم الإلغاء.",
   "aiCouldNotReachAi": "تعذّر الوصول إلى المحاسب الذكي.",
   "aiCouldNotComplete": "تعذّر إتمام الإجراء.",
-  "aiCouldNotCancel": "تعذّر إلغاء الإجراء."
+  "aiCouldNotCancel": "تعذّر إلغاء الإجراء.",
+
+  "expenseCatOfficeSupplies": "مكتب ومستلزمات",
+  "expenseCatSalariesPayroll": "رواتب وأجور",
+  "expenseCatMarketingAds": "تسويق وإعلانات",
+  "expenseCatSoftwareSubscriptions": "برامج واشتراكات",
+  "expenseCatTravelTransportation": "سفر ومواصلات",
+  "expenseCatUtilitiesBills": "مرافق وفواتير",
+  "expenseCatEquipment": "معدات",
+  "expenseCatRent": "إيجار",
+  "expenseCatLegalProfessional": "قانوني ومهني",
+  "expenseCatOther": "أخرى",
+  "deleteExpenseTitle": "حذف المصروف؟",
+  "deleteExpenseBody": "هل تريد حذف \"{description}\" نهائياً؟",
+  "@deleteExpenseBody": {
+    "placeholders": {
+      "description": {"type": "String"}
+    }
+  },
+  "receiptTooltip": "إيصال",
+  "reportsThisMonth": "هذا الشهر",
+  "reportsLastMonth": "الشهر الماضي",
+  "reportsLast3Months": "آخر 3 أشهر",
+  "reportsThisYear": "هذا العام"
 }

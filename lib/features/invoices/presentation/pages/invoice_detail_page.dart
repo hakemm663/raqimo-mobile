@@ -16,6 +16,7 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/brand_bar_actions.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
+import '../../../../core/widgets/raqimo_button.dart';
 import '../../../payments/domain/entities/payment.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/invoice_event.dart';
@@ -355,14 +356,10 @@ class _LoadedView extends StatelessWidget {
             _TotalsCard(invoice: invoice, isDark: isDark),
             if (invoice.canRecordPayment && invoice.outstanding > 0) ...[
               const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  icon: const Icon(Icons.check_circle_outline),
-                  label: Text('${l.recordPayment} · ${formatMoney(invoice.outstanding, currencyCode: invoice.currency)}'),
-                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.positive, foregroundColor: Colors.white),
-                  onPressed: () => _recordPayment(context),
-                ),
+              RaqimoButton.filled(
+                icon: const Icon(Icons.check_circle_outline, color: Colors.white),
+                label: '${l.recordPayment} · ${formatMoney(invoice.outstanding, currencyCode: invoice.currency)}',
+                onPressed: () => _recordPayment(context),
               ),
             ],
             if (state.payments.isNotEmpty) ...[
@@ -910,13 +907,9 @@ class _RecordPaymentSheetState extends State<_RecordPaymentSheet> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.positive, foregroundColor: Colors.white),
-                      onPressed: _submit,
-                      child: Text(l.savePayment),
-                    ),
+                  RaqimoButton.filled(
+                    onPressed: _submit,
+                    label: l.savePayment,
                   ),
                 ],
               );
@@ -937,12 +930,13 @@ class _ShareSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Use MediaQuery.viewPadding.bottom for the home indicator gap instead of
-    // SafeArea — which double-counts the inset inside a modal sheet and causes
-    // the 8.4 px bottom overflow on notched / dynamic-island devices.
-    final double bottomInset = MediaQuery.of(context).viewPadding.bottom;
+    // Ensure all buttons clear the floating nav pill. listClearance accounts
+    // for the pill height (70 px) + the raw device safe-area inset + a gap,
+    // which is correct whether the sheet is shown from inside or above the
+    // shell (extra whitespace at the bottom is better than hidden buttons).
+    final double bottomClearance = RaqimoBottomNavBar.listClearance(context);
     return Padding(
-      padding: EdgeInsets.fromLTRB(24, 16, 24, 16 + bottomInset),
+      padding: EdgeInsets.fromLTRB(24, 16, 24, bottomClearance),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
           Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2))),
           const SizedBox(height: 20),
@@ -959,10 +953,8 @@ class _ShareSheet extends StatelessWidget {
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
-            child: FilledButton.icon(
-              style: FilledButton.styleFrom(backgroundColor: const Color(0xFF25D366), foregroundColor: Colors.white),
-              icon: const Icon(Icons.chat_outlined),
-              label: Text(AppLocalizations.of(context)!.sendOnWhatsApp),
+            child: _GradientWhatsAppButton(
+              label: AppLocalizations.of(context)!.sendOnWhatsApp,
               onPressed: () async {
                 final bool opened = await launchUrl(whatsAppUri(message, phone: phone), mode: LaunchMode.externalApplication);
                 if (opened) await onShared('whatsapp');
@@ -997,6 +989,29 @@ class _ShareSheet extends StatelessWidget {
             ),
           ),
         ]),
+    );
+  }
+}
+
+/// Full-width brand-gradient button with a WhatsApp chat icon.
+///
+/// Uses the same hero gradient as [RaqimoButton.filled] so the CTA palette
+/// is consistent across the app; the icon keeps WhatsApp recognisable.
+class _GradientWhatsAppButton extends StatelessWidget {
+  const _GradientWhatsAppButton({
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return RaqimoButton.filled(
+      onPressed: onPressed,
+      label: label,
+      icon: const Icon(Icons.chat_outlined, color: Colors.white),
     );
   }
 }

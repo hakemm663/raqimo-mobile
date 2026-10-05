@@ -8,6 +8,7 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/gradient_fab.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../cubit/expenses_cubit.dart';
 import '../cubit/expenses_state.dart';
 import '../widgets/expense_tile.dart';
@@ -40,7 +41,7 @@ class _ExpensesView extends StatelessWidget {
     return Scaffold(
       // Use RaqimoAppBar (not RaqimoHeader) — pushed route; brand cluster
       // must not appear here (CLAUDE.md §P1-2).
-      appBar: const RaqimoAppBar(title: 'Expenses'),
+      appBar: RaqimoAppBar(title: AppLocalizations.of(context)!.expensesTitle),
       body: BlocBuilder<ExpensesCubit, ExpensesState>(
         builder: (context, state) => switch (state) {
           ExpensesLoading() =>
@@ -51,7 +52,7 @@ class _ExpensesView extends StatelessWidget {
                 const SizedBox(height: 12),
                 ElevatedButton(
                   onPressed: () => context.read<ExpensesCubit>().load(),
-                  child: const Text('Retry'),
+                  child: Text(AppLocalizations.of(context)!.retry),
                 ),
               ]),
             ),
@@ -132,7 +133,7 @@ class _TotalBanner extends StatelessWidget {
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Total this period', style: Theme.of(context).textTheme.bodySmall),
+            Text(AppLocalizations.of(context)!.totalThisPeriod, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 4),
             AnimatedCountText.money(
               total,
@@ -150,7 +151,7 @@ class _TotalBanner extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
-            '$count expense${count == 1 ? '' : 's'}',
+            AppLocalizations.of(context)!.expenseCount(count),
             style: const TextStyle(color: AppColors.negative, fontWeight: FontWeight.w600, fontSize: 13),
           ),
         ),
@@ -177,10 +178,10 @@ class _EmptyView extends StatelessWidget {
             child: const Icon(Icons.receipt_long_outlined, size: 36, color: AppColors.negative),
           ),
           const SizedBox(height: 20),
-          Text('No expenses yet', style: Theme.of(context).textTheme.titleMedium),
+          Text(AppLocalizations.of(context)!.noExpensesYet, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           Text(
-            'Track your business expenses to see accurate profit & loss.',
+            AppLocalizations.of(context)!.trackExpensesBody,
             style: Theme.of(context).textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
@@ -188,7 +189,7 @@ class _EmptyView extends StatelessWidget {
           ElevatedButton.icon(
             onPressed: onAdd,
             icon: const Icon(Icons.add),
-            label: const Text('Record first expense'),
+            label: Text(AppLocalizations.of(context)!.recordFirstExpense),
           ),
         ]),
       ),

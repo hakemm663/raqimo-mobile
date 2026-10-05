@@ -170,7 +170,7 @@ class _CreateExpenseViewState extends State<_CreateExpenseView> {
                     initialValue: state.category,
                     decoration: InputDecoration(labelText: l.category, border: InputBorder.none),
                     hint: Text(l.selectCategory),
-                    items: kExpenseCategories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+                    items: kExpenseCategories.map((c) => DropdownMenuItem(value: c, child: Text(_localizedCategory(context, c, l)))).toList(),
                     onChanged: cubit.setCategory,
                   ),
                 ),
@@ -259,3 +259,17 @@ class _Card extends StatelessWidget {
         child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4), child: child),
       );
 }
+
+String _localizedCategory(BuildContext context, String key, AppLocalizations l) =>
+    switch (key) {
+      'Office & Supplies' => l.expenseCatOfficeSupplies,
+      'Salaries & Payroll' => l.expenseCatSalariesPayroll,
+      'Marketing & Ads' => l.expenseCatMarketingAds,
+      'Software & Subscriptions' => l.expenseCatSoftwareSubscriptions,
+      'Travel & Transportation' => l.expenseCatTravelTransportation,
+      'Utilities & Bills' => l.expenseCatUtilitiesBills,
+      'Equipment' => l.expenseCatEquipment,
+      'Rent' => l.expenseCatRent,
+      'Legal & Professional' => l.expenseCatLegalProfessional,
+      _ => l.expenseCatOther,
+    };
