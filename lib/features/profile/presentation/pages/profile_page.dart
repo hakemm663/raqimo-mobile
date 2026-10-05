@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/business/business_context.dart';
 import '../../../notifications/presentation/pages/notification_settings_page.dart';
+import 'privacy_policy_page.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/settings/cubit/locale_cubit.dart';
 import '../../../../core/settings/cubit/theme_cubit.dart';
@@ -94,7 +95,11 @@ class _ProfileView extends StatelessWidget {
                 leading: const Icon(Icons.shield_outlined),
                 title: const Text('Privacy Policy'),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () {},
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const PrivacyPolicyPage(),
+                  ),
+                ),
               ),
             ],
           ),

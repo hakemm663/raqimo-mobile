@@ -54,7 +54,39 @@ class _SubscriptionView extends StatelessWidget {
     final String? url = await cubit.checkout(plan.id);
     if (!context.mounted) return;
     if (url == null) {
-      AppSnackbar.error(context, cubit.errorMessage ?? 'Could not start checkout');
+      // Checkout URL unavailable — guide the user to email support instead of
+      // showing a generic error (matches the web's graceful fallback).
+      await showDialog<void>(
+        context: context,
+        builder: (BuildContext ctx) => AlertDialog.adaptive(
+          title: const Text('Upgrade your plan'),
+          content: const Text(
+            'Online checkout is temporarily unavailable.\n\n'
+            'Email us at raqimosupport@gmail.com and we\'ll upgrade your '
+            'account within one business day.',
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('OK'),
+            ),
+            TextButton(
+              onPressed: () async {
+                Navigator.of(ctx).pop();
+                final Uri mail = Uri(
+                  scheme: 'mailto',
+                  path: 'raqimosupport@gmail.com',
+                  queryParameters: <String, String>{
+                    'subject': 'Upgrade to ${plan.nameEn}',
+                  },
+                );
+                await launchUrl(mail);
+              },
+              child: const Text('Send email'),
+            ),
+          ],
+        ),
+      );
       return;
     }
     final Uri uri = Uri.parse(url);
