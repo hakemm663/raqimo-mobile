@@ -56,48 +56,80 @@ user-experience measure. See §G3.4 for owner-action required to measure those.
 
 ---
 
-### G3.3 — App Size (`flutter build appbundle --analyze-size --target-platform android-arm64`)
+### G3.3 — App Size (`flutter build appbundle --release --flavor prod --analyze-size`)
 
-Build: `flutter build appbundle --analyze-size --target-platform android-arm64 --dart-define-from-file=dart_defines.json`
+#### Prod-flavor release AAB (2026-10-05, with all P2 features merged)
+
+Build: `flutter build appbundle --release --flavor prod --analyze-size --target-platform android-arm64 --dart-define-from-file=dart_defines.json`
 
 | Component | Compressed size |
 |-----------|----------------|
 | **AAB total (arm64-only)** | **29.8 MB** |
-| Release APK (arm64-only) | 29.5 MB |
-| `lib/arm64-v8a` (Dart AOT + Flutter engine) | 20 MB (decompressed) |
+| `lib/arm64-v8a` (Dart AOT + Flutter engine) | 9 MB decompressed |
 | `assets/flutter_assets` | 2 MB |
 | `res/` (launcher icons, notification icons) | ~4 MB |
-| `classes.dex` + `classes2.dex` | ~1 MB |
+| `classes.dex` | ~1 MB |
+| `BUNDLE-METADATA` (debug symbols + obfuscation maps) | ~12 MB (not installed on device) |
 
-**Dart AOT symbol breakdown (arm64, decompressed 9 MB):**
+**Dart AOT symbol breakdown (arm64, decompressed 9 MB, post-P2 features):**
 
 | Package | Size |
 |---------|------|
 | `package:flutter` | 3 MB |
-| `package:raqimo` (app code) | 734 KB |
-| `dart:mixin_deduplication` | 366 KB |
-| `dart:core` | 305 KB |
-| `package:flutter_localizations` | 299 KB |
+| `package:raqimo` (app code — post P2) | **829 KB** |
+| `dart:mixin_deduplication` | 369 KB |
+| `dart:core` | 306 KB |
+| `package:flutter_localizations` | 300 KB |
 | `dart:ui` | 249 KB |
-| `dart:typed_data` | 213 KB |
+| `dart:typed_data` | 214 KB |
 | `package:vector_graphics_compiler` | 163 KB |
+| `dart:async` | 146 KB |
 | `package:fl_chart` | 135 KB |
 | `package:intl` | 112 KB |
 
-**Size flags (not blocking, log for future pass):**
+Note: app code grew from 734 KB (pre-P2 baseline) to 829 KB (+95 KB, ~13%) after P2
+features (Products, PDF, Reports redesign, full l10n, RTL) were merged. Still well within
+acceptable range.
 
-1. `assets/brand/raqimo_splash.png` — **1.7 MB uncompressed** in the AAB. This is the Flutter
-   splash asset. Compress/resize it for a ~1–1.5 MB download saving. Already noted in
-   `docs/PERFORMANCE.md §5`.
-2. `package:flutter_localizations` — 299 KB. If only EN + AR are needed, switching from the
-   full `GlobalMaterialLocalizations.delegates` set to explicitly listing `en` and `ar` would
-   trim this.
-3. Two large PNG images in `res/` (`9X.png` ~1 MB, `AE.png` ~1 MB) are Android system resources
-   (notification channel icons / launcher icons). Investigate if all densities are needed.
-4. DevTools JSON analysis available at:
-   `~/.flutter-devtools/aab-code-size-analysis_01.json` — run
-   `dart devtools --appSizeBase=~/.flutter-devtools/aab-code-size-analysis_01.json` to explore
-   interactively.
+**Signing status of `app-release.aab`:**  
+`Owner: C=US, O=Android, CN=Android Debug` — signed with the **Android debug key**
+(no `android/key.properties` present → fallback to debug signing per `build.gradle.kts`).  
+**This AAB is NOT upload-ready for Play Store** — Play requires the production upload keystore.
+
+**What the owner must provide to produce an upload-ready AAB:**
+
+```
+# 1. Generate the upload keystore (once — keep it forever):
+keytool -genkey -v \
+  -keystore ~/raqimo-upload.jks \
+  -keyalg RSA -keysize 2048 -validity 10000 \
+  -alias upload \
+  -dname "CN=Raqimo, OU=Mobile, O=Raqimo, L=Cairo, S=Cairo, C=EG"
+
+# 2. Create android/key.properties (gitignored):
+storeFile=/Users/<you>/raqimo-upload.jks
+storePassword=<chosen password>
+keyAlias=upload
+keyPassword=<chosen password>
+
+# 3. Re-run the prod release build:
+flutter build appbundle --release --flavor prod \
+  --dart-define-from-file=dart_defines.json
+
+# 4. Upload the AAB to Play Console → enable Play App Signing.
+#    The resulting app-release.aab will be signed by the upload keystore and
+#    Play will re-sign it with the app signing key for distribution.
+```
+
+**DevTools interactive analysis:**  
+`dart devtools --appSizeBase=~/.flutter-devtools/aab-code-size-analysis_02.json`
+
+**Size flags (not blocking, note for size-optimization pass):**
+
+1. `assets/brand/raqimo_splash.png` — **1.7 MB uncompressed**. Compress/resize for ~1 MB saving.
+   Already noted in `docs/PERFORMANCE.md §5`.
+2. `package:flutter_localizations` — 300 KB. List only `en` and `ar` delegates to trim if needed.
+3. Two large `res/` PNGs (~1 MB each): likely notification/launcher icon at all densities.
 
 ---
 
