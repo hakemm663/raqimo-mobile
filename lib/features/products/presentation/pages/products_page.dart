@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
@@ -34,10 +35,13 @@ class _ProductsView extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: RaqimoAppBar(title: l.productsTitle),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _showProductForm(context),
-        tooltip: l.addProduct,
-        child: const Icon(Icons.add),
+      floatingActionButton: Padding(
+        padding: RaqimoBottomNavBar.fabPadding(context),
+        child: FloatingActionButton(
+          onPressed: () => _showProductForm(context),
+          tooltip: l.addProduct,
+          child: const Icon(Icons.add),
+        ),
       ),
       body: BlocConsumer<ProductsCubit, ProductsState>(
         listener: (BuildContext context, ProductsState state) {
@@ -71,12 +75,16 @@ class _ProductsView extends StatelessWidget {
                   ],
                 ),
               ),
-            ProductsLoaded(:final products, :final insights, :final submission) =>
-                _LoadedBody(
-                    state: ProductsLoaded(
-                        products: products,
-                        insights: insights,
-                        submission: submission)),
+            ProductsLoaded(
+              :final products,
+              :final insights,
+              :final submission
+            ) =>
+              _LoadedBody(
+                  state: ProductsLoaded(
+                      products: products,
+                      insights: insights,
+                      submission: submission)),
           };
         },
       ),
@@ -106,9 +114,8 @@ class _LoadedBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final String cur = context.read<ProductsCubit>().state is ProductsLoaded
-        ? 'EGP'
-        : 'EGP';
+    final String cur =
+        context.read<ProductsCubit>().state is ProductsLoaded ? 'EGP' : 'EGP';
     final ProductInsights ins = state.insights;
 
     return RefreshIndicator(
@@ -136,8 +143,8 @@ class _LoadedBody extends StatelessWidget {
             Expanded(
                 child: _KpiTile(
                     label: l.unitsSold,
-                    value:
-                        ins.totalSold.toStringAsFixed(ins.totalSold == ins.totalSold.truncate() ? 0 : 1),
+                    value: ins.totalSold.toStringAsFixed(
+                        ins.totalSold == ins.totalSold.truncate() ? 0 : 1),
                     icon: Icons.bar_chart_rounded,
                     accent: AppColors.positive)),
             const SizedBox(width: 10),
@@ -205,8 +212,8 @@ class _LoadedBody extends StatelessWidget {
               _ProductTile(
                 product: p,
                 currencyCode: cur,
-                onTap: () => _ProductsView._showProductForm(context,
-                    existing: p),
+                onTap: () =>
+                    _ProductsView._showProductForm(context, existing: p),
                 onDelete: () => _confirmDelete(context, p),
               ),
         ],
@@ -314,8 +321,7 @@ class _CostBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.warning.withValues(alpha: isDark ? 0.18 : 0.10),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-            color: AppColors.warning.withValues(alpha: 0.30)),
+        border: Border.all(color: AppColors.warning.withValues(alpha: 0.30)),
       ),
       child: Row(
         children: <Widget>[
@@ -457,8 +463,7 @@ class _EmptyState extends StatelessWidget {
                   .onSurface
                   .withValues(alpha: 0.30)),
           const SizedBox(height: 12),
-          Text(l.noProductsYet,
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(l.noProductsYet, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(l.addFirstProduct,
               style: Theme.of(context).textTheme.bodySmall,
@@ -487,9 +492,8 @@ class _ProductTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final String soldLabel = product.timesSold == 0
-        ? l.neverSold
-        : l.soldCount(product.timesSold);
+    final String soldLabel =
+        product.timesSold == 0 ? l.neverSold : l.soldCount(product.timesSold);
 
     return ListTile(
       contentPadding: EdgeInsets.zero,
@@ -514,8 +518,7 @@ class _ProductTile extends StatelessWidget {
         children: <Widget>[
           if (!product.isActive)
             Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
               decoration: BoxDecoration(
                 color: Theme.of(context)
                     .colorScheme
@@ -523,8 +526,7 @@ class _ProductTile extends StatelessWidget {
                     .withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Text('Off',
-                  style: Theme.of(context).textTheme.bodySmall),
+              child: Text('Off', style: Theme.of(context).textTheme.bodySmall),
             ),
           IconButton(
             icon: const Icon(Icons.delete_outline, size: 20),
@@ -597,9 +599,8 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
     if (!_formKey.currentState!.validate()) return;
 
     final double? price = double.tryParse(_priceCtrl.text);
-    final double? cost = _costCtrl.text.trim().isEmpty
-        ? null
-        : double.tryParse(_costCtrl.text);
+    final double? cost =
+        _costCtrl.text.trim().isEmpty ? null : double.tryParse(_costCtrl.text);
     if (price == null) return;
 
     final Product product = Product(
@@ -695,8 +696,8 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
                       flex: 3,
                       child: TextFormField(
                         controller: _priceCtrl,
-                        keyboardType:
-                            const TextInputType.numberWithOptions(decimal: true),
+                        keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true),
                         decoration: InputDecoration(
                           labelText: l.unitPrice,
                           border: OutlineInputBorder(
@@ -722,11 +723,9 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
                           const DropdownMenuItem<String>(
                               value: null, child: Text('—')),
                           for (final String u in _units)
-                            DropdownMenuItem<String>(
-                                value: u, child: Text(u)),
+                            DropdownMenuItem<String>(value: u, child: Text(u)),
                         ],
-                        onChanged: (String? v) =>
-                            setState(() => _unit = v),
+                        onChanged: (String? v) => setState(() => _unit = v),
                       ),
                     ),
                   ]),
@@ -835,8 +834,7 @@ class _ProductPickerSheetState extends State<ProductPickerSheet> {
         builder: (BuildContext context, ScrollController scrollCtrl) {
           return Material(
             color: Theme.of(context).colorScheme.surface,
-            borderRadius:
-                const BorderRadius.vertical(top: Radius.circular(20)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
             child: Column(children: <Widget>[
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -891,8 +889,7 @@ class _ProductPickerSheetState extends State<ProductPickerSheet> {
                                       decoration: BoxDecoration(
                                         color: AppColors.brand
                                             .withValues(alpha: 0.10),
-                                        borderRadius:
-                                            BorderRadius.circular(8),
+                                        borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: const Icon(
                                           Icons.inventory_2_outlined,
@@ -904,8 +901,7 @@ class _ProductPickerSheetState extends State<ProductPickerSheet> {
                                             fontWeight: FontWeight.w600)),
                                     subtitle: Text(formatMoney(p.unitPrice,
                                         currencyCode: 'EGP')),
-                                    onTap: () =>
-                                        Navigator.of(context).pop(p),
+                                    onTap: () => Navigator.of(context).pop(p),
                                   );
                                 },
                               ),

@@ -41,37 +41,31 @@ class RaqimoBottomNavBar extends StatelessWidget {
   // [safeArea + kNavPillTotalHeight] so it floats visibly above the pill.
   static const double kNavPillTotalHeight = 70.0;
 
-  /// Padding to apply to a [FloatingActionButton] widget so it clears the nav
-  /// pill on every device.  Wrap the FAB:
-  /// ```dart
-  /// floatingActionButton: Padding(
-  ///   padding: RaqimoBottomNavBar.fabPadding(context),
-  ///   child: GradientFab(...),
-  /// ),
-  /// ```
+  /// The TRUE device bottom safe-area inset in logical pixels, read straight
+  /// from the FlutterView. We must NOT use `MediaQuery.viewPaddingOf` here:
+  /// inside AppShell's nested body that value is consumed down to ~0, which is
+  /// why the FAB used to sit ON the pill. `View.of` can't be zeroed by an
+  /// ancestor, so this is reliable on notched iPhones and Android gesture nav.
+  static double _deviceBottomInset(BuildContext context) =>
+      MediaQueryData.fromView(View.of(context)).padding.bottom;
+
+  /// Padding to apply to a [FloatingActionButton] so it clears the nav pill on
+  /// every device, with a 16 px breathing gap above the pill.
   static EdgeInsets fabPadding(BuildContext context) => EdgeInsets.only(
-        bottom:
-            MediaQuery.viewPaddingOf(context).bottom + kNavPillTotalHeight,
+        bottom: _deviceBottomInset(context) + kNavPillTotalHeight + 16,
       );
 
   /// Extra bottom space that scrollable content must add so the LAST item
-  /// clears the floating nav pill with a comfortable gap.  Use as the
-  /// [ListView.padding] bottom value or as a trailing [SliverPadding]:
-  /// ```dart
-  /// ListView(
-  ///   padding: EdgeInsets.fromLTRB(16, 8, 16,
-  ///       RaqimoBottomNavBar.listClearance(context)),
-  /// )
-  /// ```
+  /// clears the floating nav pill with a comfortable gap.
   static double listClearance(BuildContext context) =>
-      MediaQuery.viewPaddingOf(context).bottom + kNavPillTotalHeight + 24;
+      _deviceBottomInset(context) + kNavPillTotalHeight + 24;
 
-  static const _NavItemData _home = _NavItemData(
-      icon: Icons.home_outlined, selectedIcon: Icons.home);
+  static const _NavItemData _home =
+      _NavItemData(icon: Icons.home_outlined, selectedIcon: Icons.home);
   static const _NavItemData _invoices = _NavItemData(
       icon: Icons.receipt_long_outlined, selectedIcon: Icons.receipt_long);
-  static const _NavItemData _reports = _NavItemData(
-      icon: Icons.insights_outlined, selectedIcon: Icons.insights);
+  static const _NavItemData _reports =
+      _NavItemData(icon: Icons.insights_outlined, selectedIcon: Icons.insights);
   static const _NavItemData _more = _NavItemData(
       icon: Icons.grid_view_outlined, selectedIcon: Icons.grid_view);
 
@@ -192,7 +186,8 @@ class _NavItem extends StatelessWidget {
           ),
           child: Icon(
             selected ? data.selectedIcon : data.icon,
-            color: selected ? Colors.white : Colors.white.withValues(alpha: 0.72),
+            color:
+                selected ? Colors.white : Colors.white.withValues(alpha: 0.72),
             size: 24,
           ),
         ),

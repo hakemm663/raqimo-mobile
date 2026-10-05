@@ -19,6 +19,7 @@ import '../../../auth/presentation/cubit/auth_state.dart';
 import '../../../business_profile/domain/entities/business_profile.dart';
 import '../../../business_profile/presentation/cubit/business_profile_cubit.dart';
 import '../../../business_profile/presentation/cubit/business_profile_state.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -42,7 +43,8 @@ class _ProfileView extends StatelessWidget {
       // Pushed via root navigator — no brand cluster, just back + title.
       appBar: const RaqimoAppBar(title: 'Profile'),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+        padding: EdgeInsets.fromLTRB(
+            16, 4, 16, RaqimoBottomNavBar.listClearance(context)),
         children: <Widget>[
           const _UserHeaderCard(),
           const SizedBox(height: 24),
@@ -170,8 +172,9 @@ class _UserHeaderCard extends StatelessWidget {
         final String ownerName = (profile?.ownerName.isNotEmpty ?? false)
             ? profile!.ownerName
             : sessionName;
-        final String title =
-            ownerName.isNotEmpty ? ownerName : (email.isNotEmpty ? email : 'You');
+        final String title = ownerName.isNotEmpty
+            ? ownerName
+            : (email.isNotEmpty ? email : 'You');
         final String subtitle =
             ownerName.isNotEmpty && email.isNotEmpty ? email : 'Business owner';
         final String initialSource = title;
@@ -192,8 +195,7 @@ class _UserHeaderCard extends StatelessWidget {
               ],
             ),
             borderRadius: BorderRadius.circular(20),
-            border:
-                Border.all(color: AppColors.brand.withValues(alpha: 0.22)),
+            border: Border.all(color: AppColors.brand.withValues(alpha: 0.22)),
           ),
           child: Row(
             children: <Widget>[
@@ -279,9 +281,7 @@ class _Avatar extends StatelessWidget {
           color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
         ),
-        child: hasLogo
-            ? _logo(logoUrl!, initial, context)
-            : _monogram(initial),
+        child: hasLogo ? _logo(logoUrl!, initial, context) : _monogram(initial),
       ),
     );
   }

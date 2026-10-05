@@ -9,6 +9,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../invoices/presentation/pages/invoice_detail_page.dart';
 import '../../domain/entities/app_notification.dart';
 import '../cubit/notifications_cubit.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 
 /// The owner's inbox: real events from the backend (customer opened an
 /// invoice, payment recorded, invoice overdue, …). Premium card-row design
@@ -119,17 +120,16 @@ class _NotificationsPageState extends State<NotificationsPage> {
             child: items.isEmpty
                 ? _EmptyState(isDark: isDark)
                 : ListView.separated(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 12),
+                    padding: EdgeInsets.fromLTRB(
+                        16, 12, 16, RaqimoBottomNavBar.listClearance(context)),
                     itemCount: items.length,
-                    separatorBuilder: (_, __) =>
-                        const SizedBox(height: 8),
+                    separatorBuilder: (_, __) => const SizedBox(height: 8),
                     itemBuilder: (BuildContext context, int i) =>
                         _NotificationCard(
-                          n: items[i],
-                          isDark: isDark,
-                          onTap: () => _open(items[i]),
-                        ),
+                      n: items[i],
+                      isDark: isDark,
+                      onTap: () => _open(items[i]),
+                    ),
                   ),
           );
         },
@@ -157,23 +157,25 @@ class _NotificationCard extends StatelessWidget {
 
   /// Strip leading/trailing emoji codepoints — the type icon already signals
   /// the notification type (§1.10 no-emoji titles).
-  static String _cleanTitle(String raw) =>
-      raw
-          .replaceAll(
-            RegExp(r'[\u{1F000}-\u{1FFFF}\u{2600}-\u{27FF}]+', unicode: true),
-            '',
-          )
-          .trim();
+  static String _cleanTitle(String raw) => raw
+      .replaceAll(
+        RegExp(r'[\u{1F000}-\u{1FFFF}\u{2600}-\u{27FF}]+', unicode: true),
+        '',
+      )
+      .trim();
 
   static (IconData, Color) _typeStyle(String? type) => switch (type) {
         'payment_received' => (Icons.payments_outlined, AppColors.positive),
         'invoice_viewed' => (Icons.visibility_outlined, Colors.teal),
-        'overdue_alert' ||
-        'overdue_digest' =>
-          (Icons.warning_amber_rounded, AppColors.negative),
+        'overdue_alert' || 'overdue_digest' => (
+            Icons.warning_amber_rounded,
+            AppColors.negative
+          ),
         'installment_due' => (Icons.event_outlined, AppColors.brand),
-        'subscription_activated' =>
-          (Icons.workspace_premium_outlined, AppColors.brand),
+        'subscription_activated' => (
+            Icons.workspace_premium_outlined,
+            AppColors.brand
+          ),
         _ => (Icons.notifications_none_rounded, AppColors.darkTextSecondary),
       };
 
@@ -192,9 +194,7 @@ class _NotificationCard extends StatelessWidget {
         child: Ink(
           decoration: BoxDecoration(
             color: n.isRead
-                ? (isDark
-                    ? AppColors.darkSurface
-                    : AppColors.lightSurface)
+                ? (isDark ? AppColors.darkSurface : AppColors.lightSurface)
                 : color.withValues(alpha: isDark ? 0.07 : 0.05),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
@@ -243,14 +243,12 @@ class _NotificationCard extends StatelessWidget {
                           const SizedBox(width: 8),
                           Text(
                             _ago(context, n.createdAt),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                  color: isDark
-                                      ? AppColors.darkTextSecondary
-                                      : AppColors.lightTextSecondary,
-                                ),
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: isDark
+                                          ? AppColors.darkTextSecondary
+                                          : AppColors.lightTextSecondary,
+                                    ),
                           ),
                           if (!n.isRead) ...<Widget>[
                             const SizedBox(width: 6),

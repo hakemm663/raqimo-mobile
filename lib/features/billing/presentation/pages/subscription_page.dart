@@ -12,6 +12,7 @@ import '../../domain/entities/plan.dart';
 import '../../domain/entities/subscription.dart';
 import '../cubit/subscription_cubit.dart';
 import '../cubit/subscription_state.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 
 class SubscriptionPage extends StatelessWidget {
   const SubscriptionPage({super.key});
@@ -113,8 +114,7 @@ class _SubscriptionView extends StatelessWidget {
                     Text(message),
                     const SizedBox(height: 12),
                     ElevatedButton(
-                      onPressed: () =>
-                          context.read<SubscriptionCubit>().load(),
+                      onPressed: () => context.read<SubscriptionCubit>().load(),
                       child: const Text('Retry'),
                     ),
                   ],
@@ -143,7 +143,8 @@ class _Loaded extends StatelessWidget {
   Widget build(BuildContext context) {
     final Subscription sub = state.current;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: EdgeInsets.fromLTRB(
+          16, 8, 16, RaqimoBottomNavBar.listClearance(context)),
       children: <Widget>[
         _CurrentPlanBanner(sub: sub),
         const SizedBox(height: 20),
@@ -249,8 +250,7 @@ class _CurrentPlanBanner extends StatelessWidget {
     );
   }
 
-  String _fmt(DateTime d) =>
-      '${d.day}/${d.month}/${d.year}';
+  String _fmt(DateTime d) => '${d.day}/${d.month}/${d.year}';
 }
 
 class _PlanCard extends StatelessWidget {
@@ -332,8 +332,7 @@ class _PlanCard extends StatelessWidget {
                     ?.copyWith(fontWeight: FontWeight.w800),
               ),
               if (!plan.isFree)
-                Text(' / month',
-                    style: Theme.of(context).textTheme.bodySmall),
+                Text(' / month', style: Theme.of(context).textTheme.bodySmall),
             ],
           ),
           const SizedBox(height: 12),

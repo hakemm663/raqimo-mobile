@@ -15,6 +15,7 @@ import '../../../../core/widgets/section_card.dart';
 import '../../domain/entities/business_profile.dart';
 import '../cubit/business_profile_cubit.dart';
 import '../cubit/business_profile_state.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 
 /// Business profile & payment details — the mobile mirror of the web app's
 /// Settings tab. Edits the same `businesses` record via `PATCH /businesses/:id`,
@@ -168,10 +169,14 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
   /// Maps a picked file to one of the backend's allowed logo types, or '' if
   /// unsupported.
   static String _contentTypeFor(String name, String? mime) {
-    final String ext = name.contains('.') ? name.split('.').last.toLowerCase() : '';
+    final String ext =
+        name.contains('.') ? name.split('.').last.toLowerCase() : '';
     final String m = (mime ?? '').toLowerCase();
     if (ext == 'png' || m == 'image/png') return 'image/png';
-    if (ext == 'jpg' || ext == 'jpeg' || m == 'image/jpeg' || m == 'image/jpg') {
+    if (ext == 'jpg' ||
+        ext == 'jpeg' ||
+        m == 'image/jpeg' ||
+        m == 'image/jpg') {
       return 'image/jpeg';
     }
     if (ext == 'webp' || m == 'image/webp') return 'image/webp';
@@ -219,7 +224,8 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
     return Form(
       key: _formKey,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        padding: EdgeInsets.fromLTRB(
+            16, 16, 16, RaqimoBottomNavBar.listClearance(context)),
         children: <Widget>[
           SectionCard(
             title: 'Business details',
@@ -229,8 +235,9 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
                 logoUrl: profile.logoUrl,
                 busy: state.logoBusy,
                 onChange: _pickAndUploadLogo,
-                onRemove: () =>
-                    context.read<BusinessProfileCubit>().removeLogo(widget.businessId),
+                onRemove: () => context
+                    .read<BusinessProfileCubit>()
+                    .removeLogo(widget.businessId),
               ),
               const SizedBox(height: 16),
               _field(_name, 'Business name', requiredField: true),
@@ -465,7 +472,8 @@ class _LoadError extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Icon(Icons.error_outline, size: 40, color: AppColors.negative),
+            const Icon(Icons.error_outline,
+                size: 40, color: AppColors.negative),
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),
