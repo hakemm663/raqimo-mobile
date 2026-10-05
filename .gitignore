@@ -48,3 +48,6 @@ GoogleService-Info.plist
 
 # Local agent worktrees
 .claude/worktrees/
+
+# Dev flavor dart-defines (secrets)
+dart_defines*.json
