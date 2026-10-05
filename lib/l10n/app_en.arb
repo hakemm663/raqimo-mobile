@@ -494,5 +494,13 @@
   "pickSavedProduct": "Pick a saved product",
   "searchProducts": "Search products…",
   "productPrivateCost": "Private — not shown to customers",
-  "noActiveProducts": "No products match your search."
+  "noActiveProducts": "No products match your search.",
+
+  "notifSettingsTitle": "Notification Settings",
+  "notifSettingsMasterLabel": "Push notifications",
+  "notifSettingsMasterSubtitle": "Receive notifications on this device",
+  "notifSettingsTypesSectionTitle": "NOTIFICATION TYPES",
+  "notifSettingsPermissionBanner": "Notifications are blocked. Enable them in your device settings.",
+  "notifSettingsOpenSettings": "Open Settings",
+  "notifSettingsOsInstructions": "Go to Settings → Notifications → Raqimo and enable notifications."
 }

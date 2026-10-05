@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/business/business_context.dart';
+import '../../../notifications/presentation/pages/notification_settings_page.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/settings/cubit/locale_cubit.dart';
 import '../../../../core/settings/cubit/theme_cubit.dart';
@@ -55,6 +56,18 @@ class _ProfileView extends StatelessWidget {
                 title: 'Account & security',
                 subtitle: 'Owner details, contact & delete account',
                 onTap: () => context.push('/account'),
+              ),
+              const Divider(height: 1, indent: 60),
+              _NavTile(
+                icon: Icons.notifications_outlined,
+                color: AppColors.info,
+                title: 'Notifications',
+                subtitle: 'Push alerts & per-type settings',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const NotificationSettingsPage(),
+                  ),
+                ),
               ),
             ],
           ),

@@ -1109,4 +1109,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noActiveProducts => 'لا منتجات تطابق بحثك.';
+
+  @override
+  String get notifSettingsTitle => 'إعدادات الإشعارات';
+
+  @override
+  String get notifSettingsMasterLabel => 'إشعارات الدفع';
+
+  @override
+  String get notifSettingsMasterSubtitle => 'تلقّ إشعارات على هذا الجهاز';
+
+  @override
+  String get notifSettingsTypesSectionTitle => 'أنواع الإشعارات';
+
+  @override
+  String get notifSettingsPermissionBanner =>
+      'الإشعارات محجوبة. فعّلها في إعدادات الجهاز.';
+
+  @override
+  String get notifSettingsOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get notifSettingsOsInstructions =>
+      'اذهب إلى الإعدادات ← الإشعارات ← رقيمو وفعّل الإشعارات.';
 }

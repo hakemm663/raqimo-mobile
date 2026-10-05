@@ -1099,4 +1099,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noActiveProducts => 'No products match your search.';
+
+  @override
+  String get notifSettingsTitle => 'Notification Settings';
+
+  @override
+  String get notifSettingsMasterLabel => 'Push notifications';
+
+  @override
+  String get notifSettingsMasterSubtitle =>
+      'Receive notifications on this device';
+
+  @override
+  String get notifSettingsTypesSectionTitle => 'NOTIFICATION TYPES';
+
+  @override
+  String get notifSettingsPermissionBanner =>
+      'Notifications are blocked. Enable them in your device settings.';
+
+  @override
+  String get notifSettingsOpenSettings => 'Open Settings';
+
+  @override
+  String get notifSettingsOsInstructions =>
+      'Go to Settings → Notifications → Raqimo and enable notifications.';
 }

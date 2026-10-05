@@ -8,6 +8,7 @@ import '../../features/products/domain/repositories/product_repository.dart';
 import '../../features/products/domain/usecases/product_usecases.dart';
 import '../../features/products/presentation/cubit/products_cubit.dart';
 import '../../features/notifications/domain/usecases/notification_settings_usecases.dart';
+import '../../features/notifications/presentation/cubit/notification_settings_cubit.dart';
 import '../../features/reports/domain/usecases/get_fiscal_settings.dart';
 import '../../features/reports/domain/usecases/update_fiscal_settings.dart';
 import '../../features/ai_chat/data/datasources/ai_chat_remote_data_source.dart';
@@ -421,7 +422,7 @@ void configureDependencies(SharedPreferences prefs) {
       ),
     );
 
-  // Notification settings (prefs-backed — no extra cubit; use cases used by ux directly)
+  // Notification settings (prefs-backed)
   getIt
     ..registerLazySingleton<GetNotificationSettings>(
       () => GetNotificationSettings(getIt(), getIt()),
@@ -431,6 +432,9 @@ void configureDependencies(SharedPreferences prefs) {
     )
     ..registerLazySingleton<UpdateNotificationType>(
       () => UpdateNotificationType(getIt()),
+    )
+    ..registerFactory<NotificationSettingsCubit>(
+      () => NotificationSettingsCubit(getIt(), getIt(), getIt()),
     );
 
   // Fiscal settings (wired into ReportsRepository — registered above)

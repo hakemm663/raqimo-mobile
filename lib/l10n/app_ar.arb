@@ -434,5 +434,13 @@
   "pickSavedProduct": "اختر منتجًا محفوظًا",
   "searchProducts": "ابحث عن منتج…",
   "productPrivateCost": "خاص — لا يظهر للعملاء",
-  "noActiveProducts": "لا منتجات تطابق بحثك."
+  "noActiveProducts": "لا منتجات تطابق بحثك.",
+
+  "notifSettingsTitle": "إعدادات الإشعارات",
+  "notifSettingsMasterLabel": "إشعارات الدفع",
+  "notifSettingsMasterSubtitle": "تلقّ إشعارات على هذا الجهاز",
+  "notifSettingsTypesSectionTitle": "أنواع الإشعارات",
+  "notifSettingsPermissionBanner": "الإشعارات محجوبة. فعّلها في إعدادات الجهاز.",
+  "notifSettingsOpenSettings": "فتح الإعدادات",
+  "notifSettingsOsInstructions": "اذهب إلى الإعدادات ← الإشعارات ← رقيمو وفعّل الإشعارات."
 }

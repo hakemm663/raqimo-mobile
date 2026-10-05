@@ -2054,6 +2054,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No products match your search.'**
   String get noActiveProducts;
+
+  /// No description provided for @notifSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Settings'**
+  String get notifSettingsTitle;
+
+  /// No description provided for @notifSettingsMasterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get notifSettingsMasterLabel;
+
+  /// No description provided for @notifSettingsMasterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive notifications on this device'**
+  String get notifSettingsMasterSubtitle;
+
+  /// No description provided for @notifSettingsTypesSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'NOTIFICATION TYPES'**
+  String get notifSettingsTypesSectionTitle;
+
+  /// No description provided for @notifSettingsPermissionBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked. Enable them in your device settings.'**
+  String get notifSettingsPermissionBanner;
+
+  /// No description provided for @notifSettingsOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get notifSettingsOpenSettings;
+
+  /// No description provided for @notifSettingsOsInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings → Notifications → Raqimo and enable notifications.'**
+  String get notifSettingsOsInstructions;
 }
 
 class _AppLocalizationsDelegate
