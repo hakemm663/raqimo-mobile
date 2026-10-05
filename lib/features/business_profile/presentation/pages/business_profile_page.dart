@@ -143,13 +143,13 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
         requestFullMetadata: false,
       );
     } catch (e) {
-      if (mounted) AppSnackbar.error(context, l.bpGalleryError(e.toString()));
+      if (context.mounted) AppSnackbar.error(context, l.bpGalleryError(e.toString()));
       return;
     }
-    if (file == null || !mounted) return;
+    if (file == null || !context.mounted) return;
 
     final Uint8List bytes = await file.readAsBytes();
-    if (!mounted) return;
+    if (!context.mounted) return;
     const int maxBytes = 5 * 1024 * 1024;
     if (bytes.length > maxBytes) {
       AppSnackbar.error(context, l.bpLogoTooLarge);
