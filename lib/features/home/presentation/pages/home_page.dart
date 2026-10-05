@@ -429,6 +429,11 @@ class _SectionSeparator extends StatelessWidget {
 class _GetPaidFasterRow extends StatelessWidget {
   const _GetPaidFasterRow();
 
+  void _openAi(BuildContext context, String prompt) {
+    HapticFeedback.lightImpact();
+    context.push('/ai-chat', extra: prompt);
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocSelector<HomeCubit, HomeState, HomeSummary?>(
@@ -461,34 +466,37 @@ class _GetPaidFasterRow extends StatelessWidget {
             Row(
               children: <Widget>[
                 // "Send a reminder" — only when there are overdue/outstanding
-                // invoices. Navigates to the invoices list; the owner selects
-                // the invoice to remind.
+                // invoices. Opens AI chat seeded with a reminder-drafting prompt.
                 if (hasOverdue) ...<Widget>[
                   Expanded(
                     child: _QuickAction(
                       icon: Icons.notifications_active_rounded,
                       label: l.homeSendReminder,
                       accent: AppColors.warning,
-                      onTap: () => context.go('/invoices'),
+                      onTap: () => _openAi(context, l.homeSendReminderPrompt),
                     ),
                   ),
                   const SizedBox(width: 10),
                 ],
+                // "Share an invoice" — opens AI chat to help share the latest
+                // unpaid invoice with the customer.
                 Expanded(
                   child: _QuickAction(
                     icon: Icons.ios_share_rounded,
                     label: l.homeShareInvoice,
                     accent: AppColors.brandBlue,
-                    onTap: () => context.go('/invoices'),
+                    onTap: () => _openAi(context, l.homeShareInvoicePrompt),
                   ),
                 ),
                 const SizedBox(width: 10),
+                // "Record a payment" — opens AI chat to record a payment on the
+                // top outstanding invoice.
                 Expanded(
                   child: _QuickAction(
                     icon: Icons.price_check_rounded,
                     label: l.homeRecordPaymentAction,
                     accent: AppColors.positive,
-                    onTap: () => context.go('/invoices'),
+                    onTap: () => _openAi(context, l.homeRecordPaymentPrompt),
                   ),
                 ),
               ],
