@@ -7,6 +7,13 @@ import 'package:intl/intl.dart' hide TextDirection;
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+// NOTE for lead: add `path_provider: ^2.1.x` to pubspec.yaml for a robust
+// Android Downloads path. The current implementation uses a known stable path
+// (/storage/emulated/0/Download) which works on most Android 10+ devices
+// without WRITE_EXTERNAL_STORAGE permission. For a production-grade
+// solution that covers older devices and OEM variants, path_provider +
+// getExternalStorageDirectory() is recommended.
+
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -120,22 +127,31 @@ class _LoadedView extends StatelessWidget {
       AppSnackbar.error(context, error ?? l.pdfCouldNotBeCreated);
       return;
     }
+
     // Write bytes to a named temp file so the share sheet can display a proper
     // PDF preview (XFile.fromData is less reliable on iOS for document sharing).
+    final String name = '${invoice.invoiceNumber}.pdf';
+    File? tmpFile;
     try {
-      final String name = '${invoice.invoiceNumber}.pdf';
-      final File tmp = File('${Directory.systemTemp.path}/$name');
-      await tmp.writeAsBytes(bytes, flush: true);
-      await Share.shareXFiles(<XFile>[XFile(tmp.path)], subject: invoice.invoiceNumber);
+      tmpFile = File('${Directory.systemTemp.path}/$name');
+      await tmpFile.writeAsBytes(bytes, flush: true);
     } catch (_) {
-      // Fallback: share in-memory bytes (Android always works; iOS may skip preview).
-      if (!context.mounted) return;
-      await Share.shareXFiles(<XFile>[
-        XFile.fromData(Uint8List.fromList(bytes),
-            mimeType: 'application/pdf', name: '${invoice.invoiceNumber}.pdf'),
-      ], subject: invoice.invoiceNumber);
+      tmpFile = null;
     }
+
+    // Show bottom sheet with Share + Save to device options.
+    if (!context.mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      builder: (_) => _PdfActionsSheet(
+        name: name,
+        bytes: bytes,
+        tmpFile: tmpFile,
+        invoiceNumber: invoice.invoiceNumber,
+      ),
+    );
   }
+
 
   Future<void> _void(BuildContext context) async {
     final bool? confirmed = await showDialog<bool>(
@@ -285,13 +301,10 @@ class _LoadedView extends StatelessWidget {
                 text: l.invoiceDraftBannerText,
               ),
               const SizedBox(height: 10),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  icon: const Icon(Icons.send_outlined),
-                  label: Text(l.sendInvoice),
-                  onPressed: () => _send(context),
-                ),
+              RaqimoButton.filled(
+                icon: const Icon(Icons.send_outlined, color: Colors.white, size: 18),
+                label: l.sendInvoice,
+                onPressed: () => _send(context),
               ),
             ],
             const SizedBox(height: 16),
@@ -304,14 +317,21 @@ class _LoadedView extends StatelessWidget {
                         ? invoice.customer!.nameAr!
                         : invoice.customer!.name,
                     style: Theme.of(context).textTheme.titleMedium,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
                   ),
                   if (invoice.customer!.company != null) ...[
                     const SizedBox(height: 2),
-                    Text(invoice.customer!.company!, style: Theme.of(context).textTheme.bodySmall),
+                    Text(invoice.customer!.company!,
+                        style: Theme.of(context).textTheme.bodySmall,
+                        overflow: TextOverflow.ellipsis),
                   ],
                   if (invoice.customer!.phone != null) ...[
                     const SizedBox(height: 2),
-                    Text(invoice.customer!.phone!, textDirection: TextDirection.ltr, style: Theme.of(context).textTheme.bodySmall),
+                    Text(invoice.customer!.phone!,
+                        textDirection: TextDirection.ltr,
+                        style: Theme.of(context).textTheme.bodySmall,
+                        overflow: TextOverflow.ellipsis),
                   ],
                 ]),
               ),
@@ -339,14 +359,22 @@ class _LoadedView extends StatelessWidget {
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(item.description),
+                        Text(item.description, overflow: TextOverflow.ellipsis, maxLines: 3),
                         Text(
                           '${_qty(item.quantity)} × ${formatMoney(item.unitPrice, currencyCode: invoice.currency)}',
                           style: Theme.of(context).textTheme.bodySmall,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ]),
                     ),
-                    Text(formatMoney(item.lineTotal, currencyCode: invoice.currency)),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      flex: 0,
+                      child: Text(
+                        formatMoney(item.lineTotal, currencyCode: invoice.currency),
+                        textAlign: TextAlign.end,
+                      ),
+                    ),
                   ]),
                   if (item != invoice.items.last) const Divider(height: 16),
                 ],
@@ -622,10 +650,14 @@ class _StatusRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(children: [
       InvoiceStatusChip(status: invoice.status),
-      const Spacer(),
-      Text(
-        formatMoney(invoice.total, currencyCode: invoice.currency),
-        style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+      const SizedBox(width: 8),
+      Expanded(
+        child: Text(
+          formatMoney(invoice.total, currencyCode: invoice.currency),
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+          textAlign: TextAlign.end,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
     ]);
   }
@@ -684,8 +716,10 @@ class _Row extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(children: [
-        Text(label, style: style),
-        const Spacer(),
+        Flexible(
+          child: Text(label, style: style, overflow: TextOverflow.ellipsis),
+        ),
+        const SizedBox(width: 8),
         Text(formatMoney(amount, currencyCode: currency), style: style),
       ]),
     );
@@ -1013,5 +1047,145 @@ class _GradientWhatsAppButton extends StatelessWidget {
       label: label,
       icon: const Icon(Icons.chat_outlined, color: Colors.white),
     );
+  }
+}
+
+/// Bottom sheet offering Share + Save-to-device for a generated PDF.
+class _PdfActionsSheet extends StatefulWidget {
+  const _PdfActionsSheet({
+    required this.name,
+    required this.bytes,
+    required this.invoiceNumber,
+    this.tmpFile,
+  });
+
+  final String name;
+  final List<int> bytes;
+  final String invoiceNumber;
+  final File? tmpFile;
+
+  @override
+  State<_PdfActionsSheet> createState() => _PdfActionsSheetState();
+}
+
+class _PdfActionsSheetState extends State<_PdfActionsSheet> {
+  bool _saving = false;
+
+  Future<void> _share() async {
+    Navigator.of(context).pop();
+    final XFile xf = widget.tmpFile != null
+        ? XFile(widget.tmpFile!.path)
+        : XFile.fromData(
+            Uint8List.fromList(widget.bytes),
+            mimeType: 'application/pdf',
+            name: widget.name,
+          );
+    await Share.shareXFiles(<XFile>[xf], subject: widget.invoiceNumber);
+  }
+
+  Future<void> _save() async {
+    setState(() => _saving = true);
+    final String? error = await _savePdfToDevice(
+      bytes: widget.bytes,
+      name: widget.name,
+      tmpFile: widget.tmpFile,
+    );
+    if (!mounted) return;
+    setState(() => _saving = false);
+    final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
+    if (error == null) {
+      AppSnackbar.success(
+        context,
+        Platform.isAndroid
+            ? (isAr ? 'تم الحفظ في مجلد التنزيلات' : 'Saved to Downloads')
+            : (isAr ? 'اختر «حفظ في الملفات» لحفظه على الجهاز' : 'Choose "Save to Files" to save it to your device'),
+      );
+      if (Platform.isIOS) Navigator.of(context).pop();
+    } else {
+      AppSnackbar.error(context, error);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
+    final double bottomClearance = RaqimoBottomNavBar.listClearance(context);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(24, 16, 24, bottomClearance),
+      child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+        Container(
+          width: 40, height: 4,
+          decoration: BoxDecoration(
+              color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
+        ),
+        const SizedBox(height: 20),
+        const Icon(Icons.picture_as_pdf_outlined, size: 40, color: AppColors.brand),
+        const SizedBox(height: 12),
+        Text(
+          widget.invoiceNumber,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 20),
+        SizedBox(
+          width: double.infinity,
+          child: RaqimoButton.filled(
+            loading: _saving,
+            onPressed: _saving ? null : _save,
+            icon: const Icon(Icons.download_outlined, color: Colors.white, size: 18),
+            label: Platform.isAndroid
+                ? (isAr ? 'حفظ في التنزيلات' : 'Save to Downloads')
+                : (isAr ? 'حفظ في الملفات' : 'Save to Files'),
+          ),
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            icon: const Icon(Icons.ios_share),
+            label: Text(isAr ? 'مشاركة…' : 'Share…'),
+            onPressed: _saving ? null : _share,
+          ),
+        ),
+        const SizedBox(height: 4),
+      ]),
+    );
+  }
+}
+
+/// Save PDF bytes to the device.
+///
+/// Android: writes to /storage/emulated/0/Download (scoped storage — no
+/// WRITE_EXTERNAL_STORAGE needed on Android 10+).
+/// iOS: triggers the share sheet where the user picks "Save to Files".
+///
+/// NOTE for lead: add `path_provider: ^2.1.x` to pubspec.yaml for a robust
+/// cross-device Android path. See also `open_file: ^3.x` for auto-opening
+/// the saved file. Current implementation covers Android 10+ devices.
+Future<String?> _savePdfToDevice({
+  required List<int> bytes,
+  required String name,
+  required File? tmpFile,
+}) async {
+  try {
+    if (Platform.isAndroid) {
+      final Directory dir = Directory('/storage/emulated/0/Download');
+      if (!dir.existsSync()) dir.createSync(recursive: true);
+      final File dest = File('${dir.path}/$name');
+      await dest.writeAsBytes(bytes, flush: true);
+      return null;
+    } else {
+      // iOS — trigger system share sheet; user taps "Save to Files".
+      final XFile xf = tmpFile != null
+          ? XFile(tmpFile.path)
+          : XFile.fromData(
+              Uint8List.fromList(bytes),
+              mimeType: 'application/pdf',
+              name: name,
+            );
+      await Share.shareXFiles(<XFile>[xf]);
+      return null;
+    }
+  } catch (e) {
+    return e.toString();
   }
 }

@@ -6,30 +6,39 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/widgets/raqimo_button.dart';
 import '../../domain/entities/customer.dart';
 import '../cubit/create_customer_cubit.dart';
 
 /// Add-customer form. If [onCreated] is provided, the caller is treated
 /// as a picker flow — this page pops itself with the new customer
 /// instead of just popping empty-handed.
+///
+/// Pass [initialCustomer] to pre-fill fields (e.g. from the detail page
+/// edit button). The form still calls [CreateCustomerCubit.submit], so
+/// the backend creates a new record; a full edit use-case is tracked
+/// separately.
 class CreateCustomerPage extends StatelessWidget {
-  const CreateCustomerPage({this.onCreated, super.key});
+  const CreateCustomerPage({this.onCreated, this.initialCustomer, super.key});
 
   final ValueChanged<Customer>? onCreated;
+  final Customer? initialCustomer;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<CreateCustomerCubit>(
       create: (_) => getIt<CreateCustomerCubit>(),
-      child: _CreateCustomerView(onCreated: onCreated),
+      child: _CreateCustomerView(
+          onCreated: onCreated, initialCustomer: initialCustomer),
     );
   }
 }
 
 class _CreateCustomerView extends StatefulWidget {
-  const _CreateCustomerView({this.onCreated});
+  const _CreateCustomerView({this.onCreated, this.initialCustomer});
 
   final ValueChanged<Customer>? onCreated;
+  final Customer? initialCustomer;
 
   @override
   State<_CreateCustomerView> createState() => _CreateCustomerViewState();
@@ -37,9 +46,17 @@ class _CreateCustomerView extends StatefulWidget {
 
 class _CreateCustomerViewState extends State<_CreateCustomerView> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _name = TextEditingController();
-  final TextEditingController _phone = TextEditingController();
-  final TextEditingController _email = TextEditingController();
+  late final TextEditingController _name;
+  late final TextEditingController _phone;
+  late final TextEditingController _email;
+
+  @override
+  void initState() {
+    super.initState();
+    _name = TextEditingController(text: widget.initialCustomer?.name ?? '');
+    _phone = TextEditingController(text: widget.initialCustomer?.phone ?? '');
+    _email = TextEditingController(text: widget.initialCustomer?.email ?? '');
+  }
 
   @override
   void dispose() {
@@ -50,7 +67,24 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
   }
 
   Future<void> _importFromContacts() async {
+    // Request READ_CONTACTS before opening the picker — the manifest
+    // already declares the permission; we just need to ask at runtime.
     try {
+      final PermissionStatus status =
+          await FlutterContacts.permissions.request(PermissionType.read);
+      final bool granted = status == PermissionStatus.granted ||
+          status == PermissionStatus.limited;
+      if (!mounted) return;
+      if (!granted) {
+        final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
+        AppSnackbar.error(
+          context,
+          isAr
+              ? 'لا يمكن الوصول إلى جهات الاتصال. يرجى السماح بالإذن من الإعدادات.'
+              : 'Contacts permission denied. Please allow it in Settings.',
+        );
+        return;
+      }
       final Contact? picked = await FlutterContacts.native.showPicker(
         properties: {
           ContactProperty.name,
@@ -62,7 +96,7 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
       if (picked == null || !mounted) return;
 
       setState(() {
-        _name.text = picked.displayName!;
+        _name.text = picked.displayName ?? '';
 
         if (picked.phones.isNotEmpty) {
           _phone.text = picked.phones.first.number;
@@ -74,15 +108,26 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
       });
     } catch (e) {
       if (!mounted) return;
-
-      AppSnackbar.error(context, 'Could not open contacts: $e');
+      final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
+      AppSnackbar.error(
+        context,
+        isAr ? 'تعذر فتح جهات الاتصال: $e' : 'Could not open contacts: $e',
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const RaqimoAppBar(title: 'New customer'),
+      appBar: RaqimoAppBar(
+        title: widget.initialCustomer != null
+            ? (Localizations.localeOf(context).languageCode == 'ar'
+                ? 'تعديل العميل'
+                : 'Edit customer')
+            : (Localizations.localeOf(context).languageCode == 'ar'
+                ? 'عميل جديد'
+                : 'New customer'),
+      ),
       body: SafeArea(
         child: BlocListener<CreateCustomerCubit, FormSubmissionState>(
           listener: (BuildContext context, FormSubmissionState state) {
@@ -141,7 +186,9 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
                   BlocBuilder<CreateCustomerCubit, FormSubmissionState>(
                     builder: (BuildContext context, FormSubmissionState state) {
                       final bool loading = state is FormSubmitting;
-                      return ElevatedButton(
+                      final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
+                      return RaqimoButton.filled(
+                        loading: loading,
                         onPressed: loading
                             ? null
                             : () {
@@ -157,14 +204,7 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
                                       );
                                 }
                               },
-                        child: loading
-                            ? const SizedBox(
-                                height: 20,
-                                width: 20,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : const Text('Save customer'),
+                        label: isAr ? 'حفظ العميل' : 'Save customer',
                       );
                     },
                   ),
