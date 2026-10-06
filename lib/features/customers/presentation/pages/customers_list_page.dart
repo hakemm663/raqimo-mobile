@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/widgets/gradient_fab.dart';
+import '../../../../core/widgets/raqimo_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
@@ -87,9 +88,10 @@ class _CustomersListView extends StatelessWidget {
                       Text(AppLocalizations.of(context)!.noCustomersYet,
                           textAlign: TextAlign.center),
                       const SizedBox(height: 16),
-                      ElevatedButton(
+                      RaqimoButton.filled(
                         onPressed: () => _addCustomer(context),
-                        child: Text(AppLocalizations.of(context)!.addFirstCustomer),
+                        label: AppLocalizations.of(context)!.addFirstCustomer,
+                        icon: const Icon(Icons.person_add_outlined, color: Colors.white, size: 18),
                       ),
                     ],
                   ),

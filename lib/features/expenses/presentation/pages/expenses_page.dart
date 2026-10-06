@@ -8,6 +8,7 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/gradient_fab.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
+import '../../../../core/widgets/raqimo_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../cubit/expenses_cubit.dart';
 import '../cubit/expenses_state.dart';
@@ -186,10 +187,10 @@ class _EmptyView extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
-          ElevatedButton.icon(
+          RaqimoButton.filled(
             onPressed: onAdd,
-            icon: const Icon(Icons.add),
-            label: Text(AppLocalizations.of(context)!.recordFirstExpense),
+            icon: const Icon(Icons.add, color: Colors.white, size: 18),
+            label: AppLocalizations.of(context)!.recordFirstExpense,
           ),
         ]),
       ),

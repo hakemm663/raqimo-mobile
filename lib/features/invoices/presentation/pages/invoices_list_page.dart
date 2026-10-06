@@ -8,6 +8,7 @@ import '../../../../core/widgets/skeleton.dart';
 import '../../../../core/widgets/gradient_fab.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 import '../../../../core/widgets/brand_bar_actions.dart';
+import '../../../../core/widgets/raqimo_button.dart';
 import '../../../../core/widgets/raqimo_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
@@ -403,9 +404,10 @@ class _EmptyView extends StatelessWidget {
             Text(AppLocalizations.of(context)!.noInvoicesYet,
                 textAlign: TextAlign.center),
             const SizedBox(height: 16),
-            ElevatedButton(
+            RaqimoButton.filled(
               onPressed: onCreate,
-              child: Text(AppLocalizations.of(context)!.createFirstInvoice),
+              icon: const Icon(Icons.add, color: Colors.white, size: 18),
+              label: AppLocalizations.of(context)!.createFirstInvoice,
             ),
           ],
         ),
@@ -426,9 +428,9 @@ class _ErrorView extends StatelessWidget {
         children: <Widget>[
           Text(message),
           const SizedBox(height: 12),
-          ElevatedButton(
+          RaqimoButton.tonal(
             onPressed: () => context.read<InvoicesCubit>().load(),
-            child: Text(AppLocalizations.of(context)!.retry),
+            label: AppLocalizations.of(context)!.retry,
           ),
         ],
       ),

@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:go_router/go_router.dart';
 
+import '../di/injection.dart';
+import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
+
 // ---------------------------------------------------------------------------
 // Top-level background handler — MUST be a top-level function (not a method)
 // and MUST be annotated with @pragma('vm:entry-point') so the AOT compiler
@@ -193,6 +196,16 @@ class PushService {
             playSound: true,
           ),
         );
+
+    // Android 13+ (API 33) REQUIRES an explicit runtime POST_NOTIFICATIONS
+    // grant or the OS silently drops every notification — this is the usual
+    // reason a correctly-configured app shows nothing in the tray. Prompt here
+    // (no-op/returns true on older Android). FirebaseMessaging.requestPermission
+    // alone does not reliably trigger this dialog on Android.
+    await _localPlugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.requestNotificationsPermission();
   }
 
   void _handleForegroundMessage(RemoteMessage message) {
@@ -207,6 +220,13 @@ class PushService {
       body: notification.body ?? '',
       invoiceId: invoiceId,
     );
+    // Refresh the in-app inbox so the badge + notification list update live
+    // without the user needing to open the Notifications page.
+    // getIt<NotificationsCubit>() is safe here — NotificationsCubit is
+    // registered as a lazySingleton, so this returns the app-wide instance.
+    if (getIt.isRegistered<NotificationsCubit>()) {
+      getIt<NotificationsCubit>().refresh();
+    }
   }
 
   Future<void> _showLocalNotification({
@@ -227,9 +247,11 @@ class PushService {
           channelDescription: _kChannelDescription,
           importance: Importance.high,
           priority: Priority.high,
-          // Monochrome white icon for the Android status bar.
-          // QA creates android/app/src/main/res/drawable/ic_stat_raqimo.xml
+          // Monochrome white status-bar icon (system tints it).
           icon: _kSmallIcon,
+          // Full-colour Raqimo logo shown on the right of the notification so
+          // it reads as a branded Raqimo alert, not a generic one.
+          largeIcon: DrawableResourceAndroidBitmap('@mipmap/ic_launcher'),
         ),
         iOS: DarwinNotificationDetails(
           presentAlert: true,

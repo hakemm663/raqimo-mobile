@@ -117,6 +117,7 @@ class _ReportsView extends StatelessWidget {
       GridView.count(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.zero,
         crossAxisCount: 2,
         mainAxisSpacing: 12,
         crossAxisSpacing: 12,

@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_button.dart';
+import '../../../customers/domain/entities/customer.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
 import '../../../products/domain/entities/product.dart';
 import '../../../products/presentation/pages/products_page.dart';
@@ -18,12 +19,21 @@ import '../cubit/create_invoice_cubit.dart';
 import '../cubit/create_invoice_state.dart';
 
 class CreateInvoicePage extends StatelessWidget {
-  const CreateInvoicePage({super.key});
+  const CreateInvoicePage({this.prefilledCustomer, super.key});
+
+  /// When set, the invoice form opens with this customer already selected.
+  final Customer? prefilledCustomer;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<CreateInvoiceCubit>(
-      create: (_) => getIt<CreateInvoiceCubit>(),
+      create: (_) {
+        final CreateInvoiceCubit cubit = getIt<CreateInvoiceCubit>();
+        if (prefilledCustomer != null) {
+          cubit.setCustomer(prefilledCustomer!);
+        }
+        return cubit;
+      },
       child: const _CreateInvoiceView(),
     );
   }
