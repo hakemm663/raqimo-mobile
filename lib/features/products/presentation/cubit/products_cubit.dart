@@ -37,12 +37,25 @@ class ProductsCubit extends Cubit<ProductsState> {
 
     productsResult.fold(
       (failure) => emit(ProductsError(_mapFailureToMessage(failure))),
-      (products) => insightsResult.fold(
-        (failure) => emit(ProductsError(_mapFailureToMessage(failure))),
-        (insights) => emit(
-          ProductsLoaded(products: products, insights: insights),
-        ),
-      ),
+      (products) {
+        // Resilient: if the insights endpoint is down, still show the product
+        // list with basic totals computed on-device, rather than failing the
+        // whole page. (The backend /products/insights can 500 independently.)
+        final insights = insightsResult.fold(
+          (_) => ProductInsights(
+            totalProducts: products.length,
+            totalSold: products.where((Product p) => p.timesSold > 0).length,
+            totalRevenue:
+                products.fold<double>(0, (double s, Product p) => s + p.totalRevenue),
+            bestSellers: const <ProductInsightItem>[],
+            marginLeaders: const <ProductInsightItem>[],
+            slowMovers: const <ProductInsightItem>[],
+            missingCost: const <ProductInsightItem>[],
+          ),
+          (ProductInsights i) => i,
+        );
+        emit(ProductsLoaded(products: products, insights: insights));
+      },
     );
   }
 

@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Android 13+: needed to show payment / invoice-opened push alerts. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- "Import from contacts" on the new-customer screen. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
 
     <application
         android:label="${app_label}"
@@ -46,6 +48,11 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/notification_color" />
+        <!-- Deliver terminated/background FCM notifications on our high-importance
+             channel (heads-up + sound + lock screen) instead of a silent default. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="raqimo_main" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
