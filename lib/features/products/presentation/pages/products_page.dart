@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/gradient_fab.dart';
 import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
@@ -37,10 +38,11 @@ class _ProductsView extends StatelessWidget {
       appBar: RaqimoAppBar(title: l.productsTitle),
       floatingActionButton: Padding(
         padding: RaqimoBottomNavBar.fabPadding(context),
-        child: FloatingActionButton(
-          onPressed: () => _showProductForm(context),
+        child: GradientFab(
+          heroTag: 'fab_add_product',
+          icon: Icons.add,
           tooltip: l.addProduct,
-          child: const Icon(Icons.add),
+          onPressed: () => _showProductForm(context),
         ),
       ),
       body: BlocConsumer<ProductsCubit, ProductsState>(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import '../../../notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -89,12 +90,7 @@ class _ProfileView extends StatelessWidget {
             icon: Icons.info_outline,
             childrenPadding: const EdgeInsets.symmetric(vertical: 4),
             children: <Widget>[
-              ListTile(
-                leading: const Icon(Icons.tag_outlined),
-                title: Text(l.version),
-                trailing:
-                    const Text('0.1.0', style: TextStyle(color: AppColors.brand)),
-              ),
+              const _AppVersionTile(),
               ListTile(
                 leading: const Icon(Icons.shield_outlined),
                 title: Text(l.privacyPolicy),
@@ -419,6 +415,30 @@ class _LocaleTile extends StatelessWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+/// Reads the real app version + build number from the native platform via
+/// [PackageInfo]. Displays "—" until the future resolves (usually < 1 frame).
+class _AppVersionTile extends StatelessWidget {
+  const _AppVersionTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    return FutureBuilder<PackageInfo>(
+      future: PackageInfo.fromPlatform(),
+      builder: (BuildContext context, AsyncSnapshot<PackageInfo> snap) {
+        final String label = snap.hasData
+            ? '${snap.data!.version}+${snap.data!.buildNumber}'
+            : '—';
+        return ListTile(
+          leading: const Icon(Icons.tag_outlined),
+          title: Text(l.version),
+          trailing: Text(label, style: const TextStyle(color: AppColors.brand)),
+        );
+      },
     );
   }
 }

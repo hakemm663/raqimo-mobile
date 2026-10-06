@@ -98,7 +98,7 @@ class ReportSeriesChart extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         SizedBox(
-          height: 190,
+          height: 240,
           child: BarChart(
             BarChartData(
               maxY: yMax,
@@ -252,14 +252,21 @@ class ReportSeriesChart extends StatelessWidget {
     );
   }
 
-  /// Round up to a "nice" max: next multiple of 4 × the nearest power-of-ten
-  /// step that gives 4 clean intervals, or just 1.2× if the value is tiny.
+  /// Round up to a "nice" max that keeps bars filling at least 75% of height.
+  ///
+  /// Uses a [1, 2, 2.5, 5, 10] × 10^n grid so bars never look tiny.
+  /// Example: maxVal=8 000 → yMax=10 000 (bars fill 80 %).
   static double _niceMax(double rawMax) {
     if (rawMax == 0) return 100;
-    final double inflated = rawMax * 1.25;
+    final double inflated = rawMax * 1.2;
+    // Magnitude one order below inflated so the multipliers 2.5/5 stay fine.
     final double mag = pow(10, (log(inflated) / ln10).floor()).toDouble();
-    final double step = (inflated / (4 * mag)).ceil() * mag;
-    return step * 4;
+    final double step4 = inflated / 4; // desired interval
+    for (final double m in <double>[1.0, 2.0, 2.5, 5.0, 10.0]) {
+      final double candidate = m * mag;
+      if (candidate >= step4) return candidate * 4;
+    }
+    return (inflated * 1.05).ceilToDouble();
   }
 
   /// Convert a raw amount to a compact label: 1200 → "1.2k", 15000 → "15k".
