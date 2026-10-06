@@ -193,6 +193,16 @@ class PushService {
             playSound: true,
           ),
         );
+
+    // Android 13+ (API 33) REQUIRES an explicit runtime POST_NOTIFICATIONS
+    // grant or the OS silently drops every notification — this is the usual
+    // reason a correctly-configured app shows nothing in the tray. Prompt here
+    // (no-op/returns true on older Android). FirebaseMessaging.requestPermission
+    // alone does not reliably trigger this dialog on Android.
+    await _localPlugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.requestNotificationsPermission();
   }
 
   void _handleForegroundMessage(RemoteMessage message) {
