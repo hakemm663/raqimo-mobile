@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 
 // NOTE for lead: add `path_provider: ^2.1.x` to pubspec.yaml for a robust
 // Android Downloads path. The current implementation uses a known stable path
@@ -1167,24 +1168,18 @@ Future<String?> _savePdfToDevice({
   required File? tmpFile,
 }) async {
   try {
-    if (Platform.isAndroid) {
-      final Directory dir = Directory('/storage/emulated/0/Download');
-      if (!dir.existsSync()) dir.createSync(recursive: true);
-      final File dest = File('${dir.path}/$name');
-      await dest.writeAsBytes(bytes, flush: true);
-      return null;
-    } else {
-      // iOS — trigger system share sheet; user taps "Save to Files".
-      final XFile xf = tmpFile != null
-          ? XFile(tmpFile.path)
-          : XFile.fromData(
-              Uint8List.fromList(bytes),
-              mimeType: 'application/pdf',
-              name: name,
-            );
-      await Share.shareXFiles(<XFile>[xf]);
-      return null;
-    }
+    // System "Save file" dialog: SAF on Android (lets the user save to
+    // Downloads / anywhere, no storage permission and works on Android 11+),
+    // and the Files "Save to Files" flow on iOS. Returns the saved path, or
+    // null if the user cancelled — both are success (no error shown).
+    await FlutterFileDialog.saveFile(
+      params: SaveFileDialogParams(
+        data: Uint8List.fromList(bytes),
+        fileName: name,
+        mimeTypesFilter: const <String>['application/pdf'],
+      ),
+    );
+    return null;
   } catch (e) {
     return e.toString();
   }

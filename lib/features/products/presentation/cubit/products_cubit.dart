@@ -31,7 +31,9 @@ class ProductsCubit extends Cubit<ProductsState> {
     emit(const ProductsLoading());
 
     final productsResult = await _getProducts(
-      const GetProductsParams(activeOnly: false),
+      // Match the web request (plain /products): the mobile's activeOnly=false
+      // query uniquely triggered the production 500. Active products only.
+      const GetProductsParams(),
     );
     final insightsResult = await _getProductInsights(const NoParams());
 
