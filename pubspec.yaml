@@ -1,7 +1,7 @@
 name: raqimo
 description: "Raqimo (رقيمو) — your business accountant in your pocket."
 publish_to: 'none'
-version: 1.0.3+4
+version: 1.0.4+5
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -84,6 +84,8 @@ dependencies:
   share_plus: ^10.0.0
   # Native "Save file" dialog (SAF on Android, Files on iOS) for PDF download.
   flutter_file_dialog: ^3.0.2
+  # Real app version/build for the Profile screen.
+  package_info_plus: ^8.0.0
 
   # Text-to-speech: read Raqimo AI replies aloud (Arabic/English voices).
   flutter_tts: ^4.2.0
