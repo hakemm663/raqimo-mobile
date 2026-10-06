@@ -237,9 +237,11 @@ class PushService {
           channelDescription: _kChannelDescription,
           importance: Importance.high,
           priority: Priority.high,
-          // Monochrome white icon for the Android status bar.
-          // QA creates android/app/src/main/res/drawable/ic_stat_raqimo.xml
+          // Monochrome white status-bar icon (system tints it).
           icon: _kSmallIcon,
+          // Full-colour Raqimo logo shown on the right of the notification so
+          // it reads as a branded Raqimo alert, not a generic one.
+          largeIcon: DrawableResourceAndroidBitmap('@mipmap/ic_launcher'),
         ),
         iOS: DarwinNotificationDetails(
           presentAlert: true,
