@@ -23,6 +23,8 @@ class InvoiceDetailModel extends Invoice {
     required super.updatedAt,
     super.customer,
     required super.items,
+    super.canVoid,
+    super.canRecordPayment,
   });
 
   factory InvoiceDetailModel.fromJson(Map<String, dynamic> json) {
@@ -55,6 +57,8 @@ class InvoiceDetailModel extends Invoice {
       items: itemsJson
           .map((e) => _parseItem(e as Map<String, dynamic>))
           .toList(growable: false),
+      canVoid: json['can_void'] as bool? ?? false,
+      canRecordPayment: json['can_record_payment'] as bool? ?? false,
     );
   }
 

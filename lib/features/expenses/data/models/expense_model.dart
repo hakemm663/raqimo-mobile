@@ -9,6 +9,7 @@ class ExpenseModel extends Expense {
     required super.spentAt,
     super.category,
     super.receiptUrl,
+    super.hasReceipt,
   });
 
   factory ExpenseModel.fromJson(Map<String, dynamic> json) => ExpenseModel(
@@ -20,5 +21,6 @@ class ExpenseModel extends Expense {
             json['spent_at'] as String? ?? DateTime.now().toIso8601String()),
         category: json['category'] as String?,
         receiptUrl: json['receipt_url'] as String?,
+        hasReceipt: (json['receipt_path'] as String?)?.isNotEmpty ?? false,
       );
 }

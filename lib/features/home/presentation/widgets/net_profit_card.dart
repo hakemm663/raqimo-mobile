@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/animated_count_text.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/home_summary.dart';
 
 /// The hero card at the top of the Home screen: net profit on a premium
@@ -19,10 +20,13 @@ class NetProfitCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool ar = Localizations.localeOf(context).languageCode == 'ar';
-    final double pct = summary.netProfitChangePct;
-    final bool flat = pct.abs() < 0.05;
-    final bool up = pct > 0;
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    // Null => no prior basis (e.g. first month): HIDE the chip and omit the
+    // trend from the spoken label, rather than claiming "No change".
+    final double? pct = summary.netProfitChangePct;
+    final bool hasChange = pct != null;
+    final bool flat = hasChange && pct.abs() < 0.05;
+    final bool up = hasChange && pct > 0;
     final bool isLoss = summary.netProfit < 0;
 
     // A single spoken sentence for the hero: what the number means, the value,
@@ -30,24 +34,26 @@ class NetProfitCard extends StatelessWidget {
     // animating count digits mid-tween.
     final String moneyLabel =
         formatMoney(summary.netProfit, currencyCode: summary.currencyCode);
-    final String meaning = ar ? 'اللي احتفظت بيه' : 'Money you kept';
-    final String trend = flat
-        ? (ar ? 'من غير تغيير عن الشهر اللي فات' : 'no change vs last month')
-        : (ar
-            ? '${formatChangePct(pct)} عن الشهر اللي فات'
-            : '${formatChangePct(pct)} vs last month');
-    final String semanticLabel = '$meaning, $moneyLabel, $trend';
+    final String meaning = l.homeMoneyKept;
+    final String? trend = !hasChange
+        ? null
+        : flat
+            ? l.homeNoChangeVsLastMonth
+            : l.homeChangeVsLastMonth(formatChangePct(pct));
+    final String semanticLabel = trend == null
+        ? '$meaning, $moneyLabel'
+        : '$meaning, $moneyLabel, $trend';
 
     return Semantics(
       container: true,
       label: semanticLabel,
       excludeSemantics: true,
-      child: _buildCard(context, ar, pct, flat, up, isLoss),
+      child: _buildCard(context, l, pct, hasChange, flat, up, isLoss),
     );
   }
 
-  Widget _buildCard(BuildContext context, bool ar, double pct, bool flat,
-      bool up, bool isLoss) {
+  Widget _buildCard(BuildContext context, AppLocalizations l, double? pct,
+      bool hasChange, bool flat, bool up, bool isLoss) {
     return Container(
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
@@ -91,7 +97,7 @@ class NetProfitCard extends StatelessWidget {
                       size: 16, color: Colors.white.withValues(alpha: 0.9)),
                   const SizedBox(width: 6),
                   Text(
-                    ar ? 'اللي احتفظت بيه' : 'Money you kept',
+                    l.homeMoneyKept,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.92),
                       fontSize: 14,
@@ -109,7 +115,7 @@ class NetProfitCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        ar ? 'خسارة' : 'LOSS',
+                        l.homeLossLabel,
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 10,
@@ -140,51 +146,51 @@ class NetProfitCard extends StatelessWidget {
               // Plain-language reminder that this is cash kept (collected −
               // spent), so the hero never reads as revenue − expenses.
               Text(
-                ar ? 'اللي وصلك ناقص اللي صرفته' : 'What came in, minus what you spent',
+                l.homeMoneyKeptCaption,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.75),
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 14),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.20),
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Icon(
-                      flat
-                          ? Icons.remove
-                          : (up
-                              ? Icons.arrow_upward_rounded
-                              : Icons.arrow_downward_rounded),
-                      size: 15,
-                      color: Colors.white,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      flat
-                          ? (ar
-                              ? 'زي الشهر اللي فات'
-                              : 'No change vs last month')
-                          : (ar
-                              ? '${formatChangePct(pct)} عن الشهر اللي فات'
-                              : '${formatChangePct(pct)} vs last month'),
-                      style: const TextStyle(
+              // Only render the "vs last month" chip when there IS a prior
+              // month to compare against; null => omit it entirely.
+              if (hasChange) ...<Widget>[
+                const SizedBox(height: 14),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.20),
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Icon(
+                        flat
+                            ? Icons.remove
+                            : (up
+                                ? Icons.arrow_upward_rounded
+                                : Icons.arrow_downward_rounded),
+                        size: 15,
                         color: Colors.white,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 4),
+                      Text(
+                        flat
+                            ? l.homeNoChangeVsLastMonth
+                            : l.homeChangeVsLastMonth(formatChangePct(pct!)),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ],

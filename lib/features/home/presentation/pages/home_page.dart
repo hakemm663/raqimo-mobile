@@ -7,6 +7,7 @@ import '../../../../core/business/business_context.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../business_profile/presentation/pages/business_profile_page.dart';
 import '../../../reports/domain/entities/report_summary.dart';
 import '../../domain/entities/account_readiness.dart';
@@ -57,7 +58,6 @@ class _HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final String currency = context.read<BusinessContextCubit>().currencyCode;
 
     // The floating nav pill (AppShell uses extendBody: true, so this page's
@@ -90,36 +90,36 @@ class _HomeView extends StatelessWidget {
                         // Greeting scrolls away with the content; only the
                         // RAQIMO brand bar above stays pinned.
                         const HomeGreeting(),
-                        EntranceAnimator(
-                          child: _TodayMoment(isArabic: isArabic),
+                        const EntranceAnimator(
+                          child: _TodayMoment(),
                         ),
-                        EntranceAnimator(
-                          delay: const Duration(milliseconds: 70),
-                          child: _SummarySection(isArabic: isArabic),
+                        const EntranceAnimator(
+                          delay: Duration(milliseconds: 70),
+                          child: _SummarySection(),
                         ),
                         const _SectionSeparator(),
                         // Let the AI do the heavy lifting — one tap opens the
                         // AI already working on the request.
-                        EntranceAnimator(
-                          delay: const Duration(milliseconds: 100),
-                          child: _LetAiDoItRow(isArabic: isArabic),
+                        const EntranceAnimator(
+                          delay: Duration(milliseconds: 100),
+                          child: _LetAiDoItRow(),
                         ),
                         const _SectionSeparator(),
                         // Turn insight into action, right under the numbers.
-                        EntranceAnimator(
-                          delay: const Duration(milliseconds: 130),
-                          child: _GetPaidFasterRow(isArabic: isArabic),
+                        const EntranceAnimator(
+                          delay: Duration(milliseconds: 130),
+                          child: _GetPaidFasterRow(),
                         ),
                         const SizedBox(height: 20),
                         // The assistant strip — prominent, near top-of-value.
-                        EntranceAnimator(
-                          delay: const Duration(milliseconds: 150),
-                          child: _SmartTipsSection(isArabic: isArabic),
+                        const EntranceAnimator(
+                          delay: Duration(milliseconds: 150),
+                          child: _SmartTipsSection(),
                         ),
                         const SizedBox(height: 20),
-                        EntranceAnimator(
-                          delay: const Duration(milliseconds: 190),
-                          child: _IntelligenceHeader(isArabic: isArabic),
+                        const EntranceAnimator(
+                          delay: Duration(milliseconds: 190),
+                          child: _IntelligenceHeader(),
                         ),
                         const SizedBox(height: 12),
                         const EntranceAnimator(
@@ -129,26 +129,23 @@ class _HomeView extends StatelessWidget {
                         const SizedBox(height: 16),
                         EntranceAnimator(
                           delay: const Duration(milliseconds: 250),
-                          child: _BestCustomersSection(
-                              currency: currency, isArabic: isArabic),
+                          child: _BestCustomersSection(currency: currency),
                         ),
                         const SizedBox(height: 16),
                         EntranceAnimator(
                           delay: const Duration(milliseconds: 280),
-                          child: _CashForecastSection(
-                              currency: currency, isArabic: isArabic),
+                          child: _CashForecastSection(currency: currency),
                         ),
                         const SizedBox(height: 16),
-                        EntranceAnimator(
-                          delay: const Duration(milliseconds: 310),
-                          child: _MonthlyPositionSection(isArabic: isArabic),
+                        const EntranceAnimator(
+                          delay: Duration(milliseconds: 310),
+                          child: _MonthlyPositionSection(),
                         ),
                         const SizedBox(height: 16),
                         // De-emphasised, compact aging snapshot — last.
                         EntranceAnimator(
                           delay: const Duration(milliseconds: 340),
-                          child: _MoneyOnTheWaySection(
-                              currency: currency, isArabic: isArabic),
+                          child: _MoneyOnTheWaySection(currency: currency),
                         ),
                       ],
                     ),
@@ -173,8 +170,7 @@ class _HomeView extends StatelessWidget {
 typedef _TodayVM = ({HomeSummary summary, double incoming});
 
 class _TodayMoment extends StatelessWidget {
-  const _TodayMoment({required this.isArabic});
-  final bool isArabic;
+  const _TodayMoment();
 
   @override
   Widget build(BuildContext context) {
@@ -193,58 +189,52 @@ class _TodayMoment extends StatelessWidget {
       },
       builder: (BuildContext context, _TodayVM? vm) {
         if (vm == null) return const SizedBox.shrink();
-        return _TodayCard(vm: vm, isArabic: isArabic);
+        return _TodayCard(vm: vm);
       },
     );
   }
 }
 
 class _TodayCard extends StatelessWidget {
-  const _TodayCard({required this.vm, required this.isArabic});
+  const _TodayCard({required this.vm});
 
   final _TodayVM vm;
-  final bool isArabic;
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final HomeSummary s = vm.summary;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final bool overdue = s.outstanding > 0 && s.outstandingInvoiceCount > 0;
 
-    final String money = formatMoney(s.outstanding, currencyCode: s.currencyCode);
+    final String money =
+        formatMoney(s.outstanding, currencyCode: s.currencyCode);
     late final String headline;
     late final IconData icon;
     late final String actionLabel;
     const String actionRoute = '/invoices';
 
     if (overdue) {
-      headline = isArabic
-          ? 'ليك $money — تذكير بسيط ممكن يجيبهم.'
-          : "You're owed $money — a quick nudge could bring it in.";
+      headline = l.homeTodayOverdueHeadline(money);
       icon = Icons.notifications_active_rounded;
-      actionLabel = isArabic ? 'شوف مين عليه فلوس' : 'See who owes you';
+      actionLabel = l.homeTodaySeeWhoOwes;
     } else if (vm.incoming > 0) {
       final String inc = formatMoney(vm.incoming, currencyCode: s.currencyCode);
-      headline = isArabic
-          ? 'فيه $inc جايالك خلال 90 يوم.'
-          : '$inc is on its way over the next 90 days.';
+      headline = l.homeTodayIncomingHeadline(inc);
       icon = Icons.savings_outlined;
-      actionLabel = isArabic ? 'افتح الفواتير' : 'Open invoices';
+      actionLabel = l.homeTodayOpenInvoices;
     } else if (s.netProfit < 0) {
       final String spent =
           formatMoney(s.netProfit.abs(), currencyCode: s.currencyCode);
-      headline = isArabic
-          ? 'صرفت $spent أكتر من اللي كسبته الشهر ده.'
-          : 'You spent $spent more than you made this month.';
+      headline = l.homeTodayLossHeadline(spent);
       icon = Icons.insights_rounded;
-      actionLabel = isArabic ? 'اعمل فاتورة' : 'Create an invoice';
+      actionLabel = l.homeTodayCreateInvoice;
     } else {
-      final String kept = formatMoney(s.netProfit, currencyCode: s.currencyCode);
-      headline = isArabic
-          ? 'احتفظت بـ $kept الشهر ده. شغل حلو.'
-          : 'You kept $kept this month. Nice work.';
+      final String kept =
+          formatMoney(s.netProfit, currencyCode: s.currencyCode);
+      headline = l.homeTodayProfitHeadline(kept);
       icon = Icons.check_circle_outline_rounded;
-      actionLabel = isArabic ? 'اعمل فاتورة' : 'Create an invoice';
+      actionLabel = l.homeTodayCreateInvoice;
     }
 
     return Container(
@@ -284,7 +274,7 @@ class _TodayCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      isArabic ? 'أهم حاجة النهارده' : 'Today',
+                      l.homeToday,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: AppColors.brandBlue,
                             fontWeight: FontWeight.w700,
@@ -329,7 +319,6 @@ class _TodayCard extends StatelessWidget {
       ),
     );
   }
-
 }
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -341,8 +330,7 @@ class _TodayCard extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────
 
 class _LetAiDoItRow extends StatelessWidget {
-  const _LetAiDoItRow({required this.isArabic});
-  final bool isArabic;
+  const _LetAiDoItRow();
 
   void _openAi(BuildContext context, String prompt) {
     HapticFeedback.lightImpact();
@@ -351,6 +339,7 @@ class _LetAiDoItRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -362,7 +351,7 @@ class _LetAiDoItRow extends StatelessWidget {
                   size: 16, color: AppColors.brandBlue),
               const SizedBox(width: 6),
               Text(
-                isArabic ? 'خلّي رقيمو يعملها' : 'Let Raqimo AI do it',
+                l.homeLetAiDoIt,
                 style: Theme.of(context)
                     .textTheme
                     .titleMedium
@@ -378,38 +367,27 @@ class _LetAiDoItRow extends StatelessWidget {
               Expanded(
                 child: _QuickAction(
                   icon: Icons.note_add_outlined,
-                  label: isArabic ? 'اعمل فاتورة' : 'Create invoice',
+                  label: l.homeAiCreateInvoiceLabel,
                   accent: AppColors.brandBlue,
-                  onTap: () => _openAi(
-                    context,
-                    isArabic ? 'اعمل فاتورة جديدة' : 'Create a new invoice',
-                  ),
+                  onTap: () => _openAi(context, l.homeAiCreateInvoicePrompt),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: _QuickAction(
                   icon: Icons.receipt_outlined,
-                  label: isArabic ? 'سجّل مصروف' : 'Record expense',
+                  label: l.homeAiRecordExpenseLabel,
                   accent: AppColors.negative,
-                  onTap: () => _openAi(
-                    context,
-                    isArabic ? 'سجّل مصروف جديد' : 'Record a new expense',
-                  ),
+                  onTap: () => _openAi(context, l.homeAiRecordExpensePrompt),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: _QuickAction(
                   icon: Icons.insights_rounded,
-                  label: isArabic ? 'فحص سريع' : 'Business check-up',
+                  label: l.homeAiBusinessCheckupLabel,
                   accent: AppColors.positive,
-                  onTap: () => _openAi(
-                    context,
-                    isArabic
-                        ? 'اعمللي فحص سريع لشغلي — إيه اللي محتاج أركز عليه دلوقتي؟'
-                        : 'Give me a quick check-up of my business — what needs my attention right now?',
-                  ),
+                  onTap: () => _openAi(context, l.homeAiCheckupPrompt),
                 ),
               ),
             ],
@@ -440,62 +418,92 @@ class _SectionSeparator extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// "Get paid faster" — a premium quick-actions module that turns insight into
-// action. Sits between the KPI grid and the intelligence cards. Every button
-// navigates to where the action lives today (see route notes); deeper flows
-// (reminder composer, share sheet, record-payment sheet) are wired later.
+// "Get paid faster" — premium quick-actions module. Each button is only
+// shown when there is actionable data (web "no dead cards" pattern):
+//   • "Send a reminder"  → visible when outstandingInvoiceCount > 0
+//   • "Share an invoice" → visible when outstanding > 0
+//   • "Record a payment" → visible when outstanding > 0
+// All three navigate to the invoices list where the owner picks the invoice.
 // ─────────────────────────────────────────────────────────────────────────
 
 class _GetPaidFasterRow extends StatelessWidget {
-  const _GetPaidFasterRow({required this.isArabic});
-  final bool isArabic;
+  const _GetPaidFasterRow();
+
+  void _openAi(BuildContext context, String prompt) {
+    HapticFeedback.lightImpact();
+    context.push('/ai-chat', extra: prompt);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.only(left: 2, bottom: 10),
-          child: Text(
-            isArabic ? '💸 اقبض أسرع' : '💸 Get paid faster',
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
-                ?.copyWith(fontWeight: FontWeight.w800),
-          ),
-        ),
-        Row(
+    return BlocSelector<HomeCubit, HomeState, HomeSummary?>(
+      selector: (HomeState s) {
+        final HomeSection<HomeSummary> sec = s.summary;
+        return sec is SectionData<HomeSummary> ? sec.data : null;
+      },
+      builder: (BuildContext context, HomeSummary? summary) {
+        // Hide the entire module when there is nothing outstanding — no dead
+        // cards (matches the web CfoSnapshot "no dead cards" principle).
+        if (summary == null || summary.outstanding <= 0) {
+          return const SizedBox.shrink();
+        }
+        final AppLocalizations l = AppLocalizations.of(context)!;
+        final bool hasOverdue = summary.outstandingInvoiceCount > 0;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Expanded(
-              child: _QuickAction(
-                icon: Icons.notifications_active_rounded,
-                label: isArabic ? 'ابعت تذكير' : 'Send a reminder',
-                accent: AppColors.warning,
-                onTap: () => context.go('/invoices'),
+            Padding(
+              padding: const EdgeInsets.only(left: 2, bottom: 10),
+              child: Text(
+                l.homeGetPaidFaster,
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
               ),
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _QuickAction(
-                icon: Icons.ios_share_rounded,
-                label: isArabic ? 'ابعت فاتورة' : 'Share an invoice',
-                accent: AppColors.brandBlue,
-                onTap: () => context.go('/invoices'),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _QuickAction(
-                icon: Icons.price_check_rounded,
-                label: isArabic ? 'سجّل دفعة' : 'Record a payment',
-                accent: AppColors.positive,
-                onTap: () => context.go('/invoices'),
-              ),
+            Row(
+              children: <Widget>[
+                // "Send a reminder" — only when there are overdue/outstanding
+                // invoices. Opens AI chat seeded with a reminder-drafting prompt.
+                if (hasOverdue) ...<Widget>[
+                  Expanded(
+                    child: _QuickAction(
+                      icon: Icons.notifications_active_rounded,
+                      label: l.homeSendReminder,
+                      accent: AppColors.warning,
+                      onTap: () => _openAi(context, l.homeSendReminderPrompt),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                ],
+                // "Share an invoice" — opens AI chat to help share the latest
+                // unpaid invoice with the customer.
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.ios_share_rounded,
+                    label: l.homeShareInvoice,
+                    accent: AppColors.brandBlue,
+                    onTap: () => _openAi(context, l.homeShareInvoicePrompt),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                // "Record a payment" — opens AI chat to record a payment on the
+                // top outstanding invoice.
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.price_check_rounded,
+                    label: l.homeRecordPaymentAction,
+                    accent: AppColors.positive,
+                    onTap: () => _openAi(context, l.homeRecordPaymentPrompt),
+                  ),
+                ),
+              ],
             ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 }
@@ -573,19 +581,18 @@ class _QuickAction extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────
 
 class _IntelligenceHeader extends StatelessWidget {
-  const _IntelligenceHeader({required this.isArabic});
-  final bool isArabic;
+  const _IntelligenceHeader();
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Row(
       children: <Widget>[
         Container(
           padding: const EdgeInsets.all(7),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            gradient:
-                const LinearGradient(colors: AppColors.wordmarkGradient),
+            gradient: const LinearGradient(colors: AppColors.wordmarkGradient),
           ),
           child: const Icon(Icons.auto_awesome_rounded,
               size: 16, color: Colors.white),
@@ -596,14 +603,14 @@ class _IntelligenceHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                isArabic ? 'ذكاء رقيمو' : 'Raqimo Intelligence',
+                l.homeRaqimoIntelligence,
                 style: Theme.of(context)
                     .textTheme
                     .titleMedium
                     ?.copyWith(fontWeight: FontWeight.w800),
               ),
               Text(
-                isArabic ? 'إجابات جاهزة ليك' : 'Answers, worked out for you',
+                l.homeRaqimoIntelligenceSubtitle,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
@@ -620,8 +627,7 @@ class _IntelligenceHeader extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────
 
 class _SummarySection extends StatelessWidget {
-  const _SummarySection({required this.isArabic});
-  final bool isArabic;
+  const _SummarySection();
 
   @override
   Widget build(BuildContext context) {
@@ -633,7 +639,7 @@ class _SummarySection extends StatelessWidget {
           loading: const _HeroSkeleton(),
           onRetry: () => context.read<HomeCubit>().load(),
           builder: (BuildContext context, HomeSummary data) =>
-              _SummaryBlock(data: data, isArabic: isArabic),
+              _SummaryBlock(data: data),
         );
       },
     );
@@ -676,24 +682,21 @@ class _ReadinessSection extends StatelessWidget {
 }
 
 class _BestCustomersSection extends StatelessWidget {
-  const _BestCustomersSection(
-      {required this.currency, required this.isArabic});
+  const _BestCustomersSection({required this.currency});
   final String currency;
-  final bool isArabic;
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return BlocSelector<HomeCubit, HomeState, HomeSection<List<TopCustomer>>>(
       selector: (HomeState s) => s.bestCustomers,
       builder: (BuildContext context, HomeSection<List<TopCustomer>> section) {
         return HomeSectionView<List<TopCustomer>>(
-          title: isArabic ? '🏆 أفضل عملائك' : '🏆 Your best customers',
+          title: l.homeBestCustomers,
           section: section,
           loading: const _ListSkeleton(rows: 3),
           emptyIcon: Icons.people_alt_outlined,
-          emptyMessage: isArabic
-              ? 'لسه مفيش نشاط عملاء في الفترة دي.'
-              : 'No customer activity in this period yet.',
+          emptyMessage: l.homeBestCustomersEmpty,
           onRetry: () => context.read<HomeCubit>().load(),
           builder: (BuildContext context, List<TopCustomer> data) =>
               BestCustomersCard(customers: data, currencyCode: currency),
@@ -704,24 +707,21 @@ class _BestCustomersSection extends StatelessWidget {
 }
 
 class _MoneyOnTheWaySection extends StatelessWidget {
-  const _MoneyOnTheWaySection(
-      {required this.currency, required this.isArabic});
+  const _MoneyOnTheWaySection({required this.currency});
   final String currency;
-  final bool isArabic;
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return BlocSelector<HomeCubit, HomeState, HomeSection<List<AgingBucket>>>(
       selector: (HomeState s) => s.moneyOnTheWay,
       builder: (BuildContext context, HomeSection<List<AgingBucket>> section) {
         return HomeSectionView<List<AgingBucket>>(
-          title: isArabic ? '📅 امتى هتقبض' : "📅 When you'll get paid",
+          title: l.homeMoneyOnTheWay,
           section: section,
           loading: const _ListSkeleton(rows: 3),
           emptyIcon: Icons.verified_outlined,
-          emptyMessage: isArabic
-              ? 'مفيش فلوس متأخرة — كله تمام.'
-              : "Nothing outstanding — you're all caught up.",
+          emptyMessage: l.homeMoneyOnTheWayEmpty,
           onRetry: () => context.read<HomeCubit>().load(),
           builder: (BuildContext context, List<AgingBucket> data) =>
               MoneyOnTheWayCard(buckets: data, currencyCode: currency),
@@ -732,18 +732,17 @@ class _MoneyOnTheWaySection extends StatelessWidget {
 }
 
 class _CashForecastSection extends StatelessWidget {
-  const _CashForecastSection(
-      {required this.currency, required this.isArabic});
+  const _CashForecastSection({required this.currency});
   final String currency;
-  final bool isArabic;
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return BlocSelector<HomeCubit, HomeState, HomeSection<CashFlowForecast>>(
       selector: (HomeState s) => s.forecast,
       builder: (BuildContext context, HomeSection<CashFlowForecast> section) {
         return HomeSectionView<CashFlowForecast>(
-          title: isArabic ? '🚀 فلوس جاية ليك' : '🚀 Money on its way',
+          title: l.homeCashForecast,
           section: section,
           loading: const _ForecastSkeleton(),
           onRetry: () => context.read<HomeCubit>().load(),
@@ -756,16 +755,16 @@ class _CashForecastSection extends StatelessWidget {
 }
 
 class _MonthlyPositionSection extends StatelessWidget {
-  const _MonthlyPositionSection({required this.isArabic});
-  final bool isArabic;
+  const _MonthlyPositionSection();
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return BlocSelector<HomeCubit, HomeState, HomeSection<MonthlyPosition>>(
       selector: (HomeState s) => s.monthlyPosition,
       builder: (BuildContext context, HomeSection<MonthlyPosition> section) {
         return HomeSectionView<MonthlyPosition>(
-          title: isArabic ? '📊 الشهر ماشي إزاي' : "📊 How this month's going",
+          title: l.homeMonthlyPosition,
           section: section,
           loading: const _PositionSkeleton(),
           onRetry: () => context.read<HomeCubit>().load(),
@@ -778,8 +777,7 @@ class _MonthlyPositionSection extends StatelessWidget {
 }
 
 class _SmartTipsSection extends StatelessWidget {
-  const _SmartTipsSection({required this.isArabic});
-  final bool isArabic;
+  const _SmartTipsSection();
 
   /// Routes a tapped tip to where its action lives. Deeper deep-links (a
   /// specific customer/invoice via [SmartTip.actionArg]) are wired later; for
@@ -793,25 +791,23 @@ class _SmartTipsSection extends StatelessWidget {
       case SmartTipAction.invoices:
       case SmartTipAction.customers:
       case SmartTipAction.expenses:
-        // Customers/expenses have no dedicated shell route yet — land on
-        // invoices, the closest actionable surface. Flagged for deep-linking.
         context.go('/invoices');
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return BlocSelector<HomeCubit, HomeState, HomeSection<List<SmartTip>>>(
       selector: (HomeState s) => s.tips,
       builder: (BuildContext context, HomeSection<List<SmartTip>> section) {
         return HomeSectionView<List<SmartTip>>(
-          title: isArabic ? '💡 نصائح ذكية' : '💡 Smart tips',
+          title: l.homeSmartTips,
           section: section,
           loading: const _ListSkeleton(rows: 2),
           emptyIcon: Icons.emoji_emotions_outlined,
-          emptyMessage: isArabic
-              ? 'مفيش حاجة تقلق دلوقتي. إنت ماشي صح.'
-              : "Nothing to flag right now — you're on track.",
+          emptyMessage: l.homeSmartTipsEmpty,
           onRetry: () => context.read<HomeCubit>().load(),
           builder: (BuildContext context, List<SmartTip> data) => SmartTipsCard(
             tips: data,
@@ -851,18 +847,18 @@ class _KpiRow extends StatelessWidget {
 /// The hero Net Profit card, the KPI tiles and the paid-rate caption —
 /// everything driven by the single [HomeSummary].
 class _SummaryBlock extends StatelessWidget {
-  const _SummaryBlock({required this.data, required this.isArabic});
+  const _SummaryBlock({required this.data});
 
   final HomeSummary data;
-  final bool isArabic;
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Column(
       children: <Widget>[
         NetProfitCard(summary: data),
         const SizedBox(height: 10),
-        _PaidRateCaption(rate: data.collectionRate, isArabic: isArabic),
+        _PaidRateCaption(rate: data.collectionRate),
         const SizedBox(height: 14),
         // Change %s come from the backend home-dashboard report and render a
         // coloured trend chip; a null (backend reported no meaningful change)
@@ -870,7 +866,7 @@ class _SummaryBlock extends StatelessWidget {
         // taller card never forces empty space into its neighbours.
         _KpiRow(
           left: StatCard(
-            label: isArabic ? 'اللي فوترته' : 'Money you billed',
+            label: l.homeMoneyBilled,
             amount: data.revenue,
             currencyCode: data.currencyCode,
             changePct: data.revenueChangePct,
@@ -878,7 +874,7 @@ class _SummaryBlock extends StatelessWidget {
             icon: Icons.receipt_long_outlined,
           ),
           right: StatCard(
-            label: isArabic ? 'اللي وصلك' : 'Money you got in',
+            label: l.homeMoneyIn,
             amount: data.collected,
             currencyCode: data.currencyCode,
             changePct: data.collectedChangePct,
@@ -889,7 +885,7 @@ class _SummaryBlock extends StatelessWidget {
         const SizedBox(height: 12),
         _KpiRow(
           left: StatCard(
-            label: isArabic ? 'اللي صرفته' : 'Money you spent',
+            label: l.homeMoneySpent,
             amount: data.expenses,
             currencyCode: data.currencyCode,
             changePct: data.expensesChangePct,
@@ -898,12 +894,10 @@ class _SummaryBlock extends StatelessWidget {
             icon: Icons.trending_down_rounded,
           ),
           right: StatCard(
-            label: isArabic ? 'اللي ليك عند الناس' : 'People who owe you',
+            label: l.homePeopleOweYou,
             amount: data.outstanding,
             currencyCode: data.currencyCode,
-            changeLabel: isArabic
-                ? 'على ${data.outstandingInvoiceCount} فاتورة'
-                : 'across ${data.outstandingInvoiceCount} invoices',
+            changeLabel: l.homeAcrossInvoices(data.outstandingInvoiceCount),
             accent: AppColors.warning,
             icon: Icons.hourglass_empty_rounded,
           ),
@@ -916,21 +910,21 @@ class _SummaryBlock extends StatelessWidget {
 /// Slim caption for how much of what was billed has actually landed — the
 /// backend's collection rate, said in plain words.
 class _PaidRateCaption extends StatelessWidget {
-  const _PaidRateCaption({required this.rate, required this.isArabic});
+  const _PaidRateCaption({required this.rate});
 
-  final double rate;
-  final bool isArabic;
+  /// Null => no invoices issued in the period, so there is no rate to show.
+  final double? rate;
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final double? r = rate;
+    final String text = r == null
+        ? l.homePaidRateNone
+        : l.homePaidRate(r.toStringAsFixed(0));
     return Align(
       alignment: AlignmentDirectional.centerStart,
-      child: Text(
-        isArabic
-            ? 'وصلك ${rate.toStringAsFixed(0)}% من اللي فوترته'
-            : "You've been paid ${rate.toStringAsFixed(0)}% of what you billed",
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
+      child: Text(text, style: Theme.of(context).textTheme.bodySmall),
     );
   }
 }

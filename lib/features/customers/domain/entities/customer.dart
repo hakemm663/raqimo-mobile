@@ -11,6 +11,12 @@ class Customer {
   final String currency;
   final String? notes;
 
+  /// Balances computed by the backend (issued invoices only; drafts and voids
+  /// excluded), in the business currency.
+  final double totalInvoiced;
+  final double outstanding;
+  final int overdueInvoices;
+
   const Customer({
     required this.id,
     this.code,
@@ -23,7 +29,11 @@ class Customer {
     this.taxNumber,
     this.currency = 'EGP',
     this.notes,
+    this.totalInvoiced = 0,
+    this.outstanding = 0,
+    this.overdueInvoices = 0,
   });
 
-  String get displayName => nameAr ?? name;
+  /// Arabic name when one is set, otherwise the main name.
+  String get displayName => (nameAr?.isNotEmpty ?? false) ? nameAr! : name;
 }

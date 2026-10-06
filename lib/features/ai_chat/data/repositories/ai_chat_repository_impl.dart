@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/error/api_failure.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/ai_alert.dart';
 import '../../domain/entities/ai_ask_result.dart';
@@ -19,6 +20,7 @@ class AiChatRepositoryImpl implements AiChatRepository {
     required String question,
     String? conversationId,
     List<ChatMessage> history = const <ChatMessage>[],
+    String locale = 'en',
   }) async {
     try {
       final Map<String, dynamic> data = await _remote.ask(
@@ -30,10 +32,11 @@ class AiChatRepositoryImpl implements AiChatRepository {
                   'content': m.content,
                 })
             .toList(growable: false),
+        locale: locale,
       );
       return right(AiAskResultModel.fromJson(data));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -45,7 +48,7 @@ class AiChatRepositoryImpl implements AiChatRepository {
       await _remote.confirm(proposalId);
       return right(unit);
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -57,7 +60,7 @@ class AiChatRepositoryImpl implements AiChatRepository {
       await _remote.reject(proposalId);
       return right(unit);
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -72,7 +75,7 @@ class AiChatRepositoryImpl implements AiChatRepository {
           .toList(growable: false);
       return right(alerts);
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }

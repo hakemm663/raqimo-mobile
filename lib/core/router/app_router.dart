@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/invoices/presentation/pages/invoice_detail_page.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
+
 import '../widgets/app_shell.dart';
 import '../../features/ai_chat/presentation/pages/ai_chat_page.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
@@ -33,6 +36,50 @@ const List<String> _authRoutes = <String>[
   '/verify-otp',
   '/reset-password',
 ];
+
+/// Builds a [CustomTransitionPage] with a subtle fade + upward-slide entry.
+///
+/// The slide offset is intentionally small (0.04 → 0.0) so it feels polished
+/// rather than cartoonish. Reduced-motion devices skip the slide entirely and
+/// use a shorter fade-only transition.
+CustomTransitionPage<T> _fadeSlide<T>({
+  required BuildContext context,
+  required GoRouterState state,
+  required Widget child,
+}) {
+  final bool reducedMotion = MediaQuery.disableAnimationsOf(context);
+  return CustomTransitionPage<T>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: Duration(milliseconds: reducedMotion ? 150 : 280),
+    reverseTransitionDuration: Duration(milliseconds: reducedMotion ? 120 : 220),
+    transitionsBuilder: (
+      BuildContext context,
+      Animation<double> animation,
+      Animation<double> secondaryAnimation,
+      Widget child,
+    ) {
+      final Animation<double> curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      if (reducedMotion) {
+        return FadeTransition(opacity: curved, child: child);
+      }
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.04),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+}
 
 /// Builds the app's route tree, gated on [authCubit]'s session state.
 ///
@@ -78,46 +125,86 @@ GoRouter buildAppRouter(
       return null;
     },
     routes: <RouteBase>[
-      GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingPage()),
-      GoRoute(path: '/sign-in', builder: (_, __) => const SignInPage()),
-      GoRoute(path: '/sign-up', builder: (_, __) => const SignUpPage()),
       GoRoute(
-          path: '/forgot-password',
-          builder: (_, __) => const ForgotPasswordPage()),
+        path: '/onboarding',
+        pageBuilder: (context, state) =>
+            _fadeSlide(context: context, state: state, child: const OnboardingPage()),
+      ),
+      GoRoute(
+        path: '/sign-in',
+        pageBuilder: (context, state) =>
+            _fadeSlide(context: context, state: state, child: const SignInPage()),
+      ),
+      GoRoute(
+        path: '/sign-up',
+        pageBuilder: (context, state) =>
+            _fadeSlide(context: context, state: state, child: const SignUpPage()),
+      ),
+      GoRoute(
+        path: '/forgot-password',
+        pageBuilder: (context, state) =>
+            _fadeSlide(context: context, state: state, child: const ForgotPasswordPage()),
+      ),
       GoRoute(
         path: '/verify-otp',
-        builder: (BuildContext context, GoRouterState state) {
+        pageBuilder: (BuildContext context, GoRouterState state) {
           final Object? email = state.extra;
           // Reached only via push from forgot-password (carries the email).
           // Guard against a direct/cold navigation with no argument.
-          if (email is! String) return const ForgotPasswordPage();
-          return OtpVerificationPage(email: email);
+          final Widget page = email is String
+              ? OtpVerificationPage(email: email)
+              : const ForgotPasswordPage();
+          return _fadeSlide(context: context, state: state, child: page);
         },
       ),
       GoRoute(
         path: '/reset-password',
         // Reached only after the OTP is verified (recovery session active).
-        builder: (_, __) => const ResetPasswordPage(),
+        pageBuilder: (context, state) =>
+            _fadeSlide(context: context, state: state, child: const ResetPasswordPage()),
       ),
       GoRoute(
         path: '/ai-chat',
         parentNavigatorKey: rootNavigatorKey,
         // An optional String `extra` is auto-sent as the first message (used by
         // the Home quick actions: create invoice / record expense / check-up).
-        builder: (_, GoRouterState state) =>
-            AiChatPage(initialPrompt: state.extra is String ? state.extra as String : null),
+        pageBuilder: (context, GoRouterState state) => _fadeSlide(
+          context: context,
+          state: state,
+          child: AiChatPage(initialPrompt: state.extra is String ? state.extra as String : null),
+        ),
+      ),
+      GoRoute(
+        path: '/notifications',
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) =>
+            _fadeSlide(context: context, state: state, child: const NotificationsPage()),
+      ),
+      // Deep-link target for push-notification taps that carry an invoice_id.
+      // Allows PushService to navigate here directly from a cold-start or
+      // background-tap without going through the notifications inbox list.
+      GoRoute(
+        path: '/invoice/:id',
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, GoRouterState state) => _fadeSlide(
+          context: context,
+          state: state,
+          child: InvoiceDetailPage(invoiceId: state.pathParameters['id']!),
+        ),
       ),
       GoRoute(
         path: '/profile',
         parentNavigatorKey: rootNavigatorKey,
-        builder: (_, __) => const ProfilePage(),
+        pageBuilder: (context, state) =>
+            _fadeSlide(context: context, state: state, child: const ProfilePage()),
       ),
       GoRoute(
         // A go_router route (not an imperative push) so deleting the account
         // flips auth state and the redirect replaces the whole stack cleanly.
         path: '/account',
         parentNavigatorKey: rootNavigatorKey,
-        builder: (_, __) => const AccountPage(),
+        pageBuilder: (context, state) =>
+            _fadeSlide(context: context, state: state, child: const AccountPage()),
       ),
       StatefulShellRoute.indexedStack(
         builder: (BuildContext context, GoRouterState state,
@@ -127,25 +214,38 @@ GoRouter buildAppRouter(
         branches: <StatefulShellBranch>[
           StatefulShellBranch(
             routes: <RouteBase>[
-              GoRoute(path: '/home', builder: (_, __) => const HomePage())
+              GoRoute(
+                path: '/home',
+                pageBuilder: (context, state) =>
+                    _fadeSlide(context: context, state: state, child: const HomePage()),
+              ),
             ],
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                  path: '/invoices',
-                  builder: (_, __) => const InvoicesListPage()),
+                path: '/invoices',
+                pageBuilder: (context, state) =>
+                    _fadeSlide(context: context, state: state, child: const InvoicesListPage()),
+              ),
             ],
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                  path: '/reports', builder: (_, __) => const ReportsPage()),
+                path: '/reports',
+                pageBuilder: (context, state) =>
+                    _fadeSlide(context: context, state: state, child: const ReportsPage()),
+              ),
             ],
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
-              GoRoute(path: '/more', builder: (_, __) => const MorePage()),
+              GoRoute(
+                path: '/more',
+                pageBuilder: (context, state) =>
+                    _fadeSlide(context: context, state: state, child: const MorePage()),
+              ),
             ],
           ),
         ],

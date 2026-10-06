@@ -1,5 +1,6 @@
 {
   "@@locale": "ar",
+
   "dashboardGreeting": "صباح الخير 👋",
   "netProfit": "صافي الربح",
   "revenue": "الإيرادات",
@@ -14,7 +15,7 @@
   "navHome": "الرئيسية",
   "navInvoices": "الفواتير",
   "navAnalytics": "التحليلات",
-  "navProfile": "الملف الشخصي",
+  "navMore": "المزيد",
   "navAiAccountant": "المحاسب الذكي",
 
   "onboardingSkip": "تخطي",
@@ -45,5 +46,587 @@
   "authResetPasswordTitle": "إعادة تعيين كلمة المرور",
   "authResetPasswordBody": "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين.",
   "authSendResetLink": "إرسال رابط إعادة التعيين",
-  "authResetLinkSent": "تحقق من بريدك الإلكتروني للحصول على رابط إعادة التعيين."
+  "authResetLinkSent": "تحقق من بريدك الإلكتروني للحصول على رابط إعادة التعيين.",
+
+  "cancel": "إلغاء",
+  "delete": "حذف",
+  "save": "حفظ",
+  "confirm": "تأكيد",
+  "keep": "إبقاء",
+  "remove": "حذف",
+  "add": "إضافة",
+  "close": "إغلاق",
+  "edit": "تعديل",
+  "done": "تم",
+  "ok": "موافق",
+  "soon": "قريبًا",
+
+  "tooltipNotifications": "الإشعارات",
+  "tooltipToggleTheme": "تبديل المظهر",
+  "tooltipToggleLanguage": "تبديل اللغة",
+  "tooltipCustomers": "العملاء",
+  "tooltipShare": "مشاركة",
+  "tooltipCopyLink": "نسخ الرابط",
+  "tooltipRemovePayment": "حذف الدفعة",
+  "tooltipRemoveReceipt": "إزالة الإيصال",
+  "tooltipClear": "مسح",
+
+  "statusDraft": "مسودة",
+  "statusSent": "مُصدرة",
+  "statusPartlyPaid": "مدفوعة جزئيًا",
+  "statusPaid": "مدفوعة",
+  "statusOverdue": "متأخرة",
+  "statusCancelled": "ملغاة",
+  "statusVoided": "ملغاة",
+
+  "filterAll": "الكل",
+  "filterOverdue": "متأخرة",
+  "filterSent": "مُصدرة",
+  "filterPartlyPaid": "مدفوعة جزئيًا",
+  "filterPaid": "مدفوعة",
+  "filterDraft": "مسودة",
+  "filterVoided": "ملغاة",
+
+  "invoicesTitle": "الفواتير",
+  "searchInvoices": "ابحث عن فاتورة…",
+  "clearSearch": "مسح",
+  "totalOutstanding": "إجمالي المستحقات",
+  "noInvoicesYet": "لا توجد فواتير بعد",
+  "createFirstInvoice": "أنشئ فاتورتك الأولى",
+  "noResultsForQuery": "لا نتائج لـ \"{query}\"",
+  "noFilteredInvoices": "لا توجد فواتير ({filter})",
+  "invoiceCount": "{count, plural, one{فاتورة واحدة} two{فاتورتان} few{{count} فواتير} many{{count} فاتورة} other{{count} فاتورة}}",
+
+  "newInvoice": "فاتورة جديدة",
+  "customer": "العميل",
+  "selectCustomer": "اختر عميلًا",
+  "currency": "العملة",
+  "items": "البنود",
+  "addItem": "إضافة بند",
+  "noItemsYet": "لا بنود بعد — أضف بندًا واحدًا على الأقل.",
+  "discountAndVat": "الخصم والضريبة",
+  "discountPercent": "نسبة الخصم %",
+  "discountCurrency": "الخصم ({currency})",
+  "@discountCurrency": {
+    "placeholders": {
+      "currency": {"type": "String"}
+    }
+  },
+  "addVatToggleTitle": "إضافة ضريبة ({rate}%)",
+  "@addVatToggleTitle": {
+    "placeholders": {
+      "rate": {"type": "String"}
+    }
+  },
+  "vatBusinessRateNote": "نسبة نشاطك — غيّرها من ملف النشاط",
+  "noVatNote": "لا تُضاف ضريبة. لفرض ضريبة، حدّد نسبتك في ملف النشاط.",
+  "applyVat": "تطبيق الضريبة",
+  "vatRatePercent": "نسبة الضريبة %",
+  "vatRateHint": "15% المعتاد",
+  "dueDate": "تاريخ الاستحقاق",
+  "noDueDate": "بدون تاريخ استحقاق",
+  "notes": "ملاحظات",
+  "notesOptional": "ملاحظات (اختياري)",
+  "notesHint": "شروط الدفع، رسالة شكر…",
+  "subtotal": "المجموع",
+  "discount": "الخصم",
+  "vat": "الضريبة",
+  "total": "الإجمالي",
+  "createInvoice": "إنشاء الفاتورة",
+  "createInvoiceNote": "بعدها يمكنك مشاركتها برابط أو واتساب أو PDF.",
+  "itemDescription": "الوصف",
+  "itemDescriptionHint": "مثال: استشارات",
+  "required": "مطلوب",
+  "qty": "الكمية",
+  "enterQty": "أدخل الكمية",
+  "unitPrice": "سعر الوحدة",
+  "enterPrice": "أدخل السعر",
+  "lineTotal": "إجمالي البند: ",
+
+  "invoiceTitle": "الفاتورة",
+  "voidInvoice": "إلغاء الفاتورة",
+  "sendInvoice": "إصدار الفاتورة",
+  "voidInvoiceTitle": "إلغاء هذه الفاتورة؟",
+  "voidInvoiceBody": "سيُعلَّم على الفاتورة بأنها ملغاة. تبقى الدفعات كما هي. لا يمكن التراجع عن هذا الإجراء.",
+  "voidAction": "إلغاء الفاتورة",
+  "removePaymentTitle": "حذف هذه الدفعة؟",
+  "removePaymentBody": "ستعود الفاتورة إلى حالتها السابقة.",
+  "dates": "التواريخ",
+  "issued": "تاريخ الإصدار",
+  "due": "تاريخ الاستحقاق",
+  "payments": "المدفوعات",
+  "activity": "النشاط",
+  "paid": "المدفوع",
+  "stillOwed": "المتبقي",
+  "vatWithRate": "الضريبة ({rate}%)",
+  "linkCopied": "تم نسخ الرابط",
+  "couldNotCreateShareLink": "تعذّر إنشاء الرابط.",
+  "invoiceSentShareLink": "تم إصدار الفاتورة — شارك الرابط مع عميلك",
+  "invoiceVoided": "تم إلغاء الفاتورة",
+  "paymentRecorded": "تم تسجيل الدفعة",
+  "recordPayment": "تسجيل دفعة",
+  "invoiceRef": "الفاتورة {number}",
+  "amountReceived": "المبلغ المستلم",
+  "howPaid": "كيف تم الدفع؟",
+  "reference": "المرجع (اختياري)",
+  "referenceHint": "رقم العملية، ملاحظة…",
+  "savePayment": "حفظ الدفعة",
+  "invoiceLinkForCustomer": "رابط الفاتورة لعميلك",
+  "invoiceLinkNote": "سترى في النشاط متى يفتحها.",
+  "sendOnWhatsApp": "إرسال عبر واتساب",
+  "shareEllipsis": "مشاركة…",
+  "enterValidAmount": "أدخل مبلغًا صحيحًا",
+  "moreThanOwed": "أكبر من المتبقي {max}",
+
+  "customersTitle": "العملاء",
+  "selectCustomerTitle": "اختر عميلًا",
+  "noCustomersYet": "لا يوجد عملاء بعد",
+  "addFirstCustomer": "أضف أول عميل",
+  "overdueCount": "{count, plural, one{1 متأخرة} two{2 متأخرة} few{{count} متأخرة} many{{count} متأخرة} other{{count} متأخرة}}",
+  "owesYou": "مستحق",
+  "noCustomerActivity": "لا نشاط للعملاء بعد",
+  "noCustomer": "بدون عميل",
+  "newCustomerSuffix": "{name} (عميل جديد)",
+
+  "expensesTitle": "المصروفات",
+  "totalThisPeriod": "الإجمالي هذه الفترة",
+  "expenseCount": "{count, plural, one{مصروف واحد} two{مصروفان} few{{count} مصروفات} many{{count} مصروف} other{{count} مصروف}}",
+  "noExpensesYet": "لا توجد مصروفات بعد",
+  "trackExpensesBody": "سجّل مصروفات نشاطك لمعرفة الربح والخسارة بدقة.",
+  "recordFirstExpense": "سجّل أول مصروف",
+  "recordExpense": "تسجيل مصروف",
+  "whatWasItFor": "على ماذا أنفقت؟ *",
+  "amount": "المبلغ *",
+  "amountInBusinessCurrency": "بعملة نشاطك",
+  "category": "الفئة",
+  "selectCategory": "اختر الفئة",
+  "today": "اليوم",
+  "date": "التاريخ",
+  "saveExpense": "حفظ المصروف",
+  "scanOrAttachReceipt": "امسح أو أرفق إيصالًا",
+  "receiptAttached": "تم إرفاق الإيصال",
+  "readingReceipt": "جارٍ قراءة الإيصال…",
+  "receiptStoredPrivately": "يُحفظ بشكل خاص — يراه فريقك فقط.",
+  "takePhoto": "التقاط صورة",
+  "chooseFromPhotos": "اختيار من الصور",
+  "cameraPermissionError": "تعذّر فتح الكاميرا أو الصور. تحقق من صلاحيات رقيمو في الإعدادات.",
+  "receiptTooLarge": "يجب ألا يتجاوز الإيصال 8 ميجابايت.",
+
+  "analysisTitle": "التحليل",
+  "analysisSubtitle": "أعمالك بالأرقام",
+  "collectionRate": "معدل التحصيل",
+  "noCustomerActivityYet": "لا نشاط للعملاء بعد",
+
+  "notificationsTitle": "الإشعارات",
+  "markAllRead": "قراءة الكل",
+  "timeAgoNow": "الآن",
+  "timeAgoMinutes": "{minutes} د",
+  "timeAgoHours": "{hours} س",
+  "timeAgoDays": "{days} ي",
+
+  "moreTitle": "المزيد",
+  "moreSubtitle": "كل شيء آخر في نشاطك التجاري",
+  "sectionManage": "الإدارة",
+  "sectionBusiness": "الأعمال",
+  "sectionAccount": "الحساب",
+  "menuExpenses": "المصروفات",
+  "menuExpensesSubtitle": "تتبع ما تنفقه",
+  "menuCustomers": "العملاء",
+  "menuCustomersSubtitle": "الدليل والكشوفات",
+  "menuProducts": "المنتجات والخدمات",
+  "menuProductsSubtitle": "بنود جاهزة للفواتير",
+  "menuBusinessProfile": "الملف التجاري",
+  "menuBusinessProfileSubtitle": "التفاصيل والضريبة وبيانات الدفع",
+  "menuSubscription": "الاشتراك",
+  "menuSubscriptionSubtitle": "الخطة والفوترة والترقيات",
+  "menuTeam": "الفريق",
+  "menuTeamSubtitle": "دعوة وإدارة الأعضاء",
+  "menuProfileSettings": "الملف الشخصي والإعدادات",
+  "menuProfileSettingsSubtitle": "الحساب والمظهر واللغة",
+
+  "profileTitle": "الملف الشخصي",
+  "sectionAccountTitle": "الحساب",
+  "accountAndSecurity": "الحساب والأمان",
+  "accountAndSecuritySubtitle": "تفاصيل المالك والتواصل وحذف الحساب",
+  "sectionAppearance": "المظهر",
+  "sectionAppInfo": "معلومات التطبيق",
+  "version": "الإصدار",
+  "privacyPolicy": "سياسة الخصوصية",
+  "signOut": "تسجيل الخروج",
+  "signOutTitle": "تسجيل الخروج؟",
+  "signOutBody": "ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى حسابك.",
+  "themeLabel": "السمة",
+  "languageLabel": "اللغة",
+  "ownerBadge": "مالك",
+  "businessOwner": "صاحب النشاط التجاري",
+
+  "newExpense": "مصروف جديد",
+  "confirmAction": "تأكيد الإجراء",
+  "labelAmount": "المبلغ",
+  "aiReview": "راجِع",
+  "aiConfirmProceed": "اضغط تأكيد للمتابعة.",
+  "aiMissingDetails": "أخبر رقيمو AI بالتفاصيل الناقصة لتصحيح ذلك.",
+  "aiItem": "بند",
+  "aiDue": "الاستحقاق",
+  "aiBeforeVat": "قبل الضريبة",
+  "aiMissing": "غير محدد",
+  "aiMethod": "الطريقة",
+  "aiPriceQuestion": "السعر؟",
+
+  "notificationTypeInvoice": "الفواتير",
+  "notificationTypePayment": "المدفوعات",
+
+  "notificationsEmptyTitle": "لا توجد إشعارات بعد",
+  "notificationsEmptyBody": "شارك رابط فاتورة وسنخبرك هنا عندما يفتحها عميلك.",
+
+  "invoiceDraftBannerText": "هذه مسودة. لا تُحسب كمبلغ مستحق ولا رابط لها حتى تصدرها.",
+  "whatsAppInvoiceMessage": "مرحبًا {name}، هذه فاتورتك رقم {number} بقيمة {amount}:\n{url}",
+  "@whatsAppInvoiceMessage": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "number": {"type": "String"},
+      "amount": {"type": "String"},
+      "url": {"type": "String"}
+    }
+  },
+  "recordPaymentSubtitle": "الفاتورة {number}",
+  "@recordPaymentSubtitle": {
+    "placeholders": {
+      "number": {"type": "String"}
+    }
+  },
+
+  "greetingMorning": "صباح الخير",
+  "greetingAfternoon": "مساء الخير",
+  "greetingEvening": "مساء الخير",
+  "homeSubtitleBusiness": "إليك ملخص {name} اليوم",
+  "@homeSubtitleBusiness": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "homeSubtitleDefault": "إليك ملخص أعمالك اليوم",
+
+  "homeMoneyKept": "اللي احتفظت بيه",
+  "homeLossLabel": "خسارة",
+  "homeMoneyKeptCaption": "اللي وصلك ناقص اللي صرفته",
+  "homeNoChangeVsLastMonth": "زي الشهر اللي فات",
+  "homeChangeVsLastMonth": "{change} عن الشهر اللي فات",
+  "@homeChangeVsLastMonth": {
+    "placeholders": {
+      "change": {"type": "String"}
+    }
+  },
+
+  "homeToday": "أهم حاجة النهارده",
+  "homeTodayOverdueHeadline": "ليك {money} — تذكير بسيط ممكن يجيبهم.",
+  "@homeTodayOverdueHeadline": {
+    "placeholders": {
+      "money": {"type": "String"}
+    }
+  },
+  "homeTodayIncomingHeadline": "فيه {amount} جايالك خلال 90 يوم.",
+  "@homeTodayIncomingHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodayLossHeadline": "صرفت {amount} أكتر من اللي كسبته الشهر ده.",
+  "@homeTodayLossHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodayProfitHeadline": "احتفظت بـ {amount} الشهر ده. شغل حلو.",
+  "@homeTodayProfitHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodaySeeWhoOwes": "شوف مين عليه فلوس",
+  "homeTodayOpenInvoices": "افتح الفواتير",
+  "homeTodayCreateInvoice": "اعمل فاتورة",
+
+  "homeLetAiDoIt": "خلّي رقيمو يعملها",
+  "homeAiCreateInvoiceLabel": "اعمل فاتورة",
+  "homeAiRecordExpenseLabel": "سجّل مصروف",
+  "homeAiBusinessCheckupLabel": "فحص سريع",
+  "homeAiCreateInvoicePrompt": "اعمل فاتورة جديدة",
+  "homeAiRecordExpensePrompt": "سجّل مصروف جديد",
+  "homeAiCheckupPrompt": "اعمللي فحص سريع لشغلي — إيه اللي محتاج أركز عليه دلوقتي؟",
+
+  "homeGetPaidFaster": "💸 اقبض أسرع",
+  "homeSendReminder": "ابعت تذكير",
+  "homeShareInvoice": "ابعت فاتورة",
+  "homeRecordPaymentAction": "سجّل دفعة",
+
+  "homeRaqimoIntelligence": "ذكاء رقيمو",
+  "homeRaqimoIntelligenceSubtitle": "إجابات جاهزة ليك",
+
+  "homeMoneyBilled": "اللي فوترته",
+  "homeMoneyIn": "اللي وصلك",
+  "homeMoneySpent": "اللي صرفته",
+  "homePeopleOweYou": "اللي ليك عند الناس",
+  "homeAcrossInvoices": "{count, plural, one{على {count} فاتورة} two{على فاتورتين} few{على {count} فواتير} many{على {count} فاتورة} other{على {count} فاتورة}}",
+  "@homeAcrossInvoices": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+
+  "homePaidRateNone": "لا فواتير صادرة هذا الشهر بعد",
+  "homePaidRate": "وصلك {rate}% من اللي فوترته",
+  "@homePaidRate": {
+    "placeholders": {
+      "rate": {"type": "String"}
+    }
+  },
+
+  "homeBestCustomers": "🏆 أفضل عملائك",
+  "homeBestCustomersEmpty": "لسه مفيش نشاط عملاء في الفترة دي.",
+  "homeMoneyOnTheWay": "📅 امتى هتقبض",
+  "homeMoneyOnTheWayEmpty": "مفيش فلوس متأخرة — كله تمام.",
+  "homeCashForecast": "🚀 فلوس جاية ليك",
+  "homeMonthlyPosition": "📊 الشهر ماشي إزاي",
+  "homeSmartTips": "💡 نصائح ذكية",
+  "homeSmartTipsEmpty": "مفيش حاجة تقلق دلوقتي. إنت ماشي صح.",
+
+  "productsTitle": "المنتجات والخدمات",
+  "productsSubtitle": "بنود جاهزة للفواتير",
+  "productsTracked": "المنتجات المسجّلة",
+  "unitsSold": "الوحدات المباعة",
+  "totalRevenueStat": "إجمالي الإيراد",
+  "topByRevenue": "الأعلى إيرادًا",
+  "highestMargin": "أعلى هامش ربح",
+  "notSellingLately": "لم تُباع مؤخرًا",
+  "addCostPrompt": "أضف سعر التكلفة لمعرفة هامش الربح الحقيقي",
+  "addCostBody": "{count, plural, one{منتج واحد يحتاج سعر التكلفة} two{منتجان يحتاجان سعر التكلفة} few{{count} منتجات تحتاج سعر التكلفة} many{{count} منتج يحتاج سعر التكلفة} other{{count} منتج يحتاج سعر التكلفة}}",
+  "@addCostBody": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "productName": "اسم المنتج",
+  "productNameAr": "الاسم بالعربية (اختياري)",
+  "costPriceOptional": "سعر التكلفة (اختياري)",
+  "costPriceHint": "سعر الشراء — لا يظهر للعملاء",
+  "unitLabel": "الوحدة",
+  "addProduct": "إضافة منتج",
+  "editProduct": "تعديل المنتج",
+  "saveProduct": "حفظ",
+  "noProductsYet": "لا منتجات بعد",
+  "addFirstProduct": "أضف أول منتج أو خدمة",
+  "deleteProductTitle": "حذف هذا المنتج؟",
+  "deleteProductBody": "إذا استُخدم في فواتير سيُؤرشَف بدلًا من الحذف.",
+  "marginLabel": "هامش {pct}%",
+  "@marginLabel": {
+    "placeholders": {
+      "pct": {"type": "String"}
+    }
+  },
+  "soldCount": "{count, plural, one{بِيع مرة} two{بِيع مرتين} few{بِيع {count} مرات} many{بِيع {count} مرة} other{بِيع {count} مرة}}",
+  "@soldCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "neverSold": "لم يُبَع بعد",
+  "pickSavedProduct": "اختر منتجًا محفوظًا",
+  "searchProducts": "ابحث عن منتج…",
+  "productPrivateCost": "خاص — لا يظهر للعملاء",
+  "noActiveProducts": "لا منتجات تطابق بحثك.",
+
+  "pdfCouldNotBeCreated": "تعذّر إنشاء ملف PDF. يرجى المحاولة مرة أخرى.",
+
+  "reportsInBriefTitle": "ملخص هذه الفترة",
+  "reportsTopCustomers": "أبرز العملاء",
+  "reportsExpensesByCategory": "المصروفات حسب الفئة",
+  "reportsReceivablesAging": "تقادم المستحقات",
+  "reportsNoCustomerActivity": "لا نشاط للعملاء بعد",
+  "reportsNoActivity": "لا نشاط في هذه الفترة بعد",
+  "reportsLoadError": "تعذّر تحميل التقارير.",
+
+  "notifSettingsTitle": "إعدادات الإشعارات",
+  "notifSettingsMasterLabel": "إشعارات الدفع",
+  "notifSettingsMasterSubtitle": "تلقّ إشعارات على هذا الجهاز",
+  "notifSettingsTypesSectionTitle": "أنواع الإشعارات",
+  "notifSettingsPermissionBanner": "الإشعارات محجوبة. فعّلها في إعدادات الجهاز.",
+  "notifSettingsOpenSettings": "فتح الإعدادات",
+  "notifSettingsOsInstructions": "اذهب إلى الإعدادات ← الإشعارات ← رقيمو وفعّل الإشعارات.",
+
+  "saveChanges": "حفظ التغييرات",
+  "profileYou": "أنت",
+  "profileNotificationsSubtitle": "تنبيهات ورسائل حسب النوع",
+  "themeSystem": "تلقائي",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+
+  "accountOwner": "المالك",
+  "accountContact": "التواصل",
+  "accountOwnerName": "اسم المالك",
+  "accountOwnerNameAr": "اسم المالك (بالعربية)",
+  "accountPhone": "رقم الهاتف",
+  "accountSignInMethods": "طرق تسجيل الدخول",
+  "accountUpdated": "تم تحديث الحساب",
+
+  "dangerZone": "منطقة الخطر",
+  "deleteAccountTitle": "حذف حسابك",
+  "deleteAccountBody": "هذا يحذف حسابك بشكل نهائي وكل نشاط تجاري تملكه — الفواتير والعملاء والمصروفات والمدفوعات. لا يمكن التراجع عن ذلك.",
+  "deleteAccountAction": "حذف الحساب",
+  "accountDeleting": "جارٍ الحذف…",
+  "deleteAccountDialogTitle": "حذف الحساب؟",
+  "deleteAccountDialogBody": "هذا نهائي ولا يمكن التراجع عنه. اكتب \"delete\" للتأكيد.",
+
+  "googleLabel": "جوجل",
+  "googleConnected": "مرتبط",
+  "googleConnectedEmail": "مرتبط — {email}",
+  "@googleConnectedEmail": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "googleNotConnected": "غير مرتبط",
+  "googleLinked": "مرتبط",
+
+  "bpBusinessDetails": "تفاصيل النشاط التجاري",
+  "bpTaxRegistration": "الضريبة والتسجيل",
+  "bpPaymentDetails": "بيانات الدفع",
+  "bpBusinessNameAr": "اسم النشاط التجاري (بالعربية)",
+  "bpAddress": "العنوان",
+  "bpTaxNumber": "الرقم الضريبي",
+  "bpCommercialRegister": "السجل التجاري",
+  "bpDefaultCurrency": "العملة الافتراضية",
+  "bpDefaultVatRate": "نسبة الضريبة الافتراضية (%)",
+  "bpBankName": "اسم البنك",
+  "bpBankAccountNumber": "رقم الحساب البنكي",
+  "bpIban": "آيبان (IBAN)",
+  "bpInstapayHandle": "معرّف InstaPay",
+  "bpWalletNumber": "رقم المحفظة",
+  "bpLogoTitle": "شعار النشاط التجاري",
+  "bpLogoSubtitle": "PNG أو JPG أو WebP · حتى 5 ميجابايت. يظهر على فواتيرك.",
+  "bpChangeLogo": "تغيير الشعار",
+  "bpAddLogo": "إضافة شعار",
+  "bpGalleryError": "تعذّر فتح المعرض: {error}",
+  "@bpGalleryError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "bpLogoTooLarge": "يجب ألا يتجاوز الشعار 5 ميجابايت.",
+  "bpLogoFormat": "استخدم صورة PNG أو JPG أو WebP.",
+  "bpSaved": "تم حفظ الملف التجاري",
+  "vatRangeError": "من 0 إلى 100 فقط",
+
+  "subChoosePlan": "اختر خطتك",
+  "subCurrentPlan": "الخطة الحالية",
+  "subEnds": "تنتهي {date}",
+  "@subEnds": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "subRenews": "تتجدد {date}",
+  "@subRenews": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "subPopular": "الأشهر",
+  "subFree": "مجانية",
+  "subPerMonth": " / شهر",
+  "subCurrentPlanButton": "خطتك الحالية",
+  "subUpgradeTo": "الترقية إلى {name}",
+  "@subUpgradeTo": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "subCancelSubscription": "إلغاء الاشتراك",
+  "subCancelTitle": "إلغاء الاشتراك؟",
+  "subCancelBody": "تبقى خطتك نشطة حتى نهاية الفترة الحالية، ثم تعود إلى المجانية.",
+  "subKeepPlan": "إبقاء الخطة",
+  "subCancelPlan": "إلغاء الخطة",
+  "subUpgradeDialogTitle": "ترقية خطتك",
+  "subCheckoutUnavailableBody": "الدفع الإلكتروني غير متاح مؤقتًا.\n\nراسلنا على raqimosupport@gmail.com وسنرقّي حسابك خلال يوم عمل واحد.",
+  "subSendEmail": "إرسال بريد",
+  "subCouldNotOpenPayment": "تعذّر فتح صفحة الدفع",
+  "subFreeInvoiceLimit": "حتى 10 فواتير / شهر",
+  "subFreeExpenseTracking": "تتبع المصروفات",
+  "subFreeDashboard": "لوحة تحكم أساسية",
+  "subProUnlimitedInvoices": "فواتير غير محدودة",
+  "subProAi": "محاسب ذكي (وصول كامل)",
+  "subProReports": "تقارير وتحليلات متقدمة",
+  "subProPdfSharing": "مشاركة الفواتير بـ PDF وواتساب",
+  "subBusinessEverything": "كل مزايا Pro",
+  "subBusinessTeam": "أعضاء الفريق والأدوار",
+  "subBusinessPriority": "دعم بأولوية",
+  "subBusinessMulti": "متعدد الأنشطة التجارية",
+
+  "ppSubtitle": "كيف تجمع رقيمو بياناتك وتستخدمها وتحميها.",
+  "ppSection1Title": "١. المعلومات التي نجمعها",
+  "ppSection1Body": "تجمع رقيمو المعلومات التي تقدّمها مباشرةً:\n\n• بيانات الحساب — اسمك وبريدك الإلكتروني وكلمة المرور عند إنشاء الحساب.\n• بيانات النشاط التجاري — اسم نشاطك وشعاره ورقمك الضريبي وبيانات الدفع التي تُدخلها.\n• بيانات المعاملات — الفواتير والمصروفات والعملاء والمنتجات والمدفوعات التي تنشئها داخل التطبيق.\n• بيانات الجهاز — نوع جهازك وإصدار نظام التشغيل ورمز إشعار الدفع (FCM) لإيصال التنبيهات.",
+  "ppSection2Title": "٢. كيف نستخدم معلوماتك",
+  "ppSection2Body": "نستخدم معلوماتك فقط لتقديم رقيمو وتحسينها:\n\n• تقديم الميزات التي تطلبها (الفواتير والمصروفات والتقارير ورؤى الذكاء الاصطناعي).\n• إرسال إشعارات الدفع حول مشاهدات الفواتير والمدفوعات وتنبيهات التأخر — فقط عند تفعيلها.\n• تشخيص الأخطاء وتحسين موثوقية التطبيق.\n• معالجة اشتراكك عبر شريك الدفع.",
+  "ppSection3Title": "٣. تخزين البيانات والأمان",
+  "ppSection3Body": "تُخزَّن بياناتك على Supabase (supabase.com)، وهي بنية تحتية معتمدة بمعيار SOC 2 Type II وتعمل من الاتحاد الأوروبي. جميع البيانات مشفّرة أثناء النقل (TLS 1.3) وعند التخزين (AES-256). لا نبيع معلوماتك الشخصية أو نستأجرها أو نتاجر بها.",
+  "ppSection4Title": "٤. خدمات الطرف الثالث",
+  "ppSection4Body": "تتكامل رقيمو مع الأطراف الثالثة التالية:\n\n• Supabase — قاعدة البيانات والمصادقة.\n• Firebase Cloud Messaging — إشعارات الدفع.\n• Paymob — فوترة الاشتراكات (لا تصل بيانات البطاقة إلى خوادمنا).\n• تسجيل الدخول بجوجل / Apple — تسجيل دخول اختياري عبر OAuth.\n\nلكل طرف ثالث سياسة خصوصية خاصة به تحكم البيانات التي يعالجها.",
+  "ppSection5Title": "٥. الاحتفاظ بالبيانات",
+  "ppSection5Body": "نحتفظ ببياناتك طالما حسابك نشط. عند حذف حسابك، تُمحى جميع البيانات الشخصية وسجلات الأعمال نهائيًا خلال 30 يومًا. قد نحتفظ بإحصائيات مجمّعة ومجهولة الهوية لأغراض تحليل المنتج.",
+  "ppSection6Title": "٦. حقوقك",
+  "ppSection6Body": "يحق لك في أي وقت:\n\n• الوصول — طلب نسخة من بياناتك.\n• التصحيح — تحديث المعلومات غير الدقيقة داخل التطبيق.\n• الحذف — إزالة حسابك وجميع بياناته من شاشة الحساب والأمان.\n• قابلية النقل — طلب تصدير بياناتك.\n\nلممارسة هذه الحقوق، راسلنا على raqimosupport@gmail.com.",
+  "ppSection7Title": "٧. خصوصية الأطفال",
+  "ppSection7Body": "صُمِّمت رقيمو للاستخدام التجاري من قِبَل البالغين. لا نجمع عن قصد معلومات شخصية من أي شخص دون سن 18 عامًا.",
+  "ppSection8Title": "٨. التغييرات على هذه السياسة",
+  "ppSection8Body": "قد نحدّث سياسة الخصوصية هذه من وقت لآخر. عند ذلك، سنحدّث تاريخ «آخر تحديث» أدناه، وللتغييرات الجوهرية سنخطرك عبر البريد الإلكتروني أو إشعار داخل التطبيق.",
+  "ppSection9Title": "٩. تواصل معنا",
+  "ppSection9Body": "لأسئلتك وطلباتك وشكاواك حول سياسة الخصوصية:\n\nالبريد الإلكتروني: raqimosupport@gmail.com\nالموقع: raqimo.com",
+  "ppLastUpdated": "آخر تحديث: 1 أكتوبر 2025",
+
+  "homeSendReminderPrompt": "ساعدني في كتابة تذكير بالدفع لأكثر عميل متأخر عندي وابعته له.",
+  "homeShareInvoicePrompt": "ساعدني في مشاركة آخر فاتورة غير مدفوعة مع عميلي.",
+  "homeRecordPaymentPrompt": "ساعدني في تسجيل دفعة على أكبر فاتورة مستحقة عندي.",
+
+  "aiChatTitle": "رقيمو AI",
+  "aiChatWelcomeTitle": "أهلاً 👋",
+  "aiChatWelcomeBody": "أنا رقيمو AI، محاسبك المتخصص. جرّب: \"اعمل فاتورة لأحمد للتجارة\" أو اسأل عن أرباح الشهر ده.",
+  "aiChatQuickStart": "ابدأ بـ:",
+  "aiChatHintText": "اسأل محاسبك الذكي…",
+  "aiChatListening": "جارٍ الاستماع…",
+  "aiChatVoiceInput": "إدخال صوتي",
+  "aiChatVoiceUnavailable": "الإدخال الصوتي غير متاح",
+  "aiChatMute": "كتم الصوت",
+  "aiChatUnmute": "تشغيل الصوت",
+  "aiChatSuggestion1": "حلّل أرباح الشهر ده",
+  "aiChatSuggestion2": "أنهي الفواتير متأخرة؟",
+  "aiChatSuggestion3": "اكتب تذكير واتساب لأقدم فاتورة مش متدفعة",
+  "aiChatSuggestion4": "إيه اللي المفروض أركز عليه عشان أحسّن التدفق النقدي؟",
+  "aiActionDone": "تم — تم الحفظ في دفاترك.",
+  "aiActionCancelled": "تم الإلغاء.",
+  "aiCouldNotReachAi": "تعذّر الوصول إلى المحاسب الذكي.",
+  "aiCouldNotComplete": "تعذّر إتمام الإجراء.",
+  "aiCouldNotCancel": "تعذّر إلغاء الإجراء.",
+
+  "expenseCatOfficeSupplies": "مكتب ومستلزمات",
+  "expenseCatSalariesPayroll": "رواتب وأجور",
+  "expenseCatMarketingAds": "تسويق وإعلانات",
+  "expenseCatSoftwareSubscriptions": "برامج واشتراكات",
+  "expenseCatTravelTransportation": "سفر ومواصلات",
+  "expenseCatUtilitiesBills": "مرافق وفواتير",
+  "expenseCatEquipment": "معدات",
+  "expenseCatRent": "إيجار",
+  "expenseCatLegalProfessional": "قانوني ومهني",
+  "expenseCatOther": "أخرى",
+  "deleteExpenseTitle": "حذف المصروف؟",
+  "deleteExpenseBody": "هل تريد حذف \"{description}\" نهائياً؟",
+  "@deleteExpenseBody": {
+    "placeholders": {
+      "description": {"type": "String"}
+    }
+  },
+  "receiptTooltip": "إيصال",
+  "reportsThisMonth": "هذا الشهر",
+  "reportsLastMonth": "الشهر الماضي",
+  "reportsLast3Months": "آخر 3 أشهر",
+  "reportsThisYear": "هذا العام"
 }

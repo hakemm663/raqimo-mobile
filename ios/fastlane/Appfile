@@ -1,0 +1,7 @@
+# ios/fastlane/Appfile
+# Application-level Fastlane configuration for iOS.
+# See docs/RELEASE.md §G2 for full setup instructions.
+
+app_identifier("com.raqimo.app")
+# apple_id("you@example.com")   # Set after Apple Developer account is available.
+# team_id("XXXXXXXXXX")          # 10-char Apple Team ID.

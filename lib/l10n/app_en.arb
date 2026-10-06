@@ -1,5 +1,6 @@
 {
   "@@locale": "en",
+
   "dashboardGreeting": "Good morning 👋",
   "netProfit": "Net Profit",
   "revenue": "Revenue",
@@ -14,7 +15,7 @@
   "navHome": "Home",
   "navInvoices": "Invoices",
   "navAnalytics": "Analytics",
-  "navProfile": "Profile",
+  "navMore": "More",
   "navAiAccountant": "AI Accountant",
 
   "onboardingSkip": "Skip",
@@ -45,5 +46,647 @@
   "authResetPasswordTitle": "Reset password",
   "authResetPasswordBody": "Enter your email and we'll send you a reset link.",
   "authSendResetLink": "Send reset link",
-  "authResetLinkSent": "Check your email for a reset link."
+  "authResetLinkSent": "Check your email for a reset link.",
+
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "save": "Save",
+  "confirm": "Confirm",
+  "keep": "Keep",
+  "remove": "Remove",
+  "add": "Add",
+  "close": "Close",
+  "edit": "Edit",
+  "done": "Done",
+  "ok": "OK",
+  "soon": "Soon",
+
+  "tooltipNotifications": "Notifications",
+  "tooltipToggleTheme": "Toggle theme",
+  "tooltipToggleLanguage": "Toggle language",
+  "tooltipCustomers": "Customers",
+  "tooltipShare": "Share",
+  "tooltipCopyLink": "Copy link",
+  "tooltipRemovePayment": "Remove payment",
+  "tooltipRemoveReceipt": "Remove receipt",
+  "tooltipClear": "Clear",
+
+  "statusDraft": "Draft",
+  "statusSent": "Sent",
+  "statusPartlyPaid": "Partly paid",
+  "statusPaid": "Paid",
+  "statusOverdue": "Overdue",
+  "statusCancelled": "Cancelled",
+  "statusVoided": "Void",
+
+  "filterAll": "All",
+  "filterOverdue": "Overdue",
+  "filterSent": "Sent",
+  "filterPartlyPaid": "Partly paid",
+  "filterPaid": "Paid",
+  "filterDraft": "Draft",
+  "filterVoided": "Void",
+
+  "invoicesTitle": "Invoices",
+  "searchInvoices": "Search invoices…",
+  "clearSearch": "Clear",
+  "totalOutstanding": "Total outstanding",
+  "noInvoicesYet": "No invoices yet",
+  "createFirstInvoice": "Create your first invoice",
+  "noResultsForQuery": "No results for \"{query}\"",
+  "@noResultsForQuery": {
+    "placeholders": {
+      "query": {"type": "String"}
+    }
+  },
+  "noFilteredInvoices": "No {filter} invoices",
+  "@noFilteredInvoices": {
+    "placeholders": {
+      "filter": {"type": "String"}
+    }
+  },
+  "invoiceCount": "{count, plural, one{1 invoice} other{{count} invoices}}",
+  "@invoiceCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+
+  "newInvoice": "New invoice",
+  "customer": "Customer",
+  "selectCustomer": "Select a customer",
+  "currency": "Currency",
+  "items": "Items",
+  "addItem": "Add item",
+  "noItemsYet": "No items yet — add at least one to continue.",
+  "discountAndVat": "Discount & VAT",
+  "discountPercent": "Discount %",
+  "discountCurrency": "Discount ({currency})",
+  "@discountCurrency": {
+    "placeholders": {
+      "currency": {"type": "String"}
+    }
+  },
+  "addVatToggleTitle": "Add VAT ({rate}%)",
+  "@addVatToggleTitle": {
+    "placeholders": {
+      "rate": {"type": "String"}
+    }
+  },
+  "vatBusinessRateNote": "Your business rate — change it in Business profile",
+  "noVatNote": "No VAT is added. To charge VAT, set your rate in Business profile.",
+  "applyVat": "Apply VAT",
+  "vatRatePercent": "VAT rate %",
+  "vatRateHint": "15 % standard",
+  "dueDate": "Due date",
+  "noDueDate": "No due date",
+  "notes": "Notes",
+  "notesOptional": "Notes (optional)",
+  "notesHint": "Payment terms, thank-you note…",
+  "subtotal": "Subtotal",
+  "discount": "Discount",
+  "vat": "VAT",
+  "total": "Total",
+  "createInvoice": "Create invoice",
+  "createInvoiceNote": "Next you can share it by link, WhatsApp or PDF.",
+  "itemDescription": "Description",
+  "itemDescriptionHint": "e.g. Consulting",
+  "required": "Required",
+  "qty": "Qty",
+  "enterQty": "Enter qty",
+  "unitPrice": "Unit price",
+  "enterPrice": "Enter price",
+  "lineTotal": "Line total: ",
+
+  "invoiceTitle": "Invoice",
+  "voidInvoice": "Void invoice",
+  "sendInvoice": "Send invoice",
+  "voidInvoiceTitle": "Void this invoice?",
+  "voidInvoiceBody": "This marks the invoice as void. Any payments remain. This action cannot be undone.",
+  "voidAction": "Void",
+  "removePaymentTitle": "Remove this payment?",
+  "removePaymentBody": "The invoice will go back to its previous state.",
+  "dates": "Dates",
+  "issued": "Issued",
+  "due": "Due",
+  "payments": "Payments",
+  "activity": "Activity",
+  "paid": "Paid",
+  "stillOwed": "Still owed",
+  "vatWithRate": "VAT ({rate}%)",
+  "@vatWithRate": {
+    "placeholders": {
+      "rate": {"type": "String"}
+    }
+  },
+  "linkCopied": "Link copied",
+  "couldNotCreateShareLink": "Could not create a share link.",
+  "invoiceSentShareLink": "Invoice sent — share the link with your customer",
+  "invoiceVoided": "Invoice voided",
+  "paymentRecorded": "Payment recorded",
+  "recordPayment": "Record payment",
+  "invoiceRef": "Invoice {number}",
+  "@invoiceRef": {
+    "placeholders": {
+      "number": {"type": "String"}
+    }
+  },
+  "amountReceived": "Amount received",
+  "howPaid": "How were you paid?",
+  "reference": "Reference (optional)",
+  "referenceHint": "Transaction ID, note…",
+  "savePayment": "Save payment",
+  "invoiceLinkForCustomer": "Invoice link for your customer",
+  "invoiceLinkNote": "You'll see in Activity when they open it.",
+  "sendOnWhatsApp": "Send on WhatsApp",
+  "shareEllipsis": "Share…",
+  "enterValidAmount": "Enter a valid amount",
+  "moreThanOwed": "More than the {max} still owed",
+  "@moreThanOwed": {
+    "placeholders": {
+      "max": {"type": "String"}
+    }
+  },
+
+  "customersTitle": "Customers",
+  "selectCustomerTitle": "Select customer",
+  "noCustomersYet": "No customers yet",
+  "addFirstCustomer": "Add your first customer",
+  "overdueCount": "{count, plural, one{1 overdue} other{{count} overdue}}",
+  "@overdueCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "owesYou": "Owes you",
+  "noCustomerActivity": "No customer activity yet",
+  "noCustomer": "No customer",
+  "newCustomerSuffix": "{name} (new customer)",
+  "@newCustomerSuffix": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+
+  "expensesTitle": "Expenses",
+  "totalThisPeriod": "Total this period",
+  "expenseCount": "{count, plural, one{1 expense} other{{count} expenses}}",
+  "@expenseCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "noExpensesYet": "No expenses yet",
+  "trackExpensesBody": "Track your business expenses to see accurate profit & loss.",
+  "recordFirstExpense": "Record first expense",
+  "recordExpense": "Record expense",
+  "whatWasItFor": "What was it for? *",
+  "amount": "Amount *",
+  "amountInBusinessCurrency": "In your business currency",
+  "category": "Category",
+  "selectCategory": "Select category",
+  "today": "Today",
+  "date": "Date",
+  "saveExpense": "Save expense",
+  "scanOrAttachReceipt": "Scan or attach a receipt",
+  "receiptAttached": "Receipt attached",
+  "readingReceipt": "Reading the receipt…",
+  "receiptStoredPrivately": "Stored privately — only your team can see it.",
+  "takePhoto": "Take a photo",
+  "chooseFromPhotos": "Choose from photos",
+  "cameraPermissionError": "Couldn't open the camera or photos. Check Raqimo's permission in Settings.",
+  "receiptTooLarge": "Receipts must be 8 MB or smaller.",
+
+  "analysisTitle": "Analysis",
+  "analysisSubtitle": "Your business, by the numbers",
+  "collectionRate": "Collection rate",
+  "noCustomerActivityYet": "No customer activity yet",
+
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all read",
+  "timeAgoNow": "now",
+  "timeAgoMinutes": "{minutes}m",
+  "@timeAgoMinutes": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "timeAgoHours": "{hours}h",
+  "@timeAgoHours": {
+    "placeholders": {
+      "hours": {"type": "int"}
+    }
+  },
+  "timeAgoDays": "{days}d",
+  "@timeAgoDays": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+
+  "moreTitle": "More",
+  "moreSubtitle": "Everything else in your business",
+  "sectionManage": "MANAGE",
+  "sectionBusiness": "BUSINESS",
+  "sectionAccount": "ACCOUNT",
+  "menuExpenses": "Expenses",
+  "menuExpensesSubtitle": "Track what you spend",
+  "menuCustomers": "Customers",
+  "menuCustomersSubtitle": "Directory & statements",
+  "menuProducts": "Products & services",
+  "menuProductsSubtitle": "Reusable invoice line items",
+  "menuBusinessProfile": "Business profile",
+  "menuBusinessProfileSubtitle": "Details, tax & payment info",
+  "menuSubscription": "Subscription",
+  "menuSubscriptionSubtitle": "Plan, billing & upgrades",
+  "menuTeam": "Team",
+  "menuTeamSubtitle": "Invite & manage members",
+  "menuProfileSettings": "Profile & settings",
+  "menuProfileSettingsSubtitle": "Account, theme & language",
+
+  "profileTitle": "Profile",
+  "sectionAccountTitle": "Account",
+  "accountAndSecurity": "Account & security",
+  "accountAndSecuritySubtitle": "Owner details, contact & delete account",
+  "sectionAppearance": "Appearance",
+  "sectionAppInfo": "App info",
+  "version": "Version",
+  "privacyPolicy": "Privacy Policy",
+  "signOut": "Sign out",
+  "signOutTitle": "Sign out?",
+  "signOutBody": "You will need to sign in again to access your account.",
+  "themeLabel": "Theme",
+  "languageLabel": "Language",
+  "ownerBadge": "Owner",
+  "businessOwner": "Business owner",
+
+  "newExpense": "New expense",
+  "confirmAction": "Confirm action",
+  "labelAmount": "Amount",
+  "aiReview": "Review",
+  "aiConfirmProceed": "Tap Confirm to proceed.",
+  "aiMissingDetails": "Tell Raqimo AI the missing details to fix this.",
+  "aiItem": "Item",
+  "aiDue": "Due",
+  "aiBeforeVat": "Before VAT",
+  "aiMissing": "missing",
+  "aiMethod": "Method",
+  "aiPriceQuestion": "price?",
+
+  "notificationTypeInvoice": "Invoices",
+  "notificationTypePayment": "Payments",
+
+  "notificationsEmptyTitle": "No notifications yet",
+  "notificationsEmptyBody": "Share an invoice link and we'll tell you here when your customer opens it.",
+
+  "invoiceDraftBannerText": "This is a draft. It isn't counted as money owed and has no link until you send it.",
+  "whatsAppInvoiceMessage": "Hi {name}, here is your invoice {number} for {amount}:\n{url}",
+  "@whatsAppInvoiceMessage": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "number": {"type": "String"},
+      "amount": {"type": "String"},
+      "url": {"type": "String"}
+    }
+  },
+  "recordPaymentSubtitle": "Invoice {number}",
+  "@recordPaymentSubtitle": {
+    "placeholders": {
+      "number": {"type": "String"}
+    }
+  },
+
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "homeSubtitleBusiness": "Here's your {name} summary today",
+  "@homeSubtitleBusiness": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "homeSubtitleDefault": "Here's your business summary today",
+
+  "homeMoneyKept": "Money you kept",
+  "homeLossLabel": "LOSS",
+  "homeMoneyKeptCaption": "What came in, minus what you spent",
+  "homeNoChangeVsLastMonth": "No change vs last month",
+  "homeChangeVsLastMonth": "{change} vs last month",
+  "@homeChangeVsLastMonth": {
+    "placeholders": {
+      "change": {"type": "String"}
+    }
+  },
+
+  "homeToday": "Today",
+  "homeTodayOverdueHeadline": "You're owed {money} — a quick nudge could bring it in.",
+  "@homeTodayOverdueHeadline": {
+    "placeholders": {
+      "money": {"type": "String"}
+    }
+  },
+  "homeTodayIncomingHeadline": "{amount} is on its way over the next 90 days.",
+  "@homeTodayIncomingHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodayLossHeadline": "You spent {amount} more than you made this month.",
+  "@homeTodayLossHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodayProfitHeadline": "You kept {amount} this month. Nice work.",
+  "@homeTodayProfitHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeTodaySeeWhoOwes": "See who owes you",
+  "homeTodayOpenInvoices": "Open invoices",
+  "homeTodayCreateInvoice": "Create an invoice",
+
+  "homeLetAiDoIt": "Let Raqimo AI do it",
+  "homeAiCreateInvoiceLabel": "Create invoice",
+  "homeAiRecordExpenseLabel": "Record expense",
+  "homeAiBusinessCheckupLabel": "Business check-up",
+  "homeAiCreateInvoicePrompt": "Create a new invoice",
+  "homeAiRecordExpensePrompt": "Record a new expense",
+  "homeAiCheckupPrompt": "Give me a quick check-up of my business — what needs my attention right now?",
+
+  "homeGetPaidFaster": "💸 Get paid faster",
+  "homeSendReminder": "Send a reminder",
+  "homeShareInvoice": "Share an invoice",
+  "homeRecordPaymentAction": "Record a payment",
+
+  "homeRaqimoIntelligence": "Raqimo Intelligence",
+  "homeRaqimoIntelligenceSubtitle": "Answers, worked out for you",
+
+  "homeMoneyBilled": "Money you billed",
+  "homeMoneyIn": "Money you got in",
+  "homeMoneySpent": "Money you spent",
+  "homePeopleOweYou": "People who owe you",
+  "homeAcrossInvoices": "{count, plural, one{across 1 invoice} other{across {count} invoices}}",
+  "@homeAcrossInvoices": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+
+  "homePaidRateNone": "No invoices issued yet this period",
+  "homePaidRate": "You've been paid {rate}% of what you billed",
+  "@homePaidRate": {
+    "placeholders": {
+      "rate": {"type": "String"}
+    }
+  },
+
+  "homeBestCustomers": "🏆 Your best customers",
+  "homeBestCustomersEmpty": "No customer activity in this period yet.",
+  "homeMoneyOnTheWay": "📅 When you'll get paid",
+  "homeMoneyOnTheWayEmpty": "Nothing outstanding — you're all caught up.",
+  "homeCashForecast": "🚀 Money on its way",
+  "homeMonthlyPosition": "📊 How this month's going",
+  "homeSmartTips": "💡 Smart tips",
+  "homeSmartTipsEmpty": "Nothing to flag right now — you're on track.",
+
+  "productsTitle": "Products & Services",
+  "productsSubtitle": "Reusable invoice line items",
+  "productsTracked": "Products tracked",
+  "unitsSold": "Units sold",
+  "totalRevenueStat": "Total revenue",
+  "topByRevenue": "Top by revenue",
+  "highestMargin": "Highest margin",
+  "notSellingLately": "Not selling lately",
+  "addCostPrompt": "Add a cost price to see real profit margin",
+  "addCostBody": "{count, plural, one{1 product has} other{{count} products have}} sales but no cost set.",
+  "@addCostBody": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "productName": "Product name",
+  "productNameAr": "Name in Arabic (optional)",
+  "costPriceOptional": "Cost price (optional)",
+  "costPriceHint": "Your buying price — not shown to customers",
+  "unitLabel": "Unit",
+  "addProduct": "Add product",
+  "editProduct": "Edit product",
+  "saveProduct": "Save",
+  "noProductsYet": "No products yet",
+  "addFirstProduct": "Add your first product or service",
+  "deleteProductTitle": "Delete this product?",
+  "deleteProductBody": "If it's been used in invoices it will be archived, not deleted.",
+  "marginLabel": "{pct}% margin",
+  "@marginLabel": {
+    "placeholders": {
+      "pct": {"type": "String"}
+    }
+  },
+  "soldCount": "{count, plural, one{sold once} other{sold {count}×}}",
+  "@soldCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "neverSold": "never sold",
+  "pickSavedProduct": "Pick a saved product",
+  "searchProducts": "Search products…",
+  "productPrivateCost": "Private — not shown to customers",
+  "noActiveProducts": "No products match your search.",
+
+  "pdfCouldNotBeCreated": "The PDF couldn't be created. Please try again.",
+
+  "reportsInBriefTitle": "This Period in Brief",
+  "reportsTopCustomers": "Top Customers",
+  "reportsExpensesByCategory": "Expenses by Category",
+  "reportsReceivablesAging": "Receivables Aging",
+  "reportsNoCustomerActivity": "No customer activity yet",
+  "reportsNoActivity": "No activity in this period yet",
+  "reportsLoadError": "Could not load reports.",
+
+  "notifSettingsTitle": "Notification Settings",
+  "notifSettingsMasterLabel": "Push notifications",
+  "notifSettingsMasterSubtitle": "Receive notifications on this device",
+  "notifSettingsTypesSectionTitle": "NOTIFICATION TYPES",
+  "notifSettingsPermissionBanner": "Notifications are blocked. Enable them in your device settings.",
+  "notifSettingsOpenSettings": "Open Settings",
+  "notifSettingsOsInstructions": "Go to Settings → Notifications → Raqimo and enable notifications.",
+
+  "saveChanges": "Save changes",
+  "profileYou": "You",
+  "profileNotificationsSubtitle": "Push alerts & per-type settings",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+
+  "accountOwner": "Owner",
+  "accountContact": "Contact",
+  "accountOwnerName": "Owner name",
+  "accountOwnerNameAr": "Owner name (Arabic)",
+  "accountPhone": "Phone",
+  "accountSignInMethods": "Sign-in methods",
+  "accountUpdated": "Account updated",
+
+  "dangerZone": "DANGER ZONE",
+  "deleteAccountTitle": "Delete your account",
+  "deleteAccountBody": "This permanently deletes your account and every business you own — invoices, customers, expenses and payments. This cannot be undone.",
+  "deleteAccountAction": "Delete account",
+  "accountDeleting": "Deleting…",
+  "deleteAccountDialogTitle": "Delete account?",
+  "deleteAccountDialogBody": "This is permanent and cannot be undone. Type \"delete\" to confirm.",
+
+  "googleLabel": "Google",
+  "googleConnected": "Connected",
+  "googleConnectedEmail": "Connected — {email}",
+  "@googleConnectedEmail": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "googleNotConnected": "Not connected",
+  "googleLinked": "Linked",
+
+  "bpBusinessDetails": "Business details",
+  "bpTaxRegistration": "Tax & registration",
+  "bpPaymentDetails": "Payment details",
+  "bpBusinessNameAr": "Business name (Arabic)",
+  "bpAddress": "Address",
+  "bpTaxNumber": "Tax number",
+  "bpCommercialRegister": "Commercial register",
+  "bpDefaultCurrency": "Default currency",
+  "bpDefaultVatRate": "Default VAT rate (%)",
+  "bpBankName": "Bank name",
+  "bpBankAccountNumber": "Bank account number",
+  "bpIban": "IBAN",
+  "bpInstapayHandle": "InstaPay handle",
+  "bpWalletNumber": "Wallet number",
+  "bpLogoTitle": "Business logo",
+  "bpLogoSubtitle": "PNG, JPG or WebP · up to 5 MB. Appears on your invoices.",
+  "bpChangeLogo": "Change logo",
+  "bpAddLogo": "Add logo",
+  "bpGalleryError": "Couldn't open the gallery: {error}",
+  "@bpGalleryError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "bpLogoTooLarge": "Logo must be 5 MB or smaller.",
+  "bpLogoFormat": "Use a PNG, JPG or WebP image.",
+  "bpSaved": "Business profile saved",
+  "vatRangeError": "0–100 only",
+
+  "subChoosePlan": "Choose your plan",
+  "subCurrentPlan": "Current plan",
+  "subEnds": "Ends {date}",
+  "@subEnds": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "subRenews": "Renews {date}",
+  "@subRenews": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "subPopular": "Popular",
+  "subFree": "Free",
+  "subPerMonth": " / month",
+  "subCurrentPlanButton": "Current plan",
+  "subUpgradeTo": "Upgrade to {name}",
+  "@subUpgradeTo": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "subCancelSubscription": "Cancel subscription",
+  "subCancelTitle": "Cancel subscription?",
+  "subCancelBody": "Your plan stays active until the end of the current period, then reverts to Free.",
+  "subKeepPlan": "Keep plan",
+  "subCancelPlan": "Cancel plan",
+  "subUpgradeDialogTitle": "Upgrade your plan",
+  "subCheckoutUnavailableBody": "Online checkout is temporarily unavailable.\n\nEmail us at raqimosupport@gmail.com and we'll upgrade your account within one business day.",
+  "subSendEmail": "Send email",
+  "subCouldNotOpenPayment": "Could not open the payment page",
+  "subFreeInvoiceLimit": "Up to 10 invoices / month",
+  "subFreeExpenseTracking": "Expense tracking",
+  "subFreeDashboard": "Basic dashboard",
+  "subProUnlimitedInvoices": "Unlimited invoices",
+  "subProAi": "AI Accountant (full access)",
+  "subProReports": "Advanced reports & analysis",
+  "subProPdfSharing": "PDF & WhatsApp invoice sharing",
+  "subBusinessEverything": "Everything in Pro",
+  "subBusinessTeam": "Team members & roles",
+  "subBusinessPriority": "Priority support",
+  "subBusinessMulti": "Multi-business",
+
+  "ppSubtitle": "How Raqimo collects, uses, and protects your data.",
+  "ppSection1Title": "1. Information We Collect",
+  "ppSection1Body": "Raqimo collects information you provide directly:\n\n• Account data — your name, email address, and password when you create an account.\n• Business data — your business name, logo, tax number, and payment details you enter.\n• Transaction data — invoices, expenses, customers, products, and payments you create inside the app.\n• Device data — your device type, operating system version, and a push-notification token (FCM) so we can deliver alerts.",
+  "ppSection2Title": "2. How We Use Your Information",
+  "ppSection2Body": "We use your information solely to provide and improve Raqimo:\n\n• Delivering the features you request (invoicing, expenses, reports, AI insights).\n• Sending push notifications about invoice views, payments, and overdue alerts — only when you have enabled them.\n• Diagnosing errors and improving app reliability.\n• Processing your subscription through our payment partner.",
+  "ppSection3Title": "3. Data Storage and Security",
+  "ppSection3Body": "Your data is stored on Supabase (supabase.com), a SOC 2 Type II certified infrastructure provider hosted in the EU. All data is encrypted in transit (TLS 1.3) and at rest (AES-256). We never sell, rent, or trade your personal information.",
+  "ppSection4Title": "4. Third-Party Services",
+  "ppSection4Body": "Raqimo integrates with the following third parties:\n\n• Supabase — database and authentication.\n• Firebase Cloud Messaging — push notifications.\n• Paymob — subscription billing (card data never touches our servers).\n• Google Sign-In / Apple Sign-In — optional OAuth login.\n\nEach third party has its own privacy policy which governs the data they process.",
+  "ppSection5Title": "5. Data Retention",
+  "ppSection5Body": "We retain your data for as long as your account is active. If you delete your account, all personal data and business records are permanently erased within 30 days. Anonymised aggregate statistics may be retained for product analytics.",
+  "ppSection6Title": "6. Your Rights",
+  "ppSection6Body": "You may at any time:\n\n• Access — request a copy of your data.\n• Correct — update inaccurate information in the app.\n• Delete — remove your account and all associated data from the Account & security screen.\n• Portability — request an export of your data.\n\nTo exercise these rights, email raqimosupport@gmail.com.",
+  "ppSection7Title": "7. Children's Privacy",
+  "ppSection7Body": "Raqimo is designed for business use by adults. We do not knowingly collect personal information from anyone under the age of 18.",
+  "ppSection8Title": "8. Changes to This Policy",
+  "ppSection8Body": "We may update this privacy policy from time to time. When we do, we will update the \"Last updated\" date below and, for material changes, notify you via email or an in-app notice.",
+  "ppSection9Title": "9. Contact Us",
+  "ppSection9Body": "Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: raqimo.com",
+  "ppLastUpdated": "Last updated: 1 October 2025",
+
+  "homeSendReminderPrompt": "Draft a payment reminder for my most overdue customer and help me send it.",
+  "homeShareInvoicePrompt": "Help me share my latest unpaid invoice with my customer.",
+  "homeRecordPaymentPrompt": "Help me record a payment on my top outstanding invoice.",
+
+  "aiChatTitle": "Raqimo AI",
+  "aiChatWelcomeTitle": "Welcome 👋",
+  "aiChatWelcomeBody": "I'm Raqimo AI, your specialist accountant. Try: \"create an invoice for Ahmed Trading\" or ask about this month's profit.",
+  "aiChatQuickStart": "Quick start:",
+  "aiChatHintText": "Ask your AI Accountant…",
+  "aiChatListening": "Listening…",
+  "aiChatVoiceInput": "Voice input",
+  "aiChatVoiceUnavailable": "Voice input unavailable",
+  "aiChatMute": "Mute voice",
+  "aiChatUnmute": "Unmute voice",
+  "aiChatSuggestion1": "Analyze this month's profit",
+  "aiChatSuggestion2": "Which invoices are overdue?",
+  "aiChatSuggestion3": "Draft a WhatsApp reminder for my oldest unpaid invoice",
+  "aiChatSuggestion4": "What should I focus on to improve cash flow?",
+  "aiActionDone": "Done — saved to your books.",
+  "aiActionCancelled": "Cancelled.",
+  "aiCouldNotReachAi": "Could not reach the AI Accountant.",
+  "aiCouldNotComplete": "Could not complete that action.",
+  "aiCouldNotCancel": "Could not cancel that action.",
+
+  "expenseCatOfficeSupplies": "Office & Supplies",
+  "expenseCatSalariesPayroll": "Salaries & Payroll",
+  "expenseCatMarketingAds": "Marketing & Ads",
+  "expenseCatSoftwareSubscriptions": "Software & Subscriptions",
+  "expenseCatTravelTransportation": "Travel & Transportation",
+  "expenseCatUtilitiesBills": "Utilities & Bills",
+  "expenseCatEquipment": "Equipment",
+  "expenseCatRent": "Rent",
+  "expenseCatLegalProfessional": "Legal & Professional",
+  "expenseCatOther": "Other",
+  "deleteExpenseTitle": "Delete expense?",
+  "deleteExpenseBody": "Remove \"{description}\" permanently?",
+  "@deleteExpenseBody": {
+    "placeholders": {
+      "description": {"type": "String"}
+    }
+  },
+  "receiptTooltip": "Receipt",
+  "reportsThisMonth": "This month",
+  "reportsLastMonth": "Last month",
+  "reportsLast3Months": "Last 3 months",
+  "reportsThisYear": "This year"
 }

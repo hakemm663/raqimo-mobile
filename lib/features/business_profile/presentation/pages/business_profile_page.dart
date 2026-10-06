@@ -12,9 +12,11 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/gradient_button.dart';
 import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/section_card.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/business_profile.dart';
 import '../cubit/business_profile_cubit.dart';
 import '../cubit/business_profile_state.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
 
 /// Business profile & payment details — the mobile mirror of the web app's
 /// Settings tab. Edits the same `businesses` record via `PATCH /businesses/:id`,
@@ -101,7 +103,7 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
   static String _formatVat(double v) =>
       v == v.roundToDouble() ? v.toInt().toString() : v.toString();
 
-  void _save(BusinessProfile current) {
+  void _save(BuildContext context, BusinessProfile current) {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     FocusScope.of(context).unfocus();
     // Owner identity and contact are edited on the Account screen — carry their
@@ -129,7 +131,8 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
     context.read<BusinessProfileCubit>().save(widget.businessId, edited);
   }
 
-  Future<void> _pickAndUploadLogo() async {
+  Future<void> _pickAndUploadLogo(BuildContext context) async {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final BusinessProfileCubit cubit = context.read<BusinessProfileCubit>();
     final XFile? file;
     try {
@@ -140,21 +143,21 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
         requestFullMetadata: false,
       );
     } catch (e) {
-      if (mounted) AppSnackbar.error(context, "Couldn't open the gallery: $e");
+      if (context.mounted) AppSnackbar.error(context, l.bpGalleryError(e.toString()));
       return;
     }
-    if (file == null || !mounted) return;
+    if (file == null || !context.mounted) return;
 
     final Uint8List bytes = await file.readAsBytes();
-    if (!mounted) return;
+    if (!context.mounted) return;
     const int maxBytes = 5 * 1024 * 1024;
     if (bytes.length > maxBytes) {
-      AppSnackbar.error(context, 'Logo must be 5 MB or smaller.');
+      AppSnackbar.error(context, l.bpLogoTooLarge);
       return;
     }
     final String contentType = _contentTypeFor(file.name, file.mimeType);
     if (contentType.isEmpty) {
-      AppSnackbar.error(context, 'Use a PNG, JPG or WebP image.');
+      AppSnackbar.error(context, l.bpLogoFormat);
       return;
     }
     await cubit.uploadLogo(
@@ -168,10 +171,14 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
   /// Maps a picked file to one of the backend's allowed logo types, or '' if
   /// unsupported.
   static String _contentTypeFor(String name, String? mime) {
-    final String ext = name.contains('.') ? name.split('.').last.toLowerCase() : '';
+    final String ext =
+        name.contains('.') ? name.split('.').last.toLowerCase() : '';
     final String m = (mime ?? '').toLowerCase();
     if (ext == 'png' || m == 'image/png') return 'image/png';
-    if (ext == 'jpg' || ext == 'jpeg' || m == 'image/jpeg' || m == 'image/jpg') {
+    if (ext == 'jpg' ||
+        ext == 'jpeg' ||
+        m == 'image/jpeg' ||
+        m == 'image/jpg') {
       return 'image/jpeg';
     }
     if (ext == 'webp' || m == 'image/webp') return 'image/webp';
@@ -181,8 +188,9 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: const RaqimoAppBar(title: 'Business profile'),
+      appBar: RaqimoAppBar(title: l.menuBusinessProfile),
       body: SafeArea(
         child: BlocConsumer<BusinessProfileCubit, BusinessProfileState>(
           listener: (BuildContext context, BusinessProfileState state) {
@@ -191,7 +199,7 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
               _seeded = true;
             }
             if (state is BusinessProfileReady && state.justSaved) {
-              AppSnackbar.success(context, 'Business profile saved');
+              AppSnackbar.success(context, l.bpSaved);
             }
             if (state is BusinessProfileReady && state.saveError != null) {
               AppSnackbar.error(context, state.saveError!);
@@ -215,42 +223,46 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
   }
 
   Widget _form(BuildContext context, BusinessProfileReady state) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final BusinessProfile profile = state.profile;
     return Form(
       key: _formKey,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        padding: EdgeInsets.fromLTRB(
+            16, 16, 16, RaqimoBottomNavBar.listClearance(context)),
         children: <Widget>[
           SectionCard(
-            title: 'Business details',
+            title: l.bpBusinessDetails,
             icon: Icons.storefront_outlined,
             children: <Widget>[
               _LogoRow(
                 logoUrl: profile.logoUrl,
                 busy: state.logoBusy,
-                onChange: _pickAndUploadLogo,
-                onRemove: () =>
-                    context.read<BusinessProfileCubit>().removeLogo(widget.businessId),
+                onChange: () => _pickAndUploadLogo(context),
+                onRemove: () => context
+                    .read<BusinessProfileCubit>()
+                    .removeLogo(widget.businessId),
               ),
               const SizedBox(height: 16),
-              _field(_name, 'Business name', requiredField: true),
-              _field(_nameAr, 'Business name (Arabic)',
+              _field(context, _name, l.authBusinessName, requiredField: true),
+              _field(context, _nameAr, l.bpBusinessNameAr,
                   textDirection: TextDirection.rtl),
-              _field(_address, 'Address', maxLines: 2),
+              _field(context, _address, l.bpAddress, maxLines: 2),
             ],
           ),
           const SizedBox(height: 16),
           SectionCard(
-            title: 'Tax & registration',
+            title: l.bpTaxRegistration,
             icon: Icons.receipt_long_outlined,
             children: <Widget>[
-              _field(_taxNumber, 'Tax number',
+              _field(context, _taxNumber, l.bpTaxNumber,
                   keyboardType: TextInputType.number),
-              _field(_commercialRegister, 'Commercial register'),
-              _currencyDropdown(),
+              _field(context, _commercialRegister, l.bpCommercialRegister),
+              _currencyDropdown(context),
               _field(
+                context,
                 _vatRate,
-                'Default VAT rate (%)',
+                l.bpDefaultVatRate,
                 keyboardType:
                     const TextInputType.numberWithOptions(decimal: true),
                 inputFormatters: <TextInputFormatter>[
@@ -260,7 +272,7 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
                   final String s = (v ?? '').trim();
                   if (s.isEmpty) return null;
                   final double? n = double.tryParse(s);
-                  if (n == null || n < 0 || n > 100) return '0–100 only';
+                  if (n == null || n < 0 || n > 100) return l.vatRangeError;
                   return null;
                 },
               ),
@@ -268,23 +280,23 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
           ),
           const SizedBox(height: 16),
           SectionCard(
-            title: 'Payment details',
+            title: l.bpPaymentDetails,
             icon: Icons.account_balance_outlined,
             children: <Widget>[
-              _field(_bankName, 'Bank name'),
-              _field(_bankAccountNumber, 'Bank account number',
+              _field(context, _bankName, l.bpBankName),
+              _field(context, _bankAccountNumber, l.bpBankAccountNumber,
                   keyboardType: TextInputType.number),
-              _field(_bankIban, 'IBAN',
+              _field(context, _bankIban, l.bpIban,
                   textCapitalization: TextCapitalization.characters),
-              _field(_instapayHandle, 'InstaPay handle'),
-              _field(_walletNumber, 'Wallet number',
+              _field(context, _instapayHandle, l.bpInstapayHandle),
+              _field(context, _walletNumber, l.bpWalletNumber,
                   keyboardType: TextInputType.phone),
             ],
           ),
           const SizedBox(height: 24),
           GradientButton(
-            onPressed: state.saving ? null : () => _save(profile),
-            label: 'Save changes',
+            onPressed: state.saving ? null : () => _save(context, profile),
+            label: l.saveChanges,
             loading: state.saving,
           ),
         ],
@@ -292,13 +304,14 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
     );
   }
 
-  Widget _currencyDropdown() {
+  Widget _currencyDropdown(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: DropdownButtonFormField<String>(
         initialValue: _currency,
         decoration: InputDecoration(
-          labelText: 'Default currency',
+          labelText: l.bpDefaultCurrency,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         ),
         items: <DropdownMenuItem<String>>[
@@ -316,6 +329,7 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
   }
 
   Widget _field(
+    BuildContext context,
     TextEditingController controller,
     String label, {
     bool requiredField = false,
@@ -326,6 +340,7 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
     List<TextInputFormatter>? inputFormatters,
     String? Function(String?)? validator,
   }) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: TextFormField(
@@ -338,7 +353,7 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
         validator: validator ??
             (requiredField
                 ? (String? v) =>
-                    (v == null || v.trim().isEmpty) ? 'Required' : null
+                    (v == null || v.trim().isEmpty) ? l.required : null
                 : null),
         decoration: InputDecoration(
           labelText: requiredField ? '$label *' : label,
@@ -366,6 +381,7 @@ class _LogoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final bool hasLogo = logoUrl != null && logoUrl!.isNotEmpty;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -376,13 +392,13 @@ class _LogoRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text('Business logo',
+              Text(l.bpLogoTitle,
                   style: Theme.of(context)
                       .textTheme
                       .bodyLarge
                       ?.copyWith(fontWeight: FontWeight.w600)),
               const SizedBox(height: 2),
-              Text('PNG, JPG or WebP · up to 5 MB. Appears on your invoices.',
+              Text(l.bpLogoSubtitle,
                   style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 6),
               Wrap(
@@ -391,7 +407,7 @@ class _LogoRow extends StatelessWidget {
                   TextButton.icon(
                     onPressed: busy ? null : onChange,
                     icon: const Icon(Icons.upload_outlined, size: 18),
-                    label: Text(hasLogo ? 'Change logo' : 'Add logo'),
+                    label: Text(hasLogo ? l.bpChangeLogo : l.bpAddLogo),
                   ),
                   if (hasLogo)
                     TextButton.icon(
@@ -399,7 +415,7 @@ class _LogoRow extends StatelessWidget {
                       style: TextButton.styleFrom(
                           foregroundColor: AppColors.negative),
                       icon: const Icon(Icons.delete_outline, size: 18),
-                      label: const Text('Remove'),
+                      label: Text(l.remove),
                     ),
                 ],
               ),
@@ -459,13 +475,15 @@ class _LoadError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Icon(Icons.error_outline, size: 40, color: AppColors.negative),
+            const Icon(Icons.error_outline,
+                size: 40, color: AppColors.negative),
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),
@@ -473,7 +491,7 @@ class _LoadError extends StatelessWidget {
               onPressed: () =>
                   context.read<BusinessProfileCubit>().load(businessId),
               icon: const Icon(Icons.refresh),
-              label: const Text('Retry'),
+              label: Text(l.retry),
             ),
           ],
         ),

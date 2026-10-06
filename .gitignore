@@ -43,3 +43,11 @@ GoogleService-Info.plist
 # Misc
 .DS_Store
 *.log
+# Widget Preview related
+.widget_preview/
+
+# Local agent worktrees
+.claude/worktrees/
+
+# Dev flavor dart-defines (secrets)
+dart_defines*.json

@@ -24,7 +24,7 @@ class CreateExpenseParams {
   const CreateExpenseParams({
     required this.description,
     required this.amount,
-    required this.currency,
+    this.currency,
     required this.spentAt,
     this.category,
     this.receiptUrl,
@@ -32,7 +32,8 @@ class CreateExpenseParams {
 
   final String description;
   final double amount;
-  final String currency;
+  /// Null → the business's default currency (decided by the backend).
+  final String? currency;
   final DateTime spentAt;
   final String? category;
   final String? receiptUrl;

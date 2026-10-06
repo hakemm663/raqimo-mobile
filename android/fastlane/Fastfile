@@ -1,0 +1,110 @@
+# android/fastlane/Fastfile
+# Fastlane lanes for Android.
+# See docs/RELEASE.md §G2 for required secrets and first-time setup.
+#
+# Prerequisites (run once):
+#   gem install fastlane
+#   fastlane add_plugin firebase_app_distribution
+#
+# Required environment variables / secrets (never commit these):
+#   FIREBASE_TOKEN              – firebase login:ci output, OR
+#   GOOGLE_APPLICATION_CREDENTIALS – path to service-account JSON (recommended for CI)
+#   FIREBASE_ANDROID_APP_ID     – Android App ID from Firebase console
+#                                  (Settings → General → Your apps → App ID)
+#                                  Format: "1:123456789:android:abcdef"
+#   FIREBASE_TESTER_GROUPS      – comma-separated tester group aliases, e.g. "qa-team"
+#   DART_DEFINES_FILE           – path to dart_defines.json (defaults to repo root)
+#
+# Usage:
+#   fastlane android beta                 # prod AAB → Firebase App Distribution
+#   fastlane android beta_dev             # dev APK → Firebase App Distribution
+
+default_platform(:android)
+
+platform :android do
+  # ── QA / beta lane — prod AAB to Firebase App Distribution ───────────────
+  desc "Build prod release AAB and upload to Firebase App Distribution"
+  lane :beta do
+    dart_defines_file = ENV.fetch("DART_DEFINES_FILE", "../dart_defines.json")
+
+    # Build the prod flavor release AAB.
+    gradle(
+      task: "bundle",
+      flavor: "prod",
+      build_type: "Release",
+      project_dir: "..",
+      properties: {
+        "dart-defines-from-file" => dart_defines_file,
+      },
+    )
+
+    # Upload to Firebase App Distribution.
+    firebase_app_distribution(
+      app: ENV.fetch("FIREBASE_ANDROID_APP_ID"),
+      groups: ENV.fetch("FIREBASE_TESTER_GROUPS", "qa-team"),
+      release_notes: "Branch: #{`git rev-parse --abbrev-ref HEAD`.strip} · #{`git log -1 --pretty=%s`.strip}",
+      android_artifact_type: "AAB",
+      firebase_cli_token: ENV["FIREBASE_TOKEN"],        # CI token approach
+      # service_credentials_file: ENV["GOOGLE_APPLICATION_CREDENTIALS"], # SA JSON approach (preferred for CI)
+    )
+  end
+
+  # ── Distribute lane — prod AAB to "testers" group (12-tester invite flow) ──
+  # This is the primary tester-distribution lane. It always uploads to the
+  # "testers" group regardless of FIREBASE_TESTER_GROUPS so the owner can run
+  # it without setting environment variables.
+  #
+  # Prerequisites (one-time, owner-only):
+  #   1. In Firebase Console → App Distribution → Groups: create a group with
+  #      alias "testers" and add the 12 tester email addresses.
+  #   2. Set FIREBASE_ANDROID_APP_ID (e.g. "1:328141579622:android:3bb7fe234b72d6c3c5d4a7")
+  #   3. Set FIREBASE_TOKEN (from `firebase login:ci`) OR
+  #      GOOGLE_APPLICATION_CREDENTIALS (path to service-account JSON — preferred for CI).
+  #
+  # Usage:
+  #   cd android && fastlane android distribute
+  desc "Build prod release AAB and distribute to the 'testers' Firebase group"
+  lane :distribute do
+    dart_defines_file = ENV.fetch("DART_DEFINES_FILE", "../dart_defines.json")
+
+    gradle(
+      task: "bundle",
+      flavor: "prod",
+      build_type: "Release",
+      project_dir: "..",
+      properties: {
+        "dart-defines-from-file" => dart_defines_file,
+      },
+    )
+
+    firebase_app_distribution(
+      app: ENV.fetch("FIREBASE_ANDROID_APP_ID"),
+      groups: "testers",
+      release_notes: "Branch: #{`git rev-parse --abbrev-ref HEAD`.strip} · #{`git log -1 --pretty=%s`.strip}",
+      android_artifact_type: "AAB",
+      firebase_cli_token: ENV["FIREBASE_TOKEN"],
+      # service_credentials_file: ENV["GOOGLE_APPLICATION_CREDENTIALS"], # SA JSON approach (preferred for CI)
+    )
+  end
+
+  # ── Dev APK lane — fast iteration distribution ────────────────────────────
+  desc "Build dev debug APK and upload to Firebase App Distribution"
+  lane :beta_dev do
+    dart_defines_file = ENV.fetch("DART_DEFINES_FILE", "../dart_defines.dev.json")
+
+    gradle(
+      task: "assemble",
+      flavor: "dev",
+      build_type: "Debug",
+      project_dir: "..",
+    )
+
+    firebase_app_distribution(
+      app: ENV.fetch("FIREBASE_ANDROID_APP_ID"),
+      groups: ENV.fetch("FIREBASE_TESTER_GROUPS", "qa-team"),
+      release_notes: "DEV · #{`git rev-parse --abbrev-ref HEAD`.strip} · #{`git log -1 --pretty=%s`.strip}",
+      android_artifact_type: "APK",
+      firebase_cli_token: ENV["FIREBASE_TOKEN"],
+    )
+  end
+end

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/invoice_status.dart';
 
 class InvoiceStatusChip extends StatelessWidget {
@@ -18,18 +20,19 @@ class InvoiceStatusChip extends StatelessWidget {
           AppColors.darkTextSecondary,
       };
 
-  String get _label => switch (status) {
-        InvoiceStatus.draft => 'Draft',
-        InvoiceStatus.sent => 'Sent',
-        InvoiceStatus.partial => 'Partial',
-        InvoiceStatus.paid => 'Paid',
-        InvoiceStatus.overdue => 'Overdue',
-        InvoiceStatus.cancelled => 'Cancelled',
-        InvoiceStatus.voided => 'Void',
+  String _label(AppLocalizations l) => switch (status) {
+        InvoiceStatus.draft => l.statusDraft,
+        InvoiceStatus.sent => l.statusSent,
+        InvoiceStatus.partial => l.statusPartlyPaid,
+        InvoiceStatus.paid => l.statusPaid,
+        InvoiceStatus.overdue => l.statusOverdue,
+        InvoiceStatus.cancelled => l.statusCancelled,
+        InvoiceStatus.voided => l.statusVoided,
       };
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
@@ -37,7 +40,7 @@ class InvoiceStatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        _label,
+        _label(l),
         style: TextStyle(color: _color, fontSize: 12, fontWeight: FontWeight.w600),
       ),
     );

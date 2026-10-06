@@ -18,13 +18,16 @@ class ReportSeriesChart extends StatelessWidget {
       return const _ChartEmpty(message: 'No activity in this period yet');
     }
 
+    // Clamp both series to >= 0 so the line never overshoots below the
+    // x-axis. Negative income/expense values are a data anomaly; the chart
+    // must not suggest a magnitude that makes no sense visually.
     final List<FlSpot> income = <FlSpot>[
       for (int i = 0; i < series.length; i++)
-        FlSpot(i.toDouble(), series[i].income),
+        FlSpot(i.toDouble(), series[i].income.clamp(0.0, double.infinity)),
     ];
     final List<FlSpot> expense = <FlSpot>[
       for (int i = 0; i < series.length; i++)
-        FlSpot(i.toDouble(), series[i].expense),
+        FlSpot(i.toDouble(), series[i].expense.clamp(0.0, double.infinity)),
     ];
 
     return SizedBox(
@@ -49,7 +52,7 @@ class ReportSeriesChart extends StatelessWidget {
   LineChartBarData _line(List<FlSpot> spots, Color color) {
     return LineChartBarData(
       spots: spots,
-      isCurved: true,
+      isCurved: false,
       color: color,
       barWidth: 3,
       dotData: const FlDotData(show: false),
@@ -167,6 +170,17 @@ class AgingBars extends StatelessWidget {
   final List<AgingBucket> buckets;
   final String currencyCode;
 
+  /// Maps raw backend bucket keys to human-readable labels.
+  /// Falls back to the raw value when the key is unknown.
+  static String _humanLabel(String raw) => switch (raw.toLowerCase()) {
+        'not_due' || 'current' => 'Not yet due',
+        '1_30' || '0_30' => 'Up to 30 days overdue',
+        '31_60' || '30_60' => '31 – 60 days overdue',
+        '61_90' || '60_90' => '61 – 90 days overdue',
+        '91_plus' || '90_plus' || '91+' || '90+' => 'Over 90 days overdue',
+        _ => raw,
+      };
+
   @override
   Widget build(BuildContext context) {
     if (buckets.isEmpty) {
@@ -186,7 +200,7 @@ class AgingBars extends StatelessWidget {
                 Row(
                   children: <Widget>[
                     Expanded(
-                      child: Text(buckets[i].label,
+                      child: Text(_humanLabel(buckets[i].label),
                           style: Theme.of(context).textTheme.bodySmall),
                     ),
                     Text(

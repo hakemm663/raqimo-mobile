@@ -1,7 +1,9 @@
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/error/api_failure.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/invoice.dart';
+import '../../domain/entities/invoice_event.dart';
 import '../../domain/entities/invoice_line_item.dart';
 import '../../domain/entities/invoice_list_item.dart';
 import '../../domain/repositories/invoice_repository.dart';
@@ -17,7 +19,7 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
     try {
       return right(await _remote.getInvoices(status: status, limit: limit));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -28,7 +30,7 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
     try {
       return right(await _remote.getInvoice(id));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -57,7 +59,7 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
         issueDate: issueDate,
       ));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -69,7 +71,7 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
       await _remote.voidInvoice(id);
       return right(unit);
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -80,18 +82,36 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
     try {
       return right(await _remote.shareInvoice(id));
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
   }
 
   @override
-  Future<Either<Failure, Invoice>> updateStatus(String id, String status) async {
+  Future<Either<Failure, String?>> sendInvoice(String id) =>
+      _guard(() => _remote.sendInvoice(id));
+
+  @override
+  Future<Either<Failure, List<InvoiceEvent>>> getTimeline(String id) =>
+      _guard(() => _remote.getTimeline(id));
+
+  @override
+  Future<Either<Failure, List<int>>> downloadPdf(String id) =>
+      _guard(() => _remote.downloadPdf(id));
+
+  @override
+  Future<Either<Failure, Unit>> recordShared(String id, String channel) =>
+      _guard(() async {
+        await _remote.recordShared(id, channel);
+        return unit;
+      });
+
+  Future<Either<Failure, T>> _guard<T>(Future<T> Function() run) async {
     try {
-      return right(await _remote.updateInvoice(id, status: status));
+      return right(await run());
     } on BackendApiException catch (e) {
-      return left(ServerFailure(debugMessage: e.message));
+      return left(failureFromApi(e));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }

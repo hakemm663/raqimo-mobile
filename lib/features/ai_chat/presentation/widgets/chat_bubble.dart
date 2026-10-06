@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../domain/entities/chat_message.dart';
 
-/// A single conversation turn. User turns are right-aligned brand bubbles;
-/// assistant turns are left-aligned with a Raqimo avatar, markdown-lite
+/// A single conversation turn. User turns are end-aligned brand bubbles;
+/// assistant turns are start-aligned with a Raqimo avatar, markdown-lite
 /// formatting, and — when the AI proposes a write — a rich review card that
 /// shows exactly what will be created before the user confirms.
+///
+/// All alignments use [AlignmentDirectional] / [BorderRadiusDirectional] so
+/// the layout mirrors correctly under Arabic RTL.
 class ChatBubble extends StatelessWidget {
   const ChatBubble({
     required this.message,
@@ -26,18 +30,20 @@ class ChatBubble extends StatelessWidget {
 
     if (isUser) {
       return Align(
-        alignment: Alignment.centerRight,
+        // Always trail toward the "user side" in whatever direction the app runs.
+        alignment: AlignmentDirectional.centerEnd,
         child: Container(
           constraints: BoxConstraints(maxWidth: maxW),
           margin: const EdgeInsets.symmetric(vertical: 5),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: const BoxDecoration(
             color: AppColors.brand,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(18),
-              topRight: Radius.circular(18),
-              bottomLeft: Radius.circular(18),
-              bottomRight: Radius.circular(4),
+            borderRadius: BorderRadiusDirectional.only(
+              topStart: Radius.circular(18),
+              topEnd: Radius.circular(18),
+              bottomStart: Radius.circular(18),
+              // "tail" points toward the trailing (user) side
+              bottomEnd: Radius.circular(4),
             ),
           ),
           child: Text(message.content,
@@ -46,10 +52,13 @@ class ChatBubble extends StatelessWidget {
       );
     }
 
-    // Assistant
+    // Assistant — avatar fixed at the physical start; content trails.
+    // textDirection: TextDirection.ltr keeps the avatar on the left even
+    // when the app locale is Arabic (conventional chat-app layout).
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
+        textDirection: TextDirection.ltr,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           const _AiAvatar(),
@@ -65,11 +74,12 @@ class ChatBubble extends StatelessWidget {
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                     decoration: BoxDecoration(
                       color: Theme.of(context).cardTheme.color,
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(4),
-                        topRight: Radius.circular(18),
-                        bottomLeft: Radius.circular(18),
-                        bottomRight: Radius.circular(18),
+                      borderRadius: const BorderRadiusDirectional.only(
+                        // "tail" points toward the avatar at the start
+                        topStart: Radius.circular(4),
+                        topEnd: Radius.circular(18),
+                        bottomStart: Radius.circular(18),
+                        bottomEnd: Radius.circular(18),
                       ),
                       border:
                           Border.all(color: Theme.of(context).dividerColor),
@@ -151,7 +161,8 @@ class _MarkdownLite extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.only(top: 6, right: 8, left: 2),
+            // end-padding separates the dot from the text in both LTR + RTL
+            padding: const EdgeInsetsDirectional.only(top: 6, end: 8, start: 2),
             child: Container(
                 width: 5,
                 height: 5,
@@ -167,7 +178,7 @@ class _MarkdownLite extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.only(right: 6),
+            padding: const EdgeInsetsDirectional.only(end: 6),
             child: Text('${numbered.group(1)}.',
                 style: base.copyWith(
                     fontWeight: FontWeight.w700, color: AppColors.brand)),
@@ -205,27 +216,22 @@ class _ProposalCard extends StatelessWidget {
   final VoidCallback? onConfirm;
   final VoidCallback? onReject;
 
-  ({String title, IconData icon}) get _meta => switch (proposal.tool) {
-        'create_invoice' => (title: 'Create invoice', icon: Icons.receipt_long),
-        'record_expense' => (title: 'Record expense', icon: Icons.payments_outlined),
-        'record_payment' => (title: 'Record payment', icon: Icons.check_circle_outline),
-        _ => (title: 'Confirm action', icon: Icons.auto_awesome),
-      };
-
   @override
   Widget build(BuildContext context) {
-    final meta = _meta;
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final (String title, IconData icon) = switch (proposal.tool) {
+      'create_invoice' => (l.newInvoice, Icons.receipt_long),
+      'record_expense' => (l.newExpense, Icons.payments_outlined),
+      'record_payment' => (l.recordPayment, Icons.check_circle_outline),
+      _ => (l.confirmAction, Icons.auto_awesome),
+    };
     return Container(
-      constraints:
-          BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.82),
+      constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.82),
       margin: const EdgeInsets.only(top: 8, bottom: 4),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: <Color>[
-            AppColors.brand.withValues(alpha: 0.10),
-            AppColors.brandBlue.withValues(alpha: 0.08),
-          ],
+          colors: <Color>[AppColors.brand.withValues(alpha: 0.10), AppColors.brandBlue.withValues(alpha: 0.08)],
         ),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.brand.withValues(alpha: 0.4)),
@@ -234,46 +240,60 @@ class _ProposalCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Row(children: <Widget>[
-            Icon(meta.icon, size: 18, color: AppColors.brand),
+            Icon(icon, size: 18, color: AppColors.brand),
             const SizedBox(width: 6),
-            Text(meta.title,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
             const Spacer(),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(
-                color: AppColors.warning.withValues(alpha: 0.18),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: const Text('Review',
-                  style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.warning)),
+              decoration: BoxDecoration(color: AppColors.warning.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(20)),
+              child: Text(l.aiReview,
+                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.warning)),
             ),
           ]),
           const SizedBox(height: 10),
           _ProposalSummary(proposal: proposal),
+          if (proposal.problems.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.warning.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                for (final String p in proposal.problems)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                      const Icon(Icons.warning_amber_rounded, size: 16, color: AppColors.warning),
+                      const SizedBox(width: 6),
+                      Expanded(child: Text(p, style: Theme.of(context).textTheme.bodySmall)),
+                    ]),
+                  ),
+                const SizedBox(height: 4),
+                Text(l.aiMissingDetails,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic)),
+              ]),
+            ),
+          ],
           const SizedBox(height: 12),
           Row(
             children: <Widget>[
               Expanded(
                 child: OutlinedButton(
                   onPressed: onReject,
-                  style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.negative),
-                  child: const Text('Reject'),
+                  style: OutlinedButton.styleFrom(foregroundColor: AppColors.negative),
+                  child: Text(l.cancel),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: FilledButton.icon(
-                  onPressed: onConfirm,
+                  onPressed: proposal.canConfirm ? onConfirm : null,
                   icon: const Icon(Icons.check, size: 18),
-                  label: const Text('Confirm'),
+                  label: Text(l.confirm),
                 ),
               ),
             ],
@@ -284,8 +304,8 @@ class _ProposalCard extends StatelessWidget {
   }
 }
 
-/// Renders the proposal's arguments as a readable review, so the user knows
-/// exactly what they're approving.
+/// Renders exactly what will be saved (the backend's normalised arguments,
+/// snake_case) so the owner knows what they are approving.
 class _ProposalSummary extends StatelessWidget {
   const _ProposalSummary({required this.proposal});
   final AiProposal proposal;
@@ -296,64 +316,60 @@ class _ProposalSummary extends StatelessWidget {
     final String currency = (a['currency'] as String?) ?? 'EGP';
     final List<Widget> rows = <Widget>[];
 
-    void kv(String label, String? value) {
+    void kv(String label, String? value, {Color? color}) {
       if (value == null || value.isEmpty) return;
       rows.add(Padding(
         padding: const EdgeInsets.symmetric(vertical: 3),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            SizedBox(
-              width: 92,
-              child: Text(label,
-                  style: Theme.of(context).textTheme.bodySmall),
-            ),
-            Expanded(
-              child: Text(value,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.copyWith(fontWeight: FontWeight.w600)),
-            ),
-          ],
-        ),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+          SizedBox(width: 92, child: Text(label, style: Theme.of(context).textTheme.bodySmall)),
+          Expanded(
+            child: Text(value,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600, color: color)),
+          ),
+        ]),
       ));
     }
 
-    String? money(dynamic v) => v == null
-        ? null
-        : formatMoney((v as num).toDouble(), currencyCode: currency);
+    String? money(dynamic v) => v is num ? formatMoney(v.toDouble(), currencyCode: currency) : null;
 
+    final AppLocalizations l = AppLocalizations.of(context)!;
     switch (proposal.tool) {
       case 'create_invoice':
-        kv('Customer', a['customerName'] as String? ?? a['customer'] as String?);
+        final String? name = a['customer_name'] as String?;
+        kv(l.customer,
+            name == null ? l.noCustomer : (a['new_customer'] == true ? l.newCustomerSuffix(name) : name));
+        double subtotal = 0;
         final dynamic items = a['items'];
         if (items is List) {
           for (final dynamic it in items) {
-            final Map<String, dynamic> m = it as Map<String, dynamic>;
+            final Map<String, dynamic> m = (it as Map).cast<String, dynamic>();
             final num qty = (m['quantity'] as num?) ?? 1;
-            final String desc = m['description'] as String? ?? 'Item';
-            kv('Item', '$desc ×${qty.toString()} — ${money(m['unitPrice']) ?? ''}');
+            final num? price = m['unit_price'] as num?;
+            if (price != null) subtotal += qty * price;
+            kv(l.aiItem, '${m['description'] ?? ''} × $qty — ${money(price) ?? l.aiPriceQuestion}',
+                color: price == null ? AppColors.warning : null);
           }
         }
-        kv('Due date', a['dueDate'] as String?);
-        kv('Tax', a['vatRate'] == null ? null : '${a['vatRate']}%');
-        kv('Discount', money(a['discountAmount']));
+        final num discount = (a['discount'] as num?) ?? 0;
+        if (discount > 0) kv(l.discount, money(discount));
+        kv(l.aiDue, a['due_date'] as String?);
+        kv(l.aiBeforeVat, money((subtotal - discount).clamp(0, double.infinity)));
       case 'record_expense':
-        kv('Description', a['description'] as String?);
-        kv('Amount', money(a['amount']));
-        kv('Category', a['category'] as String?);
-        kv('Date', a['spentAt'] as String?);
+        kv(l.labelAmount, money(a['amount']) ?? l.aiMissing);
+        kv(l.category, a['category'] as String?);
+        kv(l.itemDescription, a['description'] as String?);
+        kv(l.date, a['spent_at'] as String?);
       case 'record_payment':
-        kv('Amount', money(a['amount']));
-        kv('Method', a['method'] as String?);
-        kv('Date', a['paidAt'] as String?);
+        kv(l.invoiceTitle, a['invoice_number'] as String?);
+        kv(l.labelAmount, money(a['amount']) ?? l.aiMissing);
+        kv(l.aiMethod, a['method'] as String?);
+        kv(l.date, a['paid_at'] as String?);
       default:
-        a.forEach((String k, dynamic v) => kv(k, v?.toString()));
+        if (proposal.summary != null) kv('', proposal.summary);
     }
 
     if (rows.isEmpty) {
-      return Text('Tap Confirm to proceed.',
+      return Text(proposal.summary ?? l.aiConfirmProceed,
           style: Theme.of(context).textTheme.bodyMedium);
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: rows);

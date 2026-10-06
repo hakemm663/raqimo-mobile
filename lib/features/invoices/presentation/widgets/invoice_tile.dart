@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/widgets/pressable_card.dart';
 import '../../domain/entities/invoice_list_item.dart';
 import '../../domain/entities/invoice_status.dart';
 import '../pages/invoice_detail_page.dart';
@@ -29,36 +30,25 @@ class InvoiceTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color statusColor = _statusColor();
     final bool overdue = invoice.dueAt != null &&
         invoice.dueAt!.isBefore(DateTime.now()) &&
         invoice.status != InvoiceStatus.paid &&
         invoice.status != InvoiceStatus.voided;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-      child: Material(
-        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-        borderRadius: BorderRadius.circular(16),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () async {
-            await Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => InvoiceDetailPage(invoiceId: invoice.id),
-              ),
-            );
-            onReturn?.call();
-          },
-          child: Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                  color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
-            ),
-            child: Row(
+    return PressableCard(
+      radius: 16,
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+      padding: const EdgeInsets.all(14),
+      onTap: () async {
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => InvoiceDetailPage(invoiceId: invoice.id),
+          ),
+        );
+        onReturn?.call();
+      },
+      child: Row(
               children: <Widget>[
                 Container(
                   width: 4,
@@ -134,9 +124,6 @@ class InvoiceTile extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
     );
   }
 }

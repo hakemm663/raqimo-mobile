@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -5,8 +7,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'core/auth/secure_session_storage.dart';
 import 'core/config/supabase_config.dart';
 import 'core/di/injection.dart';
+import 'core/push/push_service.dart';
 import 'core/settings/local_settings_store.dart';
 
 Future<void> main() async {
@@ -29,6 +33,12 @@ Future<void> main() async {
   await Supabase.initialize(
     url: SupabaseConfig.url,
     publishableKey: SupabaseConfig.publishableKey,
+    // Store the JWT in the OS keychain / Android Keystore instead of the
+    // default SharedPreferences (plain text). SecureSessionStorage implements
+    // the supabase_flutter LocalStorage interface — see core/auth/.
+    authOptions: const FlutterAuthClientOptions(
+      localStorage: SecureSessionStorage(),
+    ),
   );
 
   // Firebase is used for push notifications only (Cloud Messaging) —
@@ -54,6 +64,17 @@ Future<void> main() async {
       Supabase.instance.client.auth.currentSession != null) {
     await Supabase.instance.client.auth.signOut();
   }
+
+  // Initialise OS push plumbing: Android channel, iOS foreground options,
+  // background-message handler, foreground display, and tap → deep-link
+  // routing. No-ops if Firebase is not configured, so the app is safe in CI
+  // and on devices without google-services.json / GoogleService-Info.plist.
+  //
+  // Fire-and-forget: push setup must NEVER gate app startup. On the iOS
+  // Simulator (no APNs) FCM readiness calls can stall indefinitely; awaiting
+  // them here would hold the native splash forever. The handlers register
+  // synchronously; only the cold-start lookup is deferred.
+  unawaited(getIt<PushService>().init());
 
   runApp(const RaqimoApp());
 }

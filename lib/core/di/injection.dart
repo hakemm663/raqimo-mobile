@@ -2,6 +2,15 @@ import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../features/products/data/datasources/product_remote_data_source.dart';
+import '../../features/products/data/repositories/product_repository_impl.dart';
+import '../../features/products/domain/repositories/product_repository.dart';
+import '../../features/products/domain/usecases/product_usecases.dart';
+import '../../features/products/presentation/cubit/products_cubit.dart';
+import '../../features/notifications/domain/usecases/notification_settings_usecases.dart';
+import '../../features/notifications/presentation/cubit/notification_settings_cubit.dart';
+import '../../features/reports/domain/usecases/get_fiscal_settings.dart';
+import '../../features/reports/domain/usecases/update_fiscal_settings.dart';
 import '../../features/ai_chat/data/datasources/ai_chat_remote_data_source.dart';
 import '../../features/ai_chat/data/repositories/ai_chat_repository_impl.dart';
 import '../../features/ai_chat/domain/repositories/ai_chat_repository.dart';
@@ -15,6 +24,7 @@ import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/delete_account.dart';
 import '../../features/auth/domain/usecases/send_password_reset_email.dart';
 import '../../features/auth/domain/usecases/sign_in_with_email.dart';
+import '../../features/auth/domain/usecases/sign_in_with_apple.dart';
 import '../../features/auth/domain/usecases/sign_in_with_google.dart';
 import '../../features/auth/domain/usecases/sign_out.dart';
 import '../../features/auth/domain/usecases/sign_up_with_email.dart';
@@ -62,7 +72,14 @@ import '../../features/invoices/domain/usecases/create_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoices.dart';
 import '../../features/invoices/domain/usecases/share_invoice.dart';
-import '../../features/invoices/domain/usecases/update_invoice_status.dart';
+import '../../features/invoices/domain/usecases/invoice_actions.dart';
+import '../../features/payments/domain/usecases/delete_payment.dart';
+import '../../features/expenses/domain/usecases/receipts.dart';
+import '../../features/notifications/data/datasources/notifications_remote_data_source.dart';
+import '../../features/notifications/data/repositories/notifications_repository_impl.dart';
+import '../../features/notifications/domain/repositories/notifications_repository.dart';
+import '../../features/notifications/domain/usecases/notifications_usecases.dart';
+import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
 import '../../features/invoices/domain/usecases/void_invoice.dart';
 import '../../features/invoices/presentation/cubit/create_invoice_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoice_detail_cubit.dart';
@@ -102,6 +119,8 @@ import '../../features/business_profile/domain/usecases/upload_business_logo.dar
 import '../../features/business_profile/presentation/cubit/business_profile_cubit.dart';
 import '../api/backend_api_client.dart';
 import '../business/business_context.dart';
+import '../push/push_service.dart';
+import '../router/app_router.dart';
 import '../business/data/datasources/business_remote_data_source.dart';
 import '../business/data/repositories/business_repository_impl.dart';
 import '../business/domain/repositories/business_repository.dart';
@@ -162,6 +181,7 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<SignInWithEmail>(() => SignInWithEmail(getIt()))
     ..registerLazySingleton<SignUpWithEmail>(() => SignUpWithEmail(getIt()))
     ..registerLazySingleton<SignInWithGoogle>(() => SignInWithGoogle(getIt()))
+    ..registerLazySingleton<SignInWithApple>(() => SignInWithApple(getIt()))
     ..registerLazySingleton<SendPasswordResetEmail>(
         () => SendPasswordResetEmail(getIt()))
     ..registerLazySingleton<VerifyPasswordResetOtp>(
@@ -172,7 +192,7 @@ void configureDependencies(SharedPreferences prefs) {
     // Single instance — the router reads authCubit.state directly.
     ..registerLazySingleton<AuthCubit>(() => AuthCubit(getIt(), getIt()))
     // Factories — a fresh cubit per visit to each form page.
-    ..registerFactory<SignInCubit>(() => SignInCubit(getIt(), getIt()))
+    ..registerFactory<SignInCubit>(() => SignInCubit(getIt(), getIt(), getIt()))
     ..registerFactory<SignUpCubit>(() => SignUpCubit(getIt(), getIt()))
     ..registerFactory<ForgotPasswordCubit>(() => ForgotPasswordCubit(getIt()))
     ..registerFactory<OtpVerificationCubit>(() => OtpVerificationCubit(getIt()))
@@ -241,12 +261,19 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<CreateInvoice>(() => CreateInvoice(getIt()))
     ..registerLazySingleton<VoidInvoice>(() => VoidInvoice(getIt()))
     ..registerLazySingleton<ShareInvoice>(() => ShareInvoice(getIt()))
-    ..registerLazySingleton<UpdateInvoiceStatus>(
-        () => UpdateInvoiceStatus(getIt()))
+    ..registerLazySingleton<SendInvoice>(() => SendInvoice(getIt()))
+    ..registerLazySingleton<GetInvoiceTimeline>(() => GetInvoiceTimeline(getIt()))
+    ..registerLazySingleton<DownloadInvoicePdf>(() => DownloadInvoicePdf(getIt()))
+    ..registerLazySingleton<RecordInvoiceShared>(() => RecordInvoiceShared(getIt()))
     ..registerFactory<InvoicesCubit>(() => InvoicesCubit(getIt()))
-    ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(getIt()))
+    ..registerFactory<CreateInvoiceCubit>(() => CreateInvoiceCubit(
+          getIt(),
+          currency: getIt<BusinessContextCubit>().currencyCode,
+          vatRate: getIt<BusinessContextCubit>().defaultVatRate,
+        ))
     ..registerFactory<InvoiceDetailCubit>(
-      () => InvoiceDetailCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
+      () => InvoiceDetailCubit(getIt(), getIt(), getIt(), getIt(), getIt(),
+          getIt(), getIt(), getIt(), getIt(), getIt()),
     );
 
   // Payments feature (manual mark-as-paid — no gateway on invoices)
@@ -258,7 +285,8 @@ void configureDependencies(SharedPreferences prefs) {
       () => PaymentRepositoryImpl(getIt()),
     )
     ..registerLazySingleton<RecordPayment>(() => RecordPayment(getIt()))
-    ..registerLazySingleton<GetPayments>(() => GetPayments(getIt()));
+    ..registerLazySingleton<GetPayments>(() => GetPayments(getIt()))
+    ..registerLazySingleton<DeletePayment>(() => DeletePayment(getIt()));
 
   // Reports / Analysis feature
   getIt
@@ -307,6 +335,19 @@ void configureDependencies(SharedPreferences prefs) {
       () => SubscriptionCubit(getIt(), getIt(), getIt(), getIt()),
     );
 
+  // Notifications inbox + push registration (one app-wide cubit for badge + page)
+  getIt
+    ..registerLazySingleton<NotificationsRemoteDataSource>(() => NotificationsRemoteDataSourceImpl(getIt()))
+    ..registerLazySingleton<NotificationsRepository>(() => NotificationsRepositoryImpl(getIt()))
+    ..registerLazySingleton<GetNotifications>(() => GetNotifications(getIt()))
+    ..registerLazySingleton<MarkNotificationRead>(() => MarkNotificationRead(getIt()))
+    ..registerLazySingleton<MarkAllNotificationsRead>(() => MarkAllNotificationsRead(getIt()))
+    ..registerLazySingleton<RegisterPushDevice>(() => RegisterPushDevice(getIt()))
+    ..registerLazySingleton<UnregisterPushDevice>(() => UnregisterPushDevice(getIt()))
+    ..registerLazySingleton<WatchPushes>(() => WatchPushes(getIt()))
+    ..registerLazySingleton<NotificationsCubit>(
+        () => NotificationsCubit(getIt(), getIt(), getIt(), getIt(), getIt(), getIt()));
+
   // Expenses feature
   getIt
     ..registerLazySingleton<ExpenseRemoteDataSource>(
@@ -318,8 +359,11 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<CreateExpense>(() => CreateExpense(getIt()))
     ..registerLazySingleton<UpdateExpense>(() => UpdateExpense(getIt()))
     ..registerLazySingleton<DeleteExpense>(() => DeleteExpense(getIt()))
-    ..registerFactory<ExpensesCubit>(() => ExpensesCubit(getIt(), getIt()))
-    ..registerFactory<CreateExpenseCubit>(() => CreateExpenseCubit(getIt()));
+    ..registerLazySingleton<ScanReceipt>(() => ScanReceipt(getIt()))
+    ..registerLazySingleton<AttachReceipt>(() => AttachReceipt(getIt()))
+    ..registerLazySingleton<GetReceiptUrl>(() => GetReceiptUrl(getIt()))
+    ..registerFactory<ExpensesCubit>(() => ExpensesCubit(getIt(), getIt(), getIt()))
+    ..registerFactory<CreateExpenseCubit>(() => CreateExpenseCubit(getIt(), getIt(), getIt()));
 
   // Business profile / settings feature (edits the active business record)
   getIt
@@ -346,6 +390,58 @@ void configureDependencies(SharedPreferences prefs) {
   getIt.registerFactory<AccountCubit>(
     () => AccountCubit(getIt(), getIt(), getIt()),
   );
+
+  // Push service — orchestrates Android channel, iOS foreground options,
+  // foreground notification display, and deep-link tap routing.
+  // Registered as a lazy singleton so main.dart can call init() after DI.
+  getIt.registerLazySingleton<PushService>(
+    () => PushService(navigatorKey: rootNavigatorKey),
+  );
+
+  // Products & Services feature
+  getIt
+    ..registerLazySingleton<ProductRemoteDataSource>(
+      () => ProductRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<ProductRepository>(
+      () => ProductRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<GetProducts>(() => GetProducts(getIt()))
+    ..registerLazySingleton<GetProduct>(() => GetProduct(getIt()))
+    ..registerLazySingleton<GetProductInsights>(() => GetProductInsights(getIt()))
+    ..registerLazySingleton<CreateProduct>(() => CreateProduct(getIt()))
+    ..registerLazySingleton<UpdateProduct>(() => UpdateProduct(getIt()))
+    ..registerLazySingleton<DeleteProduct>(() => DeleteProduct(getIt()))
+    ..registerFactory<ProductsCubit>(
+      () => ProductsCubit(
+        getProducts: getIt(),
+        getProductInsights: getIt(),
+        createProduct: getIt(),
+        updateProduct: getIt(),
+        deleteProduct: getIt(),
+      ),
+    );
+
+  // Notification settings (prefs-backed)
+  getIt
+    ..registerLazySingleton<GetNotificationSettings>(
+      () => GetNotificationSettings(getIt(), getIt()),
+    )
+    ..registerLazySingleton<UpdateNotificationMaster>(
+      () => UpdateNotificationMaster(getIt(), getIt(), getIt()),
+    )
+    ..registerLazySingleton<UpdateNotificationType>(
+      () => UpdateNotificationType(getIt()),
+    )
+    ..registerFactory<NotificationSettingsCubit>(
+      () => NotificationSettingsCubit(getIt(), getIt(), getIt()),
+    );
+
+  // Fiscal settings (wired into ReportsRepository — registered above)
+  getIt
+    ..registerLazySingleton<GetFiscalSettings>(() => GetFiscalSettings(getIt()))
+    ..registerLazySingleton<UpdateFiscalSettings>(
+        () => UpdateFiscalSettings(getIt()));
 
   // AI Accountant feature
   getIt

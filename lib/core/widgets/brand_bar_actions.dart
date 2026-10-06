@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:go_router/go_router.dart';
+
+import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
+import '../../l10n/app_localizations.dart';
 import '../settings/cubit/locale_cubit.dart';
 import '../settings/cubit/theme_cubit.dart';
 import '../theme/app_colors.dart';
-import 'app_snackbar.dart';
 
 /// The top-bar action controls — theme toggle, notifications and EN/AR toggle —
 /// each in its OWN round brand-gradient chip (mirroring the bottom nav bar),
@@ -30,9 +33,13 @@ class BrandBarActions extends StatelessWidget {
   }
 }
 
-/// A single round gradient chip that frames one control.
-class _ActionChip extends StatelessWidget {
-  const _ActionChip({required this.child, this.onTap, this.tooltip});
+/// A single round gradient chip that frames one app-bar control.
+///
+/// Used by [BrandBarActions] for the theme/notifications/language toggles, and
+/// available to any screen that needs an additional app-bar icon action to match
+/// the same visual style (D3 — app-bar icon consistency).
+class AppBarActionChip extends StatelessWidget {
+  const AppBarActionChip({required this.child, this.onTap, this.tooltip, super.key});
 
   final Widget child;
   final VoidCallback? onTap;
@@ -88,7 +95,7 @@ class _ThemeToggle extends StatelessWidget {
         final bool isDark = mode == ThemeMode.dark ||
             (mode == ThemeMode.system &&
                 MediaQuery.platformBrightnessOf(context) == Brightness.dark);
-        return _ActionChip(
+        return AppBarActionChip(
           tooltip: 'Toggle theme',
           onTap: () => context.read<ThemeCubit>().toggle(),
           child: Icon(
@@ -108,10 +115,15 @@ class _NotificationButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _ActionChip(
-      tooltip: 'Notifications',
-      onTap: () => AppSnackbar.info(context, 'No new notifications yet'),
-      child: const Icon(Icons.notifications_none_rounded, size: 20),
+    final int unread = context.select<NotificationsCubit, int>((NotificationsCubit c) => c.state.unread);
+    return AppBarActionChip(
+      tooltip: AppLocalizations.of(context)!.tooltipNotifications,
+      onTap: () => context.push('/notifications'),
+      child: Badge(
+        isLabelVisible: unread > 0,
+        label: Text(unread > 9 ? '9+' : '$unread'),
+        child: Icon(unread > 0 ? Icons.notifications_active_outlined : Icons.notifications_none_rounded, size: 20),
+      ),
     );
   }
 }
@@ -124,7 +136,7 @@ class _LocaleToggle extends StatelessWidget {
     return BlocBuilder<LocaleCubit, Locale>(
       builder: (BuildContext context, Locale locale) {
         final bool isArabic = locale.languageCode == 'ar';
-        return _ActionChip(
+        return AppBarActionChip(
           tooltip: 'Toggle language',
           onTap: () => context.read<LocaleCubit>().toggle(),
           child: Text(

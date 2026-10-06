@@ -1,3 +1,4 @@
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/injection.dart';
@@ -5,7 +6,9 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/animated_count_text.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/gradient_fab.dart';
-import '../../../../core/widgets/raqimo_header.dart';
+import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../cubit/expenses_cubit.dart';
 import '../cubit/expenses_state.dart';
 import '../widgets/expense_tile.dart';
@@ -36,69 +39,75 @@ class _ExpensesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: <Widget>[
-            const RaqimoHeader(title: 'Expenses'),
-            Expanded(
-              child: BlocBuilder<ExpensesCubit, ExpensesState>(
-                builder: (context, state) => switch (state) {
-                  ExpensesLoading() =>
-                    const Center(child: CircularProgressIndicator()),
-                  ExpensesError(:final message) => Center(
-                      child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        Text(message),
-                        const SizedBox(height: 12),
-                        ElevatedButton(
-                          onPressed: () => context.read<ExpensesCubit>().load(),
-                          child: const Text('Retry'),
-                        ),
-                      ]),
-                    ),
-                  ExpensesLoaded(:final expenses) when expenses.isEmpty =>
-                    _EmptyView(onAdd: () => _openCreate(context)),
-                  ExpensesLoaded(:final expenses) => RefreshIndicator(
-                      onRefresh: () => context.read<ExpensesCubit>().load(),
-                      child: CustomScrollView(slivers: [
-                        SliverToBoxAdapter(
-                          child: _TotalBanner(
-                            total: state.totalAmount,
-                            count: expenses.length,
-                            currencyCode: state.currencyCode,
-                          ),
-                        ),
-                        SliverList.separated(
-                          itemCount: expenses.length,
-                          separatorBuilder: (_, __) =>
-                              const SizedBox(height: 4),
-                          itemBuilder: (_, i) => ExpenseTile(
-                            expense: expenses[i],
-                            onDelete: () async {
-                              final String? err = await context
-                                  .read<ExpensesCubit>()
-                                  .delete(expenses[i].id);
-                              if (err != null && context.mounted) {
-                                AppSnackbar.error(context, err);
-                              }
-                            },
-                          ),
-                        ),
-                        const SliverPadding(
-                            padding: EdgeInsets.only(bottom: 108)),
-                      ]),
-                    ),
-                },
-              ),
+      // Use RaqimoAppBar (not RaqimoHeader) — pushed route; brand cluster
+      // must not appear here (CLAUDE.md §P1-2).
+      appBar: RaqimoAppBar(title: AppLocalizations.of(context)!.expensesTitle),
+      body: BlocBuilder<ExpensesCubit, ExpensesState>(
+        builder: (context, state) => switch (state) {
+          ExpensesLoading() =>
+            const Center(child: CircularProgressIndicator()),
+          ExpensesError(:final message) => Center(
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(message),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  onPressed: () => context.read<ExpensesCubit>().load(),
+                  child: Text(AppLocalizations.of(context)!.retry),
+                ),
+              ]),
             ),
-          ],
-        ),
+          ExpensesLoaded(:final expenses) when expenses.isEmpty =>
+            _EmptyView(onAdd: () => _openCreate(context)),
+          ExpensesLoaded(:final expenses) => RefreshIndicator(
+              onRefresh: () => context.read<ExpensesCubit>().load(),
+              child: CustomScrollView(slivers: [
+                SliverToBoxAdapter(
+                  child: _TotalBanner(
+                    total: state.totalAmount,
+                    count: expenses.length,
+                    currencyCode: state.currencyCode,
+                  ),
+                ),
+                SliverList.separated(
+                  itemCount: expenses.length,
+                  separatorBuilder: (_, __) =>
+                      const SizedBox(height: 4),
+                  itemBuilder: (_, i) => ExpenseTile(
+                    expense: expenses[i],
+                    onOpenReceipt: () async {
+                      final (String? url, String? err) =
+                          await context.read<ExpensesCubit>().receiptUrl(expenses[i].id);
+                      if (url != null) {
+                        await launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
+                      } else if (err != null && context.mounted) {
+                        AppSnackbar.error(context, err);
+                      }
+                    },
+                    onDelete: () async {
+                      final String? err = await context
+                          .read<ExpensesCubit>()
+                          .delete(expenses[i].id);
+                      if (err != null && context.mounted) {
+                        AppSnackbar.error(context, err);
+                      }
+                    },
+                  ),
+                ),
+                SliverPadding(
+                    padding: EdgeInsets.only(
+                        bottom: RaqimoBottomNavBar.listClearance(context))),
+              ]),
+            ),
+        },
       ),
-      // Bottom-right so it never crowds the centre AI button.
-      floatingActionButton: GradientFab(
-        heroTag: 'fab_record_expense',
-        icon: Icons.add,
-        onPressed: () => _openCreate(context),
+      // Lift FAB above the floating nav pill (AppShell extendBody: true).
+      floatingActionButton: Padding(
+        padding: RaqimoBottomNavBar.fabPadding(context),
+        child: GradientFab(
+          heroTag: 'fab_record_expense',
+          icon: Icons.add,
+          onPressed: () => _openCreate(context),
+        ),
       ),
     );
   }
@@ -124,7 +133,7 @@ class _TotalBanner extends StatelessWidget {
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Total this period', style: Theme.of(context).textTheme.bodySmall),
+            Text(AppLocalizations.of(context)!.totalThisPeriod, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 4),
             AnimatedCountText.money(
               total,
@@ -142,7 +151,7 @@ class _TotalBanner extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
-            '$count expense${count == 1 ? '' : 's'}',
+            AppLocalizations.of(context)!.expenseCount(count),
             style: const TextStyle(color: AppColors.negative, fontWeight: FontWeight.w600, fontSize: 13),
           ),
         ),
@@ -169,10 +178,10 @@ class _EmptyView extends StatelessWidget {
             child: const Icon(Icons.receipt_long_outlined, size: 36, color: AppColors.negative),
           ),
           const SizedBox(height: 20),
-          Text('No expenses yet', style: Theme.of(context).textTheme.titleMedium),
+          Text(AppLocalizations.of(context)!.noExpensesYet, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           Text(
-            'Track your business expenses to see accurate profit & loss.',
+            AppLocalizations.of(context)!.trackExpensesBody,
             style: Theme.of(context).textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
@@ -180,7 +189,7 @@ class _EmptyView extends StatelessWidget {
           ElevatedButton.icon(
             onPressed: onAdd,
             icon: const Icon(Icons.add),
-            label: const Text('Record first expense'),
+            label: Text(AppLocalizations.of(context)!.recordFirstExpense),
           ),
         ]),
       ),

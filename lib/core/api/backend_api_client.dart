@@ -55,8 +55,46 @@ class BackendApiClient {
         body: body != null ? jsonEncode(body) : null,
       ));
 
-  Future<dynamic> delete(String path) =>
-      _send(() async => http.delete(_uri(path), headers: _headers()));
+  Future<dynamic> put(String path, {Object? body}) => _send(() async => http.put(
+        _uri(path),
+        headers: _headers(),
+        body: body != null ? jsonEncode(body) : null,
+      ));
+
+  Future<dynamic> delete(String path, {Object? body}) => _send(() async => http.delete(
+        _uri(path),
+        headers: _headers(),
+        body: body != null ? jsonEncode(body) : null,
+      ));
+
+  /// Every row of a paginated list endpoint (`{ data, pagination: { total } }`),
+  /// fetched 100 at a time — list endpoints default to 25 rows, which would
+  /// silently hide older invoices/customers/expenses. Capped at [max].
+  Future<List<dynamic>> getAll(String path, {Map<String, String?>? query, int max = 2000}) async {
+    final List<dynamic> out = <dynamic>[];
+    int offset = 0;
+    while (true) {
+      final dynamic page = await get(path, query: <String, String?>{...?query, 'limit': '100', 'offset': '$offset'});
+      final List<dynamic> rows = page is List ? page : (page is Map && page['data'] is List ? page['data'] as List<dynamic> : const <dynamic>[]);
+      out.addAll(rows);
+      final dynamic pagination = page is Map ? page['pagination'] : null;
+      final int total = pagination is Map ? ((pagination['total'] as num?)?.toInt() ?? out.length) : out.length;
+      offset += rows.length;
+      if (rows.isEmpty || offset >= total || out.length >= max) break;
+    }
+    return out;
+  }
+
+  /// Raw bytes (e.g. the invoice PDF). Same auth, refresh and error mapping as
+  /// the JSON calls; errors still arrive as the JSON error envelope.
+  Future<List<int>> getBytes(String path) async {
+    http.Response res = await _run(() async => http.get(_uri(path), headers: _headers()));
+    if (res.statusCode == 401 && await _tryRefresh()) {
+      res = await _run(() async => http.get(_uri(path), headers: _headers()));
+    }
+    if (res.statusCode >= 400) return _parse(res) as List<int>; // throws
+    return res.bodyBytes;
+  }
 
   Uri _uri(String path, [Map<String, String?>? query]) {
     final Uri uri = Uri.parse('$_base$path');
@@ -149,7 +187,8 @@ class BackendApiClient {
       throw BackendApiException(res.statusCode, 'Unexpected response from the server.');
     }
     if (res.statusCode >= 400) {
-      throw BackendApiException(res.statusCode, _friendlyMessage(res.statusCode, decoded));
+      final String? code = decoded is Map ? decoded['code']?.toString() : null;
+      throw BackendApiException(res.statusCode, _friendlyMessage(res.statusCode, decoded), code: code);
     }
     return decoded;
   }
@@ -171,10 +210,14 @@ class BackendApiClient {
 }
 
 class BackendApiException implements Exception {
-  const BackendApiException(this.statusCode, this.message, {this.isNetwork = false});
+  const BackendApiException(this.statusCode, this.message, {this.isNetwork = false, this.code});
 
   final int statusCode;
   final String message;
+
+  /// Stable machine code from the backend (e.g. `free_plan_limit`,
+  /// `ai_daily_limit`, `too_many_requests`) — branch on this, not on text.
+  final String? code;
 
   /// True when the failure was transport-level (offline / timeout / unreachable)
   /// rather than an HTTP error response — lets the UI show an offline state.

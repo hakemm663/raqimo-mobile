@@ -5,7 +5,8 @@ import '../../domain/entities/chat_message.dart';
 ///
 /// Backend contract (see backend AiService.ask):
 ///  - answer:   { type:'answer',   answer, conversationId, ... }
-///  - proposal: { type:'proposal', message, proposals:[{id,tool,arguments}], conversationId }
+///  - proposal: { type:'proposal', message, proposals:[{id,tool,arguments,summary,problems}], conversationId }
+///    arguments are snake_case exactly as they will be executed.
 class AiAskResultModel {
   static AiAskResult fromJson(Map<String, dynamic> json) {
     final String conversationId = (json['conversationId'] as String?) ?? '';
@@ -19,6 +20,8 @@ class AiAskResultModel {
           id: m['id'] as String,
           tool: (m['tool'] as String?) ?? 'unknown',
           arguments: (m['arguments'] as Map?)?.cast<String, dynamic>() ?? <String, dynamic>{},
+          summary: m['summary'] as String?,
+          problems: (m['problems'] as List<dynamic>? ?? const <dynamic>[]).map((dynamic e) => e.toString()).toList(growable: false),
         );
       }).toList(growable: false);
 

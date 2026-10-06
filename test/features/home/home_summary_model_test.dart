@@ -33,7 +33,7 @@ void main() {
       expect(s.expensesChangePct, 3.2);
     });
 
-    test('maps a flat-zero change to null so the chip hides (no dead 0.0%)', () {
+    test('stat-card flat-zero change hides the chip (nz maps 0 -> null)', () {
       final HomeSummaryModel s = HomeSummaryModel.fromJson(<String, dynamic>{
         'revenue': 100,
         'revenue_change_pct': 0,
@@ -46,16 +46,35 @@ void main() {
       expect(s.revenueChangePct, isNull);
       expect(s.collectedChangePct, isNull);
       expect(s.expensesChangePct, isNull);
-      // Hero change stays non-null (0 => "No change vs last month").
+    });
+
+    test('hero change is null when the backend sends no prior basis', () {
+      // No net_cash_change_pct / net_profit_change_pct in the payload => there
+      // is no comparison, so the hero HIDES the chip (METRICS.md §6).
+      final HomeSummaryModel s = HomeSummaryModel.fromJson(<String, dynamic>{
+        'net_cash': 500,
+      });
+      expect(s.netProfitChangePct, isNull);
+    });
+
+    test('hero change preserves a real 0 (distinct from null -> "No change")',
+        () {
+      final HomeSummaryModel s = HomeSummaryModel.fromJson(<String, dynamic>{
+        'net_cash_change_pct': 0,
+      });
       expect(s.netProfitChangePct, 0);
     });
 
-    test('defaults missing numeric fields to 0 and currency to EGP', () {
+    test('collection_rate is null when absent -> render "—", never 0%', () {
+      final HomeSummaryModel s = HomeSummaryModel.fromJson(<String, dynamic>{});
+      expect(s.collectionRate, isNull);
+    });
+
+    test('defaults missing amount fields to 0 and currency to EGP', () {
       final HomeSummaryModel s = HomeSummaryModel.fromJson(<String, dynamic>{});
 
       expect(s.netProfit, 0);
       expect(s.revenue, 0);
-      expect(s.collectionRate, 0);
       expect(s.outstandingInvoiceCount, 0);
       expect(s.revenueChangePct, isNull);
       expect(s.currencyCode, 'EGP');

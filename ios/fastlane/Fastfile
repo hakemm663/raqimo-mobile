@@ -1,0 +1,76 @@
+# ios/fastlane/Fastfile
+# Fastlane lanes for iOS.
+# See docs/RELEASE.md §G2 for required secrets and first-time setup.
+#
+# ── IMPORTANT — iOS signing requires owner action ────────────────────────────
+# Before any iOS lane can run, the owner must:
+#   1. Log in to Apple Developer Program (team account required).
+#   2. Create App IDs for com.raqimo.app and com.raqimo.app.dev.
+#   3. Provision distribution and development profiles using `fastlane match`
+#      (code-signing certificates stored in a private git repo) OR manage
+#      profiles manually in Xcode (Signing & Capabilities → Automatic signing).
+#   4. Add MATCH_GIT_URL, MATCH_PASSWORD to CI secrets (if using match).
+#   5. Add APNs auth key (.p8) to Firebase Cloud Messaging settings.
+#
+# Prerequisites (run once, in addition to fastlane gem):
+#   fastlane add_plugin firebase_app_distribution
+#
+# Required environment variables / secrets:
+#   FIREBASE_TOKEN              – firebase login:ci output
+#   FIREBASE_IOS_APP_ID         – iOS App ID from Firebase console
+#                                  Format: "1:123456789:ios:abcdef"
+#   FIREBASE_TESTER_GROUPS      – comma-separated tester group aliases
+#   MATCH_GIT_URL               – private git repo URL for code-signing certs
+#   MATCH_PASSWORD              – encryption passphrase for match certificates
+#
+# Usage:
+#   fastlane ios beta             # prod IPA → Firebase App Distribution
+#   fastlane ios upload_tf        # prod IPA → TestFlight (owner-gated)
+
+default_platform(:ios)
+
+platform :ios do
+  # ── QA / beta lane — prod IPA to Firebase App Distribution ───────────────
+  desc "Build prod release IPA and upload to Firebase App Distribution"
+  lane :beta do
+    # Sync code-signing certificates and profiles (requires match setup — see
+    # docs/RELEASE.md §G2 for one-time setup instructions).
+    # sync_code_signing(type: "adhoc")
+
+    # Build the release IPA.
+    build_app(
+      workspace: "Runner.xcworkspace",
+      scheme: "Runner",
+      configuration: "Release",
+      export_method: "ad-hoc",
+      export_options: {
+        provisioningProfiles: {
+          "com.raqimo.app" => "match AdHoc com.raqimo.app",
+        },
+      },
+      xcargs: "-allowProvisioningUpdates",
+    )
+
+    # Upload to Firebase App Distribution.
+    firebase_app_distribution(
+      app: ENV.fetch("FIREBASE_IOS_APP_ID"),
+      groups: ENV.fetch("FIREBASE_TESTER_GROUPS", "qa-team"),
+      release_notes: "Branch: #{`git rev-parse --abbrev-ref HEAD`.strip} · #{`git log -1 --pretty=%s`.strip}",
+      firebase_cli_token: ENV["FIREBASE_TOKEN"],
+    )
+  end
+
+  # ── TestFlight upload — owner-gated, requires App Store Connect API key ───
+  desc "Build prod release IPA and upload to TestFlight (owner-gated)"
+  lane :upload_tf do
+    # See: https://docs.fastlane.tools/app-store-connect-api/
+    # api_key = app_store_connect_api_key(
+    #   key_id: ENV["ASC_KEY_ID"],
+    #   issuer_id: ENV["ASC_ISSUER_ID"],
+    #   key_filepath: ENV["ASC_KEY_PATH"],
+    # )
+    UI.important("TestFlight upload requires App Store Connect API key and provisioning profiles. Configure then uncomment the lines above and the upload_to_testflight action below.")
+    # build_app(workspace: "Runner.xcworkspace", scheme: "Runner", configuration: "Release")
+    # upload_to_testflight(api_key: api_key)
+  end
+end

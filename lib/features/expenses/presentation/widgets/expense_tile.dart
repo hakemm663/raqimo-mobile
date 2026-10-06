@@ -2,32 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/widgets/pressable_card.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/expense.dart';
 
 class ExpenseTile extends StatelessWidget {
-  const ExpenseTile({super.key, required this.expense, this.onDelete});
+  const ExpenseTile({super.key, required this.expense, this.onDelete, this.onOpenReceipt});
   final Expense expense;
   final VoidCallback? onDelete;
 
+  /// Shown only when a receipt is actually stored for this expense.
+  final VoidCallback? onOpenReceipt;
+
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      child: Material(
-        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-        borderRadius: BorderRadius.circular(14),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onLongPress: onDelete != null ? () => _confirmDelete(context) : null,
-          child: Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                  color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
-            ),
-            child: Row(
+    return PressableCard(
+      onLongPress: onDelete != null ? () => _confirmDelete(context) : null,
+      child: Row(
               children: <Widget>[
                 Container(
                   width: 40,
@@ -53,12 +44,18 @@ class ExpenseTile extends StatelessWidget {
                               ?.copyWith(fontWeight: FontWeight.w600)),
                       const SizedBox(height: 2),
                       Text(
-                        '${expense.category ?? 'Other'} · ${DateFormat('MMM d').format(expense.spentAt)}',
+                        '${_localizedCategory(context, expense.category)} · ${DateFormat('MMM d').format(expense.spentAt)}',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
                   ),
                 ),
+                if (expense.hasReceipt && onOpenReceipt != null)
+                  IconButton(
+                    icon: const Icon(Icons.receipt_long_outlined, size: 20),
+                    tooltip: AppLocalizations.of(context)!.receiptTooltip,
+                    onPressed: onOpenReceipt,
+                  ),
                 const SizedBox(width: 8),
                 Text(
                   formatMoney(expense.amount, currencyCode: expense.currency),
@@ -69,29 +66,43 @@ class ExpenseTile extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
     );
   }
 
   Future<void> _confirmDelete(BuildContext context) async {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final ok = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog.adaptive(
-        title: const Text('Delete expense?'),
-        content: Text('Remove "${expense.description}" permanently?'),
+        title: Text(l.deleteExpenseTitle),
+        content: Text(l.deleteExpenseBody(expense.description)),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(l.cancel)),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: TextButton.styleFrom(foregroundColor: AppColors.negative),
-            child: const Text('Delete'),
+            child: Text(l.delete),
           ),
         ],
       ),
     );
     if (ok == true) onDelete?.call();
+  }
+
+  String _localizedCategory(BuildContext context, String? category) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    return switch (category) {
+      'Office & Supplies' => l.expenseCatOfficeSupplies,
+      'Salaries & Payroll' => l.expenseCatSalariesPayroll,
+      'Marketing & Ads' => l.expenseCatMarketingAds,
+      'Software & Subscriptions' => l.expenseCatSoftwareSubscriptions,
+      'Travel & Transportation' => l.expenseCatTravelTransportation,
+      'Utilities & Bills' => l.expenseCatUtilitiesBills,
+      'Equipment' => l.expenseCatEquipment,
+      'Rent' => l.expenseCatRent,
+      'Legal & Professional' => l.expenseCatLegalProfessional,
+      _ => l.expenseCatOther,
+    };
   }
 
   IconData _iconFor(String? category) => switch (category) {

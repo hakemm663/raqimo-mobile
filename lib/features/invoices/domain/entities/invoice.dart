@@ -22,6 +22,11 @@ class Invoice {
   final InvoiceCustomer? customer;
   final List<InvoiceItem> items;
 
+  /// Lifecycle permissions computed by the backend (the database enforces the
+  /// same rules). Defaults keep older payloads working.
+  final bool canVoid;
+  final bool canRecordPayment;
+
   const Invoice({
     required this.id,
     required this.invoiceNumber,
@@ -41,8 +46,17 @@ class Invoice {
     required this.updatedAt,
     this.customer,
     required this.items,
+    this.canVoid = false,
+    this.canRecordPayment = false,
   });
 
   double get outstanding => (total - amountPaid).clamp(0.0, double.infinity);
-  bool get isShareable => status == InvoiceStatus.sent || status == InvoiceStatus.paid;
+
+  bool get isDraft => status == InvoiceStatus.draft;
+
+  /// Every issued, non-void invoice has a public link — overdue and partly
+  /// paid ones are exactly the ones worth re-sharing as a reminder.
+  /// DB statuses: draft | sent | partial | paid | overdue | void (→ voided).
+  /// `cancelled` is not a DB value (contract §A); the check is removed.
+  bool get isShareable => status != InvoiceStatus.draft && status != InvoiceStatus.voided;
 }

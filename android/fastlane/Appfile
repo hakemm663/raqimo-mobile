@@ -1,0 +1,6 @@
+# android/fastlane/Appfile
+# Application-level Fastlane configuration for Android.
+# See docs/RELEASE.md §G2 for full setup instructions.
+
+# The prod application ID (no .dev suffix).
+package_name("com.raqimo.app")

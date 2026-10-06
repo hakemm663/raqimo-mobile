@@ -1,5 +1,9 @@
 import '../../domain/entities/chat_message.dart';
 
+/// Typed action-notice token — maps to a localized string in the view layer
+/// so the Cubit stays locale-agnostic.
+enum ChatActionNotice { done, cancelled }
+
 sealed class ChatState {
   const ChatState();
 }
@@ -19,7 +23,7 @@ class ChatLoaded extends ChatState {
 
   /// Transient, one-shot UI notices — cleared via [dismissNotice], never
   /// persisted, never re-shown on the next build.
-  final String? actionNotice;
+  final ChatActionNotice? actionNotice;
   final String? sendError;
 
   const ChatLoaded(
@@ -32,7 +36,7 @@ class ChatLoaded extends ChatState {
   ChatLoaded copyWith({
     List<ChatMessage>? messages,
     bool? sending,
-    String? actionNotice,
+    ChatActionNotice? actionNotice,
     String? sendError,
     bool clearNotice = false,
   }) {

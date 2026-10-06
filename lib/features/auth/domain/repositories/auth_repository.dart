@@ -30,6 +30,11 @@ abstract interface class AuthRepository {
   /// via [watchAuthState], not this call's return value.
   Future<Either<Failure, Unit>> signInWithGoogle();
 
+  /// Runs the native Apple ID sign-in flow and exchanges the identity token +
+  /// nonce for a Supabase session; on success the new session arrives via
+  /// [watchAuthState]. iOS-only (guarded platform-side by the data source).
+  Future<Either<Failure, Unit>> signInWithApple();
+
   /// Sends a password-recovery email containing a numeric OTP.
   Future<Either<Failure, Unit>> sendPasswordResetEmail(String email);
 

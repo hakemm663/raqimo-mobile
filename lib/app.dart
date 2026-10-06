@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/business/business_context.dart';
+import 'l10n/app_localizations.dart';
 import 'core/di/injection.dart';
 import 'core/router/app_router.dart';
 import 'core/settings/cubit/locale_cubit.dart';
@@ -14,6 +14,7 @@ import 'core/settings/local_settings_store.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 import 'features/auth/presentation/cubit/auth_state.dart';
+import 'features/notifications/presentation/cubit/notifications_cubit.dart';
 
 class RaqimoApp extends StatefulWidget {
   const RaqimoApp({super.key});
@@ -53,6 +54,7 @@ class _RaqimoAppState extends State<RaqimoApp> {
         BlocProvider<ThemeCubit>.value(value: getIt<ThemeCubit>()),
         BlocProvider<LocaleCubit>.value(value: getIt<LocaleCubit>()),
         BlocProvider<BusinessContextCubit>.value(value: getIt<BusinessContextCubit>()),
+        BlocProvider<NotificationsCubit>.value(value: getIt<NotificationsCubit>()),
       ],
       child: BlocListener<AuthCubit, AuthState>(
         listener: (context, authState) {
@@ -63,10 +65,13 @@ class _RaqimoAppState extends State<RaqimoApp> {
             FlutterNativeSplash.remove();
           }
           final biz = context.read<BusinessContextCubit>();
+          final NotificationsCubit inbox = context.read<NotificationsCubit>();
           if (authState is Authenticated) {
             biz.load();
+            inbox.start();
           } else if (authState is Unauthenticated) {
             biz.reset();
+            inbox.reset();
           }
         },
         child: Builder(
@@ -97,12 +102,8 @@ class _RaqimoAppState extends State<RaqimoApp> {
                 );
               },
               routerConfig: _router,
-              supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
-              localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
             );
           },
         ),

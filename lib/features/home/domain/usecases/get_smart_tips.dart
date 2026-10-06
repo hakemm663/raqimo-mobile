@@ -83,8 +83,7 @@ class GetSmartTips {
       SmartTip(
         messageEn: '$count ${count == 1 ? 'invoice is' : 'invoices are'} '
             'overdue — a quick reminder could bring in $money.',
-        messageAr:
-            '$count ${count == 1 ? 'فاتورة متأخرة' : 'فواتير متأخرة'} — '
+        messageAr: '$count ${count == 1 ? 'فاتورة متأخرة' : 'فواتير متأخرة'} — '
             'تذكير بسيط ممكن يرجّعلك $money.',
         actionLabelEn: 'Send reminders',
         actionLabelAr: 'أرسل تذكير',
@@ -124,15 +123,17 @@ class GetSmartTips {
   void _addLowCollection(List<_ScoredTip> out, SmartTipsInput input) {
     final HomeSummary? s = input.summary;
     if (s == null || s.revenue <= 0) return;
-    if (s.collectionRate >= lowCollectionRateThreshold) return;
+    // Null rate => no invoices issued in-period; there is nothing to chase.
+    final double? rate = s.collectionRate;
+    if (rate == null || rate >= lowCollectionRateThreshold) return;
     final double toChase = (s.revenue - s.collected).clamp(0, double.infinity);
     final String money = formatMoney(toChase, currencyCode: s.currencyCode);
     out.add(_ScoredTip(
       _score(3, toChase),
       SmartTip(
-        messageEn: "You've collected ${s.collectionRate.round()}% of what you "
+        messageEn: "You've collected ${rate.round()}% of what you "
             'billed — $money still to chase.',
-        messageAr: 'حصّلت ${s.collectionRate.round()}% من اللي فوترته — '
+        messageAr: 'حصّلت ${rate.round()}% من اللي فوترته — '
             'لسه $money محتاج تحصّلهم.',
         actionLabelEn: 'Chase payments',
         actionLabelAr: 'تابع التحصيل',
@@ -197,7 +198,7 @@ class GetSmartTips {
     final HomeSummary? s = input.summary;
     if (s == null || s.netProfit <= 0) return;
     final String money = formatMoney(s.netProfit, currencyCode: s.currencyCode);
-    final double up = s.netProfitChangePct;
+    final double up = s.netProfitChangePct ?? 0;
     final bool grew = up > 0;
     out.add(_ScoredTip(
       _score(1, s.netProfit),

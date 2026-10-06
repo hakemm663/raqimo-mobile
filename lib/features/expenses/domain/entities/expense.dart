@@ -7,6 +7,7 @@ class Expense {
     required this.spentAt,
     this.category,
     this.receiptUrl,
+    this.hasReceipt = false,
   });
 
   final String id;
@@ -16,6 +17,9 @@ class Expense {
   final DateTime spentAt;
   final String? category;
   final String? receiptUrl;
+
+  /// A receipt file is stored privately for this expense.
+  final bool hasReceipt;
 }
 
 const List<String> kExpenseCategories = [

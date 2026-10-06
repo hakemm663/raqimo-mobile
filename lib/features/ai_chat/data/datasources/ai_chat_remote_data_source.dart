@@ -5,6 +5,7 @@ abstract interface class AiChatRemoteDataSource {
     required String question,
     String? conversationId,
     List<Map<String, String>> history,
+    String locale,
   });
   Future<void> confirm(String proposalId);
   Future<void> reject(String proposalId);
@@ -20,9 +21,14 @@ class AiChatRemoteDataSourceImpl implements AiChatRemoteDataSource {
     required String question,
     String? conversationId,
     List<Map<String, String>> history = const <Map<String, String>>[],
+    String locale = 'en',
   }) async {
     final dynamic data = await _client.post('/ai/ask', body: {
       'question': question,
+      // The deployed backend AskDto rejects unknown fields (whitelist: true),
+      // so we must NOT send `language` — it 400s every request ("property
+      // language should not exist"). The backend auto-detects Arabic from the
+      // question text. Re-add once AskDto accepts `language?` (docs §AI-1).
       if (conversationId != null) 'conversationId': conversationId,
       if (history.isNotEmpty) 'history': history,
     });

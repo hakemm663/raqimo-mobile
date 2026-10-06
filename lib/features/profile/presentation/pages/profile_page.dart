@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
+import '../../../notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/business/business_context.dart';
+import '../../../notifications/presentation/pages/notification_settings_page.dart';
+import 'privacy_policy_page.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/settings/cubit/locale_cubit.dart';
 import '../../../../core/settings/cubit/theme_cubit.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/raqimo_header.dart';
+import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../auth/domain/entities/app_user.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
@@ -16,6 +19,8 @@ import '../../../auth/presentation/cubit/auth_state.dart';
 import '../../../business_profile/domain/entities/business_profile.dart';
 import '../../../business_profile/presentation/cubit/business_profile_cubit.dart';
 import '../../../business_profile/presentation/cubit/business_profile_state.dart';
+import '../../../../core/widgets/raqimo_bottom_nav_bar.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -35,97 +40,107 @@ class _ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: <Widget>[
-            const RaqimoHeader(title: 'Profile'),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
-                children: <Widget>[
-                  const _UserHeaderCard(),
-                  const SizedBox(height: 24),
-                  SectionCard(
-                    title: 'Account',
-                    icon: Icons.manage_accounts_outlined,
-                    childrenPadding: EdgeInsets.zero,
-                    children: <Widget>[
-                      _NavTile(
-                        icon: Icons.badge_outlined,
-                        color: AppColors.brand,
-                        title: 'Account & security',
-                        subtitle: 'Owner details, contact & delete account',
-                        onTap: () => context.push('/account'),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  const SectionCard(
-                    title: 'Appearance',
-                    icon: Icons.palette_outlined,
-                    childrenPadding: EdgeInsets.symmetric(vertical: 4),
-                    children: <Widget>[_ThemeTile(), _LocaleTile()],
-                  ),
-                  const SizedBox(height: 20),
-                  SectionCard(
-                    title: 'App info',
-                    icon: Icons.info_outline,
-                    childrenPadding: const EdgeInsets.symmetric(vertical: 4),
-                    children: <Widget>[
-                      const ListTile(
-                        leading: Icon(Icons.tag_outlined),
-                        title: Text('Version'),
-                        trailing:
-                            Text('0.1.0', style: TextStyle(color: AppColors.brand)),
-                      ),
-                      ListTile(
-                        leading: const Icon(Icons.shield_outlined),
-                        title: const Text('Privacy Policy'),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () {},
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.negative,
-                      side: const BorderSide(color: AppColors.negative),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14)),
-                    ),
-                    onPressed: () => _confirmSignOut(context),
-                    icon: const Icon(Icons.logout),
-                    label: const Text('Sign out'),
-                  ),
-                ],
+      // Pushed via root navigator — no brand cluster, just back + title.
+      appBar: RaqimoAppBar(title: l.profileTitle),
+      body: ListView(
+        padding: EdgeInsets.fromLTRB(
+            16, 4, 16, RaqimoBottomNavBar.listClearance(context)),
+        children: <Widget>[
+          const _UserHeaderCard(),
+          const SizedBox(height: 24),
+          SectionCard(
+            title: l.sectionAccountTitle,
+            icon: Icons.manage_accounts_outlined,
+            childrenPadding: EdgeInsets.zero,
+            children: <Widget>[
+              _NavTile(
+                icon: Icons.badge_outlined,
+                color: AppColors.brand,
+                title: l.accountAndSecurity,
+                subtitle: l.accountAndSecuritySubtitle,
+                onTap: () => context.push('/account'),
               ),
+              const Divider(height: 1, indent: 60),
+              _NavTile(
+                icon: Icons.notifications_outlined,
+                color: AppColors.info,
+                title: l.notificationsTitle,
+                subtitle: l.profileNotificationsSubtitle,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const NotificationSettingsPage(),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          SectionCard(
+            title: l.sectionAppearance,
+            icon: Icons.palette_outlined,
+            childrenPadding: const EdgeInsets.symmetric(vertical: 4),
+            children: const <Widget>[_ThemeTile(), _LocaleTile()],
+          ),
+          const SizedBox(height: 20),
+          SectionCard(
+            title: l.sectionAppInfo,
+            icon: Icons.info_outline,
+            childrenPadding: const EdgeInsets.symmetric(vertical: 4),
+            children: <Widget>[
+              ListTile(
+                leading: const Icon(Icons.tag_outlined),
+                title: Text(l.version),
+                trailing:
+                    const Text('0.1.0', style: TextStyle(color: AppColors.brand)),
+              ),
+              ListTile(
+                leading: const Icon(Icons.shield_outlined),
+                title: Text(l.privacyPolicy),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const PrivacyPolicyPage(),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.negative,
+              side: const BorderSide(color: AppColors.negative),
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14)),
             ),
-          ],
-        ),
+            onPressed: () => _confirmSignOut(context),
+            icon: const Icon(Icons.logout),
+            label: Text(l.signOut),
+          ),
+        ],
       ),
     );
   }
 
   Future<void> _confirmSignOut(BuildContext context) async {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final AuthCubit authCubit = context.read<AuthCubit>();
     final bool? ok = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog.adaptive(
-        title: const Text('Sign out?'),
-        content: const Text(
-            'You will need to sign in again to access your account.'),
+        title: Text(l.signOutTitle),
+        content: Text(l.signOutBody),
         actions: <Widget>[
           TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancel')),
+              child: Text(l.cancel)),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: TextButton.styleFrom(foregroundColor: AppColors.negative),
-            child: const Text('Sign out'),
+            child: Text(l.signOut),
           ),
         ],
       ),
@@ -133,6 +148,7 @@ class _ProfileView extends StatelessWidget {
     if (ok == true) {
       // Profile is a go_router route, so signing out flips auth state and the
       // redirect replaces the whole stack with /sign-in.
+      await getIt<NotificationsCubit>().unregisterDevice();
       await authCubit.signOut();
     }
   }
@@ -145,6 +161,7 @@ class _UserHeaderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     // Session identity via AuthCubit (state observation) — not the auth SDK.
     final AuthState authState = context.watch<AuthCubit>().state;
     final AppUser? user = authState is Authenticated ? authState.user : null;
@@ -158,10 +175,11 @@ class _UserHeaderCard extends StatelessWidget {
         final String ownerName = (profile?.ownerName.isNotEmpty ?? false)
             ? profile!.ownerName
             : sessionName;
-        final String title =
-            ownerName.isNotEmpty ? ownerName : (email.isNotEmpty ? email : 'You');
+        final String title = ownerName.isNotEmpty
+            ? ownerName
+            : (email.isNotEmpty ? email : l.profileYou);
         final String subtitle =
-            ownerName.isNotEmpty && email.isNotEmpty ? email : 'Business owner';
+            ownerName.isNotEmpty && email.isNotEmpty ? email : l.businessOwner;
         final String initialSource = title;
         final String initial = initialSource.isNotEmpty
             ? initialSource.characters.first.toUpperCase()
@@ -180,8 +198,7 @@ class _UserHeaderCard extends StatelessWidget {
               ],
             ),
             borderRadius: BorderRadius.circular(20),
-            border:
-                Border.all(color: AppColors.brand.withValues(alpha: 0.22)),
+            border: Border.all(color: AppColors.brand.withValues(alpha: 0.22)),
           ),
           child: Row(
             children: <Widget>[
@@ -221,7 +238,7 @@ class _UserHeaderCard extends StatelessWidget {
                           const Icon(Icons.verified_outlined,
                               size: 13, color: AppColors.positive),
                           const SizedBox(width: 5),
-                          Text('Owner',
+                          Text(l.ownerBadge,
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall
@@ -267,9 +284,7 @@ class _Avatar extends StatelessWidget {
           color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
         ),
-        child: hasLogo
-            ? _logo(logoUrl!, initial, context)
-            : _monogram(initial),
+        child: hasLogo ? _logo(logoUrl!, initial, context) : _monogram(initial),
       ),
     );
   }
@@ -354,21 +369,22 @@ class _ThemeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return BlocBuilder<ThemeCubit, ThemeMode>(
       builder: (BuildContext context, ThemeMode mode) => ListTile(
         leading:
             Icon(mode == ThemeMode.dark ? Icons.dark_mode : Icons.light_mode),
-        title: const Text('Theme'),
+        title: Text(l.themeLabel),
         trailing: DropdownButton<ThemeMode>(
           value: mode,
           underline: const SizedBox.shrink(),
-          items: const <DropdownMenuItem<ThemeMode>>[
+          items: <DropdownMenuItem<ThemeMode>>[
             DropdownMenuItem<ThemeMode>(
-                value: ThemeMode.system, child: Text('System')),
+                value: ThemeMode.system, child: Text(l.themeSystem)),
             DropdownMenuItem<ThemeMode>(
-                value: ThemeMode.light, child: Text('Light')),
+                value: ThemeMode.light, child: Text(l.themeLight)),
             DropdownMenuItem<ThemeMode>(
-                value: ThemeMode.dark, child: Text('Dark')),
+                value: ThemeMode.dark, child: Text(l.themeDark)),
           ],
           onChanged: (ThemeMode? m) {
             if (m != null) context.read<ThemeCubit>().setMode(m);
@@ -384,10 +400,11 @@ class _LocaleTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     return BlocBuilder<LocaleCubit, Locale>(
       builder: (BuildContext context, Locale locale) => ListTile(
         leading: const Icon(Icons.language),
-        title: const Text('Language'),
+        title: Text(l.languageLabel),
         trailing: DropdownButton<String>(
           value: locale.languageCode,
           underline: const SizedBox.shrink(),
