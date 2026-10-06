@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -113,8 +114,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     // whose audience Supabase trusts. iOS can't supply a nonce via this
     // package, so the Supabase Google provider must have "Skip nonce checks"
     // enabled. The new session then flows through watchAuthState.
+    // `clientId` is ONLY for iOS (the iOS OAuth client). On Android it MUST be
+    // null — passing an iOS/any clientId there makes Google return a null
+    // idToken ("could not sign in"). Android identifies the app by its package
+    // + signing SHA registered on the Android OAuth client; only serverClientId
+    // (the Web client, whose audience Supabase trusts) is needed on both.
     final GoogleSignIn googleSignIn = GoogleSignIn(
-      clientId: GoogleAuthConfig.iosClientId,
+      clientId: Platform.isIOS ? GoogleAuthConfig.iosClientId : null,
       serverClientId: GoogleAuthConfig.serverClientId,
     );
 
