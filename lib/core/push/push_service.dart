@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:go_router/go_router.dart';
 
+import '../di/injection.dart';
+import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
+
 // ---------------------------------------------------------------------------
 // Top-level background handler — MUST be a top-level function (not a method)
 // and MUST be annotated with @pragma('vm:entry-point') so the AOT compiler
@@ -217,6 +220,13 @@ class PushService {
       body: notification.body ?? '',
       invoiceId: invoiceId,
     );
+    // Refresh the in-app inbox so the badge + notification list update live
+    // without the user needing to open the Notifications page.
+    // getIt<NotificationsCubit>() is safe here — NotificationsCubit is
+    // registered as a lazySingleton, so this returns the app-wide instance.
+    if (getIt.isRegistered<NotificationsCubit>()) {
+      getIt<NotificationsCubit>().refresh();
+    }
   }
 
   Future<void> _showLocalNotification({

@@ -103,7 +103,8 @@ class ReportSeriesChart extends StatelessWidget {
             BarChartData(
               maxY: yMax,
               minY: 0,
-              groupsSpace: series.length <= 4 ? 20 : series.length <= 7 ? 12 : 8,
+              alignment: BarChartAlignment.spaceAround,
+              groupsSpace: series.length <= 4 ? 16 : series.length <= 7 ? 10 : 6,
               gridData: FlGridData(
                 show: true,
                 drawVerticalLine: false,
@@ -152,8 +153,38 @@ class ReportSeriesChart extends StatelessWidget {
                       if (idx < 0 || idx >= series.length) {
                         return const SizedBox.shrink();
                       }
-                      final String lbl = DateFormat('MMM', isAr ? 'ar' : 'en')
-                          .format(series[idx].date);
+
+                      // Decide label format based on time granularity.
+                      // Single-month view → show day numbers at a sensible step.
+                      // Multi-month view  → show month abbr once per month.
+                      final bool singleMonth = series.length > 1 &&
+                          series.first.date.year == series.last.date.year &&
+                          series.first.date.month == series.last.date.month;
+
+                      String lbl;
+                      if (singleMonth) {
+                        // Show day numbers every 5 days (or step scaled to length)
+                        // so labels are sparse enough not to overlap.
+                        final int step = series.length <= 8
+                            ? 2
+                            : series.length <= 15
+                                ? 4
+                                : 5;
+                        if (idx % step != 0) return const SizedBox.shrink();
+                        lbl = series[idx].date.day.toString();
+                      } else {
+                        // Multi-month: label only the first bucket of each new month.
+                        if (idx > 0 &&
+                            series[idx].date.month ==
+                                series[idx - 1].date.month &&
+                            series[idx].date.year ==
+                                series[idx - 1].date.year) {
+                          return const SizedBox.shrink();
+                        }
+                        lbl = DateFormat('MMM', isAr ? 'ar' : 'en')
+                            .format(series[idx].date);
+                      }
+
                       final Color labelColor = isDark
                           ? AppColors.darkTextSecondary
                           : AppColors.lightTextSecondary;

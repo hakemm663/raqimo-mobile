@@ -59,6 +59,10 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     emit(const NotificationsInitial());
   }
 
+  /// Re-fetches the inbox and unread count without emitting a loading state.
+  /// Safe to call from PushService foreground handler or app-lifecycle resume.
+  Future<void> refresh() => load();
+
   Future<void> load() async {
     final result = await _get(const NoParams());
     if (isClosed) return;

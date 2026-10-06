@@ -23,7 +23,7 @@ class RaqimoApp extends StatefulWidget {
   State<RaqimoApp> createState() => _RaqimoAppState();
 }
 
-class _RaqimoAppState extends State<RaqimoApp> {
+class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
   // Built once — GoRouter should be a stable instance, not rebuilt on
   // every frame. Its `redirect` reads authCubit.state live, and
   // `refreshListenable` re-evaluates it on every auth change, so a
@@ -36,6 +36,7 @@ class _RaqimoAppState extends State<RaqimoApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // Safety net: if the session already resolved before the BlocListener
     // below mounted (so it never sees the change), lift the native splash
     // after the first frame anyway. Idempotent with the listener.
@@ -44,6 +45,27 @@ class _RaqimoAppState extends State<RaqimoApp> {
         FlutterNativeSplash.remove();
       }
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // Re-fetch inbox + badge count so new notifications that arrived while
+      // the app was backgrounded show up immediately without opening the page.
+      if (getIt.isRegistered<NotificationsCubit>()) {
+        final NotificationsCubit inbox = getIt<NotificationsCubit>();
+        // Only refresh when a user is signed in (cubit has started).
+        if (inbox.state is! NotificationsInitial) {
+          inbox.refresh();
+        }
+      }
+    }
   }
 
   @override

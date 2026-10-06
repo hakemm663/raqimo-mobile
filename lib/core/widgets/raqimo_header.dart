@@ -38,7 +38,7 @@ class RaqimoHeader extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(canPop ? 4 : 14, 8, 12, 4),
+        padding: EdgeInsets.fromLTRB(canPop ? 4 : 14, 4, 12, 4),
         child: Row(
           children: <Widget>[
             if (canPop)
