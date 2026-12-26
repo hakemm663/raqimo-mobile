@@ -1,4 +1,4 @@
-import '../../data/models/ai_stream_event.dart';
+import '../entities/ai_stream_event.dart';
 import '../entities/chat_message.dart';
 import '../repositories/ai_chat_repository.dart';
 

@@ -77,7 +77,6 @@ class _LoadedView extends StatelessWidget {
         title: displayName,
         actions: <Widget>[
           RqIconChip(
-            child: const Icon(Icons.edit_outlined),
             tooltip: isAr ? 'تعديل' : 'Edit',
             onTap: () async {
               final Customer? updated = await Navigator.of(context, rootNavigator: true).push<Customer>(
@@ -93,6 +92,7 @@ class _LoadedView extends StatelessWidget {
                 unawaited(context.read<CustomerDetailCubit>().load(customer.id));
               }
             },
+            child: const Icon(Icons.edit_outlined),
           ),
         ],
       ),

@@ -61,7 +61,7 @@ class _FakeRemote implements PosRemoteDataSource {
 // Helpers
 // ---------------------------------------------------------------------------
 
-PosSaleParams get _params => PosSaleParams(
+PosSaleParams get _params => const PosSaleParams(
       items: [(description: 'Tea', quantity: 1, unitPrice: 20.0, productId: null)],
       paymentMethod: 'cash',
     );

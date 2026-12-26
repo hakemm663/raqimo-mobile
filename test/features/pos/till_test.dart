@@ -1,3 +1,5 @@
+import 'dart:async';
+
 // ignore_for_file: avoid_print
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -254,9 +256,11 @@ Future<void> _pump(WidgetTester tester, _Pos pos,
   final GetIt g = GetIt.instance;
   if (g.isRegistered<ReturnsCubit>()) await g.unregister<ReturnsCubit>();
   g.registerFactory(() => ReturnsCubit(LookupReturn(pos), RecordReturn(pos)));
-  final PosShiftCubit shift = PosShiftCubit(GetCurrentShift(pos), OpenShift(pos), CloseShift(pos))..load();
+  final PosShiftCubit shift = PosShiftCubit(GetCurrentShift(pos), OpenShift(pos), CloseShift(pos));
+  unawaited(shift.load());
   final PosSaleCubit sale = _sale(pos);
-  final CartCubit cart = CartCubit(ReadHeldSales(store), SaveHeldSales(store))..load();
+  final CartCubit cart = CartCubit(ReadHeldSales(store), SaveHeldSales(store));
+  unawaited(cart.load());
   addTearDown(shift.close);
   addTearDown(sale.close);
   addTearDown(cart.close);

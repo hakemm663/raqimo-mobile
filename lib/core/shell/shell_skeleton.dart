@@ -12,10 +12,10 @@ class ShellSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
         label: label,
-        child: Scaffold(
+        child: const Scaffold(
           body: SafeArea(
             child: Column(children: <Widget>[
-              const Padding(
+              Padding(
                 padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
                 child: Row(children: <Widget>[
                   RqSkeleton(width: 42, height: 42, radius: 14),
@@ -25,9 +25,9 @@ class ShellSkeleton extends StatelessWidget {
                   RqSkeleton(width: 42, height: 42, radius: 14),
                 ]),
               ),
-              const Expanded(child: RqSkeletonPage(hero: true)),
+              Expanded(child: RqSkeletonPage(hero: true)),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, AppSpacing.sm, 16, 8),
+                padding: EdgeInsets.fromLTRB(16, AppSpacing.sm, 16, 8),
                 child: RqSkeleton(height: RqNavBar.pillHeight, radius: RqNavBar.pillHeight / 2),
               ),
             ]),

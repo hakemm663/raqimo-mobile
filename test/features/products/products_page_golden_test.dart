@@ -258,8 +258,8 @@ Future<void> _pump(
   tester.view
     ..devicePixelRatio = 2
     ..physicalSize = const Size(402, 874) * 2
-    ..padding = FakeViewPadding(top: 118, bottom: 68)
-    ..viewPadding = FakeViewPadding(top: 118, bottom: 68);
+    ..padding = const FakeViewPadding(top: 118, bottom: 68)
+    ..viewPadding = const FakeViewPadding(top: 118, bottom: 68);
   addTearDown(tester.view.reset);
 
   final ProductsCubit cubit = _cubit();

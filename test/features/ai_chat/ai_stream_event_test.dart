@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:raqimo/features/ai_chat/data/models/ai_stream_event.dart';
+import 'package:raqimo/features/ai_chat/domain/entities/ai_stream_event.dart';
 import 'package:raqimo/features/ai_chat/domain/entities/chat_message.dart';
 
 void main() {

@@ -374,8 +374,9 @@ class MyHrPage extends StatelessWidget {
     final String? url = await cubit.documentUrl(id);
     if (url == null) return;
     final bool ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-    if (!ok && context.mounted)
+    if (!ok && context.mounted) {
       AppSnackbar.error(context, tr(context, 'Could not open the document.', 'تعذّر فتح المستند.'));
+    }
   }
 }
 

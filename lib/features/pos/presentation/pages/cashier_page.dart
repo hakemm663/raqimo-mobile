@@ -503,7 +503,7 @@ class _PaymentCheckingView extends StatelessWidget {
               }
               return Column(
                 children: [
-                  Icon(Icons.hourglass_top_rounded, size: 64, color: AppColors.brandStart),
+                  const Icon(Icons.hourglass_top_rounded, size: 64, color: AppColors.brandStart),
                   const SizedBox(height: AppSpacing.xl),
                   Text(
                     l.posPaymentUnconfirmed,

@@ -23,10 +23,8 @@ import 'package:raqimo/features/ai_chat/domain/entities/ai_alert.dart';
 import 'package:raqimo/features/ai_chat/domain/entities/ai_ask_result.dart';
 import 'package:raqimo/features/ai_chat/domain/entities/ai_conversation.dart';
 import 'package:raqimo/features/ai_chat/domain/entities/ai_conversation_detail.dart';
-import 'package:raqimo/features/ai_chat/domain/entities/agent_step.dart';
 import 'package:raqimo/features/ai_chat/domain/entities/ai_stream_event.dart';
 import 'package:raqimo/features/ai_chat/domain/entities/chat_message.dart';
-import 'package:raqimo/features/ai_chat/domain/entities/citation.dart';
 import 'package:raqimo/features/ai_chat/domain/repositories/ai_chat_repository.dart';
 import 'package:raqimo/features/ai_chat/domain/usecases/ask_ai.dart';
 import 'package:raqimo/features/ai_chat/domain/usecases/ask_ai_stream.dart';
@@ -344,8 +342,8 @@ Future<void> _pumpChat(
   tester.view
     ..devicePixelRatio = 2
     ..physicalSize = const Size(390, 844) * 2
-    ..padding = FakeViewPadding(top: 94, bottom: 68)
-    ..viewPadding = FakeViewPadding(top: 94, bottom: 68);
+    ..padding = const FakeViewPadding(top: 94, bottom: 68)
+    ..viewPadding = const FakeViewPadding(top: 94, bottom: 68);
   addTearDown(tester.view.reset);
 
   final AiChatRepository repo = repository ?? _NullRepo();

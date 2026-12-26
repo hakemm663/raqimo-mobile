@@ -35,11 +35,11 @@ class ProductsCubit extends Cubit<ProductsState> {
   Future<void> load() async {
     emit(const ProductsLoading());
 
-    const int _pageSize = 50;
+    const int pageSize = 50;
 
     // Load first page and insights in parallel.
     final results = await Future.wait<dynamic>(<Future<dynamic>>[
-      _getProducts(const GetProductsParams(limit: _pageSize, offset: 0)),
+      _getProducts(const GetProductsParams(limit: pageSize, offset: 0)),
       _getProductInsights(const NoParams()),
     ]);
 
@@ -69,7 +69,7 @@ class ProductsCubit extends Cubit<ProductsState> {
     if (page1.total > page1.products.length) {
       int offset = page1.products.length;
       while (offset < page1.total) {
-        final result = await _getProducts(GetProductsParams(limit: _pageSize, offset: offset));
+        final result = await _getProducts(GetProductsParams(limit: pageSize, offset: offset));
         final extra = result.fold((_) => <Product>[], (v) => v.products);
         if (extra.isEmpty) break;
         all = <Product>[...all, ...extra];

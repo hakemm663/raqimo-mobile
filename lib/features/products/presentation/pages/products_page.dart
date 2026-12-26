@@ -154,18 +154,18 @@ class _ProductsSkeleton extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       children: <Widget>[
-        RqSkeleton(height: 44, radius: 12),
+        const RqSkeleton(height: 44, radius: 12),
         const SizedBox(height: 10),
         Row(children: <Widget>[
           for (int i = 0; i < 3; i++) ...<Widget>[
             if (i > 0) const SizedBox(width: 8),
-            Expanded(child: RqSkeleton(height: 32, radius: 20)),
+            const Expanded(child: RqSkeleton(height: 32, radius: 20)),
           ],
         ]),
         const SizedBox(height: 16),
         for (int i = 0; i < 6; i++) ...<Widget>[
           const SizedBox(height: 10),
-          RqSkeleton(height: 60, radius: 12),
+          const RqSkeleton(height: 60, radius: 12),
         ],
       ],
     );

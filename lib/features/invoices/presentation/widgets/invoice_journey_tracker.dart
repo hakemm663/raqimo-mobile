@@ -34,7 +34,7 @@ class InvoiceJourneyTracker extends StatelessWidget {
     final bool isOpened = events.any((InvoiceEvent e) => _openTypes.contains(e.type));
     final bool isPaid = invoice.status == InvoiceStatus.paid;
 
-    final Color done = AppColors.positive;
+    const Color done = AppColors.positive;
     final Color pending = isDark ? AppColors.darkTextTertiary : AppColors.lightTextSecondary;
 
     return Row(

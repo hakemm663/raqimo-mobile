@@ -10,7 +10,7 @@ void main() {
       expect((alive, events.length), (1, 0));
     });
 
-    List<SseEvent> _collect(List<String> chunks) {
+    List<SseEvent> collect(List<String> chunks) {
       final List<SseEvent> events = <SseEvent>[];
       final SseParser parser = SseParser(onEvent: events.add);
       for (final String chunk in chunks) {
@@ -21,7 +21,7 @@ void main() {
     }
 
     test('dispatches a simple event', () {
-      final List<SseEvent> events = _collect(<String>[
+      final List<SseEvent> events = collect(<String>[
         'event: answer\ndata: {"delta":"hello"}\n\n',
       ]);
       expect(events.length, 1);
@@ -30,12 +30,12 @@ void main() {
     });
 
     test('defaults event name to message', () {
-      final List<SseEvent> events = _collect(<String>['data: hello\n\n']);
+      final List<SseEvent> events = collect(<String>['data: hello\n\n']);
       expect(events[0].event, 'message');
     });
 
     test('handles chunk split across line boundary', () {
-      final List<SseEvent> events = _collect(<String>[
+      final List<SseEvent> events = collect(<String>[
         'event: answe',
         'r\ndata: test\n\n',
       ]);
@@ -44,7 +44,7 @@ void main() {
     });
 
     test('handles chunk split inside data JSON', () {
-      final List<SseEvent> events = _collect(<String>[
+      final List<SseEvent> events = collect(<String>[
         'event: answer\ndata: {"del',
         'ta":"world"}\n\n',
       ]);
@@ -52,7 +52,7 @@ void main() {
     });
 
     test('handles CRLF line endings', () {
-      final List<SseEvent> events = _collect(<String>[
+      final List<SseEvent> events = collect(<String>[
         'event: step\r\ndata: {}\r\n\r\n',
       ]);
       expect(events.length, 1);
@@ -60,13 +60,13 @@ void main() {
     });
 
     test('handles CR-only line endings', () {
-      final List<SseEvent> events = _collect(<String>['event: run\rdata: {}\r\r']);
+      final List<SseEvent> events = collect(<String>['event: run\rdata: {}\r\r']);
       expect(events.length, 1);
       expect(events[0].event, 'run');
     });
 
     test('CRLF split across two chunks counts once', () {
-      final List<SseEvent> events = _collect(<String>[
+      final List<SseEvent> events = collect(<String>[
         'event: done\r',
         '\ndata: {}\n\n',
       ]);
@@ -74,7 +74,7 @@ void main() {
     });
 
     test('ignores comment lines', () {
-      final List<SseEvent> events = _collect(<String>[
+      final List<SseEvent> events = collect(<String>[
         ': ping\nevent: run\ndata: {}\n\n',
       ]);
       expect(events.length, 1);
@@ -82,24 +82,24 @@ void main() {
     });
 
     test('drops event with no data', () {
-      final List<SseEvent> events = _collect(<String>['event: empty\n\n']);
+      final List<SseEvent> events = collect(<String>['event: empty\n\n']);
       expect(events, isEmpty);
     });
 
     test('joins multi-line data with newline', () {
-      final List<SseEvent> events = _collect(<String>[
+      final List<SseEvent> events = collect(<String>[
         'data: line1\ndata: line2\n\n',
       ]);
       expect(events[0].data, 'line1\nline2');
     });
 
     test('strips one leading space from data value', () {
-      final List<SseEvent> events = _collect(<String>['data: hello\n\n']);
+      final List<SseEvent> events = collect(<String>['data: hello\n\n']);
       expect(events[0].data, 'hello');
     });
 
     test('strips BOM on first chunk', () {
-      final List<SseEvent> events = _collect(<String>['\uFEFFdata: ok\n\n']);
+      final List<SseEvent> events = collect(<String>['\uFEFFdata: ok\n\n']);
       expect(events[0].data, 'ok');
     });
 
@@ -109,7 +109,7 @@ void main() {
       const String arabic = 'مرحبا';
       final String first = arabic.substring(0, 2);
       final String second = arabic.substring(2);
-      final List<SseEvent> events = _collect(<String>[
+      final List<SseEvent> events = collect(<String>[
         'event: answer\ndata: {"delta":"$first',
         '$second"}\n\n',
       ]);
@@ -117,7 +117,7 @@ void main() {
     });
 
     test('two consecutive events', () {
-      final List<SseEvent> events = _collect(<String>[
+      final List<SseEvent> events = collect(<String>[
         'event: step\ndata: {}\n\nevent: done\ndata: {}\n\n',
       ]);
       expect(events.length, 2);

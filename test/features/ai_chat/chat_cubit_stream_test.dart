@@ -130,7 +130,7 @@ void main() {
       final states = <ChatState>[];
       c.stream.listen(states.add);
 
-      c.send('What is my balance?');
+      unawaited(c.send('What is my balance?'));
       await Future<void>.delayed(Duration.zero);
 
       expect(states, isNotEmpty);
@@ -140,7 +140,7 @@ void main() {
       expect(first.messages[1].streamStatus, ChatStreamStatus.pending);
       expect(first.sending, isTrue);
 
-      ctrl.close();
+      unawaited(ctrl.close());
       await c.close();
     });
 
@@ -217,7 +217,7 @@ void main() {
       final ctrl = StreamController<AiStreamEvent>();
       final c = _makeCubit(streamFn: (_) => ctrl.stream);
 
-      c.send('question');
+      unawaited(c.send('question'));
       await Future<void>.delayed(Duration.zero);
       ctrl.add(AiStreamRunEvent('r1'));
       ctrl.add(AiStreamAnswerDeltaEvent('partial'));
@@ -229,13 +229,13 @@ void main() {
       expect(s.streaming, isFalse);
       expect(s.messages.last.streamStatus, ChatStreamStatus.aborted);
 
-      ctrl.close();
+      unawaited(ctrl.close());
       await c.close();
     });
 
     test('plan event sets plan on message', () async {
       final c = _makeCubit(streamFn: (_) async* {
-        yield AiStreamPlanEvent(AgentPlan(
+        yield AiStreamPlanEvent(const AgentPlan(
           id: 'pl1',
           intent: 'close deal',
           steps: [AgentPlanStep(n: 1, text: 'Read contacts')],
@@ -296,8 +296,8 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 30));
 
       // Fire twice rapidly
-      c.confirmProposal('p1');
-      c.confirmProposal('p1');
+      unawaited(c.confirmProposal('p1'));
+      unawaited(c.confirmProposal('p1'));
       await Future<void>.delayed(const Duration(milliseconds: 30));
 
       expect(fakeConfirm.callCount, 1);
@@ -325,7 +325,7 @@ void main() {
       final ctrl = StreamController<AiStreamEvent>();
       final c = _makeCubit(streamFn: (_) => ctrl.stream);
 
-      c.send('question');
+      unawaited(c.send('question'));
       await Future<void>.delayed(Duration.zero);
       ctrl.add(AiStreamRunEvent('r1'));
       ctrl.add(AiStreamAnswerDeltaEvent('partial answer'));
@@ -357,7 +357,7 @@ void main() {
         },
       );
 
-      c.send('question');
+      unawaited(c.send('question'));
       await Future<void>.delayed(Duration.zero);
       ctrl.addError(const BackendApiException(401, 'Unauthorized'));
       await ctrl.close();
@@ -384,7 +384,7 @@ void main() {
         },
       );
 
-      c.send('hi');
+      unawaited(c.send('hi'));
       await Future<void>.delayed(Duration.zero);
       ctrl.addError(const BackendApiException(429, 'Rate limited'));
       await ctrl.close();

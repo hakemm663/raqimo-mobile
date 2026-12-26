@@ -29,7 +29,7 @@ final DateTime _now = DateTime.now();
 GoRouter _router(String at) => GoRouter(
         initialLocation: at,
         initialExtra: at == '/proposals/new'
-            ? Deal(
+            ? const Deal(
                 id: 'd1',
                 title: 'Website',
                 value: 20000,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 // ignore_for_file: avoid_print
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -202,7 +204,8 @@ void main() {
 
   testWidgets('list: next step is one tap, delivered is asked first', (WidgetTester tester) async {
     final _Repo r = _Repo();
-    final OrdersCubit c = _list(r)..load();
+    final OrdersCubit c = _list(r);
+    unawaited(c.load());
     await _pump(tester, OrdersPage.buildForTest(c));
     await _save(tester, 'orders_dark_en');
     expect(find.text('To prepare · 3'), findsOneWidget);
@@ -218,7 +221,8 @@ void main() {
   });
 
   testWidgets('someone who can only look gets no buttons', (WidgetTester tester) async {
-    final OrdersCubit c = _list(_Repo(), writable: const <String>{})..load();
+    final OrdersCubit c = _list(_Repo(), writable: const <String>{});
+    unawaited(c.load());
     await _pump(tester, OrdersPage.buildForTest(c), mode: ThemeMode.light, lang: 'ar');
     await _save(tester, 'orders_light_ar');
     expect(find.text('أصبح جاهزًا'), findsNothing);
@@ -229,7 +233,8 @@ void main() {
 
   testWidgets('detail: pay later makes the invoice and the button goes', (WidgetTester tester) async {
     final _Repo r = _Repo();
-    final OrderDetailCubit c = _detail(r)..load('1');
+    final OrderDetailCubit c = _detail(r);
+    unawaited(c.load('1'));
     await _pump(tester, OrderDetailPage.buildForTest(c));
     await _save(tester, 'order_detail_dark_en');
     await tester.tap(find.text('Invoice'));
@@ -246,7 +251,8 @@ void main() {
 
   testWidgets('new order: a refusal from the server keeps the form', (WidgetTester tester) async {
     final _Repo r = _Repo();
-    final NewOrderCubit c = NewOrderCubit(GetCustomers(_Customers()), CreateOrder(r))..load();
+    final NewOrderCubit c = NewOrderCubit(GetCustomers(_Customers()), CreateOrder(r));
+    unawaited(c.load());
     await _pump(
         tester,
         NewOrderPage.buildForTest(c, lines: const <NewOrderLine>[
@@ -267,9 +273,11 @@ void main() {
 
   testWidgets('no overflow on a 320 px phone with large text', (WidgetTester tester) async {
     final _Repo r = _Repo();
-    final OrdersCubit list = _list(r)..load();
+    final OrdersCubit list = _list(r);
+    unawaited(list.load());
     await _pump(tester, OrdersPage.buildForTest(list), size: const Size(320, 640), text: 1.5);
-    final OrderDetailCubit detail = _detail(r)..load('1');
+    final OrderDetailCubit detail = _detail(r);
+    unawaited(detail.load('1'));
     await _pump(tester, OrderDetailPage.buildForTest(detail), size: const Size(320, 640), text: 1.5);
     await tester.pumpWidget(const SizedBox());
     await list.close();

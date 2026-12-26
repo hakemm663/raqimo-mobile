@@ -77,9 +77,9 @@ class _ProductDetailViewState extends State<_ProductDetailView> {
         title: l.productsDetailTitle,
         actions: <Widget>[
           RqIconChip(
-            child: const Icon(Icons.edit_outlined),
             tooltip: l.editProduct,
             onTap: () => _openEdit(context),
+            child: const Icon(Icons.edit_outlined),
           ),
         ],
       ),

@@ -7,7 +7,7 @@ import 'backend_api_client.dart';
 /// live answer, so a screen can show the last known data at once and then ask
 /// the server. Without a saved copy it throws, like being offline.
 class SavedCopyClient extends BackendApiClient {
-  SavedCopyClient({required super.businessIdProvider, required SnapshotStore this.store}) : super(snapshots: store);
+  SavedCopyClient({required super.businessIdProvider, required this.store}) : super(snapshots: store);
 
   final SnapshotStore store;
 

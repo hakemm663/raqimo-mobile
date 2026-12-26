@@ -51,8 +51,9 @@ class _ReturnsState extends State<_Returns> {
         builder: (BuildContext context, ReturnsState s) {
           final AppLocalizations l = AppLocalizations.of(context)!;
           final ReturnsCubit cubit = context.read<ReturnsCubit>();
-          if (s case ReturnsDone(:final PosReturn result))
+          if (s case ReturnsDone(:final PosReturn result)) {
             return RefundDoneSheet(result: result, shopName: widget.shopName);
+          }
           return Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,

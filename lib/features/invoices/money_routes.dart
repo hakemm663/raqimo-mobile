@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -16,7 +15,6 @@ import '../expenses/presentation/pages/expenses_page.dart';
 import '../products/domain/entities/product.dart';
 import '../products/domain/usecases/product_usecases.dart';
 import '../products/presentation/cubit/products_cubit.dart';
-import '../products/presentation/pages/product_detail_page.dart';
 import '../products/presentation/pages/products_page.dart';
 import 'presentation/pages/create_invoice_page.dart';
 import 'presentation/pages/invoices_list_page.dart';

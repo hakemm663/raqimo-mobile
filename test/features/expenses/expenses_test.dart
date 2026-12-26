@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -287,7 +288,8 @@ void main() {
   }
 
   Future<ExpensesCubit> openList(WidgetTester tester, {ThemeMode mode = ThemeMode.dark, String lang = 'en'}) async {
-    final ExpensesCubit c = cubit()..load();
+    final ExpensesCubit c = cubit();
+    unawaited(c.load());
     addTearDown(c.close);
     await _pump(
         tester,

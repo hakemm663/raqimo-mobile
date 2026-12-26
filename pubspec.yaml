@@ -1,7 +1,7 @@
 name: raqimo
 description: "Raqimo (رقيمو) — your business accountant in your pocket."
 publish_to: 'none'
-version: 1.0.8+9
+version: 2.0.0+10
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -112,6 +112,7 @@ dev_dependencies:
   flutter_lints: ^4.0.0
   flutter_launcher_icons: ^0.14.4
 
+  visibility_detector: any
 flutter:
   uses-material-design: true
   generate: true

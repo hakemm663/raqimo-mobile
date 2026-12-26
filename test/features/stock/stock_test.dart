@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -321,7 +322,8 @@ void main() {
   }
 
   Future<void> openPage(WidgetTester tester, {ThemeMode mode = ThemeMode.dark, String lang = 'en'}) async {
-    final StockCubit c = cubit()..load();
+    final StockCubit c = cubit();
+    unawaited(c.load());
     addTearDown(c.close);
     await _pump(tester, StockPage.buildForTest(c), mode: mode, lang: lang);
   }
@@ -458,7 +460,8 @@ void main() {
 
   for (final (ThemeMode mode, String lang) in <(ThemeMode, String)>[(ThemeMode.dark, 'en'), (ThemeMode.light, 'ar')]) {
     testWidgets('the manager reviews the cashiers ($lang)', (WidgetTester tester) async {
-      final CashierReviewCubit c = CashierReviewCubit(GetCashierReview(_Pos()), GetNotifications(_News()))..load();
+      final CashierReviewCubit c = CashierReviewCubit(GetCashierReview(_Pos()), GetNotifications(_News()));
+      unawaited(c.load());
       addTearDown(c.close);
       await _pump(tester, CashierReviewPage.buildForTest(c), mode: mode, lang: lang);
       expect(t('Mona'), findsWidgets);
@@ -471,12 +474,14 @@ void main() {
   }
 
   testWidgets('large text fits: stock and review', (WidgetTester tester) async {
-    final StockCubit c = cubit()..load();
+    final StockCubit c = cubit();
+    unawaited(c.load());
     addTearDown(c.close);
     await _pump(tester, StockPage.buildForTest(c), text: 1.5);
     await tap(tester, find.text('Receive').first);
     expect(tester.takeException(), isNull);
-    final CashierReviewCubit r = CashierReviewCubit(GetCashierReview(_Pos()), GetNotifications(_News()))..load();
+    final CashierReviewCubit r = CashierReviewCubit(GetCashierReview(_Pos()), GetNotifications(_News()));
+    unawaited(r.load());
     addTearDown(r.close);
     await _pump(tester, CashierReviewPage.buildForTest(r), text: 1.5);
     expect(tester.takeException(), isNull);
