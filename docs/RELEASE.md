@@ -186,9 +186,30 @@ from `flutter run` (debug key) or from Google Play (Google's key) has to be remo
 
 ## 5. Production
 
-After the testers' build is approved: PR `development` -> `main`, then a `v*` tag on `main`.
-`release.yml` builds the signed AAB with its mapping and symbols and opens a GitHub Release.
-Nothing uploads to Google Play by itself; the owner does that.
+After the testers' build is approved: PR `development` -> `main`. The merge runs
+`release.yml`: every check, then a signed AAB with its mapping and symbols, and a GitHub
+Release `v<version>`. Nothing uploads to Google Play by itself. The owner does it:
+
+1. Raise `version` in `pubspec.yaml` before the PR. Play refuses a build number (`+N`) it has seen.
+2. GitHub -> Actions -> Release -> the run -> Artifacts: download `raqimo-v<version>`.
+3. Play Console -> Production -> Create new release: upload `app-prod-release.aab`.
+4. Paste the texts of `docs/store/` and upload its pictures.
+
+## 6. Google sign-in
+
+Google answers the app only when it knows the certificate that signed it. Each one needs an
+Android OAuth client (package `com.raqimo.app` and the SHA-1) in the Google Cloud project
+behind Firebase (`hasebha-b398b`). There are three:
+
+| Certificate | Signs | Where to read the SHA-1 |
+|---|---|---|
+| Debug | `flutter run` | `cd android && ./gradlew signingReport` |
+| Upload | testers' builds | the same command |
+| Play app signing | installs from Google Play | Play Console -> App integrity |
+
+Adding a fingerprint in Firebase normally creates the client. If the app says the build is
+not registered for Google sign-in, look under Google Cloud -> Credentials for one with that
+SHA-1 and create it by hand if it is missing. No new build is needed; it works after some minutes.
 
 ### iOS signing — owner action required
 
