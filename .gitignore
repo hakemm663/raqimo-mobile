@@ -55,3 +55,6 @@ GoogleService-Info.plist
 # CI release credentials
 firebase-service-account.json
 release_notes.txt
+
+# Test coverage
+coverage/
