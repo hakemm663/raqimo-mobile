@@ -1,9 +1,11 @@
 # Android lanes. Config and one-time setup: docs/RELEASE.md.
 #
 #   cd android && bundle exec fastlane android distribute
+#   cd android && bundle exec fastlane android play
 #
-# Needs FIREBASE_ANDROID_APP_ID, and GOOGLE_APPLICATION_CREDENTIALS (path to a
-# service-account JSON) or FIREBASE_TOKEN. Optional: RELEASE_NOTES_FILE.
+# distribute needs FIREBASE_ANDROID_APP_ID, and GOOGLE_APPLICATION_CREDENTIALS (path
+# to a service-account JSON) or FIREBASE_TOKEN. Optional: RELEASE_NOTES_FILE.
+# play needs PLAY_TRACK and GOOGLE_APPLICATION_CREDENTIALS. PLAY_DRY_RUN=1 only checks.
 
 require "json"
 
@@ -13,6 +15,8 @@ ROOT = File.expand_path("../..", __dir__)
 LIVE_API = "https://api.raqmio.com/api/v1"
 TESTERS = "my-testers"
 APK = File.join(ROOT, "build/app/outputs/flutter-apk/app-prod-release.apk")
+AAB = File.join(ROOT, "build/app/outputs/bundle/prodRelease/app-prod-release.aab")
+MAPPING = File.join(ROOT, "build/app/outputs/mapping/prodRelease/mapping.txt")
 
 # Without key.properties Gradle signs with the debug key. Such a build cannot
 # update the app that testers already have, so it must not leave this machine.
@@ -51,6 +55,22 @@ platform :android do
       android_artifact_path: APK,
       service_credentials_file: ENV["GOOGLE_APPLICATION_CREDENTIALS"],
       firebase_cli_token: ENV["FIREBASE_TOKEN"],
+    )
+  end
+
+  desc "The built AAB to a Google Play track, with the texts of metadata/*/changelogs"
+  lane :play do
+    upload_to_play_store(
+      track: ENV.fetch("PLAY_TRACK"),
+      aab: AAB,
+      mapping: MAPPING,
+      json_key: ENV.fetch("GOOGLE_APPLICATION_CREDENTIALS"),
+      metadata_path: File.join(__dir__, "metadata/android"),
+      validate_only: ENV["PLAY_DRY_RUN"] == "1",
+      # The store page is edited in Play Console, from docs/store.
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
     )
   end
 end
