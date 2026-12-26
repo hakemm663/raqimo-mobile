@@ -150,7 +150,7 @@ class _DoNextRow extends StatelessWidget {
                   // One-line subtitle, so the block stays compact.
                   Text(body,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).hintColor),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis),
                 ],
               ],

@@ -131,7 +131,8 @@ class _Amount extends StatelessWidget {
             overflow: TextOverflow.ellipsis),
         const SizedBox(height: 2),
         Text(value,
-            style: (strong ? t.titleLarge : t.titleMedium)?.copyWith(fontWeight: FontWeight.w800, color: color),
+            style: (strong ? t.titleLarge : t.titleMedium)
+                ?.copyWith(fontWeight: FontWeight.w800, color: color?.ink(context)),
             maxLines: 1,
             overflow: TextOverflow.ellipsis),
       ],
@@ -210,7 +211,8 @@ class _DebtorRow extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Text(
             formatMoney(debtor.outstanding, currencyCode: currencyCode),
-            style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w800, color: debtor.isLate ? AppColors.warning : null),
+            style: t.bodyMedium
+                ?.copyWith(fontWeight: FontWeight.w800, color: debtor.isLate ? AppColors.warning.ink(context) : null),
           ),
         ],
       ),

@@ -95,6 +95,13 @@ class _TileGrid extends StatelessWidget {
   const _TileGrid({required this.tiles});
   final List<_Tile> tiles;
 
+  /// What was done on the page changes the number on its tile.
+  static Future<void> _open(BuildContext context, String path) async {
+    final WorkspaceCubit workspace = context.read<WorkspaceCubit>();
+    await context.push(path);
+    await workspace.load(quiet: true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
@@ -110,7 +117,7 @@ class _TileGrid extends StatelessWidget {
                 value: t.value,
                 icon: t.icon,
                 iconColor: t.color,
-                onTap: t.path == null ? null : () => context.push(t.path!)),
+                onTap: t.path == null ? null : () => _open(context, t.path!)),
         ];
         // Two equal columns; IntrinsicHeight keeps the row's tiles equal height.
         final List<Widget> rows = <Widget>[];
@@ -142,6 +149,7 @@ class _SalesTodayTile extends StatelessWidget {
           value: formatMoney(data.collected, currencyCode: data.currencyCode),
           icon: Icons.point_of_sale_outlined,
           iconColor: AppColors.positive,
+          onTap: () => context.push('/invoices'),
           // Compare with last week only when today is ahead. Keep the pill short
           // (just the change) so it fits a half-width tile; the up arrow carries
           // the "ahead" meaning.

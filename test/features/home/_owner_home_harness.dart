@@ -211,8 +211,9 @@ class _Repos implements AccountHealthRepository, ReportsRepository, Notification
 /// real page layout but takes the currency and title directly (no
 /// BusinessContext), so the widget/golden tests stay hermetic.
 class OwnerHomeHarness extends StatelessWidget {
-  const OwnerHomeHarness({required this.cfg, super.key});
+  const OwnerHomeHarness({required this.cfg, this.bar, super.key});
   final FakeHomeData cfg;
+  final PreferredSizeWidget? bar;
 
   @override
   Widget build(BuildContext context) {
@@ -239,11 +240,9 @@ class OwnerHomeHarness extends StatelessWidget {
                   ..load()),
         BlocProvider<TodayCubit>(create: (_) => TodayCubit(GetAttention(r))..load()),
       ],
-      child: const Scaffold(
-        appBar: RqAppBar(
-          title: 'Nour Store',
-        ),
-        body: _Body(),
+      child: Scaffold(
+        appBar: bar ?? const RqAppBar(title: 'Nour Store'),
+        body: const _Body(),
       ),
     );
   }
