@@ -1,7 +1,7 @@
 name: Release
 
-# Merge to main -> every check of ci.yml -> signed AAB -> Google Play -> a GitHub
-# Release named after the version in pubspec.yaml. See docs/RELEASE.md.
+# Merge to main -> signed AAB -> Google Play -> a GitHub Release named after the
+# version in pubspec.yaml. See docs/RELEASE.md.
 # The repository variable PLAY_TRACK names the Play track. Without it nothing is uploaded.
 on:
   push:
@@ -15,11 +15,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The pull request already ran every check. They run again only when main holds
+  # something else than what passed there, for example after a direct push.
+  checked:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+    outputs:
+      passed: ${{ steps.look.outputs.passed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "passed=$(bash tool/ci/already_checked.sh "$GITHUB_SHA" "$GITHUB_REPOSITORY")" | tee -a "$GITHUB_OUTPUT"
+
   ci:
+    needs: checked
+    if: needs.checked.outputs.passed != 'true'
     uses: ./.github/workflows/ci.yml
 
   release:
-    needs: ci
+    needs: [checked, ci]
+    if: >-
+      !cancelled() && needs.checked.result == 'success'
+      && (needs.checked.outputs.passed == 'true' || needs.ci.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: production

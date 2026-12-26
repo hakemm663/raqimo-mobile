@@ -190,8 +190,11 @@ from `flutter run` (debug key) or from Google Play (Google's key) has to be remo
 ## 5. Production
 
 After the testers' build is approved: PR `development` -> `main`. The merge runs
-`release.yml`: every check, a signed AAB, the upload to Google Play, and a GitHub Release
+`release.yml`: a signed AAB, the upload to Google Play, and a GitHub Release
 `v<version>` with the AAB, mapping and symbols kept as an artifact.
+
+The checks of the pull request are not repeated when `main` holds exactly the files that passed
+there (`tool/ci/already_checked.sh`). In any other case, every check of `ci.yml` runs first.
 
 Before the PR:
 
