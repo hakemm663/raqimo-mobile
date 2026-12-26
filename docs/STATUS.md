@@ -1,6 +1,6 @@
-# Status (25 Dec 2026)
+# Status (26 Dec 2026)
 
-Branch `feat/mobile-v2-ui`, nothing pushed. Plan: the tech lead prompt, sections 1 to 4.
+Version 2.0.0, in review for `development`. Checks: `.github/workflows/ci.yml`. The way to testers and the store: `RELEASE.md`.
 
 ## Done
 - New design kit, brand bar, floating bottom bar, Home, Sales, invoice detail, courier Deliveries with map, clock-in on site and off site.
@@ -39,6 +39,10 @@ The bottom bar (`rq_nav_bar.dart`) shows icons; a title pops up and fades. Slide
 - **Companies** (`features/crm`): list with who the sales depend on, account page, form, people, deals. Opened from Work, employee More, a deal and a person.
 - **iPhone alerts** (`core/push/local_alerts.dart`): without Apple's paid push the phone makes the notification itself while the app is open, for a short time after leaving it, and when iOS wakes it. A closed app gets nothing. The day the app has push rights this turns itself off.
 - Only on the web: the AI sales simulator and connecting channels with Meta.
+
+## 26 Dec: checks before the first release of 2.0
+- `test/core/architecture_test.dart` guards the layers on every file. `integration_test/smoke_test.dart` plays the first minute of a new user on an emulator, in CI too.
+- Lines are 120 wide; `analysis_options.yaml` says so and CI checks it.
 
 ## Decisions
 - Checked against 50 official guides and packages (25 Dec). Architecture stays: Cubit, get_it, go_router, repositories, no code generation, no second state library.
