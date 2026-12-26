@@ -9,7 +9,7 @@
 The Flutter app of Raqimo, for owners and their teams: chats, cashier, stock, invoices, deliveries, attendance<br>
 and an AI that reads your real numbers. In Arabic and English, on Android and iPhone.
 
-[![CI](https://github.com/hakemm663/raqimo-mobile/actions/workflows/ci.yml/badge.svg)](https://github.com/hakemm663/raqimo-mobile/actions/workflows/ci.yml)
+[![CI](https://github.com/hakemm663/raqimo-mobile/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/hakemm663/raqimo-mobile/actions/workflows/ci.yml)
 ![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-027DFD)
 ![Clean Architecture](https://img.shields.io/badge/Clean%20Architecture-tested-0f7f86)
 ![Arabic and English](https://img.shields.io/badge/UI-Arabic%20%2B%20English-0f7f86)
