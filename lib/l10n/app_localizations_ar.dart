@@ -12,7 +12,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboardGreeting => 'صباح الخير 👋';
 
   @override
-  String get netProfit => 'صافي الربح';
+  String get cashLeft => 'النقد المتبقي';
 
   @override
   String get revenue => 'الإيرادات';
@@ -63,27 +63,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingGetStarted => 'ابدأ الآن';
 
   @override
-  String get onboardingSlide1Title => 'فاتورة في ثوانٍ';
-
-  @override
-  String get onboardingSlide1Body =>
-      'أنشئ فواتير باحتراف بالنموذج المصري وشاركها برابط أو عبر واتساب.';
-
-  @override
-  String get onboardingSlide2Title => 'محاسبك الذكي';
-
-  @override
-  String get onboardingSlide2Body =>
-      'فقط قل \"أنشئ فاتورة لـ...\" بالعربي أو الإنجليزي وسيملأ النموذج نيابة عنك.';
-
-  @override
-  String get onboardingSlide3Title => 'اعرف أرقامك';
-
-  @override
-  String get onboardingSlide3Body =>
-      'أرباح ومصروفات وتحصيل لحظي، بدون جداول بيانات.';
-
-  @override
   String get authWelcomeBack => 'أهلاً بعودتك';
 
   @override
@@ -132,15 +111,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authResetPasswordTitle => 'إعادة تعيين كلمة المرور';
 
   @override
-  String get authResetPasswordBody =>
-      'أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين.';
+  String get authResetPasswordBody => 'أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين.';
 
   @override
   String get authSendResetLink => 'إرسال رابط إعادة التعيين';
 
   @override
-  String get authResetLinkSent =>
-      'تحقق من بريدك الإلكتروني للحصول على رابط إعادة التعيين.';
+  String get authResetLinkSent => 'تحقق من بريدك الإلكتروني للحصول على رابط إعادة التعيين.';
 
   @override
   String get cancel => 'إلغاء';
@@ -330,8 +307,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get vatBusinessRateNote => 'نسبة نشاطك — غيّرها من ملف النشاط';
 
   @override
-  String get noVatNote =>
-      'لا تُضاف ضريبة. لفرض ضريبة، حدّد نسبتك في ملف النشاط.';
+  String get noVatNote => 'لا تُضاف ضريبة. لفرض ضريبة، حدّد نسبتك في ملف النشاط.';
 
   @override
   String get applyVat => 'تطبيق الضريبة';
@@ -373,8 +349,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createInvoice => 'إنشاء الفاتورة';
 
   @override
-  String get createInvoiceNote =>
-      'بعدها يمكنك مشاركتها برابط أو واتساب أو PDF.';
+  String get createInvoiceNote => 'بعدها يمكنك مشاركتها برابط أو واتساب أو PDF.';
 
   @override
   String get itemDescription => 'الوصف';
@@ -573,8 +548,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noExpensesYet => 'لا توجد مصروفات بعد';
 
   @override
-  String get trackExpensesBody =>
-      'سجّل مصروفات نشاطك لمعرفة الربح والخسارة بدقة.';
+  String get trackExpensesBody => 'سجّل مصروفات نشاطك لمعرفة الربح والخسارة بدقة.';
 
   @override
   String get recordFirstExpense => 'سجّل أول مصروف';
@@ -625,8 +599,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chooseFromPhotos => 'اختيار من الصور';
 
   @override
-  String get cameraPermissionError =>
-      'تعذّر فتح الكاميرا أو الصور. تحقق من صلاحيات رقيمو في الإعدادات.';
+  String get cameraPermissionError => 'تعذّر فتح الكاميرا أو الصور. تحقق من صلاحيات رقيمو في الإعدادات.';
 
   @override
   String get receiptTooLarge => 'يجب ألا يتجاوز الإيصال 8 ميجابايت.';
@@ -755,8 +728,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signOutTitle => 'تسجيل الخروج؟';
 
   @override
-  String get signOutBody =>
-      'ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى حسابك.';
+  String get signOutBody => 'ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى حسابك.';
 
   @override
   String get themeLabel => 'السمة';
@@ -816,16 +788,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationsEmptyTitle => 'لا توجد إشعارات بعد';
 
   @override
-  String get notificationsEmptyBody =>
-      'شارك رابط فاتورة وسنخبرك هنا عندما يفتحها عميلك.';
+  String get notificationsEmptyBody => 'شارك رابط فاتورة وسنخبرك هنا عندما يفتحها عميلك.';
 
   @override
-  String get invoiceDraftBannerText =>
-      'هذه مسودة. لا تُحسب كمبلغ مستحق ولا رابط لها حتى تصدرها.';
+  String get invoiceDraftBannerText => 'هذه مسودة. لا تُحسب كمبلغ مستحق ولا رابط لها حتى تصدرها.';
 
   @override
-  String whatsAppInvoiceMessage(
-      String name, String number, String amount, String url) {
+  String whatsAppInvoiceMessage(String name, String number, String amount, String url) {
     return 'مرحبًا $name، هذه فاتورتك رقم $number بقيمة $amount:\n$url';
   }
 
@@ -852,7 +821,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeSubtitleDefault => 'إليك ملخص أعمالك اليوم';
 
   @override
-  String get homeMoneyKept => 'اللي احتفظت بيه';
+  String get homeMoneyKept => 'النقد المتبقي';
 
   @override
   String get homeLossLabel => 'خسارة';
@@ -919,8 +888,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeAiRecordExpensePrompt => 'سجّل مصروف جديد';
 
   @override
-  String get homeAiCheckupPrompt =>
-      'اعمللي فحص سريع لشغلي — إيه اللي محتاج أركز عليه دلوقتي؟';
+  String get homeAiCheckupPrompt => 'اعمللي فحص سريع لشغلي — إيه اللي محتاج أركز عليه دلوقتي؟';
 
   @override
   String get homeGetPaidFaster => '💸 اقبض أسرع';
@@ -1073,8 +1041,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteProductTitle => 'حذف هذا المنتج؟';
 
   @override
-  String get deleteProductBody =>
-      'إذا استُخدم في فواتير سيُؤرشَف بدلًا من الحذف.';
+  String get deleteProductBody => 'إذا استُخدم في فواتير سيُؤرشَف بدلًا من الحذف.';
 
   @override
   String marginLabel(String pct) {
@@ -1111,8 +1078,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noActiveProducts => 'لا منتجات تطابق بحثك.';
 
   @override
-  String get pdfCouldNotBeCreated =>
-      'تعذّر إنشاء ملف PDF. يرجى المحاولة مرة أخرى.';
+  String get pdfCouldNotBeCreated => 'تعذّر إنشاء ملف PDF. يرجى المحاولة مرة أخرى.';
 
   @override
   String get reportsInBriefTitle => 'ملخص هذه الفترة';
@@ -1145,18 +1111,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifSettingsMasterSubtitle => 'تلقّ إشعارات على هذا الجهاز';
 
   @override
-  String get notifSettingsTypesSectionTitle => 'أنواع الإشعارات';
+  String get notifSettingsTypesSectionTitle => 'ما تريد أن تعرفه';
 
   @override
-  String get notifSettingsPermissionBanner =>
-      'الإشعارات محجوبة. فعّلها في إعدادات الجهاز.';
+  String get notifSettingsPermissionBanner => 'الإشعارات محجوبة. فعّلها في إعدادات الجهاز.';
 
   @override
   String get notifSettingsOpenSettings => 'فتح الإعدادات';
 
   @override
-  String get notifSettingsOsInstructions =>
-      'اذهب إلى الإعدادات ← الإشعارات ← رقيمو وفعّل الإشعارات.';
+  String get notifSettingsOsInstructions => 'اذهب إلى الإعدادات ← الإشعارات ← رقيمو وفعّل الإشعارات.';
 
   @override
   String get saveChanges => 'حفظ التغييرات';
@@ -1217,8 +1181,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteAccountDialogTitle => 'حذف الحساب؟';
 
   @override
-  String get deleteAccountDialogBody =>
-      'هذا نهائي ولا يمكن التراجع عنه. اكتب \"delete\" للتأكيد.';
+  String get deleteAccountDialogBody => 'هذا نهائي ولا يمكن التراجع عنه. اكتب \"delete\" للتأكيد.';
 
   @override
   String get googleLabel => 'جوجل';
@@ -1283,8 +1246,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bpLogoTitle => 'شعار النشاط التجاري';
 
   @override
-  String get bpLogoSubtitle =>
-      'PNG أو JPG أو WebP · حتى 5 ميجابايت. يظهر على فواتيرك.';
+  String get bpLogoSubtitle => 'PNG أو JPG أو WebP · حتى 5 ميجابايت. يظهر على فواتيرك.';
 
   @override
   String get bpChangeLogo => 'تغيير الشعار';
@@ -1316,93 +1278,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subCurrentPlan => 'الخطة الحالية';
 
   @override
-  String subEnds(String date) {
-    return 'تنتهي $date';
-  }
-
-  @override
-  String subRenews(String date) {
-    return 'تتجدد $date';
-  }
-
-  @override
   String get subPopular => 'الأشهر';
 
   @override
   String get subFree => 'مجانية';
 
   @override
-  String get subPerMonth => ' / شهر';
-
-  @override
-  String get subCurrentPlanButton => 'خطتك الحالية';
-
-  @override
-  String subUpgradeTo(String name) {
-    return 'الترقية إلى $name';
-  }
-
-  @override
-  String get subCancelSubscription => 'إلغاء الاشتراك';
-
-  @override
-  String get subCancelTitle => 'إلغاء الاشتراك؟';
-
-  @override
-  String get subCancelBody =>
-      'تبقى خطتك نشطة حتى نهاية الفترة الحالية، ثم تعود إلى المجانية.';
-
-  @override
   String get subKeepPlan => 'إبقاء الخطة';
-
-  @override
-  String get subCancelPlan => 'إلغاء الخطة';
-
-  @override
-  String get subUpgradeDialogTitle => 'ترقية خطتك';
 
   @override
   String get subCheckoutUnavailableBody =>
       'الدفع الإلكتروني غير متاح مؤقتًا.\n\nراسلنا على raqimosupport@gmail.com وسنرقّي حسابك خلال يوم عمل واحد.';
 
   @override
-  String get subSendEmail => 'إرسال بريد';
-
-  @override
   String get subCouldNotOpenPayment => 'تعذّر فتح صفحة الدفع';
-
-  @override
-  String get subFreeInvoiceLimit => 'حتى 10 فواتير / شهر';
-
-  @override
-  String get subFreeExpenseTracking => 'تتبع المصروفات';
-
-  @override
-  String get subFreeDashboard => 'لوحة تحكم أساسية';
-
-  @override
-  String get subProUnlimitedInvoices => 'فواتير غير محدودة';
-
-  @override
-  String get subProAi => 'محاسب ذكي (وصول كامل)';
-
-  @override
-  String get subProReports => 'تقارير وتحليلات متقدمة';
-
-  @override
-  String get subProPdfSharing => 'مشاركة الفواتير بـ PDF وواتساب';
-
-  @override
-  String get subBusinessEverything => 'كل مزايا Pro';
-
-  @override
-  String get subBusinessTeam => 'أعضاء الفريق والأدوار';
-
-  @override
-  String get subBusinessPriority => 'دعم بأولوية';
-
-  @override
-  String get subBusinessMulti => 'متعدد الأنشطة التجارية';
 
   @override
   String get ppSubtitle => 'كيف تجمع رقيمو بياناتك وتستخدمها وتحميها.';
@@ -1474,16 +1363,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ppLastUpdated => 'آخر تحديث: 1 أكتوبر 2025';
 
   @override
-  String get homeSendReminderPrompt =>
-      'ساعدني في كتابة تذكير بالدفع لأكثر عميل متأخر عندي وابعته له.';
+  String get homeSendReminderPrompt => 'ساعدني في كتابة تذكير بالدفع لأكثر عميل متأخر عندي وابعته له.';
 
   @override
-  String get homeShareInvoicePrompt =>
-      'ساعدني في مشاركة آخر فاتورة غير مدفوعة مع عميلي.';
+  String get homeShareInvoicePrompt => 'ساعدني في مشاركة آخر فاتورة غير مدفوعة مع عميلي.';
 
   @override
-  String get homeRecordPaymentPrompt =>
-      'ساعدني في تسجيل دفعة على أكبر فاتورة مستحقة عندي.';
+  String get homeRecordPaymentPrompt => 'ساعدني في تسجيل دفعة على أكبر فاتورة مستحقة عندي.';
 
   @override
   String get aiChatTitle => 'رقيمو AI';
@@ -1526,8 +1412,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aiChatSuggestion3 => 'اكتب تذكير واتساب لأقدم فاتورة مش متدفعة';
 
   @override
-  String get aiChatSuggestion4 =>
-      'إيه اللي المفروض أركز عليه عشان أحسّن التدفق النقدي؟';
+  String get aiChatSuggestion4 => 'إيه اللي المفروض أركز عليه عشان أحسّن التدفق النقدي؟';
 
   @override
   String get aiActionDone => 'تم — تم الحفظ في دفاترك.';
@@ -1596,4 +1481,5308 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportsThisYear => 'هذا العام';
+
+  @override
+  String get authInvalidEmail => 'أدخل بريدًا إلكترونيًا صحيحًا';
+
+  @override
+  String get authHidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get authShowPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get authMinPassword => '6 أحرف على الأقل';
+
+  @override
+  String get authRememberMe => 'تذكرني';
+
+  @override
+  String get authRequired => 'مطلوب';
+
+  @override
+  String get authConfirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get authPasswordsMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get authHaveAccount => 'لديك حساب بالفعل؟';
+
+  @override
+  String get authSendOtp => 'إرسال رمز التحقق';
+
+  @override
+  String get authNewCodeSent => 'رمز جديد في الطريق.';
+
+  @override
+  String get authEnterCode => 'أدخل الرمز';
+
+  @override
+  String get authOtpSent => 'تم إرسال رمز التحقق بنجاح.';
+
+  @override
+  String get authContinue => 'متابعة';
+
+  @override
+  String get authResendCode => 'إعادة إرسال الرمز';
+
+  @override
+  String get authSetNewPassword => 'عيّن كلمة مرور جديدة';
+
+  @override
+  String get authSetNewPasswordSubtitle => 'اختر كلمة مرور قوية لحسابك.';
+
+  @override
+  String get authNewPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get authUpdatePassword => 'تحديث كلمة المرور';
+
+  @override
+  String get authTagline => 'أعمالك بوضوح.';
+
+  @override
+  String get authBack => 'رجوع';
+
+  @override
+  String authCodeSentTo(int length, String email) {
+    return 'أرسلنا رمزًا من $length أرقام إلى $email.';
+  }
+
+  @override
+  String get gateLoading => 'جارٍ فتح نشاطك…';
+
+  @override
+  String get gateErrorTitle => 'تعذّر فتح نشاطك';
+
+  @override
+  String get gateErrorBody => 'حدث خطأ من جانبنا. حاول مرة أخرى.';
+
+  @override
+  String get gateOfflineBody => 'أنت غير متصل بالإنترنت. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get gateEmptyTitle => 'أنشئ نشاطك';
+
+  @override
+  String get gateEmptyBody =>
+      'لا يوجد نشاط مرتبط بهذا الحساب. إذا تمت دعوتك كموظف، سجّل الخروج واطلب من مديرك مراجعة الدعوة.';
+
+  @override
+  String get gateNameLabel => 'اسم النشاط';
+
+  @override
+  String get gateCreate => 'إنشاء النشاط';
+
+  @override
+  String get errorStateTitle => 'حدث خطأ ما';
+
+  @override
+  String get errorStateBody => 'لم نتمكن من تحميل بياناتك. حاول مجدداً.';
+
+  @override
+  String get offlineStateTitle => 'أنت غير متصل بالإنترنت';
+
+  @override
+  String get offlineStateBody => 'تحقق من اتصالك وحاول مجدداً.';
+
+  @override
+  String get noProductsYetTitle => 'لا يوجد منتجات بعد';
+
+  @override
+  String get addFirstProductAction => 'أضف أول منتج';
+
+  @override
+  String get loadExpensesError => 'تعذّر تحميل المصروفات';
+
+  @override
+  String get loadCustomersError => 'تعذّر تحميل العملاء';
+
+  @override
+  String get loadProductsError => 'تعذّر تحميل المنتجات';
+
+  @override
+  String get ownerTodayCaughtUp => 'خلّصت كل حاجة';
+
+  @override
+  String get ownerTodayCaughtUpMsg => 'مفيش حاجة محتاجة انتباهك دلوقتي.';
+
+  @override
+  String get ownerSectionErrorTitle => 'تعذّر التحميل';
+
+  @override
+  String get ownerSectionErrorMsg => 'حصل خطأ. حاول تاني.';
+
+  @override
+  String get ownerMoneyTitle => 'الفلوس';
+
+  @override
+  String get ownerStatReceived => 'محصّل';
+
+  @override
+  String get ownerStatSpent => 'مصروف';
+
+  @override
+  String get ownerStatLeft => 'النقد المتبقي';
+
+  @override
+  String get ownerStatOwed => 'مستحق لك';
+
+  @override
+  String get ownerVsLastMonth => 'عن الشهر الماضي';
+
+  @override
+  String get ownerChartTitle => 'الداخل والخارج';
+
+  @override
+  String get ownerChartIn => 'داخل';
+
+  @override
+  String get ownerChartOut => 'خارج';
+
+  @override
+  String get ownerChartEmpty => 'لا توجد حركة بعد';
+
+  @override
+  String get ownerChartEmptyMsg => 'الداخل والخارج هيظهروا هنا.';
+
+  @override
+  String get ownerQuickViewTitle => 'نظرة سريعة';
+
+  @override
+  String get ownerCardTodaysSales => 'مبيعات اليوم';
+
+  @override
+  String get ownerCardOpenShift => 'فتح الوردية';
+
+  @override
+  String get ownerCardLowStock => 'مخزون منخفض';
+
+  @override
+  String get ownerCardOrdersToPrepare => 'طلبات للتحضير';
+
+  @override
+  String get ownerCardNewOrders => 'طلبات جديدة';
+
+  @override
+  String get ownerCardDeliveriesOnRoad => 'في الطريق';
+
+  @override
+  String get ownerCardOrdersInProgress => 'قيد التنفيذ';
+
+  @override
+  String get ownerCardDepositsDue => 'عربون مستحق';
+
+  @override
+  String get ownerCardDeliveries => 'التوصيل';
+
+  @override
+  String get ownerCardDealsToFollowUp => 'صفقات للمتابعة';
+
+  @override
+  String get ownerCardProjectsAtRisk => 'مشاريع متعثرة';
+
+  @override
+  String get ownerCardProposalsWaiting => 'عروض معلّقة';
+
+  @override
+  String get ownerCardDeals => 'الصفقات';
+
+  @override
+  String get ownerCardTasks => 'المهام';
+
+  @override
+  String get loadInvoicesError => 'تعذّر تحميل الفواتير';
+
+  @override
+  String get sendReminderTitle => 'إرسال تذكير';
+
+  @override
+  String get sendReminderSubtitle => 'اختر طريقة التواصل مع عميلك. سيتم إرسال رسالة حقيقية.';
+
+  @override
+  String get reminderSentSuccess => 'تم إرسال التذكير';
+
+  @override
+  String get sendViaWhatsApp => 'إرسال عبر واتساب';
+
+  @override
+  String get sendViaEmail => 'إرسال بالبريد الإلكتروني';
+
+  @override
+  String get sendViaSms => 'إرسال برسالة نصية';
+
+  @override
+  String get remindCustomer => 'تذكير العميل';
+
+  @override
+  String invoiceQuotaUsed(int used, int limit) {
+    return 'تم استخدام $used من $limit فاتورة هذا الشهر';
+  }
+
+  @override
+  String get invoiceQuotaUnlimited => 'الفواتير: غير محدودة في خطتك';
+
+  @override
+  String get empHomeTitle => 'يومي';
+
+  @override
+  String empHomeGreeting(String name) {
+    return 'أهلًا، $name';
+  }
+
+  @override
+  String get empHomeGreetingDefault => 'يومك';
+
+  @override
+  String get empHomeNotClockedIn => 'لم تسجّل حضورك بعد';
+
+  @override
+  String get empHomeOnShift => 'أنت في الدوام';
+
+  @override
+  String get empHomeShiftDone => 'انتهى الدوام';
+
+  @override
+  String get empHomeClockIn => 'تسجيل حضور';
+
+  @override
+  String get empHomeClockOut => 'تسجيل انصراف';
+
+  @override
+  String get empHomeStartBreak => 'أخذ استراحة';
+
+  @override
+  String get empHomeBreakLunch => 'غداء';
+
+  @override
+  String get empHomeBreakPrayer => 'صلاة';
+
+  @override
+  String get empHomeBreakShort => 'قصيرة';
+
+  @override
+  String get empHomeEndBreak => 'العودة للعمل';
+
+  @override
+  String get empHomeMyTasks => 'مهامي';
+
+  @override
+  String get empHomeMyDeliveries => 'محطات اليوم';
+
+  @override
+  String get empHomeAttendance => 'الحضور';
+
+  @override
+  String get empHomeMyHr => 'شؤوني';
+
+  @override
+  String get empHomeTeam => 'الفريق';
+
+  @override
+  String get empHomeProjects => 'المشاريع';
+
+  @override
+  String get empHomeLoadError => 'تعذّر تحميل يومك';
+
+  @override
+  String get empHomeLocationExplain => 'يتحقق رقيمو من موقعك عند التسجيل للتأكد من وجودك في مكان العمل.';
+
+  @override
+  String get empHomeLocationGot => 'تم تأكيد الموقع ✓';
+
+  @override
+  String get empHomeLocationFailed => 'لم يُحدَّد الموقع — سُجّل الحضور بدونه';
+
+  @override
+  String empHomeTasks(int count) {
+    return '$count مهمة مفتوحة';
+  }
+
+  @override
+  String empHomeDeliveries(int count) {
+    return '$count محطة نشطة';
+  }
+
+  @override
+  String get attendancePageTitle => 'الحضور والإجازات';
+
+  @override
+  String get attendanceIn => 'حضور';
+
+  @override
+  String get attendanceOut => 'انصراف';
+
+  @override
+  String get attendanceOnSite => 'في الموقع';
+
+  @override
+  String get attendanceOffSite => 'خارج الموقع';
+
+  @override
+  String get attendanceLocationNotice => 'يسجّل رقيمو موقعك عند تسجيل الحضور للتأكد من وجودك في المكان الصحيح.';
+
+  @override
+  String get attendanceBreaksTitle => 'الاستراحات';
+
+  @override
+  String get attendanceLeaveTitle => 'الإجازات';
+
+  @override
+  String get attendanceRequestLeave => 'طلب إجازة';
+
+  @override
+  String get attendanceLeaveSent => 'أُرسل الطلب لمديرك.';
+
+  @override
+  String get attendanceLeaveNone => 'لا توجد طلبات إجازة.';
+
+  @override
+  String get attendanceApprove => 'موافقة';
+
+  @override
+  String get attendanceReject => 'رفض';
+
+  @override
+  String get attendanceCancelRequest => 'إلغاء الطلب';
+
+  @override
+  String get attendanceBreakStarted => 'بدأت الاستراحة';
+
+  @override
+  String get attendanceBreakEnded => 'عدت للدوام';
+
+  @override
+  String get deliveriesPageTitle => 'التوصيلات';
+
+  @override
+  String get deliveriesMineTitle => 'توصيلاتي';
+
+  @override
+  String get deliveriesActive => 'نشطة';
+
+  @override
+  String get deliveriesFinished => 'منتهية';
+
+  @override
+  String get deliveriesEmpty => 'لا توجد توصيلات';
+
+  @override
+  String get deliveriesMineEmpty => 'لا توجد توصيلات مسندة';
+
+  @override
+  String get deliveriesMineEmptyBody => 'سيصلك إشعار عند إسناد توصيلة.';
+
+  @override
+  String get deliveriesCustomer => 'العميل';
+
+  @override
+  String get deliveriesNoAddress => 'بدون عنوان';
+
+  @override
+  String get deliveriesCall => 'اتصال';
+
+  @override
+  String get deliveriesDirections => 'الاتجاهات';
+
+  @override
+  String get deliveriesPickedUp => 'تم الاستلام';
+
+  @override
+  String get deliveriesOnTheWay => 'في الطريق';
+
+  @override
+  String get deliveriesDelivered => 'تم التسليم';
+
+  @override
+  String get deliveriesCannotDeliver => 'تعذّر التسليم';
+
+  @override
+  String get deliveriesConfirmDelivery => 'تأكيد التسليم';
+
+  @override
+  String get deliveriesWhyFailed => 'لماذا تعذّر التسليم؟';
+
+  @override
+  String get deliveriesWhoReceived => 'من استلم (اختياري)';
+
+  @override
+  String get deliveriesFailedHint => 'لا يرد، عنوان خاطئ…';
+
+  @override
+  String get deliveriesBack => 'رجوع';
+
+  @override
+  String get deliveriesReport => 'إبلاغ';
+
+  @override
+  String get deliveriesAddReason => 'أضف سببًا مختصرًا.';
+
+  @override
+  String get posOpenShift => 'فتح الوردية';
+
+  @override
+  String get posCloseShift => 'إغلاق الوردية';
+
+  @override
+  String get posShiftOpen => 'الوردية مفتوحة';
+
+  @override
+  String get posShiftClosed => 'لا توجد وردية مفتوحة';
+
+  @override
+  String get posOpeningCash => 'النقد الافتتاحي';
+
+  @override
+  String get posCountedCash => 'النقد المُحتسب';
+
+  @override
+  String get posNotes => 'ملاحظات (اختياري)';
+
+  @override
+  String get posOpenShiftTitle => 'فتح الوردية';
+
+  @override
+  String get posCloseShiftTitle => 'إغلاق الوردية';
+
+  @override
+  String get posCashier => 'الكاشير';
+
+  @override
+  String get posCart => 'السلة';
+
+  @override
+  String get posAddItem => 'إضافة صنف';
+
+  @override
+  String get posSearchProducts => 'ابحث عن المنتجات…';
+
+  @override
+  String get posScanBarcode => 'مسح الباركود';
+
+  @override
+  String get posEmptyCart => 'السلة فارغة';
+
+  @override
+  String get posEmptyCartMessage => 'اضغط على منتج أو امسح الباركود لإضافة أصناف.';
+
+  @override
+  String get posTotal => 'الإجمالي';
+
+  @override
+  String get posCharge => 'تحصيل';
+
+  @override
+  String get posChargeCash => 'نقد';
+
+  @override
+  String get posCashReceived => 'النقد المستلم';
+
+  @override
+  String get posChange => 'الباقي';
+
+  @override
+  String get posConfirmSale => 'تأكيد البيع';
+
+  @override
+  String get posPaymentMethod => 'طريقة الدفع';
+
+  @override
+  String get posMethodCash => 'نقد';
+
+  @override
+  String get posMethodCard => 'بطاقة';
+
+  @override
+  String get posMethodInstapay => 'إنستاباي';
+
+  @override
+  String get posMethodMobileWallet => 'محفظة رقمية';
+
+  @override
+  String get posMethodBankTransfer => 'تحويل بنكي';
+
+  @override
+  String get posMethodOther => 'أخرى';
+
+  @override
+  String get posCheckingPayment => 'جارٍ التحقق من الدفع…';
+
+  @override
+  String get posPaymentUnconfirmed => 'لم يتأكد الدفع';
+
+  @override
+  String get posPaymentUnconfirmedMessage => 'قد يكون الدفع سُجِّل. اضغط للتحقق قبل المحاولة مجدداً.';
+
+  @override
+  String get posRetryPayment => 'التحقق من الدفع';
+
+  @override
+  String get posOrderUnknown => 'حالة الطلب غير معروفة';
+
+  @override
+  String get posOrderUnknownMessage => 'تعذّر تأكيد الطلب. تحقق من الطلبات الأخيرة قبل المتابعة.';
+
+  @override
+  String get posResetBasket => 'إعادة تعيين السلة';
+
+  @override
+  String get posReceiptTitle => 'الإيصال';
+
+  @override
+  String get posInvoiceNumber => 'فاتورة';
+
+  @override
+  String get posOrderNumber => 'طلب';
+
+  @override
+  String get posPaid => 'مدفوع';
+
+  @override
+  String get posNewSale => 'بيع جديد';
+
+  @override
+  String get posReturnExchange => 'إرجاع / تبديل';
+
+  @override
+  String get posLookupReturn => 'البحث عن طلب';
+
+  @override
+  String get posLookupReturnHint => 'رقم الطلب أو الفاتورة';
+
+  @override
+  String get posLookupReturnButton => 'بحث';
+
+  @override
+  String get posReturnTitle => 'إرجاع';
+
+  @override
+  String get posExchangeTitle => 'تبديل';
+
+  @override
+  String get posRefundAmount => 'المبلغ المُرتجع';
+
+  @override
+  String get posConfirmReturn => 'تأكيد الإرجاع';
+
+  @override
+  String get posConfirmExchange => 'تأكيد التبديل';
+
+  @override
+  String get posShiftLoadError => 'تعذّر تحميل بيانات الوردية';
+
+  @override
+  String get posNoProductsFound => 'لا توجد منتجات';
+
+  @override
+  String get posQty => 'الكمية';
+
+  @override
+  String get posDiscount => 'خصم';
+
+  @override
+  String get posSubtotal => 'الإجمالي الجزئي';
+
+  @override
+  String get posVat => 'ضريبة القيمة المضافة';
+
+  @override
+  String posCashierSummary(String amount) {
+    return 'المبيعات: $amount';
+  }
+
+  @override
+  String posShiftOpenedAt(String time) {
+    return 'فُتحت $time';
+  }
+
+  @override
+  String get navSales => 'المبيعات';
+
+  @override
+  String get navWork => 'العمل';
+
+  @override
+  String get navCreate => 'إنشاء';
+
+  @override
+  String get navDeliveries => 'التوصيل';
+
+  @override
+  String get navTasks => 'المهام';
+
+  @override
+  String get navAttendance => 'الحضور';
+
+  @override
+  String get createNewInvoice => 'فاتورة جديدة';
+
+  @override
+  String get createNewExpense => 'مصروف جديد';
+
+  @override
+  String get createNewCustomer => 'عميل جديد';
+
+  @override
+  String get createAskAi => 'اسأل رقيمو AI';
+
+  @override
+  String get moreMyFile => 'ملفي';
+
+  @override
+  String get moreSettings => 'الإعدادات';
+
+  @override
+  String get navReports => 'التقارير';
+
+  @override
+  String openInvoiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مفتوحة',
+      one: 'فاتورة مفتوحة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String openInvoices(int count) {
+    return '$count مفتوحة';
+  }
+
+  @override
+  String get cashShort => 'عجز نقدي';
+
+  @override
+  String get deliveriesNavigate => 'التنقل';
+
+  @override
+  String get deliveriesNextStop => 'الوقفة التالية';
+
+  @override
+  String get deliveriesStepAssigned => 'مُسند';
+
+  @override
+  String get deliveriesAssignLabel => 'إسناد';
+
+  @override
+  String get deliveriesNoCourier => 'بدون مندوب';
+
+  @override
+  String get deliveriesLocationNotice => 'يُشارك موقعك أثناء التوصيل.';
+
+  @override
+  String get deliveriesAllDone => 'انتهت توصيلاتك اليوم';
+
+  @override
+  String get deliveriesProofHint => 'من استلم الطلب (اختياري)';
+
+  @override
+  String hubLowStock(int count) {
+    return '$count منخفض';
+  }
+
+  @override
+  String hubActive(int count) {
+    return '$count نشط';
+  }
+
+  @override
+  String hubToDecide(int count) {
+    return '$count بانتظار قرارك';
+  }
+
+  @override
+  String hubOpen(int count) {
+    return '$count مفتوحة';
+  }
+
+  @override
+  String get journeyStepSent => 'أُرسلت';
+
+  @override
+  String get journeyStepOpened => 'فُتحت';
+
+  @override
+  String get journeyStepPaid => 'دُفعت';
+
+  @override
+  String get ownerHomeTitle => 'الرئيسية';
+
+  @override
+  String get ownerSearchHint => 'بحث';
+
+  @override
+  String get ownerDoNextTitle => 'المطلوب منك';
+
+  @override
+  String get ownerShowMore => 'عرض المزيد';
+
+  @override
+  String get ownerYourMoneyTitle => 'فلوسك';
+
+  @override
+  String get ownerStatCosts => 'التكاليف';
+
+  @override
+  String get ownerStatCashLeft => 'النقد المتبقي';
+
+  @override
+  String get ownerPeriodMonth => 'هذا الشهر';
+
+  @override
+  String get ownerPeriod30d => 'آخر 30 يوم';
+
+  @override
+  String get ownerPeriodQuarter => 'هذا الربع';
+
+  @override
+  String get ownerPeriodYtd => 'هذه السنة';
+
+  @override
+  String get ownerOwedTotalLabel => 'إجمالي المستحق لك';
+
+  @override
+  String get ownerOwedLateLabel => 'متأخر';
+
+  @override
+  String get ownerOwedEmpty => 'لا يوجد متأخر';
+
+  @override
+  String get ownerOwedEmptyMsg => 'حصّلت كل المستحق. تمام.';
+
+  @override
+  String get ownerTileOpenTasks => 'مهام مفتوحة';
+
+  @override
+  String get ownerTileOverdueTasks => 'مهامي المتأخرة';
+
+  @override
+  String get ownerTileActiveDeliveries => 'شحنات جارية';
+
+  @override
+  String get ownerTileOpenDeals => 'صفقات مفتوحة';
+
+  @override
+  String get ownerTileFollowUps => 'متابعات مستحقة';
+
+  @override
+  String get ownerTileOrders => 'طلبات للتنفيذ';
+
+  @override
+  String get ownerTilePendingLeave => 'إجازات للموافقة';
+
+  @override
+  String get ownerTileSalesToday => 'محصّل اليوم';
+
+  @override
+  String get ownerVsLastWeek => 'عن الأسبوع الماضي';
+
+  @override
+  String daysLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم متأخر',
+      few: '$count أيام متأخرة',
+      two: 'يومان متأخران',
+      one: 'يوم واحد متأخر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownerOwedTitle => 'مستحق لك';
+
+  @override
+  String get ownerTodayTitle => 'اليوم';
+
+  @override
+  String get ownerReceivedToday => 'المحصّل اليوم';
+
+  @override
+  String get ownerAgingNotDue => 'غير مستحق';
+
+  @override
+  String get ownerAging1_30 => '1–30 يوم';
+
+  @override
+  String get ownerAging31_60 => '31–60 يوم';
+
+  @override
+  String get ownerAging61_90 => '61–90 يوم';
+
+  @override
+  String get ownerAging90Plus => '90+ يوم';
+
+  @override
+  String get ownerOwedSeeAll => 'عرض الكل';
+
+  @override
+  String get deliveriesAssignCourier => 'تعيين مندوب';
+
+  @override
+  String get deliveriesChangeCourier => 'تغيير المندوب';
+
+  @override
+  String get deliveriesLaterStops => 'محطات لاحقة';
+
+  @override
+  String get ownerChartBalance => 'الرصيد التراكمي';
+
+  @override
+  String get posDescription => 'الوصف';
+
+  @override
+  String get posUnitPrice => 'سعر الوحدة';
+
+  @override
+  String get posUnitPiece => 'قطعة';
+
+  @override
+  String get posUnitKg => 'كجم';
+
+  @override
+  String get posUnitHour => 'ساعة';
+
+  @override
+  String get posUnitDay => 'يوم';
+
+  @override
+  String get posUnitLitre => 'لتر';
+
+  @override
+  String get posUnitService => 'خدمة';
+
+  @override
+  String get posUnitUnit => 'وحدة';
+
+  @override
+  String posStockLeft(int count) {
+    return 'متبقي $count';
+  }
+
+  @override
+  String posShiftOpenedAtTime(String time) {
+    return 'الوردية منذ $time';
+  }
+
+  @override
+  String get posMoreMenu => 'المزيد';
+
+  @override
+  String get posCloseShiftMenu => 'إغلاق الوردية';
+
+  @override
+  String get posOutOfStock => 'نفد المخزون';
+
+  @override
+  String get ownerSegMonth => 'الشهر';
+
+  @override
+  String get ownerSeg30d => '30 يومًا';
+
+  @override
+  String get ownerSegQuarter => 'الربع';
+
+  @override
+  String get ownerSegYear => 'العام';
+
+  @override
+  String get ownerChartPeak => 'الذروة';
+
+  @override
+  String get navAi => 'المساعد';
+
+  @override
+  String get ownerActionRemind => 'تذكير';
+
+  @override
+  String get ownerActionSee => 'عرض';
+
+  @override
+  String get ownerActionAssign => 'إسناد';
+
+  @override
+  String get ownerActionDecide => 'قرار';
+
+  @override
+  String get navCustomers => 'العملاء';
+
+  @override
+  String get navProducts => 'المنتجات';
+
+  @override
+  String get salesNeedsAction => 'يحتاج إجراء';
+
+  @override
+  String get salesOwedToYou => 'مستحق لك';
+
+  @override
+  String get salesLateLabel => 'متأخر';
+
+  @override
+  String salesDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يستحق خلال $count أيام',
+      one: 'يستحق خلال يوم',
+      zero: 'يستحق اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get salesPaidOn => 'سُدِّد';
+
+  @override
+  String get salesInvoiceOpened => 'مفتوح';
+
+  @override
+  String get deliveriesAfterThat => 'بعد ذلك';
+
+  @override
+  String get salesWaitingForPayment => 'في انتظار الدفع';
+
+  @override
+  String get deliveriesSelectCourier => 'اختر الساعي';
+
+  @override
+  String get deliveriesArrived => 'وصل';
+
+  @override
+  String get deliveriesRemoveCourier => 'إزالة الساعي';
+
+  @override
+  String deliveriesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count توصيلة متبقية',
+      few: '$count توصيلات متبقية',
+      two: 'توصيلتان متبقيتان',
+      one: 'توصيلة واحدة متبقية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get barLightMode => 'الوضع الفاتح';
+
+  @override
+  String get barDarkMode => 'الوضع الداكن';
+
+  @override
+  String get barOtherLanguage => 'English';
+
+  @override
+  String get deliveriesCourierAssigned => 'تم تعيين مندوب';
+
+  @override
+  String get errorTryAgain => 'حدث خطأ. حاول مرة أخرى.';
+
+  @override
+  String get errorOffline => 'أنت غير متصل. تحقق من الإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get errorRemoteNotAllowed => 'أنت مسجّل للعمل في الموقع. اطلب من مديرك السماح بالعمل خارج الموقع.';
+
+  @override
+  String get errorLocationRequired => 'مكان العمل يحتاج موقعك لتسجيل الحضور. فعّل الموقع لتطبيق رقيمو وحاول مرة أخرى.';
+
+  @override
+  String get errorOutsideWorkplace => 'أنت بعيد عن مكان العمل، فلا يمكن تسجيل الحضور في الموقع.';
+
+  @override
+  String get errorAlreadyClockedIn => 'أنت مسجّل حضورك بالفعل.';
+
+  @override
+  String get errorNotClockedIn => 'سجّل حضورك أولاً.';
+
+  @override
+  String get errorAlreadyOnBreak => 'أنت في استراحة بالفعل.';
+
+  @override
+  String get errorNotOnBreak => 'لست في استراحة الآن.';
+
+  @override
+  String get errorAttendanceClosed => 'سجّلت انصرافك اليوم بالفعل.';
+
+  @override
+  String get attendanceOffSiteNotice => 'ستسجّل حضورك خارج الموقع. لن يُسجَّل موقعك.';
+
+  @override
+  String get navSell => 'بيع';
+
+  @override
+  String get roleOwner => 'المالك';
+
+  @override
+  String get roleAdmin => 'مدير';
+
+  @override
+  String get roleAccountant => 'محاسب';
+
+  @override
+  String get roleViewer => 'مشاهدة فقط';
+
+  @override
+  String get roleSales => 'مبيعات';
+
+  @override
+  String get roleCourier => 'مندوب توصيل';
+
+  @override
+  String get roleStaff => 'موظف';
+
+  @override
+  String get roleCashier => 'كاشير';
+
+  @override
+  String get accountMyName => 'اسمك';
+
+  @override
+  String get accountEmployeeSubtitle => 'اسمك ورقمك وطريقة الدخول';
+
+  @override
+  String get appleSignInUnavailable => 'الدخول بحساب Apple غير متاح الآن. استخدم بريدك الإلكتروني.';
+
+  @override
+  String get googleSignInUnavailable => 'الدخول بحساب جوجل غير متاح الآن. استخدم بريدك الإلكتروني.';
+
+  @override
+  String get continueWithGoogle => 'المتابعة بحساب جوجل';
+
+  @override
+  String get customerAddPhone => 'أضف رقم هاتف';
+
+  @override
+  String get notifYesterday => 'أمس';
+
+  @override
+  String get notifEarlier => 'أقدم';
+
+  @override
+  String get notifMarkReadAction => 'مقروء';
+
+  @override
+  String get notifErrorTitle => 'تعذّر تحميل التنبيهات';
+
+  @override
+  String get notifOfflineTitle => 'مفيش اتصال بالنت';
+
+  @override
+  String get pushPermissionTitle => 'تابع أول بأول';
+
+  @override
+  String get pushPermissionBody => 'يوصلك تنبيه أول ما يدفع عميل، أو ييجي طلب، أو تبقى فيه مهمة محتاجاك.';
+
+  @override
+  String get pushPermissionAllow => 'فعّل التنبيهات';
+
+  @override
+  String get pushPermissionLater => 'مش دلوقتي';
+
+  @override
+  String deliveriesEtaMinutes(String minutes) {
+    return 'حوالي $minutes دقيقة';
+  }
+
+  @override
+  String get productsFilterAll => 'الكل';
+
+  @override
+  String get productsFilterLowStock => 'مخزون منخفض';
+
+  @override
+  String get productsFilterNoCost => 'بلا تكلفة';
+
+  @override
+  String get productsFilterOutOfStock => 'نفد المخزون';
+
+  @override
+  String get productsLowStockBadge => 'منخفض';
+
+  @override
+  String get productsOutOfStockBadge => 'نفد';
+
+  @override
+  String productsServiceUnit(String unit) {
+    return '$unit';
+  }
+
+  @override
+  String productsQtyLeft(String qty) {
+    return 'متبقي $qty';
+  }
+
+  @override
+  String get productsReceiveStock => 'استلام مخزون';
+
+  @override
+  String get productsAddToInvoice => 'أضف للفاتورة';
+
+  @override
+  String get productsDetailTitle => 'المنتج';
+
+  @override
+  String get productsCostLabel => 'التكلفة';
+
+  @override
+  String get productsRevenueLabel => 'الإيراد';
+
+  @override
+  String productsUnitsSoldLabel(String qty) {
+    return '$qty وحدة بيعت';
+  }
+
+  @override
+  String productsItemsSoldLabel(int count) {
+    return '$count طلب';
+  }
+
+  @override
+  String get productsStockMovements => 'حركة المخزون';
+
+  @override
+  String get productsInactive => 'غير نشط';
+
+  @override
+  String get productsMoreSection => 'تفاصيل إضافية';
+
+  @override
+  String get productsNameAr => 'الاسم بالعربية';
+
+  @override
+  String get productsUnitLabel => 'الوحدة';
+
+  @override
+  String get productsVatRate => 'نسبة الضريبة (%)';
+
+  @override
+  String get productsLowStockThreshold => 'حد تنبيه المخزون المنخفض';
+
+  @override
+  String get productsTrackStock => 'تتبع المخزون';
+
+  @override
+  String get productsSubtitleV2 => 'ما تبيعه';
+
+  @override
+  String get invoicesSharedHeader => 'المستحق';
+
+  @override
+  String invoicesOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فواتير مفتوحة',
+      one: 'فاتورة مفتوحة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsWhoOwesYou => 'من يدين لك';
+
+  @override
+  String get reportsBestProducts => 'أفضل منتجاتك وخدماتك';
+
+  @override
+  String get reportsWhereMoneyGoes => 'أين تذهب أموالك';
+
+  @override
+  String get reportsFullReportOnWeb => 'التقرير الكامل على الموقع';
+
+  @override
+  String get reportsWhatNeedsDecision => 'ما يحتاج قرارًا';
+
+  @override
+  String reportsDaysLate(int days) {
+    return 'متأخر $days يوم';
+  }
+
+  @override
+  String get reportsFullyPaid => 'مسدد بالكامل';
+
+  @override
+  String get reportsProfit => 'ربح';
+
+  @override
+  String get reportsMargin => 'هامش';
+
+  @override
+  String get reportsSeeAll => 'عرض الكل';
+
+  @override
+  String get reportsManageOnWeb => 'إدارة عبر الموقع';
+
+  @override
+  String get reportsProfitNote => 'بتكلفة اليوم — مختلف عن التدفق النقدي';
+
+  @override
+  String get reportsOther => 'أخرى';
+
+  @override
+  String get reportsNoCostsYet => 'لا مصروفات مسجلة بعد';
+
+  @override
+  String get reportsNoDebtors => 'الجميع مسددون';
+
+  @override
+  String get reportsNoProducts => 'لا مبيعات في هذه الفترة بعد';
+
+  @override
+  String get reportsReceivedLabel => 'المستلم';
+
+  @override
+  String get reportsCostsLabel => 'المصروفات';
+
+  @override
+  String get reportsStillOwed => 'لم يُسدَّد بعد';
+
+  @override
+  String get reportsMoneyInOut => 'الداخل والخارج';
+
+  @override
+  String get reportsPartLoadError => 'تعذّر تحميل هذا الجزء.';
+
+  @override
+  String get reportsDecisionsEmpty => 'لا يوجد ما يحتاج قرارًا الآن.';
+
+  @override
+  String reportsOutstandingSentence(String amount) {
+    return 'ما زال لك $amount عند عملائك.';
+  }
+
+  @override
+  String get reportsDecisionTitle => 'يحتاج قرارًا';
+
+  @override
+  String get reportsDecisionRetry => 'إعادة المحاولة';
+
+  @override
+  String get attMyDay => 'حضوري اليوم';
+
+  @override
+  String get attWorking => 'في العمل';
+
+  @override
+  String get attOnBreak => 'في استراحة';
+
+  @override
+  String attBreakWorked(String kind, String time) {
+    return '$kind · عملت $time';
+  }
+
+  @override
+  String get attBreakOther => 'أخرى';
+
+  @override
+  String get attBreakAway => 'بعيد عن العمل';
+
+  @override
+  String get attClockInAgain => 'سجّل الحضور مجددًا';
+
+  @override
+  String get attWorked => 'وقت العمل';
+
+  @override
+  String get attActive => 'نشاطك في Raqimo';
+
+  @override
+  String get attTasksDone => 'مهام أنهيتها اليوم';
+
+  @override
+  String get attTimeOff => 'إجمالي وقت الراحة';
+
+  @override
+  String get attNow => 'الآن';
+
+  @override
+  String get attWorkingDay => 'يوم عملي';
+
+  @override
+  String get attWeek => 'آخر 7 أيام';
+
+  @override
+  String get attMissingOut => 'اليوم الذي عليه نقطة برتقالية بلا تسجيل انصراف، لذلك لا تُحسب ساعاته.';
+
+  @override
+  String get attMissingOutToday => 'لم تسجّل الانصراف، لذلك لا تُحسب ساعات هذا اليوم.';
+
+  @override
+  String attDue(String date) {
+    return 'موعدها $date';
+  }
+
+  @override
+  String get attInProgress => 'قيد التنفيذ';
+
+  @override
+  String get attPrivacy => 'يقرأ Raqimo موقعك عند تسجيل الحضور في مكان العمل فقط، وليس خلال اليوم.';
+
+  @override
+  String attHm(int h, int m) {
+    return '$h س $m د';
+  }
+
+  @override
+  String attMin(int m) {
+    return '$m د';
+  }
+
+  @override
+  String get attLeaveAnnual => 'إجازة سنوية';
+
+  @override
+  String get attLeaveSick => 'إجازة مرضية';
+
+  @override
+  String get attLeaveUnpaid => 'إجازة بدون راتب';
+
+  @override
+  String get attLeaveOther => 'إجازة أخرى';
+
+  @override
+  String get attLeavePending => 'قيد الانتظار';
+
+  @override
+  String get attLeaveApproved => 'مقبولة';
+
+  @override
+  String get attLeaveRejected => 'مرفوضة';
+
+  @override
+  String get attLeaveCancelled => 'ملغاة';
+
+  @override
+  String attDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quantityRequired => 'أدخل كمية صحيحة';
+
+  @override
+  String get expiryDate => 'تاريخ الانتهاء';
+
+  @override
+  String get expiryDateRequired => 'أدخل تاريخ انتهاء';
+
+  @override
+  String get unknownError => 'حدث خطأ';
+
+  @override
+  String get productsVariantOptions => 'خيارات';
+
+  @override
+  String get aiWorkingLine => 'جارٍ العمل…';
+
+  @override
+  String aiReadLine(num count, Object secs) {
+    return 'قرأ $count عنصر في $secs ثانية';
+  }
+
+  @override
+  String get aiStepFailed => 'لم يتم إتمام هذه الخطوة';
+
+  @override
+  String get aiPlanTitle => 'الخطة';
+
+  @override
+  String get aiStopButton => 'إيقاف';
+
+  @override
+  String get aiStopTooltip => 'إيقاف التوليد';
+
+  @override
+  String get aiCopyAnswer => 'نسخ';
+
+  @override
+  String get aiShareAnswer => 'مشاركة';
+
+  @override
+  String get aiReadAloud => 'قراءة بصوت عالٍ';
+
+  @override
+  String get aiRetryAnswer => 'حاول مجددًا';
+
+  @override
+  String get aiSourcesLabel => 'المصادر';
+
+  @override
+  String get aiSuggestionsLabel => 'أسئلة مقترحة';
+
+  @override
+  String get aiAnswerAborted => 'توقف.';
+
+  @override
+  String get aiAnswerError => 'حدث خطأ. تريد تجربة مرة أخرى؟';
+
+  @override
+  String aiGreeting(Object name) {
+    return 'أهلاً، $name!';
+  }
+
+  @override
+  String get aiGreetingGeneric => 'أهلاً!';
+
+  @override
+  String get aiGreetingBody => 'بماذا أقدر أساعدك اليوم؟';
+
+  @override
+  String get aiHistoryTitle => 'سجل المحادثات';
+
+  @override
+  String get aiHistorySearch => 'ابحث في المحادثات';
+
+  @override
+  String get aiHistoryEmpty => 'لا توجد محادثات سابقة';
+
+  @override
+  String get aiHistoryDelete => 'حذف';
+
+  @override
+  String get aiHistoryDeleteConfirm => 'حذف هذه المحادثة؟';
+
+  @override
+  String get aiHistoryRename => 'إعادة التسمية';
+
+  @override
+  String get aiNewChat => 'محادثة جديدة';
+
+  @override
+  String get aiHintText => 'اسأل رقيمو';
+
+  @override
+  String get aiProposalSaved => 'تم الحفظ';
+
+  @override
+  String get aiProposalCancelled => 'تم الإلغاء';
+
+  @override
+  String get aiScrollToLatest => 'انتقل إلى النهاية';
+
+  @override
+  String get aiProposalSaving => 'جارٍ الحفظ…';
+
+  @override
+  String aiProposalSaveFailed(Object reason) {
+    return 'تعذّر الحفظ: $reason';
+  }
+
+  @override
+  String get aiProposalMaybeSaved => 'خطأ في الشبكة — قد يكون تم الحفظ. تحقق قبل التأكيد مرة أخرى.';
+
+  @override
+  String aiProposalCancelFailed(Object reason) {
+    return 'تعذّل الإلغاء: $reason';
+  }
+
+  @override
+  String get aiAnswerInterrupted => 'انقطعت الإجابة.';
+
+  @override
+  String get aiStreamTimedOut => 'لا استجابة منذ فترة — قد تكون الاتصال انقطع.';
+
+  @override
+  String get aiProposalTask => 'مهمة';
+
+  @override
+  String get aiProposalCustomer => 'عميل';
+
+  @override
+  String get aiProposalProduct => 'منتج';
+
+  @override
+  String get aiProposalOrder => 'طلب';
+
+  @override
+  String get aiProposalInvoice => 'فاتورة';
+
+  @override
+  String get aiProposalExpense => 'مصروف';
+
+  @override
+  String get aiProposalPayment => 'دفعة';
+
+  @override
+  String get aiProposalOther => 'إجراء';
+
+  @override
+  String get aiProposalViewRecord => 'عرض السجل';
+
+  @override
+  String get aiStreamErrorAuth => 'يجب تسجيل الدخول مجددًا.';
+
+  @override
+  String get aiStreamErrorPayment => 'يلزم الاشتراك.';
+
+  @override
+  String get aiStreamErrorRate => 'طلبات كثيرة جدًا — انتظر لحظة.';
+
+  @override
+  String get aiStreamErrorValidation => 'طلب غير صالح.';
+
+  @override
+  String get aiStreamErrorServer => 'تعذّر إتمام الإجابة.';
+
+  @override
+  String get aiRestoreError => 'تعذّر تحميل هذه المحادثة.';
+
+  @override
+  String get reviewTitle => 'مراجعة نشاطك';
+
+  @override
+  String reviewKept(int n) {
+    return 'يتبقى لك $n من كل 100 تستلمها';
+  }
+
+  @override
+  String get reviewSpentAll => 'صرفت أكثر مما استلمت';
+
+  @override
+  String get reviewNoMoney => 'لم تستلم أي مبالغ في هذه الفترة بعد';
+
+  @override
+  String reviewKeptPart(int n) {
+    return 'تبقّى $n%';
+  }
+
+  @override
+  String reviewCostPart(int n) {
+    return 'المصروفات $n%';
+  }
+
+  @override
+  String reviewReceivedUp(String pct) {
+    return 'استلمت أكثر من الفترة السابقة بنسبة $pct';
+  }
+
+  @override
+  String reviewReceivedDown(String pct) {
+    return 'استلمت أقل من الفترة السابقة بنسبة $pct';
+  }
+
+  @override
+  String get reviewReceivedSame => 'استلمت تقريبًا مثل الفترة السابقة';
+
+  @override
+  String reviewCostsUp(String pct) {
+    return 'زادت مصروفاتك $pct';
+  }
+
+  @override
+  String reviewCostsDown(String pct) {
+    return 'انخفضت مصروفاتك $pct';
+  }
+
+  @override
+  String get reviewCostsSame => 'مصروفاتك كما هي تقريبًا';
+
+  @override
+  String reviewNowBefore(String now, String before) {
+    return '$now الآن، و$before من قبل';
+  }
+
+  @override
+  String reviewBiggestCost(String name) {
+    return 'أكبر مصروفاتك: $name';
+  }
+
+  @override
+  String reviewOfCosts(String pct) {
+    return '$pct من كل المصروفات';
+  }
+
+  @override
+  String reviewPaidShare(String pct) {
+    return 'دفع العملاء $pct من قيمة فواتيرك';
+  }
+
+  @override
+  String get reviewFootnote => 'المقارنة مع نفس عدد الأيام في الفترة السابقة.';
+
+  @override
+  String get reportsNotLate => 'غير متأخر بعد';
+
+  @override
+  String get aiHistoryDeleteFailed => 'تعذّر حذف المحادثة. حاول مرة أخرى.';
+
+  @override
+  String get reportsNoCost => 'أضف التكلفة لترى الربح';
+
+  @override
+  String get reportsMonthByMonth => 'شهر بشهر';
+
+  @override
+  String reportsBestMonth(String month, String amount) {
+    return '$month أفضل شهر لك: تبقّى $amount.';
+  }
+
+  @override
+  String get reportsLeft => 'المتبقي';
+
+  @override
+  String get attTooFarTitle => 'أنت بعيد عن مكان العمل';
+
+  @override
+  String get attTooFarBody => 'يمكنك تسجيل الحضور من خارج الموقع. لن يُسجَّل موقعك.';
+
+  @override
+  String get attClockInOffSite => 'تسجيل حضور من الخارج';
+
+  @override
+  String get tasksTitle => 'المهام';
+
+  @override
+  String get tasksMine => 'مهامي';
+
+  @override
+  String get tasksTeam => 'الفريق';
+
+  @override
+  String get tasksSearchHint => 'ابحث في المهام';
+
+  @override
+  String get tasksAllProjects => 'كل المشاريع';
+
+  @override
+  String get tasksNewTask => 'مهمة جديدة';
+
+  @override
+  String get tasksAddAction => 'إضافة مهمة';
+
+  @override
+  String get tasksEmptyTitle => 'لا شيء ينتظرك هنا';
+
+  @override
+  String get tasksEmptyMineBody => 'أضف مهمة لتنظّم يومك.';
+
+  @override
+  String get tasksEmptyTeamBody => 'لا مهام للفريق في هذا العرض.';
+
+  @override
+  String get tasksLoadError => 'تعذّر تحميل المهام';
+
+  @override
+  String get tasksGroupLate => 'متأخرة';
+
+  @override
+  String get tasksGroupToday => 'اليوم';
+
+  @override
+  String get tasksGroupThisWeek => 'هذا الأسبوع';
+
+  @override
+  String get tasksGroupLater => 'لاحقًا';
+
+  @override
+  String get tasksGroupNoDate => 'بدون تاريخ';
+
+  @override
+  String get tasksGroupDone => 'منجزة';
+
+  @override
+  String get tasksFinished => 'تم إنجاز المهمة';
+
+  @override
+  String get tasksReopened => 'أُعيد فتح المهمة';
+
+  @override
+  String get tasksUndo => 'تراجع';
+
+  @override
+  String get tasksWorkloadTitle => 'عبء الفريق هذا الأسبوع';
+
+  @override
+  String tasksWorkloadOpen(int count) {
+    return '$count مفتوحة';
+  }
+
+  @override
+  String tasksWorkloadLate(int count) {
+    return '$count متأخرة';
+  }
+
+  @override
+  String get tasksOnLeave => 'في إجازة';
+
+  @override
+  String tasksUnassignedCount(int count) {
+    return '$count غير مُسندة';
+  }
+
+  @override
+  String get tasksTitleHint => 'ما المطلوب؟';
+
+  @override
+  String get tasksDetailsLabel => 'تفاصيل (اختياري)';
+
+  @override
+  String get tasksProjectLabel => 'المشروع';
+
+  @override
+  String get tasksNoProject => 'بدون مشروع';
+
+  @override
+  String get tasksAssigneeLabel => 'المسؤول';
+
+  @override
+  String get tasksAssignMe => 'أنا';
+
+  @override
+  String get tasksDueLabel => 'تاريخ الاستحقاق';
+
+  @override
+  String get tasksPriorityLabel => 'الأولوية';
+
+  @override
+  String get taskPriorityNone => 'بدون';
+
+  @override
+  String get taskPriorityLow => 'منخفضة';
+
+  @override
+  String get taskPriorityMedium => 'متوسطة';
+
+  @override
+  String get taskPriorityHigh => 'عالية';
+
+  @override
+  String get taskPriorityUrgent => 'عاجلة';
+
+  @override
+  String get taskStatusBacklog => 'مؤجلة';
+
+  @override
+  String get taskStatusTodo => 'للتنفيذ';
+
+  @override
+  String get taskStatusInProgress => 'قيد التنفيذ';
+
+  @override
+  String get taskStatusReview => 'مراجعة';
+
+  @override
+  String get taskStatusBlocked => 'متوقفة';
+
+  @override
+  String get taskStatusDone => 'منجزة';
+
+  @override
+  String get taskStatusCancelled => 'ملغاة';
+
+  @override
+  String get taskTitle => 'مهمة';
+
+  @override
+  String get taskStatusLabel => 'الحالة';
+
+  @override
+  String get taskNoDue => 'بدون موعد';
+
+  @override
+  String get taskUnassigned => 'غير مُسندة';
+
+  @override
+  String get taskDescriptionLabel => 'الوصف';
+
+  @override
+  String get taskNoDescription => 'لا يوجد وصف بعد';
+
+  @override
+  String get taskChecklistTitle => 'قائمة فرعية';
+
+  @override
+  String taskChecklistProgress(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String get taskBlockedBy => 'بانتظار';
+
+  @override
+  String get taskBlocking => 'تحجب';
+
+  @override
+  String get taskRelated => 'ذات صلة';
+
+  @override
+  String get taskComments => 'التعليقات';
+
+  @override
+  String get taskWriteComment => 'اكتب تعليقًا';
+
+  @override
+  String get taskNoComments => 'لا تعليقات بعد';
+
+  @override
+  String get taskEdit => 'تعديل';
+
+  @override
+  String get taskDelete => 'حذف';
+
+  @override
+  String get taskSave => 'حفظ';
+
+  @override
+  String get taskEditTitle => 'تعديل المهمة';
+
+  @override
+  String get taskDeleteConfirmTitle => 'حذف هذه المهمة؟';
+
+  @override
+  String get taskDeleteConfirmBody => 'لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get taskDeleted => 'تم حذف المهمة';
+
+  @override
+  String get taskCommentDeleteConfirm => 'حذف هذا التعليق؟';
+
+  @override
+  String get taskAttachments => 'المرفقات';
+
+  @override
+  String get taskOpenFile => 'فتح';
+
+  @override
+  String get taskFileError => 'تعذّر فتح الملف.';
+
+  @override
+  String get taskLoadError => 'تعذّر تحميل المهمة';
+
+  @override
+  String get empCall => 'اتصال';
+
+  @override
+  String get empWhatsapp => 'واتساب';
+
+  @override
+  String get empEmail => 'بريد';
+
+  @override
+  String get empLoadError => 'تعذّر تحميل بيانات هذا الموظف';
+
+  @override
+  String get empUnknown => 'غير معروف';
+
+  @override
+  String get empStatusActive => 'نشط';
+
+  @override
+  String get empStatusArchived => 'مؤرشف';
+
+  @override
+  String get empArchivedNotice => 'هذا الموظف مؤرشف ولا يملك صلاحية الوصول إلى هذا النشاط.';
+
+  @override
+  String get empToday => 'اليوم';
+
+  @override
+  String get empTimeIn => 'سجّل الحضور';
+
+  @override
+  String get empTodayNotIn => 'لم يحضر';
+
+  @override
+  String get empTodayDone => 'أنهى يومه';
+
+  @override
+  String get empShift => 'الوردية';
+
+  @override
+  String empStarted(String date) {
+    return 'بدأ في $date';
+  }
+
+  @override
+  String get empTabAttendance => 'الحضور';
+
+  @override
+  String get empTabLeave => 'الإجازات';
+
+  @override
+  String get empTabTasks => 'المهام';
+
+  @override
+  String get empTabDocuments => 'المستندات';
+
+  @override
+  String get empTabGoals => 'الأهداف';
+
+  @override
+  String get empTabPayslips => 'كشوف الرواتب';
+
+  @override
+  String get empNoAttendance => 'لا توجد سجلات حضور بعد';
+
+  @override
+  String get empNoTasks => 'لا توجد مهام مفتوحة';
+
+  @override
+  String get empNoDocuments => 'لا توجد مستندات';
+
+  @override
+  String get empNoGoals => 'لا توجد أهداف بعد';
+
+  @override
+  String get empNoPayslips => 'لا توجد كشوف رواتب بعد';
+
+  @override
+  String get empLeaveBalance => 'رصيد الإجازات';
+
+  @override
+  String get empDocContract => 'عقد';
+
+  @override
+  String get empDocId => 'إثبات هوية';
+
+  @override
+  String get empDocCertificate => 'شهادة';
+
+  @override
+  String get empDocOther => 'مستند';
+
+  @override
+  String get empDocOpenError => 'تعذّر فتح المستند';
+
+  @override
+  String get empGoalDone => 'مكتمل';
+
+  @override
+  String get empNet => 'الصافي';
+
+  @override
+  String get empPayslipUnpaid => 'غير مدفوع';
+
+  @override
+  String get empEditTitle => 'تعديل الموظف';
+
+  @override
+  String get empFieldName => 'الاسم الكامل';
+
+  @override
+  String get empFieldPhone => 'الهاتف';
+
+  @override
+  String get empFieldJobTitle => 'المسمى الوظيفي';
+
+  @override
+  String get empFieldDepartment => 'القسم';
+
+  @override
+  String get empFieldEmploymentType => 'نوع التوظيف';
+
+  @override
+  String get empFieldWorkMode => 'نمط العمل';
+
+  @override
+  String get empFieldStartDate => 'تاريخ البدء';
+
+  @override
+  String get empFieldAnnualLeave => 'أيام الإجازة السنوية';
+
+  @override
+  String get empFieldSickLeave => 'أيام الإجازة المرضية';
+
+  @override
+  String get empTypeFullTime => 'دوام كامل';
+
+  @override
+  String get empTypePartTime => 'دوام جزئي';
+
+  @override
+  String get empTypeContract => 'عقد';
+
+  @override
+  String get empTypeIntern => 'متدرب';
+
+  @override
+  String get empModeOnsite => 'في الموقع';
+
+  @override
+  String get empModeRemote => 'عن بُعد';
+
+  @override
+  String get empModeHybrid => 'مختلط';
+
+  @override
+  String get empSaved => 'تم حفظ التغييرات';
+
+  @override
+  String get empArchive => 'أرشفة';
+
+  @override
+  String get empArchiveConfirm => 'هل تريد أرشفة هذا الموظف؟ سيفقد صلاحية الوصول إلى هذا النشاط.';
+
+  @override
+  String get empArchiveDone => 'تمت أرشفة الموظف';
+
+  @override
+  String get empRestore => 'استعادة';
+
+  @override
+  String get empRestoreDone => 'تمت استعادة الموظف';
+
+  @override
+  String get empNoClockOut => 'لم يُسجّل الانصراف';
+
+  @override
+  String get empCannotOpen => 'لا يوجد تطبيق على هذا الهاتف يفتح هذا.';
+
+  @override
+  String get teamTitle => 'الفريق';
+
+  @override
+  String get teamNowAll => 'الكل';
+
+  @override
+  String get teamNowWorking => 'يعملون';
+
+  @override
+  String get teamNowLate => 'متأخرون';
+
+  @override
+  String get teamNowCheckedOut => 'انصرفوا';
+
+  @override
+  String get teamNowOnLeave => 'في إجازة';
+
+  @override
+  String get teamNowNotIn => 'لم يحضروا';
+
+  @override
+  String get teamPeopleTitle => 'الأفراد';
+
+  @override
+  String get teamSearchHint => 'ابحث بالاسم';
+
+  @override
+  String get teamNoPeople => 'لا يوجد موظفون بعد';
+
+  @override
+  String get teamNoPeopleBody => 'أضف أول موظف لبدء متابعة الحضور والإجازات.';
+
+  @override
+  String get teamNoMatches => 'لا أحد يطابق بحثك';
+
+  @override
+  String get teamMapTitle => 'أين الفريق الآن';
+
+  @override
+  String get teamMapInside => 'داخل نطاق العمل';
+
+  @override
+  String get teamMapOutside => 'خارج نطاق العمل';
+
+  @override
+  String get teamMapLeft => 'انصرف اليوم';
+
+  @override
+  String get teamMapError => 'تعذّر تحميل الخريطة';
+
+  @override
+  String get teamMapEmpty => 'لم يسجّل أحد حضوره بموقع اليوم';
+
+  @override
+  String get teamMapOpen => 'افتح الخريطة كاملة';
+
+  @override
+  String get teamMemberFallback => 'عضو الفريق';
+
+  @override
+  String teamSinceTime(String time) {
+    return 'منذ $time';
+  }
+
+  @override
+  String teamLeftTime(String time) {
+    return 'انصرف $time';
+  }
+
+  @override
+  String get teamSetWorkplaceTitle => 'حدّد مكان العمل';
+
+  @override
+  String get teamSetWorkplaceBody => 'حدّد المكان الذي يسجّل فيه الفريق حضوره. نقرأ موقعك فقط عند الضغط بالأسفل.';
+
+  @override
+  String get teamUseMyLocation => 'استخدم موقعي الحالي';
+
+  @override
+  String get teamRadius => 'النطاق المسموح';
+
+  @override
+  String teamRadiusMeters(int meters) {
+    return '$meters م';
+  }
+
+  @override
+  String teamSetWorkplaceConfirm(int meters) {
+    return 'هل تعتمد هذا الموقع مكانًا للعمل، ويُحتسب كل من في نطاق $meters م حاضرًا؟';
+  }
+
+  @override
+  String get teamWorkplaceSaved => 'تم حفظ مكان العمل';
+
+  @override
+  String get teamLocationUnavailable => 'تعذّر تحديد موقعك';
+
+  @override
+  String get teamLeaveTitle => 'طلبات الإجازة';
+
+  @override
+  String get teamLeaveNone => 'لا توجد طلبات قيد الانتظار';
+
+  @override
+  String get teamAddEmployee => 'إضافة موظف';
+
+  @override
+  String get teamAddJobTitle => 'المسمى الوظيفي (اختياري)';
+
+  @override
+  String get teamAddRole => 'الدور';
+
+  @override
+  String get teamAddSubmit => 'أضف للفريق';
+
+  @override
+  String get teamAddSuccess => 'تمت إضافة الموظف';
+
+  @override
+  String get teamInviteNote => 'تصلهم رسالة لتعيين كلمة مرور وتسجيل الدخول.';
+
+  @override
+  String get teamAddName => 'الاسم الكامل';
+
+  @override
+  String get teamAddEmail => 'البريد الإلكتروني';
+
+  @override
+  String get teamWorkplaceMapTitle => 'موقع الشركة وخريطة الفريق المباشرة';
+
+  @override
+  String get teamWorkplaceLabel => 'مكان العمل';
+
+  @override
+  String get teamWorkplaceLegend => 'أخضر داخل النطاق · برتقالي خارجه · رمادي انصرف';
+
+  @override
+  String get teamWorkplaceOffline => 'تعذّر تحميل خريطة مكان العمل';
+
+  @override
+  String get teamSetTheWorkplace => 'حدّد مكان العمل';
+
+  @override
+  String get teamWhereAmI => 'أين أنا؟';
+
+  @override
+  String teamYouAreFrom(String distance, String allowed) {
+    return 'أنت على بعد $distance من مكان العمل، والمسموح $allowed';
+  }
+
+  @override
+  String teamDistanceKm(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String get teamWorkplaceMoveHint => 'اضغط على الخريطة لتحريك مكان العمل';
+
+  @override
+  String get teamAddressSearch => 'ابحث عن عنوان';
+
+  @override
+  String get teamAddressNoResults => 'لا توجد أماكن';
+
+  @override
+  String get teamWorkplaceSaveConfirm => 'تغيير مكان العمل؟ هذا يغيّر من يمكنه تسجيل الحضور في الموقع.';
+
+  @override
+  String get teamWorkplaceSearchNone => 'لم نجد عنوانًا. جرّب كلمات أخرى أو اضغط على الخريطة.';
+
+  @override
+  String get teamWorkplaceSaveFailed => 'لم يُحفظ مكان العمل. حاول مرة أخرى.';
+
+  @override
+  String get teamWorkplacePickFirst => 'ابحث أو استخدم موقعك أو اضغط على الخريطة لوضع العلامة.';
+
+  @override
+  String get teamChangeWorkplace => 'تغيير مكان العمل';
+
+  @override
+  String get teamOneWorking => 'يعمل';
+
+  @override
+  String get teamOneLate => 'متأخر';
+
+  @override
+  String get teamOneNotIn => 'لم يحضر';
+
+  @override
+  String get teamOneLeft => 'انصرف';
+
+  @override
+  String get homeNeedsYou => 'يحتاجك اليوم';
+
+  @override
+  String get homeAllClear => 'لا يوجد ما ينتظرك الآن.';
+
+  @override
+  String get homeOverdueTasks => 'مهام متأخرة';
+
+  @override
+  String get homeActiveDeliveries => 'توصيلات نشطة';
+
+  @override
+  String get homeFollowUps => 'متابعات مستحقة';
+
+  @override
+  String get homeOpenDeals => 'صفقات مفتوحة';
+
+  @override
+  String get homeOrdersToPrepare => 'طلبات للتجهيز';
+
+  @override
+  String get homeLowStock => 'على وشك النفاد';
+
+  @override
+  String get homeLeaveToApprove => 'إجازات للموافقة';
+
+  @override
+  String get homeNextTasks => 'مهامك القادمة';
+
+  @override
+  String get homeSeeAll => 'عرض الكل';
+
+  @override
+  String get deliveriesNew => 'توصيلة جديدة';
+
+  @override
+  String get deliveriesTrackingLink => 'مشاركة رابط التتبع';
+
+  @override
+  String get deliveriesOrder => 'الطلب';
+
+  @override
+  String get deliveriesNoOrder => 'بدون طلب';
+
+  @override
+  String get deliveriesOrderHint => 'عند اختيار طلب، تُملأ البيانات الفارغة من عميل الطلب.';
+
+  @override
+  String get deliveriesCourier => 'المندوب';
+
+  @override
+  String get deliveriesAssignLater => 'لاحقًا';
+
+  @override
+  String get deliveriesRecipient => 'المستلم';
+
+  @override
+  String get deliveriesPhone => 'الهاتف';
+
+  @override
+  String get deliveriesAddress => 'العنوان';
+
+  @override
+  String get deliveriesCity => 'المدينة';
+
+  @override
+  String get deliveriesPin => 'موقع العميل (اختياري)';
+
+  @override
+  String get deliveriesPinHint => 'اضغط على مكان العميل في الخريطة. ويمكنه أيضًا مشاركته من رابط التتبع.';
+
+  @override
+  String get deliveriesPinned => 'تم تحديد الموقع. اضغط مرة أخرى لتغييره.';
+
+  @override
+  String get deliveriesCreate => 'إنشاء التوصيلة';
+
+  @override
+  String get deliveriesCreated => 'تم إنشاء التوصيلة';
+
+  @override
+  String deliveriesLastSeen(String time) {
+    return 'آخر ظهور $time';
+  }
+
+  @override
+  String get deliveriesCustomerPinned => 'العميل شارك موقعه';
+
+  @override
+  String get taskCommentYou => 'أنت';
+
+  @override
+  String get taskCommentTeammate => 'زميل';
+
+  @override
+  String get ordersTitle => 'الطلبات';
+
+  @override
+  String get ordersNew => 'طلب جديد';
+
+  @override
+  String get ordersViewPrepare => 'للتجهيز';
+
+  @override
+  String get ordersViewWay => 'في الطريق';
+
+  @override
+  String get ordersViewDrafts => 'مسودات';
+
+  @override
+  String get ordersViewDelivered => 'تم التسليم';
+
+  @override
+  String get ordersViewCancelled => 'ملغاة';
+
+  @override
+  String get ordersViewAll => 'الكل';
+
+  @override
+  String get ordersSearch => 'رقم الطلب…';
+
+  @override
+  String get ordersStatusDraft => 'مسودة';
+
+  @override
+  String get ordersStatusConfirmed => 'مؤكد';
+
+  @override
+  String get ordersStatusPreparing => 'قيد التجهيز';
+
+  @override
+  String get ordersStatusReady => 'جاهز';
+
+  @override
+  String get ordersStatusWay => 'في الطريق';
+
+  @override
+  String get ordersStatusDelivered => 'تم التسليم';
+
+  @override
+  String get ordersStatusCancelled => 'ملغي';
+
+  @override
+  String get ordersDoConfirm => 'تأكيد';
+
+  @override
+  String get ordersDoPrepare => 'ابدأ التجهيز';
+
+  @override
+  String get ordersDoReady => 'أصبح جاهزًا';
+
+  @override
+  String get ordersDoDelivered => 'تم التسليم';
+
+  @override
+  String get ordersDoWay => 'خرج للتوصيل';
+
+  @override
+  String get ordersDeliveredAsk => 'تأكيد تسليم الطلب؟';
+
+  @override
+  String get ordersDeliveredNote => 'الطلب المُسلَّم يُغلق ولا يمكن تغييره.';
+
+  @override
+  String get ordersCancel => 'إلغاء الطلب';
+
+  @override
+  String get ordersCancelAsk => 'إلغاء هذا الطلب؟';
+
+  @override
+  String get ordersCancelNote => 'تعود منتجاته إلى المخزون. لا يمكن التراجع.';
+
+  @override
+  String get ordersCancelDraftNote => 'لا يمكن التراجع.';
+
+  @override
+  String get ordersCancelInvoiceNote => 'تعود منتجاته إلى المخزون. تبقى الفاتورة مفتوحة، فألغها من الفواتير أيضًا.';
+
+  @override
+  String get ordersKeep => 'إبقاء الطلب';
+
+  @override
+  String get ordersEmptyPrepare => 'لا شيء للتجهيز';
+
+  @override
+  String get ordersEmpty => 'لا توجد طلبات هنا';
+
+  @override
+  String get ordersEmptyBody => 'تظهر هنا مبيعات الكاشير وواتساب ووسائل التواصل.';
+
+  @override
+  String get ordersOlder => 'عرض طلبات أقدم';
+
+  @override
+  String get ordersLoadError => 'تعذر تحميل الطلبات';
+
+  @override
+  String get ordersChannelManual => 'أضيف يدويًا';
+
+  @override
+  String get ordersChannelPos => 'الكاشير';
+
+  @override
+  String get ordersChannelOnline => 'الموقع';
+
+  @override
+  String get ordersChannelSocial => 'وسائل التواصل';
+
+  @override
+  String get ordersChannelWhatsapp => 'واتساب';
+
+  @override
+  String get ordersNoCustomer => 'بدون عميل';
+
+  @override
+  String get ordersItems => 'المنتجات';
+
+  @override
+  String get ordersNote => 'ملاحظة';
+
+  @override
+  String get ordersTotal => 'الإجمالي';
+
+  @override
+  String get ordersInvoice => 'فاتورة';
+
+  @override
+  String get ordersInvoiced => 'تم إنشاء الفاتورة';
+
+  @override
+  String get ordersInvoiceOpen => 'اضغط لفتحها';
+
+  @override
+  String get ordersHowPaid => 'كيف دفع العميل؟';
+
+  @override
+  String get ordersPaidNow => 'تم الدفع';
+
+  @override
+  String get ordersPayLater => 'الدفع لاحقًا';
+
+  @override
+  String get ordersInvoiceHint =>
+      '«الدفع لاحقًا» ينشئ فاتورة غير مدفوعة تستحق خلال 7 أيام. تُضاف الضريبة إن كان نشاطك يحصّلها.';
+
+  @override
+  String get ordersPaidDone => 'تم تسجيل الدفع';
+
+  @override
+  String get ordersCourier => 'أرسل مع مندوب';
+
+  @override
+  String get ordersCourierHint => 'أنشئ توصيلة لهذا الطلب';
+
+  @override
+  String get ordersCall => 'اتصل بالعميل';
+
+  @override
+  String get ordersCallFailed => 'لا يمكن إجراء المكالمة من هذا الهاتف';
+
+  @override
+  String get ordersCustomer => 'العميل';
+
+  @override
+  String get ordersFrom => 'من أين جاء الطلب؟';
+
+  @override
+  String get ordersAddProduct => 'أضف منتجًا';
+
+  @override
+  String get ordersConfirmNow => 'تأكيد الآن';
+
+  @override
+  String get ordersConfirmNowHint => 'يخصم المنتجات من المخزون. أوقفه للحفظ كمسودة.';
+
+  @override
+  String get ordersCreate => 'إنشاء الطلب';
+
+  @override
+  String get ordersCreated => 'تم إنشاء الطلب';
+
+  @override
+  String get ordersRemoveLine => 'إزالة';
+
+  @override
+  String get ordersOutOfStock => 'نفد المخزون';
+
+  @override
+  String ordersLeft(String count) {
+    return 'المتوفر $count';
+  }
+
+  @override
+  String ordersStep(String step, String name) {
+    return 'الخطوة $step من 4: $name';
+  }
+
+  @override
+  String get scanTitle => 'مسح الباركود';
+
+  @override
+  String get scanHint => 'وجّه الكاميرا نحو الباركود';
+
+  @override
+  String get scanLight => 'الإضاءة';
+
+  @override
+  String get scanDone => 'تم';
+
+  @override
+  String get scanNoAccess => 'لا يمكن لرقيمو استخدام الكاميرا';
+
+  @override
+  String get scanNoAccessBody => 'اسمح باستخدام الكاميرا من الإعدادات لمسح الباركود.';
+
+  @override
+  String get scanOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get scanNoCamera => 'الكاميرا غير متاحة';
+
+  @override
+  String get scanNoCameraBody => 'اكتب الكود في حقل البحث بدلًا من ذلك.';
+
+  @override
+  String get posChooseVariant => 'اختر المقاس أو اللون';
+
+  @override
+  String get posSearchOrScan => 'ابحث أو اكتب الكود';
+
+  @override
+  String get productsBarcode => 'الباركود أو الكود';
+
+  @override
+  String scanUnknown(String code) {
+    return 'لا يوجد منتج بالكود $code';
+  }
+
+  @override
+  String scanAdded(String name, String count) {
+    return '$name · $count في السلة';
+  }
+
+  @override
+  String scanNoMore(String name) {
+    return '$name: لا يوجد المزيد في المخزون';
+  }
+
+  @override
+  String posVariantCount(String count) {
+    return 'الخيارات: $count';
+  }
+
+  @override
+  String ordersMoreItems(String count) {
+    return '+$count أخرى';
+  }
+
+  @override
+  String get tillOpenTitle => 'افتح ورديتك';
+
+  @override
+  String get tillOpenBody => 'عُدّ النقدية في الدرج قبل أول عملية بيع.';
+
+  @override
+  String get tillCashNow => 'النقدية في الدرج الآن';
+
+  @override
+  String get tillOpenAction => 'افتح الوردية وابدأ البيع';
+
+  @override
+  String get tillOpenedAt => 'وقت الفتح';
+
+  @override
+  String get tillSalesCount => 'عدد العمليات';
+
+  @override
+  String get tillCashSales => 'مبيعات الكاش';
+
+  @override
+  String get tillCashRefunds => 'مردودات نقدية';
+
+  @override
+  String get tillOtherRefunds => 'مردودات بطاقات ومحافظ';
+
+  @override
+  String get tillExpected => 'النقدية المتوقعة بالدرج';
+
+  @override
+  String get tillCounted => 'النقدية المعدودة فعليًا';
+
+  @override
+  String get tillMatches => 'الدرج مطابق.';
+
+  @override
+  String tillShort(String amount) {
+    return 'عجز $amount';
+  }
+
+  @override
+  String tillOver(String amount) {
+    return 'زيادة $amount';
+  }
+
+  @override
+  String get tillNotesHint => 'مثال: تسليم النقدية لمدير الفرع';
+
+  @override
+  String get tillClosedTitle => 'تم إغلاق الوردية';
+
+  @override
+  String get tillManagerTold => 'تم إبلاغ المدير بالفرق.';
+
+  @override
+  String get tillNewShift => 'فتح وردية جديدة';
+
+  @override
+  String get tillShiftDrawer => 'الوردية والدرج';
+
+  @override
+  String get tillReturns => 'مرتجع';
+
+  @override
+  String get tillCurrentSale => 'البيع الحالي';
+
+  @override
+  String get tillAddDiscount => 'إضافة خصم';
+
+  @override
+  String tillVatRate(String rate) {
+    return 'الضريبة $rate%';
+  }
+
+  @override
+  String get tillWalkIn => 'عميل بدون اسم';
+
+  @override
+  String get tillWalkInHint => 'اضغط لاختيار عميل أو إضافته';
+
+  @override
+  String get tillNoCustomer => 'إزالة العميل';
+
+  @override
+  String get tillExchangeCredit => 'رصيد الاستبدال';
+
+  @override
+  String get tillGiveBack => 'رُد للعميل';
+
+  @override
+  String get tillToPay => 'المطلوب';
+
+  @override
+  String get tillNotEnough => 'المبلغ غير كافٍ';
+
+  @override
+  String get tillRxChecked => 'تم التحقق من الروشتة';
+
+  @override
+  String tillCharge(String amount) {
+    return 'تحصيل وإنهاء · $amount';
+  }
+
+  @override
+  String tillExchangeBack(String amount) {
+    return 'استبدال ورد $amount';
+  }
+
+  @override
+  String get tillHold => 'تعليق';
+
+  @override
+  String get tillPayLater => 'دفع لاحق';
+
+  @override
+  String tillExchangeFor(String number) {
+    return 'استبدال من $number';
+  }
+
+  @override
+  String get tillCancelExchange => 'إلغاء الاستبدال';
+
+  @override
+  String get tillHeldTitle => 'المبيعات المعلقة';
+
+  @override
+  String get tillHeldEmpty => 'لا مبيعات معلقة';
+
+  @override
+  String tillHeldCount(String count) {
+    return 'المعلقة · $count';
+  }
+
+  @override
+  String get tillDiscard => 'حذف';
+
+  @override
+  String get tillOneLess => 'أقل';
+
+  @override
+  String get tillOneMore => 'أكثر';
+
+  @override
+  String get tillAllProducts => 'الكل';
+
+  @override
+  String get tillAddByHand => 'بيع صنف غير موجود بالقائمة';
+
+  @override
+  String tillInStock(String count) {
+    return '$count متوفر';
+  }
+
+  @override
+  String get tillExpired => 'به مخزون منتهي';
+
+  @override
+  String get tillNotPaidYet => 'لم يُدفع بعد';
+
+  @override
+  String get tillStockUpdated => 'تم تحديث المخزون';
+
+  @override
+  String get tillChangeToGive => 'الباقي للعميل';
+
+  @override
+  String tillTaxNumber(String number) {
+    return 'الرقم الضريبي $number';
+  }
+
+  @override
+  String get tillThanks => 'شكرًا لزيارتكم';
+
+  @override
+  String get tillKeepReceipt => 'احتفظ بهذا الإيصال مع فاتورتك';
+
+  @override
+  String get tillShareReceipt => 'مشاركة أو طباعة الإيصال';
+
+  @override
+  String get tillShareFailed => 'تعذرت مشاركة الإيصال.';
+
+  @override
+  String tillBackOnShelf(String number) {
+    return '$number · عادت الكميات للمخزون';
+  }
+
+  @override
+  String get tillReturnedTotal => 'إجمالي المرتجع';
+
+  @override
+  String get tillReturnCode => 'رقم الفاتورة أو الطلب على الإيصال';
+
+  @override
+  String get tillFind => 'ابحث عن البيع';
+
+  @override
+  String get tillReturnMissing => 'لا يوجد بيع بهذا الرقم. راجع الإيصال.';
+
+  @override
+  String get tillRefundUnknown => 'انقطع الاتصال. ربما سُجّل المرتجع بالفعل: ابحث عن البيع مرة أخرى قبل رد المبلغ.';
+
+  @override
+  String tillAlreadyReturned(String amount) {
+    return 'سبق إرجاع $amount';
+  }
+
+  @override
+  String get tillReturnUnpaid => 'هذا البيع غير مدفوع بالكامل. سجّل الدفع قبل قبول المرتجع.';
+
+  @override
+  String get tillReturnNothing => 'تم إرجاع كل أصناف هذا البيع بالفعل.';
+
+  @override
+  String tillSold(String count) {
+    return 'المباع $count';
+  }
+
+  @override
+  String get tillReturned => 'مُرتجع';
+
+  @override
+  String get tillReturnValue => 'القيمة شاملة الضريبة';
+
+  @override
+  String get tillReason => 'السبب (اختياري)';
+
+  @override
+  String get tillReasonHint => 'مثال: مقاس غير مناسب';
+
+  @override
+  String get tillRefundBy => 'طريقة رد المبلغ';
+
+  @override
+  String tillRefund(String amount) {
+    return 'رد $amount';
+  }
+
+  @override
+  String get tillExchangeAction => 'استبدال بأصناف أخرى';
+
+  @override
+  String get counterTitle => 'الكاشير';
+
+  @override
+  String get counterToday => 'اليوم';
+
+  @override
+  String get counterWeek => '7 أيام';
+
+  @override
+  String get counterMonth => '30 يومًا';
+
+  @override
+  String get counterTaken => 'المحصّل على الكاشير';
+
+  @override
+  String counterSales(String count) {
+    return 'المبيعات: $count';
+  }
+
+  @override
+  String counterUnpaid(String count) {
+    return 'لم يُدفع بعد: $count';
+  }
+
+  @override
+  String get counterByCashier => 'حسب الكاشير';
+
+  @override
+  String counterCash(String amount) {
+    return '$amount نقدًا';
+  }
+
+  @override
+  String get counterUnknown => 'عضو سابق في الفريق';
+
+  @override
+  String get counterAlerts => 'يستحق المراجعة';
+
+  @override
+  String get counterLatest => 'المبيعات';
+
+  @override
+  String get counterEmpty => 'لا مبيعات على الكاشير في هذه الفترة';
+
+  @override
+  String get counterEmptyBody => 'تظهر هنا مبيعات الكاشير لحظة حدوثها.';
+
+  @override
+  String get counterLoadError => 'تعذر تحميل مبيعات الكاشير';
+
+  @override
+  String get counterOpenTill => 'افتح شاشة الكاشير';
+
+  @override
+  String get stockTitle => 'المخزون';
+
+  @override
+  String get stockTracked => 'متتبعة';
+
+  @override
+  String get stockLow => 'على وشك النفاد';
+
+  @override
+  String get stockOut => 'نفدت';
+
+  @override
+  String get stockReorder => 'أعد الطلب قريبًا';
+
+  @override
+  String stockReorderAt(String left, String at) {
+    return 'متبقي $left · أعد الطلب عند $at';
+  }
+
+  @override
+  String get stockMoves => 'حركة المخزون';
+
+  @override
+  String get stockEmpty => 'لا حركات مخزون بعد';
+
+  @override
+  String get stockEmptyBody => 'سجّل البضاعة المستلمة، وكل بيع يخصمها تلقائيًا.';
+
+  @override
+  String get stockLoadError => 'تعذر تحميل المخزون';
+
+  @override
+  String get stockRecord => 'تسجيل مخزون';
+
+  @override
+  String get stockReceive => 'استلام';
+
+  @override
+  String get stockReasonPurchase => 'استلام';
+
+  @override
+  String get stockReasonSale => 'بيع';
+
+  @override
+  String get stockReasonCancelled => 'إلغاء طلب';
+
+  @override
+  String get stockReasonReturn => 'مرتجع';
+
+  @override
+  String get stockReasonAdjust => 'تصحيح جرد';
+
+  @override
+  String get stockChooseProduct => 'اختر منتجًا';
+
+  @override
+  String stockNow(String count) {
+    return 'المتوفر الآن: $count';
+  }
+
+  @override
+  String get stockNotTracked => 'مخزون هذا المنتج غير متتبع. فعّل «تتبع المخزون» في المنتج أولًا.';
+
+  @override
+  String get stockQtyIn => 'الكمية الواردة';
+
+  @override
+  String get stockQtyCounted => 'العدد الذي أحصيته';
+
+  @override
+  String stockWillBe(String count) {
+    return 'سيصبح المخزون $count';
+  }
+
+  @override
+  String get stockSaved => 'تم تحديث المخزون';
+
+  @override
+  String get stockExpiryTitle => 'تواريخ الصلاحية';
+
+  @override
+  String get stockExpired => 'منتهي';
+
+  @override
+  String stockDaysLeft(String count) {
+    return '$count يوم';
+  }
+
+  @override
+  String stockBatch(String number, String left) {
+    return 'تشغيلة $number · متبقي $left';
+  }
+
+  @override
+  String get stockWriteOff => 'شطب';
+
+  @override
+  String stockWriteOffAsk(String name) {
+    return 'شطب $name؟';
+  }
+
+  @override
+  String stockWriteOffBody(String count) {
+    return 'سيخرج من المخزون: $count. لا يمكن التراجع.';
+  }
+
+  @override
+  String stockBy(String name) {
+    return 'بواسطة $name';
+  }
+
+  @override
+  String get receiptHeroTitle => 'صوّر الإيصال';
+
+  @override
+  String get receiptHeroBody => 'يقرأ رقيمو المبلغ والتاريخ والتصنيف، وأنت تراجعها.';
+
+  @override
+  String get receiptAdd => 'أضف إيصالًا';
+
+  @override
+  String get receiptAdded => 'تم حفظ الإيصال';
+
+  @override
+  String get receiptTitle => 'الإيصال';
+
+  @override
+  String get receiptRetake => 'صوّر غيره';
+
+  @override
+  String get stockOlder => 'حركات أقدم';
+
+  @override
+  String get stockEnough => 'كافٍ';
+
+  @override
+  String get stockBatchNumber => 'رقم التشغيلة (اختياري)';
+
+  @override
+  String get stockSameCount => 'العدد مطابق. لا شيء يحتاج تغييرًا.';
+
+  @override
+  String get receiptRead => 'قرأنا الإيصال. راجع البيانات ثم احفظ.';
+
+  @override
+  String get receiptNotReceipt => 'لا تبدو هذه الصورة كإيصال. ستُرفق كما هي.';
+
+  @override
+  String get receiptUnreadable => 'تعذّرت قراءة الإيصال. أدخل البيانات بنفسك.';
+
+  @override
+  String get receiptNotUploaded => 'حُفظ المصروف، لكن لم يُرفع الإيصال. افتح المصروف لإضافته مرة أخرى.';
+
+  @override
+  String get receiptOpenBrowser => 'افتح في المتصفح';
+
+  @override
+  String get receiptLoadError => 'لا يمكن عرض الإيصال هنا';
+
+  @override
+  String get receiptView => 'عرض الإيصال';
+
+  @override
+  String expenseMonthTotal(String month) {
+    return 'مصروفات $month';
+  }
+
+  @override
+  String get costsTitle => 'التكاليف الثابتة';
+
+  @override
+  String costsAbout(String amount) {
+    return 'حوالي $amount شهريًا';
+  }
+
+  @override
+  String get costsHint => 'الإيجار والكهرباء والاشتراكات';
+
+  @override
+  String costsNext(String date) {
+    return 'القادم $date';
+  }
+
+  @override
+  String get costsWeekly => 'كل أسبوع';
+
+  @override
+  String get costsMonthly => 'كل شهر';
+
+  @override
+  String get costsQuarterly => 'كل 3 أشهر';
+
+  @override
+  String get costsYearly => 'كل سنة';
+
+  @override
+  String get costsPaused => 'متوقفة';
+
+  @override
+  String get costsEnded => 'انتهت';
+
+  @override
+  String get costsEmpty => 'سجّل الإيجار مرة واحدة';
+
+  @override
+  String get costsEmptyBody => 'يضيفه رقيمو لمصروفاتك في موعده ويذكّرك قبله.';
+
+  @override
+  String get costsAdd => 'إضافة تكلفة ثابتة';
+
+  @override
+  String get costsEdit => 'تعديل تكلفة ثابتة';
+
+  @override
+  String get costsName => 'ما هي؟';
+
+  @override
+  String get costsRemind => 'ذكّرني';
+
+  @override
+  String get costsRemindNone => 'بدون تذكير';
+
+  @override
+  String get costsRemind1 => 'قبلها بيوم';
+
+  @override
+  String get costsRemind3 => 'قبلها بـ3 أيام';
+
+  @override
+  String get costsRemind7 => 'قبلها بأسبوع';
+
+  @override
+  String get costsHow => 'كل متى';
+
+  @override
+  String get costsFirst => 'أول دفعة';
+
+  @override
+  String get costsFirstHint => 'اختر تاريخًا سابقًا لإضافة الدفعات منذ ذلك الوقت.';
+
+  @override
+  String get costsAmountHint => 'المبلغ الجديد يبدأ من الدفعة القادمة.';
+
+  @override
+  String get costsPause => 'إيقاف مؤقت';
+
+  @override
+  String get costsResume => 'استئناف';
+
+  @override
+  String costsDeleteAsk(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get costsDeleteBody => 'سيتوقف من الآن. ما سُجّل من قبل يبقى في مصروفاتك.';
+
+  @override
+  String get costsLoadError => 'تعذّر تحميل التكاليف الثابتة';
+
+  @override
+  String get salTitle => 'الرواتب';
+
+  @override
+  String get salPrivate => 'يراها صاحب النشاط والمديرون فقط';
+
+  @override
+  String get salPaid => 'مدفوع';
+
+  @override
+  String get salDue => 'متبقٍ';
+
+  @override
+  String salPeople(String count) {
+    return 'الموظفون: $count';
+  }
+
+  @override
+  String get salRecord => 'تسجيل الرواتب كمدفوعة';
+
+  @override
+  String get salAllPaid => 'تم الدفع للجميع';
+
+  @override
+  String get salUndo => 'تراجع عن هذا الشهر';
+
+  @override
+  String salUndoAsk(String month) {
+    return 'التراجع عن رواتب $month؟';
+  }
+
+  @override
+  String salUndoBody(String amount) {
+    return 'يخرج $amount من مصروفاتك، ويعود الشهر غير مدفوع.';
+  }
+
+  @override
+  String salNoSalary(String count) {
+    return 'بدون راتب مسجّل: $count. اكتبه عند تسجيل الشهر.';
+  }
+
+  @override
+  String get salEmpty => 'لا يوجد موظفون بعد';
+
+  @override
+  String get salEmptyBody => 'أضف فريقك مع رواتبهم، ثم سجّل كل شهر هنا.';
+
+  @override
+  String get salNoMove =>
+      'رقيمو لا يحوّل أموالًا. ادفع لفريقك كالمعتاد ثم سجّل هنا. يظهر في المصروفات إجمالي واحد، لا راتب كل شخص.';
+
+  @override
+  String get salPaidOn => 'تاريخ الدفع';
+
+  @override
+  String get salSalary => 'الراتب';
+
+  @override
+  String get salDeductions => 'الخصومات';
+
+  @override
+  String get salTooMuch => 'الخصومات لا يمكن أن تزيد عن الراتب.';
+
+  @override
+  String get salTotal => 'الإجمالي';
+
+  @override
+  String get salSaved => 'تم تسجيل الرواتب';
+
+  @override
+  String get salPrevious => 'الشهر السابق';
+
+  @override
+  String get salNextMonth => 'الشهر التالي';
+
+  @override
+  String get salLoadError => 'تعذّر تحميل الرواتب';
+
+  @override
+  String get expenseSearch => 'ابحث في المصروفات';
+
+  @override
+  String get expenseShown => 'إجمالي المعروض';
+
+  @override
+  String get expenseEdit => 'تعديل المصروف';
+
+  @override
+  String get expenseExport => 'تصدير كجدول (CSV)';
+
+  @override
+  String get expensePayroll => 'هذه رواتب الشهر. عدّلها من الرواتب.';
+
+  @override
+  String get expenseNone => 'لا يوجد مصروف مطابق';
+
+  @override
+  String get expenseCatUtilities => 'مرافق';
+
+  @override
+  String get expenseCatSupplies => 'مستلزمات';
+
+  @override
+  String get expenseCatSoftware => 'برامج واشتراكات';
+
+  @override
+  String get expenseCatMarketing => 'تسويق';
+
+  @override
+  String get expenseCatTransport => 'مواصلات';
+
+  @override
+  String get expenseCatMaintenance => 'صيانة';
+
+  @override
+  String get expenseCatSalaries => 'رواتب';
+
+  @override
+  String get crmDeals => 'الصفقات';
+
+  @override
+  String get crmLeads => 'العملاء المحتملون';
+
+  @override
+  String get crmFollowUps => 'المتابعات';
+
+  @override
+  String get crmExpected => 'المتوقع من الصفقات المفتوحة';
+
+  @override
+  String get crmOpenValue => 'الصفقات المفتوحة';
+
+  @override
+  String get crmWonMonth => 'ربح هذا الشهر';
+
+  @override
+  String crmOtherCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفقة بعملات أخرى غير محسوبة هنا',
+      few: '$count صفقات بعملات أخرى غير محسوبة هنا',
+      two: 'صفقتان بعملة أخرى غير محسوبتين هنا',
+      one: 'صفقة واحدة بعملة أخرى غير محسوبة هنا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crmLateDeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفقة تجاوزت موعد الإغلاق',
+      few: '$count صفقات تجاوزت موعد الإغلاق',
+      two: 'صفقتان تجاوزتا موعد الإغلاق',
+      one: 'صفقة واحدة تجاوزت موعد الإغلاق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crmEveryone => 'الجميع';
+
+  @override
+  String get crmMine => 'الخاصة بي';
+
+  @override
+  String get crmOpenAll => 'المفتوحة';
+
+  @override
+  String get crmStageNew => 'جديدة';
+
+  @override
+  String get crmStageQualified => 'مؤهلة';
+
+  @override
+  String get crmStageProposal => 'عرض سعر';
+
+  @override
+  String get crmStageNegotiation => 'تفاوض';
+
+  @override
+  String get crmStageWon => 'تم الفوز';
+
+  @override
+  String get crmStageLost => 'خسارة';
+
+  @override
+  String crmMoveTo(Object stage) {
+    return 'نقل إلى $stage';
+  }
+
+  @override
+  String get crmMarkWon => 'تم الفوز';
+
+  @override
+  String get crmStageTitle => 'مرحلة الصفقة';
+
+  @override
+  String get crmDealNew => 'صفقة جديدة';
+
+  @override
+  String get crmDealEdit => 'تعديل الصفقة';
+
+  @override
+  String get crmDealName => 'اسم الصفقة';
+
+  @override
+  String get crmDealNameHint => 'موقع لشركة النيل';
+
+  @override
+  String get crmDealValue => 'القيمة';
+
+  @override
+  String get crmDealChance => 'فرصة الفوز (%)';
+
+  @override
+  String get crmDealChanceHint => 'حسب المرحلة';
+
+  @override
+  String get crmExpectedClose => 'موعد الإغلاق المتوقع';
+
+  @override
+  String get crmChooseContact => 'لمن تبيع؟';
+
+  @override
+  String get crmSearchContacts => 'ابحث بالاسم أو الهاتف أو الشركة';
+
+  @override
+  String get crmNoContacts => 'لا يوجد أحد';
+
+  @override
+  String get crmSearchDeals => 'ابحث عن صفقة أو عميل';
+
+  @override
+  String get crmDealsEmpty => 'لا توجد صفقات بعد';
+
+  @override
+  String get crmDealsEmptyBody => 'أضف بيعة تعمل عليها لتعرف المال القادم.';
+
+  @override
+  String get crmNothingHere => 'لا يوجد شيء هنا';
+
+  @override
+  String get crmDealsError => 'تعذر تحميل الصفقات';
+
+  @override
+  String get crmLeadsError => 'تعذر تحميل العملاء المحتملين';
+
+  @override
+  String get crmFollowUpsError => 'تعذر تحميل المتابعات';
+
+  @override
+  String get crmOpenError => 'تعذر الفتح';
+
+  @override
+  String get crmNotInvoiced => 'لم تتم الفوترة';
+
+  @override
+  String crmChanceLabel(Object percent) {
+    return 'فرصة $percent%';
+  }
+
+  @override
+  String get crmWonBill => 'تم الفوز. أصدر الفاتورة لتحصيل المبلغ.';
+
+  @override
+  String get crmWonBilled => 'تم الفوز والفوترة';
+
+  @override
+  String get crmWonAsk => 'تم الفوز. اطلب من المالك أو المحاسب إصدار الفاتورة.';
+
+  @override
+  String get crmCreateInvoice => 'إنشاء فاتورة';
+
+  @override
+  String get crmOpenInvoice => 'فتح الفاتورة';
+
+  @override
+  String get crmInvoiceDraft => 'حُفظت الفاتورة كمسودة. راجعها ثم أرسلها.';
+
+  @override
+  String get crmLostWhy => 'لماذا خسرنا الصفقة؟';
+
+  @override
+  String get crmLostBody => 'يظهر السبب في تحليلات المبيعات لتعالجه.';
+
+  @override
+  String get crmLostReason => 'السبب';
+
+  @override
+  String get crmMarkLost => 'تسجيل كخسارة';
+
+  @override
+  String get crmLostPrice => 'السعر مرتفع';
+
+  @override
+  String get crmLostCompetitor => 'اختار منافسًا';
+
+  @override
+  String get crmLostBudget => 'لا توجد ميزانية الآن';
+
+  @override
+  String get crmLostSilent => 'لا يرد';
+
+  @override
+  String get crmLostFit => 'غير مناسب';
+
+  @override
+  String get crmWonToast => 'تم الفوز! أنشئ الفاتورة لتحصيل المبلغ.';
+
+  @override
+  String crmWonProject(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم الفوز! بدأ المشروع مع $count مهمة.',
+      few: 'تم الفوز! بدأ المشروع مع $count مهام.',
+      two: 'تم الفوز! بدأ المشروع بمهمتين.',
+      one: 'تم الفوز! بدأ المشروع بمهمة واحدة.',
+      zero: 'تم الفوز! بدأ المشروع.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crmDealDelete => 'حذف الصفقة';
+
+  @override
+  String get crmDealDeleteBody => 'إذا لم تتم البيعة فسجّلها كخسارة بدلًا من الحذف ليبقى معدل الفوز صحيحًا.';
+
+  @override
+  String get crmNextStep => 'الخطوة التالية';
+
+  @override
+  String get crmNoNextStep => 'لا توجد خطوة تالية. الصفقات بدون متابعة تتوقف غالبًا.';
+
+  @override
+  String get crmNoNextStepLead => 'لا توجد متابعة مخططة مع هذا الشخص.';
+
+  @override
+  String get crmHistory => 'السجل';
+
+  @override
+  String get crmHistoryEmpty => 'لا يوجد شيء مسجل بعد';
+
+  @override
+  String get crmLog => 'تسجيل تواصل';
+
+  @override
+  String get crmSchedule => 'جدولة متابعة';
+
+  @override
+  String get crmFollowUp => 'متابعة';
+
+  @override
+  String get crmReschedule => 'تغيير الموعد';
+
+  @override
+  String get crmKindCall => 'مكالمة';
+
+  @override
+  String get crmKindMeeting => 'اجتماع';
+
+  @override
+  String get crmKindEmail => 'بريد';
+
+  @override
+  String get crmKindNote => 'ملاحظة';
+
+  @override
+  String get crmKindWhatsapp => 'واتساب';
+
+  @override
+  String get crmWhatHappened => 'ماذا حدث؟ (اختياري)';
+
+  @override
+  String get crmWhatToDo => 'المطلوب (اختياري)';
+
+  @override
+  String get crmPlanNext => 'خطط للمتابعة التالية';
+
+  @override
+  String get crmWhen => 'متى';
+
+  @override
+  String get crmIn3Days => 'بعد 3 أيام';
+
+  @override
+  String get crmNextWeek => 'بعد أسبوع';
+
+  @override
+  String get crmTomorrow => 'غدًا';
+
+  @override
+  String get crmYesterday => 'أمس';
+
+  @override
+  String get crmDay => 'اليوم';
+
+  @override
+  String get crmHour => 'الساعة';
+
+  @override
+  String crmInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بعد $count يومًا',
+      few: 'بعد $count أيام',
+      two: 'بعد يومين',
+      one: 'بعد يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crmDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count يومًا',
+      few: 'منذ $count أيام',
+      two: 'منذ يومين',
+      one: 'منذ يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crmLogged => 'تم التسجيل';
+
+  @override
+  String get crmScheduled => 'تمت جدولة المتابعة';
+
+  @override
+  String get crmDoneToast => 'تم';
+
+  @override
+  String get crmMarkDone => 'تم إنجازها';
+
+  @override
+  String get crmPast => 'اختر موعدًا قادمًا.';
+
+  @override
+  String get crmOverdue => 'متأخرة';
+
+  @override
+  String get crmUpcoming => 'القادمة';
+
+  @override
+  String get crmNoDate => 'بدون موعد';
+
+  @override
+  String get crmFollowUpsEmpty => 'لا توجد متابعات';
+
+  @override
+  String get crmFollowUpsEmptyBody => 'خطط لاتصالاتك القادمة حتى لا يبرد أي عميل.';
+
+  @override
+  String get crmTodayProgress => 'اتصالات اليوم';
+
+  @override
+  String crmLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count متبقية',
+      few: '$count متبقية',
+      two: 'متبقيتان',
+      one: 'متبقية واحدة',
+      zero: 'انتهت كلها',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crmLeadNew => 'عميل محتمل جديد';
+
+  @override
+  String get crmLeadEdit => 'تعديل العميل المحتمل';
+
+  @override
+  String get crmLeadName => 'الاسم بالكامل';
+
+  @override
+  String get crmLeadPhone => 'الهاتف أو واتساب';
+
+  @override
+  String get crmLeadEmail => 'البريد الإلكتروني';
+
+  @override
+  String get crmLeadCompany => 'الشركة (اختياري)';
+
+  @override
+  String get crmLeadValue => 'القيمة المتوقعة';
+
+  @override
+  String get crmLeadSource => 'من أين جاء؟';
+
+  @override
+  String get crmLeadNotesHint => 'ماذا يحتاج؟ الميزانية؟ التوقيت؟';
+
+  @override
+  String get crmLeadReach => 'أضف هاتفًا أو بريدًا للتواصل.';
+
+  @override
+  String get crmLeadsEmpty => 'لا يوجد عملاء محتملون بعد';
+
+  @override
+  String get crmLeadsEmptyBody => 'أضف من يراسلك أو يتصل بك أو يزورك.';
+
+  @override
+  String crmLeadsCold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عميلًا جديدًا ينتظرون أكثر من يومين. تواصل معهم اليوم.',
+      few: '$count عملاء جدد ينتظرون أكثر من يومين. تواصل معهم اليوم.',
+      two: 'عميلان جديدان ينتظران أكثر من يومين. تواصل معهما اليوم.',
+      one: 'عميل جديد ينتظر أكثر من يومين. تواصل معه اليوم.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crmLeadActive => 'نشط';
+
+  @override
+  String get crmLeadContacted => 'تم التواصل';
+
+  @override
+  String get crmLeadQualified => 'مؤهل';
+
+  @override
+  String get crmLeadStatusNew => 'جديد';
+
+  @override
+  String get crmLeadUnqualified => 'غير مناسب';
+
+  @override
+  String get crmNeverContacted => 'لم يتم التواصل';
+
+  @override
+  String crmLastContact(Object when) {
+    return 'آخر تواصل: $when';
+  }
+
+  @override
+  String get crmQualify => 'تأهيل';
+
+  @override
+  String get crmQualifyBody => 'العميل مهتم وقد يشتري. ينتقل إلى المهتمين، والصفقة تتابع البيع.';
+
+  @override
+  String get crmOpenDeal => 'فتح صفقة';
+
+  @override
+  String get crmQualified => 'تم التأهيل';
+
+  @override
+  String get crmQualifiedDeal => 'تم التأهيل وفُتحت الصفقة.';
+
+  @override
+  String get crmNotFit => 'غير مناسب';
+
+  @override
+  String get crmBackActive => 'إعادة التنشيط';
+
+  @override
+  String get crmLifeProspect => 'مهتم';
+
+  @override
+  String get crmLifeInactive => 'غير نشط';
+
+  @override
+  String get crmLifeLead => 'عميل محتمل';
+
+  @override
+  String get crmMoneyRow => 'الفواتير والرصيد';
+
+  @override
+  String get crmSource => 'المصدر';
+
+  @override
+  String get crmOwner => 'المسؤول';
+
+  @override
+  String get crmWeighted => 'القيمة حسب الفرصة';
+
+  @override
+  String get crmSrcWebsite => 'الموقع';
+
+  @override
+  String get crmSrcReferral => 'ترشيح';
+
+  @override
+  String get crmSrcWalkIn => 'زيارة';
+
+  @override
+  String get crmSrcPhone => 'اتصال';
+
+  @override
+  String get crmSrcEvent => 'فعالية';
+
+  @override
+  String get crmSrcOther => 'أخرى';
+
+  @override
+  String get crmSrcTiktok => 'تيك توك';
+
+  @override
+  String get crmCantCall => 'تعذر الفتح على هاتفك';
+
+  @override
+  String get chatTitle => 'الرسائل';
+
+  @override
+  String get chatError => 'تعذر تحميل الرسائل';
+
+  @override
+  String get chatOneError => 'تعذر فتح المحادثة';
+
+  @override
+  String get chatOpen => 'مفتوحة';
+
+  @override
+  String get chatWaiting => 'بانتظار الرد';
+
+  @override
+  String get chatUnread => 'غير مقروءة';
+
+  @override
+  String get chatMine => 'محادثاتي';
+
+  @override
+  String get chatUnassigned => 'بدون مسؤول';
+
+  @override
+  String get chatDone => 'منتهية';
+
+  @override
+  String get chatSearch => 'ابحث بالاسم أو الرقم';
+
+  @override
+  String get chatNoChannels => 'لا توجد قناة مربوطة بعد';
+
+  @override
+  String get chatNoChannelsBody => 'اربط واتساب أو ماسنجر أو إنستجرام من موقع رقيمو، وستصل رسائل عملائك هنا.';
+
+  @override
+  String get chatEmpty => 'لا توجد محادثات هنا';
+
+  @override
+  String get chatEmptyBody => 'عندما يراسلك عميل تظهر المحادثة هنا.';
+
+  @override
+  String chatWaitingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عميلًا بانتظار الرد',
+      few: '$count عملاء بانتظار الرد',
+      two: 'عميلان بانتظار الرد',
+      one: 'عميل واحد بانتظار الرد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatLongest(String time) {
+    return 'أطول انتظار: $time';
+  }
+
+  @override
+  String chatWaits(String time) {
+    return 'ينتظر منذ $time';
+  }
+
+  @override
+  String chatMinutes(int n) {
+    return '$n دقيقة';
+  }
+
+  @override
+  String chatHours(int n) {
+    return '$n ساعة';
+  }
+
+  @override
+  String chatDays(int n) {
+    return '$n يوم';
+  }
+
+  @override
+  String get chatNeedsPerson => 'يحتاج إلى موظف';
+
+  @override
+  String get chatTemplateOnly => 'قالب فقط';
+
+  @override
+  String chatUnreadCount(int n) {
+    return '$n غير مقروءة';
+  }
+
+  @override
+  String get chatUnknown => 'عميل غير معروف';
+
+  @override
+  String chatBroken(String name) {
+    return 'توجد مشكلة في ربط $name. أصلحها من موقع رقيمو.';
+  }
+
+  @override
+  String get chatHint => 'اكتب رسالة';
+
+  @override
+  String get chatSend => 'إرسال';
+
+  @override
+  String get chatAdd => 'إضافة إلى الرسالة';
+
+  @override
+  String get chatPhoto => 'صورة';
+
+  @override
+  String get chatPhotoSend => 'إرسال هذه الصورة؟';
+
+  @override
+  String get chatCaption => 'تعليق (اختياري)';
+
+  @override
+  String get chatPhotoTooLarge => 'حجم الصورة أكبر من 8 ميجابايت. اختر صورة أصغر.';
+
+  @override
+  String get chatSaved => 'الردود المحفوظة';
+
+  @override
+  String get chatSavedEmpty => 'لا توجد ردود محفوظة بعد. أضفها من موقع رقيمو.';
+
+  @override
+  String get chatSuggest => 'اقترح ردًا بالذكاء الاصطناعي';
+
+  @override
+  String get chatSuggestHandoff => 'يرى المساعد أن الأفضل أن يرد موظف';
+
+  @override
+  String get chatSuggestion => 'اقتراح المساعد، لم يُرسل';
+
+  @override
+  String get chatSuggestionEditing => 'تعديل اقتراح المساعد';
+
+  @override
+  String get chatDiscard => 'تجاهل';
+
+  @override
+  String get chatTemplate => 'إرسال قالب';
+
+  @override
+  String get chatTemplatesEmpty => 'لا توجد قوالب معتمدة بعد. أنشئها من مدير واتساب.';
+
+  @override
+  String chatBlank(String n) {
+    return 'النص $n';
+  }
+
+  @override
+  String get chatRuleTemplate => 'مرّ أكثر من 24 ساعة على رسالة العميل. يسمح واتساب الآن بقالب معتمد فقط.';
+
+  @override
+  String chatRulePerson(String time) {
+    return 'مرّ أكثر من 24 ساعة على رسالة العميل. يمكنك الرد بنفسك حتى $time.';
+  }
+
+  @override
+  String get chatRuleClosed => 'يمكنك الرد عندما يراسلك العميل من جديد.';
+
+  @override
+  String chatWindowEnds(String time) {
+    return 'يمكنك الرد حتى $time';
+  }
+
+  @override
+  String get chatFailed => 'لم تُرسل';
+
+  @override
+  String get chatTryAgain => 'حاول مجددًا';
+
+  @override
+  String get chatMaybeSent => 'انقطع الاتصال. راجع المحادثة قبل الإرسال مرة أخرى.';
+
+  @override
+  String get chatStateSending => 'جارٍ الإرسال';
+
+  @override
+  String get chatStateSent => 'أُرسلت';
+
+  @override
+  String get chatStateDelivered => 'وصلت';
+
+  @override
+  String get chatStateRead => 'قُرئت';
+
+  @override
+  String get chatByAi => 'المساعد';
+
+  @override
+  String get chatKindVideo => 'فيديو';
+
+  @override
+  String get chatKindAudio => 'رسالة صوتية';
+
+  @override
+  String get chatKindFile => 'ملف';
+
+  @override
+  String get chatKindLocation => 'موقع';
+
+  @override
+  String get chatKindSticker => 'ملصق';
+
+  @override
+  String get chatKindOther => 'لا يمكن عرض هذه الرسالة هنا';
+
+  @override
+  String get chatOptions => 'خيارات المحادثة';
+
+  @override
+  String get chatMessageOptions => 'الرسالة';
+
+  @override
+  String get chatCopy => 'نسخ';
+
+  @override
+  String get chatHide => 'إزالة من رقيمو';
+
+  @override
+  String get chatHideTitle => 'إزالة هذه الرسالة من رقيمو؟';
+
+  @override
+  String get chatHideBody => 'ستبقى على هاتف العميل.';
+
+  @override
+  String get chatMarkDone => 'إنهاء المحادثة';
+
+  @override
+  String get chatReopen => 'إعادة فتح المحادثة';
+
+  @override
+  String get chatMarkedDone => 'انتهت المحادثة';
+
+  @override
+  String get chatAiReplies => 'ردود المساعد في هذه المحادثة';
+
+  @override
+  String get chatAiPaused => 'متوقفة: يرد فريقك فقط';
+
+  @override
+  String get chatAssignee => 'المسؤول عن الرد';
+
+  @override
+  String get chatNobody => 'لا أحد بعد';
+
+  @override
+  String get chatCustomer => 'فتح ملف العميل';
+
+  @override
+  String get chatAskChoose => 'اختر من يرد';
+
+  @override
+  String get chatNoText => 'لا توجد رسائل في هذه المحادثة بعد';
+
+  @override
+  String get chatAll => 'كل التطبيقات';
+
+  @override
+  String get chatCall => 'اتصال';
+
+  @override
+  String get chatSeen => 'تمت المشاهدة';
+
+  @override
+  String get chatSuggestionOld => 'اقتراح سابق من المساعد، لم يُرسل';
+
+  @override
+  String chatHeader(String name, String app) {
+    return '$name، $app. فتح خيارات المحادثة';
+  }
+
+  @override
+  String get aiAsk => 'اسأل عن فلوسك أو عملائك أو فريقك';
+
+  @override
+  String get aiAskNext => 'اكتب سؤالك التالي وسينتظر دوره';
+
+  @override
+  String get aiTools => 'الوضع والأوامر السريعة';
+
+  @override
+  String get aiMode => 'الوضع';
+
+  @override
+  String get aiModeAct => 'تنفيذ';
+
+  @override
+  String get aiModeActHint => 'يجهّز الفواتير والمصروفات، وأنت تؤكد.';
+
+  @override
+  String get aiModeAsk => 'سؤال';
+
+  @override
+  String get aiModeAskHint => 'إجابات فقط، دون تجهيز أي تغيير.';
+
+  @override
+  String get aiAskOnly => 'سؤال فقط';
+
+  @override
+  String get aiQuickPrompts => 'أوامر سريعة';
+
+  @override
+  String get aiQuickInvoice => 'جهّز فاتورة لـ';
+
+  @override
+  String get aiQuickExpense => 'سجّل مصروفًا بقيمة';
+
+  @override
+  String get aiQuickAttention => 'ما الذي يحتاج انتباهي اليوم؟';
+
+  @override
+  String aiModel(String name) {
+    return 'النموذج: $name';
+  }
+
+  @override
+  String get aiModelAuto => 'تلقائي';
+
+  @override
+  String get aiModelAutoHint => 'الأفضل المتاح الآن';
+
+  @override
+  String get aiModelProHint => 'إجابات أعمق';
+
+  @override
+  String get aiModelFastHint => 'أسرع رد';
+
+  @override
+  String get aiEffort => 'التفكير';
+
+  @override
+  String get aiEffortLow => 'منخفض';
+
+  @override
+  String get aiEffortMedium => 'متوسط';
+
+  @override
+  String get aiEffortHigh => 'عالٍ';
+
+  @override
+  String get aiStopReading => 'إيقاف القراءة';
+
+  @override
+  String aiWaitingQuestion(String text) {
+    return 'في الانتظار: $text';
+  }
+
+  @override
+  String get aiChatOptions => 'خيارات المحادثة';
+
+  @override
+  String get aiHistoryError => 'تعذر تحميل المحادثات';
+
+  @override
+  String get aiHistoryNoMatch => 'لا توجد محادثة بهذا الاسم';
+
+  @override
+  String get aiHistory7 => 'آخر 7 أيام';
+
+  @override
+  String get aiHistory30 => 'آخر 30 يومًا';
+
+  @override
+  String get aiHistoryOlder => 'أقدم';
+
+  @override
+  String get chatFormerMember => 'لم يعد في الفريق';
+
+  @override
+  String get propTitle => 'عروض الأسعار';
+
+  @override
+  String get propNew => 'عرض سعر جديد';
+
+  @override
+  String get propEdit => 'تعديل العرض';
+
+  @override
+  String get propLoadError => 'لم تُحمَّل عروض الأسعار';
+
+  @override
+  String get propOpenError => 'لم يُفتح العرض';
+
+  @override
+  String get propEmpty => 'لا عروض أسعار بعد';
+
+  @override
+  String get propEmptyBody => 'أرسل لعميلك عرض سعر. عند موافقته يتحول إلى فاتورة بنفس البنود.';
+
+  @override
+  String get propWaiting => 'بانتظار الرد';
+
+  @override
+  String propCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عرضًا',
+      few: '$count عروض',
+      two: 'عرضان',
+      one: 'عرض واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get propToInvoice => 'مقبولة بلا فاتورة';
+
+  @override
+  String get propSearch => 'ابحث بالعنوان أو الرقم أو العميل';
+
+  @override
+  String get propAll => 'الكل';
+
+  @override
+  String get propDraft => 'مسودة';
+
+  @override
+  String get propSent => 'مُرسل';
+
+  @override
+  String get propAccepted => 'مقبول';
+
+  @override
+  String get propRejected => 'مرفوض';
+
+  @override
+  String get propExpired => 'منتهي';
+
+  @override
+  String get propConverted => 'تحوّل لفاتورة';
+
+  @override
+  String get propNoClient => 'بدون عميل';
+
+  @override
+  String propEnds(String day) {
+    return 'ينتهي $day';
+  }
+
+  @override
+  String propEnded(String day) {
+    return 'انتهى $day';
+  }
+
+  @override
+  String get propSend => 'إرسال';
+
+  @override
+  String get propSendWhatsapp => 'أرسل على واتساب';
+
+  @override
+  String get propShare => 'مشاركة';
+
+  @override
+  String get propMarkSent => 'سجّل كمُرسل';
+
+  @override
+  String get propDidSend => 'هل أرسلته؟';
+
+  @override
+  String get propDidSendBody => 'يسجله رقيمو كمُرسل وينتظر رد العميل.';
+
+  @override
+  String get propNotYet => 'ليس بعد';
+
+  @override
+  String get propMarkedSent => 'تم تسجيله كمُرسل';
+
+  @override
+  String get propClientAccepted => 'العميل وافق';
+
+  @override
+  String get propClientDeclined => 'رفض';
+
+  @override
+  String get propMarkedAccepted => 'تم القبول. أحسنت!';
+
+  @override
+  String get propMarkedDeclined => 'تم تسجيل الرفض';
+
+  @override
+  String get propCreateInvoice => 'إنشاء فاتورة';
+
+  @override
+  String get propOpenInvoice => 'افتح الفاتورة';
+
+  @override
+  String get propInvoiced => 'تم إنشاء فاتورة بنفس البنود';
+
+  @override
+  String get propAskInvoice => 'تمت الموافقة. يمكن للمالك أو المحاسب تحويله إلى فاتورة.';
+
+  @override
+  String get propDelete => 'حذف العرض';
+
+  @override
+  String get propDeleteAsk => 'حذف هذا العرض؟';
+
+  @override
+  String propDeleteBody(String number) {
+    return 'سيُحذف $number نهائيًا.';
+  }
+
+  @override
+  String get propName => 'العنوان';
+
+  @override
+  String get propNameHint => 'إعادة تصميم الموقع';
+
+  @override
+  String get propWork => 'ما ستقدمه';
+
+  @override
+  String get propFromCatalog => 'من منتجاتك';
+
+  @override
+  String get propOwnLine => 'اكتب بندًا';
+
+  @override
+  String get propLine => 'بند';
+
+  @override
+  String get propLineWhat => 'الوصف';
+
+  @override
+  String get propLineQty => 'الكمية';
+
+  @override
+  String get propLinePrice => 'سعر الوحدة';
+
+  @override
+  String get propLineRemove => 'حذف البند';
+
+  @override
+  String get propDiscount => 'الخصم';
+
+  @override
+  String get propDiscountBig => 'الخصم أكبر من الإجمالي';
+
+  @override
+  String get propValidUntil => 'صالح حتى';
+
+  @override
+  String get propNotes => 'ملاحظات للعميل';
+
+  @override
+  String get propSubtotal => 'الإجمالي الفرعي';
+
+  @override
+  String get propTotal => 'الإجمالي قبل الضريبة';
+
+  @override
+  String get propVatHint => 'تُضاف الضريبة في الفاتورة.';
+
+  @override
+  String get propSave => 'حفظ المسودة';
+
+  @override
+  String get propSaveEdit => 'حفظ التغييرات';
+
+  @override
+  String get propSaved => 'تم حفظ المسودة';
+
+  @override
+  String get propDates => 'التواريخ';
+
+  @override
+  String get propCreated => 'أُنشئ';
+
+  @override
+  String get propSentOn => 'أُرسل';
+
+  @override
+  String get propAnswered => 'رد العميل';
+
+  @override
+  String get propForDeal => 'اكتب عرض سعر';
+
+  @override
+  String get repCharts => 'الرسوم البيانية';
+
+  @override
+  String get repNotes => 'ملاحظات وإجراءات';
+
+  @override
+  String get repYourMoney => 'أموالك';
+
+  @override
+  String repMoreThanBefore(String pct) {
+    return 'أكثر من قبل بنسبة $pct';
+  }
+
+  @override
+  String repLessThanBefore(String pct) {
+    return 'أقل من قبل بنسبة $pct';
+  }
+
+  @override
+  String get repSameAsBefore => 'كما كان';
+
+  @override
+  String get repLeftSoFar => 'المتبقي حتى الآن';
+
+  @override
+  String get repReceivedSoFar => 'المُستلَم حتى الآن';
+
+  @override
+  String get repCostsSoFar => 'المصروف حتى الآن';
+
+  @override
+  String get repNoMoney => 'لا توجد حركة أموال في هذه الفترة';
+
+  @override
+  String get repPipeline => 'الصفقات حسب المرحلة';
+
+  @override
+  String get repOpenPipeline => 'افتح خط المبيعات';
+
+  @override
+  String get repNoDeals => 'لا صفقات بعد';
+
+  @override
+  String repDeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفقة',
+      few: '$count صفقات',
+      two: 'صفقتان',
+      one: 'صفقة واحدة',
+      zero: 'لا صفقات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repClosing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفقة متوقع',
+      few: '$count صفقات متوقع',
+      two: 'صفقتان متوقع',
+      one: 'صفقة واحدة متوقع',
+    );
+    return '$_temp0 إغلاقها قبل نهاية الشهر';
+  }
+
+  @override
+  String get repBuyers => 'من أين يأتي المشترون';
+
+  @override
+  String get repPeople => 'أشخاص';
+
+  @override
+  String get repNoSources => 'أضف مصدرًا لكل عميل محتمل لتعرف أي قناة تجلب المشترين';
+
+  @override
+  String get repWonFrom => 'تم الفوز منها';
+
+  @override
+  String get repAllTime => 'الوضع الحالي، وليس هذه الفترة فقط';
+
+  @override
+  String get repQuick => 'إجراءات سريعة';
+
+  @override
+  String get repAskAi => 'اسأل رقيمو الذكي';
+
+  @override
+  String get subYourPlan => 'خطتك';
+
+  @override
+  String get subTrialName => 'تجربة مجانية';
+
+  @override
+  String get subEndedName => 'انتهت الخطة';
+
+  @override
+  String subTrialLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'متبقٍ $days يومًا',
+      few: 'متبقٍ $days أيام',
+      two: 'متبقٍ يومان',
+      one: 'متبقٍ يوم واحد',
+      zero: 'تنتهي اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subActive => 'مفعّلة';
+
+  @override
+  String get subNothingToRenew => 'لا يوجد تجديد';
+
+  @override
+  String subRenewsOn(String date) {
+    return 'تتجدد $date';
+  }
+
+  @override
+  String subEndsOn(String date) {
+    return 'تنتهي $date ولن تتجدد';
+  }
+
+  @override
+  String get subEndedBody => 'بياناتك محفوظة. تُطبَّق حدود الباقة المجانية حتى تختار خطة.';
+
+  @override
+  String subCard(String last4) {
+    return 'بطاقة تنتهي بـ $last4';
+  }
+
+  @override
+  String get subUsage => 'الاستخدام والحدود';
+
+  @override
+  String get subUseInvoices => 'فواتير هذا الشهر';
+
+  @override
+  String get subUseTeam => 'حسابات الفريق';
+
+  @override
+  String get subUseAi => 'أسئلة الذكاء اليوم';
+
+  @override
+  String get subUseMessages => 'رسائل واتساب هذا الشهر';
+
+  @override
+  String subUsedOf(String used, String limit) {
+    return '$used من $limit';
+  }
+
+  @override
+  String subUnlimited(String used) {
+    return '$used · بلا حد';
+  }
+
+  @override
+  String subResets(String date) {
+    return 'يبدأ من جديد $date';
+  }
+
+  @override
+  String get subLimitReached => 'وصلت إلى الحد';
+
+  @override
+  String get subChange => 'عرض كل الخطط';
+
+  @override
+  String subChoose(String name) {
+    return 'اختر $name';
+  }
+
+  @override
+  String get subPriceMonth => 'شهريًا';
+
+  @override
+  String get subReview => 'المراجعة والدفع';
+
+  @override
+  String get subReviewBody =>
+      'لهذا النشاط على الويب والموبايل. تتجدد كل شهر ويمكنك إيقافها في أي وقت. تبدأ الخطة عندما تؤكد Paymob الدفع.';
+
+  @override
+  String subPay(String amount) {
+    return 'ادفع $amount';
+  }
+
+  @override
+  String get subWaiting => 'بانتظار تأكيد الدفع';
+
+  @override
+  String get subWaitingBody => 'أكمل الدفع في المتصفح ثم عُد إلى هنا.';
+
+  @override
+  String get subCheckAgain => 'تحقق مرة أخرى';
+
+  @override
+  String get subPaid => 'تم تأكيد الدفع. خطتك مفعّلة.';
+
+  @override
+  String get subPayFailed => 'لم تتم عملية الدفع ولم تتغير خطتك.';
+
+  @override
+  String get subNotHere => 'لا يمكن شراء الخطط من هذه النسخة من التطبيق.';
+
+  @override
+  String get subStopTitle => 'إيقاف التجديد؟';
+
+  @override
+  String get subStopBody => 'تبقى الخطة حتى نهاية الفترة المدفوعة.';
+
+  @override
+  String get subStop => 'إيقاف التجديد';
+
+  @override
+  String get subStopped => 'لن تتجدد الخطة';
+
+  @override
+  String get subLoadError => 'لم تُحمَّل خطتك';
+
+  @override
+  String get subMonthly => 'كل شهر';
+
+  @override
+  String get subPaidWith => 'الدفع بـ';
+
+  @override
+  String get introWelcome => 'أهلاً بك في';
+
+  @override
+  String get introName => 'رقيمو';
+
+  @override
+  String get introSkip => 'اضغط للتخطي';
+
+  @override
+  String get introStep1 => 'تجهيز مساحة عملك';
+
+  @override
+  String get introStep2 => 'مزامنة الفواتير والعملاء';
+
+  @override
+  String get introStep3 => 'تشغيل رقيمو AI';
+
+  @override
+  String get onboardingSlide1Title => 'كل محادثاتك في صندوق واحد';
+
+  @override
+  String get onboardingSlide1Body =>
+      'اربط واتساب وإنستجرام وصفحة فيسبوك مرة واحدة عن طريق Meta. رقيمو يجمع كل الرسائل في مكان واحد، فلا ينتظر أحد الرد.';
+
+  @override
+  String get onboardingSlide2Title => 'من أول رسالة حتى الدفع';
+
+  @override
+  String get onboardingSlide2Body =>
+      'المحادثة تصبح عميلاً. تابع الفرصة والصفقة والعرض والفاتورة، واعرف دائماً بمن تتصل بعد ذلك.';
+
+  @override
+  String get onboardingSlide3Title => 'وكيل ذكي يعرف نشاطك';
+
+  @override
+  String get onboardingSlide3Body =>
+      'اسأل بكلماتك. رقيمو AI يقرأ أرقامك الحقيقية، ويجهز الفاتورة أو الرد، وينتظر موافقتك.';
+
+  @override
+  String get onboardingStageLead => 'فرصة';
+
+  @override
+  String get onboardingStageDeal => 'صفقة';
+
+  @override
+  String get onboardingStageProposal => 'عرض';
+
+  @override
+  String get onboardingStagePaid => 'مدفوع';
+
+  @override
+  String get onboardingAskInvoice => 'أنشئ فاتورة';
+
+  @override
+  String get onboardingAskOwes => 'من عليه فلوس؟';
+
+  @override
+  String get onboardingAskStock => 'ما الذي أوشك على النفاد؟';
+
+  @override
+  String get onboardingAskReply => 'اكتب الرد';
+
+  @override
+  String get settingsYourBusiness => 'نشاطك';
+
+  @override
+  String get settingsYou => 'أنت';
+
+  @override
+  String get settingsLook => 'المظهر واللغة';
+
+  @override
+  String get settingsAbout => 'عن التطبيق';
+
+  @override
+  String get settingsMyDetails => 'بياناتي';
+
+  @override
+  String get settingsMyDetailsHint => 'الاسم والهاتف';
+
+  @override
+  String get settingsBusinessHint => 'الشعار والضريبة وطرق الدفع لك';
+
+  @override
+  String get settingsKnowledge => 'معرفة النشاط والذكاء';
+
+  @override
+  String get settingsKnowledgeHint => 'ما يعرفه رقيمو AI وما يُسمح له به';
+
+  @override
+  String get settingsChecklists => 'قوائم التهيئة';
+
+  @override
+  String get settingsChecklistsHint => 'مهام بعد الفوز بصفقة أو الدفع';
+
+  @override
+  String get settingsCurrency => 'العملة والضريبة';
+
+  @override
+  String get settingsCurrencyHint => 'القيم الافتراضية للفواتير الجديدة';
+
+  @override
+  String get settingsSecurity => 'الأمان والصلاحيات';
+
+  @override
+  String get settingsSecurityHint => 'كلمة المرور والدخول والأجهزة';
+
+  @override
+  String get settingsPlanHint => 'خطتك والاستخدام والحدود';
+
+  @override
+  String get settingsNotifHint => 'اختر ما يصلك';
+
+  @override
+  String get themeAuto => 'تلقائي';
+
+  @override
+  String get currencyIntro => 'تُستخدم للفواتير والطلبات والتقارير الجديدة.';
+
+  @override
+  String get vatHint => 'تُطبق على البنود الجديدة التي لا تحدد نسبة خاصة بها.';
+
+  @override
+  String get vatNone => 'بدون ضريبة';
+
+  @override
+  String get curEGP => 'جنيه مصري';
+
+  @override
+  String get curUSD => 'دولار أمريكي';
+
+  @override
+  String get curSAR => 'ريال سعودي';
+
+  @override
+  String get curAED => 'درهم إماراتي';
+
+  @override
+  String get curEUR => 'يورو';
+
+  @override
+  String get settingsSaved => 'تم الحفظ';
+
+  @override
+  String get settingsReadOnly => 'المالك أو المدير فقط يمكنه تغيير هذا.';
+
+  @override
+  String get secPassword => 'كلمة المرور';
+
+  @override
+  String get secChange => 'تغيير كلمة المرور';
+
+  @override
+  String get secAdd => 'إضافة كلمة مرور';
+
+  @override
+  String get secAddHint => 'تدخل عبر Google. أضف كلمة مرور لتدخل ببريدك أيضًا.';
+
+  @override
+  String get secCurrent => 'كلمة المرور الحالية';
+
+  @override
+  String get secRepeat => 'أعد كتابة كلمة المرور الجديدة';
+
+  @override
+  String get secWrong => 'كلمة المرور الحالية غير صحيحة.';
+
+  @override
+  String get secSame => 'اختر كلمة مرور مختلفة عن الحالية.';
+
+  @override
+  String get secAgain => 'لأمانك، سجّل الخروج ثم الدخول مجددًا، ثم غيّرها.';
+
+  @override
+  String get secDone => 'تم تغيير كلمة المرور';
+
+  @override
+  String get secEmail => 'البريد وكلمة المرور';
+
+  @override
+  String get secLink => 'ربط';
+
+  @override
+  String get secUnlink => 'إلغاء الربط';
+
+  @override
+  String get secUnlinkTitle => 'إلغاء ربط Google؟';
+
+  @override
+  String get secUnlinkBody => 'ستدخل ببريدك وكلمة مرورك.';
+
+  @override
+  String get secUnlinkFirst => 'أضف كلمة مرور أولًا، وإلا لن تتمكن من الدخول.';
+
+  @override
+  String get secGoogleFail => 'تعذّر ربط Google. حاول مرة أخرى.';
+
+  @override
+  String get secDevices => 'أجهزتك';
+
+  @override
+  String get secThisDevice => 'هذا الهاتف';
+
+  @override
+  String get secSignedIn => 'مسجّل الدخول الآن';
+
+  @override
+  String get secOthers => 'تسجيل الخروج من كل الأجهزة الأخرى';
+
+  @override
+  String get secOthersBody => 'كل هاتف أو متصفح آخر سيحتاج لتسجيل الدخول من جديد.';
+
+  @override
+  String get secOthersDone => 'تم تسجيل الخروج من الأجهزة الأخرى';
+
+  @override
+  String get secAccess => 'صلاحياتك';
+
+  @override
+  String secRoleIn(String business) {
+    return 'دورك في $business';
+  }
+
+  @override
+  String get pwLen => '8 أحرف على الأقل';
+
+  @override
+  String get pwLower => 'حرف صغير (a-z)';
+
+  @override
+  String get pwUpper => 'حرف كبير (A-Z)';
+
+  @override
+  String get pwDigit => 'رقم (0-9)';
+
+  @override
+  String get pwSymbol => 'رمز (!?@#)';
+
+  @override
+  String get deleteTypeWord => 'اكتب \"delete\" للتأكيد';
+
+  @override
+  String get kbHero => 'ما يعرفه رقيمو AI';
+
+  @override
+  String kbCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعلّم $count أشياء',
+      one: 'تعلّم شيئًا واحدًا',
+      zero: 'لم يتعلم شيئًا بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kbHeroHint => 'كلما عرف أكثر، أجاب عملاءك أفضل.';
+
+  @override
+  String get kbReady => 'جاهز';
+
+  @override
+  String get kbPartWebsite => 'الموقع';
+
+  @override
+  String get kbPartAbout => 'عن نشاطك';
+
+  @override
+  String get kbPartCustomer => 'العميل المثالي';
+
+  @override
+  String get kbPartQuestions => 'الأسئلة';
+
+  @override
+  String get kbWebsite => 'موقعك';
+
+  @override
+  String get kbWebsiteField => 'عنوان الموقع';
+
+  @override
+  String get kbWebsiteHint => 'يقرأ رقيمو AI حتى 15 صفحة: الخدمات والأسعار والأسئلة والسياسات.';
+
+  @override
+  String get kbLearn => 'تعلّم موقعي';
+
+  @override
+  String get kbAgain => 'تعلّم مرة أخرى';
+
+  @override
+  String get kbLearning => 'يقرأ موقعك…';
+
+  @override
+  String get kbLearningHint => 'عادة أقل من دقيقة. يمكنك مغادرة الصفحة.';
+
+  @override
+  String get kbBadUrl => 'اكتب عنوان الموقع كاملًا، مثل https://your-business.com';
+
+  @override
+  String kbLearned(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعلّم $count صفحات في $date',
+      one: 'تعلّم صفحة واحدة في $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kbFailed => 'فشلت آخر قراءة. راجع العنوان وحاول مرة أخرى.';
+
+  @override
+  String get kbSlow => 'القراءة تستغرق وقتًا طويلًا. حاول مرة أخرى.';
+
+  @override
+  String get kbKnows => 'ما تعلمه حتى الآن';
+
+  @override
+  String get kbEmpty => 'لا شيء بعد. أضف موقعك بالأعلى أو اكتب ملاحظة.';
+
+  @override
+  String kbShowAll(int count) {
+    return 'عرض الكل $count';
+  }
+
+  @override
+  String get kbAddNote => 'أضف ملاحظة';
+
+  @override
+  String get kbNoteTitle => 'العنوان';
+
+  @override
+  String get kbNoteTitleHint => 'مثال: التوصيل للإسكندرية';
+
+  @override
+  String get kbNoteText => 'ماذا يجب أن يعرف رقيمو AI؟';
+
+  @override
+  String get kbNoteShort => 'اكتب 10 أحرف على الأقل.';
+
+  @override
+  String get kbForget => 'انسَ هذا';
+
+  @override
+  String get kbForgetTitle => 'نسيان هذا؟';
+
+  @override
+  String get kbForgetBody => 'لن يستخدمه رقيمو AI في ردوده بعد الآن.';
+
+  @override
+  String get kbKindPage => 'صفحة';
+
+  @override
+  String get kbKindProduct => 'منتج أو خطة';
+
+  @override
+  String get kbKindFaq => 'سؤال شائع';
+
+  @override
+  String get kbKindPolicy => 'سياسة';
+
+  @override
+  String get kbKindManual => 'أضفته أنت';
+
+  @override
+  String get kbWords => 'بكلماتك';
+
+  @override
+  String get kbAbout => 'ماذا يقدم نشاطك؟';
+
+  @override
+  String get kbAboutHint => 'الخدمات وما يميزك والمناطق التي تخدمها';
+
+  @override
+  String get kbIdeal => 'من هو عميلك المثالي؟';
+
+  @override
+  String get kbIdealHint => 'يساعد رقيمو AI على معرفة العميل المناسب';
+
+  @override
+  String get kbQuestions => 'أسئلة لكل عميل جديد';
+
+  @override
+  String get kbQuestionsHint => 'يسأل سؤالًا أو اثنين في كل مرة ويحفظ الإجابات عند العميل.';
+
+  @override
+  String get kbNoQuestions => 'لا أسئلة بعد. يستخدم رقيمو AI أسئلته المعتادة.';
+
+  @override
+  String get kbAddQuestion => 'أضف سؤالًا';
+
+  @override
+  String get kbEditQuestion => 'تعديل السؤال';
+
+  @override
+  String get kbQuestion => 'السؤال';
+
+  @override
+  String get kbQuestionHint => 'مثال: كم شخص يعمل معك؟';
+
+  @override
+  String get kbAlone => 'ماذا يفعل رقيمو AI وحده؟';
+
+  @override
+  String get kbOwnerOnly => 'المالك فقط يمكنه تغيير هذا.';
+
+  @override
+  String get kbSuggest => 'اقتراح فقط';
+
+  @override
+  String get kbSuggestHint => 'يخبرك بما سيفعله، وأنت تنفذه.';
+
+  @override
+  String get kbApprove => 'اسألني أولًا';
+
+  @override
+  String get kbApproveHint => 'يجهز العمل. لا يحدث شيء قبل موافقتك.';
+
+  @override
+  String get kbAuto => 'الطيار الآلي';
+
+  @override
+  String get kbAutoHint =>
+      'الخطوات الصغيرة الآمنة تتم وحدها: مهام ومتابعات وملاحظات. الرسائل والمنشورات وروابط الدفع تنتظرك.';
+
+  @override
+  String get kbSaved => 'تم الحفظ. يستخدمه رقيمو AI من الرسالة التالية.';
+
+  @override
+  String get kbOff => 'غير مفعّل بعد';
+
+  @override
+  String get kbOffHint => 'خادم رقيمو غير جاهز لحفظ هذا بعد. حاول لاحقًا.';
+
+  @override
+  String get kbLoadError => 'تعذّر تحميل معرفة الذكاء';
+
+  @override
+  String get clLoadError => 'تعذّر تحميل القوائم';
+
+  @override
+  String get clIntro => 'كل خطوة تصبح مهمة للشخص المناسب.';
+
+  @override
+  String get clEmpty => 'لا توجد قوائم بعد';
+
+  @override
+  String get clEmptyHint => 'ابدأ بالقوائم المجهزة لنوع نشاطك.';
+
+  @override
+  String get clSuggested => 'أضف القوائم المقترحة';
+
+  @override
+  String clAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت إضافة $count قوائم',
+      one: 'تمت إضافة قائمة',
+      zero: 'لديك كل القوائم بالفعل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clNew => 'قائمة جديدة';
+
+  @override
+  String get clEdit => 'تعديل القائمة';
+
+  @override
+  String get clName => 'الاسم';
+
+  @override
+  String get clNameHint => 'مثال: عميل جديد';
+
+  @override
+  String get clRuns => 'متى تبدأ';
+
+  @override
+  String get clWon => 'عند الفوز بصفقة';
+
+  @override
+  String get clPaid => 'عند دفع فاتورة';
+
+  @override
+  String get clManual => 'يدويًا فقط';
+
+  @override
+  String get clOn => 'مفعّلة';
+
+  @override
+  String get clOnHint => 'تُنشأ مهام جديدة من هذه القائمة';
+
+  @override
+  String clSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خطوات',
+      one: 'خطوة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clStep(int n) {
+    return 'الخطوة $n';
+  }
+
+  @override
+  String clMore(int count) {
+    return '+$count أخرى';
+  }
+
+  @override
+  String get clStepTitle => 'ما المطلوب؟';
+
+  @override
+  String get clWho => 'مَن';
+
+  @override
+  String get clAnyone => 'أي شخص';
+
+  @override
+  String get clDue => 'تستحق بعد';
+
+  @override
+  String get clSameDay => 'نفس اليوم';
+
+  @override
+  String clDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أيام',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clAddStep => 'أضف خطوة';
+
+  @override
+  String get clRemoveStep => 'حذف الخطوة';
+
+  @override
+  String get clNeedsTitle => 'اكتب المطلوب';
+
+  @override
+  String get clSaved => 'تم حفظ القائمة';
+
+  @override
+  String get clDeleteTitle => 'حذف هذه القائمة؟';
+
+  @override
+  String get clDeleteBody => 'لن تُنشأ مهام جديدة منها. المهام الموجودة تبقى.';
+
+  @override
+  String get notifIphoneNote =>
+      'على هذا الآيفون تصلك التنبيهات أثناء فتح رقيمو ولفترة قصيرة بعد الخروج منه، ويسمح النظام له بالتحقق من الجديد من وقت لآخر.';
+
+  @override
+  String get notifNoIphonePush => 'عند إغلاق التطبيق تمامًا لا يصل أي تنبيه.';
+
+  @override
+  String get coTitle => 'الشركات';
+
+  @override
+  String get coNew => 'شركة جديدة';
+
+  @override
+  String get coEdit => 'تعديل الشركة';
+
+  @override
+  String get coName => 'اسم الشركة';
+
+  @override
+  String get coIndustry => 'المجال';
+
+  @override
+  String get coIndustryHint => 'أغذية، عقارات، مدارس…';
+
+  @override
+  String get coCity => 'المدينة';
+
+  @override
+  String get coWebsite => 'الموقع';
+
+  @override
+  String get coPhone => 'الهاتف';
+
+  @override
+  String get coSearch => 'ابحث بالاسم أو المجال أو المدينة';
+
+  @override
+  String get coEmpty => 'لا توجد شركات بعد';
+
+  @override
+  String get coEmptyBody =>
+      'تبيع لشركات؟ أضف شركة هنا لترى أشخاصها وصفقاتها معًا. وتأهيل عميل محتمل مع اسم شركته يضيفها تلقائيًا.';
+
+  @override
+  String get coLoadError => 'لم يتم تحميل الشركات';
+
+  @override
+  String get coAll => 'الكل';
+
+  @override
+  String get coBuying => 'اشترت من قبل';
+
+  @override
+  String get coQuiet => 'بلا صفقات';
+
+  @override
+  String get coPeople => 'الأشخاص';
+
+  @override
+  String coPeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شخصًا',
+      few: '$count أشخاص',
+      two: 'شخصان',
+      one: 'شخص واحد',
+      zero: 'بلا أشخاص',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coDealsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفقة مفتوحة',
+      few: '$count صفقات مفتوحة',
+      two: 'صفقتان مفتوحتان',
+      one: 'صفقة مفتوحة واحدة',
+      zero: 'بلا صفقات مفتوحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coShare => 'على من تعتمد مبيعاتك';
+
+  @override
+  String get coShareHint => 'صفقات الشركات المفتوحة والرابحة';
+
+  @override
+  String coTopShare(String name, String percent) {
+    return '$name تمثل $percent منها';
+  }
+
+  @override
+  String get coOthers => 'أخرى';
+
+  @override
+  String get coNoPeople => 'لا يوجد أشخاص مرتبطون. أضف من تتواصل معه هناك.';
+
+  @override
+  String get coNoDeals => 'لا توجد صفقات مع هذه الشركة بعد.';
+
+  @override
+  String get coNoNext => 'لا يوجد شيء مخطط مع هذه الشركة بعد.';
+
+  @override
+  String get coAddPerson => 'إضافة شخص';
+
+  @override
+  String get coNewPerson => 'شخص جديد';
+
+  @override
+  String get coNewPersonHint => 'يُحفظ كعميل محتمل لهذه الشركة';
+
+  @override
+  String get coKnownPerson => 'شخص مسجل عندك';
+
+  @override
+  String get coKnownPersonHint => 'اختر من عملائك الحاليين والمحتملين';
+
+  @override
+  String coLinked(String name) {
+    return 'تمت الإضافة إلى $name';
+  }
+
+  @override
+  String get coDelete => 'حذف الشركة';
+
+  @override
+  String get coDeleteBody => 'يبقى الأشخاص والصفقات، لكن بدون ربط بهذه الشركة.';
+
+  @override
+  String get coDeleted => 'تم حذف الشركة';
+
+  @override
+  String get coOpenSite => 'الموقع';
 }

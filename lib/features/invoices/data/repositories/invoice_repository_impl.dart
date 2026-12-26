@@ -6,6 +6,7 @@ import '../../domain/entities/invoice.dart';
 import '../../domain/entities/invoice_event.dart';
 import '../../domain/entities/invoice_line_item.dart';
 import '../../domain/entities/invoice_list_item.dart';
+import '../../domain/entities/invoice_quota.dart';
 import '../../domain/repositories/invoice_repository.dart';
 import '../datasources/invoice_remote_data_source.dart';
 
@@ -14,8 +15,7 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
   final InvoiceRemoteDataSource _remote;
 
   @override
-  Future<Either<Failure, List<InvoiceListItem>>> getInvoices(
-      {String? status, int? limit}) async {
+  Future<Either<Failure, List<InvoiceListItem>>> getInvoices({String? status, int? limit}) async {
     try {
       return right(await _remote.getInvoices(status: status, limit: limit));
     } on BackendApiException catch (e) {
@@ -89,23 +89,28 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
   }
 
   @override
-  Future<Either<Failure, String?>> sendInvoice(String id) =>
-      _guard(() => _remote.sendInvoice(id));
+  Future<Either<Failure, String?>> sendInvoice(String id) => _guard(() => _remote.sendInvoice(id));
 
   @override
-  Future<Either<Failure, List<InvoiceEvent>>> getTimeline(String id) =>
-      _guard(() => _remote.getTimeline(id));
+  Future<Either<Failure, List<InvoiceEvent>>> getTimeline(String id) => _guard(() => _remote.getTimeline(id));
 
   @override
-  Future<Either<Failure, List<int>>> downloadPdf(String id) =>
-      _guard(() => _remote.downloadPdf(id));
+  Future<Either<Failure, List<int>>> downloadPdf(String id) => _guard(() => _remote.downloadPdf(id));
 
   @override
-  Future<Either<Failure, Unit>> recordShared(String id, String channel) =>
-      _guard(() async {
+  Future<Either<Failure, Unit>> recordShared(String id, String channel) => _guard(() async {
         await _remote.recordShared(id, channel);
         return unit;
       });
+
+  @override
+  Future<Either<Failure, Unit>> remindInvoice(String id, {required String channel}) => _guard(() async {
+        await _remote.remindInvoice(id, channel: channel);
+        return unit;
+      });
+
+  @override
+  Future<Either<Failure, InvoiceQuota>> getQuota() => _guard(() => _remote.getQuota());
 
   Future<Either<Failure, T>> _guard<T>(Future<T> Function() run) async {
     try {

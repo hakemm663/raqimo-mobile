@@ -1,17 +1,20 @@
-import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/error/failures.dart';
 import '../../domain/usecases/receipts.dart';
+
+/// What came out of reading the photo.
+enum ReceiptReading { none, busy, read, notReceipt, unreadable }
 
 class CreateExpenseState {
   const CreateExpenseState({
     this.description = '',
-    this.amount = 0.0,
+    this.amount = 0,
     this.spentAt,
     this.category,
     this.receipt,
-    this.scanning = false,
-    this.scanNotice,
-    this.receiptWarning,
-    this.submission = const FormIdle(),
+    this.reading = ReceiptReading.none,
+    this.saving = false,
+    this.failure,
+    this.savedWithReceipt,
   });
 
   final String description;
@@ -19,19 +22,23 @@ class CreateExpenseState {
   final DateTime? spentAt;
   final String? category;
 
-  /// A photo/PDF picked by the owner, attached after the expense is saved.
+  /// Attached once the expense is saved.
   final ReceiptFile? receipt;
-  final bool scanning;
+  final ReceiptReading reading;
+  final bool saving;
+  final Failure? failure;
 
-  /// Plain-language result of the last scan (what was filled in, or why not).
-  final String? scanNotice;
+  /// Null until the expense is saved; false when its receipt did not upload.
+  final bool? savedWithReceipt;
 
-  /// Set when the expense saved but the receipt didn't upload.
-  final String? receiptWarning;
-  final FormSubmissionState submission;
+  bool get canSubmit =>
+      description.trim().isNotEmpty &&
+      amount > 0 &&
+      !saving &&
+      savedWithReceipt == null &&
+      reading != ReceiptReading.busy;
 
-  bool get canSubmit => description.trim().isNotEmpty && amount > 0 && submission is! FormSubmitting && !scanning;
-
+  /// [failure] lasts until the next change.
   CreateExpenseState copyWith({
     String? description,
     double? amount,
@@ -39,21 +46,20 @@ class CreateExpenseState {
     String? category,
     ReceiptFile? receipt,
     bool clearReceipt = false,
-    bool? scanning,
-    String? scanNotice,
-    bool clearScanNotice = false,
-    String? receiptWarning,
-    FormSubmissionState? submission,
+    ReceiptReading? reading,
+    bool? saving,
+    Failure? failure,
+    bool? savedWithReceipt,
   }) =>
       CreateExpenseState(
         description: description ?? this.description,
         amount: amount ?? this.amount,
         spentAt: spentAt ?? this.spentAt,
         category: category ?? this.category,
-        receipt: clearReceipt ? null : (receipt ?? this.receipt),
-        scanning: scanning ?? this.scanning,
-        scanNotice: clearScanNotice ? null : (scanNotice ?? this.scanNotice),
-        receiptWarning: receiptWarning ?? this.receiptWarning,
-        submission: submission ?? this.submission,
+        receipt: clearReceipt ? null : receipt ?? this.receipt,
+        reading: reading ?? this.reading,
+        saving: saving ?? this.saving,
+        failure: failure,
+        savedWithReceipt: savedWithReceipt ?? this.savedWithReceipt,
       );
 }

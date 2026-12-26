@@ -34,6 +34,7 @@ class HomeSummaryModel extends HomeSummary {
     super.collectedChangePct,
     super.expensesChangePct,
     super.currencyCode,
+    super.trend,
   });
 
   factory HomeSummaryModel.fromJson(Map<String, dynamic> json) {
@@ -57,8 +58,7 @@ class HomeSummaryModel extends HomeSummary {
     // or still serves the deprecated net_profit/revenue names.
     final dynamic rawNetCash = json['net_cash'] ?? json['net_profit'];
     final dynamic rawInvoiced = json['invoiced'] ?? json['revenue'];
-    final dynamic rawNetCashChangePct =
-        json['net_cash_change_pct'] ?? json['net_profit_change_pct'];
+    final dynamic rawNetCashChangePct = json['net_cash_change_pct'] ?? json['net_profit_change_pct'];
 
     return HomeSummaryModel(
       netProfit: num0(rawNetCash),
@@ -66,19 +66,55 @@ class HomeSummaryModel extends HomeSummary {
       collected: num0(json['collected']),
       expenses: num0(json['expenses']),
       outstanding: num0(json['outstanding']),
-      outstandingInvoiceCount:
-          (json['outstanding_invoice_count'] as num?)?.toInt() ?? 0,
+      outstandingInvoiceCount: (json['outstanding_invoice_count'] as num?)?.toInt() ?? 0,
       // Null when the backend sends no rate (no invoices issued in-period) →
       // presentation renders "—", never "0%" (METRICS.md §6-pre, CLIENT-1).
       collectionRate: numOrNull(json['collection_rate']),
       // Null when there is no prior basis → the hero hides its change chip.
       // A present value (incl. a real 0 → "No change") is shown (METRICS.md §6).
       netProfitChangePct: numOrNull(rawNetCashChangePct),
-      revenueChangePct:
-          nz(json['invoiced_change_pct'] ?? json['revenue_change_pct']),
+      revenueChangePct: nz(json['invoiced_change_pct'] ?? json['revenue_change_pct']),
       collectedChangePct: nz(json['collected_change_pct']),
       expensesChangePct: nz(json['expenses_change_pct']),
       currencyCode: json['currency_code'] as String? ?? 'EGP',
+      // `trend`: [{date, income, expenses}] over the same period (the backend
+      // maps its `expense` field to `expenses`). Rows without a parseable date
+      // are skipped so the chart never plots a null x.
+      trend: <TrendPoint>[
+        for (final dynamic e in (json['trend'] as List<dynamic>? ?? const <dynamic>[]))
+          if (e is Map && DateTime.tryParse('${e['date']}') != null)
+            TrendPoint(
+              date: DateTime.parse('${e['date']}'),
+              income: num0(e['income']),
+              expenses: num0(e['expenses'] ?? e['expense']),
+            ),
+      ],
     );
   }
+
+  /// Canonical v2 JSON, round-trips with [fromJson]. Used only to save the last
+  /// good answer on the device (see `SnapshotStore`); never sent to the server.
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'net_cash': netProfit,
+        'invoiced': revenue,
+        'collected': collected,
+        'expenses': expenses,
+        'outstanding': outstanding,
+        'outstanding_invoice_count': outstandingInvoiceCount,
+        'collection_rate': collectionRate,
+        'net_cash_change_pct': netProfitChangePct,
+        'invoiced_change_pct': revenueChangePct,
+        'collected_change_pct': collectedChangePct,
+        'expenses_change_pct': expensesChangePct,
+        'currency_code': currencyCode,
+        'trend': <Map<String, dynamic>>[
+          for (final TrendPoint p in trend)
+            <String, dynamic>{
+              'date':
+                  '${p.date.year}-${p.date.month.toString().padLeft(2, '0')}-${p.date.day.toString().padLeft(2, '0')}',
+              'income': p.income,
+              'expenses': p.expenses,
+            },
+        ],
+      };
 }

@@ -8,6 +8,5 @@ class ConfirmProposal implements UseCase<Unit, String> {
   const ConfirmProposal(this._repository);
 
   @override
-  Future<Either<Failure, Unit>> call(String proposalId) =>
-      _repository.confirm(proposalId);
+  Future<Either<Failure, Unit>> call(String proposalId) => _repository.confirm(proposalId);
 }

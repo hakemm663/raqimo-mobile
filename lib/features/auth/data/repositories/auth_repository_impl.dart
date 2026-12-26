@@ -1,6 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:postgrest/postgrest.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthException;
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, AuthRetryableFetchException;
 
 import '../../../../core/api/backend_api_client.dart';
 import '../../../../core/error/api_failure.dart';
@@ -20,7 +20,8 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, AppUser>> signInWithEmail({
     required String email,
     required String password,
-  }) => _guard(() => _remote.signInWithEmail(email: email, password: password));
+  }) =>
+      _guard(() => _remote.signInWithEmail(email: email, password: password));
 
   @override
   Future<Either<Failure, AppUser>> signUpWithEmail({
@@ -28,7 +29,8 @@ class AuthRepositoryImpl implements AuthRepository {
     required String password,
     required String displayName,
     required String businessName,
-  }) => _guard(
+  }) =>
+      _guard(
         () => _remote.signUpWithEmail(
           email: email,
           password: password,
@@ -60,6 +62,43 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Either<Failure, Unit>> deleteAccount() => _guardUnit(_remote.deleteAccount);
+
+  @override
+  Future<Either<Failure, PasswordChange>> changePassword({required String? current, required String next}) async {
+    try {
+      if (current != null && !await _remote.isMyPassword(current)) return right(PasswordChange.wrongCurrent);
+      await _remote.updatePassword(next);
+      return right(PasswordChange.done);
+    } on AuthException catch (e) {
+      final String m = '${e.code} ${e.message}'.toLowerCase();
+      if (m.contains('reauth')) return right(PasswordChange.signInAgain);
+      if (m.contains('same_password') || m.contains('different')) return right(PasswordChange.sameAsOld);
+      return left(authFailure(e));
+    } catch (e) {
+      return left(UnknownFailure(debugMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> signOutOthers() => _guardUnit(_remote.signOutOthers);
+
+  @override
+  Future<Either<Failure, bool>> linkGoogle() async {
+    try {
+      return right(await _remote.linkGoogle());
+    } on AuthException catch (e) {
+      return left(authFailure(e));
+    } catch (e) {
+      return left(UnknownFailure(debugMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> unlinkGoogle() => _guardUnit(_remote.unlinkGoogle);
+
+  /// No answer from the server is about the connection, not about the account.
+  static Failure authFailure(AuthException e) =>
+      e is AuthRetryableFetchException ? NetworkFailure(debugMessage: e.message) : AuthFailure(debugMessage: e.message);
 
   @override
   Future<Either<Failure, Unit>> signOut() => _guardUnit(_remote.signOut);

@@ -5,6 +5,8 @@ import 'package:raqimo/core/error/failures.dart';
 import 'package:raqimo/core/settings/local_settings_store.dart';
 import 'package:raqimo/core/usecases/usecase.dart';
 import 'package:raqimo/features/notifications/domain/entities/app_notification.dart';
+import 'package:raqimo/features/notifications/domain/entities/attention_item.dart';
+import 'package:raqimo/features/notifications/domain/entities/live_notification.dart';
 import 'package:raqimo/features/notifications/domain/entities/notification_settings.dart';
 import 'package:raqimo/features/notifications/domain/repositories/notifications_repository.dart';
 import 'package:raqimo/features/notifications/domain/usecases/notification_settings_usecases.dart';
@@ -16,6 +18,8 @@ class _FakeRepo implements NotificationsRepository {
   @override
   Future<Either<Failure, List<AppNotification>>> getNotifications() async => right([]);
   @override
+  Future<Either<Failure, List<AttentionItem>>> getAttention() async => right(const <AttentionItem>[]);
+  @override
   Future<Either<Failure, Unit>> markRead(String id) async => right(unit);
   @override
   Future<Either<Failure, Unit>> markAllRead() async => right(unit);
@@ -25,6 +29,12 @@ class _FakeRepo implements NotificationsRepository {
   Future<Either<Failure, Unit>> unregisterDevice() async => right(unit);
   @override
   Stream<void> get pushes => const Stream<void>.empty();
+  @override
+  Stream<LiveNotification> get liveInserts => const Stream<LiveNotification>.empty();
+  @override
+  Future<Either<Failure, Unit>> setLiveActive(bool active) async => right(unit);
+  @override
+  Future<Either<Failure, bool>> requestPermission() async => right(true);
   @override
   Future<bool> isOsPermissionGranted() async => osGranted;
 }
@@ -63,8 +73,7 @@ void main() {
 
   group('NotificationType', () {
     test('fromValue returns correct enum', () {
-      expect(NotificationType.fromValue('invoice_viewed'),
-          NotificationType.invoiceViewed);
+      expect(NotificationType.fromValue('invoice_viewed'), NotificationType.invoiceViewed);
       expect(NotificationType.fromValue('unknown'), isNull);
     });
 

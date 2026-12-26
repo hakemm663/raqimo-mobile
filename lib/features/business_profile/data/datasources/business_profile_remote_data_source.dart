@@ -32,8 +32,7 @@ abstract interface class BusinessProfileRemoteDataSource {
   Future<void> deleteLogo(String businessId);
 }
 
-class BusinessProfileRemoteDataSourceImpl
-    implements BusinessProfileRemoteDataSource {
+class BusinessProfileRemoteDataSourceImpl implements BusinessProfileRemoteDataSource {
   const BusinessProfileRemoteDataSourceImpl(this._client);
   final BackendApiClient _client;
 
@@ -48,8 +47,7 @@ class BusinessProfileRemoteDataSourceImpl
     String businessId,
     Map<String, dynamic> payload,
   ) async {
-    final dynamic data =
-        await _client.patch('/businesses/$businessId', body: payload);
+    final dynamic data = await _client.patch('/businesses/$businessId', body: payload);
     return BusinessProfile.fromJson(unwrapObject(data));
   }
 

@@ -6,6 +6,9 @@ import 'failures.dart';
 /// backend's db-error mapper), so they travel as [ServerFailure.userMessage].
 Failure failureFromApi(BackendApiException e) {
   if (e.isNetwork) return NetworkFailure(debugMessage: e.message);
+  if (e.code == BackendApiException.businessRequired) {
+    return BusinessRequiredFailure(debugMessage: e.message);
+  }
   if (e.statusCode == 401) return AuthFailure(debugMessage: e.message);
   final bool userFacing = e.statusCode >= 400 && e.statusCode < 500;
   return ServerFailure(debugMessage: e.message, userMessage: userFacing ? e.message : null, code: e.code);

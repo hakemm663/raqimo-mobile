@@ -40,11 +40,8 @@ class CustomerRemoteDataSourceImpl implements CustomerRemoteDataSource {
   @override
   Future<List<CustomerModel>> getCustomers({String? search}) async {
     final dynamic data = await _client.getAll('/customers', query: {'search': search});
-    final List<dynamic> list =
-        data is List ? data : (data['data'] as List<dynamic>? ?? []);
-    return list
-        .map((e) => CustomerModel.fromJson(e as Map<String, dynamic>))
-        .toList();
+    final List<dynamic> list = data is List ? data : (data['data'] as List<dynamic>? ?? []);
+    return list.map((e) => CustomerModel.fromJson(e as Map<String, dynamic>)).toList();
   }
 
   @override
@@ -117,4 +114,3 @@ class CustomerRemoteDataSourceImpl implements CustomerRemoteDataSource {
     await _client.delete('/customers/$id');
   }
 }
-

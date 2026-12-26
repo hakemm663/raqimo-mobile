@@ -36,11 +36,8 @@ class InvoiceDetailModel extends Invoice {
       invoiceNumber: json['invoice_number'] as String? ?? '',
       status: InvoiceStatus.fromDb(json['status'] as String? ?? 'draft'),
       currency: json['currency'] as String? ?? 'EGP',
-      issueDate: DateTime.parse(
-          json['issue_date'] as String? ?? DateTime.now().toIso8601String()),
-      dueDate: json['due_date'] != null
-          ? DateTime.parse(json['due_date'] as String)
-          : null,
+      issueDate: DateTime.parse(json['issue_date'] as String? ?? DateTime.now().toIso8601String()),
+      dueDate: json['due_date'] != null ? DateTime.parse(json['due_date'] as String) : null,
       subtotal: (json['subtotal'] as num? ?? 0).toDouble(),
       discountAmount: (json['discount_amount'] as num? ?? 0).toDouble(),
       vatRate: (json['vat_rate'] as num? ?? 0).toDouble(),
@@ -49,21 +46,16 @@ class InvoiceDetailModel extends Invoice {
       amountPaid: (json['amount_paid'] as num? ?? 0).toDouble(),
       notes: json['notes'] as String?,
       publicShareToken: json['public_share_token'] as String?,
-      createdAt: DateTime.parse(
-          json['created_at'] as String? ?? DateTime.now().toIso8601String()),
-      updatedAt: DateTime.parse(
-          json['updated_at'] as String? ?? DateTime.now().toIso8601String()),
+      createdAt: DateTime.parse(json['created_at'] as String? ?? DateTime.now().toIso8601String()),
+      updatedAt: DateTime.parse(json['updated_at'] as String? ?? DateTime.now().toIso8601String()),
       customer: customerJson == null ? null : _parseCustomer(customerJson),
-      items: itemsJson
-          .map((e) => _parseItem(e as Map<String, dynamic>))
-          .toList(growable: false),
+      items: itemsJson.map((e) => _parseItem(e as Map<String, dynamic>)).toList(growable: false),
       canVoid: json['can_void'] as bool? ?? false,
       canRecordPayment: json['can_record_payment'] as bool? ?? false,
     );
   }
 
-  static InvoiceCustomer _parseCustomer(Map<String, dynamic> json) =>
-      InvoiceCustomer(
+  static InvoiceCustomer _parseCustomer(Map<String, dynamic> json) => InvoiceCustomer(
         id: json['id'] as String? ?? '',
         code: json['code'] as String?,
         name: json['name'] as String? ?? '',

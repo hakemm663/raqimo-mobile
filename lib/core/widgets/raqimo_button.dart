@@ -130,13 +130,11 @@ Widget _buildContent({
       children: <Widget>[
         icon,
         const SizedBox(width: 8),
-        Text(label,
-            style: AppTextStyles.bodyStrong.copyWith(color: textColor)),
+        Text(label, style: AppTextStyles.bodyStrong.copyWith(color: textColor)),
       ],
     );
   }
-  return Text(label,
-      style: AppTextStyles.bodyStrong.copyWith(color: textColor));
+  return Text(label, style: AppTextStyles.bodyStrong.copyWith(color: textColor));
 }
 
 // ── Filled (gradient) ────────────────────────────────────────────────────────
@@ -218,11 +216,8 @@ class _TonalBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool dark =
-        Theme.of(context).brightness == Brightness.dark;
-    final Color bg = dark
-        ? AppColors.brandBlue.withValues(alpha: 0.18)
-        : AppColors.brandBlue.withValues(alpha: 0.10);
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final Color bg = dark ? AppColors.brandBlue.withValues(alpha: 0.18) : AppColors.brandBlue.withValues(alpha: 0.10);
     const Color fg = AppColors.brandBlue;
 
     return DecoratedBox(

@@ -8,6 +8,5 @@ class DeleteExpense implements UseCase<Unit, String> {
   final ExpenseRepository _repository;
 
   @override
-  Future<Either<Failure, Unit>> call(String id) =>
-      _repository.deleteExpense(id);
+  Future<Either<Failure, Unit>> call(String id) => _repository.deleteExpense(id);
 }

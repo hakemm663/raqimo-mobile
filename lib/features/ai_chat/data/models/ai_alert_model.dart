@@ -20,8 +20,7 @@ class AiAlertModel extends AiAlert {
       titleAr: json['titleAr'] as String? ?? '',
       body: json['body'] as String? ?? '',
       bodyAr: json['bodyAr'] as String? ?? '',
-      data: (json['data'] as Map?)?.cast<String, dynamic>() ??
-          const <String, dynamic>{},
+      data: (json['data'] as Map?)?.cast<String, dynamic>() ?? const <String, dynamic>{},
     );
   }
 

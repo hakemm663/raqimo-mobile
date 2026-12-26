@@ -33,8 +33,7 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
     emit(current.copyWith(
       settings: current.settings.copyWith(masterEnabled: enabled),
     ));
-    final result =
-        await _updateMaster(UpdateNotificationMasterParams(enabled: enabled));
+    final result = await _updateMaster(UpdateNotificationMasterParams(enabled: enabled));
     result.fold(
       (failure) => emit(current), // revert
       (_) {/* committed */},
@@ -45,13 +44,11 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
     final current = state;
     if (current is! NotificationSettingsLoaded) return;
     // Optimistic update
-    final updated = Map<NotificationType, bool>.from(
-        current.settings.typeToggles)..[type] = enabled;
+    final updated = Map<NotificationType, bool>.from(current.settings.typeToggles)..[type] = enabled;
     emit(current.copyWith(
       settings: current.settings.copyWith(typeToggles: updated),
     ));
-    final result =
-        await _updateType(UpdateNotificationTypeParams(type: type, enabled: enabled));
+    final result = await _updateType(UpdateNotificationTypeParams(type: type, enabled: enabled));
     result.fold(
       (failure) => emit(current), // revert
       (_) {/* committed */},

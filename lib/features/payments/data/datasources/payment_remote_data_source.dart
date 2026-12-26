@@ -22,11 +22,8 @@ class PaymentRemoteDataSourceImpl implements PaymentRemoteDataSource {
   @override
   Future<List<PaymentModel>> getPayments({String? invoiceId}) async {
     final dynamic data = await _client.getAll('/payments', query: {'invoiceId': invoiceId});
-    final List<dynamic> list =
-        unwrapList(data);
-    return list
-        .map((e) => PaymentModel.fromJson(e as Map<String, dynamic>))
-        .toList(growable: false);
+    final List<dynamic> list = unwrapList(data);
+    return list.map((e) => PaymentModel.fromJson(e as Map<String, dynamic>)).toList(growable: false);
   }
 
   @override

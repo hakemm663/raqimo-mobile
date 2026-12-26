@@ -4,6 +4,10 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    // Applied below, only when google-services.json is present.
+    id("com.google.gms.google-services") apply false
+    // Add the Performance Monitoring Gradle plugin
+    id("com.google.firebase.firebase-perf")
 }
 
 // FlutterFire / google-services is applied ONLY when the Firebase config file
@@ -28,7 +32,7 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "com.raqimo.app"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = maxOf(36, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -43,7 +47,8 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        // Google Play requires 36 for updates since 31 Aug 2026.
+        targetSdk = maxOf(36, flutter.targetSdkVersion)
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/stories/build/configure-apk-splits#configure-APK-versions)
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
@@ -58,11 +63,11 @@ android {
     // ── Flavors ──────────────────────────────────────────────────────────────
     // Two flavors: `dev` (daily development) and `prod` (store / release).
     // Usage:
-    //   flutter run   --flavor dev  --dart-define-from-file=dart_defines.dev.json
-    //   flutter run   --flavor prod --dart-define-from-file=dart_defines.json
-    //   flutter build apk --flavor dev  --dart-define-from-file=dart_defines.dev.json
-    //   flutter build apk --flavor prod --dart-define-from-file=dart_defines.json
-    //   flutter build appbundle --flavor prod --dart-define-from-file=dart_defines.json
+    //   flutter run   --flavor dev  --dart-define-from-file=dart_defines.local.json
+    //   flutter run   --flavor prod --dart-define-from-file=dart_defines.prod.json
+    //   flutter build apk --flavor dev  --dart-define-from-file=dart_defines.local.json
+    //   flutter build apk --flavor prod --dart-define-from-file=dart_defines.prod.json
+    //   flutter build appbundle --flavor prod --dart-define-from-file=dart_defines.prod.json
     flavorDimensions += "environment"
 
     productFlavors {
@@ -97,6 +102,15 @@ android {
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
+
+    packaging {
+        // Store native .so files uncompressed so the OS can mmap them directly.
+        // Required for 16 KB page-size support (Android 15+, mandatory for
+        // Google Play updates targeting API 36 on 16 KB devices).
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
 }
 
 kotlin {
@@ -112,4 +126,10 @@ flutter {
 dependencies {
     // Core library desugaring runtime — required by flutter_local_notifications.
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+        // Import the BoM for the Firebase platform
+    implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
+
+    // Add the dependency for the Performance Monitoring library
+    // When using the BoM, you don't specify versions in Firebase library dependencies
+    implementation("com.google.firebase:firebase-perf")
 }

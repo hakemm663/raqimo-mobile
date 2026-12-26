@@ -10,6 +10,5 @@ class GetBusinesses implements UseCase<List<BusinessSummary>, NoParams> {
   final BusinessRepository _repository;
 
   @override
-  Future<Either<Failure, List<BusinessSummary>>> call(NoParams params) =>
-      _repository.getBusinesses();
+  Future<Either<Failure, List<BusinessSummary>>> call(NoParams params) => _repository.getBusinesses();
 }

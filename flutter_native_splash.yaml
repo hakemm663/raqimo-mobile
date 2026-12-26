@@ -10,8 +10,8 @@
 #     wide splash art (which would be cropped into a circle and look wrong).
 #   • iOS                   → uses the storyboard on all devices/sizes.
 flutter_native_splash:
-  color: "#050505"          # AppColors.darkBackground — matches the app ground
-  image: assets/brand/raqimo_splash.png
+  color: "#04070C"          # Raqimo space ground — same as the boot intro
+  image: assets/brand/raqimo_splash_android12.png
   # Keep the native status bar visible (fullscreen:true set iOS
   # UIStatusBarHidden, which hid the wifi/battery/clock inside the app). The
   # app draws its own dark ground behind it, so the bar reads fine on splash.
@@ -23,6 +23,7 @@ flutter_native_splash:
 
   # Android 12+ shows the launcher-style centered icon, not the wide art.
   android_12:
-    color: "#050505"
-    image: assets/brand/raqimo_icon.png
-    icon_background_color: "#050505"
+    color: "#04070C"
+    # 1152×1152, logo kept inside the 768 px circle the SplashScreen API masks.
+    image: assets/brand/raqimo_splash_android12.png
+    icon_background_color: "#04070C"

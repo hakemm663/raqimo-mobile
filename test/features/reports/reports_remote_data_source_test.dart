@@ -23,8 +23,7 @@ class _FakeClient extends BackendApiClient {
 
 void main() {
   group('getTopCustomers mapping', () {
-    test('reads the RPC columns `invoiced` and `outstanding` (not `total`)',
-        () async {
+    test('reads the RPC columns `invoiced` and `outstanding` (not `total`)', () async {
       final _FakeClient client = _FakeClient(<String, dynamic>{
         '/reports/top-customers': <dynamic>[
           <String, dynamic>{

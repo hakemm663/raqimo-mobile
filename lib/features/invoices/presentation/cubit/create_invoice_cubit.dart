@@ -20,12 +20,12 @@ class CreateInvoiceCubit extends Cubit<CreateInvoiceState> {
 
   void setCustomer(Customer customer) => emit(state.copyWith(customer: customer));
   void setCurrency(String code) => emit(state.copyWith(currencyCode: code));
-  void addItem(InvoiceLineItem item) =>
-      emit(state.copyWith(items: [...state.items, item]));
+  void addItem(InvoiceLineItem item) => emit(state.copyWith(items: [...state.items, item]));
   void removeItemAt(int index) {
     final next = List<InvoiceLineItem>.from(state.items)..removeAt(index);
     emit(state.copyWith(items: next));
   }
+
   void setDiscount(double discount) => emit(state.copyWith(discount: discount));
   void toggleVat(bool value) => emit(state.copyWith(applyVat: value));
   void setNotes(String? notes) => emit(state.copyWith(notes: notes));

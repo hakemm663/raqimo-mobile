@@ -1,0 +1,14 @@
+# Launcher icons — regenerate with:  dart run flutter_launcher_icons
+# Source is full-bleed (no border, no baked-in rounding): iOS and every
+# Android launcher apply their own mask, so the icon stays crisp everywhere.
+flutter_launcher_icons:
+  image_path: "assets/brand/raqimo_icon.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  min_sdk_android: 21
+  # Android 8+ adaptive icon: the glyph sits inside the 66% safe zone.
+  adaptive_icon_background: "#06215E"
+  adaptive_icon_foreground: "assets/brand/raqimo_icon.png"
+  web:
+    generate: false

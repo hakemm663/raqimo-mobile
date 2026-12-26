@@ -12,7 +12,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardGreeting => 'Good morning 👋';
 
   @override
-  String get netProfit => 'Net Profit';
+  String get cashLeft => 'Cash left';
 
   @override
   String get revenue => 'Revenue';
@@ -63,27 +63,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingGetStarted => 'Get started';
 
   @override
-  String get onboardingSlide1Title => 'Invoice in seconds';
-
-  @override
-  String get onboardingSlide1Body =>
-      'Create professional Egyptian-format invoices and share them by link or WhatsApp.';
-
-  @override
-  String get onboardingSlide2Title => 'Your AI Accountant';
-
-  @override
-  String get onboardingSlide2Body =>
-      'Just say \"create an invoice for...\" — in Arabic or English — and it fills the form.';
-
-  @override
-  String get onboardingSlide3Title => 'Know your numbers';
-
-  @override
-  String get onboardingSlide3Body =>
-      'Live profit, expenses, and collection insights, without spreadsheets.';
-
-  @override
   String get authWelcomeBack => 'Welcome back';
 
   @override
@@ -132,8 +111,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authResetPasswordTitle => 'Reset password';
 
   @override
-  String get authResetPasswordBody =>
-      'Enter your email and we\'ll send you a reset link.';
+  String get authResetPasswordBody => 'Enter your email and we\'ll send you a reset link.';
 
   @override
   String get authSendResetLink => 'Send reset link';
@@ -323,12 +301,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get vatBusinessRateNote =>
-      'Your business rate — change it in Business profile';
+  String get vatBusinessRateNote => 'Your business rate — change it in Business profile';
 
   @override
-  String get noVatNote =>
-      'No VAT is added. To charge VAT, set your rate in Business profile.';
+  String get noVatNote => 'No VAT is added. To charge VAT, set your rate in Business profile.';
 
   @override
   String get applyVat => 'Apply VAT';
@@ -370,8 +346,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createInvoice => 'Create invoice';
 
   @override
-  String get createInvoiceNote =>
-      'Next you can share it by link, WhatsApp or PDF.';
+  String get createInvoiceNote => 'Next you can share it by link, WhatsApp or PDF.';
 
   @override
   String get itemDescription => 'Description';
@@ -410,8 +385,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voidInvoiceTitle => 'Void this invoice?';
 
   @override
-  String get voidInvoiceBody =>
-      'This marks the invoice as void. Any payments remain. This action cannot be undone.';
+  String get voidInvoiceBody => 'This marks the invoice as void. Any payments remain. This action cannot be undone.';
 
   @override
   String get voidAction => 'Void';
@@ -420,8 +394,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get removePaymentTitle => 'Remove this payment?';
 
   @override
-  String get removePaymentBody =>
-      'The invoice will go back to its previous state.';
+  String get removePaymentBody => 'The invoice will go back to its previous state.';
 
   @override
   String get dates => 'Dates';
@@ -456,8 +429,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldNotCreateShareLink => 'Could not create a share link.';
 
   @override
-  String get invoiceSentShareLink =>
-      'Invoice sent — share the link with your customer';
+  String get invoiceSentShareLink => 'Invoice sent — share the link with your customer';
 
   @override
   String get invoiceVoided => 'Invoice voided';
@@ -566,8 +538,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noExpensesYet => 'No expenses yet';
 
   @override
-  String get trackExpensesBody =>
-      'Track your business expenses to see accurate profit & loss.';
+  String get trackExpensesBody => 'Track your business expenses to see accurate profit & loss.';
 
   @override
   String get recordFirstExpense => 'Record first expense';
@@ -609,8 +580,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readingReceipt => 'Reading the receipt…';
 
   @override
-  String get receiptStoredPrivately =>
-      'Stored privately — only your team can see it.';
+  String get receiptStoredPrivately => 'Stored privately — only your team can see it.';
 
   @override
   String get takePhoto => 'Take a photo';
@@ -619,8 +589,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseFromPhotos => 'Choose from photos';
 
   @override
-  String get cameraPermissionError =>
-      'Couldn\'t open the camera or photos. Check Raqimo\'s permission in Settings.';
+  String get cameraPermissionError => 'Couldn\'t open the camera or photos. Check Raqimo\'s permission in Settings.';
 
   @override
   String get receiptTooLarge => 'Receipts must be 8 MB or smaller.';
@@ -728,8 +697,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountAndSecurity => 'Account & security';
 
   @override
-  String get accountAndSecuritySubtitle =>
-      'Owner details, contact & delete account';
+  String get accountAndSecuritySubtitle => 'Owner details, contact & delete account';
 
   @override
   String get sectionAppearance => 'Appearance';
@@ -750,8 +718,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOutTitle => 'Sign out?';
 
   @override
-  String get signOutBody =>
-      'You will need to sign in again to access your account.';
+  String get signOutBody => 'You will need to sign in again to access your account.';
 
   @override
   String get themeLabel => 'Theme';
@@ -781,8 +748,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiConfirmProceed => 'Tap Confirm to proceed.';
 
   @override
-  String get aiMissingDetails =>
-      'Tell Raqimo AI the missing details to fix this.';
+  String get aiMissingDetails => 'Tell Raqimo AI the missing details to fix this.';
 
   @override
   String get aiItem => 'Item';
@@ -812,16 +778,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsEmptyTitle => 'No notifications yet';
 
   @override
-  String get notificationsEmptyBody =>
-      'Share an invoice link and we\'ll tell you here when your customer opens it.';
+  String get notificationsEmptyBody => 'Share an invoice link and we\'ll tell you here when your customer opens it.';
 
   @override
   String get invoiceDraftBannerText =>
       'This is a draft. It isn\'t counted as money owed and has no link until you send it.';
 
   @override
-  String whatsAppInvoiceMessage(
-      String name, String number, String amount, String url) {
+  String whatsAppInvoiceMessage(String name, String number, String amount, String url) {
     return 'Hi $name, here is your invoice $number for $amount:\n$url';
   }
 
@@ -848,7 +812,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSubtitleDefault => 'Here\'s your business summary today';
 
   @override
-  String get homeMoneyKept => 'Money you kept';
+  String get homeMoneyKept => 'Cash left';
 
   @override
   String get homeLossLabel => 'LOSS';
@@ -915,8 +879,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeAiRecordExpensePrompt => 'Record a new expense';
 
   @override
-  String get homeAiCheckupPrompt =>
-      'Give me a quick check-up of my business — what needs my attention right now?';
+  String get homeAiCheckupPrompt => 'Give me a quick check-up of my business — what needs my attention right now?';
 
   @override
   String get homeGetPaidFaster => '💸 Get paid faster';
@@ -971,15 +934,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeBestCustomers => '🏆 Your best customers';
 
   @override
-  String get homeBestCustomersEmpty =>
-      'No customer activity in this period yet.';
+  String get homeBestCustomersEmpty => 'No customer activity in this period yet.';
 
   @override
   String get homeMoneyOnTheWay => '📅 When you\'ll get paid';
 
   @override
-  String get homeMoneyOnTheWayEmpty =>
-      'Nothing outstanding — you\'re all caught up.';
+  String get homeMoneyOnTheWayEmpty => 'Nothing outstanding — you\'re all caught up.';
 
   @override
   String get homeCashForecast => '🚀 Money on its way';
@@ -991,8 +952,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSmartTips => '💡 Smart tips';
 
   @override
-  String get homeSmartTipsEmpty =>
-      'Nothing to flag right now — you\'re on track.';
+  String get homeSmartTipsEmpty => 'Nothing to flag right now — you\'re on track.';
 
   @override
   String get productsTitle => 'Products & Services';
@@ -1066,8 +1026,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteProductTitle => 'Delete this product?';
 
   @override
-  String get deleteProductBody =>
-      'If it\'s been used in invoices it will be archived, not deleted.';
+  String get deleteProductBody => 'If it\'s been used in invoices it will be archived, not deleted.';
 
   @override
   String marginLabel(String pct) {
@@ -1101,8 +1060,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noActiveProducts => 'No products match your search.';
 
   @override
-  String get pdfCouldNotBeCreated =>
-      'The PDF couldn\'t be created. Please try again.';
+  String get pdfCouldNotBeCreated => 'The PDF couldn\'t be created. Please try again.';
 
   @override
   String get reportsInBriefTitle => 'This Period in Brief';
@@ -1132,22 +1090,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifSettingsMasterLabel => 'Push notifications';
 
   @override
-  String get notifSettingsMasterSubtitle =>
-      'Receive notifications on this device';
+  String get notifSettingsMasterSubtitle => 'Receive notifications on this device';
 
   @override
-  String get notifSettingsTypesSectionTitle => 'NOTIFICATION TYPES';
+  String get notifSettingsTypesSectionTitle => 'What you want to hear about';
 
   @override
-  String get notifSettingsPermissionBanner =>
-      'Notifications are blocked. Enable them in your device settings.';
+  String get notifSettingsPermissionBanner => 'Notifications are blocked. Enable them in your device settings.';
 
   @override
   String get notifSettingsOpenSettings => 'Open Settings';
 
   @override
-  String get notifSettingsOsInstructions =>
-      'Go to Settings → Notifications → Raqimo and enable notifications.';
+  String get notifSettingsOsInstructions => 'Go to Settings → Notifications → Raqimo and enable notifications.';
 
   @override
   String get saveChanges => 'Save changes';
@@ -1208,8 +1163,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccountDialogTitle => 'Delete account?';
 
   @override
-  String get deleteAccountDialogBody =>
-      'This is permanent and cannot be undone. Type \"delete\" to confirm.';
+  String get deleteAccountDialogBody => 'This is permanent and cannot be undone. Type \"delete\" to confirm.';
 
   @override
   String get googleLabel => 'Google';
@@ -1274,8 +1228,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bpLogoTitle => 'Business logo';
 
   @override
-  String get bpLogoSubtitle =>
-      'PNG, JPG or WebP · up to 5 MB. Appears on your invoices.';
+  String get bpLogoSubtitle => 'PNG, JPG or WebP · up to 5 MB. Appears on your invoices.';
 
   @override
   String get bpChangeLogo => 'Change logo';
@@ -1307,93 +1260,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subCurrentPlan => 'Current plan';
 
   @override
-  String subEnds(String date) {
-    return 'Ends $date';
-  }
-
-  @override
-  String subRenews(String date) {
-    return 'Renews $date';
-  }
-
-  @override
   String get subPopular => 'Popular';
 
   @override
   String get subFree => 'Free';
 
   @override
-  String get subPerMonth => ' / month';
-
-  @override
-  String get subCurrentPlanButton => 'Current plan';
-
-  @override
-  String subUpgradeTo(String name) {
-    return 'Upgrade to $name';
-  }
-
-  @override
-  String get subCancelSubscription => 'Cancel subscription';
-
-  @override
-  String get subCancelTitle => 'Cancel subscription?';
-
-  @override
-  String get subCancelBody =>
-      'Your plan stays active until the end of the current period, then reverts to Free.';
-
-  @override
   String get subKeepPlan => 'Keep plan';
-
-  @override
-  String get subCancelPlan => 'Cancel plan';
-
-  @override
-  String get subUpgradeDialogTitle => 'Upgrade your plan';
 
   @override
   String get subCheckoutUnavailableBody =>
       'Online checkout is temporarily unavailable.\n\nEmail us at raqimosupport@gmail.com and we\'ll upgrade your account within one business day.';
 
   @override
-  String get subSendEmail => 'Send email';
-
-  @override
   String get subCouldNotOpenPayment => 'Could not open the payment page';
-
-  @override
-  String get subFreeInvoiceLimit => 'Up to 10 invoices / month';
-
-  @override
-  String get subFreeExpenseTracking => 'Expense tracking';
-
-  @override
-  String get subFreeDashboard => 'Basic dashboard';
-
-  @override
-  String get subProUnlimitedInvoices => 'Unlimited invoices';
-
-  @override
-  String get subProAi => 'AI Accountant (full access)';
-
-  @override
-  String get subProReports => 'Advanced reports & analysis';
-
-  @override
-  String get subProPdfSharing => 'PDF & WhatsApp invoice sharing';
-
-  @override
-  String get subBusinessEverything => 'Everything in Pro';
-
-  @override
-  String get subBusinessTeam => 'Team members & roles';
-
-  @override
-  String get subBusinessPriority => 'Priority support';
-
-  @override
-  String get subBusinessMulti => 'Multi-business';
 
   @override
   String get ppSubtitle => 'How Raqimo collects, uses, and protects your data.';
@@ -1465,16 +1345,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ppLastUpdated => 'Last updated: 1 October 2025';
 
   @override
-  String get homeSendReminderPrompt =>
-      'Draft a payment reminder for my most overdue customer and help me send it.';
+  String get homeSendReminderPrompt => 'Draft a payment reminder for my most overdue customer and help me send it.';
 
   @override
-  String get homeShareInvoicePrompt =>
-      'Help me share my latest unpaid invoice with my customer.';
+  String get homeShareInvoicePrompt => 'Help me share my latest unpaid invoice with my customer.';
 
   @override
-  String get homeRecordPaymentPrompt =>
-      'Help me record a payment on my top outstanding invoice.';
+  String get homeRecordPaymentPrompt => 'Help me record a payment on my top outstanding invoice.';
 
   @override
   String get aiChatTitle => 'Raqimo AI';
@@ -1514,12 +1391,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiChatSuggestion2 => 'Which invoices are overdue?';
 
   @override
-  String get aiChatSuggestion3 =>
-      'Draft a WhatsApp reminder for my oldest unpaid invoice';
+  String get aiChatSuggestion3 => 'Draft a WhatsApp reminder for my oldest unpaid invoice';
 
   @override
-  String get aiChatSuggestion4 =>
-      'What should I focus on to improve cash flow?';
+  String get aiChatSuggestion4 => 'What should I focus on to improve cash flow?';
 
   @override
   String get aiActionDone => 'Done — saved to your books.';
@@ -1588,4 +1463,5296 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsThisYear => 'This year';
+
+  @override
+  String get authInvalidEmail => 'Enter a valid email';
+
+  @override
+  String get authHidePassword => 'Hide password';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authMinPassword => 'At least 6 characters';
+
+  @override
+  String get authRememberMe => 'Remember me';
+
+  @override
+  String get authRequired => 'Required';
+
+  @override
+  String get authConfirmPassword => 'Confirm password';
+
+  @override
+  String get authPasswordsMismatch => 'Passwords do not match';
+
+  @override
+  String get authHaveAccount => 'Already have an account?';
+
+  @override
+  String get authSendOtp => 'Send OTP Code';
+
+  @override
+  String get authNewCodeSent => 'A new code is on its way.';
+
+  @override
+  String get authEnterCode => 'Enter the code';
+
+  @override
+  String get authOtpSent => 'OTP code sent successfully.';
+
+  @override
+  String get authContinue => 'Continue';
+
+  @override
+  String get authResendCode => 'Resend code';
+
+  @override
+  String get authSetNewPassword => 'Set a new password';
+
+  @override
+  String get authSetNewPasswordSubtitle => 'Choose a strong password for your account.';
+
+  @override
+  String get authNewPassword => 'New password';
+
+  @override
+  String get authUpdatePassword => 'Update password';
+
+  @override
+  String get authTagline => 'Your Business, Clearly.';
+
+  @override
+  String get authBack => 'Back';
+
+  @override
+  String authCodeSentTo(int length, String email) {
+    return 'We sent a $length-digit code to $email.';
+  }
+
+  @override
+  String get gateLoading => 'Opening your business…';
+
+  @override
+  String get gateErrorTitle => 'We couldn\'t open your business';
+
+  @override
+  String get gateErrorBody => 'Something went wrong on our side. Please try again.';
+
+  @override
+  String get gateOfflineBody => 'You\'re offline. Check your connection and try again.';
+
+  @override
+  String get gateEmptyTitle => 'Set up your business';
+
+  @override
+  String get gateEmptyBody =>
+      'This account has no business yet. If you were invited as an employee, sign out and ask your manager to check your invitation.';
+
+  @override
+  String get gateNameLabel => 'Business name';
+
+  @override
+  String get gateCreate => 'Create business';
+
+  @override
+  String get errorStateTitle => 'Something went wrong';
+
+  @override
+  String get errorStateBody => 'We couldn\'t load your data. Try again.';
+
+  @override
+  String get offlineStateTitle => 'You\'re offline';
+
+  @override
+  String get offlineStateBody => 'Check your connection and try again.';
+
+  @override
+  String get noProductsYetTitle => 'No products yet';
+
+  @override
+  String get addFirstProductAction => 'Add first product';
+
+  @override
+  String get loadExpensesError => 'Couldn\'t load expenses';
+
+  @override
+  String get loadCustomersError => 'Couldn\'t load customers';
+
+  @override
+  String get loadProductsError => 'Couldn\'t load products';
+
+  @override
+  String get ownerTodayCaughtUp => 'You\'re all caught up';
+
+  @override
+  String get ownerTodayCaughtUpMsg => 'Nothing needs your attention right now.';
+
+  @override
+  String get ownerSectionErrorTitle => 'Couldn\'t load this';
+
+  @override
+  String get ownerSectionErrorMsg => 'Something went wrong. Try again.';
+
+  @override
+  String get ownerMoneyTitle => 'Money';
+
+  @override
+  String get ownerStatReceived => 'Received';
+
+  @override
+  String get ownerStatSpent => 'Spent';
+
+  @override
+  String get ownerStatLeft => 'Cash left';
+
+  @override
+  String get ownerStatOwed => 'Owed to you';
+
+  @override
+  String get ownerVsLastMonth => 'vs last month';
+
+  @override
+  String get ownerChartTitle => 'Money in & out';
+
+  @override
+  String get ownerChartIn => 'In';
+
+  @override
+  String get ownerChartOut => 'Out';
+
+  @override
+  String get ownerChartEmpty => 'No movements yet';
+
+  @override
+  String get ownerChartEmptyMsg => 'Your money in and out will show here.';
+
+  @override
+  String get ownerQuickViewTitle => 'Quick view';
+
+  @override
+  String get ownerCardTodaysSales => 'Today\'s sales';
+
+  @override
+  String get ownerCardOpenShift => 'Open shift';
+
+  @override
+  String get ownerCardLowStock => 'Low stock';
+
+  @override
+  String get ownerCardOrdersToPrepare => 'Orders to prepare';
+
+  @override
+  String get ownerCardNewOrders => 'New orders';
+
+  @override
+  String get ownerCardDeliveriesOnRoad => 'On the road';
+
+  @override
+  String get ownerCardOrdersInProgress => 'In progress';
+
+  @override
+  String get ownerCardDepositsDue => 'Deposits due';
+
+  @override
+  String get ownerCardDeliveries => 'Deliveries';
+
+  @override
+  String get ownerCardDealsToFollowUp => 'Follow up deals';
+
+  @override
+  String get ownerCardProjectsAtRisk => 'Projects at risk';
+
+  @override
+  String get ownerCardProposalsWaiting => 'Proposals waiting';
+
+  @override
+  String get ownerCardDeals => 'Deals';
+
+  @override
+  String get ownerCardTasks => 'Tasks';
+
+  @override
+  String get loadInvoicesError => 'Couldn\'t load invoices';
+
+  @override
+  String get sendReminderTitle => 'Send reminder';
+
+  @override
+  String get sendReminderSubtitle => 'Choose how to reach your customer. This will send a real message.';
+
+  @override
+  String get reminderSentSuccess => 'Reminder sent';
+
+  @override
+  String get sendViaWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get sendViaEmail => 'Send by email';
+
+  @override
+  String get sendViaSms => 'Send by SMS';
+
+  @override
+  String get remindCustomer => 'Remind customer';
+
+  @override
+  String invoiceQuotaUsed(int used, int limit) {
+    return '$used of $limit invoices used this month';
+  }
+
+  @override
+  String get invoiceQuotaUnlimited => 'Invoices: unlimited on your plan';
+
+  @override
+  String get empHomeTitle => 'My day';
+
+  @override
+  String empHomeGreeting(String name) {
+    return 'Hi, $name';
+  }
+
+  @override
+  String get empHomeGreetingDefault => 'Your day';
+
+  @override
+  String get empHomeNotClockedIn => 'Not clocked in yet';
+
+  @override
+  String get empHomeOnShift => 'You\'re on shift';
+
+  @override
+  String get empHomeShiftDone => 'Shift done';
+
+  @override
+  String get empHomeClockIn => 'Clock in';
+
+  @override
+  String get empHomeClockOut => 'Clock out';
+
+  @override
+  String get empHomeStartBreak => 'Take a break';
+
+  @override
+  String get empHomeBreakLunch => 'Lunch';
+
+  @override
+  String get empHomeBreakPrayer => 'Prayer';
+
+  @override
+  String get empHomeBreakShort => 'Short';
+
+  @override
+  String get empHomeEndBreak => 'Back to work';
+
+  @override
+  String get empHomeMyTasks => 'My tasks';
+
+  @override
+  String get empHomeMyDeliveries => 'Today\'s stops';
+
+  @override
+  String get empHomeAttendance => 'Attendance';
+
+  @override
+  String get empHomeMyHr => 'My HR';
+
+  @override
+  String get empHomeTeam => 'Team';
+
+  @override
+  String get empHomeProjects => 'Projects';
+
+  @override
+  String get empHomeLoadError => 'Couldn\'t load your day';
+
+  @override
+  String get empHomeLocationExplain =>
+      'Raqimo checks your location when you clock in to confirm you\'re at the workplace.';
+
+  @override
+  String get empHomeLocationGot => 'Location confirmed ✓';
+
+  @override
+  String get empHomeLocationFailed => 'No location — record submitted without it';
+
+  @override
+  String empHomeTasks(int count) {
+    return '$count open tasks';
+  }
+
+  @override
+  String empHomeDeliveries(int count) {
+    return '$count active stops';
+  }
+
+  @override
+  String get attendancePageTitle => 'Attendance & leave';
+
+  @override
+  String get attendanceIn => 'In';
+
+  @override
+  String get attendanceOut => 'Out';
+
+  @override
+  String get attendanceOnSite => 'On site';
+
+  @override
+  String get attendanceOffSite => 'Off site';
+
+  @override
+  String get attendanceLocationNotice =>
+      'Raqimo records your location when you clock in to confirm you\'re in the right place.';
+
+  @override
+  String get attendanceBreaksTitle => 'Breaks';
+
+  @override
+  String get attendanceLeaveTitle => 'Leave';
+
+  @override
+  String get attendanceRequestLeave => 'Request leave';
+
+  @override
+  String get attendanceLeaveSent => 'Request sent to your manager.';
+
+  @override
+  String get attendanceLeaveNone => 'No leave requests.';
+
+  @override
+  String get attendanceApprove => 'Approve';
+
+  @override
+  String get attendanceReject => 'Reject';
+
+  @override
+  String get attendanceCancelRequest => 'Cancel request';
+
+  @override
+  String get attendanceBreakStarted => 'Break started';
+
+  @override
+  String get attendanceBreakEnded => 'Back on shift';
+
+  @override
+  String get deliveriesPageTitle => 'Deliveries';
+
+  @override
+  String get deliveriesMineTitle => 'My deliveries';
+
+  @override
+  String get deliveriesActive => 'Active';
+
+  @override
+  String get deliveriesFinished => 'Finished';
+
+  @override
+  String get deliveriesEmpty => 'No deliveries';
+
+  @override
+  String get deliveriesMineEmpty => 'No deliveries assigned';
+
+  @override
+  String get deliveriesMineEmptyBody => 'You\'ll get a notification when one is assigned.';
+
+  @override
+  String get deliveriesCustomer => 'Customer';
+
+  @override
+  String get deliveriesNoAddress => 'No address';
+
+  @override
+  String get deliveriesCall => 'Call';
+
+  @override
+  String get deliveriesDirections => 'Directions';
+
+  @override
+  String get deliveriesPickedUp => 'Picked up';
+
+  @override
+  String get deliveriesOnTheWay => 'On the way';
+
+  @override
+  String get deliveriesDelivered => 'Delivered';
+
+  @override
+  String get deliveriesCannotDeliver => 'Couldn\'t deliver';
+
+  @override
+  String get deliveriesConfirmDelivery => 'Confirm delivery';
+
+  @override
+  String get deliveriesWhyFailed => 'Why couldn\'t it be delivered?';
+
+  @override
+  String get deliveriesWhoReceived => 'Who received it (optional)';
+
+  @override
+  String get deliveriesFailedHint => 'No answer, wrong address…';
+
+  @override
+  String get deliveriesBack => 'Back';
+
+  @override
+  String get deliveriesReport => 'Report';
+
+  @override
+  String get deliveriesAddReason => 'Add a short reason.';
+
+  @override
+  String get posOpenShift => 'Open Shift';
+
+  @override
+  String get posCloseShift => 'Close Shift';
+
+  @override
+  String get posShiftOpen => 'Shift Open';
+
+  @override
+  String get posShiftClosed => 'No Shift Open';
+
+  @override
+  String get posOpeningCash => 'Opening Cash';
+
+  @override
+  String get posCountedCash => 'Counted Cash';
+
+  @override
+  String get posNotes => 'Notes (optional)';
+
+  @override
+  String get posOpenShiftTitle => 'Open Shift';
+
+  @override
+  String get posCloseShiftTitle => 'Close Shift';
+
+  @override
+  String get posCashier => 'Cashier';
+
+  @override
+  String get posCart => 'Cart';
+
+  @override
+  String get posAddItem => 'Add Item';
+
+  @override
+  String get posSearchProducts => 'Search products…';
+
+  @override
+  String get posScanBarcode => 'Scan Barcode';
+
+  @override
+  String get posEmptyCart => 'Cart is empty';
+
+  @override
+  String get posEmptyCartMessage => 'Tap a product or scan a barcode to add items.';
+
+  @override
+  String get posTotal => 'Total';
+
+  @override
+  String get posCharge => 'Charge';
+
+  @override
+  String get posChargeCash => 'Cash';
+
+  @override
+  String get posCashReceived => 'Cash Received';
+
+  @override
+  String get posChange => 'Change';
+
+  @override
+  String get posConfirmSale => 'Confirm Sale';
+
+  @override
+  String get posPaymentMethod => 'Payment Method';
+
+  @override
+  String get posMethodCash => 'Cash';
+
+  @override
+  String get posMethodCard => 'Card';
+
+  @override
+  String get posMethodInstapay => 'Instapay';
+
+  @override
+  String get posMethodMobileWallet => 'Mobile Wallet';
+
+  @override
+  String get posMethodBankTransfer => 'Bank Transfer';
+
+  @override
+  String get posMethodOther => 'Other';
+
+  @override
+  String get posCheckingPayment => 'Checking payment…';
+
+  @override
+  String get posPaymentUnconfirmed => 'Payment Not Confirmed';
+
+  @override
+  String get posPaymentUnconfirmedMessage => 'The payment may have been recorded. Tap to check before trying again.';
+
+  @override
+  String get posRetryPayment => 'Check Payment';
+
+  @override
+  String get posOrderUnknown => 'Order Status Unknown';
+
+  @override
+  String get posOrderUnknownMessage => 'The order could not be confirmed. Check recent orders before continuing.';
+
+  @override
+  String get posResetBasket => 'Reset Basket';
+
+  @override
+  String get posReceiptTitle => 'Receipt';
+
+  @override
+  String get posInvoiceNumber => 'Invoice';
+
+  @override
+  String get posOrderNumber => 'Order';
+
+  @override
+  String get posPaid => 'Paid';
+
+  @override
+  String get posNewSale => 'New Sale';
+
+  @override
+  String get posReturnExchange => 'Return / Exchange';
+
+  @override
+  String get posLookupReturn => 'Lookup Order';
+
+  @override
+  String get posLookupReturnHint => 'Order or invoice number';
+
+  @override
+  String get posLookupReturnButton => 'Look Up';
+
+  @override
+  String get posReturnTitle => 'Return';
+
+  @override
+  String get posExchangeTitle => 'Exchange';
+
+  @override
+  String get posRefundAmount => 'Refund';
+
+  @override
+  String get posConfirmReturn => 'Confirm Return';
+
+  @override
+  String get posConfirmExchange => 'Confirm Exchange';
+
+  @override
+  String get posShiftLoadError => 'Could not load shift';
+
+  @override
+  String get posNoProductsFound => 'No products found';
+
+  @override
+  String get posQty => 'Qty';
+
+  @override
+  String get posDiscount => 'Discount';
+
+  @override
+  String get posSubtotal => 'Subtotal';
+
+  @override
+  String get posVat => 'VAT';
+
+  @override
+  String posCashierSummary(String amount) {
+    return 'Sales: $amount';
+  }
+
+  @override
+  String posShiftOpenedAt(String time) {
+    return 'Opened $time';
+  }
+
+  @override
+  String get navSales => 'Sales';
+
+  @override
+  String get navWork => 'Work';
+
+  @override
+  String get navCreate => 'Create';
+
+  @override
+  String get navDeliveries => 'Deliveries';
+
+  @override
+  String get navTasks => 'Tasks';
+
+  @override
+  String get navAttendance => 'Attendance';
+
+  @override
+  String get createNewInvoice => 'New invoice';
+
+  @override
+  String get createNewExpense => 'New expense';
+
+  @override
+  String get createNewCustomer => 'New customer';
+
+  @override
+  String get createAskAi => 'Ask Raqimo AI';
+
+  @override
+  String get moreMyFile => 'My file';
+
+  @override
+  String get moreSettings => 'Settings';
+
+  @override
+  String get navReports => 'Reports';
+
+  @override
+  String openInvoiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open',
+      one: '1 open',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String openInvoices(int count) {
+    return '$count open';
+  }
+
+  @override
+  String get cashShort => 'Cash short';
+
+  @override
+  String get deliveriesNavigate => 'Navigate';
+
+  @override
+  String get deliveriesNextStop => 'Next stop';
+
+  @override
+  String get deliveriesStepAssigned => 'Assigned';
+
+  @override
+  String get deliveriesAssignLabel => 'Assign';
+
+  @override
+  String get deliveriesNoCourier => 'No courier';
+
+  @override
+  String get deliveriesLocationNotice => 'Sharing your location while this delivery is on the way.';
+
+  @override
+  String get deliveriesAllDone => 'All done for today';
+
+  @override
+  String get deliveriesProofHint => 'Who received it (optional)';
+
+  @override
+  String hubLowStock(int count) {
+    return '$count low';
+  }
+
+  @override
+  String hubActive(int count) {
+    return '$count active';
+  }
+
+  @override
+  String hubToDecide(int count) {
+    return '$count to decide';
+  }
+
+  @override
+  String hubOpen(int count) {
+    return '$count open';
+  }
+
+  @override
+  String get journeyStepSent => 'Sent';
+
+  @override
+  String get journeyStepOpened => 'Opened';
+
+  @override
+  String get journeyStepPaid => 'Paid';
+
+  @override
+  String get ownerHomeTitle => 'Home';
+
+  @override
+  String get ownerSearchHint => 'Search';
+
+  @override
+  String get ownerDoNextTitle => 'Do next';
+
+  @override
+  String get ownerShowMore => 'Show more';
+
+  @override
+  String get ownerYourMoneyTitle => 'Your money';
+
+  @override
+  String get ownerStatCosts => 'Costs';
+
+  @override
+  String get ownerStatCashLeft => 'Cash left';
+
+  @override
+  String get ownerPeriodMonth => 'This month';
+
+  @override
+  String get ownerPeriod30d => 'Last 30 days';
+
+  @override
+  String get ownerPeriodQuarter => 'This quarter';
+
+  @override
+  String get ownerPeriodYtd => 'This year';
+
+  @override
+  String get ownerOwedTotalLabel => 'Total owed to you';
+
+  @override
+  String get ownerOwedLateLabel => 'Late';
+
+  @override
+  String get ownerOwedEmpty => 'Nothing overdue';
+
+  @override
+  String get ownerOwedEmptyMsg => 'You\'ve collected everything due. Nice.';
+
+  @override
+  String get ownerTileOpenTasks => 'Open tasks';
+
+  @override
+  String get ownerTileOverdueTasks => 'My overdue tasks';
+
+  @override
+  String get ownerTileActiveDeliveries => 'Active deliveries';
+
+  @override
+  String get ownerTileOpenDeals => 'Open deals';
+
+  @override
+  String get ownerTileFollowUps => 'Follow-ups due';
+
+  @override
+  String get ownerTileOrders => 'Orders to fulfil';
+
+  @override
+  String get ownerTilePendingLeave => 'Leave to approve';
+
+  @override
+  String get ownerTileSalesToday => 'Received today';
+
+  @override
+  String get ownerVsLastWeek => 'vs last week';
+
+  @override
+  String daysLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownerOwedTitle => 'Owed to you';
+
+  @override
+  String get ownerTodayTitle => 'Today';
+
+  @override
+  String get ownerReceivedToday => 'Received today';
+
+  @override
+  String get ownerAgingNotDue => 'Not due';
+
+  @override
+  String get ownerAging1_30 => '1–30 days';
+
+  @override
+  String get ownerAging31_60 => '31–60 days';
+
+  @override
+  String get ownerAging61_90 => '61–90 days';
+
+  @override
+  String get ownerAging90Plus => '90+ days';
+
+  @override
+  String get ownerOwedSeeAll => 'See all';
+
+  @override
+  String get deliveriesAssignCourier => 'Assign courier';
+
+  @override
+  String get deliveriesChangeCourier => 'Change courier';
+
+  @override
+  String get deliveriesLaterStops => 'Later stops';
+
+  @override
+  String get ownerChartBalance => 'Running balance';
+
+  @override
+  String get posDescription => 'Description';
+
+  @override
+  String get posUnitPrice => 'Unit Price';
+
+  @override
+  String get posUnitPiece => 'piece';
+
+  @override
+  String get posUnitKg => 'kg';
+
+  @override
+  String get posUnitHour => 'hour';
+
+  @override
+  String get posUnitDay => 'day';
+
+  @override
+  String get posUnitLitre => 'litre';
+
+  @override
+  String get posUnitService => 'service';
+
+  @override
+  String get posUnitUnit => 'unit';
+
+  @override
+  String posStockLeft(int count) {
+    return '$count left';
+  }
+
+  @override
+  String posShiftOpenedAtTime(String time) {
+    return 'Open since $time';
+  }
+
+  @override
+  String get posMoreMenu => 'More';
+
+  @override
+  String get posCloseShiftMenu => 'Close shift';
+
+  @override
+  String get posOutOfStock => 'Out of stock';
+
+  @override
+  String get ownerSegMonth => 'Month';
+
+  @override
+  String get ownerSeg30d => '30 days';
+
+  @override
+  String get ownerSegQuarter => 'Quarter';
+
+  @override
+  String get ownerSegYear => 'Year';
+
+  @override
+  String get ownerChartPeak => 'Peak';
+
+  @override
+  String get navAi => 'AI';
+
+  @override
+  String get ownerActionRemind => 'Remind';
+
+  @override
+  String get ownerActionSee => 'See';
+
+  @override
+  String get ownerActionAssign => 'Assign';
+
+  @override
+  String get ownerActionDecide => 'Decide';
+
+  @override
+  String get navCustomers => 'Customers';
+
+  @override
+  String get navProducts => 'Products';
+
+  @override
+  String get salesNeedsAction => 'Needs action';
+
+  @override
+  String get salesOwedToYou => 'Owed to you';
+
+  @override
+  String get salesLateLabel => 'Late';
+
+  @override
+  String salesDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Due in $count days',
+      one: 'Due in 1 day',
+      zero: 'Due today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get salesPaidOn => 'Paid';
+
+  @override
+  String get salesInvoiceOpened => 'opened';
+
+  @override
+  String get deliveriesAfterThat => 'After that';
+
+  @override
+  String get salesWaitingForPayment => 'Waiting for payment';
+
+  @override
+  String get deliveriesSelectCourier => 'Select courier';
+
+  @override
+  String get deliveriesArrived => 'Arrived';
+
+  @override
+  String get deliveriesRemoveCourier => 'Remove courier';
+
+  @override
+  String deliveriesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deliveries left',
+      one: '1 delivery left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get barLightMode => 'Light mode';
+
+  @override
+  String get barDarkMode => 'Dark mode';
+
+  @override
+  String get barOtherLanguage => 'العربية';
+
+  @override
+  String get deliveriesCourierAssigned => 'Courier assigned';
+
+  @override
+  String get errorTryAgain => 'Something went wrong. Please try again.';
+
+  @override
+  String get errorOffline => 'You\'re offline. Check your connection and try again.';
+
+  @override
+  String get errorRemoteNotAllowed => 'You\'re set to work on site. Ask your manager to allow working off site.';
+
+  @override
+  String get errorLocationRequired =>
+      'This workplace needs your location to clock in. Turn on location for Raqimo and try again.';
+
+  @override
+  String get errorOutsideWorkplace => 'You\'re too far from the workplace to clock in on site.';
+
+  @override
+  String get errorAlreadyClockedIn => 'You\'re already clocked in.';
+
+  @override
+  String get errorNotClockedIn => 'Clock in first.';
+
+  @override
+  String get errorAlreadyOnBreak => 'You\'re already on a break.';
+
+  @override
+  String get errorNotOnBreak => 'You\'re not on a break.';
+
+  @override
+  String get errorAttendanceClosed => 'You already clocked out today.';
+
+  @override
+  String get attendanceOffSiteNotice => 'You\'re clocking in as off site. Your location is not recorded.';
+
+  @override
+  String get navSell => 'Sell';
+
+  @override
+  String get roleOwner => 'Owner';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get roleAccountant => 'Accountant';
+
+  @override
+  String get roleViewer => 'Viewer';
+
+  @override
+  String get roleSales => 'Sales';
+
+  @override
+  String get roleCourier => 'Courier';
+
+  @override
+  String get roleStaff => 'Staff';
+
+  @override
+  String get roleCashier => 'Cashier';
+
+  @override
+  String get accountMyName => 'Your name';
+
+  @override
+  String get accountEmployeeSubtitle => 'Your name, phone and sign-in';
+
+  @override
+  String get appleSignInUnavailable => 'Apple sign-in isn\'t available now. Use your email.';
+
+  @override
+  String get googleSignInUnavailable => 'Google sign-in isn\'t available now. Use your email.';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get customerAddPhone => 'Add phone number';
+
+  @override
+  String get notifYesterday => 'Yesterday';
+
+  @override
+  String get notifEarlier => 'Earlier';
+
+  @override
+  String get notifMarkReadAction => 'Read';
+
+  @override
+  String get notifErrorTitle => 'Couldn\'t load notifications';
+
+  @override
+  String get notifOfflineTitle => 'You\'re offline';
+
+  @override
+  String get pushPermissionTitle => 'Stay in the loop';
+
+  @override
+  String get pushPermissionBody => 'Get an alert the moment a customer pays, an order comes in, or a task needs you.';
+
+  @override
+  String get pushPermissionAllow => 'Turn on alerts';
+
+  @override
+  String get pushPermissionLater => 'Not now';
+
+  @override
+  String deliveriesEtaMinutes(String minutes) {
+    return 'About $minutes min';
+  }
+
+  @override
+  String get productsFilterAll => 'All';
+
+  @override
+  String get productsFilterLowStock => 'Low stock';
+
+  @override
+  String get productsFilterNoCost => 'No cost';
+
+  @override
+  String get productsFilterOutOfStock => 'Out of stock';
+
+  @override
+  String get productsLowStockBadge => 'Low';
+
+  @override
+  String get productsOutOfStockBadge => 'Out';
+
+  @override
+  String productsServiceUnit(String unit) {
+    return '$unit';
+  }
+
+  @override
+  String productsQtyLeft(String qty) {
+    return '$qty left';
+  }
+
+  @override
+  String get productsReceiveStock => 'Receive stock';
+
+  @override
+  String get productsAddToInvoice => 'Add to invoice';
+
+  @override
+  String get productsDetailTitle => 'Product';
+
+  @override
+  String get productsCostLabel => 'Cost';
+
+  @override
+  String get productsRevenueLabel => 'Revenue';
+
+  @override
+  String productsUnitsSoldLabel(String qty) {
+    return '$qty units sold';
+  }
+
+  @override
+  String productsItemsSoldLabel(int count) {
+    return '$count orders';
+  }
+
+  @override
+  String get productsStockMovements => 'Stock movements';
+
+  @override
+  String get productsInactive => 'Inactive';
+
+  @override
+  String get productsMoreSection => 'More details';
+
+  @override
+  String get productsNameAr => 'Name in Arabic';
+
+  @override
+  String get productsUnitLabel => 'Unit';
+
+  @override
+  String get productsVatRate => 'VAT rate (%)';
+
+  @override
+  String get productsLowStockThreshold => 'Low-stock alert level';
+
+  @override
+  String get productsTrackStock => 'Track stock';
+
+  @override
+  String get productsSubtitleV2 => 'What you sell';
+
+  @override
+  String get invoicesSharedHeader => 'Outstanding';
+
+  @override
+  String invoicesOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open invoices',
+      one: '1 open invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsWhoOwesYou => 'Who owes you';
+
+  @override
+  String get reportsBestProducts => 'Best products & services';
+
+  @override
+  String get reportsWhereMoneyGoes => 'Where your money goes';
+
+  @override
+  String get reportsFullReportOnWeb => 'Full report on the web';
+
+  @override
+  String get reportsWhatNeedsDecision => 'What needs a decision';
+
+  @override
+  String reportsDaysLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days late',
+      one: '$days day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsFullyPaid => 'Fully paid';
+
+  @override
+  String get reportsProfit => 'Profit';
+
+  @override
+  String get reportsMargin => 'Margin';
+
+  @override
+  String get reportsSeeAll => 'See all';
+
+  @override
+  String get reportsManageOnWeb => 'Manage on the web';
+
+  @override
+  String get reportsProfitNote => 'Uses today\'s cost — not the same as cash flow';
+
+  @override
+  String get reportsOther => 'Other';
+
+  @override
+  String get reportsNoCostsYet => 'No costs recorded yet';
+
+  @override
+  String get reportsNoDebtors => 'Everyone is up to date';
+
+  @override
+  String get reportsNoProducts => 'No sales in this period yet';
+
+  @override
+  String get reportsReceivedLabel => 'Received';
+
+  @override
+  String get reportsCostsLabel => 'Costs';
+
+  @override
+  String get reportsStillOwed => 'Still owed';
+
+  @override
+  String get reportsMoneyInOut => 'Money in, money out';
+
+  @override
+  String get reportsPartLoadError => 'This part couldn\'t load.';
+
+  @override
+  String get reportsDecisionsEmpty => 'Nothing needs a decision right now.';
+
+  @override
+  String reportsOutstandingSentence(String amount) {
+    return '$amount is still owed to you.';
+  }
+
+  @override
+  String get reportsDecisionTitle => 'Needs a decision';
+
+  @override
+  String get reportsDecisionRetry => 'Retry';
+
+  @override
+  String get attMyDay => 'My attendance today';
+
+  @override
+  String get attWorking => 'Working';
+
+  @override
+  String get attOnBreak => 'On a break';
+
+  @override
+  String attBreakWorked(String kind, String time) {
+    return '$kind · worked $time';
+  }
+
+  @override
+  String get attBreakOther => 'Other';
+
+  @override
+  String get attBreakAway => 'Away';
+
+  @override
+  String get attClockInAgain => 'Clock in again';
+
+  @override
+  String get attWorked => 'Worked';
+
+  @override
+  String get attActive => 'Active in Raqimo';
+
+  @override
+  String get attTasksDone => 'Tasks finished today';
+
+  @override
+  String get attTimeOff => 'Time off work';
+
+  @override
+  String get attNow => 'now';
+
+  @override
+  String get attWorkingDay => 'My working day';
+
+  @override
+  String get attWeek => 'Last 7 days';
+
+  @override
+  String get attMissingOut => 'A day with an amber dot has no clock-out, so its hours are not counted.';
+
+  @override
+  String get attMissingOutToday => 'You didn\'t clock out, so this day has no hours.';
+
+  @override
+  String attDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get attInProgress => 'In progress';
+
+  @override
+  String get attPrivacy => 'Raqimo reads your location only when you clock in at the workplace, never during the day.';
+
+  @override
+  String attHm(int h, int m) {
+    return '${h}h ${m}m';
+  }
+
+  @override
+  String attMin(int m) {
+    return '${m}m';
+  }
+
+  @override
+  String get attLeaveAnnual => 'Annual leave';
+
+  @override
+  String get attLeaveSick => 'Sick leave';
+
+  @override
+  String get attLeaveUnpaid => 'Unpaid leave';
+
+  @override
+  String get attLeaveOther => 'Other leave';
+
+  @override
+  String get attLeavePending => 'Waiting';
+
+  @override
+  String get attLeaveApproved => 'Approved';
+
+  @override
+  String get attLeaveRejected => 'Declined';
+
+  @override
+  String get attLeaveCancelled => 'Cancelled';
+
+  @override
+  String attDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quantityRequired => 'Enter a valid quantity';
+
+  @override
+  String get expiryDate => 'Expiry date';
+
+  @override
+  String get expiryDateRequired => 'Enter an expiry date';
+
+  @override
+  String get unknownError => 'Something went wrong';
+
+  @override
+  String get productsVariantOptions => 'options';
+
+  @override
+  String get aiWorkingLine => 'Working…';
+
+  @override
+  String aiReadLine(num count, Object secs) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'things',
+      one: 'thing',
+    );
+    return 'Read $count $_temp0 in ${secs}s';
+  }
+
+  @override
+  String get aiStepFailed => 'Could not complete this step';
+
+  @override
+  String get aiPlanTitle => 'Plan';
+
+  @override
+  String get aiStopButton => 'Stop';
+
+  @override
+  String get aiStopTooltip => 'Stop generating';
+
+  @override
+  String get aiCopyAnswer => 'Copy';
+
+  @override
+  String get aiShareAnswer => 'Share';
+
+  @override
+  String get aiReadAloud => 'Read aloud';
+
+  @override
+  String get aiRetryAnswer => 'Try again';
+
+  @override
+  String get aiSourcesLabel => 'Sources';
+
+  @override
+  String get aiSuggestionsLabel => 'Suggested questions';
+
+  @override
+  String get aiAnswerAborted => 'Stopped.';
+
+  @override
+  String get aiAnswerError => 'Something went wrong. Try again?';
+
+  @override
+  String aiGreeting(Object name) {
+    return 'Hello, $name!';
+  }
+
+  @override
+  String get aiGreetingGeneric => 'Hello!';
+
+  @override
+  String get aiGreetingBody => 'What can I help you with today?';
+
+  @override
+  String get aiHistoryTitle => 'Chat history';
+
+  @override
+  String get aiHistorySearch => 'Search chats';
+
+  @override
+  String get aiHistoryEmpty => 'No previous chats';
+
+  @override
+  String get aiHistoryDelete => 'Delete';
+
+  @override
+  String get aiHistoryDeleteConfirm => 'Delete this chat?';
+
+  @override
+  String get aiHistoryRename => 'Rename';
+
+  @override
+  String get aiNewChat => 'New chat';
+
+  @override
+  String get aiHintText => 'Ask Raqimo';
+
+  @override
+  String get aiProposalSaved => 'Saved';
+
+  @override
+  String get aiProposalCancelled => 'Cancelled';
+
+  @override
+  String get aiScrollToLatest => 'Go to the end';
+
+  @override
+  String get aiProposalSaving => 'Saving…';
+
+  @override
+  String aiProposalSaveFailed(Object reason) {
+    return 'Could not save: $reason';
+  }
+
+  @override
+  String get aiProposalMaybeSaved => 'Network error — it may have been saved. Check before confirming again.';
+
+  @override
+  String aiProposalCancelFailed(Object reason) {
+    return 'Could not cancel: $reason';
+  }
+
+  @override
+  String get aiAnswerInterrupted => 'Answer was interrupted.';
+
+  @override
+  String get aiStreamTimedOut => 'No response for a while — the connection may have dropped.';
+
+  @override
+  String get aiProposalTask => 'Task';
+
+  @override
+  String get aiProposalCustomer => 'Customer';
+
+  @override
+  String get aiProposalProduct => 'Product';
+
+  @override
+  String get aiProposalOrder => 'Order';
+
+  @override
+  String get aiProposalInvoice => 'Invoice';
+
+  @override
+  String get aiProposalExpense => 'Expense';
+
+  @override
+  String get aiProposalPayment => 'Payment';
+
+  @override
+  String get aiProposalOther => 'Action';
+
+  @override
+  String get aiProposalViewRecord => 'View record';
+
+  @override
+  String get aiStreamErrorAuth => 'You need to sign in again.';
+
+  @override
+  String get aiStreamErrorPayment => 'Subscription required.';
+
+  @override
+  String get aiStreamErrorRate => 'Too many requests — please wait a moment.';
+
+  @override
+  String get aiStreamErrorValidation => 'Invalid request.';
+
+  @override
+  String get aiStreamErrorServer => 'Could not complete the response.';
+
+  @override
+  String get aiRestoreError => 'Could not load this conversation.';
+
+  @override
+  String get reviewTitle => 'Business review';
+
+  @override
+  String reviewKept(int n) {
+    return 'You keep $n of every 100 you receive';
+  }
+
+  @override
+  String get reviewSpentAll => 'You spent more than you received';
+
+  @override
+  String get reviewNoMoney => 'No money received in this period yet';
+
+  @override
+  String reviewKeptPart(int n) {
+    return 'Kept $n%';
+  }
+
+  @override
+  String reviewCostPart(int n) {
+    return 'Costs $n%';
+  }
+
+  @override
+  String reviewReceivedUp(String pct) {
+    return 'You received $pct more than before';
+  }
+
+  @override
+  String reviewReceivedDown(String pct) {
+    return 'You received $pct less than before';
+  }
+
+  @override
+  String get reviewReceivedSame => 'You received about the same as before';
+
+  @override
+  String reviewCostsUp(String pct) {
+    return 'Your costs rose $pct';
+  }
+
+  @override
+  String reviewCostsDown(String pct) {
+    return 'Your costs fell $pct';
+  }
+
+  @override
+  String get reviewCostsSame => 'Your costs are about the same';
+
+  @override
+  String reviewNowBefore(String now, String before) {
+    return '$now now, $before before';
+  }
+
+  @override
+  String reviewBiggestCost(String name) {
+    return '$name is your biggest cost';
+  }
+
+  @override
+  String reviewOfCosts(String pct) {
+    return '$pct of all costs';
+  }
+
+  @override
+  String reviewPaidShare(String pct) {
+    return 'Customers paid $pct of what you billed';
+  }
+
+  @override
+  String get reviewFootnote => 'Compared with the same number of days before.';
+
+  @override
+  String get reportsNotLate => 'Not late yet';
+
+  @override
+  String get aiHistoryDeleteFailed => 'Couldn\'t delete this chat. Try again.';
+
+  @override
+  String get reportsNoCost => 'Add its cost to see the profit';
+
+  @override
+  String get reportsMonthByMonth => 'Month by month';
+
+  @override
+  String reportsBestMonth(String month, String amount) {
+    return '$month was your best month: $amount left.';
+  }
+
+  @override
+  String get reportsLeft => 'Left';
+
+  @override
+  String get attTooFarTitle => 'You\'re too far from the workplace';
+
+  @override
+  String get attTooFarBody => 'You can clock in off site instead. Your location will not be recorded.';
+
+  @override
+  String get attClockInOffSite => 'Clock in off site';
+
+  @override
+  String get tasksTitle => 'Tasks';
+
+  @override
+  String get tasksMine => 'Mine';
+
+  @override
+  String get tasksTeam => 'Team';
+
+  @override
+  String get tasksSearchHint => 'Search tasks';
+
+  @override
+  String get tasksAllProjects => 'All projects';
+
+  @override
+  String get tasksNewTask => 'New task';
+
+  @override
+  String get tasksAddAction => 'Add task';
+
+  @override
+  String get tasksEmptyTitle => 'Nothing waiting here';
+
+  @override
+  String get tasksEmptyMineBody => 'Add a task to plan your day.';
+
+  @override
+  String get tasksEmptyTeamBody => 'No team tasks match this view.';
+
+  @override
+  String get tasksLoadError => 'We couldn\'t load your tasks';
+
+  @override
+  String get tasksGroupLate => 'Late';
+
+  @override
+  String get tasksGroupToday => 'Today';
+
+  @override
+  String get tasksGroupThisWeek => 'This week';
+
+  @override
+  String get tasksGroupLater => 'Later';
+
+  @override
+  String get tasksGroupNoDate => 'No date';
+
+  @override
+  String get tasksGroupDone => 'Done';
+
+  @override
+  String get tasksFinished => 'Task finished';
+
+  @override
+  String get tasksReopened => 'Task reopened';
+
+  @override
+  String get tasksUndo => 'Undo';
+
+  @override
+  String get tasksWorkloadTitle => 'Team load this week';
+
+  @override
+  String tasksWorkloadOpen(int count) {
+    return '$count open';
+  }
+
+  @override
+  String tasksWorkloadLate(int count) {
+    return '$count late';
+  }
+
+  @override
+  String get tasksOnLeave => 'On leave';
+
+  @override
+  String tasksUnassignedCount(int count) {
+    return '$count unassigned';
+  }
+
+  @override
+  String get tasksTitleHint => 'What needs doing?';
+
+  @override
+  String get tasksDetailsLabel => 'Details (optional)';
+
+  @override
+  String get tasksProjectLabel => 'Project';
+
+  @override
+  String get tasksNoProject => 'No project';
+
+  @override
+  String get tasksAssigneeLabel => 'Assignee';
+
+  @override
+  String get tasksAssignMe => 'Me';
+
+  @override
+  String get tasksDueLabel => 'Due date';
+
+  @override
+  String get tasksPriorityLabel => 'Priority';
+
+  @override
+  String get taskPriorityNone => 'None';
+
+  @override
+  String get taskPriorityLow => 'Low';
+
+  @override
+  String get taskPriorityMedium => 'Medium';
+
+  @override
+  String get taskPriorityHigh => 'High';
+
+  @override
+  String get taskPriorityUrgent => 'Urgent';
+
+  @override
+  String get taskStatusBacklog => 'Backlog';
+
+  @override
+  String get taskStatusTodo => 'To do';
+
+  @override
+  String get taskStatusInProgress => 'In progress';
+
+  @override
+  String get taskStatusReview => 'Review';
+
+  @override
+  String get taskStatusBlocked => 'Blocked';
+
+  @override
+  String get taskStatusDone => 'Done';
+
+  @override
+  String get taskStatusCancelled => 'Cancelled';
+
+  @override
+  String get taskTitle => 'Task';
+
+  @override
+  String get taskStatusLabel => 'Status';
+
+  @override
+  String get taskNoDue => 'No due date';
+
+  @override
+  String get taskUnassigned => 'Unassigned';
+
+  @override
+  String get taskDescriptionLabel => 'Description';
+
+  @override
+  String get taskNoDescription => 'No description yet';
+
+  @override
+  String get taskChecklistTitle => 'Checklist';
+
+  @override
+  String taskChecklistProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get taskBlockedBy => 'Blocked by';
+
+  @override
+  String get taskBlocking => 'Blocking';
+
+  @override
+  String get taskRelated => 'Related';
+
+  @override
+  String get taskComments => 'Comments';
+
+  @override
+  String get taskWriteComment => 'Write a comment';
+
+  @override
+  String get taskNoComments => 'No comments yet';
+
+  @override
+  String get taskEdit => 'Edit';
+
+  @override
+  String get taskDelete => 'Delete';
+
+  @override
+  String get taskSave => 'Save';
+
+  @override
+  String get taskEditTitle => 'Edit task';
+
+  @override
+  String get taskDeleteConfirmTitle => 'Delete this task?';
+
+  @override
+  String get taskDeleteConfirmBody => 'This cannot be undone.';
+
+  @override
+  String get taskDeleted => 'Task deleted';
+
+  @override
+  String get taskCommentDeleteConfirm => 'Delete this comment?';
+
+  @override
+  String get taskAttachments => 'Attachments';
+
+  @override
+  String get taskOpenFile => 'Open';
+
+  @override
+  String get taskFileError => 'Could not open the file.';
+
+  @override
+  String get taskLoadError => 'We couldn\'t load this task';
+
+  @override
+  String get empCall => 'Call';
+
+  @override
+  String get empWhatsapp => 'WhatsApp';
+
+  @override
+  String get empEmail => 'Email';
+
+  @override
+  String get empLoadError => 'Couldn\'t load this employee';
+
+  @override
+  String get empUnknown => 'Unknown';
+
+  @override
+  String get empStatusActive => 'Active';
+
+  @override
+  String get empStatusArchived => 'Archived';
+
+  @override
+  String get empArchivedNotice => 'This employee is archived and has no access to this business.';
+
+  @override
+  String get empToday => 'Today';
+
+  @override
+  String get empTimeIn => 'Clocked in';
+
+  @override
+  String get empTodayNotIn => 'Not in';
+
+  @override
+  String get empTodayDone => 'Done for the day';
+
+  @override
+  String get empShift => 'Shift';
+
+  @override
+  String empStarted(String date) {
+    return 'Started $date';
+  }
+
+  @override
+  String get empTabAttendance => 'Attendance';
+
+  @override
+  String get empTabLeave => 'Leave';
+
+  @override
+  String get empTabTasks => 'Tasks';
+
+  @override
+  String get empTabDocuments => 'Documents';
+
+  @override
+  String get empTabGoals => 'Goals';
+
+  @override
+  String get empTabPayslips => 'Payslips';
+
+  @override
+  String get empNoAttendance => 'No attendance records yet';
+
+  @override
+  String get empNoTasks => 'No open tasks';
+
+  @override
+  String get empNoDocuments => 'No documents';
+
+  @override
+  String get empNoGoals => 'No goals yet';
+
+  @override
+  String get empNoPayslips => 'No payslips yet';
+
+  @override
+  String get empLeaveBalance => 'Leave balance';
+
+  @override
+  String get empDocContract => 'Contract';
+
+  @override
+  String get empDocId => 'ID';
+
+  @override
+  String get empDocCertificate => 'Certificate';
+
+  @override
+  String get empDocOther => 'Document';
+
+  @override
+  String get empDocOpenError => 'Couldn\'t open the document';
+
+  @override
+  String get empGoalDone => 'Done';
+
+  @override
+  String get empNet => 'Net';
+
+  @override
+  String get empPayslipUnpaid => 'Not paid';
+
+  @override
+  String get empEditTitle => 'Edit employee';
+
+  @override
+  String get empFieldName => 'Full name';
+
+  @override
+  String get empFieldPhone => 'Phone';
+
+  @override
+  String get empFieldJobTitle => 'Job title';
+
+  @override
+  String get empFieldDepartment => 'Department';
+
+  @override
+  String get empFieldEmploymentType => 'Employment type';
+
+  @override
+  String get empFieldWorkMode => 'Work mode';
+
+  @override
+  String get empFieldStartDate => 'Start date';
+
+  @override
+  String get empFieldAnnualLeave => 'Annual leave days';
+
+  @override
+  String get empFieldSickLeave => 'Sick leave days';
+
+  @override
+  String get empTypeFullTime => 'Full-time';
+
+  @override
+  String get empTypePartTime => 'Part-time';
+
+  @override
+  String get empTypeContract => 'Contract';
+
+  @override
+  String get empTypeIntern => 'Intern';
+
+  @override
+  String get empModeOnsite => 'On-site';
+
+  @override
+  String get empModeRemote => 'Remote';
+
+  @override
+  String get empModeHybrid => 'Hybrid';
+
+  @override
+  String get empSaved => 'Changes saved';
+
+  @override
+  String get empArchive => 'Archive';
+
+  @override
+  String get empArchiveConfirm => 'Archive this employee? They will lose access to this business.';
+
+  @override
+  String get empArchiveDone => 'Employee archived';
+
+  @override
+  String get empRestore => 'Restore';
+
+  @override
+  String get empRestoreDone => 'Employee restored';
+
+  @override
+  String get empNoClockOut => 'No clock-out';
+
+  @override
+  String get empCannotOpen => 'No app on this phone can open this.';
+
+  @override
+  String get teamTitle => 'Team';
+
+  @override
+  String get teamNowAll => 'All';
+
+  @override
+  String get teamNowWorking => 'Working';
+
+  @override
+  String get teamNowLate => 'Late';
+
+  @override
+  String get teamNowCheckedOut => 'Checked out';
+
+  @override
+  String get teamNowOnLeave => 'On leave';
+
+  @override
+  String get teamNowNotIn => 'Not in';
+
+  @override
+  String get teamPeopleTitle => 'People';
+
+  @override
+  String get teamSearchHint => 'Search by name';
+
+  @override
+  String get teamNoPeople => 'No employees yet';
+
+  @override
+  String get teamNoPeopleBody => 'Add your first employee to start tracking attendance and leave.';
+
+  @override
+  String get teamNoMatches => 'No one matches your search';
+
+  @override
+  String get teamMapTitle => 'Where the team is';
+
+  @override
+  String get teamMapInside => 'In the work area';
+
+  @override
+  String get teamMapOutside => 'Outside the work area';
+
+  @override
+  String get teamMapLeft => 'Left for the day';
+
+  @override
+  String get teamMapError => 'Couldn\'t load the map';
+
+  @override
+  String get teamMapEmpty => 'No one has clocked in with a location today';
+
+  @override
+  String get teamMapOpen => 'Open full map';
+
+  @override
+  String get teamMemberFallback => 'Team member';
+
+  @override
+  String teamSinceTime(String time) {
+    return 'Since $time';
+  }
+
+  @override
+  String teamLeftTime(String time) {
+    return 'Left $time';
+  }
+
+  @override
+  String get teamSetWorkplaceTitle => 'Set your workplace';
+
+  @override
+  String get teamSetWorkplaceBody => 'Mark where the team clocks in. We read your location only when you tap below.';
+
+  @override
+  String get teamUseMyLocation => 'Use my current location';
+
+  @override
+  String get teamRadius => 'Allowed radius';
+
+  @override
+  String teamRadiusMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String teamSetWorkplaceConfirm(int meters) {
+    return 'Set this spot as the workplace, with anyone within $meters m counted as on site?';
+  }
+
+  @override
+  String get teamWorkplaceSaved => 'Workplace saved';
+
+  @override
+  String get teamLocationUnavailable => 'Couldn\'t get your location';
+
+  @override
+  String get teamLeaveTitle => 'Leave requests';
+
+  @override
+  String get teamLeaveNone => 'No requests waiting';
+
+  @override
+  String get teamAddEmployee => 'Add employee';
+
+  @override
+  String get teamAddJobTitle => 'Job title (optional)';
+
+  @override
+  String get teamAddRole => 'Role';
+
+  @override
+  String get teamAddSubmit => 'Add to team';
+
+  @override
+  String get teamAddSuccess => 'Employee added';
+
+  @override
+  String get teamInviteNote => 'They get an email to set a password and sign in.';
+
+  @override
+  String get teamAddName => 'Full name';
+
+  @override
+  String get teamAddEmail => 'Email';
+
+  @override
+  String get teamWorkplaceMapTitle => 'Company location & live team map';
+
+  @override
+  String get teamWorkplaceLabel => 'Workplace';
+
+  @override
+  String get teamWorkplaceLegend => 'Green in the area · amber outside · grey left for the day';
+
+  @override
+  String get teamWorkplaceOffline => 'Couldn\'t load the workplace map';
+
+  @override
+  String get teamSetTheWorkplace => 'Set the workplace';
+
+  @override
+  String get teamWhereAmI => 'Where am I?';
+
+  @override
+  String teamYouAreFrom(String distance, String allowed) {
+    return 'You are $distance from the workplace, allowed $allowed';
+  }
+
+  @override
+  String teamDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get teamWorkplaceMoveHint => 'Tap the map to move the workplace';
+
+  @override
+  String get teamAddressSearch => 'Search an address';
+
+  @override
+  String get teamAddressNoResults => 'No places found';
+
+  @override
+  String get teamWorkplaceSaveConfirm => 'Change the workplace? This changes who can clock in on site.';
+
+  @override
+  String get teamWorkplaceSearchNone => 'No address found. Try other words, or tap the map.';
+
+  @override
+  String get teamWorkplaceSaveFailed => 'The workplace was not saved. Please try again.';
+
+  @override
+  String get teamWorkplacePickFirst => 'Search, use your location or tap the map to place the pin.';
+
+  @override
+  String get teamChangeWorkplace => 'Change workplace';
+
+  @override
+  String get teamOneWorking => 'Working';
+
+  @override
+  String get teamOneLate => 'Late';
+
+  @override
+  String get teamOneNotIn => 'Not in';
+
+  @override
+  String get teamOneLeft => 'Checked out';
+
+  @override
+  String get homeNeedsYou => 'Needs you today';
+
+  @override
+  String get homeAllClear => 'Nothing is waiting for you right now.';
+
+  @override
+  String get homeOverdueTasks => 'Overdue tasks';
+
+  @override
+  String get homeActiveDeliveries => 'Active deliveries';
+
+  @override
+  String get homeFollowUps => 'Follow-ups due';
+
+  @override
+  String get homeOpenDeals => 'Open deals';
+
+  @override
+  String get homeOrdersToPrepare => 'Orders to prepare';
+
+  @override
+  String get homeLowStock => 'Running low';
+
+  @override
+  String get homeLeaveToApprove => 'Leave to approve';
+
+  @override
+  String get homeNextTasks => 'Your next tasks';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get deliveriesNew => 'New delivery';
+
+  @override
+  String get deliveriesTrackingLink => 'Share tracking link';
+
+  @override
+  String get deliveriesOrder => 'Order';
+
+  @override
+  String get deliveriesNoOrder => 'No order';
+
+  @override
+  String get deliveriesOrderHint => 'With an order, empty details are filled in from its customer.';
+
+  @override
+  String get deliveriesCourier => 'Courier';
+
+  @override
+  String get deliveriesAssignLater => 'Assign later';
+
+  @override
+  String get deliveriesRecipient => 'Recipient';
+
+  @override
+  String get deliveriesPhone => 'Phone';
+
+  @override
+  String get deliveriesAddress => 'Address';
+
+  @override
+  String get deliveriesCity => 'City';
+
+  @override
+  String get deliveriesPin => 'Customer\'s location (optional)';
+
+  @override
+  String get deliveriesPinHint => 'Tap the map where the customer is. They can also share it from the tracking link.';
+
+  @override
+  String get deliveriesPinned => 'Location set. Tap again to move it.';
+
+  @override
+  String get deliveriesCreate => 'Create delivery';
+
+  @override
+  String get deliveriesCreated => 'Delivery created';
+
+  @override
+  String deliveriesLastSeen(String time) {
+    return 'Seen $time';
+  }
+
+  @override
+  String get deliveriesCustomerPinned => 'The customer shared their location';
+
+  @override
+  String get taskCommentYou => 'You';
+
+  @override
+  String get taskCommentTeammate => 'Teammate';
+
+  @override
+  String get ordersTitle => 'Orders';
+
+  @override
+  String get ordersNew => 'New order';
+
+  @override
+  String get ordersViewPrepare => 'To prepare';
+
+  @override
+  String get ordersViewWay => 'On the way';
+
+  @override
+  String get ordersViewDrafts => 'Drafts';
+
+  @override
+  String get ordersViewDelivered => 'Delivered';
+
+  @override
+  String get ordersViewCancelled => 'Cancelled';
+
+  @override
+  String get ordersViewAll => 'All';
+
+  @override
+  String get ordersSearch => 'Order number…';
+
+  @override
+  String get ordersStatusDraft => 'Draft';
+
+  @override
+  String get ordersStatusConfirmed => 'Confirmed';
+
+  @override
+  String get ordersStatusPreparing => 'Preparing';
+
+  @override
+  String get ordersStatusReady => 'Ready';
+
+  @override
+  String get ordersStatusWay => 'On the way';
+
+  @override
+  String get ordersStatusDelivered => 'Delivered';
+
+  @override
+  String get ordersStatusCancelled => 'Cancelled';
+
+  @override
+  String get ordersDoConfirm => 'Confirm';
+
+  @override
+  String get ordersDoPrepare => 'Start preparing';
+
+  @override
+  String get ordersDoReady => 'Mark ready';
+
+  @override
+  String get ordersDoDelivered => 'Mark delivered';
+
+  @override
+  String get ordersDoWay => 'Out for delivery';
+
+  @override
+  String get ordersDeliveredAsk => 'Mark this order as delivered?';
+
+  @override
+  String get ordersDeliveredNote => 'A delivered order is closed and can\'t be changed.';
+
+  @override
+  String get ordersCancel => 'Cancel order';
+
+  @override
+  String get ordersCancelAsk => 'Cancel this order?';
+
+  @override
+  String get ordersCancelNote => 'Its products go back into stock. This can\'t be undone.';
+
+  @override
+  String get ordersCancelDraftNote => 'This can\'t be undone.';
+
+  @override
+  String get ordersCancelInvoiceNote =>
+      'Its products go back into stock. The invoice stays open, so cancel it from Invoices too.';
+
+  @override
+  String get ordersKeep => 'Keep it';
+
+  @override
+  String get ordersEmptyPrepare => 'Nothing to prepare';
+
+  @override
+  String get ordersEmpty => 'No orders here';
+
+  @override
+  String get ordersEmptyBody => 'Sales from the counter, WhatsApp and social media show up here.';
+
+  @override
+  String get ordersOlder => 'Show older orders';
+
+  @override
+  String get ordersLoadError => 'Couldn\'t load the orders';
+
+  @override
+  String get ordersChannelManual => 'Added by hand';
+
+  @override
+  String get ordersChannelPos => 'Cashier';
+
+  @override
+  String get ordersChannelOnline => 'Website';
+
+  @override
+  String get ordersChannelSocial => 'Social media';
+
+  @override
+  String get ordersChannelWhatsapp => 'WhatsApp';
+
+  @override
+  String get ordersNoCustomer => 'No customer';
+
+  @override
+  String get ordersItems => 'Items';
+
+  @override
+  String get ordersNote => 'Note';
+
+  @override
+  String get ordersTotal => 'Total';
+
+  @override
+  String get ordersInvoice => 'Invoice';
+
+  @override
+  String get ordersInvoiced => 'Invoice created';
+
+  @override
+  String get ordersInvoiceOpen => 'Tap to open it';
+
+  @override
+  String get ordersHowPaid => 'How did the customer pay?';
+
+  @override
+  String get ordersPaidNow => 'Paid now';
+
+  @override
+  String get ordersPayLater => 'Pay later';
+
+  @override
+  String get ordersInvoiceHint =>
+      '“Pay later” creates an unpaid invoice due in 7 days. Tax is added if your business charges it.';
+
+  @override
+  String get ordersPaidDone => 'Payment recorded';
+
+  @override
+  String get ordersCourier => 'Send with a courier';
+
+  @override
+  String get ordersCourierHint => 'Create a delivery for this order';
+
+  @override
+  String get ordersCall => 'Call the customer';
+
+  @override
+  String get ordersCallFailed => 'This phone can\'t make the call';
+
+  @override
+  String get ordersCustomer => 'Customer';
+
+  @override
+  String get ordersFrom => 'Where did it come from?';
+
+  @override
+  String get ordersAddProduct => 'Add a product';
+
+  @override
+  String get ordersConfirmNow => 'Confirm now';
+
+  @override
+  String get ordersConfirmNowHint => 'Takes the products out of stock. Turn off to save a draft.';
+
+  @override
+  String get ordersCreate => 'Create order';
+
+  @override
+  String get ordersCreated => 'Order created';
+
+  @override
+  String get ordersRemoveLine => 'Remove';
+
+  @override
+  String get ordersOutOfStock => 'Out of stock';
+
+  @override
+  String ordersLeft(String count) {
+    return '$count in stock';
+  }
+
+  @override
+  String ordersStep(String step, String name) {
+    return 'Step $step of 4: $name';
+  }
+
+  @override
+  String get scanTitle => 'Scan barcode';
+
+  @override
+  String get scanHint => 'Point the camera at a barcode';
+
+  @override
+  String get scanLight => 'Light';
+
+  @override
+  String get scanDone => 'Done';
+
+  @override
+  String get scanNoAccess => 'Raqimo can\'t use the camera';
+
+  @override
+  String get scanNoAccessBody => 'Allow the camera in Settings to scan barcodes.';
+
+  @override
+  String get scanOpenSettings => 'Open Settings';
+
+  @override
+  String get scanNoCamera => 'The camera isn\'t available';
+
+  @override
+  String get scanNoCameraBody => 'Type the code in the search field instead.';
+
+  @override
+  String get posChooseVariant => 'Choose a size or colour';
+
+  @override
+  String get posSearchOrScan => 'Search, or type a code';
+
+  @override
+  String get productsBarcode => 'Barcode or code';
+
+  @override
+  String scanUnknown(String code) {
+    return 'No product has the code $code';
+  }
+
+  @override
+  String scanAdded(String name, String count) {
+    return '$name · $count in the cart';
+  }
+
+  @override
+  String scanNoMore(String name) {
+    return '$name: no more in stock';
+  }
+
+  @override
+  String posVariantCount(String count) {
+    return '$count options';
+  }
+
+  @override
+  String ordersMoreItems(String count) {
+    return '+$count more';
+  }
+
+  @override
+  String get tillOpenTitle => 'Open your shift';
+
+  @override
+  String get tillOpenBody => 'Count the cash in the drawer before the first sale.';
+
+  @override
+  String get tillCashNow => 'Cash in the drawer now';
+
+  @override
+  String get tillOpenAction => 'Open shift and start selling';
+
+  @override
+  String get tillOpenedAt => 'Opened';
+
+  @override
+  String get tillSalesCount => 'Sales';
+
+  @override
+  String get tillCashSales => 'Cash sales';
+
+  @override
+  String get tillCashRefunds => 'Cash refunds';
+
+  @override
+  String get tillOtherRefunds => 'Card and wallet refunds';
+
+  @override
+  String get tillExpected => 'Expected cash in the drawer';
+
+  @override
+  String get tillCounted => 'Cash you counted';
+
+  @override
+  String get tillMatches => 'The drawer matches.';
+
+  @override
+  String tillShort(String amount) {
+    return 'Short by $amount';
+  }
+
+  @override
+  String tillOver(String amount) {
+    return 'Over by $amount';
+  }
+
+  @override
+  String get tillNotesHint => 'e.g. cash handed to the manager';
+
+  @override
+  String get tillClosedTitle => 'Shift closed';
+
+  @override
+  String get tillManagerTold => 'Your manager has been told about the difference.';
+
+  @override
+  String get tillNewShift => 'Open a new shift';
+
+  @override
+  String get tillShiftDrawer => 'Shift & drawer';
+
+  @override
+  String get tillReturns => 'Returns';
+
+  @override
+  String get tillCurrentSale => 'Current sale';
+
+  @override
+  String get tillAddDiscount => 'Add a discount';
+
+  @override
+  String tillVatRate(String rate) {
+    return 'VAT $rate%';
+  }
+
+  @override
+  String get tillWalkIn => 'Walk-in customer';
+
+  @override
+  String get tillWalkInHint => 'Tap to choose or add a customer';
+
+  @override
+  String get tillNoCustomer => 'Remove customer';
+
+  @override
+  String get tillExchangeCredit => 'Exchange credit';
+
+  @override
+  String get tillGiveBack => 'Give back';
+
+  @override
+  String get tillToPay => 'To pay';
+
+  @override
+  String get tillNotEnough => 'Not enough cash';
+
+  @override
+  String get tillRxChecked => 'Prescription checked';
+
+  @override
+  String tillCharge(String amount) {
+    return 'Charge & finish · $amount';
+  }
+
+  @override
+  String tillExchangeBack(String amount) {
+    return 'Exchange & give back $amount';
+  }
+
+  @override
+  String get tillHold => 'Hold';
+
+  @override
+  String get tillPayLater => 'Pay later';
+
+  @override
+  String tillExchangeFor(String number) {
+    return 'Exchange for $number';
+  }
+
+  @override
+  String get tillCancelExchange => 'Cancel the exchange';
+
+  @override
+  String get tillHeldTitle => 'Held sales';
+
+  @override
+  String get tillHeldEmpty => 'No held sales';
+
+  @override
+  String tillHeldCount(String count) {
+    return 'Held · $count';
+  }
+
+  @override
+  String get tillDiscard => 'Discard';
+
+  @override
+  String get tillOneLess => 'One less';
+
+  @override
+  String get tillOneMore => 'One more';
+
+  @override
+  String get tillAllProducts => 'All';
+
+  @override
+  String get tillAddByHand => 'Sell something not in the list';
+
+  @override
+  String tillInStock(String count) {
+    return '$count in stock';
+  }
+
+  @override
+  String get tillExpired => 'Has expired stock';
+
+  @override
+  String get tillNotPaidYet => 'Not paid yet';
+
+  @override
+  String get tillStockUpdated => 'Stock updated';
+
+  @override
+  String get tillChangeToGive => 'Change to give';
+
+  @override
+  String tillTaxNumber(String number) {
+    return 'Tax no. $number';
+  }
+
+  @override
+  String get tillThanks => 'Thank you for your visit';
+
+  @override
+  String get tillKeepReceipt => 'Keep this with your invoice';
+
+  @override
+  String get tillShareReceipt => 'Share or print receipt';
+
+  @override
+  String get tillShareFailed => 'The receipt could not be shared.';
+
+  @override
+  String tillBackOnShelf(String number) {
+    return '$number · back in stock';
+  }
+
+  @override
+  String get tillReturnedTotal => 'Total returned';
+
+  @override
+  String get tillReturnCode => 'Invoice or order number on the receipt';
+
+  @override
+  String get tillFind => 'Find the sale';
+
+  @override
+  String get tillReturnMissing => 'No sale has this number. Check the receipt.';
+
+  @override
+  String get tillRefundUnknown =>
+      'The connection dropped. The refund may be recorded already: find the sale again before giving money back.';
+
+  @override
+  String tillAlreadyReturned(String amount) {
+    return 'Already returned $amount';
+  }
+
+  @override
+  String get tillReturnUnpaid => 'This sale is not fully paid. Record its payment before taking a return.';
+
+  @override
+  String get tillReturnNothing => 'Everything on this sale has already been returned.';
+
+  @override
+  String tillSold(String count) {
+    return 'sold $count';
+  }
+
+  @override
+  String get tillReturned => 'Returned';
+
+  @override
+  String get tillReturnValue => 'Value with VAT';
+
+  @override
+  String get tillReason => 'Reason (optional)';
+
+  @override
+  String get tillReasonHint => 'e.g. wrong size';
+
+  @override
+  String get tillRefundBy => 'Give the money back by';
+
+  @override
+  String tillRefund(String amount) {
+    return 'Refund $amount';
+  }
+
+  @override
+  String get tillExchangeAction => 'Exchange for other items';
+
+  @override
+  String get counterTitle => 'Cashiers';
+
+  @override
+  String get counterToday => 'Today';
+
+  @override
+  String get counterWeek => '7 days';
+
+  @override
+  String get counterMonth => '30 days';
+
+  @override
+  String get counterTaken => 'Received at the counter';
+
+  @override
+  String counterSales(String count) {
+    return 'Sales: $count';
+  }
+
+  @override
+  String counterUnpaid(String count) {
+    return 'not paid yet: $count';
+  }
+
+  @override
+  String get counterByCashier => 'By cashier';
+
+  @override
+  String counterCash(String amount) {
+    return '$amount in cash';
+  }
+
+  @override
+  String get counterUnknown => 'Former team member';
+
+  @override
+  String get counterAlerts => 'Worth checking';
+
+  @override
+  String get counterLatest => 'Sales';
+
+  @override
+  String get counterEmpty => 'No counter sales in this period';
+
+  @override
+  String get counterEmptyBody => 'Sales your cashiers make show here as they happen.';
+
+  @override
+  String get counterLoadError => 'Could not load the cashier sales';
+
+  @override
+  String get counterOpenTill => 'Open the cashier screen';
+
+  @override
+  String get stockTitle => 'Stock';
+
+  @override
+  String get stockTracked => 'Tracked';
+
+  @override
+  String get stockLow => 'Running low';
+
+  @override
+  String get stockOut => 'Out of stock';
+
+  @override
+  String get stockReorder => 'Reorder soon';
+
+  @override
+  String stockReorderAt(String left, String at) {
+    return '$left left · reorder at $at';
+  }
+
+  @override
+  String get stockMoves => 'What moved';
+
+  @override
+  String get stockEmpty => 'No stock movements yet';
+
+  @override
+  String get stockEmptyBody => 'Record what you receive. Every sale then takes it out by itself.';
+
+  @override
+  String get stockLoadError => 'Could not load the stock';
+
+  @override
+  String get stockRecord => 'Record stock';
+
+  @override
+  String get stockReceive => 'Receive';
+
+  @override
+  String get stockReasonPurchase => 'Received';
+
+  @override
+  String get stockReasonSale => 'Sale';
+
+  @override
+  String get stockReasonCancelled => 'Order cancelled';
+
+  @override
+  String get stockReasonReturn => 'Return';
+
+  @override
+  String get stockReasonAdjust => 'Count correction';
+
+  @override
+  String get stockChooseProduct => 'Choose a product';
+
+  @override
+  String stockNow(String count) {
+    return 'In stock now: $count';
+  }
+
+  @override
+  String get stockNotTracked => 'This product\'s stock is not counted. Turn on \"Track stock\" in the product first.';
+
+  @override
+  String get stockQtyIn => 'How many came in';
+
+  @override
+  String get stockQtyCounted => 'How many you counted';
+
+  @override
+  String stockWillBe(String count) {
+    return 'Stock will be $count';
+  }
+
+  @override
+  String get stockSaved => 'Stock updated';
+
+  @override
+  String get stockExpiryTitle => 'Expiry dates';
+
+  @override
+  String get stockExpired => 'Expired';
+
+  @override
+  String stockDaysLeft(String count) {
+    return '$count days';
+  }
+
+  @override
+  String stockBatch(String number, String left) {
+    return 'Batch $number · $left left';
+  }
+
+  @override
+  String get stockWriteOff => 'Write off';
+
+  @override
+  String stockWriteOffAsk(String name) {
+    return 'Write off $name?';
+  }
+
+  @override
+  String stockWriteOffBody(String count) {
+    return 'Leaves the stock: $count. This cannot be undone.';
+  }
+
+  @override
+  String stockBy(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String get receiptHeroTitle => 'Photograph the receipt';
+
+  @override
+  String get receiptHeroBody => 'Raqimo reads the amount, the date and the category. You check them.';
+
+  @override
+  String get receiptAdd => 'Add a receipt';
+
+  @override
+  String get receiptAdded => 'Receipt saved';
+
+  @override
+  String get receiptTitle => 'Receipt';
+
+  @override
+  String get receiptRetake => 'Take another';
+
+  @override
+  String get stockOlder => 'Older movements';
+
+  @override
+  String get stockEnough => 'Enough';
+
+  @override
+  String get stockBatchNumber => 'Batch number (optional)';
+
+  @override
+  String get stockSameCount => 'The count matches. Nothing to change.';
+
+  @override
+  String get receiptRead => 'We read the receipt. Check the details, then save.';
+
+  @override
+  String get receiptNotReceipt => 'This does not look like a receipt. It is still attached.';
+
+  @override
+  String get receiptUnreadable => 'The receipt could not be read. Fill in the details yourself.';
+
+  @override
+  String get receiptNotUploaded =>
+      'The expense is saved, but the receipt did not upload. Open the expense to add it again.';
+
+  @override
+  String get receiptOpenBrowser => 'Open in the browser';
+
+  @override
+  String get receiptLoadError => 'The receipt cannot be shown here';
+
+  @override
+  String get receiptView => 'View the receipt';
+
+  @override
+  String expenseMonthTotal(String month) {
+    return 'Spent in $month';
+  }
+
+  @override
+  String get costsTitle => 'Regular costs';
+
+  @override
+  String costsAbout(String amount) {
+    return 'About $amount a month';
+  }
+
+  @override
+  String get costsHint => 'Rent, electricity, subscriptions';
+
+  @override
+  String costsNext(String date) {
+    return 'next $date';
+  }
+
+  @override
+  String get costsWeekly => 'Every week';
+
+  @override
+  String get costsMonthly => 'Every month';
+
+  @override
+  String get costsQuarterly => 'Every 3 months';
+
+  @override
+  String get costsYearly => 'Every year';
+
+  @override
+  String get costsPaused => 'Paused';
+
+  @override
+  String get costsEnded => 'Ended';
+
+  @override
+  String get costsEmpty => 'Set your rent once';
+
+  @override
+  String get costsEmptyBody => 'Raqimo adds it to your expenses on its day and reminds you before.';
+
+  @override
+  String get costsAdd => 'Add a regular cost';
+
+  @override
+  String get costsEdit => 'Edit regular cost';
+
+  @override
+  String get costsName => 'What is it?';
+
+  @override
+  String get costsRemind => 'Remind me';
+
+  @override
+  String get costsRemindNone => 'No reminder';
+
+  @override
+  String get costsRemind1 => '1 day before';
+
+  @override
+  String get costsRemind3 => '3 days before';
+
+  @override
+  String get costsRemind7 => '7 days before';
+
+  @override
+  String get costsHow => 'How often';
+
+  @override
+  String get costsFirst => 'First payment';
+
+  @override
+  String get costsFirstHint => 'Pick a past date and the payments since then are added too.';
+
+  @override
+  String get costsAmountHint => 'A new amount applies from the next payment.';
+
+  @override
+  String get costsPause => 'Pause';
+
+  @override
+  String get costsResume => 'Resume';
+
+  @override
+  String costsDeleteAsk(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get costsDeleteBody => 'It stops from now on. What was already recorded stays in your expenses.';
+
+  @override
+  String get costsLoadError => 'Could not load the regular costs';
+
+  @override
+  String get salTitle => 'Salaries';
+
+  @override
+  String get salPrivate => 'Only owners and managers see this';
+
+  @override
+  String get salPaid => 'Paid';
+
+  @override
+  String get salDue => 'Still to pay';
+
+  @override
+  String salPeople(String count) {
+    return 'People: $count';
+  }
+
+  @override
+  String get salRecord => 'Record salaries as paid';
+
+  @override
+  String get salAllPaid => 'Everyone is paid';
+
+  @override
+  String get salUndo => 'Undo this month';
+
+  @override
+  String salUndoAsk(String month) {
+    return 'Undo the salaries of $month?';
+  }
+
+  @override
+  String salUndoBody(String amount) {
+    return '$amount leaves your expenses, and the month shows as unpaid again.';
+  }
+
+  @override
+  String salNoSalary(String count) {
+    return 'No salary on file: $count. Type it when you record the month.';
+  }
+
+  @override
+  String get salEmpty => 'No employees yet';
+
+  @override
+  String get salEmptyBody => 'Add your team with their salaries, then record each month here.';
+
+  @override
+  String get salNoMove =>
+      'Raqimo does not move money. Pay your team as usual, then record it here. Your expenses show one total, not each person\'s salary.';
+
+  @override
+  String get salPaidOn => 'Paid on';
+
+  @override
+  String get salSalary => 'Salary';
+
+  @override
+  String get salDeductions => 'Deductions';
+
+  @override
+  String get salTooMuch => 'Deductions cannot be more than the salary.';
+
+  @override
+  String get salTotal => 'Total';
+
+  @override
+  String get salSaved => 'Salaries recorded';
+
+  @override
+  String get salPrevious => 'Previous month';
+
+  @override
+  String get salNextMonth => 'Next month';
+
+  @override
+  String get salLoadError => 'Could not load the salaries';
+
+  @override
+  String get expenseSearch => 'Search expenses';
+
+  @override
+  String get expenseShown => 'Total shown';
+
+  @override
+  String get expenseEdit => 'Edit expense';
+
+  @override
+  String get expenseExport => 'Export as a table (CSV)';
+
+  @override
+  String get expensePayroll => 'This is the month\'s salaries. Change it from Salaries.';
+
+  @override
+  String get expenseNone => 'No expense matches';
+
+  @override
+  String get expenseCatUtilities => 'Utilities';
+
+  @override
+  String get expenseCatSupplies => 'Supplies';
+
+  @override
+  String get expenseCatSoftware => 'Software';
+
+  @override
+  String get expenseCatMarketing => 'Marketing';
+
+  @override
+  String get expenseCatTransport => 'Transport';
+
+  @override
+  String get expenseCatMaintenance => 'Maintenance';
+
+  @override
+  String get expenseCatSalaries => 'Salaries';
+
+  @override
+  String get crmDeals => 'Deals';
+
+  @override
+  String get crmLeads => 'Leads';
+
+  @override
+  String get crmFollowUps => 'Follow-ups';
+
+  @override
+  String get crmExpected => 'Expected from open deals';
+
+  @override
+  String get crmOpenValue => 'Open deals';
+
+  @override
+  String get crmWonMonth => 'Won this month';
+
+  @override
+  String crmOtherCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deals in other currencies are not added up here',
+      one: '1 deal in another currency is not added up here',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crmLateDeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deals are past their closing date',
+      one: '1 deal is past its closing date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crmEveryone => 'Everyone';
+
+  @override
+  String get crmMine => 'Mine';
+
+  @override
+  String get crmOpenAll => 'Open';
+
+  @override
+  String get crmStageNew => 'New';
+
+  @override
+  String get crmStageQualified => 'Qualified';
+
+  @override
+  String get crmStageProposal => 'Proposal sent';
+
+  @override
+  String get crmStageNegotiation => 'Negotiation';
+
+  @override
+  String get crmStageWon => 'Won';
+
+  @override
+  String get crmStageLost => 'Lost';
+
+  @override
+  String crmMoveTo(Object stage) {
+    return 'Move to $stage';
+  }
+
+  @override
+  String get crmMarkWon => 'Mark as won';
+
+  @override
+  String get crmStageTitle => 'Where it stands';
+
+  @override
+  String get crmDealNew => 'New deal';
+
+  @override
+  String get crmDealEdit => 'Edit deal';
+
+  @override
+  String get crmDealName => 'Deal name';
+
+  @override
+  String get crmDealNameHint => 'Website for Nile Foods';
+
+  @override
+  String get crmDealValue => 'Value';
+
+  @override
+  String get crmDealChance => 'Chance to win (%)';
+
+  @override
+  String get crmDealChanceHint => 'Set by the stage';
+
+  @override
+  String get crmExpectedClose => 'Expected to close';
+
+  @override
+  String get crmChooseContact => 'Who are you selling to?';
+
+  @override
+  String get crmSearchContacts => 'Search name, phone or company';
+
+  @override
+  String get crmNoContacts => 'Nobody found';
+
+  @override
+  String get crmSearchDeals => 'Search deal or customer';
+
+  @override
+  String get crmDealsEmpty => 'No deals yet';
+
+  @override
+  String get crmDealsEmptyBody => 'Add a sale you are working on, to know what money is coming.';
+
+  @override
+  String get crmNothingHere => 'Nothing here';
+
+  @override
+  String get crmDealsError => 'Deals did not load';
+
+  @override
+  String get crmLeadsError => 'Leads did not load';
+
+  @override
+  String get crmFollowUpsError => 'Follow-ups did not load';
+
+  @override
+  String get crmOpenError => 'This did not open';
+
+  @override
+  String get crmNotInvoiced => 'Not invoiced yet';
+
+  @override
+  String crmChanceLabel(Object percent) {
+    return '$percent% chance';
+  }
+
+  @override
+  String get crmWonBill => 'Won. Bill it so the money comes in.';
+
+  @override
+  String get crmWonBilled => 'Won and invoiced';
+
+  @override
+  String get crmWonAsk => 'Won. Ask the owner or accountant to invoice it.';
+
+  @override
+  String get crmCreateInvoice => 'Create invoice';
+
+  @override
+  String get crmOpenInvoice => 'Open invoice';
+
+  @override
+  String get crmInvoiceDraft => 'Invoice saved as a draft. Check it, then send it.';
+
+  @override
+  String get crmLostWhy => 'Why was it lost?';
+
+  @override
+  String get crmLostBody => 'The reason shows in your sales insights, so you can fix it.';
+
+  @override
+  String get crmLostReason => 'Reason';
+
+  @override
+  String get crmMarkLost => 'Mark as lost';
+
+  @override
+  String get crmLostPrice => 'Price too high';
+
+  @override
+  String get crmLostCompetitor => 'Chose a competitor';
+
+  @override
+  String get crmLostBudget => 'No budget now';
+
+  @override
+  String get crmLostSilent => 'No response';
+
+  @override
+  String get crmLostFit => 'Not a fit';
+
+  @override
+  String get crmWonToast => 'Won! Create the invoice to get paid.';
+
+  @override
+  String crmWonProject(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Won! The project started with $count tasks.',
+      one: 'Won! The project started with 1 task.',
+      zero: 'Won! The project started.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crmDealDelete => 'Delete deal';
+
+  @override
+  String get crmDealDeleteBody =>
+      'If the sale did not happen, mark it as lost instead. That keeps your win rate honest.';
+
+  @override
+  String get crmNextStep => 'Next step';
+
+  @override
+  String get crmNoNextStep => 'No next step. Deals without a follow-up usually stall.';
+
+  @override
+  String get crmNoNextStepLead => 'Nothing planned with this person yet.';
+
+  @override
+  String get crmHistory => 'History';
+
+  @override
+  String get crmHistoryEmpty => 'Nothing written down yet';
+
+  @override
+  String get crmLog => 'Log contact';
+
+  @override
+  String get crmSchedule => 'Schedule follow-up';
+
+  @override
+  String get crmFollowUp => 'Follow-up';
+
+  @override
+  String get crmReschedule => 'Change the time';
+
+  @override
+  String get crmKindCall => 'Call';
+
+  @override
+  String get crmKindMeeting => 'Meeting';
+
+  @override
+  String get crmKindEmail => 'Email';
+
+  @override
+  String get crmKindNote => 'Note';
+
+  @override
+  String get crmKindWhatsapp => 'WhatsApp';
+
+  @override
+  String get crmWhatHappened => 'What happened? (optional)';
+
+  @override
+  String get crmWhatToDo => 'What to do (optional)';
+
+  @override
+  String get crmPlanNext => 'Plan the next follow-up';
+
+  @override
+  String get crmWhen => 'When';
+
+  @override
+  String get crmIn3Days => 'In 3 days';
+
+  @override
+  String get crmNextWeek => 'In a week';
+
+  @override
+  String get crmTomorrow => 'Tomorrow';
+
+  @override
+  String get crmYesterday => 'Yesterday';
+
+  @override
+  String get crmDay => 'Day';
+
+  @override
+  String get crmHour => 'Time';
+
+  @override
+  String crmInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count days',
+      one: 'in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crmDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crmLogged => 'Written down';
+
+  @override
+  String get crmScheduled => 'Follow-up planned';
+
+  @override
+  String get crmDoneToast => 'Done';
+
+  @override
+  String get crmMarkDone => 'Mark as done';
+
+  @override
+  String get crmPast => 'Choose a time that is still to come.';
+
+  @override
+  String get crmOverdue => 'Overdue';
+
+  @override
+  String get crmUpcoming => 'Coming up';
+
+  @override
+  String get crmNoDate => 'No date';
+
+  @override
+  String get crmFollowUpsEmpty => 'Nobody to follow up';
+
+  @override
+  String get crmFollowUpsEmptyBody => 'Plan your next calls so no lead goes cold.';
+
+  @override
+  String get crmTodayProgress => 'Your calls for today';
+
+  @override
+  String crmLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count left',
+      one: '1 left',
+      zero: 'All done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crmLeadNew => 'New lead';
+
+  @override
+  String get crmLeadEdit => 'Edit lead';
+
+  @override
+  String get crmLeadName => 'Full name';
+
+  @override
+  String get crmLeadPhone => 'Phone or WhatsApp';
+
+  @override
+  String get crmLeadEmail => 'Email';
+
+  @override
+  String get crmLeadCompany => 'Company (optional)';
+
+  @override
+  String get crmLeadValue => 'What they may spend';
+
+  @override
+  String get crmLeadSource => 'Where did they come from?';
+
+  @override
+  String get crmLeadNotesHint => 'What do they need? Budget? Timing?';
+
+  @override
+  String get crmLeadReach => 'Add a phone or an email, so you can reach them.';
+
+  @override
+  String get crmLeadsEmpty => 'No leads yet';
+
+  @override
+  String get crmLeadsEmptyBody => 'Add people who message, call or visit you.';
+
+  @override
+  String crmLeadsCold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new leads have waited more than 2 days. Reach them today.',
+      one: '1 new lead has waited more than 2 days. Reach them today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crmLeadActive => 'Active';
+
+  @override
+  String get crmLeadContacted => 'Contacted';
+
+  @override
+  String get crmLeadQualified => 'Qualified';
+
+  @override
+  String get crmLeadStatusNew => 'New';
+
+  @override
+  String get crmLeadUnqualified => 'Not a fit';
+
+  @override
+  String get crmNeverContacted => 'Never contacted';
+
+  @override
+  String crmLastContact(Object when) {
+    return 'Last contact: $when';
+  }
+
+  @override
+  String get crmQualify => 'Qualify';
+
+  @override
+  String get crmQualifyBody => 'They are interested and could buy. They move to prospects, and a deal tracks the sale.';
+
+  @override
+  String get crmOpenDeal => 'Open a deal';
+
+  @override
+  String get crmQualified => 'Qualified';
+
+  @override
+  String get crmQualifiedDeal => 'Qualified. The deal is open.';
+
+  @override
+  String get crmNotFit => 'Not a fit';
+
+  @override
+  String get crmBackActive => 'Make active again';
+
+  @override
+  String get crmLifeProspect => 'Prospect';
+
+  @override
+  String get crmLifeInactive => 'Inactive';
+
+  @override
+  String get crmLifeLead => 'Lead';
+
+  @override
+  String get crmMoneyRow => 'Invoices and balance';
+
+  @override
+  String get crmSource => 'Source';
+
+  @override
+  String get crmOwner => 'Responsible';
+
+  @override
+  String get crmWeighted => 'Value by chance';
+
+  @override
+  String get crmSrcWebsite => 'Website';
+
+  @override
+  String get crmSrcReferral => 'Referral';
+
+  @override
+  String get crmSrcWalkIn => 'Walk-in';
+
+  @override
+  String get crmSrcPhone => 'Phone call';
+
+  @override
+  String get crmSrcEvent => 'Event';
+
+  @override
+  String get crmSrcOther => 'Other';
+
+  @override
+  String get crmSrcTiktok => 'TikTok';
+
+  @override
+  String get crmCantCall => 'Your phone could not open this';
+
+  @override
+  String get chatTitle => 'Messages';
+
+  @override
+  String get chatError => 'Couldn\'t load your messages';
+
+  @override
+  String get chatOneError => 'Couldn\'t open this chat';
+
+  @override
+  String get chatOpen => 'Open';
+
+  @override
+  String get chatWaiting => 'Waiting';
+
+  @override
+  String get chatUnread => 'Unread';
+
+  @override
+  String get chatMine => 'Mine';
+
+  @override
+  String get chatUnassigned => 'No one\'s';
+
+  @override
+  String get chatDone => 'Done';
+
+  @override
+  String get chatSearch => 'Search by name or number';
+
+  @override
+  String get chatNoChannels => 'No channel connected yet';
+
+  @override
+  String get chatNoChannelsBody =>
+      'Connect WhatsApp, Messenger or Instagram on the Raqimo website. Your customers\' messages then arrive here.';
+
+  @override
+  String get chatEmpty => 'No chats here';
+
+  @override
+  String get chatEmptyBody => 'When a customer writes to you, the chat appears here.';
+
+  @override
+  String chatWaitingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count customers are waiting for a reply',
+      one: '1 customer is waiting for a reply',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatLongest(String time) {
+    return 'The longest: $time';
+  }
+
+  @override
+  String chatWaits(String time) {
+    return 'Waiting $time';
+  }
+
+  @override
+  String chatMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String chatHours(int n) {
+    return '$n h';
+  }
+
+  @override
+  String chatDays(int n) {
+    return '$n d';
+  }
+
+  @override
+  String get chatNeedsPerson => 'Needs a person';
+
+  @override
+  String get chatTemplateOnly => 'Template only';
+
+  @override
+  String chatUnreadCount(int n) {
+    return '$n unread';
+  }
+
+  @override
+  String get chatUnknown => 'Unknown customer';
+
+  @override
+  String chatBroken(String name) {
+    return '$name has a connection problem. Fix it on the Raqimo website.';
+  }
+
+  @override
+  String get chatHint => 'Write a message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatAdd => 'Add to the message';
+
+  @override
+  String get chatPhoto => 'Photo';
+
+  @override
+  String get chatPhotoSend => 'Send this photo?';
+
+  @override
+  String get chatCaption => 'Caption (optional)';
+
+  @override
+  String get chatPhotoTooLarge => 'This photo is over 8 MB. Choose a smaller one.';
+
+  @override
+  String get chatSaved => 'Saved replies';
+
+  @override
+  String get chatSavedEmpty => 'No saved replies yet. Add them on the Raqimo website.';
+
+  @override
+  String get chatSuggest => 'Suggest a reply with AI';
+
+  @override
+  String get chatSuggestHandoff => 'The AI thinks a person should answer this one';
+
+  @override
+  String get chatSuggestion => 'AI suggestion, not sent';
+
+  @override
+  String get chatSuggestionEditing => 'Editing the AI suggestion';
+
+  @override
+  String get chatDiscard => 'Discard';
+
+  @override
+  String get chatTemplate => 'Send a template';
+
+  @override
+  String get chatTemplatesEmpty => 'No approved templates yet. Create them in WhatsApp Manager.';
+
+  @override
+  String chatBlank(String n) {
+    return 'Text $n';
+  }
+
+  @override
+  String get chatRuleTemplate =>
+      'More than 24 hours since the customer wrote. WhatsApp allows only an approved template now.';
+
+  @override
+  String chatRulePerson(String time) {
+    return 'More than 24 hours since the customer wrote. You can still reply yourself until $time.';
+  }
+
+  @override
+  String get chatRuleClosed => 'You can reply again when the customer writes to you.';
+
+  @override
+  String chatWindowEnds(String time) {
+    return 'You can reply until $time';
+  }
+
+  @override
+  String get chatFailed => 'Not sent';
+
+  @override
+  String get chatTryAgain => 'Try again';
+
+  @override
+  String get chatMaybeSent => 'The connection dropped. Check the chat before you send it again.';
+
+  @override
+  String get chatStateSending => 'Sending';
+
+  @override
+  String get chatStateSent => 'Sent';
+
+  @override
+  String get chatStateDelivered => 'Delivered';
+
+  @override
+  String get chatStateRead => 'Read';
+
+  @override
+  String get chatByAi => 'AI';
+
+  @override
+  String get chatKindVideo => 'Video';
+
+  @override
+  String get chatKindAudio => 'Voice message';
+
+  @override
+  String get chatKindFile => 'File';
+
+  @override
+  String get chatKindLocation => 'Location';
+
+  @override
+  String get chatKindSticker => 'Sticker';
+
+  @override
+  String get chatKindOther => 'This message can\'t be shown here';
+
+  @override
+  String get chatOptions => 'Chat options';
+
+  @override
+  String get chatMessageOptions => 'Message';
+
+  @override
+  String get chatCopy => 'Copy';
+
+  @override
+  String get chatHide => 'Remove from Raqimo';
+
+  @override
+  String get chatHideTitle => 'Remove this message from Raqimo?';
+
+  @override
+  String get chatHideBody => 'It stays on the customer\'s phone.';
+
+  @override
+  String get chatMarkDone => 'Mark as done';
+
+  @override
+  String get chatReopen => 'Open again';
+
+  @override
+  String get chatMarkedDone => 'Chat marked as done';
+
+  @override
+  String get chatAiReplies => 'AI replies in this chat';
+
+  @override
+  String get chatAiPaused => 'Paused: only your team answers';
+
+  @override
+  String get chatAssignee => 'Who answers';
+
+  @override
+  String get chatNobody => 'No one yet';
+
+  @override
+  String get chatCustomer => 'Open the customer';
+
+  @override
+  String get chatAskChoose => 'Choose who answers';
+
+  @override
+  String get chatNoText => 'No messages in this chat yet';
+
+  @override
+  String get chatAll => 'All apps';
+
+  @override
+  String get chatCall => 'Call';
+
+  @override
+  String get chatSeen => 'Seen';
+
+  @override
+  String get chatSuggestionOld => 'An older AI suggestion, not sent';
+
+  @override
+  String chatHeader(String name, String app) {
+    return '$name, $app. Open chat options';
+  }
+
+  @override
+  String get aiAsk => 'Ask about your money, customers or team';
+
+  @override
+  String get aiAskNext => 'Type the next question, it will wait';
+
+  @override
+  String get aiTools => 'Mode and quick prompts';
+
+  @override
+  String get aiMode => 'Mode';
+
+  @override
+  String get aiModeAct => 'Act';
+
+  @override
+  String get aiModeActHint => 'Can prepare invoices and expenses. You confirm.';
+
+  @override
+  String get aiModeAsk => 'Ask';
+
+  @override
+  String get aiModeAskHint => 'Answers only. Never prepares a change.';
+
+  @override
+  String get aiAskOnly => 'Ask only';
+
+  @override
+  String get aiQuickPrompts => 'Quick prompts';
+
+  @override
+  String get aiQuickInvoice => 'Prepare an invoice for';
+
+  @override
+  String get aiQuickExpense => 'Record an expense of';
+
+  @override
+  String get aiQuickAttention => 'What needs my attention today?';
+
+  @override
+  String aiModel(String name) {
+    return 'Model: $name';
+  }
+
+  @override
+  String get aiModelAuto => 'Auto';
+
+  @override
+  String get aiModelAutoHint => 'Best available right now';
+
+  @override
+  String get aiModelProHint => 'Deeper answers';
+
+  @override
+  String get aiModelFastHint => 'Quickest replies';
+
+  @override
+  String get aiEffort => 'Thinking';
+
+  @override
+  String get aiEffortLow => 'Low';
+
+  @override
+  String get aiEffortMedium => 'Medium';
+
+  @override
+  String get aiEffortHigh => 'High';
+
+  @override
+  String get aiStopReading => 'Stop reading';
+
+  @override
+  String aiWaitingQuestion(String text) {
+    return 'Waiting: $text';
+  }
+
+  @override
+  String get aiChatOptions => 'Chat options';
+
+  @override
+  String get aiHistoryError => 'Couldn\'t load your chats';
+
+  @override
+  String get aiHistoryNoMatch => 'No chat with this name';
+
+  @override
+  String get aiHistory7 => 'Previous 7 days';
+
+  @override
+  String get aiHistory30 => 'Previous 30 days';
+
+  @override
+  String get aiHistoryOlder => 'Older';
+
+  @override
+  String get chatFormerMember => 'Not in the team now';
+
+  @override
+  String get propTitle => 'Proposals';
+
+  @override
+  String get propNew => 'New proposal';
+
+  @override
+  String get propEdit => 'Edit proposal';
+
+  @override
+  String get propLoadError => 'Proposals did not load';
+
+  @override
+  String get propOpenError => 'This proposal did not open';
+
+  @override
+  String get propEmpty => 'No proposals yet';
+
+  @override
+  String get propEmptyBody =>
+      'Send a client a priced proposal. When they accept, it becomes an invoice with the same lines.';
+
+  @override
+  String get propWaiting => 'Waiting for an answer';
+
+  @override
+  String propCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count proposals',
+      one: '1 proposal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get propToInvoice => 'Accepted, not invoiced';
+
+  @override
+  String get propSearch => 'Search by title, number or client';
+
+  @override
+  String get propAll => 'All';
+
+  @override
+  String get propDraft => 'Draft';
+
+  @override
+  String get propSent => 'Sent';
+
+  @override
+  String get propAccepted => 'Accepted';
+
+  @override
+  String get propRejected => 'Declined';
+
+  @override
+  String get propExpired => 'Expired';
+
+  @override
+  String get propConverted => 'Invoiced';
+
+  @override
+  String get propNoClient => 'No client yet';
+
+  @override
+  String propEnds(String day) {
+    return 'Ends $day';
+  }
+
+  @override
+  String propEnded(String day) {
+    return 'Ended $day';
+  }
+
+  @override
+  String get propSend => 'Send';
+
+  @override
+  String get propSendWhatsapp => 'Send on WhatsApp';
+
+  @override
+  String get propShare => 'Share';
+
+  @override
+  String get propMarkSent => 'Mark as sent';
+
+  @override
+  String get propDidSend => 'Did you send it?';
+
+  @override
+  String get propDidSendBody => 'Raqimo then marks it as sent and waits for the client’s answer.';
+
+  @override
+  String get propNotYet => 'Not yet';
+
+  @override
+  String get propMarkedSent => 'Marked as sent';
+
+  @override
+  String get propClientAccepted => 'Client accepted';
+
+  @override
+  String get propClientDeclined => 'Declined';
+
+  @override
+  String get propMarkedAccepted => 'Accepted. Well done!';
+
+  @override
+  String get propMarkedDeclined => 'Marked as declined';
+
+  @override
+  String get propCreateInvoice => 'Create invoice';
+
+  @override
+  String get propOpenInvoice => 'Open the invoice';
+
+  @override
+  String get propInvoiced => 'Invoice created with the same lines';
+
+  @override
+  String get propAskInvoice => 'Accepted. The owner or accountant can now turn it into an invoice.';
+
+  @override
+  String get propDelete => 'Delete proposal';
+
+  @override
+  String get propDeleteAsk => 'Delete this proposal?';
+
+  @override
+  String propDeleteBody(String number) {
+    return '$number will be removed. This can’t be undone.';
+  }
+
+  @override
+  String get propName => 'Title';
+
+  @override
+  String get propNameHint => 'Website redesign';
+
+  @override
+  String get propWork => 'What you will deliver';
+
+  @override
+  String get propFromCatalog => 'From your products';
+
+  @override
+  String get propOwnLine => 'Write a line';
+
+  @override
+  String get propLine => 'Line';
+
+  @override
+  String get propLineWhat => 'Description';
+
+  @override
+  String get propLineQty => 'Quantity';
+
+  @override
+  String get propLinePrice => 'Price for one';
+
+  @override
+  String get propLineRemove => 'Remove line';
+
+  @override
+  String get propDiscount => 'Discount';
+
+  @override
+  String get propDiscountBig => 'The discount is more than the total';
+
+  @override
+  String get propValidUntil => 'Valid until';
+
+  @override
+  String get propNotes => 'Notes for the client';
+
+  @override
+  String get propSubtotal => 'Subtotal';
+
+  @override
+  String get propTotal => 'Total before VAT';
+
+  @override
+  String get propVatHint => 'VAT is added on the invoice.';
+
+  @override
+  String get propSave => 'Save draft';
+
+  @override
+  String get propSaveEdit => 'Save changes';
+
+  @override
+  String get propSaved => 'Draft saved';
+
+  @override
+  String get propDates => 'Dates';
+
+  @override
+  String get propCreated => 'Created';
+
+  @override
+  String get propSentOn => 'Sent';
+
+  @override
+  String get propAnswered => 'Client answered';
+
+  @override
+  String get propForDeal => 'Make a proposal';
+
+  @override
+  String get repCharts => 'Report charts';
+
+  @override
+  String get repNotes => 'Notes & actions';
+
+  @override
+  String get repYourMoney => 'Your money';
+
+  @override
+  String repMoreThanBefore(String pct) {
+    return '$pct more than before';
+  }
+
+  @override
+  String repLessThanBefore(String pct) {
+    return '$pct less than before';
+  }
+
+  @override
+  String get repSameAsBefore => 'Same as before';
+
+  @override
+  String get repLeftSoFar => 'Cash left so far';
+
+  @override
+  String get repReceivedSoFar => 'Received so far';
+
+  @override
+  String get repCostsSoFar => 'Costs so far';
+
+  @override
+  String get repNoMoney => 'No money moved in this period';
+
+  @override
+  String get repPipeline => 'Pipeline by stage';
+
+  @override
+  String get repOpenPipeline => 'Open pipeline';
+
+  @override
+  String get repNoDeals => 'No deals yet';
+
+  @override
+  String repDeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deals',
+      one: '1 deal',
+      zero: 'No deals',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repClosing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deals are',
+      one: '1 deal is',
+    );
+    return '$_temp0 expected to close by month end';
+  }
+
+  @override
+  String get repBuyers => 'Where your buyers come from';
+
+  @override
+  String get repPeople => 'People';
+
+  @override
+  String get repNoSources => 'Add a source to each lead to see which channel brings buyers';
+
+  @override
+  String get repWonFrom => 'Won from these';
+
+  @override
+  String get repAllTime => 'Today’s picture, not only this period';
+
+  @override
+  String get repQuick => 'Quick actions';
+
+  @override
+  String get repAskAi => 'Ask Raqimo AI';
+
+  @override
+  String get subYourPlan => 'Your plan';
+
+  @override
+  String get subTrialName => 'Free trial';
+
+  @override
+  String get subEndedName => 'Plan ended';
+
+  @override
+  String subTrialLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+      zero: 'Ends today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subActive => 'Active';
+
+  @override
+  String get subNothingToRenew => 'Nothing to renew';
+
+  @override
+  String subRenewsOn(String date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String subEndsOn(String date) {
+    return 'Ends $date, will not renew';
+  }
+
+  @override
+  String get subEndedBody => 'Your data is safe. The free limits apply until you choose a plan.';
+
+  @override
+  String subCard(String last4) {
+    return 'Card ending $last4';
+  }
+
+  @override
+  String get subUsage => 'Usage and limits';
+
+  @override
+  String get subUseInvoices => 'Invoices this month';
+
+  @override
+  String get subUseTeam => 'Team logins';
+
+  @override
+  String get subUseAi => 'AI questions today';
+
+  @override
+  String get subUseMessages => 'WhatsApp messages this month';
+
+  @override
+  String subUsedOf(String used, String limit) {
+    return '$used of $limit';
+  }
+
+  @override
+  String subUnlimited(String used) {
+    return '$used · no limit';
+  }
+
+  @override
+  String subResets(String date) {
+    return 'Starts again $date';
+  }
+
+  @override
+  String get subLimitReached => 'Limit reached';
+
+  @override
+  String get subChange => 'See all plans';
+
+  @override
+  String subChoose(String name) {
+    return 'Choose $name';
+  }
+
+  @override
+  String get subPriceMonth => 'a month';
+
+  @override
+  String get subReview => 'Review and pay';
+
+  @override
+  String get subReviewBody =>
+      'For this business, on web and mobile. It renews every month and you can stop it any time. The plan starts when Paymob confirms the payment.';
+
+  @override
+  String subPay(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String get subWaiting => 'Waiting for the payment';
+
+  @override
+  String get subWaitingBody => 'Finish the payment in the browser, then come back here.';
+
+  @override
+  String get subCheckAgain => 'Check again';
+
+  @override
+  String get subPaid => 'Payment confirmed. Your plan is active.';
+
+  @override
+  String get subPayFailed => 'The payment did not go through. You were not moved to the new plan.';
+
+  @override
+  String get subNotHere => 'Plans cannot be bought in this version of the app.';
+
+  @override
+  String get subStopTitle => 'Stop the renewal?';
+
+  @override
+  String get subStopBody => 'You keep the plan until the period you paid for ends.';
+
+  @override
+  String get subStop => 'Stop renewal';
+
+  @override
+  String get subStopped => 'The plan will not renew';
+
+  @override
+  String get subLoadError => 'Your plan did not load';
+
+  @override
+  String get subMonthly => 'Every month';
+
+  @override
+  String get subPaidWith => 'Paid with';
+
+  @override
+  String get introWelcome => 'WELCOME TO';
+
+  @override
+  String get introName => 'RAQIMO';
+
+  @override
+  String get introSkip => 'Tap to skip';
+
+  @override
+  String get introStep1 => 'Setting up your workspace';
+
+  @override
+  String get introStep2 => 'Syncing invoices and customers';
+
+  @override
+  String get introStep3 => 'Waking Raqimo AI';
+
+  @override
+  String get onboardingSlide1Title => 'All your chats in one inbox';
+
+  @override
+  String get onboardingSlide1Body =>
+      'Connect your WhatsApp, Instagram and Facebook Page once, through Meta. Raqimo brings every message to one place, so nobody waits for an answer.';
+
+  @override
+  String get onboardingSlide2Title => 'From first hello to paid';
+
+  @override
+  String get onboardingSlide2Body =>
+      'A chat becomes a customer. Follow the lead, the deal, the proposal and the invoice, and always know who to call next.';
+
+  @override
+  String get onboardingSlide3Title => 'An AI agent that knows your business';
+
+  @override
+  String get onboardingSlide3Body =>
+      'Ask in your own words. Raqimo AI reads your real numbers, prepares the invoice or the reply, and waits for your yes.';
+
+  @override
+  String get onboardingStageLead => 'Lead';
+
+  @override
+  String get onboardingStageDeal => 'Deal';
+
+  @override
+  String get onboardingStageProposal => 'Proposal';
+
+  @override
+  String get onboardingStagePaid => 'Paid';
+
+  @override
+  String get onboardingAskInvoice => 'Create an invoice';
+
+  @override
+  String get onboardingAskOwes => 'Who owes me?';
+
+  @override
+  String get onboardingAskStock => 'What is running out?';
+
+  @override
+  String get onboardingAskReply => 'Write the reply';
+
+  @override
+  String get settingsYourBusiness => 'Your business';
+
+  @override
+  String get settingsYou => 'You';
+
+  @override
+  String get settingsLook => 'Look and language';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get settingsMyDetails => 'My details';
+
+  @override
+  String get settingsMyDetailsHint => 'Name and phone';
+
+  @override
+  String get settingsBusinessHint => 'Logo, tax and how customers pay you';
+
+  @override
+  String get settingsKnowledge => 'Business & AI knowledge';
+
+  @override
+  String get settingsKnowledgeHint => 'What Raqimo AI knows and may do';
+
+  @override
+  String get settingsChecklists => 'Onboarding checklists';
+
+  @override
+  String get settingsChecklistsHint => 'Tasks after a won deal or a payment';
+
+  @override
+  String get settingsCurrency => 'Currency & tax';
+
+  @override
+  String get settingsCurrencyHint => 'Defaults for new invoices';
+
+  @override
+  String get settingsSecurity => 'Security & access';
+
+  @override
+  String get settingsSecurityHint => 'Password, sign-in and devices';
+
+  @override
+  String get settingsPlanHint => 'Your plan, usage and limits';
+
+  @override
+  String get settingsNotifHint => 'Choose what reaches you';
+
+  @override
+  String get themeAuto => 'Auto';
+
+  @override
+  String get currencyIntro => 'Used for new invoices, orders and reports.';
+
+  @override
+  String get vatHint => 'Applied to new lines that don\'t set their own rate.';
+
+  @override
+  String get vatNone => 'No VAT';
+
+  @override
+  String get curEGP => 'Egyptian pound';
+
+  @override
+  String get curUSD => 'US dollar';
+
+  @override
+  String get curSAR => 'Saudi riyal';
+
+  @override
+  String get curAED => 'UAE dirham';
+
+  @override
+  String get curEUR => 'Euro';
+
+  @override
+  String get settingsSaved => 'Saved';
+
+  @override
+  String get settingsReadOnly => 'Only the owner or an admin can change this.';
+
+  @override
+  String get secPassword => 'Password';
+
+  @override
+  String get secChange => 'Change password';
+
+  @override
+  String get secAdd => 'Add a password';
+
+  @override
+  String get secAddHint => 'You sign in with Google. Add a password to sign in with your email too.';
+
+  @override
+  String get secCurrent => 'Current password';
+
+  @override
+  String get secRepeat => 'Repeat new password';
+
+  @override
+  String get secWrong => 'Your current password isn\'t right.';
+
+  @override
+  String get secSame => 'Choose a password different from the current one.';
+
+  @override
+  String get secAgain => 'For your safety, sign out and in again, then change it.';
+
+  @override
+  String get secDone => 'Password changed';
+
+  @override
+  String get secEmail => 'Email and password';
+
+  @override
+  String get secLink => 'Link';
+
+  @override
+  String get secUnlink => 'Unlink';
+
+  @override
+  String get secUnlinkTitle => 'Unlink Google?';
+
+  @override
+  String get secUnlinkBody => 'You will sign in with your email and password.';
+
+  @override
+  String get secUnlinkFirst => 'Add a password first, or you could not sign in.';
+
+  @override
+  String get secGoogleFail => 'Google could not be linked. Please try again.';
+
+  @override
+  String get secDevices => 'Your devices';
+
+  @override
+  String get secThisDevice => 'This phone';
+
+  @override
+  String get secSignedIn => 'Signed in now';
+
+  @override
+  String get secOthers => 'Sign out everywhere else';
+
+  @override
+  String get secOthersBody => 'Every other phone and browser will need to sign in again.';
+
+  @override
+  String get secOthersDone => 'Other devices are signed out';
+
+  @override
+  String get secAccess => 'Your access';
+
+  @override
+  String secRoleIn(String business) {
+    return 'Your role in $business';
+  }
+
+  @override
+  String get pwLen => 'At least 8 characters';
+
+  @override
+  String get pwLower => 'A lowercase letter';
+
+  @override
+  String get pwUpper => 'An uppercase letter';
+
+  @override
+  String get pwDigit => 'A number';
+
+  @override
+  String get pwSymbol => 'A symbol (!?@#)';
+
+  @override
+  String get deleteTypeWord => 'Type \"delete\" to confirm';
+
+  @override
+  String get kbHero => 'What Raqimo AI knows';
+
+  @override
+  String kbCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things learned',
+      one: '1 thing learned',
+      zero: 'Nothing learned yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kbHeroHint => 'The more it knows, the better it answers your customers.';
+
+  @override
+  String get kbReady => 'Ready';
+
+  @override
+  String get kbPartWebsite => 'Website';
+
+  @override
+  String get kbPartAbout => 'About you';
+
+  @override
+  String get kbPartCustomer => 'Ideal customer';
+
+  @override
+  String get kbPartQuestions => 'Questions';
+
+  @override
+  String get kbWebsite => 'Your website';
+
+  @override
+  String get kbWebsiteField => 'Website address';
+
+  @override
+  String get kbWebsiteHint => 'Raqimo AI reads up to 15 pages: services, prices, questions and policies.';
+
+  @override
+  String get kbLearn => 'Learn my website';
+
+  @override
+  String get kbAgain => 'Learn again';
+
+  @override
+  String get kbLearning => 'Reading your website…';
+
+  @override
+  String get kbLearningHint => 'Usually under a minute. You can leave this page.';
+
+  @override
+  String get kbBadUrl => 'Enter a full website address, like https://your-business.com';
+
+  @override
+  String kbLearned(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Learned $count pages on $date',
+      one: 'Learned 1 page on $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kbFailed => 'The last read failed. Check the address and try again.';
+
+  @override
+  String get kbSlow => 'Reading takes too long. Please try again.';
+
+  @override
+  String get kbKnows => 'Learned so far';
+
+  @override
+  String get kbEmpty => 'Nothing yet. Add your website above, or write a note.';
+
+  @override
+  String kbShowAll(int count) {
+    return 'Show all $count';
+  }
+
+  @override
+  String get kbAddNote => 'Add a note';
+
+  @override
+  String get kbNoteTitle => 'Title';
+
+  @override
+  String get kbNoteTitleHint => 'e.g. Delivery to Alexandria';
+
+  @override
+  String get kbNoteText => 'What should Raqimo AI know?';
+
+  @override
+  String get kbNoteShort => 'Write at least 10 letters.';
+
+  @override
+  String get kbForget => 'Forget this';
+
+  @override
+  String get kbForgetTitle => 'Forget this?';
+
+  @override
+  String get kbForgetBody => 'Raqimo AI will no longer use it in its answers.';
+
+  @override
+  String get kbKindPage => 'Page';
+
+  @override
+  String get kbKindProduct => 'Product or plan';
+
+  @override
+  String get kbKindFaq => 'Common question';
+
+  @override
+  String get kbKindPolicy => 'Policy';
+
+  @override
+  String get kbKindManual => 'Added by you';
+
+  @override
+  String get kbWords => 'In your own words';
+
+  @override
+  String get kbAbout => 'What does your business do?';
+
+  @override
+  String get kbAboutHint => 'Services, what makes you different, areas you serve';
+
+  @override
+  String get kbIdeal => 'Who is your ideal customer?';
+
+  @override
+  String get kbIdealHint => 'Helps Raqimo AI see if a lead fits';
+
+  @override
+  String get kbQuestions => 'Questions for every new lead';
+
+  @override
+  String get kbQuestionsHint => 'Asked one or two at a time; the answers are saved on the lead.';
+
+  @override
+  String get kbNoQuestions => 'No questions yet. Raqimo AI uses its standard ones.';
+
+  @override
+  String get kbAddQuestion => 'Add a question';
+
+  @override
+  String get kbEditQuestion => 'Edit question';
+
+  @override
+  String get kbQuestion => 'Question';
+
+  @override
+  String get kbQuestionHint => 'e.g. How many people work with you?';
+
+  @override
+  String get kbAlone => 'What may Raqimo AI do on its own?';
+
+  @override
+  String get kbOwnerOnly => 'Only the owner can change this.';
+
+  @override
+  String get kbSuggest => 'Suggest only';
+
+  @override
+  String get kbSuggestHint => 'It tells you what it would do. You do it yourself.';
+
+  @override
+  String get kbApprove => 'Ask me first';
+
+  @override
+  String get kbApproveHint => 'It prepares the work. Nothing happens until you approve.';
+
+  @override
+  String get kbAuto => 'Autopilot';
+
+  @override
+  String get kbAutoHint =>
+      'Small safe steps run alone: tasks, follow-ups, notes. Messages, posts and payment links still wait for you.';
+
+  @override
+  String get kbSaved => 'Saved. Raqimo AI uses it from the next message.';
+
+  @override
+  String get kbOff => 'Not switched on yet';
+
+  @override
+  String get kbOffHint => 'The Raqimo server is not ready to keep this yet. Please try later.';
+
+  @override
+  String get kbLoadError => 'Could not load what the AI knows';
+
+  @override
+  String get clLoadError => 'Could not load the checklists';
+
+  @override
+  String get clIntro => 'Each step becomes a task for the right person.';
+
+  @override
+  String get clEmpty => 'No checklists yet';
+
+  @override
+  String get clEmptyHint => 'Start with the ones made for your kind of business.';
+
+  @override
+  String get clSuggested => 'Add suggested checklists';
+
+  @override
+  String clAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count checklists added',
+      one: '1 checklist added',
+      zero: 'You already have them all',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clNew => 'New checklist';
+
+  @override
+  String get clEdit => 'Edit checklist';
+
+  @override
+  String get clName => 'Name';
+
+  @override
+  String get clNameHint => 'e.g. New client';
+
+  @override
+  String get clRuns => 'When it starts';
+
+  @override
+  String get clWon => 'When a deal is won';
+
+  @override
+  String get clPaid => 'When an invoice is paid';
+
+  @override
+  String get clManual => 'Only by hand';
+
+  @override
+  String get clOn => 'Turned on';
+
+  @override
+  String get clOnHint => 'New tasks are made from this list';
+
+  @override
+  String clSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clStep(int n) {
+    return 'Step $n';
+  }
+
+  @override
+  String clMore(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get clStepTitle => 'What needs doing?';
+
+  @override
+  String get clWho => 'Who';
+
+  @override
+  String get clAnyone => 'Anyone';
+
+  @override
+  String get clDue => 'Due after';
+
+  @override
+  String get clSameDay => 'Same day';
+
+  @override
+  String clDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clAddStep => 'Add a step';
+
+  @override
+  String get clRemoveStep => 'Remove step';
+
+  @override
+  String get clNeedsTitle => 'Write what needs doing';
+
+  @override
+  String get clSaved => 'Checklist saved';
+
+  @override
+  String get clDeleteTitle => 'Delete this checklist?';
+
+  @override
+  String get clDeleteBody => 'No new tasks will come from it. Tasks already made stay.';
+
+  @override
+  String get notifIphoneNote =>
+      'On this iPhone, alerts arrive while Raqimo is open and shortly after you leave it. iOS also lets it check for news from time to time.';
+
+  @override
+  String get notifNoIphonePush => 'When the app is closed completely, nothing arrives.';
+
+  @override
+  String get coTitle => 'Companies';
+
+  @override
+  String get coNew => 'New company';
+
+  @override
+  String get coEdit => 'Edit company';
+
+  @override
+  String get coName => 'Company name';
+
+  @override
+  String get coIndustry => 'Industry';
+
+  @override
+  String get coIndustryHint => 'Food, real estate, schools…';
+
+  @override
+  String get coCity => 'City';
+
+  @override
+  String get coWebsite => 'Website';
+
+  @override
+  String get coPhone => 'Phone';
+
+  @override
+  String get coSearch => 'Search name, industry or city';
+
+  @override
+  String get coEmpty => 'No companies yet';
+
+  @override
+  String get coEmptyBody =>
+      'Do you sell to businesses? Add one here to see its people and deals together. Qualifying a lead with a company name adds it for you.';
+
+  @override
+  String get coLoadError => 'Companies did not load';
+
+  @override
+  String get coAll => 'All';
+
+  @override
+  String get coBuying => 'Bought before';
+
+  @override
+  String get coQuiet => 'No deals';
+
+  @override
+  String get coPeople => 'People';
+
+  @override
+  String coPeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+      zero: 'No people',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coDealsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open deals',
+      one: '1 open deal',
+      zero: 'No open deals',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coShare => 'Who your sales depend on';
+
+  @override
+  String get coShareHint => 'Open and won deals with companies';
+
+  @override
+  String coTopShare(String name, String percent) {
+    return '$name brings $percent of it';
+  }
+
+  @override
+  String get coOthers => 'Others';
+
+  @override
+  String get coNoPeople => 'Nobody is linked yet. Add who you talk to there.';
+
+  @override
+  String get coNoDeals => 'No deals with this company yet.';
+
+  @override
+  String get coNoNext => 'Nothing planned with this company yet.';
+
+  @override
+  String get coAddPerson => 'Add a person';
+
+  @override
+  String get coNewPerson => 'Someone new';
+
+  @override
+  String get coNewPersonHint => 'Saved as a lead of this company';
+
+  @override
+  String get coKnownPerson => 'Someone you already have';
+
+  @override
+  String get coKnownPersonHint => 'Choose from your customers and leads';
+
+  @override
+  String coLinked(String name) {
+    return 'Added to $name';
+  }
+
+  @override
+  String get coDelete => 'Delete company';
+
+  @override
+  String get coDeleteBody => 'Its people and deals stay. They are just no longer linked to this company.';
+
+  @override
+  String get coDeleted => 'Company deleted';
+
+  @override
+  String get coOpenSite => 'Website';
 }

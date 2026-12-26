@@ -13,7 +13,6 @@ class GetExpensesByCategory {
   const GetExpensesByCategory(this._repository);
   final ReportsRepository _repository;
 
-  Future<Either<Failure, List<ExpenseByCategory>>> call(
-          GetExpensesByCategoryParams params) =>
+  Future<Either<Failure, List<ExpenseByCategory>>> call(GetExpensesByCategoryParams params) =>
       _repository.getExpensesByCategory(from: params.from, to: params.to);
 }

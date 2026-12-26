@@ -1,82 +1,106 @@
 import 'dart:async';
+// ignore: unnecessary_import
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'firebase_options.dart';
 import 'core/auth/secure_session_storage.dart';
 import 'core/config/supabase_config.dart';
+import 'core/diagnostics/startup_trace.dart';
 import 'core/di/injection.dart';
 import 'core/push/push_service.dart';
 import 'core/settings/local_settings_store.dart';
+import 'core/ui/rq_glass.dart';
 
 Future<void> main() async {
+  StartupTrace.markProcessStart();
   final WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
 
-  // Hold the native splash on screen until the initial session is resolved
-  // (removed from app.dart once AuthCubit leaves AuthInitial) — no Dart
-  // splash screen needed. See flutter_native_splash.yaml.
+  // Preserve the native splash until the initial session is resolved.
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
-  // Auth config is injected at build time — never hardcoded (see
-  // SupabaseConfig / README "Setup"). Without it, show a clear message
-  // instead of crashing on a bad initialize().
   if (!SupabaseConfig.isConfigured) {
     FlutterNativeSplash.remove();
     runApp(const _MissingSupabaseConfigApp());
     return;
   }
 
-  await Supabase.initialize(
+  // Side by side: none needs another, and every start waits for the slowest.
+  final Future<void> supabase = Supabase.initialize(
     url: SupabaseConfig.url,
     publishableKey: SupabaseConfig.publishableKey,
-    // Store the JWT in the OS keychain / Android Keystore instead of the
-    // default SharedPreferences (plain text). SecureSessionStorage implements
-    // the supabase_flutter LocalStorage interface — see core/auth/.
     authOptions: const FlutterAuthClientOptions(
       localStorage: SecureSessionStorage(),
     ),
   );
+  final Future<bool> firebase = _startFirebase();
+  final Future<SharedPreferences> settings = SharedPreferences.getInstance();
+  await supabase;
+  final bool firebaseInitialized = await firebase;
+  final SharedPreferences prefs = await settings;
 
-  // Firebase is used for push notifications only (Cloud Messaging) —
-  // the backend/Postgres remains the system of record. Non-fatal: until a
-  // Firebase project exists (run `flutterfire configure`, then pass
-  // `options: DefaultFirebaseOptions.currentPlatform` below — see
-  // README.md "Push notifications"), the app should still run.
-  try {
-    await Firebase.initializeApp();
-  } catch (e) {
-    debugPrint(
-      'Firebase not configured yet — push notifications disabled. ($e)',
-    );
-  }
-
-  final SharedPreferences prefs = await SharedPreferences.getInstance();
   configureDependencies(prefs);
 
-  // "Remember me" off → drop any session Supabase restored on this cold start,
-  // so the user must sign in again. (main() runs only on a fresh process
-  // launch, not on resume, so a same-run session is preserved.)
-  if (!getIt<LocalSettingsStore>().rememberMe &&
-      Supabase.instance.client.auth.currentSession != null) {
+  // Respect the Remember Me setting.
+  if (!getIt<LocalSettingsStore>().rememberMe && Supabase.instance.client.auth.currentSession != null) {
     await Supabase.instance.client.auth.signOut();
   }
 
-  // Initialise OS push plumbing: Android channel, iOS foreground options,
-  // background-message handler, foreground display, and tap → deep-link
-  // routing. No-ops if Firebase is not configured, so the app is safe in CI
-  // and on devices without google-services.json / GoogleService-Info.plist.
-  //
-  // Fire-and-forget: push setup must NEVER gate app startup. On the iOS
-  // Simulator (no APNs) FCM readiness calls can stall indefinitely; awaiting
-  // them here would hold the native splash forever. The handlers register
-  // synchronously; only the cold-start lookup is deferred.
-  unawaited(getIt<PushService>().init());
+  // Initialize push notifications without blocking startup.
+  if (firebaseInitialized) {
+    unawaited(getIt<PushService>().init());
+  }
 
+  GlassGuard.start();
   runApp(const RaqimoApp());
+}
+
+/// Crash reports and push. Optional: false when it could not start.
+Future<bool> _startFirebase() async {
+  try {
+    await Firebase.initializeApp(
+      // Android reads google-services.json. The generated options cover iPhone
+      // only and throw here, which silently turned off push on every Android.
+      options: defaultTargetPlatform == TargetPlatform.android ? null : DefaultFirebaseOptions.currentPlatform,
+    );
+
+    // Enable Crashlytics in Profile and Release builds.
+    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+      !kDebugMode,
+    );
+
+    // Capture uncaught Flutter framework errors.
+    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+
+    // Capture uncaught asynchronous errors outside Flutter callbacks.
+    PlatformDispatcher.instance.onError = (error, stack) {
+      unawaited(
+        FirebaseCrashlytics.instance.recordError(
+          error,
+          stack,
+          fatal: true,
+        ),
+      );
+
+      return true;
+    };
+
+    debugPrint('Firebase and Crashlytics initialized successfully.');
+    return true;
+  } catch (error, stack) {
+    debugPrint('Firebase initialization failed: $error');
+
+    debugPrintStack(stackTrace: stack);
+    return false;
+  }
 }
 
 class _MissingSupabaseConfigApp extends StatelessWidget {

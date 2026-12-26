@@ -8,6 +8,5 @@ class DeleteAccount implements UseCase<Unit, NoParams> {
   const DeleteAccount(this._repository);
 
   @override
-  Future<Either<Failure, Unit>> call(NoParams params) =>
-      _repository.deleteAccount();
+  Future<Either<Failure, Unit>> call(NoParams params) => _repository.deleteAccount();
 }

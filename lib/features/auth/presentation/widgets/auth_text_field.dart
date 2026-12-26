@@ -55,9 +55,7 @@ class AuthTextField extends StatelessWidget {
       // except when [hasError] forces the red state below.
       decoration: InputDecoration(
         labelText: label,
-        prefixIcon: prefixIcon == null
-            ? null
-            : Icon(prefixIcon, size: 20, color: hasError ? errorColor : null),
+        prefixIcon: prefixIcon == null ? null : Icon(prefixIcon, size: 20, color: hasError ? errorColor : null),
         suffixIcon: suffix,
         enabledBorder: hasError ? errorBorder : null,
         focusedBorder: hasError ? errorBorder : null,

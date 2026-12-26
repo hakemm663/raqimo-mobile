@@ -10,6 +10,5 @@ class GetMonthlyPosition implements UseCase<MonthlyPosition, NoParams> {
   final ReportsRepository _repository;
 
   @override
-  Future<Either<Failure, MonthlyPosition>> call(NoParams params) =>
-      _repository.getMonthlyPosition();
+  Future<Either<Failure, MonthlyPosition>> call(NoParams params) => _repository.getMonthlyPosition();
 }

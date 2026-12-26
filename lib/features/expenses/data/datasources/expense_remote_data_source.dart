@@ -44,11 +44,8 @@ class ExpenseRemoteDataSourceImpl implements ExpenseRemoteDataSource {
     final dynamic data = limit != null
         ? await _client.get('/expenses', query: {'category': category, 'limit': '$limit'})
         : await _client.getAll('/expenses', query: {'category': category});
-    final List<dynamic> list =
-        data is List ? data : (data['data'] as List<dynamic>? ?? []);
-    return list
-        .map((e) => ExpenseModel.fromJson(e as Map<String, dynamic>))
-        .toList();
+    final List<dynamic> list = data is List ? data : (data['data'] as List<dynamic>? ?? []);
+    return list.map((e) => ExpenseModel.fromJson(e as Map<String, dynamic>)).toList();
   }
 
   @override
@@ -97,7 +94,11 @@ class ExpenseRemoteDataSourceImpl implements ExpenseRemoteDataSource {
 
   static const String _bucket = 'expense-receipts';
   static const Map<String, String> _ext = <String, String>{
-    'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic', 'application/pdf': 'pdf',
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp',
+    'image/heic': 'heic',
+    'application/pdf': 'pdf',
   };
 
   @override

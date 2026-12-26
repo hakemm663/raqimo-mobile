@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/error/failures.dart';
 import '../../../../core/error/error_messages.dart';
 import '../../../payments/domain/entities/payment.dart';
 import '../../../payments/domain/usecases/delete_payment.dart';
@@ -9,6 +10,7 @@ import '../../../payments/domain/usecases/record_payment.dart';
 import '../../domain/entities/invoice_event.dart';
 import '../../domain/usecases/get_invoice.dart';
 import '../../domain/usecases/invoice_actions.dart';
+// RemindInvoice is defined in invoice_actions.dart
 import '../../domain/usecases/share_invoice.dart';
 import '../../domain/usecases/void_invoice.dart';
 import 'invoice_detail_state.dart';
@@ -27,8 +29,9 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
     this._deletePayment,
     this._getTimeline,
     this._downloadPdf,
-    this._recordShared,
-  ) : super(const InvoiceDetailLoading());
+    this._recordShared, [
+    this._remindInvoice,
+  ]) : super(const InvoiceDetailLoading());
 
   final GetInvoice _getInvoice;
   final VoidInvoice _voidInvoice;
@@ -40,9 +43,13 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
   final GetInvoiceTimeline _getTimeline;
   final DownloadInvoicePdf _downloadPdf;
   final RecordInvoiceShared _recordShared;
+  final RemindInvoice? _remindInvoice;
 
   String _id = '';
   String get invoiceId => _id;
+
+  /// True while any mutating action is executing — prevents double-submit.
+  bool get _isActing => state is InvoiceDetailActing;
 
   /// Loads the invoice, then its payments and timeline. The invoice decides
   /// success; payments/timeline failing just leaves those sections empty.
@@ -62,7 +69,13 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
       _ => null,
     };
     invoiceResult.fold(
-      (f) => emit(InvoiceDetailError(mapFailureToMessage(f, fallback: 'Could not load invoice.'))),
+      (f) {
+        if (f is NetworkFailure) {
+          emit(const InvoiceDetailOffline());
+        } else {
+          emit(InvoiceDetailError(mapFailureToMessage(f, fallback: 'Could not load invoice.')));
+        }
+      },
       (invoice) => emit(InvoiceDetailLoaded(invoice, payments: payments, events: events, shareUrl: previousUrl)),
     );
   }
@@ -71,9 +84,17 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
 
   /// Voids the invoice. Returns null on success, or a user-facing message.
   Future<String?> voidInvoice() async {
+    if (_isActing) return null;
+    final current = state;
+    if (current is! InvoiceDetailLoaded) return null;
+    emit(InvoiceDetailActing(current));
     final result = await _voidInvoice(_id);
+    if (isClosed) return null;
     return result.fold(
-      (f) => mapFailureToMessage(f, fallback: 'Could not void the invoice.'),
+      (f) {
+        emit(current);
+        return mapFailureToMessage(f, fallback: 'Could not void the invoice.');
+      },
       (_) {
         unawaited(load(_id, quiet: true));
         return null;
@@ -83,13 +104,45 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
 
   /// Draft → sent. Returns null on success, or a user-facing message.
   Future<String?> send() async {
+    if (_isActing) return null;
+    final current = state;
+    if (current is! InvoiceDetailLoaded) return null;
+    emit(InvoiceDetailActing(current));
     final result = await _sendInvoice(_id);
+    if (isClosed) return null;
     return result.fold(
-      (f) => mapFailureToMessage(f, fallback: 'Could not send the invoice.'),
+      (f) {
+        emit(current);
+        return mapFailureToMessage(f, fallback: 'Could not send the invoice.');
+      },
       (String? url) {
-        final current = state;
-        if (url != null && current is InvoiceDetailLoaded) emit(current.copyWith(shareUrl: url));
+        if (url != null) {
+          emit(current.copyWith(shareUrl: url));
+        }
         unawaited(load(_id, quiet: true));
+        return null;
+      },
+    );
+  }
+
+  /// Sends a payment reminder to the customer via [channel].
+  /// [channel] must match RemindInvoiceDto values (currently only "whatsapp").
+  /// Returns null on success, or a user-facing message on failure.
+  Future<String?> remind({required String channel}) async {
+    if (_remindInvoice == null) return 'Remind is not available yet.';
+    if (_isActing) return null;
+    final current = state;
+    if (current is! InvoiceDetailLoaded) return null;
+    emit(InvoiceDetailActing(current));
+    final result = await _remindInvoice(RemindInvoiceParams(id: _id, channel: channel));
+    if (isClosed) return null;
+    return result.fold(
+      (f) {
+        emit(current);
+        return mapFailureToMessage(f, fallback: 'Could not send the reminder.');
+      },
+      (_) {
+        emit(current);
         return null;
       },
     );
@@ -103,6 +156,10 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
     String? reference,
     DateTime? paidAt,
   }) async {
+    if (_isActing) return null;
+    final current = state;
+    if (current is! InvoiceDetailLoaded) return null;
+    emit(InvoiceDetailActing(current));
     final result = await _recordPayment(RecordPaymentParams(
       invoiceId: _id,
       amount: amount,
@@ -111,8 +168,12 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
       reference: reference,
       paidAt: paidAt,
     ));
+    if (isClosed) return null;
     return result.fold(
-      (f) => mapFailureToMessage(f, fallback: 'Could not record the payment.'),
+      (f) {
+        emit(current);
+        return mapFailureToMessage(f, fallback: 'Could not record the payment.');
+      },
       (_) {
         unawaited(load(_id, quiet: true));
         return null;
@@ -121,9 +182,17 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
   }
 
   Future<String?> deletePayment(String paymentId) async {
+    if (_isActing) return null;
+    final current = state;
+    if (current is! InvoiceDetailLoaded) return null;
+    emit(InvoiceDetailActing(current));
     final result = await _deletePayment(paymentId);
+    if (isClosed) return null;
     return result.fold(
-      (f) => mapFailureToMessage(f, fallback: 'Could not remove the payment.'),
+      (f) {
+        emit(current);
+        return mapFailureToMessage(f, fallback: 'Could not remove the payment.');
+      },
       (_) {
         unawaited(load(_id, quiet: true));
         return null;
@@ -133,6 +202,7 @@ class InvoiceDetailCubit extends Cubit<InvoiceDetailState> {
 
   /// Returns `(url, null)` on success or `(null, message)` on failure.
   Future<(String? url, String? error)> share() async {
+    if (_isActing) return (null, null);
     final current = state;
     if (current is! InvoiceDetailLoaded) return (null, null);
     emit(current.copyWith(shareLoading: true));

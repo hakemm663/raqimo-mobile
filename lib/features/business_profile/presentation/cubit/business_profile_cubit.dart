@@ -50,8 +50,7 @@ class BusinessProfileCubit extends Cubit<BusinessProfileState> {
     result.fold(
       (f) => emit(BusinessProfileReady(
         current.profile,
-        saveError:
-            mapFailureToMessage(f, fallback: 'Could not save your changes.'),
+        saveError: mapFailureToMessage(f, fallback: 'Could not save your changes.'),
       )),
       (p) => emit(BusinessProfileReady(p, justSaved: true)),
     );

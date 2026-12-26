@@ -30,20 +30,16 @@ void main() {
         ],
       };
 
-  test('use case returns the backend readiness verbatim (no local math)',
-      () async {
-    final AccountReadiness r =
-        AccountReadinessModel.fromJson(backendHealth());
+  test('use case returns the backend readiness verbatim (no local math)', () async {
+    final AccountReadiness r = AccountReadinessModel.fromJson(backendHealth());
     final result = await GetAccountReadiness(_Repo(right(r))).call(const NoParams());
 
-    final AccountReadiness data =
-        result.getOrElse((_) => throw StateError('expected right'));
+    final AccountReadiness data = result.getOrElse((_) => throw StateError('expected right'));
     expect(data.percent, 88);
     expect(data.completed, 7);
     expect(data.total, 8);
     expect(data.nextStep?.key, 'tax_number');
-    expect(data.nextStep?.label(isArabic: false),
-        'Add your tax registration number');
+    expect(data.nextStep?.label(isArabic: false), 'Add your tax registration number');
     expect(data.nextStep?.label(isArabic: true), 'أضف الرقم الضريبي');
   });
 
@@ -55,8 +51,7 @@ void main() {
       'missing': <dynamic>[],
     });
     final result = await GetAccountReadiness(_Repo(right(r))).call(const NoParams());
-    final AccountReadiness data =
-        result.getOrElse((_) => throw StateError('expected right'));
+    final AccountReadiness data = result.getOrElse((_) => throw StateError('expected right'));
     expect(data.percent, 100);
     expect(data.nextStep, isNull);
   });

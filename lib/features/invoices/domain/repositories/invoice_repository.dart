@@ -4,6 +4,7 @@ import '../entities/invoice.dart';
 import '../entities/invoice_event.dart';
 import '../entities/invoice_line_item.dart';
 import '../entities/invoice_list_item.dart';
+import '../entities/invoice_quota.dart';
 
 abstract interface class InvoiceRepository {
   Future<Either<Failure, List<InvoiceListItem>>> getInvoices({
@@ -38,4 +39,11 @@ abstract interface class InvoiceRepository {
   Future<Either<Failure, List<int>>> downloadPdf(String id);
 
   Future<Either<Failure, Unit>> recordShared(String id, String channel);
+
+  /// Sends a payment reminder to the customer (POST /invoices/{id}/remind).
+  /// [channel] is passed directly to the DTO; currently only "whatsapp" is accepted.
+  Future<Either<Failure, Unit>> remindInvoice(String id, {required String channel});
+
+  /// Returns the invoice quota for the current business plan (GET /invoices/quota).
+  Future<Either<Failure, InvoiceQuota>> getQuota();
 }

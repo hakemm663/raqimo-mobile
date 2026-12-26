@@ -20,6 +20,11 @@ final class NetworkFailure extends Failure {
   const NetworkFailure({super.debugMessage});
 }
 
+/// A business-scoped call was made before a business was active.
+final class BusinessRequiredFailure extends Failure {
+  const BusinessRequiredFailure({super.debugMessage});
+}
+
 final class AuthFailure extends Failure {
   const AuthFailure({super.debugMessage});
 }

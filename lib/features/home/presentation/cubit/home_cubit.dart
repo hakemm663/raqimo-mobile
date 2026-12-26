@@ -59,8 +59,7 @@ class HomeCubit extends Cubit<HomeState> {
   /// a failed section simply contributes nothing. Pure derivation lives in
   /// [GetSmartTips]; the cubit only forwards the already-loaded signals.
   void _deriveTips() {
-    T? dataOf<T>(HomeSection<T> section) =>
-        section is SectionData<T> ? section.data : null;
+    T? dataOf<T>(HomeSection<T> section) => section is SectionData<T> ? section.data : null;
 
     final List<SmartTip> tips = _getSmartTips(
       SmartTipsInput(
@@ -73,9 +72,7 @@ class HomeCubit extends Cubit<HomeState> {
 
     emit(
       state.copyWith(
-        tips: tips.isEmpty
-            ? const SectionEmpty<List<SmartTip>>()
-            : SectionData<List<SmartTip>>(tips),
+        tips: tips.isEmpty ? const SectionEmpty<List<SmartTip>>() : SectionData<List<SmartTip>>(tips),
       ),
     );
   }
@@ -85,8 +82,7 @@ class HomeCubit extends Cubit<HomeState> {
     emit(
       state.copyWith(
         readiness: result.fold(
-          (Failure f) =>
-              SectionError<AccountReadiness>(_msg(f, 'your account setup')),
+          (Failure f) => SectionError<AccountReadiness>(_msg(f, 'your account setup')),
           (AccountReadiness d) => SectionData<AccountReadiness>(d),
         ),
       ),
@@ -94,11 +90,11 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   Future<void> _loadSummary() async {
-    final result = await _getHomeSummary(const NoParams());
+    final result = await _getHomeSummary(HomeSummaryParams.month);
     emit(
       state.copyWith(
         summary: result.fold(
-          (Failure f) => SectionError<HomeSummary>(_msg(f, 'summary')),
+          (Failure f) => _fail<HomeSummary>(f, 'summary'),
           (HomeSummary d) => SectionData<HomeSummary>(d),
         ),
       ),
@@ -110,11 +106,9 @@ class HomeCubit extends Cubit<HomeState> {
     emit(
       state.copyWith(
         bestCustomers: result.fold(
-          (Failure f) =>
-              SectionError<List<TopCustomer>>(_msg(f, 'your best customers')),
-          (List<TopCustomer> d) => d.isEmpty
-              ? const SectionEmpty<List<TopCustomer>>()
-              : SectionData<List<TopCustomer>>(d),
+          (Failure f) => SectionError<List<TopCustomer>>(_msg(f, 'your best customers')),
+          (List<TopCustomer> d) =>
+              d.isEmpty ? const SectionEmpty<List<TopCustomer>>() : SectionData<List<TopCustomer>>(d),
         ),
       ),
     );
@@ -125,19 +119,16 @@ class HomeCubit extends Cubit<HomeState> {
     emit(
       state.copyWith(
         moneyOnTheWay: result.fold(
-          (Failure f) =>
-              SectionError<List<AgingBucket>>(_msg(f, 'your receivables')),
-          (List<AgingBucket> d) => d.isEmpty
-              ? const SectionEmpty<List<AgingBucket>>()
-              : SectionData<List<AgingBucket>>(d),
+          (Failure f) => SectionError<List<AgingBucket>>(_msg(f, 'your receivables')),
+          (List<AgingBucket> d) =>
+              d.isEmpty ? const SectionEmpty<List<AgingBucket>>() : SectionData<List<AgingBucket>>(d),
         ),
       ),
     );
   }
 
   Future<void> _loadForecast() async {
-    final result =
-        await _getCashFlowForecast(const GetCashFlowForecastParams(days: 90));
+    final result = await _getCashFlowForecast(const GetCashFlowForecastParams(days: 90));
     emit(
       state.copyWith(
         forecast: result.fold(
@@ -153,8 +144,7 @@ class HomeCubit extends Cubit<HomeState> {
     emit(
       state.copyWith(
         monthlyPosition: result.fold(
-          (Failure f) =>
-              SectionError<MonthlyPosition>(_msg(f, 'your monthly position')),
+          (Failure f) => SectionError<MonthlyPosition>(_msg(f, 'your monthly position')),
           (MonthlyPosition d) => SectionData<MonthlyPosition>(d),
         ),
       ),
@@ -165,4 +155,11 @@ class HomeCubit extends Cubit<HomeState> {
         f,
         fallback: "Couldn't load $what. Pull to refresh.",
       );
+
+  /// Maps a failure to the right section state: a distinct [SectionOffline]
+  /// for no-connectivity, otherwise [SectionError] with a message.
+  HomeSection<T> _fail<T>(Failure f, String what) => switch (f) {
+        NetworkFailure() => SectionOffline<T>(),
+        _ => SectionError<T>(_msg(f, what)),
+      };
 }

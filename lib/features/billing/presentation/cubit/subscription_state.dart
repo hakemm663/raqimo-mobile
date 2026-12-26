@@ -1,3 +1,4 @@
+import '../../../../core/error/failures.dart';
 import '../../domain/entities/plan.dart';
 import '../../domain/entities/subscription.dart';
 
@@ -9,29 +10,28 @@ class SubscriptionLoading extends SubscriptionState {
   const SubscriptionLoading();
 }
 
-class SubscriptionLoaded extends SubscriptionState {
-  const SubscriptionLoaded({
-    required this.plans,
-    required this.current,
-    this.checkoutInProgressPlanId,
-  });
-
-  final List<Plan> plans;
-  final Subscription current;
-
-  /// Non-null while a checkout is being started for that plan.
-  final String? checkoutInProgressPlanId;
-
-  SubscriptionLoaded copyWith({String? checkoutInProgressPlanId, bool clearBusy = false}) =>
-      SubscriptionLoaded(
-        plans: plans,
-        current: current,
-        checkoutInProgressPlanId:
-            clearBusy ? null : (checkoutInProgressPlanId ?? this.checkoutInProgressPlanId),
-      );
+class SubscriptionError extends SubscriptionState {
+  const SubscriptionError(this.failure);
+  final Failure failure;
 }
 
-class SubscriptionError extends SubscriptionState {
-  const SubscriptionError(this.message);
-  final String message;
+class SubscriptionLoaded extends SubscriptionState {
+  const SubscriptionLoaded(
+      {required this.current, required this.plans, required this.canBuy, this.usage, this.waitingFor});
+  final Subscription current;
+  final List<Plan> plans;
+
+  /// Off in store builds; the plan and its usage stay readable.
+  final bool canBuy;
+
+  /// Null once the plan has ended.
+  final PlanUsage? usage;
+
+  /// The payment that was opened in the browser and is not confirmed yet.
+  final String? waitingFor;
+
+  Plan? get plan => plans.where((Plan p) => p.id == current.plan).firstOrNull;
+
+  SubscriptionLoaded waiting(String? orderId) =>
+      SubscriptionLoaded(current: current, plans: plans, canBuy: canBuy, usage: usage, waitingFor: orderId);
 }

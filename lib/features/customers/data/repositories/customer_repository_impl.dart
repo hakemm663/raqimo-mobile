@@ -12,8 +12,7 @@ class CustomerRepositoryImpl implements CustomerRepository {
   final CustomerRemoteDataSource _remote;
 
   @override
-  Future<Either<Failure, List<Customer>>> getCustomers(
-      {String? search}) async {
+  Future<Either<Failure, List<Customer>>> getCustomers({String? search}) async {
     try {
       return right(await _remote.getCustomers(search: search));
     } on BackendApiException catch (e) {
@@ -35,8 +34,7 @@ class CustomerRepositoryImpl implements CustomerRepository {
   }
 
   @override
-  Future<Either<Failure, CustomerStatement>> getCustomerStatement(
-      String id) async {
+  Future<Either<Failure, CustomerStatement>> getCustomerStatement(String id) async {
     try {
       return right(await _remote.getCustomerStatement(id));
     } on BackendApiException catch (e) {

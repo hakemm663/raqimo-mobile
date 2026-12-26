@@ -36,6 +36,5 @@ class SmartTip {
 
   String message({required bool isArabic}) => isArabic ? messageAr : messageEn;
 
-  String? actionLabel({required bool isArabic}) =>
-      isArabic ? actionLabelAr : actionLabelEn;
+  String? actionLabel({required bool isArabic}) => isArabic ? actionLabelAr : actionLabelEn;
 }

@@ -46,8 +46,7 @@ class AnimatedCountText extends StatelessWidget {
   Widget build(BuildContext context) {
     // Respect the OS "reduce motion" accessibility setting: snap straight to
     // the final value instead of counting up.
-    final bool reduceMotion =
-        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final bool reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     // The text repaints on every tween frame; isolate it in its own layer so
     // a counting number never forces its surrounding card to repaint too.
     return RepaintBoundary(

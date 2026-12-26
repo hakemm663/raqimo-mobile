@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' hide TextDirection;
+import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'invoice_detail_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,7 +8,6 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/utils/money_formatter.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_button.dart';
 import '../../../customers/domain/entities/customer.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
@@ -19,10 +18,17 @@ import '../cubit/create_invoice_cubit.dart';
 import '../cubit/create_invoice_state.dart';
 
 class CreateInvoicePage extends StatelessWidget {
-  const CreateInvoicePage({this.prefilledCustomer, super.key});
+  const CreateInvoicePage({
+    this.prefilledCustomer,
+    this.initialItem,
+    super.key,
+  });
 
   /// When set, the invoice form opens with this customer already selected.
   final Customer? prefilledCustomer;
+
+  /// When set, the invoice form opens with this product as the first line item.
+  final InvoiceLineItem? initialItem;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +37,9 @@ class CreateInvoicePage extends StatelessWidget {
         final CreateInvoiceCubit cubit = getIt<CreateInvoiceCubit>();
         if (prefilledCustomer != null) {
           cubit.setCustomer(prefilledCustomer!);
+        }
+        if (initialItem != null) {
+          cubit.addItem(initialItem!);
         }
         return cubit;
       },
@@ -44,7 +53,7 @@ class _CreateInvoiceView extends StatelessWidget {
 
   Future<void> _pickCustomer(BuildContext context) async {
     final CreateInvoiceCubit cubit = context.read<CreateInvoiceCubit>();
-    await Navigator.of(context).push(
+    await Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute<void>(
         builder: (_) => CustomersListPage(onSelect: cubit.setCustomer),
       ),
@@ -53,16 +62,18 @@ class _CreateInvoiceView extends StatelessWidget {
 
   Future<void> _addItem(BuildContext context) async {
     final CreateInvoiceCubit cubit = context.read<CreateInvoiceCubit>();
-    final InvoiceLineItem? item = await showModalBottomSheet<InvoiceLineItem>(
+    InvoiceLineItem? item;
+    await RqSheet.show<void>(
       context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      builder: (ctx) => _AddItemSheet(
+        currencyCode: cubit.state.currencyCode,
+        onAdd: (InvoiceLineItem i) {
+          item = i;
+          Navigator.of(ctx, rootNavigator: true).pop();
+        },
       ),
-      builder: (_) => _AddItemSheet(currencyCode: cubit.state.currencyCode),
     );
-    if (item != null) cubit.addItem(item);
+    if (item != null) cubit.addItem(item!);
   }
 
   Future<void> _pickDueDate(BuildContext context) async {
@@ -80,19 +91,17 @@ class _CreateInvoiceView extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: RaqimoAppBar(title: l.newInvoice),
+      appBar: RqAppBar(title: l.newInvoice),
       body: BlocConsumer<CreateInvoiceCubit, CreateInvoiceState>(
         listener: (BuildContext context, CreateInvoiceState state) {
           if (state.submission is FormFailure) {
-            AppSnackbar.error(
-                context, (state.submission as FormFailure).message);
+            AppSnackbar.error(context, (state.submission as FormFailure).message);
           } else if (state.submission is FormSuccess) {
             // Straight to the invoice so the owner can share it right away.
             final created = context.read<CreateInvoiceCubit>().createdInvoice;
             if (created != null) {
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute<void>(
-                    builder: (_) => InvoiceDetailPage(invoiceId: created.id)),
+              Navigator.of(context, rootNavigator: true).pushReplacement(
+                MaterialPageRoute<void>(builder: (_) => InvoiceDetailPage(invoiceId: created.id)),
                 result: true,
               );
             } else {
@@ -102,7 +111,6 @@ class _CreateInvoiceView extends StatelessWidget {
         },
         builder: (BuildContext context, CreateInvoiceState state) {
           final AppLocalizations bl = AppLocalizations.of(context)!;
-          final String locale = Localizations.localeOf(context).languageCode;
           final CreateInvoiceCubit cubit = context.read<CreateInvoiceCubit>();
           final bool submitting = state.submission is FormSubmitting;
           return SafeArea(
@@ -125,8 +133,7 @@ class _CreateInvoiceView extends StatelessWidget {
                   child: DropdownButtonFormField<String>(
                     initialValue: state.currencyCode,
                     items: supportedCurrencies
-                        .map((String c) =>
-                            DropdownMenuItem<String>(value: c, child: Text(c)))
+                        .map((String c) => DropdownMenuItem<String>(value: c, child: Text(c)))
                         .toList(growable: false),
                     onChanged: (String? c) {
                       if (c != null) cubit.setCurrency(c);
@@ -154,14 +161,13 @@ class _CreateInvoiceView extends StatelessWidget {
                                 contentPadding: EdgeInsets.zero,
                                 title: Text(state.items[i].description),
                                 subtitle: Text(
-                                  '${state.items[i].quantity.toStringAsFixed(state.items[i].quantity.truncateToDouble() == state.items[i].quantity ? 0 : 2)} × '
+                                  '${formatNumber(state.items[i].quantity)} × '
                                   '${formatMoney(state.items[i].unitPrice, currencyCode: state.currencyCode)}',
                                 ),
                                 trailing: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: <Widget>[
-                                    Text(formatMoney(state.items[i].lineTotal,
-                                        currencyCode: state.currencyCode)),
+                                    Text(formatMoney(state.items[i].lineTotal, currencyCode: state.currencyCode)),
                                     IconButton(
                                       icon: const Icon(Icons.close, size: 18),
                                       onPressed: () => cubit.removeItemAt(i),
@@ -178,18 +184,13 @@ class _CreateInvoiceView extends StatelessWidget {
                   child: Column(
                     children: <Widget>[
                       TextFormField(
-                        initialValue: state.discount == 0
-                            ? ''
-                            : state.discount.toString(),
-                        keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true),
+                        initialValue: state.discount == 0 ? '' : state.discount.toString(),
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
                         decoration: InputDecoration(
                           labelText: bl.discountCurrency(state.currencyCode),
-                          border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                         ),
-                        onChanged: (String v) =>
-                            cubit.setDiscount(double.tryParse(v) ?? 0),
+                        onChanged: (String v) => cubit.setDiscount(double.tryParse(v) ?? 0),
                       ),
                       if (state.vatRate > 0)
                         SwitchListTile.adaptive(
@@ -217,9 +218,7 @@ class _CreateInvoiceView extends StatelessWidget {
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.event_outlined),
                     title: Text(
-                      state.dueAt == null
-                          ? bl.noDueDate
-                          : DateFormat.yMMMd(locale).format(state.dueAt!),
+                      state.dueAt == null ? bl.noDueDate : formatDate(state.dueAt!),
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _pickDueDate(context),
@@ -232,8 +231,7 @@ class _CreateInvoiceView extends StatelessWidget {
                     maxLines: 2,
                     decoration: InputDecoration(
                       hintText: bl.notesHint,
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                     onChanged: cubit.setNotes,
                   ),
@@ -244,24 +242,18 @@ class _CreateInvoiceView extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       children: <Widget>[
-                        _TotalsRow(bl.subtotal, state.subtotal,
-                            state.currencyCode),
-                        if (state.discount > 0)
-                          _TotalsRow(bl.discount, -state.discount,
-                              state.currencyCode),
-                        if (state.applyVat)
-                          _TotalsRow(bl.vat, state.tax, state.currencyCode),
+                        _TotalsRow(bl.subtotal, state.subtotal, state.currencyCode),
+                        if (state.discount > 0) _TotalsRow(bl.discount, -state.discount, state.currencyCode),
+                        if (state.applyVat) _TotalsRow(bl.vat, state.tax, state.currencyCode),
                         const Divider(),
-                        _TotalsRow(bl.total, state.total, state.currencyCode,
-                            emphasize: true),
+                        _TotalsRow(bl.total, state.total, state.currencyCode, emphasize: true),
                       ],
                     ),
                   ),
                 ),
                 const SizedBox(height: 20),
                 RaqimoButton.filled(
-                  onPressed:
-                      (!state.canSubmit || submitting) ? null : cubit.submit,
+                  onPressed: (!state.canSubmit || submitting) ? null : cubit.submit,
                   label: bl.createInvoice,
                   loading: submitting,
                 ),
@@ -312,8 +304,7 @@ class _SectionCard extends StatelessWidget {
 }
 
 class _TotalsRow extends StatelessWidget {
-  const _TotalsRow(this.label, this.amount, this.currencyCode,
-      {this.emphasize = false});
+  const _TotalsRow(this.label, this.amount, this.currencyCode, {this.emphasize = false});
 
   final String label;
   final double amount;
@@ -322,9 +313,8 @@ class _TotalsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle? style = emphasize
-        ? Theme.of(context).textTheme.titleMedium
-        : Theme.of(context).textTheme.bodyMedium;
+    final TextStyle? style =
+        emphasize ? Theme.of(context).textTheme.titleMedium : Theme.of(context).textTheme.bodyMedium;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -360,9 +350,10 @@ const List<String> _kProductSuggestions = <String>[
 /// "No Material widget found" for the TextFormFields (the red error box that
 /// made invoices impossible to create).
 class _AddItemSheet extends StatefulWidget {
-  const _AddItemSheet({required this.currencyCode});
+  const _AddItemSheet({required this.currencyCode, required this.onAdd});
 
   final String currencyCode;
+  final void Function(InvoiceLineItem) onAdd;
 
   @override
   State<_AddItemSheet> createState() => _AddItemSheetState();
@@ -398,18 +389,11 @@ class _AddItemSheetState extends State<_AddItemSheet> {
   }
 
   Future<void> _openProductPicker() async {
-    final Product? product = await showModalBottomSheet<Product>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (_) => const ProductPickerSheet(),
-    );
+    final Product? product = await pickProduct(context);
+    if (!mounted) return;
     if (product != null) {
       setState(() => _pickedProduct = product);
-      _description.text = product.name;
+      _description.text = product.fullName;
       _unitPrice.text = product.unitPrice.toStringAsFixed(2);
       _recalc();
     }
@@ -418,7 +402,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
   void _submit() {
     setState(() => _submitted = true);
     if (_formKey.currentState!.validate()) {
-      Navigator.of(context).pop(
+      widget.onAdd(
         InvoiceLineItem(
           description: _description.text.trim(),
           quantity: double.parse(_quantity.text),
@@ -460,9 +444,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
             child: Form(
               key: _formKey,
-              autovalidateMode: _submitted
-                  ? AutovalidateMode.always
-                  : AutovalidateMode.disabled,
+              autovalidateMode: _submitted ? AutovalidateMode.always : AutovalidateMode.disabled,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
@@ -474,8 +456,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                         width: 40,
                         height: 4,
                         decoration: BoxDecoration(
-                          color:
-                              theme.colorScheme.onSurfaceVariant.withAlpha(76),
+                          color: theme.colorScheme.onSurfaceVariant.withAlpha(76),
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -497,8 +478,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
                         _pickedProduct!.name,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.primary),
+                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary),
                       ),
                     ),
                   const SizedBox(height: 12),
@@ -508,14 +488,12 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                         return const Iterable<String>.empty();
                       }
                       return _kProductSuggestions.where(
-                        (String s) =>
-                            s.toLowerCase().contains(value.text.toLowerCase()),
+                        (String s) => s.toLowerCase().contains(value.text.toLowerCase()),
                       );
                     },
                     onSelected: (String selection) {
                       _description.text = selection;
-                      _description.selection =
-                          TextSelection.collapsed(offset: selection.length);
+                      _description.selection = TextSelection.collapsed(offset: selection.length);
                       _qtyFocus.requestFocus();
                     },
                     fieldViewBuilder: (
@@ -543,10 +521,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                           ),
                         ),
                         onFieldSubmitted: (_) => _qtyFocus.requestFocus(),
-                        validator: (String? v) =>
-                            (v == null || v.trim().isEmpty)
-                                ? l.required
-                                : null,
+                        validator: (String? v) => (v == null || v.trim().isEmpty) ? l.required : null,
                       );
                     },
                   ),
@@ -559,8 +534,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                         child: TextFormField(
                           controller: _quantity,
                           focusNode: _qtyFocus,
-                          keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true),
+                          keyboardType: const TextInputType.numberWithOptions(decimal: true),
                           textInputAction: TextInputAction.next,
                           decoration: InputDecoration(
                             labelText: l.qty,
@@ -569,10 +543,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                             ),
                           ),
                           onFieldSubmitted: (_) => _priceFocus.requestFocus(),
-                          validator: (String? v) =>
-                              (double.tryParse(v ?? '') ?? 0) <= 0
-                                  ? l.enterQty
-                                  : null,
+                          validator: (String? v) => (double.tryParse(v ?? '') ?? 0) <= 0 ? l.enterQty : null,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -581,8 +552,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                         child: TextFormField(
                           controller: _unitPrice,
                           focusNode: _priceFocus,
-                          keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true),
+                          keyboardType: const TextInputType.numberWithOptions(decimal: true),
                           textInputAction: TextInputAction.done,
                           decoration: InputDecoration(
                             labelText: l.unitPrice,
@@ -591,10 +561,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                             ),
                           ),
                           onFieldSubmitted: (_) => _submit(),
-                          validator: (String? v) =>
-                              (double.tryParse(v ?? '') ?? -1) < 0
-                                  ? l.enterPrice
-                                  : null,
+                          validator: (String? v) => (double.tryParse(v ?? '') ?? -1) < 0 ? l.enterPrice : null,
                         ),
                       ),
                     ],
@@ -604,11 +571,8 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                     Align(
                       alignment: AlignmentDirectional.centerEnd,
                       child: Text(
-                        l.lineTotal +
-                            formatMoney(_lineTotal,
-                                currencyCode: widget.currencyCode),
-                        style: theme.textTheme.bodySmall
-                            ?.copyWith(color: theme.colorScheme.primary),
+                        l.lineTotal + formatMoney(_lineTotal, currencyCode: widget.currencyCode),
+                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary),
                       ),
                     ),
                   const SizedBox(height: 20),
@@ -639,5 +603,4 @@ class _AddItemSheetState extends State<_AddItemSheet> {
   }
 }
 
-String _pct(double r) =>
-    r == r.truncateToDouble() ? r.toStringAsFixed(0) : r.toStringAsFixed(1);
+String _pct(double r) => formatPercent(r);

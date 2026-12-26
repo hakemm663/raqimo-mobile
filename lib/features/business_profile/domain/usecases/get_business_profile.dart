@@ -10,6 +10,5 @@ class GetBusinessProfile implements UseCase<BusinessProfile, String> {
   final BusinessProfileRepository _repository;
 
   @override
-  Future<Either<Failure, BusinessProfile>> call(String businessId) =>
-      _repository.getProfile(businessId);
+  Future<Either<Failure, BusinessProfile>> call(String businessId) => _repository.getProfile(businessId);
 }

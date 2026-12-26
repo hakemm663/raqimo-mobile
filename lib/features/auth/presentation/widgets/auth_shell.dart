@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -81,7 +82,7 @@ class AuthShell extends StatelessWidget {
                 child: IconButton(
                   icon: const Icon(Icons.arrow_back),
                   onPressed: onBack,
-                  tooltip: 'Back',
+                  tooltip: AppLocalizations.of(context)!.authBack,
                 ),
               ),
           ],
@@ -97,11 +98,11 @@ class AuthOrDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    return Row(
       children: <Widget>[
-        Expanded(child: Divider()),
-        Padding(padding: EdgeInsets.symmetric(horizontal: 12), child: Text('or')),
-        Expanded(child: Divider()),
+        const Expanded(child: Divider()),
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text(AppLocalizations.of(context)!.authOr)),
+        const Expanded(child: Divider()),
       ],
     );
   }
@@ -169,7 +170,7 @@ class _BrandHeader extends StatelessWidget {
           const RaqimoBrandMark(iconSize: 52, fontSize: 30),
           const SizedBox(height: 14),
           Text(
-            'Your Business, Clearly.',
+            AppLocalizations.of(context)!.authTagline,
             style: AppTextStyles.title.copyWith(
               color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
               fontWeight: FontWeight.w500,

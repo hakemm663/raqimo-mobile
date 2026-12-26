@@ -6,7 +6,7 @@ store upload.
 
 ## 1. Build-time configuration (never committed)
 
-Create `dart_defines.json` from `dart_defines.example.json` (gitignored — keep it in your password manager / CI
+Create `dart_defines.prod.json` from `dart_defines.prod.example.json` (gitignored — keep it in your password manager / CI
 secrets) and pass it to every release build:
 
 ```json
@@ -40,32 +40,32 @@ Two product flavors are configured in `android/app/build.gradle.kts`.
 | `dev`  | `com.raqimo.app.dev` | Raqimo Dev | Daily development / QA install alongside prod |
 | `prod` | `com.raqimo.app`     | Raqimo     | Store / release builds |
 
-Create `dart_defines.dev.json` from `dart_defines.dev.json.example` for the
+Create `dart_defines.local.json` from `dart_defines.local.example.json` for the
 dev flavor (gitignored).
 
 **Run (hot-reload):**
 ```bash
 # dev
-flutter run --flavor dev  --dart-define-from-file=dart_defines.dev.json
+flutter run --flavor dev  --dart-define-from-file=dart_defines.local.json
 
 # prod (release-like, no hot reload)
-flutter run --flavor prod --dart-define-from-file=dart_defines.json
+flutter run --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 **Build APK:**
 ```bash
-flutter build apk --debug   --flavor dev  --dart-define-from-file=dart_defines.dev.json
-flutter build apk --release --flavor prod --dart-define-from-file=dart_defines.json
+flutter build apk --debug   --flavor dev  --dart-define-from-file=dart_defines.local.json
+flutter build apk --release --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 **Build App Bundle (Play Store):**
 ```bash
-flutter build appbundle --release --flavor prod --dart-define-from-file=dart_defines.json
+flutter build appbundle --release --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 **Default (no flavor) — still works for quick local debug:**
 ```bash
-flutter build apk --debug --dart-define-from-file=dart_defines.json
+flutter build apk --debug --dart-define-from-file=dart_defines.prod.json
 ```
 
 ---
@@ -87,7 +87,7 @@ flutter build apk --debug --dart-define-from-file=dart_defines.json
    ```
    Without this file a release build is signed with the debug key, which
    Play rejects — that is the guard.
-3. Build: `flutter build appbundle --release --flavor prod --dart-define-from-file=dart_defines.json`
+3. Build: `flutter build appbundle --release --flavor prod --dart-define-from-file=dart_defines.prod.json`
 4. Upload `build/app/outputs/bundle/release/app-prod-release.aab`. Enable Play App
    Signing.
 5. Data safety form: account (email, name), business & financial records
@@ -116,21 +116,21 @@ xcconfig files: `ios/Flutter/Debug-dev.xcconfig`, `Release-dev.xcconfig`, etc.
 **Run (hot-reload):**
 ```bash
 # dev
-flutter run --flavor dev  --dart-define-from-file=dart_defines.dev.json
+flutter run --flavor dev  --dart-define-from-file=dart_defines.local.json
 
 # prod
-flutter run --flavor prod --dart-define-from-file=dart_defines.json
+flutter run --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 **Build for simulator (test locally):**
 ```bash
-flutter build ios --simulator --debug --flavor dev  --dart-define-from-file=dart_defines.dev.json
-flutter build ios --simulator --debug --flavor prod --dart-define-from-file=dart_defines.json
+flutter build ios --simulator --debug --flavor dev  --dart-define-from-file=dart_defines.local.json
+flutter build ios --simulator --debug --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 **Build IPA (App Store):**
 ```bash
-flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.json
+flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 ### App Store Connect
@@ -142,7 +142,7 @@ flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.j
    Developer portal.
 3. Upload the APNs auth key (.p8) to Firebase → Project settings → Cloud
    Messaging, so FCM can deliver to iOS.
-4. Build: `flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.json`
+4. Build: `flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.prod.json`
    then upload with Transporter or Xcode Organizer.
 5. Privacy nutrition labels: same data as the Play data-safety form; no
    tracking. `ITSAppUsesNonExemptEncryption` is `false` (HTTPS only).
@@ -152,107 +152,43 @@ flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.j
 Usage descriptions present: camera (receipt photos), photo library (logo /
 receipt), microphone + speech recognition (talk to Raqimo AI).
 
-## 4. Fastlane + Firebase App Distribution (G2)
+## 4. Testers: Firebase App Distribution
 
-Fastlane files live under `android/fastlane/` and `ios/fastlane/`. A shared
-`Gemfile` and `fastlane/Pluginfile` at the repo root declare the dependencies.
+A merge to `development` runs `.github/workflows/distribute.yml`:
 
-### One-time setup
+1. every check of `ci.yml`;
+2. a signed prod APK with build number `100 + run number`, so phones see an update;
+3. a check that it is not signed with the debug key;
+4. upload to the Firebase group `my-testers`, which e-mails each tester.
 
-```bash
-# Install Fastlane (skip if already installed)
-brew install fastlane
-
-# Install the Firebase App Distribution plugin (run from repo root)
-fastlane add_plugin firebase_app_distribution
-
-# Get a Firebase CI token (used in CI secrets, not committed)
-firebase login:ci
-```
-
-Firebase App Distribution is in Firebase project **`hasebha-b398b`**.
-Obtain the Android and iOS App IDs from Firebase console →
-Project settings → General → Your apps → App ID.
-
-### Required secrets (CI environment variables — never committed)
-
-| Variable | Description |
-|----------|-------------|
-| `FIREBASE_TOKEN` | Output of `firebase login:ci` (or use service-account approach) |
-| `GOOGLE_APPLICATION_CREDENTIALS` | Path to Firebase service-account JSON (preferred for CI) |
-| `FIREBASE_ANDROID_APP_ID` | Android App ID, format `1:XXXXXXXXX:android:XXXXXXXX` |
-| `FIREBASE_IOS_APP_ID` | iOS App ID, format `1:XXXXXXXXX:ios:XXXXXXXX` |
-| `FIREBASE_TESTER_GROUPS` | Comma-separated tester group aliases, e.g. `qa-team` |
-| `DART_DEFINES_FILE` | Path to dart_defines.json (defaults to repo root) |
-
-For iOS distribution: `MATCH_GIT_URL` + `MATCH_PASSWORD` are also needed once
-code-signing profiles are set up with `fastlane match`.
-
-### Running the lanes
+Try the same path from a branch, before merging:
 
 ```bash
-# Android: prod AAB → Firebase App Distribution "testers" group (12 email invites)
-cd android
-fastlane android distribute
-
-# Android: prod AAB → Firebase App Distribution (generic, uses FIREBASE_TESTER_GROUPS env)
-cd android
-fastlane android beta
-
-# Android: dev debug APK → Firebase App Distribution (fast iteration)
-cd android
-fastlane android beta_dev
-
-# iOS: prod IPA → Firebase App Distribution (requires signing setup first)
-cd ios
-fastlane ios beta
-
-# iOS: TestFlight upload (stub — uncomment in ios/fastlane/Fastfile when ready)
-cd ios
-fastlane ios upload_tf
+gh workflow run distribute.yml --ref <branch>
+gh run watch
 ```
 
-### Android — 12-tester invite via Firebase App Distribution
+Anyone can check that an APK came from this repository:
+`gh attestation verify app-prod-release.apk --repo hakemm663/raqimo-mobile`.
 
-This is the owner's step-by-step for adding 12 testers and distributing:
+**On the phone:** open the e-mail, sign in with the invited Google account, install.
+Android updates an app in place only when both builds have the same signature. A copy
+from `flutter run` (debug key) or from Google Play (Google's key) has to be removed once.
 
-**Step 1 — Create the "testers" group in Firebase Console (one-time)**
-1. Open [Firebase Console](https://console.firebase.google.com) → Project `hasebha-b398b`.
-2. Navigate to **App Distribution** → **Testers and Groups** tab.
-3. Click **Add group** → set alias `testers` (this must match the `groups:` field in the Fastfile).
-4. Click **Add testers**, then paste the 12 tester email addresses (comma-separated or one per line).
-5. Save. Firebase sends invite emails automatically — testers must accept before you can distribute.
+**Testers:** Firebase Console, project `hasebha-b398b`, App Distribution, group `my-testers`.
 
-**Step 2 — Get a Firebase CI token (one-time)**
-```bash
-firebase login:ci
-# Copy the output token — store it as FIREBASE_TOKEN
-```
-Alternatively, download a Firebase service-account JSON (Firebase Console → Project settings →
-Service accounts → Generate new private key) and set `GOOGLE_APPLICATION_CREDENTIALS` to its path.
+**GitHub secrets** (names only, read by `tool/ci/restore_release_config.sh`):
+`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_PROPERTIES`, `GOOGLE_SERVICES_JSON`,
+`FIREBASE_OPTIONS_DART`, `DART_DEFINES_JSON`, `FIREBASE_SERVICE_ACCOUNT`.
 
-**Step 3 — Set your Android App ID**
-From Firebase Console → Project settings → General → Your apps: copy the Android App ID.
-Format: `1:328141579622:android:3bb7fe234b72d6c3c5d4a7` (already in `google-services.json`).
+**From this Mac:** `cd android && bundle exec fastlane android distribute`, with
+`FIREBASE_ANDROID_APP_ID` and `GOOGLE_APPLICATION_CREDENTIALS` set.
 
-**Step 4 — Distribute**
-```bash
-export FIREBASE_TOKEN="<token from step 2>"
-export FIREBASE_ANDROID_APP_ID="1:328141579622:android:3bb7fe234b72d6c3c5d4a7"
-# dart_defines.json must be present at the repo root (gitignored — copy from your password manager)
+## 5. Production
 
-cd android
-fastlane android distribute
-```
-
-The lane:
-1. Builds `app-prod-release.aab` (signed with the debug key unless `android/key.properties` is present).
-2. Uploads the AAB to Firebase App Distribution with `groups: "testers"`.
-3. Firebase sends install-link emails to all members of the "testers" group.
-
-**Note:** An AAB signed with the debug key will install via Firebase App Distribution for testing
-but cannot be uploaded to the Play Store. Add `android/key.properties` (see §3 above) for a
-production-signed build.
+After the testers' build is approved: PR `development` -> `main`, then a `v*` tag on `main`.
+`release.yml` builds the signed AAB with its mapping and symbols and opens a GitHub Release.
+Nothing uploads to Google Play by itself; the owner does that.
 
 ### iOS signing — owner action required
 

@@ -29,6 +29,12 @@ final class SectionError<T> extends HomeSection<T> {
   const SectionError(this.message);
 }
 
+/// No connectivity. Distinct from [SectionError] so the card can prompt a
+/// retry-when-online rather than a generic failure.
+final class SectionOffline<T> extends HomeSection<T> {
+  const SectionOffline();
+}
+
 /// Composite Home state: one [HomeSection] per screen area. Immutable; the
 /// cubit rebuilds it with [copyWith] as each section resolves. Widgets select
 /// the single field they render (smallest-scope rebuilds).

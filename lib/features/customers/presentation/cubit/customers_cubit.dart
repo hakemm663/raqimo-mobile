@@ -12,11 +12,22 @@ class CustomersCubit extends Cubit<CustomersState> {
   Future<void> load() async {
     emit(const CustomersLoading());
     final result = await _getCustomers(const GetCustomersParams());
+    if (isClosed) return;
     result.fold(
-      (Failure f) => emit(
-        CustomersError(mapFailureToMessage(f, fallback: 'Could not load customers.')),
-      ),
-      (List<Customer> customers) => emit(CustomersLoaded(customers)),
+      (Failure f) {
+        if (f is NetworkFailure) {
+          emit(const CustomersOffline());
+        } else {
+          emit(CustomersError(mapFailureToMessage(f, fallback: 'Could not load customers.')));
+        }
+      },
+      (List<Customer> customers) {
+        if (customers.isEmpty) {
+          emit(const CustomersEmpty());
+        } else {
+          emit(CustomersLoaded(customers));
+        }
+      },
     );
   }
 

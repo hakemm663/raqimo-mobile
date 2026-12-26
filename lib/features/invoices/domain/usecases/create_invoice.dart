@@ -10,8 +10,7 @@ class CreateInvoice implements UseCase<Invoice, CreateInvoiceParams> {
   final InvoiceRepository _repository;
 
   @override
-  Future<Either<Failure, Invoice>> call(CreateInvoiceParams params) =>
-      _repository.createInvoice(
+  Future<Either<Failure, Invoice>> call(CreateInvoiceParams params) => _repository.createInvoice(
         customerId: params.customerId,
         currency: params.currency,
         discountAmount: params.discountAmount,

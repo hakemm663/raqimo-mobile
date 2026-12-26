@@ -9,14 +9,11 @@ import '../theme/app_colors.dart';
 enum _Kind { success, error, info }
 
 abstract final class AppSnackbar {
-  static void success(BuildContext context, String message) =>
-      _show(context, message, _Kind.success);
+  static void success(BuildContext context, String message) => _show(context, message, _Kind.success);
 
-  static void error(BuildContext context, String message) =>
-      _show(context, message, _Kind.error);
+  static void error(BuildContext context, String message) => _show(context, message, _Kind.error);
 
-  static void info(BuildContext context, String message) =>
-      _show(context, message, _Kind.info);
+  static void info(BuildContext context, String message) => _show(context, message, _Kind.info);
 
   static void _show(BuildContext context, String message, _Kind kind) {
     final ThemeData theme = Theme.of(context);
@@ -28,14 +25,12 @@ abstract final class AppSnackbar {
       _Kind.info => (AppColors.brand, Icons.info_rounded),
     };
 
-    final Color surface =
-        isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface;
+    final Color surface = isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface;
 
     // Float above the frosted nav pill when inside the shell.
     // Nav pill: 62 px height + 8 px bottom margin + device safe area.
     // On screens without the nav this still lands above the home indicator.
-    final double snackBottom =
-        MediaQuery.viewPaddingOf(context).bottom + 78;
+    final double snackBottom = MediaQuery.viewPaddingOf(context).bottom + 78;
 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()

@@ -22,9 +22,8 @@ class CustomerStatementModel extends CustomerStatement {
         outstanding: (totalsJson['outstanding'] as num? ?? 0).toDouble(),
         invoiceCount: (totalsJson['invoice_count'] as num? ?? 0).toInt(),
       ),
-      invoices: invoicesJson
-          .map((e) => InvoiceListItemModel.fromJson(e as Map<String, dynamic>))
-          .toList(growable: false),
+      invoices:
+          invoicesJson.map((e) => InvoiceListItemModel.fromJson(e as Map<String, dynamic>)).toList(growable: false),
     );
   }
 }

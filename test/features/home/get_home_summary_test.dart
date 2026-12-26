@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:raqimo/core/error/failures.dart';
-import 'package:raqimo/core/usecases/usecase.dart';
 import 'package:raqimo/features/home/domain/entities/home_summary.dart';
 import 'package:raqimo/features/home/domain/repositories/home_repository.dart';
 import 'package:raqimo/features/home/domain/usecases/get_home_summary.dart';
@@ -10,7 +9,10 @@ class _FakeHomeRepo implements HomeRepository {
   _FakeHomeRepo(this.result);
   final Either<Failure, HomeSummary> result;
   @override
-  Future<Either<Failure, HomeSummary>> getSummary() async => result;
+  Future<Either<Failure, HomeSummary>> getSummary({String period = 'month', DateTime? from, DateTime? to}) async =>
+      result;
+  @override
+  Future<HomeSummary?> cachedSummary({String period = 'month', DateTime? from, DateTime? to}) async => null;
 }
 
 void main() {
@@ -27,16 +29,15 @@ void main() {
   test('returns the summary the backend repository provides', () async {
     final GetHomeSummary usecase = GetHomeSummary(_FakeHomeRepo(right(summary)));
 
-    final result = await usecase(const NoParams());
+    final result = await usecase(HomeSummaryParams.month);
 
     expect(result.getOrElse((_) => throw StateError('expected right')), summary);
   });
 
   test('propagates a repository failure', () async {
-    final GetHomeSummary usecase =
-        GetHomeSummary(_FakeHomeRepo(left(const ServerFailure())));
+    final GetHomeSummary usecase = GetHomeSummary(_FakeHomeRepo(left(const ServerFailure())));
 
-    final result = await usecase(const NoParams());
+    final result = await usecase(HomeSummaryParams.month);
 
     expect(result.isLeft(), isTrue);
   });

@@ -8,19 +8,20 @@ class AppUserModel extends AppUser {
     super.displayName,
     super.avatarUrl,
     super.providers,
+    super.mustChangePassword,
   });
 
   factory AppUserModel.fromSupabaseUser(User user) {
     final Map<String, dynamic> meta = user.userMetadata ?? const <String, dynamic>{};
-    final List<String> providers = (user.identities ?? const <UserIdentity>[])
-        .map((UserIdentity i) => i.provider)
-        .toList(growable: false);
+    final List<String> providers =
+        (user.identities ?? const <UserIdentity>[]).map((UserIdentity i) => i.provider).toList(growable: false);
     return AppUserModel(
       id: user.id,
       email: user.email,
       displayName: meta['display_name'] as String? ?? meta['full_name'] as String?,
       avatarUrl: meta['avatar_url'] as String?,
       providers: providers,
+      mustChangePassword: meta['must_change_password'] == true,
     );
   }
 }

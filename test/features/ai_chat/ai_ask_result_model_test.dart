@@ -14,7 +14,9 @@ void main() {
           'tool': 'create_invoice',
           'arguments': <String, dynamic>{
             'customer_name': 'Mona',
-            'items': <dynamic>[<String, dynamic>{'description': 'Logo', 'quantity': 1, 'unit_price': null}],
+            'items': <dynamic>[
+              <String, dynamic>{'description': 'Logo', 'quantity': 1, 'unit_price': null}
+            ],
           },
           'summary': 'Invoice for Mona: 1 × Logo',
           'problems': <dynamic>['A price is missing.'],
@@ -30,7 +32,13 @@ void main() {
   test('a proposal without problems can be confirmed', () {
     final result = AiAskResultModel.fromJson(<String, dynamic>{
       'type': 'proposal',
-      'proposals': <dynamic>[<String, dynamic>{'id': 'p2', 'tool': 'record_expense', 'arguments': <String, dynamic>{'amount': 50}}],
+      'proposals': <dynamic>[
+        <String, dynamic>{
+          'id': 'p2',
+          'tool': 'record_expense',
+          'arguments': <String, dynamic>{'amount': 50}
+        }
+      ],
     });
     expect(result.message.proposals.single.canConfirm, isTrue);
   });

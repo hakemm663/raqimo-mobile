@@ -1,64 +1,131 @@
 import 'package:flutter/material.dart';
+import 'package:markdown_widget/markdown_widget.dart';
+
+import '../../../../core/ui/ai_orb.dart';
+import 'answer_actions_bar.dart';
+import 'plan_card.dart';
+import 'source_chips.dart';
+import 'working_line.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../core/utils/money_formatter.dart';
 import '../../domain/entities/chat_message.dart';
+import '../services/ai_tts_service.dart';
 
-/// A single conversation turn. User turns are end-aligned brand bubbles;
-/// assistant turns are start-aligned with a Raqimo avatar, markdown-lite
-/// formatting, and — when the AI proposes a write — a rich review card that
-/// shows exactly what will be created before the user confirms.
+/// A single conversation turn.
 ///
-/// All alignments use [AlignmentDirectional] / [BorderRadiusDirectional] so
-/// the layout mirrors correctly under Arabic RTL.
+/// User turns: brand-gradient bubble, end-aligned.
+/// Assistant turns: start-aligned with the Raqimo avatar. Each part renders
+/// only when the server sent it:
+///  1. Working line (steps summary / streaming label)
+///  2. Plan card (multi-step, ticked as it goes)
+///  3. Answer as Markdown (headings, lists, tables — wide tables scroll)
+///  4. Action cards (proposals)
+///  5. Source chips
+///  6. Suggestion chips
+/// Under a completed answer: copy, share, read aloud, try again.
 class ChatBubble extends StatelessWidget {
   const ChatBubble({
     required this.message,
+    required this.tts,
     this.onConfirmProposal,
     this.onRejectProposal,
+    this.onSuggestionTap,
+    this.onRetry,
     super.key,
   });
 
   final ChatMessage message;
+  final AiTtsService tts;
   final void Function(String proposalId)? onConfirmProposal;
   final void Function(String proposalId)? onRejectProposal;
+  final void Function(String suggestion)? onSuggestionTap;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
-    final bool isUser = message.role == ChatRole.user;
-    final double maxW = MediaQuery.of(context).size.width * 0.82;
-
-    if (isUser) {
-      return Align(
-        // Always trail toward the "user side" in whatever direction the app runs.
-        alignment: AlignmentDirectional.centerEnd,
-        child: Container(
-          constraints: BoxConstraints(maxWidth: maxW),
-          margin: const EdgeInsets.symmetric(vertical: 5),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: const BoxDecoration(
-            color: AppColors.brand,
-            borderRadius: BorderRadiusDirectional.only(
-              topStart: Radius.circular(18),
-              topEnd: Radius.circular(18),
-              bottomStart: Radius.circular(18),
-              // "tail" points toward the trailing (user) side
-              bottomEnd: Radius.circular(4),
-            ),
-          ),
-          child: Text(message.content,
-              style: const TextStyle(color: Colors.white, height: 1.35)),
-        ),
-      );
+    if (message.role == ChatRole.user) {
+      return _UserBubble(message: message);
     }
+    return _AssistantBubble(
+      message: message,
+      tts: tts,
+      onConfirmProposal: onConfirmProposal,
+      onRejectProposal: onRejectProposal,
+      onSuggestionTap: onSuggestionTap,
+      onRetry: onRetry,
+    );
+  }
+}
 
-    // Assistant — avatar fixed at the physical start; content trails.
-    // textDirection: TextDirection.ltr keeps the avatar on the left even
-    // when the app locale is Arabic (conventional chat-app layout).
+// ── User bubble ───────────────────────────────────────────────────────────
+
+class _UserBubble extends StatelessWidget {
+  const _UserBubble({required this.message});
+  final ChatMessage message;
+
+  @override
+  Widget build(BuildContext context) {
+    final double maxW = MediaQuery.of(context).size.width * 0.78;
+    return Align(
+      alignment: AlignmentDirectional.centerEnd,
+      child: Container(
+        constraints: BoxConstraints(maxWidth: maxW),
+        margin: const EdgeInsets.symmetric(vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(colors: <Color>[
+            AppColors.brandBlue.withValues(alpha: 0.85),
+            AppColors.brandTeal.withValues(alpha: 0.80),
+          ]),
+          border: Border.all(color: const Color(0xFF7DD3FC).withValues(alpha: 0.25)),
+          borderRadius: const BorderRadiusDirectional.only(
+            topStart: Radius.circular(18),
+            topEnd: Radius.circular(18),
+            bottomStart: Radius.circular(18),
+            bottomEnd: Radius.circular(4),
+          ),
+        ),
+        child: Text(
+          message.content,
+          style: const TextStyle(color: Colors.white, height: 1.35),
+        ),
+      ),
+    );
+  }
+}
+
+// ── Assistant bubble ──────────────────────────────────────────────────────
+
+class _AssistantBubble extends StatelessWidget {
+  const _AssistantBubble({
+    required this.message,
+    required this.tts,
+    this.onConfirmProposal,
+    this.onRejectProposal,
+    this.onSuggestionTap,
+    this.onRetry,
+  });
+
+  final ChatMessage message;
+  final AiTtsService tts;
+  final void Function(String)? onConfirmProposal;
+  final void Function(String)? onRejectProposal;
+  final void Function(String)? onSuggestionTap;
+  final VoidCallback? onRetry;
+
+  bool get _isDone => message.streamStatus == ChatStreamStatus.done;
+  bool get _isAborted => message.streamStatus == ChatStreamStatus.aborted;
+  bool get _isError => message.streamStatus == ChatStreamStatus.error;
+  bool get _isStreaming =>
+      message.streamStatus == ChatStreamStatus.streaming || message.streamStatus == ChatStreamStatus.pending;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
-        textDirection: TextDirection.ltr,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           const _AiAvatar(),
@@ -67,34 +134,49 @@ class ChatBubble extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                if (message.content.trim().isNotEmpty)
-                  Container(
-                    constraints: BoxConstraints(maxWidth: maxW),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardTheme.color,
-                      borderRadius: const BorderRadiusDirectional.only(
-                        // "tail" points toward the avatar at the start
-                        topStart: Radius.circular(4),
-                        topEnd: Radius.circular(18),
-                        bottomStart: Radius.circular(18),
-                        bottomEnd: Radius.circular(18),
-                      ),
-                      border:
-                          Border.all(color: Theme.of(context).dividerColor),
+                // ── 1. Working line ───────────────────────────────────────
+                if (message.steps.isNotEmpty || _isStreaming)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: WorkingLine(
+                      steps: message.steps,
+                      streamStatus: message.streamStatus,
                     ),
-                    child: _MarkdownLite(text: message.content),
                   ),
-                for (final AiProposal proposal in message.proposals)
-                  _ProposalCard(
-                    proposal: proposal,
-                    onConfirm: onConfirmProposal == null
-                        ? null
-                        : () => onConfirmProposal!(proposal.id),
-                    onReject: onRejectProposal == null
-                        ? null
-                        : () => onRejectProposal!(proposal.id),
+
+                // ── 2. Plan card ──────────────────────────────────────────
+                if (message.plan != null) PlanCard(plan: message.plan!, steps: message.steps),
+
+                // ── 3. Answer ─────────────────────────────────────────────
+                if (message.content.isNotEmpty) _AnswerBody(text: message.content),
+
+                // ── Aborted / error notices ───────────────────────────────
+                if (_isAborted) _NoticeText(l.aiAnswerAborted),
+                if (_isError && message.content.isEmpty) _NoticeText(l.aiAnswerError, isError: true),
+
+                // ── 4. Action cards ───────────────────────────────────────
+                ...message.proposals.map((AiProposal p) => _ProposalCard(
+                      proposal: p,
+                      onConfirm: onConfirmProposal == null ? null : () => onConfirmProposal!(p.id),
+                      onReject: onRejectProposal == null ? null : () => onRejectProposal!(p.id),
+                    )),
+
+                // ── 5. Sources ────────────────────────────────────────────
+                if (_isDone && message.citations.isNotEmpty) SourceChips(citations: message.citations),
+
+                // ── 6. Suggestions ────────────────────────────────────────
+                if (_isDone && message.suggestions.isNotEmpty)
+                  SuggestionChipsBar(
+                    suggestions: message.suggestions,
+                    onTap: onSuggestionTap ?? (_) {},
+                  ),
+
+                // ── Under-answer actions ──────────────────────────────────
+                if (_isDone && message.content.isNotEmpty)
+                  AnswerActionsBar(
+                    text: message.content,
+                    tts: tts,
+                    onRetry: onRetry ?? () {},
                   ),
               ],
             ),
@@ -107,110 +189,61 @@ class ChatBubble extends StatelessWidget {
 
 class _AiAvatar extends StatelessWidget {
   const _AiAvatar();
+  @override
+  Widget build(BuildContext context) => const AiOrb(size: 30);
+}
 
+class _NoticeText extends StatelessWidget {
+  const _NoticeText(this.text, {this.isError = false});
+  final String text;
+  final bool isError;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 30,
-      height: 30,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: AppColors.heroGradient),
-        borderRadius: BorderRadius.circular(9),
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: 13,
+        color: isError ? AppColors.warning : Theme.of(context).colorScheme.onSurfaceVariant,
+        fontStyle: FontStyle.italic,
       ),
-      child: const Icon(Icons.auto_awesome, size: 16, color: Colors.white),
     );
   }
 }
 
-/// Minimal markdown: **bold**, `- ` / `* ` bullets, `1.` numbered lines,
-/// and blank-line paragraph spacing. Avoids a heavy markdown dependency
-/// while making the AI's structured answers readable.
-class _MarkdownLite extends StatelessWidget {
-  const _MarkdownLite({required this.text});
+// ── Markdown body with horizontal-scroll tables ───────────────────────────
+
+class _AnswerBody extends StatelessWidget {
+  const _AnswerBody({required this.text});
   final String text;
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle base = Theme.of(context).textTheme.bodyMedium!
-        .copyWith(height: 1.4);
-    final List<String> lines = text.trim().split('\n');
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final MarkdownConfig config = dark
+        ? MarkdownConfig.darkConfig.copy(configs: <WidgetConfig>[
+            const PreConfig(textStyle: TextStyle(fontSize: 13)),
+          ])
+        : MarkdownConfig.defaultConfig.copy(configs: <WidgetConfig>[
+            const PreConfig(textStyle: TextStyle(fontSize: 13)),
+          ]);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        for (final String raw in lines)
-          if (raw.trim().isEmpty)
-            const SizedBox(height: 8)
-          else
-            Padding(
-              padding: const EdgeInsets.only(bottom: 2),
-              child: _line(context, raw, base),
-            ),
-      ],
+    return MarkdownWidget(
+      data: text,
+      config: config,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
     );
-  }
-
-  Widget _line(BuildContext context, String raw, TextStyle base) {
-    final String trimmed = raw.trimLeft();
-    final bool bullet = trimmed.startsWith('- ') || trimmed.startsWith('* ');
-    final RegExpMatch? numbered =
-        RegExp(r'^(\d+)\.\s+(.*)').firstMatch(trimmed);
-
-    if (bullet) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Padding(
-            // end-padding separates the dot from the text in both LTR + RTL
-            padding: const EdgeInsetsDirectional.only(top: 6, end: 8, start: 2),
-            child: Container(
-                width: 5,
-                height: 5,
-                decoration: const BoxDecoration(
-                    color: AppColors.brand, shape: BoxShape.circle)),
-          ),
-          Expanded(child: _rich(trimmed.substring(2), base)),
-        ],
-      );
-    }
-    if (numbered != null) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 6),
-            child: Text('${numbered.group(1)}.',
-                style: base.copyWith(
-                    fontWeight: FontWeight.w700, color: AppColors.brand)),
-          ),
-          Expanded(child: _rich(numbered.group(2) ?? '', base)),
-        ],
-      );
-    }
-    return _rich(trimmed, base);
-  }
-
-  /// Renders inline **bold** spans.
-  Widget _rich(String text, TextStyle base) {
-    final List<InlineSpan> spans = <InlineSpan>[];
-    final RegExp bold = RegExp(r'\*\*(.+?)\*\*');
-    int last = 0;
-    for (final RegExpMatch m in bold.allMatches(text)) {
-      if (m.start > last) {
-        spans.add(TextSpan(text: text.substring(last, m.start)));
-      }
-      spans.add(TextSpan(
-          text: m.group(1),
-          style: const TextStyle(fontWeight: FontWeight.w700)));
-      last = m.end;
-    }
-    if (last < text.length) spans.add(TextSpan(text: text.substring(last)));
-    return Text.rich(TextSpan(style: base, children: spans));
   }
 }
 
+// ── Proposal (action) card ────────────────────────────────────────────────
+
 class _ProposalCard extends StatelessWidget {
-  const _ProposalCard({required this.proposal, this.onConfirm, this.onReject});
+  const _ProposalCard({
+    required this.proposal,
+    this.onConfirm,
+    this.onReject,
+  });
 
   final AiProposal proposal;
   final VoidCallback? onConfirm;
@@ -219,20 +252,66 @@ class _ProposalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final (String title, IconData icon) = switch (proposal.tool) {
-      'create_invoice' => (l.newInvoice, Icons.receipt_long),
-      'record_expense' => (l.newExpense, Icons.payments_outlined),
-      'record_payment' => (l.recordPayment, Icons.check_circle_outline),
-      _ => (l.confirmAction, Icons.auto_awesome),
+    final ThemeData theme = Theme.of(context);
+
+    // Saving — both buttons disabled.
+    if (proposal.outcome == ProposalOutcome.saving) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(children: <Widget>[
+          const SizedBox(
+            width: 15,
+            height: 15,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+          const SizedBox(width: 8),
+          Text(l.aiProposalSaving, style: theme.textTheme.bodySmall),
+        ]),
+      );
+    }
+
+    // Already acted on — show a one-line summary.
+    if (proposal.outcome == ProposalOutcome.confirmed || proposal.outcome == ProposalOutcome.rejected) {
+      final bool confirmed = proposal.outcome == ProposalOutcome.confirmed;
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(children: <Widget>[
+          Icon(
+            confirmed ? Icons.check_circle_outline : Icons.cancel_outlined,
+            size: 15,
+            color: confirmed ? AppColors.brandTeal : theme.colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(width: 6),
+          Text(
+            confirmed ? l.aiProposalSaved : l.aiProposalCancelled,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: confirmed ? AppColors.brandTeal : theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ]),
+      );
+    }
+
+    final (String title, IconData icon) = switch (proposal.kind) {
+      ProposalKind.invoice => (l.aiProposalInvoice, Icons.receipt_long),
+      ProposalKind.expense => (l.aiProposalExpense, Icons.payments_outlined),
+      ProposalKind.payment => (l.aiProposalPayment, Icons.check_circle_outline),
+      ProposalKind.task => (l.aiProposalTask, Icons.task_alt),
+      ProposalKind.customer => (l.aiProposalCustomer, Icons.person_outline),
+      ProposalKind.product => (l.aiProposalProduct, Icons.inventory_2_outlined),
+      ProposalKind.order => (l.aiProposalOrder, Icons.shopping_bag_outlined),
+      ProposalKind.other => (l.aiProposalOther, Icons.auto_awesome),
     };
+
     return Container(
       constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.82),
       margin: const EdgeInsets.only(top: 8, bottom: 4),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: <Color>[AppColors.brand.withValues(alpha: 0.10), AppColors.brandBlue.withValues(alpha: 0.08)],
-        ),
+        gradient: LinearGradient(colors: <Color>[
+          AppColors.brand.withValues(alpha: 0.10),
+          AppColors.brandBlue.withValues(alpha: 0.08),
+        ]),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.brand.withValues(alpha: 0.4)),
       ),
@@ -242,17 +321,67 @@ class _ProposalCard extends StatelessWidget {
           Row(children: <Widget>[
             Icon(icon, size: 18, color: AppColors.brand),
             const SizedBox(width: 6),
-            Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-            const Spacer(),
+            Expanded(
+              child: Text(title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+            ),
+            const SizedBox(width: 6),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(color: AppColors.warning.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(20)),
+              decoration: BoxDecoration(
+                  color: AppColors.warning.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(20)),
               child: Text(l.aiReview,
                   style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.warning)),
             ),
           ]),
           const SizedBox(height: 10),
-          _ProposalSummary(proposal: proposal),
+          if (proposal.summary != null)
+            Text(
+              proposal.summary!,
+              style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          // Show key fields from the proposal payload.
+          if (proposal.fields != null && proposal.fields!.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 8),
+            ...proposal.fields!.entries
+                .where((MapEntry<String, dynamic> e) => e.value != null)
+                .map((MapEntry<String, dynamic> e) => Padding(
+                      padding: const EdgeInsets.only(bottom: 3),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            '${e.key}: ',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              e.value.toString(),
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )),
+          ],
+          // Show failure reason if a previous save attempt failed.
+          if (proposal.failureReason != null) ...<Widget>[
+            const SizedBox(height: 8),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.negative.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                proposal.failureReason!,
+                style: theme.textTheme.bodySmall?.copyWith(color: AppColors.negative),
+              ),
+            ),
+          ],
           if (proposal.problems.isNotEmpty) ...<Widget>[
             const SizedBox(height: 10),
             Container(
@@ -263,115 +392,39 @@ class _ProposalCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-                for (final String p in proposal.problems)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 2),
-                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-                      const Icon(Icons.warning_amber_rounded, size: 16, color: AppColors.warning),
-                      const SizedBox(width: 6),
-                      Expanded(child: Text(p, style: Theme.of(context).textTheme.bodySmall)),
-                    ]),
-                  ),
+                ...proposal.problems.map((String p) => Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                        const Icon(Icons.warning_amber_rounded, size: 15, color: AppColors.warning),
+                        const SizedBox(width: 6),
+                        Expanded(child: Text(p, style: theme.textTheme.bodySmall)),
+                      ]),
+                    )),
                 const SizedBox(height: 4),
-                Text(l.aiMissingDetails,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic)),
+                Text(l.aiMissingDetails, style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic)),
               ]),
             ),
           ],
           const SizedBox(height: 12),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: onReject,
-                  style: OutlinedButton.styleFrom(foregroundColor: AppColors.negative),
-                  child: Text(l.cancel),
-                ),
+          Row(children: <Widget>[
+            Expanded(
+              child: OutlinedButton(
+                onPressed: proposal.canAct ? onReject : null,
+                style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.onSurfaceVariant),
+                child: Text(l.cancel),
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: proposal.canConfirm ? onConfirm : null,
-                  icon: const Icon(Icons.check, size: 18),
-                  label: Text(l.confirm),
-                ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: FilledButton.icon(
+                onPressed: proposal.canConfirm ? onConfirm : null,
+                icon: const Icon(Icons.check, size: 18),
+                label: Text(l.confirm),
               ),
-            ],
-          ),
+            ),
+          ]),
         ],
       ),
     );
-  }
-}
-
-/// Renders exactly what will be saved (the backend's normalised arguments,
-/// snake_case) so the owner knows what they are approving.
-class _ProposalSummary extends StatelessWidget {
-  const _ProposalSummary({required this.proposal});
-  final AiProposal proposal;
-
-  @override
-  Widget build(BuildContext context) {
-    final Map<String, dynamic> a = proposal.arguments;
-    final String currency = (a['currency'] as String?) ?? 'EGP';
-    final List<Widget> rows = <Widget>[];
-
-    void kv(String label, String? value, {Color? color}) {
-      if (value == null || value.isEmpty) return;
-      rows.add(Padding(
-        padding: const EdgeInsets.symmetric(vertical: 3),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-          SizedBox(width: 92, child: Text(label, style: Theme.of(context).textTheme.bodySmall)),
-          Expanded(
-            child: Text(value,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600, color: color)),
-          ),
-        ]),
-      ));
-    }
-
-    String? money(dynamic v) => v is num ? formatMoney(v.toDouble(), currencyCode: currency) : null;
-
-    final AppLocalizations l = AppLocalizations.of(context)!;
-    switch (proposal.tool) {
-      case 'create_invoice':
-        final String? name = a['customer_name'] as String?;
-        kv(l.customer,
-            name == null ? l.noCustomer : (a['new_customer'] == true ? l.newCustomerSuffix(name) : name));
-        double subtotal = 0;
-        final dynamic items = a['items'];
-        if (items is List) {
-          for (final dynamic it in items) {
-            final Map<String, dynamic> m = (it as Map).cast<String, dynamic>();
-            final num qty = (m['quantity'] as num?) ?? 1;
-            final num? price = m['unit_price'] as num?;
-            if (price != null) subtotal += qty * price;
-            kv(l.aiItem, '${m['description'] ?? ''} × $qty — ${money(price) ?? l.aiPriceQuestion}',
-                color: price == null ? AppColors.warning : null);
-          }
-        }
-        final num discount = (a['discount'] as num?) ?? 0;
-        if (discount > 0) kv(l.discount, money(discount));
-        kv(l.aiDue, a['due_date'] as String?);
-        kv(l.aiBeforeVat, money((subtotal - discount).clamp(0, double.infinity)));
-      case 'record_expense':
-        kv(l.labelAmount, money(a['amount']) ?? l.aiMissing);
-        kv(l.category, a['category'] as String?);
-        kv(l.itemDescription, a['description'] as String?);
-        kv(l.date, a['spent_at'] as String?);
-      case 'record_payment':
-        kv(l.invoiceTitle, a['invoice_number'] as String?);
-        kv(l.labelAmount, money(a['amount']) ?? l.aiMissing);
-        kv(l.aiMethod, a['method'] as String?);
-        kv(l.date, a['paid_at'] as String?);
-      default:
-        if (proposal.summary != null) kv('', proposal.summary);
-    }
-
-    if (rows.isEmpty) {
-      return Text(proposal.summary ?? l.aiConfirmProceed,
-          style: Theme.of(context).textTheme.bodyMedium);
-    }
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: rows);
   }
 }

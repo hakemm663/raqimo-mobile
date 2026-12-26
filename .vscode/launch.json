@@ -2,19 +2,26 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Raqimo (dev)",
+      "name": "Raqimo (live API)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
-      "args": ["--dart-define-from-file=dart_defines.json"]
+      "args": ["--flavor", "prod", "--dart-define-from-file=dart_defines.prod.json"]
     },
     {
-      "name": "Raqimo (profile)",
+      "name": "Raqimo (local API)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": ["--flavor", "dev", "--dart-define-from-file=dart_defines.local.json"]
+    },
+    {
+      "name": "Raqimo (profile, live API)",
       "request": "launch",
       "type": "dart",
       "flutterMode": "profile",
       "program": "lib/main.dart",
-      "args": ["--dart-define-from-file=dart_defines.json"]
+      "args": ["--flavor", "prod", "--dart-define-from-file=dart_defines.prod.json"]
     }
   ]
 }

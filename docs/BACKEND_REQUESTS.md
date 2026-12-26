@@ -531,3 +531,36 @@ any Dart code (e.g. a hidden debug button, Flutter DevTools console, or a
 temporary `ElevatedButton.onPressed` in the home page). This calls
 `flutter_local_notifications` directly and bypasses FCM entirely — it works
 on the Android emulator even without Google Play services.
+
+---
+
+## Found while testing the live web app (2026-12-24)
+
+1. **AI cannot filter orders.** `ai-agent/app/tools.py` `list_orders` offers `pending, confirmed, shipped, delivered, cancelled, refunded`; the API (`commerce.dto.ts` `ORDER_STATUSES`) accepts `draft, confirmed, fulfilling, ready, dispatched, delivered, cancelled`. Any other value is refused. Use the API's list, and add a test that compares the two.
+2. **One failed read loses the whole answer.** `ai-agent/app/agent.py` replies "I couldn't finish that" though three of four reads worked. Answer from what was read and name the missing part.
+3. **Time left has no upper limit** (`os_delivery_live()`): 44,163 minutes was shown. Save null above about 240 minutes. The phone app now hides it.
+4. **Orders to prepare** counts orders that are already `ready` (`attention.service.ts`).
+5. **Follow-ups due** on Home says 0 while the Follow-ups page says 2 today. Use one rule.
+6. **AI "spending more than you collect each month"** uses an average but does not name the period, so it contradicts this month's figures.
+
+Still wanted by the phone app: employee photo upload on `/me`; an idempotency key on `POST /commerce/orders`; cash collected and courier name in the deliveries list; last event in the invoice list; attention items as fields instead of text; one search across the business.
+
+## Orders (2026-12-25)
+
+1. `POST /commerce/orders` with `status: confirmed`: if taking the stock fails, the order stays behind as a draft and the phone only sees an error. A second try makes a second draft. Remove the draft, or do both in one transaction.
+2. Cancelling an invoiced order leaves its invoice open. The phone tells the person to cancel the invoice too.
+3. `GET /commerce/orders` search covers the order number and notes, not the customer's name. It also takes one `status` at a time, so "To prepare" needs three calls.
+
+## Cashier and stock (2026-12-25)
+
+1. **Shifts for the manager.** The shift endpoints return only the caller's own shift. The owner cannot see who has an open drawer, or past shifts with counted cash and difference. Wanted: `GET /commerce/pos/shifts?from&to` for owner, admin and accountant. Until then the review page shows the `shift_difference` notifications.
+2. **List of returns** for the manager, with who recorded them. Today only the notifications tell.
+3. `POST /commerce/orders/:id/checkout`: if it is refused after the order was made, the confirmed order stays behind and keeps its stock. Same cause as Orders 1.
+4. The receipt has `invoiceNumber` but no `invoiceId`, so the phone cannot open the invoice from it.
+
+## Messages (2026-12-25)
+
+1. **Long chats show old messages.** `GET /social/conversations/:id` orders by date ascending with a limit of 200, so after 200 messages the newest ones are missing, on the web too. Return the newest 200, and take `before` for older ones.
+2. A key against double sending on `POST /social/conversations/:id/messages` and `/attachments`. When the line drops, the phone cannot know if the message left. It keeps the text and asks the person to check the chat first.
+3. `social_message` notifications name the chat `conversationId`; every other type uses `entity_id`. The phone reads both.
+4. `GET /workspace/today` has no number of chats waiting for a reply. With it, Home and the Work list could show it.

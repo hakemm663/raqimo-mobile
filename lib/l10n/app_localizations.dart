@@ -62,8 +62,7 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,8 +82,7 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -93,10 +90,7 @@ abstract class AppLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('ar'),
-    Locale('en')
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('ar'), Locale('en')];
 
   /// No description provided for @dashboardGreeting.
   ///
@@ -104,11 +98,11 @@ abstract class AppLocalizations {
   /// **'Good morning 👋'**
   String get dashboardGreeting;
 
-  /// No description provided for @netProfit.
+  /// No description provided for @cashLeft.
   ///
   /// In en, this message translates to:
-  /// **'Net Profit'**
-  String get netProfit;
+  /// **'Cash left'**
+  String get cashLeft;
 
   /// No description provided for @revenue.
   ///
@@ -205,42 +199,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get started'**
   String get onboardingGetStarted;
-
-  /// No description provided for @onboardingSlide1Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice in seconds'**
-  String get onboardingSlide1Title;
-
-  /// No description provided for @onboardingSlide1Body.
-  ///
-  /// In en, this message translates to:
-  /// **'Create professional Egyptian-format invoices and share them by link or WhatsApp.'**
-  String get onboardingSlide1Body;
-
-  /// No description provided for @onboardingSlide2Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Your AI Accountant'**
-  String get onboardingSlide2Title;
-
-  /// No description provided for @onboardingSlide2Body.
-  ///
-  /// In en, this message translates to:
-  /// **'Just say \"create an invoice for...\" — in Arabic or English — and it fills the form.'**
-  String get onboardingSlide2Body;
-
-  /// No description provided for @onboardingSlide3Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Know your numbers'**
-  String get onboardingSlide3Title;
-
-  /// No description provided for @onboardingSlide3Body.
-  ///
-  /// In en, this message translates to:
-  /// **'Live profit, expenses, and collection insights, without spreadsheets.'**
-  String get onboardingSlide3Body;
 
   /// No description provided for @authWelcomeBack.
   ///
@@ -1596,8 +1554,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Hi {name}, here is your invoice {number} for {amount}:\n{url}'**
-  String whatsAppInvoiceMessage(
-      String name, String number, String amount, String url);
+  String whatsAppInvoiceMessage(String name, String number, String amount, String url);
 
   /// No description provided for @recordPaymentSubtitle.
   ///
@@ -1638,7 +1595,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeMoneyKept.
   ///
   /// In en, this message translates to:
-  /// **'Money you kept'**
+  /// **'Cash left'**
   String get homeMoneyKept;
 
   /// No description provided for @homeLossLabel.
@@ -2124,7 +2081,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifSettingsTypesSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'NOTIFICATION TYPES'**
+  /// **'What you want to hear about'**
   String get notifSettingsTypesSectionTitle;
 
   /// No description provided for @notifSettingsPermissionBanner.
@@ -2445,18 +2402,6 @@ abstract class AppLocalizations {
   /// **'Current plan'**
   String get subCurrentPlan;
 
-  /// No description provided for @subEnds.
-  ///
-  /// In en, this message translates to:
-  /// **'Ends {date}'**
-  String subEnds(String date);
-
-  /// No description provided for @subRenews.
-  ///
-  /// In en, this message translates to:
-  /// **'Renews {date}'**
-  String subRenews(String date);
-
   /// No description provided for @subPopular.
   ///
   /// In en, this message translates to:
@@ -2469,59 +2414,11 @@ abstract class AppLocalizations {
   /// **'Free'**
   String get subFree;
 
-  /// No description provided for @subPerMonth.
-  ///
-  /// In en, this message translates to:
-  /// **' / month'**
-  String get subPerMonth;
-
-  /// No description provided for @subCurrentPlanButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Current plan'**
-  String get subCurrentPlanButton;
-
-  /// No description provided for @subUpgradeTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Upgrade to {name}'**
-  String subUpgradeTo(String name);
-
-  /// No description provided for @subCancelSubscription.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel subscription'**
-  String get subCancelSubscription;
-
-  /// No description provided for @subCancelTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel subscription?'**
-  String get subCancelTitle;
-
-  /// No description provided for @subCancelBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your plan stays active until the end of the current period, then reverts to Free.'**
-  String get subCancelBody;
-
   /// No description provided for @subKeepPlan.
   ///
   /// In en, this message translates to:
   /// **'Keep plan'**
   String get subKeepPlan;
-
-  /// No description provided for @subCancelPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel plan'**
-  String get subCancelPlan;
-
-  /// No description provided for @subUpgradeDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Upgrade your plan'**
-  String get subUpgradeDialogTitle;
 
   /// No description provided for @subCheckoutUnavailableBody.
   ///
@@ -2529,83 +2426,11 @@ abstract class AppLocalizations {
   /// **'Online checkout is temporarily unavailable.\n\nEmail us at raqimosupport@gmail.com and we\'ll upgrade your account within one business day.'**
   String get subCheckoutUnavailableBody;
 
-  /// No description provided for @subSendEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Send email'**
-  String get subSendEmail;
-
   /// No description provided for @subCouldNotOpenPayment.
   ///
   /// In en, this message translates to:
   /// **'Could not open the payment page'**
   String get subCouldNotOpenPayment;
-
-  /// No description provided for @subFreeInvoiceLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'Up to 10 invoices / month'**
-  String get subFreeInvoiceLimit;
-
-  /// No description provided for @subFreeExpenseTracking.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense tracking'**
-  String get subFreeExpenseTracking;
-
-  /// No description provided for @subFreeDashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Basic dashboard'**
-  String get subFreeDashboard;
-
-  /// No description provided for @subProUnlimitedInvoices.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited invoices'**
-  String get subProUnlimitedInvoices;
-
-  /// No description provided for @subProAi.
-  ///
-  /// In en, this message translates to:
-  /// **'AI Accountant (full access)'**
-  String get subProAi;
-
-  /// No description provided for @subProReports.
-  ///
-  /// In en, this message translates to:
-  /// **'Advanced reports & analysis'**
-  String get subProReports;
-
-  /// No description provided for @subProPdfSharing.
-  ///
-  /// In en, this message translates to:
-  /// **'PDF & WhatsApp invoice sharing'**
-  String get subProPdfSharing;
-
-  /// No description provided for @subBusinessEverything.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything in Pro'**
-  String get subBusinessEverything;
-
-  /// No description provided for @subBusinessTeam.
-  ///
-  /// In en, this message translates to:
-  /// **'Team members & roles'**
-  String get subBusinessTeam;
-
-  /// No description provided for @subBusinessPriority.
-  ///
-  /// In en, this message translates to:
-  /// **'Priority support'**
-  String get subBusinessPriority;
-
-  /// No description provided for @subBusinessMulti.
-  ///
-  /// In en, this message translates to:
-  /// **'Multi-business'**
-  String get subBusinessMulti;
 
   /// No description provided for @ppSubtitle.
   ///
@@ -2960,10 +2785,9603 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This year'**
   String get reportsThisYear;
+
+  /// No description provided for @authInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get authInvalidEmail;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// No description provided for @authMinPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 characters'**
+  String get authMinPassword;
+
+  /// No description provided for @authRememberMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember me'**
+  String get authRememberMe;
+
+  /// No description provided for @authRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get authRequired;
+
+  /// No description provided for @authConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPassword;
+
+  /// No description provided for @authPasswordsMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get authPasswordsMismatch;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get authHaveAccount;
+
+  /// No description provided for @authSendOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send OTP Code'**
+  String get authSendOtp;
+
+  /// No description provided for @authNewCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code is on its way.'**
+  String get authNewCodeSent;
+
+  /// No description provided for @authEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get authEnterCode;
+
+  /// No description provided for @authOtpSent.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP code sent successfully.'**
+  String get authOtpSent;
+
+  /// No description provided for @authContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get authContinue;
+
+  /// No description provided for @authResendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get authResendCode;
+
+  /// No description provided for @authSetNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get authSetNewPassword;
+
+  /// No description provided for @authSetNewPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a strong password for your account.'**
+  String get authSetNewPasswordSubtitle;
+
+  /// No description provided for @authNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get authNewPassword;
+
+  /// No description provided for @authUpdatePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Update password'**
+  String get authUpdatePassword;
+
+  /// No description provided for @authTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Business, Clearly.'**
+  String get authTagline;
+
+  /// No description provided for @authBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get authBack;
+
+  /// No description provided for @authCodeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a {length}-digit code to {email}.'**
+  String authCodeSentTo(int length, String email);
+
+  /// No description provided for @gateLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening your business…'**
+  String get gateLoading;
+
+  /// No description provided for @gateErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t open your business'**
+  String get gateErrorTitle;
+
+  /// No description provided for @gateErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on our side. Please try again.'**
+  String get gateErrorBody;
+
+  /// No description provided for @gateOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and try again.'**
+  String get gateOfflineBody;
+
+  /// No description provided for @gateEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your business'**
+  String get gateEmptyTitle;
+
+  /// No description provided for @gateEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has no business yet. If you were invited as an employee, sign out and ask your manager to check your invitation.'**
+  String get gateEmptyBody;
+
+  /// No description provided for @gateNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Business name'**
+  String get gateNameLabel;
+
+  /// No description provided for @gateCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create business'**
+  String get gateCreate;
+
+  /// No description provided for @errorStateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorStateTitle;
+
+  /// No description provided for @errorStateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your data. Try again.'**
+  String get errorStateBody;
+
+  /// No description provided for @offlineStateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get offlineStateTitle;
+
+  /// No description provided for @offlineStateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get offlineStateBody;
+
+  /// No description provided for @noProductsYetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No products yet'**
+  String get noProductsYetTitle;
+
+  /// No description provided for @addFirstProductAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add first product'**
+  String get addFirstProductAction;
+
+  /// No description provided for @loadExpensesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load expenses'**
+  String get loadExpensesError;
+
+  /// No description provided for @loadCustomersError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load customers'**
+  String get loadCustomersError;
+
+  /// No description provided for @loadProductsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load products'**
+  String get loadProductsError;
+
+  /// No description provided for @ownerTodayCaughtUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up'**
+  String get ownerTodayCaughtUp;
+
+  /// No description provided for @ownerTodayCaughtUpMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs your attention right now.'**
+  String get ownerTodayCaughtUpMsg;
+
+  /// No description provided for @ownerSectionErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this'**
+  String get ownerSectionErrorTitle;
+
+  /// No description provided for @ownerSectionErrorMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get ownerSectionErrorMsg;
+
+  /// No description provided for @ownerMoneyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get ownerMoneyTitle;
+
+  /// No description provided for @ownerStatReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get ownerStatReceived;
+
+  /// No description provided for @ownerStatSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get ownerStatSpent;
+
+  /// No description provided for @ownerStatLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash left'**
+  String get ownerStatLeft;
+
+  /// No description provided for @ownerStatOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get ownerStatOwed;
+
+  /// No description provided for @ownerVsLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'vs last month'**
+  String get ownerVsLastMonth;
+
+  /// No description provided for @ownerChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in & out'**
+  String get ownerChartTitle;
+
+  /// No description provided for @ownerChartIn.
+  ///
+  /// In en, this message translates to:
+  /// **'In'**
+  String get ownerChartIn;
+
+  /// No description provided for @ownerChartOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get ownerChartOut;
+
+  /// No description provided for @ownerChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No movements yet'**
+  String get ownerChartEmpty;
+
+  /// No description provided for @ownerChartEmptyMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Your money in and out will show here.'**
+  String get ownerChartEmptyMsg;
+
+  /// No description provided for @ownerQuickViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick view'**
+  String get ownerQuickViewTitle;
+
+  /// No description provided for @ownerCardTodaysSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s sales'**
+  String get ownerCardTodaysSales;
+
+  /// No description provided for @ownerCardOpenShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Open shift'**
+  String get ownerCardOpenShift;
+
+  /// No description provided for @ownerCardLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get ownerCardLowStock;
+
+  /// No description provided for @ownerCardOrdersToPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders to prepare'**
+  String get ownerCardOrdersToPrepare;
+
+  /// No description provided for @ownerCardNewOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'New orders'**
+  String get ownerCardNewOrders;
+
+  /// No description provided for @ownerCardDeliveriesOnRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'On the road'**
+  String get ownerCardDeliveriesOnRoad;
+
+  /// No description provided for @ownerCardOrdersInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get ownerCardOrdersInProgress;
+
+  /// No description provided for @ownerCardDepositsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposits due'**
+  String get ownerCardDepositsDue;
+
+  /// No description provided for @ownerCardDeliveries.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliveries'**
+  String get ownerCardDeliveries;
+
+  /// No description provided for @ownerCardDealsToFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow up deals'**
+  String get ownerCardDealsToFollowUp;
+
+  /// No description provided for @ownerCardProjectsAtRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects at risk'**
+  String get ownerCardProjectsAtRisk;
+
+  /// No description provided for @ownerCardProposalsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals waiting'**
+  String get ownerCardProposalsWaiting;
+
+  /// No description provided for @ownerCardDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Deals'**
+  String get ownerCardDeals;
+
+  /// No description provided for @ownerCardTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get ownerCardTasks;
+
+  /// No description provided for @loadInvoicesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load invoices'**
+  String get loadInvoicesError;
+
+  /// No description provided for @sendReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reminder'**
+  String get sendReminderTitle;
+
+  /// No description provided for @sendReminderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to reach your customer. This will send a real message.'**
+  String get sendReminderSubtitle;
+
+  /// No description provided for @reminderSentSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder sent'**
+  String get reminderSentSuccess;
+
+  /// No description provided for @sendViaWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get sendViaWhatsApp;
+
+  /// No description provided for @sendViaEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Send by email'**
+  String get sendViaEmail;
+
+  /// No description provided for @sendViaSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Send by SMS'**
+  String get sendViaSms;
+
+  /// No description provided for @remindCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind customer'**
+  String get remindCustomer;
+
+  /// No description provided for @invoiceQuotaUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit} invoices used this month'**
+  String invoiceQuotaUsed(int used, int limit);
+
+  /// No description provided for @invoiceQuotaUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices: unlimited on your plan'**
+  String get invoiceQuotaUnlimited;
+
+  /// No description provided for @empHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My day'**
+  String get empHomeTitle;
+
+  /// No description provided for @empHomeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name}'**
+  String empHomeGreeting(String name);
+
+  /// No description provided for @empHomeGreetingDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day'**
+  String get empHomeGreetingDefault;
+
+  /// No description provided for @empHomeNotClockedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Not clocked in yet'**
+  String get empHomeNotClockedIn;
+
+  /// No description provided for @empHomeOnShift.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on shift'**
+  String get empHomeOnShift;
+
+  /// No description provided for @empHomeShiftDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift done'**
+  String get empHomeShiftDone;
+
+  /// No description provided for @empHomeClockIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock in'**
+  String get empHomeClockIn;
+
+  /// No description provided for @empHomeClockOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock out'**
+  String get empHomeClockOut;
+
+  /// No description provided for @empHomeStartBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a break'**
+  String get empHomeStartBreak;
+
+  /// No description provided for @empHomeBreakLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch'**
+  String get empHomeBreakLunch;
+
+  /// No description provided for @empHomeBreakPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer'**
+  String get empHomeBreakPrayer;
+
+  /// No description provided for @empHomeBreakShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get empHomeBreakShort;
+
+  /// No description provided for @empHomeEndBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to work'**
+  String get empHomeEndBreak;
+
+  /// No description provided for @empHomeMyTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'My tasks'**
+  String get empHomeMyTasks;
+
+  /// No description provided for @empHomeMyDeliveries.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s stops'**
+  String get empHomeMyDeliveries;
+
+  /// No description provided for @empHomeAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get empHomeAttendance;
+
+  /// No description provided for @empHomeMyHr.
+  ///
+  /// In en, this message translates to:
+  /// **'My HR'**
+  String get empHomeMyHr;
+
+  /// No description provided for @empHomeTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get empHomeTeam;
+
+  /// No description provided for @empHomeProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get empHomeProjects;
+
+  /// No description provided for @empHomeLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your day'**
+  String get empHomeLoadError;
+
+  /// No description provided for @empHomeLocationExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo checks your location when you clock in to confirm you\'re at the workplace.'**
+  String get empHomeLocationExplain;
+
+  /// No description provided for @empHomeLocationGot.
+  ///
+  /// In en, this message translates to:
+  /// **'Location confirmed ✓'**
+  String get empHomeLocationGot;
+
+  /// No description provided for @empHomeLocationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No location — record submitted without it'**
+  String get empHomeLocationFailed;
+
+  /// No description provided for @empHomeTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open tasks'**
+  String empHomeTasks(int count);
+
+  /// No description provided for @empHomeDeliveries.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active stops'**
+  String empHomeDeliveries(int count);
+
+  /// No description provided for @attendancePageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance & leave'**
+  String get attendancePageTitle;
+
+  /// No description provided for @attendanceIn.
+  ///
+  /// In en, this message translates to:
+  /// **'In'**
+  String get attendanceIn;
+
+  /// No description provided for @attendanceOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get attendanceOut;
+
+  /// No description provided for @attendanceOnSite.
+  ///
+  /// In en, this message translates to:
+  /// **'On site'**
+  String get attendanceOnSite;
+
+  /// No description provided for @attendanceOffSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Off site'**
+  String get attendanceOffSite;
+
+  /// No description provided for @attendanceLocationNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo records your location when you clock in to confirm you\'re in the right place.'**
+  String get attendanceLocationNotice;
+
+  /// No description provided for @attendanceBreaksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breaks'**
+  String get attendanceBreaksTitle;
+
+  /// No description provided for @attendanceLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get attendanceLeaveTitle;
+
+  /// No description provided for @attendanceRequestLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Request leave'**
+  String get attendanceRequestLeave;
+
+  /// No description provided for @attendanceLeaveSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent to your manager.'**
+  String get attendanceLeaveSent;
+
+  /// No description provided for @attendanceLeaveNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No leave requests.'**
+  String get attendanceLeaveNone;
+
+  /// No description provided for @attendanceApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get attendanceApprove;
+
+  /// No description provided for @attendanceReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get attendanceReject;
+
+  /// No description provided for @attendanceCancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get attendanceCancelRequest;
+
+  /// No description provided for @attendanceBreakStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Break started'**
+  String get attendanceBreakStarted;
+
+  /// No description provided for @attendanceBreakEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Back on shift'**
+  String get attendanceBreakEnded;
+
+  /// No description provided for @deliveriesPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliveries'**
+  String get deliveriesPageTitle;
+
+  /// No description provided for @deliveriesMineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My deliveries'**
+  String get deliveriesMineTitle;
+
+  /// No description provided for @deliveriesActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get deliveriesActive;
+
+  /// No description provided for @deliveriesFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get deliveriesFinished;
+
+  /// No description provided for @deliveriesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No deliveries'**
+  String get deliveriesEmpty;
+
+  /// No description provided for @deliveriesMineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No deliveries assigned'**
+  String get deliveriesMineEmpty;
+
+  /// No description provided for @deliveriesMineEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a notification when one is assigned.'**
+  String get deliveriesMineEmptyBody;
+
+  /// No description provided for @deliveriesCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get deliveriesCustomer;
+
+  /// No description provided for @deliveriesNoAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'No address'**
+  String get deliveriesNoAddress;
+
+  /// No description provided for @deliveriesCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get deliveriesCall;
+
+  /// No description provided for @deliveriesDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get deliveriesDirections;
+
+  /// No description provided for @deliveriesPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get deliveriesPickedUp;
+
+  /// No description provided for @deliveriesOnTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get deliveriesOnTheWay;
+
+  /// No description provided for @deliveriesDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get deliveriesDelivered;
+
+  /// No description provided for @deliveriesCannotDeliver.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t deliver'**
+  String get deliveriesCannotDeliver;
+
+  /// No description provided for @deliveriesConfirmDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm delivery'**
+  String get deliveriesConfirmDelivery;
+
+  /// No description provided for @deliveriesWhyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Why couldn\'t it be delivered?'**
+  String get deliveriesWhyFailed;
+
+  /// No description provided for @deliveriesWhoReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Who received it (optional)'**
+  String get deliveriesWhoReceived;
+
+  /// No description provided for @deliveriesFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer, wrong address…'**
+  String get deliveriesFailedHint;
+
+  /// No description provided for @deliveriesBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get deliveriesBack;
+
+  /// No description provided for @deliveriesReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get deliveriesReport;
+
+  /// No description provided for @deliveriesAddReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a short reason.'**
+  String get deliveriesAddReason;
+
+  /// No description provided for @posOpenShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Shift'**
+  String get posOpenShift;
+
+  /// No description provided for @posCloseShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Shift'**
+  String get posCloseShift;
+
+  /// No description provided for @posShiftOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift Open'**
+  String get posShiftOpen;
+
+  /// No description provided for @posShiftClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'No Shift Open'**
+  String get posShiftClosed;
+
+  /// No description provided for @posOpeningCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Cash'**
+  String get posOpeningCash;
+
+  /// No description provided for @posCountedCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted Cash'**
+  String get posCountedCash;
+
+  /// No description provided for @posNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get posNotes;
+
+  /// No description provided for @posOpenShiftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Shift'**
+  String get posOpenShiftTitle;
+
+  /// No description provided for @posCloseShiftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Shift'**
+  String get posCloseShiftTitle;
+
+  /// No description provided for @posCashier.
+  ///
+  /// In en, this message translates to:
+  /// **'Cashier'**
+  String get posCashier;
+
+  /// No description provided for @posCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get posCart;
+
+  /// No description provided for @posAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Item'**
+  String get posAddItem;
+
+  /// No description provided for @posSearchProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products…'**
+  String get posSearchProducts;
+
+  /// No description provided for @posScanBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Barcode'**
+  String get posScanBarcode;
+
+  /// No description provided for @posEmptyCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart is empty'**
+  String get posEmptyCart;
+
+  /// No description provided for @posEmptyCartMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a product or scan a barcode to add items.'**
+  String get posEmptyCartMessage;
+
+  /// No description provided for @posTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get posTotal;
+
+  /// No description provided for @posCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge'**
+  String get posCharge;
+
+  /// No description provided for @posChargeCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get posChargeCash;
+
+  /// No description provided for @posCashReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash Received'**
+  String get posCashReceived;
+
+  /// No description provided for @posChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get posChange;
+
+  /// No description provided for @posConfirmSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Sale'**
+  String get posConfirmSale;
+
+  /// No description provided for @posPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Method'**
+  String get posPaymentMethod;
+
+  /// No description provided for @posMethodCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get posMethodCash;
+
+  /// No description provided for @posMethodCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get posMethodCard;
+
+  /// No description provided for @posMethodInstapay.
+  ///
+  /// In en, this message translates to:
+  /// **'Instapay'**
+  String get posMethodInstapay;
+
+  /// No description provided for @posMethodMobileWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Wallet'**
+  String get posMethodMobileWallet;
+
+  /// No description provided for @posMethodBankTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Transfer'**
+  String get posMethodBankTransfer;
+
+  /// No description provided for @posMethodOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get posMethodOther;
+
+  /// No description provided for @posCheckingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking payment…'**
+  String get posCheckingPayment;
+
+  /// No description provided for @posPaymentUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Not Confirmed'**
+  String get posPaymentUnconfirmed;
+
+  /// No description provided for @posPaymentUnconfirmedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment may have been recorded. Tap to check before trying again.'**
+  String get posPaymentUnconfirmedMessage;
+
+  /// No description provided for @posRetryPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Payment'**
+  String get posRetryPayment;
+
+  /// No description provided for @posOrderUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Status Unknown'**
+  String get posOrderUnknown;
+
+  /// No description provided for @posOrderUnknownMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The order could not be confirmed. Check recent orders before continuing.'**
+  String get posOrderUnknownMessage;
+
+  /// No description provided for @posResetBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Basket'**
+  String get posResetBasket;
+
+  /// No description provided for @posReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get posReceiptTitle;
+
+  /// No description provided for @posInvoiceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get posInvoiceNumber;
+
+  /// No description provided for @posOrderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get posOrderNumber;
+
+  /// No description provided for @posPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get posPaid;
+
+  /// No description provided for @posNewSale.
+  ///
+  /// In en, this message translates to:
+  /// **'New Sale'**
+  String get posNewSale;
+
+  /// No description provided for @posReturnExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Return / Exchange'**
+  String get posReturnExchange;
+
+  /// No description provided for @posLookupReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Lookup Order'**
+  String get posLookupReturn;
+
+  /// No description provided for @posLookupReturnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Order or invoice number'**
+  String get posLookupReturnHint;
+
+  /// No description provided for @posLookupReturnButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Look Up'**
+  String get posLookupReturnButton;
+
+  /// No description provided for @posReturnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get posReturnTitle;
+
+  /// No description provided for @posExchangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange'**
+  String get posExchangeTitle;
+
+  /// No description provided for @posRefundAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get posRefundAmount;
+
+  /// No description provided for @posConfirmReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Return'**
+  String get posConfirmReturn;
+
+  /// No description provided for @posConfirmExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Exchange'**
+  String get posConfirmExchange;
+
+  /// No description provided for @posShiftLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load shift'**
+  String get posShiftLoadError;
+
+  /// No description provided for @posNoProductsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No products found'**
+  String get posNoProductsFound;
+
+  /// No description provided for @posQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get posQty;
+
+  /// No description provided for @posDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get posDiscount;
+
+  /// No description provided for @posSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get posSubtotal;
+
+  /// No description provided for @posVat.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get posVat;
+
+  /// No description provided for @posCashierSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales: {amount}'**
+  String posCashierSummary(String amount);
+
+  /// No description provided for @posShiftOpenedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened {time}'**
+  String posShiftOpenedAt(String time);
+
+  /// No description provided for @navSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get navSales;
+
+  /// No description provided for @navWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get navWork;
+
+  /// No description provided for @navCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get navCreate;
+
+  /// No description provided for @navDeliveries.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliveries'**
+  String get navDeliveries;
+
+  /// No description provided for @navTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get navTasks;
+
+  /// No description provided for @navAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get navAttendance;
+
+  /// No description provided for @createNewInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'New invoice'**
+  String get createNewInvoice;
+
+  /// No description provided for @createNewExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'New expense'**
+  String get createNewExpense;
+
+  /// No description provided for @createNewCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'New customer'**
+  String get createNewCustomer;
+
+  /// No description provided for @createAskAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Raqimo AI'**
+  String get createAskAi;
+
+  /// No description provided for @moreMyFile.
+  ///
+  /// In en, this message translates to:
+  /// **'My file'**
+  String get moreMyFile;
+
+  /// No description provided for @moreSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get moreSettings;
+
+  /// No description provided for @navReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get navReports;
+
+  /// No description provided for @openInvoiceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 open} other{{count} open}}'**
+  String openInvoiceCount(int count);
+
+  /// No description provided for @openInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open'**
+  String openInvoices(int count);
+
+  /// No description provided for @cashShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash short'**
+  String get cashShort;
+
+  /// No description provided for @deliveriesNavigate.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigate'**
+  String get deliveriesNavigate;
+
+  /// No description provided for @deliveriesNextStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stop'**
+  String get deliveriesNextStop;
+
+  /// No description provided for @deliveriesStepAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get deliveriesStepAssigned;
+
+  /// No description provided for @deliveriesAssignLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get deliveriesAssignLabel;
+
+  /// No description provided for @deliveriesNoCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'No courier'**
+  String get deliveriesNoCourier;
+
+  /// No description provided for @deliveriesLocationNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing your location while this delivery is on the way.'**
+  String get deliveriesLocationNotice;
+
+  /// No description provided for @deliveriesAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done for today'**
+  String get deliveriesAllDone;
+
+  /// No description provided for @deliveriesProofHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Who received it (optional)'**
+  String get deliveriesProofHint;
+
+  /// No description provided for @hubLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} low'**
+  String hubLowStock(int count);
+
+  /// No description provided for @hubActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active'**
+  String hubActive(int count);
+
+  /// No description provided for @hubToDecide.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to decide'**
+  String hubToDecide(int count);
+
+  /// No description provided for @hubOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open'**
+  String hubOpen(int count);
+
+  /// No description provided for @journeyStepSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get journeyStepSent;
+
+  /// No description provided for @journeyStepOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened'**
+  String get journeyStepOpened;
+
+  /// No description provided for @journeyStepPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get journeyStepPaid;
+
+  /// No description provided for @ownerHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get ownerHomeTitle;
+
+  /// No description provided for @ownerSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get ownerSearchHint;
+
+  /// No description provided for @ownerDoNextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Do next'**
+  String get ownerDoNextTitle;
+
+  /// No description provided for @ownerShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get ownerShowMore;
+
+  /// No description provided for @ownerYourMoneyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your money'**
+  String get ownerYourMoneyTitle;
+
+  /// No description provided for @ownerStatCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Costs'**
+  String get ownerStatCosts;
+
+  /// No description provided for @ownerStatCashLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash left'**
+  String get ownerStatCashLeft;
+
+  /// No description provided for @ownerPeriodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get ownerPeriodMonth;
+
+  /// No description provided for @ownerPeriod30d.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get ownerPeriod30d;
+
+  /// No description provided for @ownerPeriodQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'This quarter'**
+  String get ownerPeriodQuarter;
+
+  /// No description provided for @ownerPeriodYtd.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get ownerPeriodYtd;
+
+  /// No description provided for @ownerOwedTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total owed to you'**
+  String get ownerOwedTotalLabel;
+
+  /// No description provided for @ownerOwedLateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get ownerOwedLateLabel;
+
+  /// No description provided for @ownerOwedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing overdue'**
+  String get ownerOwedEmpty;
+
+  /// No description provided for @ownerOwedEmptyMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve collected everything due. Nice.'**
+  String get ownerOwedEmptyMsg;
+
+  /// No description provided for @ownerTileOpenTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks'**
+  String get ownerTileOpenTasks;
+
+  /// No description provided for @ownerTileOverdueTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'My overdue tasks'**
+  String get ownerTileOverdueTasks;
+
+  /// No description provided for @ownerTileActiveDeliveries.
+  ///
+  /// In en, this message translates to:
+  /// **'Active deliveries'**
+  String get ownerTileActiveDeliveries;
+
+  /// No description provided for @ownerTileOpenDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Open deals'**
+  String get ownerTileOpenDeals;
+
+  /// No description provided for @ownerTileFollowUps.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups due'**
+  String get ownerTileFollowUps;
+
+  /// No description provided for @ownerTileOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders to fulfil'**
+  String get ownerTileOrders;
+
+  /// No description provided for @ownerTilePendingLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave to approve'**
+  String get ownerTilePendingLeave;
+
+  /// No description provided for @ownerTileSalesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Received today'**
+  String get ownerTileSalesToday;
+
+  /// No description provided for @ownerVsLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'vs last week'**
+  String get ownerVsLastWeek;
+
+  /// No description provided for @daysLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day late} other{{count} days late}}'**
+  String daysLate(int count);
+
+  /// No description provided for @ownerOwedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get ownerOwedTitle;
+
+  /// No description provided for @ownerTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get ownerTodayTitle;
+
+  /// No description provided for @ownerReceivedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Received today'**
+  String get ownerReceivedToday;
+
+  /// No description provided for @ownerAgingNotDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Not due'**
+  String get ownerAgingNotDue;
+
+  /// No description provided for @ownerAging1_30.
+  ///
+  /// In en, this message translates to:
+  /// **'1–30 days'**
+  String get ownerAging1_30;
+
+  /// No description provided for @ownerAging31_60.
+  ///
+  /// In en, this message translates to:
+  /// **'31–60 days'**
+  String get ownerAging31_60;
+
+  /// No description provided for @ownerAging61_90.
+  ///
+  /// In en, this message translates to:
+  /// **'61–90 days'**
+  String get ownerAging61_90;
+
+  /// No description provided for @ownerAging90Plus.
+  ///
+  /// In en, this message translates to:
+  /// **'90+ days'**
+  String get ownerAging90Plus;
+
+  /// No description provided for @ownerOwedSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get ownerOwedSeeAll;
+
+  /// No description provided for @deliveriesAssignCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign courier'**
+  String get deliveriesAssignCourier;
+
+  /// No description provided for @deliveriesChangeCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'Change courier'**
+  String get deliveriesChangeCourier;
+
+  /// No description provided for @deliveriesLaterStops.
+  ///
+  /// In en, this message translates to:
+  /// **'Later stops'**
+  String get deliveriesLaterStops;
+
+  /// No description provided for @ownerChartBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Running balance'**
+  String get ownerChartBalance;
+
+  /// No description provided for @posDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get posDescription;
+
+  /// No description provided for @posUnitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit Price'**
+  String get posUnitPrice;
+
+  /// No description provided for @posUnitPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'piece'**
+  String get posUnitPiece;
+
+  /// No description provided for @posUnitKg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get posUnitKg;
+
+  /// No description provided for @posUnitHour.
+  ///
+  /// In en, this message translates to:
+  /// **'hour'**
+  String get posUnitHour;
+
+  /// No description provided for @posUnitDay.
+  ///
+  /// In en, this message translates to:
+  /// **'day'**
+  String get posUnitDay;
+
+  /// No description provided for @posUnitLitre.
+  ///
+  /// In en, this message translates to:
+  /// **'litre'**
+  String get posUnitLitre;
+
+  /// No description provided for @posUnitService.
+  ///
+  /// In en, this message translates to:
+  /// **'service'**
+  String get posUnitService;
+
+  /// No description provided for @posUnitUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'unit'**
+  String get posUnitUnit;
+
+  /// No description provided for @posStockLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left'**
+  String posStockLeft(int count);
+
+  /// No description provided for @posShiftOpenedAtTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Open since {time}'**
+  String posShiftOpenedAtTime(String time);
+
+  /// No description provided for @posMoreMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get posMoreMenu;
+
+  /// No description provided for @posCloseShiftMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Close shift'**
+  String get posCloseShiftMenu;
+
+  /// No description provided for @posOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get posOutOfStock;
+
+  /// No description provided for @ownerSegMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get ownerSegMonth;
+
+  /// No description provided for @ownerSeg30d.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get ownerSeg30d;
+
+  /// No description provided for @ownerSegQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter'**
+  String get ownerSegQuarter;
+
+  /// No description provided for @ownerSegYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get ownerSegYear;
+
+  /// No description provided for @ownerChartPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak'**
+  String get ownerChartPeak;
+
+  /// No description provided for @navAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get navAi;
+
+  /// No description provided for @ownerActionRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind'**
+  String get ownerActionRemind;
+
+  /// No description provided for @ownerActionSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See'**
+  String get ownerActionSee;
+
+  /// No description provided for @ownerActionAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get ownerActionAssign;
+
+  /// No description provided for @ownerActionDecide.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide'**
+  String get ownerActionDecide;
+
+  /// No description provided for @navCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get navCustomers;
+
+  /// No description provided for @navProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get navProducts;
+
+  /// No description provided for @salesNeedsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs action'**
+  String get salesNeedsAction;
+
+  /// No description provided for @salesOwedToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get salesOwedToYou;
+
+  /// No description provided for @salesLateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get salesLateLabel;
+
+  /// No description provided for @salesDueInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, zero{Due today} one{Due in 1 day} other{Due in {count} days}}'**
+  String salesDueInDays(int count);
+
+  /// No description provided for @salesPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get salesPaidOn;
+
+  /// No description provided for @salesInvoiceOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'opened'**
+  String get salesInvoiceOpened;
+
+  /// No description provided for @deliveriesAfterThat.
+  ///
+  /// In en, this message translates to:
+  /// **'After that'**
+  String get deliveriesAfterThat;
+
+  /// No description provided for @salesWaitingForPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for payment'**
+  String get salesWaitingForPayment;
+
+  /// No description provided for @deliveriesSelectCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'Select courier'**
+  String get deliveriesSelectCourier;
+
+  /// No description provided for @deliveriesArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get deliveriesArrived;
+
+  /// No description provided for @deliveriesRemoveCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove courier'**
+  String get deliveriesRemoveCourier;
+
+  /// No description provided for @deliveriesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 delivery left} other{{count} deliveries left}}'**
+  String deliveriesLeft(int count);
+
+  /// No description provided for @barLightMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Light mode'**
+  String get barLightMode;
+
+  /// No description provided for @barDarkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get barDarkMode;
+
+  /// No description provided for @barOtherLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get barOtherLanguage;
+
+  /// No description provided for @deliveriesCourierAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Courier assigned'**
+  String get deliveriesCourierAssigned;
+
+  /// No description provided for @errorTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorTryAgain;
+
+  /// No description provided for @errorOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and try again.'**
+  String get errorOffline;
+
+  /// No description provided for @errorRemoteNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re set to work on site. Ask your manager to allow working off site.'**
+  String get errorRemoteNotAllowed;
+
+  /// No description provided for @errorLocationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This workplace needs your location to clock in. Turn on location for Raqimo and try again.'**
+  String get errorLocationRequired;
+
+  /// No description provided for @errorOutsideWorkplace.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re too far from the workplace to clock in on site.'**
+  String get errorOutsideWorkplace;
+
+  /// No description provided for @errorAlreadyClockedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already clocked in.'**
+  String get errorAlreadyClockedIn;
+
+  /// No description provided for @errorNotClockedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock in first.'**
+  String get errorNotClockedIn;
+
+  /// No description provided for @errorAlreadyOnBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already on a break.'**
+  String get errorAlreadyOnBreak;
+
+  /// No description provided for @errorNotOnBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not on a break.'**
+  String get errorNotOnBreak;
+
+  /// No description provided for @errorAttendanceClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'You already clocked out today.'**
+  String get errorAttendanceClosed;
+
+  /// No description provided for @attendanceOffSiteNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re clocking in as off site. Your location is not recorded.'**
+  String get attendanceOffSiteNotice;
+
+  /// No description provided for @navSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get navSell;
+
+  /// No description provided for @roleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get roleOwner;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// No description provided for @roleAccountant.
+  ///
+  /// In en, this message translates to:
+  /// **'Accountant'**
+  String get roleAccountant;
+
+  /// No description provided for @roleViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewer'**
+  String get roleViewer;
+
+  /// No description provided for @roleSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get roleSales;
+
+  /// No description provided for @roleCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'Courier'**
+  String get roleCourier;
+
+  /// No description provided for @roleStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get roleStaff;
+
+  /// No description provided for @roleCashier.
+  ///
+  /// In en, this message translates to:
+  /// **'Cashier'**
+  String get roleCashier;
+
+  /// No description provided for @accountMyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get accountMyName;
+
+  /// No description provided for @accountEmployeeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, phone and sign-in'**
+  String get accountEmployeeSubtitle;
+
+  /// No description provided for @appleSignInUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple sign-in isn\'t available now. Use your email.'**
+  String get appleSignInUnavailable;
+
+  /// No description provided for @googleSignInUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in isn\'t available now. Use your email.'**
+  String get googleSignInUnavailable;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @customerAddPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add phone number'**
+  String get customerAddPhone;
+
+  /// No description provided for @notifYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get notifYesterday;
+
+  /// No description provided for @notifEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get notifEarlier;
+
+  /// No description provided for @notifMarkReadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get notifMarkReadAction;
+
+  /// No description provided for @notifErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load notifications'**
+  String get notifErrorTitle;
+
+  /// No description provided for @notifOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get notifOfflineTitle;
+
+  /// No description provided for @pushPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in the loop'**
+  String get pushPermissionTitle;
+
+  /// No description provided for @pushPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get an alert the moment a customer pays, an order comes in, or a task needs you.'**
+  String get pushPermissionBody;
+
+  /// No description provided for @pushPermissionAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on alerts'**
+  String get pushPermissionAllow;
+
+  /// No description provided for @pushPermissionLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get pushPermissionLater;
+
+  /// No description provided for @deliveriesEtaMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'About {minutes} min'**
+  String deliveriesEtaMinutes(String minutes);
+
+  /// No description provided for @productsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get productsFilterAll;
+
+  /// No description provided for @productsFilterLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get productsFilterLowStock;
+
+  /// No description provided for @productsFilterNoCost.
+  ///
+  /// In en, this message translates to:
+  /// **'No cost'**
+  String get productsFilterNoCost;
+
+  /// No description provided for @productsFilterOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get productsFilterOutOfStock;
+
+  /// No description provided for @productsLowStockBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get productsLowStockBadge;
+
+  /// No description provided for @productsOutOfStockBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get productsOutOfStockBadge;
+
+  /// No description provided for @productsServiceUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit}'**
+  String productsServiceUnit(String unit);
+
+  /// No description provided for @productsQtyLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} left'**
+  String productsQtyLeft(String qty);
+
+  /// No description provided for @productsReceiveStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive stock'**
+  String get productsReceiveStock;
+
+  /// No description provided for @productsAddToInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to invoice'**
+  String get productsAddToInvoice;
+
+  /// No description provided for @productsDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get productsDetailTitle;
+
+  /// No description provided for @productsCostLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get productsCostLabel;
+
+  /// No description provided for @productsRevenueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue'**
+  String get productsRevenueLabel;
+
+  /// No description provided for @productsUnitsSoldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} units sold'**
+  String productsUnitsSoldLabel(String qty);
+
+  /// No description provided for @productsItemsSoldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} orders'**
+  String productsItemsSoldLabel(int count);
+
+  /// No description provided for @productsStockMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock movements'**
+  String get productsStockMovements;
+
+  /// No description provided for @productsInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get productsInactive;
+
+  /// No description provided for @productsMoreSection.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get productsMoreSection;
+
+  /// No description provided for @productsNameAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Name in Arabic'**
+  String get productsNameAr;
+
+  /// No description provided for @productsUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get productsUnitLabel;
+
+  /// No description provided for @productsVatRate.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT rate (%)'**
+  String get productsVatRate;
+
+  /// No description provided for @productsLowStockThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-stock alert level'**
+  String get productsLowStockThreshold;
+
+  /// No description provided for @productsTrackStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Track stock'**
+  String get productsTrackStock;
+
+  /// No description provided for @productsSubtitleV2.
+  ///
+  /// In en, this message translates to:
+  /// **'What you sell'**
+  String get productsSubtitleV2;
+
+  /// No description provided for @invoicesSharedHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding'**
+  String get invoicesSharedHeader;
+
+  /// No description provided for @invoicesOpenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 open invoice} other{{count} open invoices}}'**
+  String invoicesOpenCount(int count);
+
+  /// No description provided for @reportsWhoOwesYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Who owes you'**
+  String get reportsWhoOwesYou;
+
+  /// No description provided for @reportsBestProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Best products & services'**
+  String get reportsBestProducts;
+
+  /// No description provided for @reportsWhereMoneyGoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your money goes'**
+  String get reportsWhereMoneyGoes;
+
+  /// No description provided for @reportsFullReportOnWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Full report on the web'**
+  String get reportsFullReportOnWeb;
+
+  /// No description provided for @reportsWhatNeedsDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs a decision'**
+  String get reportsWhatNeedsDecision;
+
+  /// No description provided for @reportsDaysLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{{days} day late} other{{days} days late}}'**
+  String reportsDaysLate(int days);
+
+  /// No description provided for @reportsFullyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully paid'**
+  String get reportsFullyPaid;
+
+  /// No description provided for @reportsProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit'**
+  String get reportsProfit;
+
+  /// No description provided for @reportsMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Margin'**
+  String get reportsMargin;
+
+  /// No description provided for @reportsSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get reportsSeeAll;
+
+  /// No description provided for @reportsManageOnWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage on the web'**
+  String get reportsManageOnWeb;
+
+  /// No description provided for @reportsProfitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses today\'s cost — not the same as cash flow'**
+  String get reportsProfitNote;
+
+  /// No description provided for @reportsOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get reportsOther;
+
+  /// No description provided for @reportsNoCostsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No costs recorded yet'**
+  String get reportsNoCostsYet;
+
+  /// No description provided for @reportsNoDebtors.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is up to date'**
+  String get reportsNoDebtors;
+
+  /// No description provided for @reportsNoProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales in this period yet'**
+  String get reportsNoProducts;
+
+  /// No description provided for @reportsReceivedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get reportsReceivedLabel;
+
+  /// No description provided for @reportsCostsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Costs'**
+  String get reportsCostsLabel;
+
+  /// No description provided for @reportsStillOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owed'**
+  String get reportsStillOwed;
+
+  /// No description provided for @reportsMoneyInOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in, money out'**
+  String get reportsMoneyInOut;
+
+  /// No description provided for @reportsPartLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'This part couldn\'t load.'**
+  String get reportsPartLoadError;
+
+  /// No description provided for @reportsDecisionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs a decision right now.'**
+  String get reportsDecisionsEmpty;
+
+  /// No description provided for @reportsOutstandingSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is still owed to you.'**
+  String reportsOutstandingSentence(String amount);
+
+  /// No description provided for @reportsDecisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a decision'**
+  String get reportsDecisionTitle;
+
+  /// No description provided for @reportsDecisionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get reportsDecisionRetry;
+
+  /// No description provided for @attMyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'My attendance today'**
+  String get attMyDay;
+
+  /// No description provided for @attWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get attWorking;
+
+  /// No description provided for @attOnBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'On a break'**
+  String get attOnBreak;
+
+  /// No description provided for @attBreakWorked.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · worked {time}'**
+  String attBreakWorked(String kind, String time);
+
+  /// No description provided for @attBreakOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get attBreakOther;
+
+  /// No description provided for @attBreakAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Away'**
+  String get attBreakAway;
+
+  /// No description provided for @attClockInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock in again'**
+  String get attClockInAgain;
+
+  /// No description provided for @attWorked.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked'**
+  String get attWorked;
+
+  /// No description provided for @attActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active in Raqimo'**
+  String get attActive;
+
+  /// No description provided for @attTasksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks finished today'**
+  String get attTasksDone;
+
+  /// No description provided for @attTimeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Time off work'**
+  String get attTimeOff;
+
+  /// No description provided for @attNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get attNow;
+
+  /// No description provided for @attWorkingDay.
+  ///
+  /// In en, this message translates to:
+  /// **'My working day'**
+  String get attWorkingDay;
+
+  /// No description provided for @attWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get attWeek;
+
+  /// No description provided for @attMissingOut.
+  ///
+  /// In en, this message translates to:
+  /// **'A day with an amber dot has no clock-out, so its hours are not counted.'**
+  String get attMissingOut;
+
+  /// No description provided for @attMissingOutToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You didn\'t clock out, so this day has no hours.'**
+  String get attMissingOutToday;
+
+  /// No description provided for @attDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String attDue(String date);
+
+  /// No description provided for @attInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get attInProgress;
+
+  /// No description provided for @attPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo reads your location only when you clock in at the workplace, never during the day.'**
+  String get attPrivacy;
+
+  /// No description provided for @attHm.
+  ///
+  /// In en, this message translates to:
+  /// **'{h}h {m}m'**
+  String attHm(int h, int m);
+
+  /// No description provided for @attMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{m}m'**
+  String attMin(int m);
+
+  /// No description provided for @attLeaveAnnual.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual leave'**
+  String get attLeaveAnnual;
+
+  /// No description provided for @attLeaveSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick leave'**
+  String get attLeaveSick;
+
+  /// No description provided for @attLeaveUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid leave'**
+  String get attLeaveUnpaid;
+
+  /// No description provided for @attLeaveOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other leave'**
+  String get attLeaveOther;
+
+  /// No description provided for @attLeavePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get attLeavePending;
+
+  /// No description provided for @attLeaveApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get attLeaveApproved;
+
+  /// No description provided for @attLeaveRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get attLeaveRejected;
+
+  /// No description provided for @attLeaveCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get attLeaveCancelled;
+
+  /// No description provided for @attDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day} other{{count} days}}'**
+  String attDays(int count);
+
+  /// No description provided for @quantityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid quantity'**
+  String get quantityRequired;
+
+  /// No description provided for @expiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get expiryDate;
+
+  /// No description provided for @expiryDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an expiry date'**
+  String get expiryDateRequired;
+
+  /// No description provided for @unknownError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get unknownError;
+
+  /// No description provided for @productsVariantOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'options'**
+  String get productsVariantOptions;
+
+  /// No description provided for @aiWorkingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Working…'**
+  String get aiWorkingLine;
+
+  /// No description provided for @aiReadLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Read {count} {count, plural, one{thing} other{things}} in {secs}s'**
+  String aiReadLine(num count, Object secs);
+
+  /// No description provided for @aiStepFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete this step'**
+  String get aiStepFailed;
+
+  /// No description provided for @aiPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get aiPlanTitle;
+
+  /// No description provided for @aiStopButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get aiStopButton;
+
+  /// No description provided for @aiStopTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop generating'**
+  String get aiStopTooltip;
+
+  /// No description provided for @aiCopyAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get aiCopyAnswer;
+
+  /// No description provided for @aiShareAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get aiShareAnswer;
+
+  /// No description provided for @aiReadAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Read aloud'**
+  String get aiReadAloud;
+
+  /// No description provided for @aiRetryAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get aiRetryAnswer;
+
+  /// No description provided for @aiSourcesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get aiSourcesLabel;
+
+  /// No description provided for @aiSuggestionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested questions'**
+  String get aiSuggestionsLabel;
+
+  /// No description provided for @aiAnswerAborted.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped.'**
+  String get aiAnswerAborted;
+
+  /// No description provided for @aiAnswerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again?'**
+  String get aiAnswerError;
+
+  /// No description provided for @aiGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}!'**
+  String aiGreeting(Object name);
+
+  /// No description provided for @aiGreetingGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello!'**
+  String get aiGreetingGeneric;
+
+  /// No description provided for @aiGreetingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What can I help you with today?'**
+  String get aiGreetingBody;
+
+  /// No description provided for @aiHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat history'**
+  String get aiHistoryTitle;
+
+  /// No description provided for @aiHistorySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search chats'**
+  String get aiHistorySearch;
+
+  /// No description provided for @aiHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No previous chats'**
+  String get aiHistoryEmpty;
+
+  /// No description provided for @aiHistoryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get aiHistoryDelete;
+
+  /// No description provided for @aiHistoryDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this chat?'**
+  String get aiHistoryDeleteConfirm;
+
+  /// No description provided for @aiHistoryRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get aiHistoryRename;
+
+  /// No description provided for @aiNewChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get aiNewChat;
+
+  /// No description provided for @aiHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Raqimo'**
+  String get aiHintText;
+
+  /// No description provided for @aiProposalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get aiProposalSaved;
+
+  /// No description provided for @aiProposalCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get aiProposalCancelled;
+
+  /// No description provided for @aiScrollToLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the end'**
+  String get aiScrollToLatest;
+
+  /// No description provided for @aiProposalSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get aiProposalSaving;
+
+  /// No description provided for @aiProposalSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save: {reason}'**
+  String aiProposalSaveFailed(Object reason);
+
+  /// No description provided for @aiProposalMaybeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Network error — it may have been saved. Check before confirming again.'**
+  String get aiProposalMaybeSaved;
+
+  /// No description provided for @aiProposalCancelFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel: {reason}'**
+  String aiProposalCancelFailed(Object reason);
+
+  /// No description provided for @aiAnswerInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer was interrupted.'**
+  String get aiAnswerInterrupted;
+
+  /// No description provided for @aiStreamTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'No response for a while — the connection may have dropped.'**
+  String get aiStreamTimedOut;
+
+  /// No description provided for @aiProposalTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get aiProposalTask;
+
+  /// No description provided for @aiProposalCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get aiProposalCustomer;
+
+  /// No description provided for @aiProposalProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get aiProposalProduct;
+
+  /// No description provided for @aiProposalOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get aiProposalOrder;
+
+  /// No description provided for @aiProposalInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get aiProposalInvoice;
+
+  /// No description provided for @aiProposalExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get aiProposalExpense;
+
+  /// No description provided for @aiProposalPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get aiProposalPayment;
+
+  /// No description provided for @aiProposalOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get aiProposalOther;
+
+  /// No description provided for @aiProposalViewRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'View record'**
+  String get aiProposalViewRecord;
+
+  /// No description provided for @aiStreamErrorAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to sign in again.'**
+  String get aiStreamErrorAuth;
+
+  /// No description provided for @aiStreamErrorPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription required.'**
+  String get aiStreamErrorPayment;
+
+  /// No description provided for @aiStreamErrorRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests — please wait a moment.'**
+  String get aiStreamErrorRate;
+
+  /// No description provided for @aiStreamErrorValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid request.'**
+  String get aiStreamErrorValidation;
+
+  /// No description provided for @aiStreamErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete the response.'**
+  String get aiStreamErrorServer;
+
+  /// No description provided for @aiRestoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this conversation.'**
+  String get aiRestoreError;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Business review'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewKept.
+  ///
+  /// In en, this message translates to:
+  /// **'You keep {n} of every 100 you receive'**
+  String reviewKept(int n);
+
+  /// No description provided for @reviewSpentAll.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent more than you received'**
+  String get reviewSpentAll;
+
+  /// No description provided for @reviewNoMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'No money received in this period yet'**
+  String get reviewNoMoney;
+
+  /// No description provided for @reviewKeptPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept {n}%'**
+  String reviewKeptPart(int n);
+
+  /// No description provided for @reviewCostPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Costs {n}%'**
+  String reviewCostPart(int n);
+
+  /// No description provided for @reviewReceivedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You received {pct} more than before'**
+  String reviewReceivedUp(String pct);
+
+  /// No description provided for @reviewReceivedDown.
+  ///
+  /// In en, this message translates to:
+  /// **'You received {pct} less than before'**
+  String reviewReceivedDown(String pct);
+
+  /// No description provided for @reviewReceivedSame.
+  ///
+  /// In en, this message translates to:
+  /// **'You received about the same as before'**
+  String get reviewReceivedSame;
+
+  /// No description provided for @reviewCostsUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your costs rose {pct}'**
+  String reviewCostsUp(String pct);
+
+  /// No description provided for @reviewCostsDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your costs fell {pct}'**
+  String reviewCostsDown(String pct);
+
+  /// No description provided for @reviewCostsSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Your costs are about the same'**
+  String get reviewCostsSame;
+
+  /// No description provided for @reviewNowBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{now} now, {before} before'**
+  String reviewNowBefore(String now, String before);
+
+  /// No description provided for @reviewBiggestCost.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is your biggest cost'**
+  String reviewBiggestCost(String name);
+
+  /// No description provided for @reviewOfCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct} of all costs'**
+  String reviewOfCosts(String pct);
+
+  /// No description provided for @reviewPaidShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers paid {pct} of what you billed'**
+  String reviewPaidShare(String pct);
+
+  /// No description provided for @reviewFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with the same number of days before.'**
+  String get reviewFootnote;
+
+  /// No description provided for @reportsNotLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Not late yet'**
+  String get reportsNotLate;
+
+  /// No description provided for @aiHistoryDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete this chat. Try again.'**
+  String get aiHistoryDeleteFailed;
+
+  /// No description provided for @reportsNoCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Add its cost to see the profit'**
+  String get reportsNoCost;
+
+  /// No description provided for @reportsMonthByMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month by month'**
+  String get reportsMonthByMonth;
+
+  /// No description provided for @reportsBestMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} was your best month: {amount} left.'**
+  String reportsBestMonth(String month, String amount);
+
+  /// No description provided for @reportsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get reportsLeft;
+
+  /// No description provided for @attTooFarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re too far from the workplace'**
+  String get attTooFarTitle;
+
+  /// No description provided for @attTooFarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can clock in off site instead. Your location will not be recorded.'**
+  String get attTooFarBody;
+
+  /// No description provided for @attClockInOffSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock in off site'**
+  String get attClockInOffSite;
+
+  /// No description provided for @tasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasksTitle;
+
+  /// No description provided for @tasksMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get tasksMine;
+
+  /// No description provided for @tasksTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get tasksTeam;
+
+  /// No description provided for @tasksSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get tasksSearchHint;
+
+  /// No description provided for @tasksAllProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'All projects'**
+  String get tasksAllProjects;
+
+  /// No description provided for @tasksNewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get tasksNewTask;
+
+  /// No description provided for @tasksAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get tasksAddAction;
+
+  /// No description provided for @tasksEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waiting here'**
+  String get tasksEmptyTitle;
+
+  /// No description provided for @tasksEmptyMineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task to plan your day.'**
+  String get tasksEmptyMineBody;
+
+  /// No description provided for @tasksEmptyTeamBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No team tasks match this view.'**
+  String get tasksEmptyTeamBody;
+
+  /// No description provided for @tasksLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your tasks'**
+  String get tasksLoadError;
+
+  /// No description provided for @tasksGroupLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get tasksGroupLate;
+
+  /// No description provided for @tasksGroupToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tasksGroupToday;
+
+  /// No description provided for @tasksGroupThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get tasksGroupThisWeek;
+
+  /// No description provided for @tasksGroupLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get tasksGroupLater;
+
+  /// No description provided for @tasksGroupNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get tasksGroupNoDate;
+
+  /// No description provided for @tasksGroupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tasksGroupDone;
+
+  /// No description provided for @tasksFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Task finished'**
+  String get tasksFinished;
+
+  /// No description provided for @tasksReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Task reopened'**
+  String get tasksReopened;
+
+  /// No description provided for @tasksUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get tasksUndo;
+
+  /// No description provided for @tasksWorkloadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Team load this week'**
+  String get tasksWorkloadTitle;
+
+  /// No description provided for @tasksWorkloadOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open'**
+  String tasksWorkloadOpen(int count);
+
+  /// No description provided for @tasksWorkloadLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} late'**
+  String tasksWorkloadLate(int count);
+
+  /// No description provided for @tasksOnLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'On leave'**
+  String get tasksOnLeave;
+
+  /// No description provided for @tasksUnassignedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unassigned'**
+  String tasksUnassignedCount(int count);
+
+  /// No description provided for @tasksTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs doing?'**
+  String get tasksTitleHint;
+
+  /// No description provided for @tasksDetailsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional)'**
+  String get tasksDetailsLabel;
+
+  /// No description provided for @tasksProjectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get tasksProjectLabel;
+
+  /// No description provided for @tasksNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get tasksNoProject;
+
+  /// No description provided for @tasksAssigneeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignee'**
+  String get tasksAssigneeLabel;
+
+  /// No description provided for @tasksAssignMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get tasksAssignMe;
+
+  /// No description provided for @tasksDueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get tasksDueLabel;
+
+  /// No description provided for @tasksPriorityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get tasksPriorityLabel;
+
+  /// No description provided for @taskPriorityNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get taskPriorityNone;
+
+  /// No description provided for @taskPriorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get taskPriorityLow;
+
+  /// No description provided for @taskPriorityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get taskPriorityMedium;
+
+  /// No description provided for @taskPriorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get taskPriorityHigh;
+
+  /// No description provided for @taskPriorityUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get taskPriorityUrgent;
+
+  /// No description provided for @taskStatusBacklog.
+  ///
+  /// In en, this message translates to:
+  /// **'Backlog'**
+  String get taskStatusBacklog;
+
+  /// No description provided for @taskStatusTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get taskStatusTodo;
+
+  /// No description provided for @taskStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get taskStatusInProgress;
+
+  /// No description provided for @taskStatusReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get taskStatusReview;
+
+  /// No description provided for @taskStatusBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get taskStatusBlocked;
+
+  /// No description provided for @taskStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get taskStatusDone;
+
+  /// No description provided for @taskStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get taskStatusCancelled;
+
+  /// No description provided for @taskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get taskTitle;
+
+  /// No description provided for @taskStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get taskStatusLabel;
+
+  /// No description provided for @taskNoDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get taskNoDue;
+
+  /// No description provided for @taskUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get taskUnassigned;
+
+  /// No description provided for @taskDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get taskDescriptionLabel;
+
+  /// No description provided for @taskNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description yet'**
+  String get taskNoDescription;
+
+  /// No description provided for @taskChecklistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get taskChecklistTitle;
+
+  /// No description provided for @taskChecklistProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String taskChecklistProgress(int done, int total);
+
+  /// No description provided for @taskBlockedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by'**
+  String get taskBlockedBy;
+
+  /// No description provided for @taskBlocking.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocking'**
+  String get taskBlocking;
+
+  /// No description provided for @taskRelated.
+  ///
+  /// In en, this message translates to:
+  /// **'Related'**
+  String get taskRelated;
+
+  /// No description provided for @taskComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get taskComments;
+
+  /// No description provided for @taskWriteComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a comment'**
+  String get taskWriteComment;
+
+  /// No description provided for @taskNoComments.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet'**
+  String get taskNoComments;
+
+  /// No description provided for @taskEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get taskEdit;
+
+  /// No description provided for @taskDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get taskDelete;
+
+  /// No description provided for @taskSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get taskSave;
+
+  /// No description provided for @taskEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get taskEditTitle;
+
+  /// No description provided for @taskDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this task?'**
+  String get taskDeleteConfirmTitle;
+
+  /// No description provided for @taskDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get taskDeleteConfirmBody;
+
+  /// No description provided for @taskDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Task deleted'**
+  String get taskDeleted;
+
+  /// No description provided for @taskCommentDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this comment?'**
+  String get taskCommentDeleteConfirm;
+
+  /// No description provided for @taskAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get taskAttachments;
+
+  /// No description provided for @taskOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get taskOpenFile;
+
+  /// No description provided for @taskFileError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the file.'**
+  String get taskFileError;
+
+  /// No description provided for @taskLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load this task'**
+  String get taskLoadError;
+
+  /// No description provided for @empCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get empCall;
+
+  /// No description provided for @empWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get empWhatsapp;
+
+  /// No description provided for @empEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get empEmail;
+
+  /// No description provided for @empLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this employee'**
+  String get empLoadError;
+
+  /// No description provided for @empUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get empUnknown;
+
+  /// No description provided for @empStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get empStatusActive;
+
+  /// No description provided for @empStatusArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get empStatusArchived;
+
+  /// No description provided for @empArchivedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This employee is archived and has no access to this business.'**
+  String get empArchivedNotice;
+
+  /// No description provided for @empToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get empToday;
+
+  /// No description provided for @empTimeIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Clocked in'**
+  String get empTimeIn;
+
+  /// No description provided for @empTodayNotIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in'**
+  String get empTodayNotIn;
+
+  /// No description provided for @empTodayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for the day'**
+  String get empTodayDone;
+
+  /// No description provided for @empShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift'**
+  String get empShift;
+
+  /// No description provided for @empStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started {date}'**
+  String empStarted(String date);
+
+  /// No description provided for @empTabAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get empTabAttendance;
+
+  /// No description provided for @empTabLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get empTabLeave;
+
+  /// No description provided for @empTabTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get empTabTasks;
+
+  /// No description provided for @empTabDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get empTabDocuments;
+
+  /// No description provided for @empTabGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get empTabGoals;
+
+  /// No description provided for @empTabPayslips.
+  ///
+  /// In en, this message translates to:
+  /// **'Payslips'**
+  String get empTabPayslips;
+
+  /// No description provided for @empNoAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'No attendance records yet'**
+  String get empNoAttendance;
+
+  /// No description provided for @empNoTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No open tasks'**
+  String get empNoTasks;
+
+  /// No description provided for @empNoDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents'**
+  String get empNoDocuments;
+
+  /// No description provided for @empNoGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet'**
+  String get empNoGoals;
+
+  /// No description provided for @empNoPayslips.
+  ///
+  /// In en, this message translates to:
+  /// **'No payslips yet'**
+  String get empNoPayslips;
+
+  /// No description provided for @empLeaveBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave balance'**
+  String get empLeaveBalance;
+
+  /// No description provided for @empDocContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract'**
+  String get empDocContract;
+
+  /// No description provided for @empDocId.
+  ///
+  /// In en, this message translates to:
+  /// **'ID'**
+  String get empDocId;
+
+  /// No description provided for @empDocCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate'**
+  String get empDocCertificate;
+
+  /// No description provided for @empDocOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get empDocOther;
+
+  /// No description provided for @empDocOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the document'**
+  String get empDocOpenError;
+
+  /// No description provided for @empGoalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get empGoalDone;
+
+  /// No description provided for @empNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get empNet;
+
+  /// No description provided for @empPayslipUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid'**
+  String get empPayslipUnpaid;
+
+  /// No description provided for @empEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit employee'**
+  String get empEditTitle;
+
+  /// No description provided for @empFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get empFieldName;
+
+  /// No description provided for @empFieldPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get empFieldPhone;
+
+  /// No description provided for @empFieldJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Job title'**
+  String get empFieldJobTitle;
+
+  /// No description provided for @empFieldDepartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Department'**
+  String get empFieldDepartment;
+
+  /// No description provided for @empFieldEmploymentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Employment type'**
+  String get empFieldEmploymentType;
+
+  /// No description provided for @empFieldWorkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Work mode'**
+  String get empFieldWorkMode;
+
+  /// No description provided for @empFieldStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get empFieldStartDate;
+
+  /// No description provided for @empFieldAnnualLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual leave days'**
+  String get empFieldAnnualLeave;
+
+  /// No description provided for @empFieldSickLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick leave days'**
+  String get empFieldSickLeave;
+
+  /// No description provided for @empTypeFullTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-time'**
+  String get empTypeFullTime;
+
+  /// No description provided for @empTypePartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Part-time'**
+  String get empTypePartTime;
+
+  /// No description provided for @empTypeContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract'**
+  String get empTypeContract;
+
+  /// No description provided for @empTypeIntern.
+  ///
+  /// In en, this message translates to:
+  /// **'Intern'**
+  String get empTypeIntern;
+
+  /// No description provided for @empModeOnsite.
+  ///
+  /// In en, this message translates to:
+  /// **'On-site'**
+  String get empModeOnsite;
+
+  /// No description provided for @empModeRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote'**
+  String get empModeRemote;
+
+  /// No description provided for @empModeHybrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid'**
+  String get empModeHybrid;
+
+  /// No description provided for @empSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get empSaved;
+
+  /// No description provided for @empArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get empArchive;
+
+  /// No description provided for @empArchiveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive this employee? They will lose access to this business.'**
+  String get empArchiveConfirm;
+
+  /// No description provided for @empArchiveDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee archived'**
+  String get empArchiveDone;
+
+  /// No description provided for @empRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get empRestore;
+
+  /// No description provided for @empRestoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee restored'**
+  String get empRestoreDone;
+
+  /// No description provided for @empNoClockOut.
+  ///
+  /// In en, this message translates to:
+  /// **'No clock-out'**
+  String get empNoClockOut;
+
+  /// No description provided for @empCannotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'No app on this phone can open this.'**
+  String get empCannotOpen;
+
+  /// No description provided for @teamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get teamTitle;
+
+  /// No description provided for @teamNowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get teamNowAll;
+
+  /// No description provided for @teamNowWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get teamNowWorking;
+
+  /// No description provided for @teamNowLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get teamNowLate;
+
+  /// No description provided for @teamNowCheckedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked out'**
+  String get teamNowCheckedOut;
+
+  /// No description provided for @teamNowOnLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'On leave'**
+  String get teamNowOnLeave;
+
+  /// No description provided for @teamNowNotIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in'**
+  String get teamNowNotIn;
+
+  /// No description provided for @teamPeopleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get teamPeopleTitle;
+
+  /// No description provided for @teamSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get teamSearchHint;
+
+  /// No description provided for @teamNoPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'No employees yet'**
+  String get teamNoPeople;
+
+  /// No description provided for @teamNoPeopleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first employee to start tracking attendance and leave.'**
+  String get teamNoPeopleBody;
+
+  /// No description provided for @teamNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No one matches your search'**
+  String get teamNoMatches;
+
+  /// No description provided for @teamMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the team is'**
+  String get teamMapTitle;
+
+  /// No description provided for @teamMapInside.
+  ///
+  /// In en, this message translates to:
+  /// **'In the work area'**
+  String get teamMapInside;
+
+  /// No description provided for @teamMapOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the work area'**
+  String get teamMapOutside;
+
+  /// No description provided for @teamMapLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left for the day'**
+  String get teamMapLeft;
+
+  /// No description provided for @teamMapError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the map'**
+  String get teamMapError;
+
+  /// No description provided for @teamMapEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No one has clocked in with a location today'**
+  String get teamMapEmpty;
+
+  /// No description provided for @teamMapOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open full map'**
+  String get teamMapOpen;
+
+  /// No description provided for @teamMemberFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Team member'**
+  String get teamMemberFallback;
+
+  /// No description provided for @teamSinceTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {time}'**
+  String teamSinceTime(String time);
+
+  /// No description provided for @teamLeftTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Left {time}'**
+  String teamLeftTime(String time);
+
+  /// No description provided for @teamSetWorkplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your workplace'**
+  String get teamSetWorkplaceTitle;
+
+  /// No description provided for @teamSetWorkplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark where the team clocks in. We read your location only when you tap below.'**
+  String get teamSetWorkplaceBody;
+
+  /// No description provided for @teamUseMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get teamUseMyLocation;
+
+  /// No description provided for @teamRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed radius'**
+  String get teamRadius;
+
+  /// No description provided for @teamRadiusMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{meters} m'**
+  String teamRadiusMeters(int meters);
+
+  /// No description provided for @teamSetWorkplaceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Set this spot as the workplace, with anyone within {meters} m counted as on site?'**
+  String teamSetWorkplaceConfirm(int meters);
+
+  /// No description provided for @teamWorkplaceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Workplace saved'**
+  String get teamWorkplaceSaved;
+
+  /// No description provided for @teamLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location'**
+  String get teamLocationUnavailable;
+
+  /// No description provided for @teamLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave requests'**
+  String get teamLeaveTitle;
+
+  /// No description provided for @teamLeaveNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests waiting'**
+  String get teamLeaveNone;
+
+  /// No description provided for @teamAddEmployee.
+  ///
+  /// In en, this message translates to:
+  /// **'Add employee'**
+  String get teamAddEmployee;
+
+  /// No description provided for @teamAddJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Job title (optional)'**
+  String get teamAddJobTitle;
+
+  /// No description provided for @teamAddRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get teamAddRole;
+
+  /// No description provided for @teamAddSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to team'**
+  String get teamAddSubmit;
+
+  /// No description provided for @teamAddSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee added'**
+  String get teamAddSuccess;
+
+  /// No description provided for @teamInviteNote.
+  ///
+  /// In en, this message translates to:
+  /// **'They get an email to set a password and sign in.'**
+  String get teamInviteNote;
+
+  /// No description provided for @teamAddName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get teamAddName;
+
+  /// No description provided for @teamAddEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get teamAddEmail;
+
+  /// No description provided for @teamWorkplaceMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Company location & live team map'**
+  String get teamWorkplaceMapTitle;
+
+  /// No description provided for @teamWorkplaceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Workplace'**
+  String get teamWorkplaceLabel;
+
+  /// No description provided for @teamWorkplaceLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Green in the area · amber outside · grey left for the day'**
+  String get teamWorkplaceLegend;
+
+  /// No description provided for @teamWorkplaceOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the workplace map'**
+  String get teamWorkplaceOffline;
+
+  /// No description provided for @teamSetTheWorkplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the workplace'**
+  String get teamSetTheWorkplace;
+
+  /// No description provided for @teamWhereAmI.
+  ///
+  /// In en, this message translates to:
+  /// **'Where am I?'**
+  String get teamWhereAmI;
+
+  /// No description provided for @teamYouAreFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'You are {distance} from the workplace, allowed {allowed}'**
+  String teamYouAreFrom(String distance, String allowed);
+
+  /// No description provided for @teamDistanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String teamDistanceKm(String km);
+
+  /// No description provided for @teamWorkplaceMoveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to move the workplace'**
+  String get teamWorkplaceMoveHint;
+
+  /// No description provided for @teamAddressSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search an address'**
+  String get teamAddressSearch;
+
+  /// No description provided for @teamAddressNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No places found'**
+  String get teamAddressNoResults;
+
+  /// No description provided for @teamWorkplaceSaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the workplace? This changes who can clock in on site.'**
+  String get teamWorkplaceSaveConfirm;
+
+  /// No description provided for @teamWorkplaceSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No address found. Try other words, or tap the map.'**
+  String get teamWorkplaceSearchNone;
+
+  /// No description provided for @teamWorkplaceSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The workplace was not saved. Please try again.'**
+  String get teamWorkplaceSaveFailed;
+
+  /// No description provided for @teamWorkplacePickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Search, use your location or tap the map to place the pin.'**
+  String get teamWorkplacePickFirst;
+
+  /// No description provided for @teamChangeWorkplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Change workplace'**
+  String get teamChangeWorkplace;
+
+  /// No description provided for @teamOneWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get teamOneWorking;
+
+  /// No description provided for @teamOneLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get teamOneLate;
+
+  /// No description provided for @teamOneNotIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in'**
+  String get teamOneNotIn;
+
+  /// No description provided for @teamOneLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked out'**
+  String get teamOneLeft;
+
+  /// No description provided for @homeNeedsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs you today'**
+  String get homeNeedsYou;
+
+  /// No description provided for @homeAllClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting for you right now.'**
+  String get homeAllClear;
+
+  /// No description provided for @homeOverdueTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue tasks'**
+  String get homeOverdueTasks;
+
+  /// No description provided for @homeActiveDeliveries.
+  ///
+  /// In en, this message translates to:
+  /// **'Active deliveries'**
+  String get homeActiveDeliveries;
+
+  /// No description provided for @homeFollowUps.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups due'**
+  String get homeFollowUps;
+
+  /// No description provided for @homeOpenDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Open deals'**
+  String get homeOpenDeals;
+
+  /// No description provided for @homeOrdersToPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders to prepare'**
+  String get homeOrdersToPrepare;
+
+  /// No description provided for @homeLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low'**
+  String get homeLowStock;
+
+  /// No description provided for @homeLeaveToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave to approve'**
+  String get homeLeaveToApprove;
+
+  /// No description provided for @homeNextTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next tasks'**
+  String get homeNextTasks;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// No description provided for @deliveriesNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New delivery'**
+  String get deliveriesNew;
+
+  /// No description provided for @deliveriesTrackingLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Share tracking link'**
+  String get deliveriesTrackingLink;
+
+  /// No description provided for @deliveriesOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get deliveriesOrder;
+
+  /// No description provided for @deliveriesNoOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'No order'**
+  String get deliveriesNoOrder;
+
+  /// No description provided for @deliveriesOrderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'With an order, empty details are filled in from its customer.'**
+  String get deliveriesOrderHint;
+
+  /// No description provided for @deliveriesCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'Courier'**
+  String get deliveriesCourier;
+
+  /// No description provided for @deliveriesAssignLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign later'**
+  String get deliveriesAssignLater;
+
+  /// No description provided for @deliveriesRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient'**
+  String get deliveriesRecipient;
+
+  /// No description provided for @deliveriesPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get deliveriesPhone;
+
+  /// No description provided for @deliveriesAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get deliveriesAddress;
+
+  /// No description provided for @deliveriesCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get deliveriesCity;
+
+  /// No description provided for @deliveriesPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer\'s location (optional)'**
+  String get deliveriesPin;
+
+  /// No description provided for @deliveriesPinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map where the customer is. They can also share it from the tracking link.'**
+  String get deliveriesPinHint;
+
+  /// No description provided for @deliveriesPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Location set. Tap again to move it.'**
+  String get deliveriesPinned;
+
+  /// No description provided for @deliveriesCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create delivery'**
+  String get deliveriesCreate;
+
+  /// No description provided for @deliveriesCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery created'**
+  String get deliveriesCreated;
+
+  /// No description provided for @deliveriesLastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen {time}'**
+  String deliveriesLastSeen(String time);
+
+  /// No description provided for @deliveriesCustomerPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer shared their location'**
+  String get deliveriesCustomerPinned;
+
+  /// No description provided for @taskCommentYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get taskCommentYou;
+
+  /// No description provided for @taskCommentTeammate.
+  ///
+  /// In en, this message translates to:
+  /// **'Teammate'**
+  String get taskCommentTeammate;
+
+  /// No description provided for @ordersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get ordersTitle;
+
+  /// No description provided for @ordersNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New order'**
+  String get ordersNew;
+
+  /// No description provided for @ordersViewPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'To prepare'**
+  String get ordersViewPrepare;
+
+  /// No description provided for @ordersViewWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get ordersViewWay;
+
+  /// No description provided for @ordersViewDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get ordersViewDrafts;
+
+  /// No description provided for @ordersViewDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get ordersViewDelivered;
+
+  /// No description provided for @ordersViewCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get ordersViewCancelled;
+
+  /// No description provided for @ordersViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get ordersViewAll;
+
+  /// No description provided for @ordersSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Order number…'**
+  String get ordersSearch;
+
+  /// No description provided for @ordersStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get ordersStatusDraft;
+
+  /// No description provided for @ordersStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get ordersStatusConfirmed;
+
+  /// No description provided for @ordersStatusPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get ordersStatusPreparing;
+
+  /// No description provided for @ordersStatusReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get ordersStatusReady;
+
+  /// No description provided for @ordersStatusWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get ordersStatusWay;
+
+  /// No description provided for @ordersStatusDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get ordersStatusDelivered;
+
+  /// No description provided for @ordersStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get ordersStatusCancelled;
+
+  /// No description provided for @ordersDoConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get ordersDoConfirm;
+
+  /// No description provided for @ordersDoPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Start preparing'**
+  String get ordersDoPrepare;
+
+  /// No description provided for @ordersDoReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark ready'**
+  String get ordersDoReady;
+
+  /// No description provided for @ordersDoDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark delivered'**
+  String get ordersDoDelivered;
+
+  /// No description provided for @ordersDoWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Out for delivery'**
+  String get ordersDoWay;
+
+  /// No description provided for @ordersDeliveredAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark this order as delivered?'**
+  String get ordersDeliveredAsk;
+
+  /// No description provided for @ordersDeliveredNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A delivered order is closed and can\'t be changed.'**
+  String get ordersDeliveredNote;
+
+  /// No description provided for @ordersCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get ordersCancel;
+
+  /// No description provided for @ordersCancelAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this order?'**
+  String get ordersCancelAsk;
+
+  /// No description provided for @ordersCancelNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Its products go back into stock. This can\'t be undone.'**
+  String get ordersCancelNote;
+
+  /// No description provided for @ordersCancelDraftNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone.'**
+  String get ordersCancelDraftNote;
+
+  /// No description provided for @ordersCancelInvoiceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Its products go back into stock. The invoice stays open, so cancel it from Invoices too.'**
+  String get ordersCancelInvoiceNote;
+
+  /// No description provided for @ordersKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get ordersKeep;
+
+  /// No description provided for @ordersEmptyPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to prepare'**
+  String get ordersEmptyPrepare;
+
+  /// No description provided for @ordersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders here'**
+  String get ordersEmpty;
+
+  /// No description provided for @ordersEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales from the counter, WhatsApp and social media show up here.'**
+  String get ordersEmptyBody;
+
+  /// No description provided for @ordersOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Show older orders'**
+  String get ordersOlder;
+
+  /// No description provided for @ordersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the orders'**
+  String get ordersLoadError;
+
+  /// No description provided for @ordersChannelManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by hand'**
+  String get ordersChannelManual;
+
+  /// No description provided for @ordersChannelPos.
+  ///
+  /// In en, this message translates to:
+  /// **'Cashier'**
+  String get ordersChannelPos;
+
+  /// No description provided for @ordersChannelOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get ordersChannelOnline;
+
+  /// No description provided for @ordersChannelSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Social media'**
+  String get ordersChannelSocial;
+
+  /// No description provided for @ordersChannelWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get ordersChannelWhatsapp;
+
+  /// No description provided for @ordersNoCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'No customer'**
+  String get ordersNoCustomer;
+
+  /// No description provided for @ordersItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get ordersItems;
+
+  /// No description provided for @ordersNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get ordersNote;
+
+  /// No description provided for @ordersTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get ordersTotal;
+
+  /// No description provided for @ordersInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get ordersInvoice;
+
+  /// No description provided for @ordersInvoiced.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice created'**
+  String get ordersInvoiced;
+
+  /// No description provided for @ordersInvoiceOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open it'**
+  String get ordersInvoiceOpen;
+
+  /// No description provided for @ordersHowPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'How did the customer pay?'**
+  String get ordersHowPaid;
+
+  /// No description provided for @ordersPaidNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid now'**
+  String get ordersPaidNow;
+
+  /// No description provided for @ordersPayLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay later'**
+  String get ordersPayLater;
+
+  /// No description provided for @ordersInvoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'“Pay later” creates an unpaid invoice due in 7 days. Tax is added if your business charges it.'**
+  String get ordersInvoiceHint;
+
+  /// No description provided for @ordersPaidDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded'**
+  String get ordersPaidDone;
+
+  /// No description provided for @ordersCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'Send with a courier'**
+  String get ordersCourier;
+
+  /// No description provided for @ordersCourierHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a delivery for this order'**
+  String get ordersCourierHint;
+
+  /// No description provided for @ordersCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the customer'**
+  String get ordersCall;
+
+  /// No description provided for @ordersCallFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone can\'t make the call'**
+  String get ordersCallFailed;
+
+  /// No description provided for @ordersCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get ordersCustomer;
+
+  /// No description provided for @ordersFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Where did it come from?'**
+  String get ordersFrom;
+
+  /// No description provided for @ordersAddProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a product'**
+  String get ordersAddProduct;
+
+  /// No description provided for @ordersConfirmNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm now'**
+  String get ordersConfirmNow;
+
+  /// No description provided for @ordersConfirmNowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the products out of stock. Turn off to save a draft.'**
+  String get ordersConfirmNowHint;
+
+  /// No description provided for @ordersCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create order'**
+  String get ordersCreate;
+
+  /// No description provided for @ordersCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Order created'**
+  String get ordersCreated;
+
+  /// No description provided for @ordersRemoveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get ordersRemoveLine;
+
+  /// No description provided for @ordersOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get ordersOutOfStock;
+
+  /// No description provided for @ordersLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in stock'**
+  String ordersLeft(String count);
+
+  /// No description provided for @ordersStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of 4: {name}'**
+  String ordersStep(String step, String name);
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get scanTitle;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at a barcode'**
+  String get scanHint;
+
+  /// No description provided for @scanLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get scanLight;
+
+  /// No description provided for @scanDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get scanDone;
+
+  /// No description provided for @scanNoAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo can\'t use the camera'**
+  String get scanNoAccess;
+
+  /// No description provided for @scanNoAccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the camera in Settings to scan barcodes.'**
+  String get scanNoAccessBody;
+
+  /// No description provided for @scanOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get scanOpenSettings;
+
+  /// No description provided for @scanNoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera isn\'t available'**
+  String get scanNoCamera;
+
+  /// No description provided for @scanNoCameraBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the code in the search field instead.'**
+  String get scanNoCameraBody;
+
+  /// No description provided for @posChooseVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a size or colour'**
+  String get posChooseVariant;
+
+  /// No description provided for @posSearchOrScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Search, or type a code'**
+  String get posSearchOrScan;
+
+  /// No description provided for @productsBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode or code'**
+  String get productsBarcode;
+
+  /// No description provided for @scanUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No product has the code {code}'**
+  String scanUnknown(String code);
+
+  /// No description provided for @scanAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {count} in the cart'**
+  String scanAdded(String name, String count);
+
+  /// No description provided for @scanNoMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: no more in stock'**
+  String scanNoMore(String name);
+
+  /// No description provided for @posVariantCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} options'**
+  String posVariantCount(String count);
+
+  /// No description provided for @ordersMoreItems.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String ordersMoreItems(String count);
+
+  /// No description provided for @tillOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your shift'**
+  String get tillOpenTitle;
+
+  /// No description provided for @tillOpenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the cash in the drawer before the first sale.'**
+  String get tillOpenBody;
+
+  /// No description provided for @tillCashNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in the drawer now'**
+  String get tillCashNow;
+
+  /// No description provided for @tillOpenAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open shift and start selling'**
+  String get tillOpenAction;
+
+  /// No description provided for @tillOpenedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened'**
+  String get tillOpenedAt;
+
+  /// No description provided for @tillSalesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get tillSalesCount;
+
+  /// No description provided for @tillCashSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash sales'**
+  String get tillCashSales;
+
+  /// No description provided for @tillCashRefunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash refunds'**
+  String get tillCashRefunds;
+
+  /// No description provided for @tillOtherRefunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Card and wallet refunds'**
+  String get tillOtherRefunds;
+
+  /// No description provided for @tillExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected cash in the drawer'**
+  String get tillExpected;
+
+  /// No description provided for @tillCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash you counted'**
+  String get tillCounted;
+
+  /// No description provided for @tillMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'The drawer matches.'**
+  String get tillMatches;
+
+  /// No description provided for @tillShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short by {amount}'**
+  String tillShort(String amount);
+
+  /// No description provided for @tillOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {amount}'**
+  String tillOver(String amount);
+
+  /// No description provided for @tillNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. cash handed to the manager'**
+  String get tillNotesHint;
+
+  /// No description provided for @tillClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift closed'**
+  String get tillClosedTitle;
+
+  /// No description provided for @tillManagerTold.
+  ///
+  /// In en, this message translates to:
+  /// **'Your manager has been told about the difference.'**
+  String get tillManagerTold;
+
+  /// No description provided for @tillNewShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a new shift'**
+  String get tillNewShift;
+
+  /// No description provided for @tillShiftDrawer.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift & drawer'**
+  String get tillShiftDrawer;
+
+  /// No description provided for @tillReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Returns'**
+  String get tillReturns;
+
+  /// No description provided for @tillCurrentSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Current sale'**
+  String get tillCurrentSale;
+
+  /// No description provided for @tillAddDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a discount'**
+  String get tillAddDiscount;
+
+  /// No description provided for @tillVatRate.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT {rate}%'**
+  String tillVatRate(String rate);
+
+  /// No description provided for @tillWalkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in customer'**
+  String get tillWalkIn;
+
+  /// No description provided for @tillWalkInHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to choose or add a customer'**
+  String get tillWalkInHint;
+
+  /// No description provided for @tillNoCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove customer'**
+  String get tillNoCustomer;
+
+  /// No description provided for @tillExchangeCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange credit'**
+  String get tillExchangeCredit;
+
+  /// No description provided for @tillGiveBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Give back'**
+  String get tillGiveBack;
+
+  /// No description provided for @tillToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get tillToPay;
+
+  /// No description provided for @tillNotEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough cash'**
+  String get tillNotEnough;
+
+  /// No description provided for @tillRxChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription checked'**
+  String get tillRxChecked;
+
+  /// No description provided for @tillCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge & finish · {amount}'**
+  String tillCharge(String amount);
+
+  /// No description provided for @tillExchangeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange & give back {amount}'**
+  String tillExchangeBack(String amount);
+
+  /// No description provided for @tillHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get tillHold;
+
+  /// No description provided for @tillPayLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay later'**
+  String get tillPayLater;
+
+  /// No description provided for @tillExchangeFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange for {number}'**
+  String tillExchangeFor(String number);
+
+  /// No description provided for @tillCancelExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the exchange'**
+  String get tillCancelExchange;
+
+  /// No description provided for @tillHeldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Held sales'**
+  String get tillHeldTitle;
+
+  /// No description provided for @tillHeldEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No held sales'**
+  String get tillHeldEmpty;
+
+  /// No description provided for @tillHeldCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Held · {count}'**
+  String tillHeldCount(String count);
+
+  /// No description provided for @tillDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get tillDiscard;
+
+  /// No description provided for @tillOneLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One less'**
+  String get tillOneLess;
+
+  /// No description provided for @tillOneMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One more'**
+  String get tillOneMore;
+
+  /// No description provided for @tillAllProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tillAllProducts;
+
+  /// No description provided for @tillAddByHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell something not in the list'**
+  String get tillAddByHand;
+
+  /// No description provided for @tillInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in stock'**
+  String tillInStock(String count);
+
+  /// No description provided for @tillExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Has expired stock'**
+  String get tillExpired;
+
+  /// No description provided for @tillNotPaidYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet'**
+  String get tillNotPaidYet;
+
+  /// No description provided for @tillStockUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock updated'**
+  String get tillStockUpdated;
+
+  /// No description provided for @tillChangeToGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to give'**
+  String get tillChangeToGive;
+
+  /// No description provided for @tillTaxNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax no. {number}'**
+  String tillTaxNumber(String number);
+
+  /// No description provided for @tillThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your visit'**
+  String get tillThanks;
+
+  /// No description provided for @tillKeepReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this with your invoice'**
+  String get tillKeepReceipt;
+
+  /// No description provided for @tillShareReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Share or print receipt'**
+  String get tillShareReceipt;
+
+  /// No description provided for @tillShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt could not be shared.'**
+  String get tillShareFailed;
+
+  /// No description provided for @tillBackOnShelf.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · back in stock'**
+  String tillBackOnShelf(String number);
+
+  /// No description provided for @tillReturnedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total returned'**
+  String get tillReturnedTotal;
+
+  /// No description provided for @tillReturnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice or order number on the receipt'**
+  String get tillReturnCode;
+
+  /// No description provided for @tillFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the sale'**
+  String get tillFind;
+
+  /// No description provided for @tillReturnMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No sale has this number. Check the receipt.'**
+  String get tillReturnMissing;
+
+  /// No description provided for @tillRefundUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped. The refund may be recorded already: find the sale again before giving money back.'**
+  String get tillRefundUnknown;
+
+  /// No description provided for @tillAlreadyReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Already returned {amount}'**
+  String tillAlreadyReturned(String amount);
+
+  /// No description provided for @tillReturnUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale is not fully paid. Record its payment before taking a return.'**
+  String get tillReturnUnpaid;
+
+  /// No description provided for @tillReturnNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on this sale has already been returned.'**
+  String get tillReturnNothing;
+
+  /// No description provided for @tillSold.
+  ///
+  /// In en, this message translates to:
+  /// **'sold {count}'**
+  String tillSold(String count);
+
+  /// No description provided for @tillReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get tillReturned;
+
+  /// No description provided for @tillReturnValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value with VAT'**
+  String get tillReturnValue;
+
+  /// No description provided for @tillReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get tillReason;
+
+  /// No description provided for @tillReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. wrong size'**
+  String get tillReasonHint;
+
+  /// No description provided for @tillRefundBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the money back by'**
+  String get tillRefundBy;
+
+  /// No description provided for @tillRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund {amount}'**
+  String tillRefund(String amount);
+
+  /// No description provided for @tillExchangeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange for other items'**
+  String get tillExchangeAction;
+
+  /// No description provided for @counterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cashiers'**
+  String get counterTitle;
+
+  /// No description provided for @counterToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get counterToday;
+
+  /// No description provided for @counterWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get counterWeek;
+
+  /// No description provided for @counterMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get counterMonth;
+
+  /// No description provided for @counterTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Received at the counter'**
+  String get counterTaken;
+
+  /// No description provided for @counterSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales: {count}'**
+  String counterSales(String count);
+
+  /// No description provided for @counterUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'not paid yet: {count}'**
+  String counterUnpaid(String count);
+
+  /// No description provided for @counterByCashier.
+  ///
+  /// In en, this message translates to:
+  /// **'By cashier'**
+  String get counterByCashier;
+
+  /// No description provided for @counterCash.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} in cash'**
+  String counterCash(String amount);
+
+  /// No description provided for @counterUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Former team member'**
+  String get counterUnknown;
+
+  /// No description provided for @counterAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth checking'**
+  String get counterAlerts;
+
+  /// No description provided for @counterLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get counterLatest;
+
+  /// No description provided for @counterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No counter sales in this period'**
+  String get counterEmpty;
+
+  /// No description provided for @counterEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales your cashiers make show here as they happen.'**
+  String get counterEmptyBody;
+
+  /// No description provided for @counterLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the cashier sales'**
+  String get counterLoadError;
+
+  /// No description provided for @counterOpenTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the cashier screen'**
+  String get counterOpenTill;
+
+  /// No description provided for @stockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get stockTitle;
+
+  /// No description provided for @stockTracked.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracked'**
+  String get stockTracked;
+
+  /// No description provided for @stockLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low'**
+  String get stockLow;
+
+  /// No description provided for @stockOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get stockOut;
+
+  /// No description provided for @stockReorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder soon'**
+  String get stockReorder;
+
+  /// No description provided for @stockReorderAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} left · reorder at {at}'**
+  String stockReorderAt(String left, String at);
+
+  /// No description provided for @stockMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'What moved'**
+  String get stockMoves;
+
+  /// No description provided for @stockEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock movements yet'**
+  String get stockEmpty;
+
+  /// No description provided for @stockEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Record what you receive. Every sale then takes it out by itself.'**
+  String get stockEmptyBody;
+
+  /// No description provided for @stockLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the stock'**
+  String get stockLoadError;
+
+  /// No description provided for @stockRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record stock'**
+  String get stockRecord;
+
+  /// No description provided for @stockReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get stockReceive;
+
+  /// No description provided for @stockReasonPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get stockReasonPurchase;
+
+  /// No description provided for @stockReasonSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get stockReasonSale;
+
+  /// No description provided for @stockReasonCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Order cancelled'**
+  String get stockReasonCancelled;
+
+  /// No description provided for @stockReasonReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get stockReasonReturn;
+
+  /// No description provided for @stockReasonAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Count correction'**
+  String get stockReasonAdjust;
+
+  /// No description provided for @stockChooseProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a product'**
+  String get stockChooseProduct;
+
+  /// No description provided for @stockNow.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock now: {count}'**
+  String stockNow(String count);
+
+  /// No description provided for @stockNotTracked.
+  ///
+  /// In en, this message translates to:
+  /// **'This product\'s stock is not counted. Turn on \"Track stock\" in the product first.'**
+  String get stockNotTracked;
+
+  /// No description provided for @stockQtyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'How many came in'**
+  String get stockQtyIn;
+
+  /// No description provided for @stockQtyCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'How many you counted'**
+  String get stockQtyCounted;
+
+  /// No description provided for @stockWillBe.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock will be {count}'**
+  String stockWillBe(String count);
+
+  /// No description provided for @stockSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock updated'**
+  String get stockSaved;
+
+  /// No description provided for @stockExpiryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry dates'**
+  String get stockExpiryTitle;
+
+  /// No description provided for @stockExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get stockExpired;
+
+  /// No description provided for @stockDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String stockDaysLeft(String count);
+
+  /// No description provided for @stockBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch {number} · {left} left'**
+  String stockBatch(String number, String left);
+
+  /// No description provided for @stockWriteOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Write off'**
+  String get stockWriteOff;
+
+  /// No description provided for @stockWriteOffAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Write off {name}?'**
+  String stockWriteOffAsk(String name);
+
+  /// No description provided for @stockWriteOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaves the stock: {count}. This cannot be undone.'**
+  String stockWriteOffBody(String count);
+
+  /// No description provided for @stockBy.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String stockBy(String name);
+
+  /// No description provided for @receiptHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph the receipt'**
+  String get receiptHeroTitle;
+
+  /// No description provided for @receiptHeroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo reads the amount, the date and the category. You check them.'**
+  String get receiptHeroBody;
+
+  /// No description provided for @receiptAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a receipt'**
+  String get receiptAdd;
+
+  /// No description provided for @receiptAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt saved'**
+  String get receiptAdded;
+
+  /// No description provided for @receiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get receiptTitle;
+
+  /// No description provided for @receiptRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take another'**
+  String get receiptRetake;
+
+  /// No description provided for @stockOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Older movements'**
+  String get stockOlder;
+
+  /// No description provided for @stockEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough'**
+  String get stockEnough;
+
+  /// No description provided for @stockBatchNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch number (optional)'**
+  String get stockBatchNumber;
+
+  /// No description provided for @stockSameCount.
+  ///
+  /// In en, this message translates to:
+  /// **'The count matches. Nothing to change.'**
+  String get stockSameCount;
+
+  /// No description provided for @receiptRead.
+  ///
+  /// In en, this message translates to:
+  /// **'We read the receipt. Check the details, then save.'**
+  String get receiptRead;
+
+  /// No description provided for @receiptNotReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'This does not look like a receipt. It is still attached.'**
+  String get receiptNotReceipt;
+
+  /// No description provided for @receiptUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt could not be read. Fill in the details yourself.'**
+  String get receiptUnreadable;
+
+  /// No description provided for @receiptNotUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'The expense is saved, but the receipt did not upload. Open the expense to add it again.'**
+  String get receiptNotUploaded;
+
+  /// No description provided for @receiptOpenBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in the browser'**
+  String get receiptOpenBrowser;
+
+  /// No description provided for @receiptLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt cannot be shown here'**
+  String get receiptLoadError;
+
+  /// No description provided for @receiptView.
+  ///
+  /// In en, this message translates to:
+  /// **'View the receipt'**
+  String get receiptView;
+
+  /// No description provided for @expenseMonthTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent in {month}'**
+  String expenseMonthTotal(String month);
+
+  /// No description provided for @costsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular costs'**
+  String get costsTitle;
+
+  /// No description provided for @costsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} a month'**
+  String costsAbout(String amount);
+
+  /// No description provided for @costsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent, electricity, subscriptions'**
+  String get costsHint;
+
+  /// No description provided for @costsNext.
+  ///
+  /// In en, this message translates to:
+  /// **'next {date}'**
+  String costsNext(String date);
+
+  /// No description provided for @costsWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get costsWeekly;
+
+  /// No description provided for @costsMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get costsMonthly;
+
+  /// No description provided for @costsQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 3 months'**
+  String get costsQuarterly;
+
+  /// No description provided for @costsYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get costsYearly;
+
+  /// No description provided for @costsPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get costsPaused;
+
+  /// No description provided for @costsEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get costsEnded;
+
+  /// No description provided for @costsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your rent once'**
+  String get costsEmpty;
+
+  /// No description provided for @costsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo adds it to your expenses on its day and reminds you before.'**
+  String get costsEmptyBody;
+
+  /// No description provided for @costsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a regular cost'**
+  String get costsAdd;
+
+  /// No description provided for @costsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit regular cost'**
+  String get costsEdit;
+
+  /// No description provided for @costsName.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it?'**
+  String get costsName;
+
+  /// No description provided for @costsRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get costsRemind;
+
+  /// No description provided for @costsRemindNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder'**
+  String get costsRemindNone;
+
+  /// No description provided for @costsRemind1.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day before'**
+  String get costsRemind1;
+
+  /// No description provided for @costsRemind3.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days before'**
+  String get costsRemind3;
+
+  /// No description provided for @costsRemind7.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days before'**
+  String get costsRemind7;
+
+  /// No description provided for @costsHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get costsHow;
+
+  /// No description provided for @costsFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First payment'**
+  String get costsFirst;
+
+  /// No description provided for @costsFirstHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a past date and the payments since then are added too.'**
+  String get costsFirstHint;
+
+  /// No description provided for @costsAmountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A new amount applies from the next payment.'**
+  String get costsAmountHint;
+
+  /// No description provided for @costsPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get costsPause;
+
+  /// No description provided for @costsResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get costsResume;
+
+  /// No description provided for @costsDeleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String costsDeleteAsk(String name);
+
+  /// No description provided for @costsDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It stops from now on. What was already recorded stays in your expenses.'**
+  String get costsDeleteBody;
+
+  /// No description provided for @costsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the regular costs'**
+  String get costsLoadError;
+
+  /// No description provided for @salTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Salaries'**
+  String get salTitle;
+
+  /// No description provided for @salPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Only owners and managers see this'**
+  String get salPrivate;
+
+  /// No description provided for @salPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get salPaid;
+
+  /// No description provided for @salDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay'**
+  String get salDue;
+
+  /// No description provided for @salPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People: {count}'**
+  String salPeople(String count);
+
+  /// No description provided for @salRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record salaries as paid'**
+  String get salRecord;
+
+  /// No description provided for @salAllPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is paid'**
+  String get salAllPaid;
+
+  /// No description provided for @salUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo this month'**
+  String get salUndo;
+
+  /// No description provided for @salUndoAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the salaries of {month}?'**
+  String salUndoAsk(String month);
+
+  /// No description provided for @salUndoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} leaves your expenses, and the month shows as unpaid again.'**
+  String salUndoBody(String amount);
+
+  /// No description provided for @salNoSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'No salary on file: {count}. Type it when you record the month.'**
+  String salNoSalary(String count);
+
+  /// No description provided for @salEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No employees yet'**
+  String get salEmpty;
+
+  /// No description provided for @salEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your team with their salaries, then record each month here.'**
+  String get salEmptyBody;
+
+  /// No description provided for @salNoMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo does not move money. Pay your team as usual, then record it here. Your expenses show one total, not each person\'s salary.'**
+  String get salNoMove;
+
+  /// No description provided for @salPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on'**
+  String get salPaidOn;
+
+  /// No description provided for @salSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get salSalary;
+
+  /// No description provided for @salDeductions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deductions'**
+  String get salDeductions;
+
+  /// No description provided for @salTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'Deductions cannot be more than the salary.'**
+  String get salTooMuch;
+
+  /// No description provided for @salTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get salTotal;
+
+  /// No description provided for @salSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Salaries recorded'**
+  String get salSaved;
+
+  /// No description provided for @salPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get salPrevious;
+
+  /// No description provided for @salNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get salNextMonth;
+
+  /// No description provided for @salLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the salaries'**
+  String get salLoadError;
+
+  /// No description provided for @expenseSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search expenses'**
+  String get expenseSearch;
+
+  /// No description provided for @expenseShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Total shown'**
+  String get expenseShown;
+
+  /// No description provided for @expenseEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit expense'**
+  String get expenseEdit;
+
+  /// No description provided for @expenseExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as a table (CSV)'**
+  String get expenseExport;
+
+  /// No description provided for @expensePayroll.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the month\'s salaries. Change it from Salaries.'**
+  String get expensePayroll;
+
+  /// No description provided for @expenseNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense matches'**
+  String get expenseNone;
+
+  /// No description provided for @expenseCatUtilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get expenseCatUtilities;
+
+  /// No description provided for @expenseCatSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplies'**
+  String get expenseCatSupplies;
+
+  /// No description provided for @expenseCatSoftware.
+  ///
+  /// In en, this message translates to:
+  /// **'Software'**
+  String get expenseCatSoftware;
+
+  /// No description provided for @expenseCatMarketing.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketing'**
+  String get expenseCatMarketing;
+
+  /// No description provided for @expenseCatTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get expenseCatTransport;
+
+  /// No description provided for @expenseCatMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get expenseCatMaintenance;
+
+  /// No description provided for @expenseCatSalaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Salaries'**
+  String get expenseCatSalaries;
+
+  /// No description provided for @crmDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Deals'**
+  String get crmDeals;
+
+  /// No description provided for @crmLeads.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads'**
+  String get crmLeads;
+
+  /// No description provided for @crmFollowUps.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups'**
+  String get crmFollowUps;
+
+  /// No description provided for @crmExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected from open deals'**
+  String get crmExpected;
+
+  /// No description provided for @crmOpenValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Open deals'**
+  String get crmOpenValue;
+
+  /// No description provided for @crmWonMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Won this month'**
+  String get crmWonMonth;
+
+  /// No description provided for @crmOtherCurrencies.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 deal in another currency is not added up here} other{{count} deals in other currencies are not added up here}}'**
+  String crmOtherCurrencies(int count);
+
+  /// No description provided for @crmLateDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 deal is past its closing date} other{{count} deals are past their closing date}}'**
+  String crmLateDeals(int count);
+
+  /// No description provided for @crmEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get crmEveryone;
+
+  /// No description provided for @crmMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get crmMine;
+
+  /// No description provided for @crmOpenAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get crmOpenAll;
+
+  /// No description provided for @crmStageNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get crmStageNew;
+
+  /// No description provided for @crmStageQualified.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualified'**
+  String get crmStageQualified;
+
+  /// No description provided for @crmStageProposal.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal sent'**
+  String get crmStageProposal;
+
+  /// No description provided for @crmStageNegotiation.
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiation'**
+  String get crmStageNegotiation;
+
+  /// No description provided for @crmStageWon.
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get crmStageWon;
+
+  /// No description provided for @crmStageLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get crmStageLost;
+
+  /// No description provided for @crmMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {stage}'**
+  String crmMoveTo(Object stage);
+
+  /// No description provided for @crmMarkWon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as won'**
+  String get crmMarkWon;
+
+  /// No description provided for @crmStageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it stands'**
+  String get crmStageTitle;
+
+  /// No description provided for @crmDealNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New deal'**
+  String get crmDealNew;
+
+  /// No description provided for @crmDealEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit deal'**
+  String get crmDealEdit;
+
+  /// No description provided for @crmDealName.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal name'**
+  String get crmDealName;
+
+  /// No description provided for @crmDealNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Website for Nile Foods'**
+  String get crmDealNameHint;
+
+  /// No description provided for @crmDealValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get crmDealValue;
+
+  /// No description provided for @crmDealChance.
+  ///
+  /// In en, this message translates to:
+  /// **'Chance to win (%)'**
+  String get crmDealChance;
+
+  /// No description provided for @crmDealChanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set by the stage'**
+  String get crmDealChanceHint;
+
+  /// No description provided for @crmExpectedClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected to close'**
+  String get crmExpectedClose;
+
+  /// No description provided for @crmChooseContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you selling to?'**
+  String get crmChooseContact;
+
+  /// No description provided for @crmSearchContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name, phone or company'**
+  String get crmSearchContacts;
+
+  /// No description provided for @crmNoContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody found'**
+  String get crmNoContacts;
+
+  /// No description provided for @crmSearchDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Search deal or customer'**
+  String get crmSearchDeals;
+
+  /// No description provided for @crmDealsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No deals yet'**
+  String get crmDealsEmpty;
+
+  /// No description provided for @crmDealsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a sale you are working on, to know what money is coming.'**
+  String get crmDealsEmptyBody;
+
+  /// No description provided for @crmNothingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here'**
+  String get crmNothingHere;
+
+  /// No description provided for @crmDealsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Deals did not load'**
+  String get crmDealsError;
+
+  /// No description provided for @crmLeadsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads did not load'**
+  String get crmLeadsError;
+
+  /// No description provided for @crmFollowUpsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups did not load'**
+  String get crmFollowUpsError;
+
+  /// No description provided for @crmOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'This did not open'**
+  String get crmOpenError;
+
+  /// No description provided for @crmNotInvoiced.
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced yet'**
+  String get crmNotInvoiced;
+
+  /// No description provided for @crmChanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% chance'**
+  String crmChanceLabel(Object percent);
+
+  /// No description provided for @crmWonBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Won. Bill it so the money comes in.'**
+  String get crmWonBill;
+
+  /// No description provided for @crmWonBilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Won and invoiced'**
+  String get crmWonBilled;
+
+  /// No description provided for @crmWonAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Won. Ask the owner or accountant to invoice it.'**
+  String get crmWonAsk;
+
+  /// No description provided for @crmCreateInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Create invoice'**
+  String get crmCreateInvoice;
+
+  /// No description provided for @crmOpenInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open invoice'**
+  String get crmOpenInvoice;
+
+  /// No description provided for @crmInvoiceDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice saved as a draft. Check it, then send it.'**
+  String get crmInvoiceDraft;
+
+  /// No description provided for @crmLostWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why was it lost?'**
+  String get crmLostWhy;
+
+  /// No description provided for @crmLostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The reason shows in your sales insights, so you can fix it.'**
+  String get crmLostBody;
+
+  /// No description provided for @crmLostReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get crmLostReason;
+
+  /// No description provided for @crmMarkLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as lost'**
+  String get crmMarkLost;
+
+  /// No description provided for @crmLostPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price too high'**
+  String get crmLostPrice;
+
+  /// No description provided for @crmLostCompetitor.
+  ///
+  /// In en, this message translates to:
+  /// **'Chose a competitor'**
+  String get crmLostCompetitor;
+
+  /// No description provided for @crmLostBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget now'**
+  String get crmLostBudget;
+
+  /// No description provided for @crmLostSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'No response'**
+  String get crmLostSilent;
+
+  /// No description provided for @crmLostFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a fit'**
+  String get crmLostFit;
+
+  /// No description provided for @crmWonToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Won! Create the invoice to get paid.'**
+  String get crmWonToast;
+
+  /// No description provided for @crmWonProject.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Won! The project started.} one{Won! The project started with 1 task.} other{Won! The project started with {count} tasks.}}'**
+  String crmWonProject(int count);
+
+  /// No description provided for @crmDealDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete deal'**
+  String get crmDealDelete;
+
+  /// No description provided for @crmDealDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If the sale did not happen, mark it as lost instead. That keeps your win rate honest.'**
+  String get crmDealDeleteBody;
+
+  /// No description provided for @crmNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get crmNextStep;
+
+  /// No description provided for @crmNoNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'No next step. Deals without a follow-up usually stall.'**
+  String get crmNoNextStep;
+
+  /// No description provided for @crmNoNextStepLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned with this person yet.'**
+  String get crmNoNextStepLead;
+
+  /// No description provided for @crmHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get crmHistory;
+
+  /// No description provided for @crmHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written down yet'**
+  String get crmHistoryEmpty;
+
+  /// No description provided for @crmLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log contact'**
+  String get crmLog;
+
+  /// No description provided for @crmSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule follow-up'**
+  String get crmSchedule;
+
+  /// No description provided for @crmFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up'**
+  String get crmFollowUp;
+
+  /// No description provided for @crmReschedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the time'**
+  String get crmReschedule;
+
+  /// No description provided for @crmKindCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get crmKindCall;
+
+  /// No description provided for @crmKindMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get crmKindMeeting;
+
+  /// No description provided for @crmKindEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get crmKindEmail;
+
+  /// No description provided for @crmKindNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get crmKindNote;
+
+  /// No description provided for @crmKindWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get crmKindWhatsapp;
+
+  /// No description provided for @crmWhatHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened? (optional)'**
+  String get crmWhatHappened;
+
+  /// No description provided for @crmWhatToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do (optional)'**
+  String get crmWhatToDo;
+
+  /// No description provided for @crmPlanNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the next follow-up'**
+  String get crmPlanNext;
+
+  /// No description provided for @crmWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get crmWhen;
+
+  /// No description provided for @crmIn3Days.
+  ///
+  /// In en, this message translates to:
+  /// **'In 3 days'**
+  String get crmIn3Days;
+
+  /// No description provided for @crmNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'In a week'**
+  String get crmNextWeek;
+
+  /// No description provided for @crmTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get crmTomorrow;
+
+  /// No description provided for @crmYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get crmYesterday;
+
+  /// No description provided for @crmDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get crmDay;
+
+  /// No description provided for @crmHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get crmHour;
+
+  /// No description provided for @crmInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{in 1 day} other{in {count} days}}'**
+  String crmInDays(int count);
+
+  /// No description provided for @crmDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day ago} other{{count} days ago}}'**
+  String crmDaysAgo(int count);
+
+  /// No description provided for @crmLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Written down'**
+  String get crmLogged;
+
+  /// No description provided for @crmScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up planned'**
+  String get crmScheduled;
+
+  /// No description provided for @crmDoneToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get crmDoneToast;
+
+  /// No description provided for @crmMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get crmMarkDone;
+
+  /// No description provided for @crmPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time that is still to come.'**
+  String get crmPast;
+
+  /// No description provided for @crmOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get crmOverdue;
+
+  /// No description provided for @crmUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get crmUpcoming;
+
+  /// No description provided for @crmNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get crmNoDate;
+
+  /// No description provided for @crmFollowUpsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody to follow up'**
+  String get crmFollowUpsEmpty;
+
+  /// No description provided for @crmFollowUpsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your next calls so no lead goes cold.'**
+  String get crmFollowUpsEmptyBody;
+
+  /// No description provided for @crmTodayProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Your calls for today'**
+  String get crmTodayProgress;
+
+  /// No description provided for @crmLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{All done} one{1 left} other{{count} left}}'**
+  String crmLeft(int count);
+
+  /// No description provided for @crmLeadNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New lead'**
+  String get crmLeadNew;
+
+  /// No description provided for @crmLeadEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit lead'**
+  String get crmLeadEdit;
+
+  /// No description provided for @crmLeadName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get crmLeadName;
+
+  /// No description provided for @crmLeadPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone or WhatsApp'**
+  String get crmLeadPhone;
+
+  /// No description provided for @crmLeadEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get crmLeadEmail;
+
+  /// No description provided for @crmLeadCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company (optional)'**
+  String get crmLeadCompany;
+
+  /// No description provided for @crmLeadValue.
+  ///
+  /// In en, this message translates to:
+  /// **'What they may spend'**
+  String get crmLeadValue;
+
+  /// No description provided for @crmLeadSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Where did they come from?'**
+  String get crmLeadSource;
+
+  /// No description provided for @crmLeadNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What do they need? Budget? Timing?'**
+  String get crmLeadNotesHint;
+
+  /// No description provided for @crmLeadReach.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a phone or an email, so you can reach them.'**
+  String get crmLeadReach;
+
+  /// No description provided for @crmLeadsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No leads yet'**
+  String get crmLeadsEmpty;
+
+  /// No description provided for @crmLeadsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add people who message, call or visit you.'**
+  String get crmLeadsEmptyBody;
+
+  /// No description provided for @crmLeadsCold.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 new lead has waited more than 2 days. Reach them today.} other{{count} new leads have waited more than 2 days. Reach them today.}}'**
+  String crmLeadsCold(int count);
+
+  /// No description provided for @crmLeadActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get crmLeadActive;
+
+  /// No description provided for @crmLeadContacted.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacted'**
+  String get crmLeadContacted;
+
+  /// No description provided for @crmLeadQualified.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualified'**
+  String get crmLeadQualified;
+
+  /// No description provided for @crmLeadStatusNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get crmLeadStatusNew;
+
+  /// No description provided for @crmLeadUnqualified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a fit'**
+  String get crmLeadUnqualified;
+
+  /// No description provided for @crmNeverContacted.
+  ///
+  /// In en, this message translates to:
+  /// **'Never contacted'**
+  String get crmNeverContacted;
+
+  /// No description provided for @crmLastContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Last contact: {when}'**
+  String crmLastContact(Object when);
+
+  /// No description provided for @crmQualify.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify'**
+  String get crmQualify;
+
+  /// No description provided for @crmQualifyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They are interested and could buy. They move to prospects, and a deal tracks the sale.'**
+  String get crmQualifyBody;
+
+  /// No description provided for @crmOpenDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a deal'**
+  String get crmOpenDeal;
+
+  /// No description provided for @crmQualified.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualified'**
+  String get crmQualified;
+
+  /// No description provided for @crmQualifiedDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualified. The deal is open.'**
+  String get crmQualifiedDeal;
+
+  /// No description provided for @crmNotFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a fit'**
+  String get crmNotFit;
+
+  /// No description provided for @crmBackActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Make active again'**
+  String get crmBackActive;
+
+  /// No description provided for @crmLifeProspect.
+  ///
+  /// In en, this message translates to:
+  /// **'Prospect'**
+  String get crmLifeProspect;
+
+  /// No description provided for @crmLifeInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get crmLifeInactive;
+
+  /// No description provided for @crmLifeLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead'**
+  String get crmLifeLead;
+
+  /// No description provided for @crmMoneyRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices and balance'**
+  String get crmMoneyRow;
+
+  /// No description provided for @crmSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get crmSource;
+
+  /// No description provided for @crmOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible'**
+  String get crmOwner;
+
+  /// No description provided for @crmWeighted.
+  ///
+  /// In en, this message translates to:
+  /// **'Value by chance'**
+  String get crmWeighted;
+
+  /// No description provided for @crmSrcWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get crmSrcWebsite;
+
+  /// No description provided for @crmSrcReferral.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral'**
+  String get crmSrcReferral;
+
+  /// No description provided for @crmSrcWalkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in'**
+  String get crmSrcWalkIn;
+
+  /// No description provided for @crmSrcPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone call'**
+  String get crmSrcPhone;
+
+  /// No description provided for @crmSrcEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get crmSrcEvent;
+
+  /// No description provided for @crmSrcOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get crmSrcOther;
+
+  /// No description provided for @crmSrcTiktok.
+  ///
+  /// In en, this message translates to:
+  /// **'TikTok'**
+  String get crmSrcTiktok;
+
+  /// No description provided for @crmCantCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone could not open this'**
+  String get crmCantCall;
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get chatTitle;
+
+  /// No description provided for @chatError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your messages'**
+  String get chatError;
+
+  /// No description provided for @chatOneError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open this chat'**
+  String get chatOneError;
+
+  /// No description provided for @chatOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get chatOpen;
+
+  /// No description provided for @chatWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get chatWaiting;
+
+  /// No description provided for @chatUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get chatUnread;
+
+  /// No description provided for @chatMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get chatMine;
+
+  /// No description provided for @chatUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'No one\'s'**
+  String get chatUnassigned;
+
+  /// No description provided for @chatDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get chatDone;
+
+  /// No description provided for @chatSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or number'**
+  String get chatSearch;
+
+  /// No description provided for @chatNoChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'No channel connected yet'**
+  String get chatNoChannels;
+
+  /// No description provided for @chatNoChannelsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect WhatsApp, Messenger or Instagram on the Raqimo website. Your customers\' messages then arrive here.'**
+  String get chatNoChannelsBody;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No chats here'**
+  String get chatEmpty;
+
+  /// No description provided for @chatEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When a customer writes to you, the chat appears here.'**
+  String get chatEmptyBody;
+
+  /// No description provided for @chatWaitingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 customer is waiting for a reply} other{{count} customers are waiting for a reply}}'**
+  String chatWaitingCount(int count);
+
+  /// No description provided for @chatLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'The longest: {time}'**
+  String chatLongest(String time);
+
+  /// No description provided for @chatWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting {time}'**
+  String chatWaits(String time);
+
+  /// No description provided for @chatMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String chatMinutes(int n);
+
+  /// No description provided for @chatHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h'**
+  String chatHours(int n);
+
+  /// No description provided for @chatDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} d'**
+  String chatDays(int n);
+
+  /// No description provided for @chatNeedsPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a person'**
+  String get chatNeedsPerson;
+
+  /// No description provided for @chatTemplateOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Template only'**
+  String get chatTemplateOnly;
+
+  /// No description provided for @chatUnreadCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} unread'**
+  String chatUnreadCount(int n);
+
+  /// No description provided for @chatUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown customer'**
+  String get chatUnknown;
+
+  /// No description provided for @chatBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has a connection problem. Fix it on the Raqimo website.'**
+  String chatBroken(String name);
+
+  /// No description provided for @chatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get chatHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// No description provided for @chatAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the message'**
+  String get chatAdd;
+
+  /// No description provided for @chatPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get chatPhoto;
+
+  /// No description provided for @chatPhotoSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this photo?'**
+  String get chatPhotoSend;
+
+  /// No description provided for @chatCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Caption (optional)'**
+  String get chatCaption;
+
+  /// No description provided for @chatPhotoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo is over 8 MB. Choose a smaller one.'**
+  String get chatPhotoTooLarge;
+
+  /// No description provided for @chatSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved replies'**
+  String get chatSaved;
+
+  /// No description provided for @chatSavedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved replies yet. Add them on the Raqimo website.'**
+  String get chatSavedEmpty;
+
+  /// No description provided for @chatSuggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a reply with AI'**
+  String get chatSuggest;
+
+  /// No description provided for @chatSuggestHandoff.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI thinks a person should answer this one'**
+  String get chatSuggestHandoff;
+
+  /// No description provided for @chatSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'AI suggestion, not sent'**
+  String get chatSuggestion;
+
+  /// No description provided for @chatSuggestionEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing the AI suggestion'**
+  String get chatSuggestionEditing;
+
+  /// No description provided for @chatDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get chatDiscard;
+
+  /// No description provided for @chatTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a template'**
+  String get chatTemplate;
+
+  /// No description provided for @chatTemplatesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No approved templates yet. Create them in WhatsApp Manager.'**
+  String get chatTemplatesEmpty;
+
+  /// No description provided for @chatBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Text {n}'**
+  String chatBlank(String n);
+
+  /// No description provided for @chatRuleTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'More than 24 hours since the customer wrote. WhatsApp allows only an approved template now.'**
+  String get chatRuleTemplate;
+
+  /// No description provided for @chatRulePerson.
+  ///
+  /// In en, this message translates to:
+  /// **'More than 24 hours since the customer wrote. You can still reply yourself until {time}.'**
+  String chatRulePerson(String time);
+
+  /// No description provided for @chatRuleClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can reply again when the customer writes to you.'**
+  String get chatRuleClosed;
+
+  /// No description provided for @chatWindowEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'You can reply until {time}'**
+  String chatWindowEnds(String time);
+
+  /// No description provided for @chatFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get chatFailed;
+
+  /// No description provided for @chatTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get chatTryAgain;
+
+  /// No description provided for @chatMaybeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped. Check the chat before you send it again.'**
+  String get chatMaybeSent;
+
+  /// No description provided for @chatStateSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get chatStateSending;
+
+  /// No description provided for @chatStateSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get chatStateSent;
+
+  /// No description provided for @chatStateDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get chatStateDelivered;
+
+  /// No description provided for @chatStateRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get chatStateRead;
+
+  /// No description provided for @chatByAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get chatByAi;
+
+  /// No description provided for @chatKindVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get chatKindVideo;
+
+  /// No description provided for @chatKindAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice message'**
+  String get chatKindAudio;
+
+  /// No description provided for @chatKindFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get chatKindFile;
+
+  /// No description provided for @chatKindLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get chatKindLocation;
+
+  /// No description provided for @chatKindSticker.
+  ///
+  /// In en, this message translates to:
+  /// **'Sticker'**
+  String get chatKindSticker;
+
+  /// No description provided for @chatKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'This message can\'t be shown here'**
+  String get chatKindOther;
+
+  /// No description provided for @chatOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat options'**
+  String get chatOptions;
+
+  /// No description provided for @chatMessageOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get chatMessageOptions;
+
+  /// No description provided for @chatCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get chatCopy;
+
+  /// No description provided for @chatHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Raqimo'**
+  String get chatHide;
+
+  /// No description provided for @chatHideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this message from Raqimo?'**
+  String get chatHideTitle;
+
+  /// No description provided for @chatHideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It stays on the customer\'s phone.'**
+  String get chatHideBody;
+
+  /// No description provided for @chatMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get chatMarkDone;
+
+  /// No description provided for @chatReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open again'**
+  String get chatReopen;
+
+  /// No description provided for @chatMarkedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat marked as done'**
+  String get chatMarkedDone;
+
+  /// No description provided for @chatAiReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'AI replies in this chat'**
+  String get chatAiReplies;
+
+  /// No description provided for @chatAiPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: only your team answers'**
+  String get chatAiPaused;
+
+  /// No description provided for @chatAssignee.
+  ///
+  /// In en, this message translates to:
+  /// **'Who answers'**
+  String get chatAssignee;
+
+  /// No description provided for @chatNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No one yet'**
+  String get chatNobody;
+
+  /// No description provided for @chatCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the customer'**
+  String get chatCustomer;
+
+  /// No description provided for @chatAskChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who answers'**
+  String get chatAskChoose;
+
+  /// No description provided for @chatNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages in this chat yet'**
+  String get chatNoText;
+
+  /// No description provided for @chatAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All apps'**
+  String get chatAll;
+
+  /// No description provided for @chatCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get chatCall;
+
+  /// No description provided for @chatSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen'**
+  String get chatSeen;
+
+  /// No description provided for @chatSuggestionOld.
+  ///
+  /// In en, this message translates to:
+  /// **'An older AI suggestion, not sent'**
+  String get chatSuggestionOld;
+
+  /// No description provided for @chatHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {app}. Open chat options'**
+  String chatHeader(String name, String app);
+
+  /// No description provided for @aiAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your money, customers or team'**
+  String get aiAsk;
+
+  /// No description provided for @aiAskNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the next question, it will wait'**
+  String get aiAskNext;
+
+  /// No description provided for @aiTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode and quick prompts'**
+  String get aiTools;
+
+  /// No description provided for @aiMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get aiMode;
+
+  /// No description provided for @aiModeAct.
+  ///
+  /// In en, this message translates to:
+  /// **'Act'**
+  String get aiModeAct;
+
+  /// No description provided for @aiModeActHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Can prepare invoices and expenses. You confirm.'**
+  String get aiModeActHint;
+
+  /// No description provided for @aiModeAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get aiModeAsk;
+
+  /// No description provided for @aiModeAskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers only. Never prepares a change.'**
+  String get aiModeAskHint;
+
+  /// No description provided for @aiAskOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask only'**
+  String get aiAskOnly;
+
+  /// No description provided for @aiQuickPrompts.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick prompts'**
+  String get aiQuickPrompts;
+
+  /// No description provided for @aiQuickInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare an invoice for'**
+  String get aiQuickInvoice;
+
+  /// No description provided for @aiQuickExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Record an expense of'**
+  String get aiQuickExpense;
+
+  /// No description provided for @aiQuickAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs my attention today?'**
+  String get aiQuickAttention;
+
+  /// No description provided for @aiModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model: {name}'**
+  String aiModel(String name);
+
+  /// No description provided for @aiModelAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get aiModelAuto;
+
+  /// No description provided for @aiModelAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Best available right now'**
+  String get aiModelAutoHint;
+
+  /// No description provided for @aiModelProHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Deeper answers'**
+  String get aiModelProHint;
+
+  /// No description provided for @aiModelFastHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Quickest replies'**
+  String get aiModelFastHint;
+
+  /// No description provided for @aiEffort.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking'**
+  String get aiEffort;
+
+  /// No description provided for @aiEffortLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get aiEffortLow;
+
+  /// No description provided for @aiEffortMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get aiEffortMedium;
+
+  /// No description provided for @aiEffortHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get aiEffortHigh;
+
+  /// No description provided for @aiStopReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop reading'**
+  String get aiStopReading;
+
+  /// No description provided for @aiWaitingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting: {text}'**
+  String aiWaitingQuestion(String text);
+
+  /// No description provided for @aiChatOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat options'**
+  String get aiChatOptions;
+
+  /// No description provided for @aiHistoryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your chats'**
+  String get aiHistoryError;
+
+  /// No description provided for @aiHistoryNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No chat with this name'**
+  String get aiHistoryNoMatch;
+
+  /// No description provided for @aiHistory7.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous 7 days'**
+  String get aiHistory7;
+
+  /// No description provided for @aiHistory30.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous 30 days'**
+  String get aiHistory30;
+
+  /// No description provided for @aiHistoryOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Older'**
+  String get aiHistoryOlder;
+
+  /// No description provided for @chatFormerMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the team now'**
+  String get chatFormerMember;
+
+  /// No description provided for @propTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals'**
+  String get propTitle;
+
+  /// No description provided for @propNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New proposal'**
+  String get propNew;
+
+  /// No description provided for @propEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit proposal'**
+  String get propEdit;
+
+  /// No description provided for @propLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals did not load'**
+  String get propLoadError;
+
+  /// No description provided for @propOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'This proposal did not open'**
+  String get propOpenError;
+
+  /// No description provided for @propEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No proposals yet'**
+  String get propEmpty;
+
+  /// No description provided for @propEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a client a priced proposal. When they accept, it becomes an invoice with the same lines.'**
+  String get propEmptyBody;
+
+  /// No description provided for @propWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an answer'**
+  String get propWaiting;
+
+  /// No description provided for @propCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 proposal} other{{count} proposals}}'**
+  String propCount(int count);
+
+  /// No description provided for @propToInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted, not invoiced'**
+  String get propToInvoice;
+
+  /// No description provided for @propSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by title, number or client'**
+  String get propSearch;
+
+  /// No description provided for @propAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get propAll;
+
+  /// No description provided for @propDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get propDraft;
+
+  /// No description provided for @propSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get propSent;
+
+  /// No description provided for @propAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get propAccepted;
+
+  /// No description provided for @propRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get propRejected;
+
+  /// No description provided for @propExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get propExpired;
+
+  /// No description provided for @propConverted.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get propConverted;
+
+  /// No description provided for @propNoClient.
+  ///
+  /// In en, this message translates to:
+  /// **'No client yet'**
+  String get propNoClient;
+
+  /// No description provided for @propEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {day}'**
+  String propEnds(String day);
+
+  /// No description provided for @propEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended {day}'**
+  String propEnded(String day);
+
+  /// No description provided for @propSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get propSend;
+
+  /// No description provided for @propSendWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get propSendWhatsapp;
+
+  /// No description provided for @propShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get propShare;
+
+  /// No description provided for @propMarkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as sent'**
+  String get propMarkSent;
+
+  /// No description provided for @propDidSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you send it?'**
+  String get propDidSend;
+
+  /// No description provided for @propDidSendBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo then marks it as sent and waits for the client’s answer.'**
+  String get propDidSendBody;
+
+  /// No description provided for @propNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get propNotYet;
+
+  /// No description provided for @propMarkedSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as sent'**
+  String get propMarkedSent;
+
+  /// No description provided for @propClientAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Client accepted'**
+  String get propClientAccepted;
+
+  /// No description provided for @propClientDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get propClientDeclined;
+
+  /// No description provided for @propMarkedAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted. Well done!'**
+  String get propMarkedAccepted;
+
+  /// No description provided for @propMarkedDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as declined'**
+  String get propMarkedDeclined;
+
+  /// No description provided for @propCreateInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Create invoice'**
+  String get propCreateInvoice;
+
+  /// No description provided for @propOpenInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the invoice'**
+  String get propOpenInvoice;
+
+  /// No description provided for @propInvoiced.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice created with the same lines'**
+  String get propInvoiced;
+
+  /// No description provided for @propAskInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted. The owner or accountant can now turn it into an invoice.'**
+  String get propAskInvoice;
+
+  /// No description provided for @propDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete proposal'**
+  String get propDelete;
+
+  /// No description provided for @propDeleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this proposal?'**
+  String get propDeleteAsk;
+
+  /// No description provided for @propDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} will be removed. This can’t be undone.'**
+  String propDeleteBody(String number);
+
+  /// No description provided for @propName.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get propName;
+
+  /// No description provided for @propNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Website redesign'**
+  String get propNameHint;
+
+  /// No description provided for @propWork.
+  ///
+  /// In en, this message translates to:
+  /// **'What you will deliver'**
+  String get propWork;
+
+  /// No description provided for @propFromCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'From your products'**
+  String get propFromCatalog;
+
+  /// No description provided for @propOwnLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a line'**
+  String get propOwnLine;
+
+  /// No description provided for @propLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get propLine;
+
+  /// No description provided for @propLineWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get propLineWhat;
+
+  /// No description provided for @propLineQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get propLineQty;
+
+  /// No description provided for @propLinePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price for one'**
+  String get propLinePrice;
+
+  /// No description provided for @propLineRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove line'**
+  String get propLineRemove;
+
+  /// No description provided for @propDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get propDiscount;
+
+  /// No description provided for @propDiscountBig.
+  ///
+  /// In en, this message translates to:
+  /// **'The discount is more than the total'**
+  String get propDiscountBig;
+
+  /// No description provided for @propValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until'**
+  String get propValidUntil;
+
+  /// No description provided for @propNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes for the client'**
+  String get propNotes;
+
+  /// No description provided for @propSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get propSubtotal;
+
+  /// No description provided for @propTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total before VAT'**
+  String get propTotal;
+
+  /// No description provided for @propVatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT is added on the invoice.'**
+  String get propVatHint;
+
+  /// No description provided for @propSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get propSave;
+
+  /// No description provided for @propSaveEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get propSaveEdit;
+
+  /// No description provided for @propSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved'**
+  String get propSaved;
+
+  /// No description provided for @propDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get propDates;
+
+  /// No description provided for @propCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get propCreated;
+
+  /// No description provided for @propSentOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get propSentOn;
+
+  /// No description provided for @propAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Client answered'**
+  String get propAnswered;
+
+  /// No description provided for @propForDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a proposal'**
+  String get propForDeal;
+
+  /// No description provided for @repCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'Report charts'**
+  String get repCharts;
+
+  /// No description provided for @repNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes & actions'**
+  String get repNotes;
+
+  /// No description provided for @repYourMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Your money'**
+  String get repYourMoney;
+
+  /// No description provided for @repMoreThanBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct} more than before'**
+  String repMoreThanBefore(String pct);
+
+  /// No description provided for @repLessThanBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct} less than before'**
+  String repLessThanBefore(String pct);
+
+  /// No description provided for @repSameAsBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as before'**
+  String get repSameAsBefore;
+
+  /// No description provided for @repLeftSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash left so far'**
+  String get repLeftSoFar;
+
+  /// No description provided for @repReceivedSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Received so far'**
+  String get repReceivedSoFar;
+
+  /// No description provided for @repCostsSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Costs so far'**
+  String get repCostsSoFar;
+
+  /// No description provided for @repNoMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'No money moved in this period'**
+  String get repNoMoney;
+
+  /// No description provided for @repPipeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pipeline by stage'**
+  String get repPipeline;
+
+  /// No description provided for @repOpenPipeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Open pipeline'**
+  String get repOpenPipeline;
+
+  /// No description provided for @repNoDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'No deals yet'**
+  String get repNoDeals;
+
+  /// No description provided for @repDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No deals} =1{1 deal} other{{count} deals}}'**
+  String repDeals(int count);
+
+  /// No description provided for @repClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 deal is} other{{count} deals are}} expected to close by month end'**
+  String repClosing(int count);
+
+  /// No description provided for @repBuyers.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your buyers come from'**
+  String get repBuyers;
+
+  /// No description provided for @repPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get repPeople;
+
+  /// No description provided for @repNoSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a source to each lead to see which channel brings buyers'**
+  String get repNoSources;
+
+  /// No description provided for @repWonFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Won from these'**
+  String get repWonFrom;
+
+  /// No description provided for @repAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s picture, not only this period'**
+  String get repAllTime;
+
+  /// No description provided for @repQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get repQuick;
+
+  /// No description provided for @repAskAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Raqimo AI'**
+  String get repAskAi;
+
+  /// No description provided for @subYourPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get subYourPlan;
+
+  /// No description provided for @subTrialName.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial'**
+  String get subTrialName;
+
+  /// No description provided for @subEndedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan ended'**
+  String get subEndedName;
+
+  /// No description provided for @subTrialLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Ends today} =1{1 day left} other{{days} days left}}'**
+  String subTrialLeft(int days);
+
+  /// No description provided for @subActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get subActive;
+
+  /// No description provided for @subNothingToRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to renew'**
+  String get subNothingToRenew;
+
+  /// No description provided for @subRenewsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews {date}'**
+  String subRenewsOn(String date);
+
+  /// No description provided for @subEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date}, will not renew'**
+  String subEndsOn(String date);
+
+  /// No description provided for @subEndedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is safe. The free limits apply until you choose a plan.'**
+  String get subEndedBody;
+
+  /// No description provided for @subCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card ending {last4}'**
+  String subCard(String last4);
+
+  /// No description provided for @subUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage and limits'**
+  String get subUsage;
+
+  /// No description provided for @subUseInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices this month'**
+  String get subUseInvoices;
+
+  /// No description provided for @subUseTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team logins'**
+  String get subUseTeam;
+
+  /// No description provided for @subUseAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI questions today'**
+  String get subUseAi;
+
+  /// No description provided for @subUseMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp messages this month'**
+  String get subUseMessages;
+
+  /// No description provided for @subUsedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit}'**
+  String subUsedOf(String used, String limit);
+
+  /// No description provided for @subUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} · no limit'**
+  String subUnlimited(String used);
+
+  /// No description provided for @subResets.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts again {date}'**
+  String subResets(String date);
+
+  /// No description provided for @subLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit reached'**
+  String get subLimitReached;
+
+  /// No description provided for @subChange.
+  ///
+  /// In en, this message translates to:
+  /// **'See all plans'**
+  String get subChange;
+
+  /// No description provided for @subChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {name}'**
+  String subChoose(String name);
+
+  /// No description provided for @subPriceMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'a month'**
+  String get subPriceMonth;
+
+  /// No description provided for @subReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and pay'**
+  String get subReview;
+
+  /// No description provided for @subReviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For this business, on web and mobile. It renews every month and you can stop it any time. The plan starts when Paymob confirms the payment.'**
+  String get subReviewBody;
+
+  /// No description provided for @subPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String subPay(String amount);
+
+  /// No description provided for @subWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the payment'**
+  String get subWaiting;
+
+  /// No description provided for @subWaitingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the payment in the browser, then come back here.'**
+  String get subWaitingBody;
+
+  /// No description provided for @subCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get subCheckAgain;
+
+  /// No description provided for @subPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment confirmed. Your plan is active.'**
+  String get subPaid;
+
+  /// No description provided for @subPayFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment did not go through. You were not moved to the new plan.'**
+  String get subPayFailed;
+
+  /// No description provided for @subNotHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans cannot be bought in this version of the app.'**
+  String get subNotHere;
+
+  /// No description provided for @subStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the renewal?'**
+  String get subStopTitle;
+
+  /// No description provided for @subStopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You keep the plan until the period you paid for ends.'**
+  String get subStopBody;
+
+  /// No description provided for @subStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop renewal'**
+  String get subStop;
+
+  /// No description provided for @subStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan will not renew'**
+  String get subStopped;
+
+  /// No description provided for @subLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan did not load'**
+  String get subLoadError;
+
+  /// No description provided for @subMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get subMonthly;
+
+  /// No description provided for @subPaidWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid with'**
+  String get subPaidWith;
+
+  /// No description provided for @introWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'WELCOME TO'**
+  String get introWelcome;
+
+  /// No description provided for @introName.
+  ///
+  /// In en, this message translates to:
+  /// **'RAQIMO'**
+  String get introName;
+
+  /// No description provided for @introSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to skip'**
+  String get introSkip;
+
+  /// No description provided for @introStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up your workspace'**
+  String get introStep1;
+
+  /// No description provided for @introStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing invoices and customers'**
+  String get introStep2;
+
+  /// No description provided for @introStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Waking Raqimo AI'**
+  String get introStep3;
+
+  /// No description provided for @onboardingSlide1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'All your chats in one inbox'**
+  String get onboardingSlide1Title;
+
+  /// No description provided for @onboardingSlide1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your WhatsApp, Instagram and Facebook Page once, through Meta. Raqimo brings every message to one place, so nobody waits for an answer.'**
+  String get onboardingSlide1Body;
+
+  /// No description provided for @onboardingSlide2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'From first hello to paid'**
+  String get onboardingSlide2Title;
+
+  /// No description provided for @onboardingSlide2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A chat becomes a customer. Follow the lead, the deal, the proposal and the invoice, and always know who to call next.'**
+  String get onboardingSlide2Body;
+
+  /// No description provided for @onboardingSlide3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'An AI agent that knows your business'**
+  String get onboardingSlide3Title;
+
+  /// No description provided for @onboardingSlide3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask in your own words. Raqimo AI reads your real numbers, prepares the invoice or the reply, and waits for your yes.'**
+  String get onboardingSlide3Body;
+
+  /// No description provided for @onboardingStageLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead'**
+  String get onboardingStageLead;
+
+  /// No description provided for @onboardingStageDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal'**
+  String get onboardingStageDeal;
+
+  /// No description provided for @onboardingStageProposal.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal'**
+  String get onboardingStageProposal;
+
+  /// No description provided for @onboardingStagePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get onboardingStagePaid;
+
+  /// No description provided for @onboardingAskInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an invoice'**
+  String get onboardingAskInvoice;
+
+  /// No description provided for @onboardingAskOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'Who owes me?'**
+  String get onboardingAskOwes;
+
+  /// No description provided for @onboardingAskStock.
+  ///
+  /// In en, this message translates to:
+  /// **'What is running out?'**
+  String get onboardingAskStock;
+
+  /// No description provided for @onboardingAskReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the reply'**
+  String get onboardingAskReply;
+
+  /// No description provided for @settingsYourBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Your business'**
+  String get settingsYourBusiness;
+
+  /// No description provided for @settingsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get settingsYou;
+
+  /// No description provided for @settingsLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look and language'**
+  String get settingsLook;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsMyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'My details'**
+  String get settingsMyDetails;
+
+  /// No description provided for @settingsMyDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and phone'**
+  String get settingsMyDetailsHint;
+
+  /// No description provided for @settingsBusinessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo, tax and how customers pay you'**
+  String get settingsBusinessHint;
+
+  /// No description provided for @settingsKnowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Business & AI knowledge'**
+  String get settingsKnowledge;
+
+  /// No description provided for @settingsKnowledgeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What Raqimo AI knows and may do'**
+  String get settingsKnowledgeHint;
+
+  /// No description provided for @settingsChecklists.
+  ///
+  /// In en, this message translates to:
+  /// **'Onboarding checklists'**
+  String get settingsChecklists;
+
+  /// No description provided for @settingsChecklistsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks after a won deal or a payment'**
+  String get settingsChecklistsHint;
+
+  /// No description provided for @settingsCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency & tax'**
+  String get settingsCurrency;
+
+  /// No description provided for @settingsCurrencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Defaults for new invoices'**
+  String get settingsCurrencyHint;
+
+  /// No description provided for @settingsSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security & access'**
+  String get settingsSecurity;
+
+  /// No description provided for @settingsSecurityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Password, sign-in and devices'**
+  String get settingsSecurityHint;
+
+  /// No description provided for @settingsPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan, usage and limits'**
+  String get settingsPlanHint;
+
+  /// No description provided for @settingsNotifHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what reaches you'**
+  String get settingsNotifHint;
+
+  /// No description provided for @themeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get themeAuto;
+
+  /// No description provided for @currencyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for new invoices, orders and reports.'**
+  String get currencyIntro;
+
+  /// No description provided for @vatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied to new lines that don\'t set their own rate.'**
+  String get vatHint;
+
+  /// No description provided for @vatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT'**
+  String get vatNone;
+
+  /// No description provided for @curEGP.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian pound'**
+  String get curEGP;
+
+  /// No description provided for @curUSD.
+  ///
+  /// In en, this message translates to:
+  /// **'US dollar'**
+  String get curUSD;
+
+  /// No description provided for @curSAR.
+  ///
+  /// In en, this message translates to:
+  /// **'Saudi riyal'**
+  String get curSAR;
+
+  /// No description provided for @curAED.
+  ///
+  /// In en, this message translates to:
+  /// **'UAE dirham'**
+  String get curAED;
+
+  /// No description provided for @curEUR.
+  ///
+  /// In en, this message translates to:
+  /// **'Euro'**
+  String get curEUR;
+
+  /// No description provided for @settingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get settingsSaved;
+
+  /// No description provided for @settingsReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner or an admin can change this.'**
+  String get settingsReadOnly;
+
+  /// No description provided for @secPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get secPassword;
+
+  /// No description provided for @secChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get secChange;
+
+  /// No description provided for @secAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a password'**
+  String get secAdd;
+
+  /// No description provided for @secAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with Google. Add a password to sign in with your email too.'**
+  String get secAddHint;
+
+  /// No description provided for @secCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get secCurrent;
+
+  /// No description provided for @secRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat new password'**
+  String get secRepeat;
+
+  /// No description provided for @secWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current password isn\'t right.'**
+  String get secWrong;
+
+  /// No description provided for @secSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password different from the current one.'**
+  String get secSame;
+
+  /// No description provided for @secAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'For your safety, sign out and in again, then change it.'**
+  String get secAgain;
+
+  /// No description provided for @secDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get secDone;
+
+  /// No description provided for @secEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email and password'**
+  String get secEmail;
+
+  /// No description provided for @secLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get secLink;
+
+  /// No description provided for @secUnlink.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get secUnlink;
+
+  /// No description provided for @secUnlinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink Google?'**
+  String get secUnlinkTitle;
+
+  /// No description provided for @secUnlinkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will sign in with your email and password.'**
+  String get secUnlinkBody;
+
+  /// No description provided for @secUnlinkFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a password first, or you could not sign in.'**
+  String get secUnlinkFirst;
+
+  /// No description provided for @secGoogleFail.
+  ///
+  /// In en, this message translates to:
+  /// **'Google could not be linked. Please try again.'**
+  String get secGoogleFail;
+
+  /// No description provided for @secDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Your devices'**
+  String get secDevices;
+
+  /// No description provided for @secThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone'**
+  String get secThisDevice;
+
+  /// No description provided for @secSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in now'**
+  String get secSignedIn;
+
+  /// No description provided for @secOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out everywhere else'**
+  String get secOthers;
+
+  /// No description provided for @secOthersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every other phone and browser will need to sign in again.'**
+  String get secOthersBody;
+
+  /// No description provided for @secOthersDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Other devices are signed out'**
+  String get secOthersDone;
+
+  /// No description provided for @secAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your access'**
+  String get secAccess;
+
+  /// No description provided for @secRoleIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role in {business}'**
+  String secRoleIn(String business);
+
+  /// No description provided for @pwLen.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get pwLen;
+
+  /// No description provided for @pwLower.
+  ///
+  /// In en, this message translates to:
+  /// **'A lowercase letter'**
+  String get pwLower;
+
+  /// No description provided for @pwUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'An uppercase letter'**
+  String get pwUpper;
+
+  /// No description provided for @pwDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'A number'**
+  String get pwDigit;
+
+  /// No description provided for @pwSymbol.
+  ///
+  /// In en, this message translates to:
+  /// **'A symbol (!?@#)'**
+  String get pwSymbol;
+
+  /// No description provided for @deleteTypeWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Type \"delete\" to confirm'**
+  String get deleteTypeWord;
+
+  /// No description provided for @kbHero.
+  ///
+  /// In en, this message translates to:
+  /// **'What Raqimo AI knows'**
+  String get kbHero;
+
+  /// No description provided for @kbCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing learned yet} =1{1 thing learned} other{{count} things learned}}'**
+  String kbCount(int count);
+
+  /// No description provided for @kbHeroHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The more it knows, the better it answers your customers.'**
+  String get kbHeroHint;
+
+  /// No description provided for @kbReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get kbReady;
+
+  /// No description provided for @kbPartWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get kbPartWebsite;
+
+  /// No description provided for @kbPartAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get kbPartAbout;
+
+  /// No description provided for @kbPartCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideal customer'**
+  String get kbPartCustomer;
+
+  /// No description provided for @kbPartQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get kbPartQuestions;
+
+  /// No description provided for @kbWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Your website'**
+  String get kbWebsite;
+
+  /// No description provided for @kbWebsiteField.
+  ///
+  /// In en, this message translates to:
+  /// **'Website address'**
+  String get kbWebsiteField;
+
+  /// No description provided for @kbWebsiteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo AI reads up to 15 pages: services, prices, questions and policies.'**
+  String get kbWebsiteHint;
+
+  /// No description provided for @kbLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn my website'**
+  String get kbLearn;
+
+  /// No description provided for @kbAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn again'**
+  String get kbAgain;
+
+  /// No description provided for @kbLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your website…'**
+  String get kbLearning;
+
+  /// No description provided for @kbLearningHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually under a minute. You can leave this page.'**
+  String get kbLearningHint;
+
+  /// No description provided for @kbBadUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a full website address, like https://your-business.com'**
+  String get kbBadUrl;
+
+  /// No description provided for @kbLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Learned 1 page on {date}} other{Learned {count} pages on {date}}}'**
+  String kbLearned(int count, String date);
+
+  /// No description provided for @kbFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The last read failed. Check the address and try again.'**
+  String get kbFailed;
+
+  /// No description provided for @kbSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading takes too long. Please try again.'**
+  String get kbSlow;
+
+  /// No description provided for @kbKnows.
+  ///
+  /// In en, this message translates to:
+  /// **'Learned so far'**
+  String get kbKnows;
+
+  /// No description provided for @kbEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet. Add your website above, or write a note.'**
+  String get kbEmpty;
+
+  /// No description provided for @kbShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String kbShowAll(int count);
+
+  /// No description provided for @kbAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get kbAddNote;
+
+  /// No description provided for @kbNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get kbNoteTitle;
+
+  /// No description provided for @kbNoteTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Delivery to Alexandria'**
+  String get kbNoteTitleHint;
+
+  /// No description provided for @kbNoteText.
+  ///
+  /// In en, this message translates to:
+  /// **'What should Raqimo AI know?'**
+  String get kbNoteText;
+
+  /// No description provided for @kbNoteShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least 10 letters.'**
+  String get kbNoteShort;
+
+  /// No description provided for @kbForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this'**
+  String get kbForget;
+
+  /// No description provided for @kbForgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this?'**
+  String get kbForgetTitle;
+
+  /// No description provided for @kbForgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo AI will no longer use it in its answers.'**
+  String get kbForgetBody;
+
+  /// No description provided for @kbKindPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get kbKindPage;
+
+  /// No description provided for @kbKindProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product or plan'**
+  String get kbKindProduct;
+
+  /// No description provided for @kbKindFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'Common question'**
+  String get kbKindFaq;
+
+  /// No description provided for @kbKindPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy'**
+  String get kbKindPolicy;
+
+  /// No description provided for @kbKindManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by you'**
+  String get kbKindManual;
+
+  /// No description provided for @kbWords.
+  ///
+  /// In en, this message translates to:
+  /// **'In your own words'**
+  String get kbWords;
+
+  /// No description provided for @kbAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'What does your business do?'**
+  String get kbAbout;
+
+  /// No description provided for @kbAboutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Services, what makes you different, areas you serve'**
+  String get kbAboutHint;
+
+  /// No description provided for @kbIdeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is your ideal customer?'**
+  String get kbIdeal;
+
+  /// No description provided for @kbIdealHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps Raqimo AI see if a lead fits'**
+  String get kbIdealHint;
+
+  /// No description provided for @kbQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions for every new lead'**
+  String get kbQuestions;
+
+  /// No description provided for @kbQuestionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked one or two at a time; the answers are saved on the lead.'**
+  String get kbQuestionsHint;
+
+  /// No description provided for @kbNoQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions yet. Raqimo AI uses its standard ones.'**
+  String get kbNoQuestions;
+
+  /// No description provided for @kbAddQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a question'**
+  String get kbAddQuestion;
+
+  /// No description provided for @kbEditQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit question'**
+  String get kbEditQuestion;
+
+  /// No description provided for @kbQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get kbQuestion;
+
+  /// No description provided for @kbQuestionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. How many people work with you?'**
+  String get kbQuestionHint;
+
+  /// No description provided for @kbAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'What may Raqimo AI do on its own?'**
+  String get kbAlone;
+
+  /// No description provided for @kbOwnerOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can change this.'**
+  String get kbOwnerOnly;
+
+  /// No description provided for @kbSuggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest only'**
+  String get kbSuggest;
+
+  /// No description provided for @kbSuggestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It tells you what it would do. You do it yourself.'**
+  String get kbSuggestHint;
+
+  /// No description provided for @kbApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me first'**
+  String get kbApprove;
+
+  /// No description provided for @kbApproveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It prepares the work. Nothing happens until you approve.'**
+  String get kbApproveHint;
+
+  /// No description provided for @kbAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Autopilot'**
+  String get kbAuto;
+
+  /// No description provided for @kbAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Small safe steps run alone: tasks, follow-ups, notes. Messages, posts and payment links still wait for you.'**
+  String get kbAutoHint;
+
+  /// No description provided for @kbSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Raqimo AI uses it from the next message.'**
+  String get kbSaved;
+
+  /// No description provided for @kbOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not switched on yet'**
+  String get kbOff;
+
+  /// No description provided for @kbOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The Raqimo server is not ready to keep this yet. Please try later.'**
+  String get kbOffHint;
+
+  /// No description provided for @kbLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load what the AI knows'**
+  String get kbLoadError;
+
+  /// No description provided for @clLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the checklists'**
+  String get clLoadError;
+
+  /// No description provided for @clIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each step becomes a task for the right person.'**
+  String get clIntro;
+
+  /// No description provided for @clEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No checklists yet'**
+  String get clEmpty;
+
+  /// No description provided for @clEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with the ones made for your kind of business.'**
+  String get clEmptyHint;
+
+  /// No description provided for @clSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Add suggested checklists'**
+  String get clSuggested;
+
+  /// No description provided for @clAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{You already have them all} =1{1 checklist added} other{{count} checklists added}}'**
+  String clAdded(int count);
+
+  /// No description provided for @clNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New checklist'**
+  String get clNew;
+
+  /// No description provided for @clEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit checklist'**
+  String get clEdit;
+
+  /// No description provided for @clName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get clName;
+
+  /// No description provided for @clNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. New client'**
+  String get clNameHint;
+
+  /// No description provided for @clRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'When it starts'**
+  String get clRuns;
+
+  /// No description provided for @clWon.
+  ///
+  /// In en, this message translates to:
+  /// **'When a deal is won'**
+  String get clWon;
+
+  /// No description provided for @clPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'When an invoice is paid'**
+  String get clPaid;
+
+  /// No description provided for @clManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only by hand'**
+  String get clManual;
+
+  /// No description provided for @clOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turned on'**
+  String get clOn;
+
+  /// No description provided for @clOnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New tasks are made from this list'**
+  String get clOnHint;
+
+  /// No description provided for @clSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 step} other{{count} steps}}'**
+  String clSteps(int count);
+
+  /// No description provided for @clStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n}'**
+  String clStep(int n);
+
+  /// No description provided for @clMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String clMore(int count);
+
+  /// No description provided for @clStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs doing?'**
+  String get clStepTitle;
+
+  /// No description provided for @clWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get clWho;
+
+  /// No description provided for @clAnyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone'**
+  String get clAnyone;
+
+  /// No description provided for @clDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due after'**
+  String get clDue;
+
+  /// No description provided for @clSameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Same day'**
+  String get clSameDay;
+
+  /// No description provided for @clDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String clDay(int count);
+
+  /// No description provided for @clAddStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a step'**
+  String get clAddStep;
+
+  /// No description provided for @clRemoveStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove step'**
+  String get clRemoveStep;
+
+  /// No description provided for @clNeedsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what needs doing'**
+  String get clNeedsTitle;
+
+  /// No description provided for @clSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist saved'**
+  String get clSaved;
+
+  /// No description provided for @clDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this checklist?'**
+  String get clDeleteTitle;
+
+  /// No description provided for @clDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No new tasks will come from it. Tasks already made stay.'**
+  String get clDeleteBody;
+
+  /// No description provided for @notifIphoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On this iPhone, alerts arrive while Raqimo is open and shortly after you leave it. iOS also lets it check for news from time to time.'**
+  String get notifIphoneNote;
+
+  /// No description provided for @notifNoIphonePush.
+  ///
+  /// In en, this message translates to:
+  /// **'When the app is closed completely, nothing arrives.'**
+  String get notifNoIphonePush;
+
+  /// No description provided for @coTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Companies'**
+  String get coTitle;
+
+  /// No description provided for @coNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New company'**
+  String get coNew;
+
+  /// No description provided for @coEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit company'**
+  String get coEdit;
+
+  /// No description provided for @coName.
+  ///
+  /// In en, this message translates to:
+  /// **'Company name'**
+  String get coName;
+
+  /// No description provided for @coIndustry.
+  ///
+  /// In en, this message translates to:
+  /// **'Industry'**
+  String get coIndustry;
+
+  /// No description provided for @coIndustryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Food, real estate, schools…'**
+  String get coIndustryHint;
+
+  /// No description provided for @coCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get coCity;
+
+  /// No description provided for @coWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get coWebsite;
+
+  /// No description provided for @coPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get coPhone;
+
+  /// No description provided for @coSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name, industry or city'**
+  String get coSearch;
+
+  /// No description provided for @coEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No companies yet'**
+  String get coEmpty;
+
+  /// No description provided for @coEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you sell to businesses? Add one here to see its people and deals together. Qualifying a lead with a company name adds it for you.'**
+  String get coEmptyBody;
+
+  /// No description provided for @coLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Companies did not load'**
+  String get coLoadError;
+
+  /// No description provided for @coAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get coAll;
+
+  /// No description provided for @coBuying.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought before'**
+  String get coBuying;
+
+  /// No description provided for @coQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'No deals'**
+  String get coQuiet;
+
+  /// No description provided for @coPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get coPeople;
+
+  /// No description provided for @coPeopleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No people} one{1 person} other{{count} people}}'**
+  String coPeopleCount(int count);
+
+  /// No description provided for @coDealsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No open deals} one{1 open deal} other{{count} open deals}}'**
+  String coDealsCount(int count);
+
+  /// No description provided for @coShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Who your sales depend on'**
+  String get coShare;
+
+  /// No description provided for @coShareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open and won deals with companies'**
+  String get coShareHint;
+
+  /// No description provided for @coTopShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} brings {percent} of it'**
+  String coTopShare(String name, String percent);
+
+  /// No description provided for @coOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get coOthers;
+
+  /// No description provided for @coNoPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is linked yet. Add who you talk to there.'**
+  String get coNoPeople;
+
+  /// No description provided for @coNoDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'No deals with this company yet.'**
+  String get coNoDeals;
+
+  /// No description provided for @coNoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned with this company yet.'**
+  String get coNoNext;
+
+  /// No description provided for @coAddPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a person'**
+  String get coAddPerson;
+
+  /// No description provided for @coNewPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone new'**
+  String get coNewPerson;
+
+  /// No description provided for @coNewPersonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as a lead of this company'**
+  String get coNewPersonHint;
+
+  /// No description provided for @coKnownPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone you already have'**
+  String get coKnownPerson;
+
+  /// No description provided for @coKnownPersonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from your customers and leads'**
+  String get coKnownPersonHint;
+
+  /// No description provided for @coLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to {name}'**
+  String coLinked(String name);
+
+  /// No description provided for @coDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete company'**
+  String get coDelete;
+
+  /// No description provided for @coDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its people and deals stay. They are just no longer linked to this company.'**
+  String get coDeleteBody;
+
+  /// No description provided for @coDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Company deleted'**
+  String get coDeleted;
+
+  /// No description provided for @coOpenSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get coOpenSite;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -2972,8 +12390,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['ar', 'en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['ar', 'en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2988,8 +12405,7 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEn();
   }
 
-  throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+  throw FlutterError('AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
       'an issue with the localizations generation tool. Please file an issue '
       'on GitHub with a reproducible sample app and the gen-l10n configuration '
       'that was used.');

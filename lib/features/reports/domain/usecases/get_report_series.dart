@@ -13,7 +13,6 @@ class GetReportSeries {
   const GetReportSeries(this._repository);
   final ReportsRepository _repository;
 
-  Future<Either<Failure, List<TrendDataPoint>>> call(
-          GetReportSeriesParams params) =>
+  Future<Either<Failure, List<TrendDataPoint>>> call(GetReportSeriesParams params) =>
       _repository.getSeries(from: params.from, to: params.to);
 }

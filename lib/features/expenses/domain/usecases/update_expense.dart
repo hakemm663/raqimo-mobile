@@ -9,8 +9,7 @@ class UpdateExpense implements UseCase<Expense, UpdateExpenseParams> {
   final ExpenseRepository _repository;
 
   @override
-  Future<Either<Failure, Expense>> call(UpdateExpenseParams params) =>
-      _repository.updateExpense(
+  Future<Either<Failure, Expense>> call(UpdateExpenseParams params) => _repository.updateExpense(
         id: params.id,
         description: params.description,
         amount: params.amount,

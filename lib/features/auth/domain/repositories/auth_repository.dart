@@ -2,6 +2,9 @@ import 'package:fpdart/fpdart.dart';
 import '../../../../core/error/failures.dart';
 import '../entities/app_user.dart';
 
+/// How changing the password ended, when nothing broke on the way.
+enum PasswordChange { done, wrongCurrent, sameAsOld, signInAgain }
+
 abstract interface class AuthRepository {
   /// Emits the current user on every auth change (sign in/out, token
   /// refresh), and `null` when signed out. The root [AuthCubit]
@@ -51,6 +54,18 @@ abstract interface class AuthRepository {
   /// Permanently deletes the signed-in account and every business it owns,
   /// then signs out locally. Irreversible — see [AuthRemoteDataSource.deleteAccount].
   Future<Either<Failure, Unit>> deleteAccount();
+
+  /// Changes the password of the signed-in person. [current] proves it is
+  /// them; null when they only ever signed in with Google.
+  Future<Either<Failure, PasswordChange>> changePassword({required String? current, required String next});
+
+  /// Ends every session but this one.
+  Future<Either<Failure, Unit>> signOutOthers();
+
+  /// Adds Google as a way to sign in to this same account. False when the
+  /// person closed the Google window.
+  Future<Either<Failure, bool>> linkGoogle();
+  Future<Either<Failure, Unit>> unlinkGoogle();
 
   Future<Either<Failure, Unit>> signOut();
 }

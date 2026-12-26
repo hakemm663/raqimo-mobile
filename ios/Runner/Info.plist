@@ -2,19 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
-		<!-- Native Google Sign-In callback: the iOS OAuth client's
-		     REVERSED_CLIENT_ID (must match GoogleAuthConfig.iosClientId). -->
-		<key>CFBundleURLTypes</key>
-		<array>
-			<dict>
-				<key>CFBundleTypeRole</key>
-				<string>Editor</string>
-				<key>CFBundleURLSchemes</key>
-				<array>
-					<string>com.googleusercontent.apps.328141579622-t5q8egfsgmbm2icgqvb8hbt4polu7p1u</string>
-				</array>
-			</dict>
-		</array>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Raqimo checks you are at your workplace when you check in, and records delivery locations.</string>
 		<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
 		<key>CFBundleDevelopmentRegion</key>
@@ -35,12 +24,31 @@
 		<string>$(FLUTTER_BUILD_NAME)</string>
 		<key>CFBundleSignature</key>
 		<string>????</string>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.328141579622-t5q8egfsgmbm2icgqvb8hbt4polu7p1u</string>
+				</array>
+			</dict>
+		</array>
 		<key>CFBundleVersion</key>
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
+		<key>NSCameraUsageDescription</key>
+		<string>Raqimo uses the camera so you can scan product barcodes, and photograph a receipt to attach it to an expense.</string>
+		<key>NSContactsUsageDescription</key>
+		<string>Raqimo reads the contact you pick so you can add a customer without typing.</string>
 		<key>NSMicrophoneUsageDescription</key>
 		<string>Raqimo uses the microphone so you can talk to Raqimo AI instead of typing.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Raqimo uses your photos so you can choose a business logo or attach a receipt to an expense.</string>
 		<key>NSSpeechRecognitionUsageDescription</key>
 		<string>Raqimo turns your voice into text so you can ask Raqimo AI questions hands-free.</string>
 		<key>UIApplicationSceneManifest</key>
@@ -66,10 +74,21 @@
 		</dict>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
+		<key>BGTaskSchedulerPermittedIdentifiers</key>
+		<array>
+			<string>com.raqimo.app.news</string>
+		</array>
+		<key>UIBackgroundModes</key>
+		<array>
+			<string>fetch</string>
+			<string>remote-notification</string>
+		</array>
 		<key>UILaunchStoryboardName</key>
 		<string>LaunchScreen</string>
 		<key>UIMainStoryboardFile</key>
 		<string>Main</string>
+		<key>UIStatusBarHidden</key>
+		<false/>
 		<key>UISupportedInterfaceOrientations</key>
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>
@@ -83,21 +102,7 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
-		<key>UIStatusBarHidden</key>
-		<false/>
 		<key>UIViewControllerBasedStatusBarAppearance</key>
 		<false/>
-		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Raqimo uses your photos so you can choose a business logo or attach a receipt to an expense.</string>
-		<key>NSCameraUsageDescription</key>
-		<string>Raqimo uses the camera so you can photograph a receipt and attach it to an expense.</string>
-		<!-- Only standard HTTPS/TLS is used, so no export-compliance documents. -->
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
-	<!-- Firebase Cloud Messaging delivers push in the background. -->
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>remote-notification</string>
-	</array>
-</dict>
+	</dict>
 </plist>

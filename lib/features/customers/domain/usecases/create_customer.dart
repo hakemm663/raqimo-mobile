@@ -33,8 +33,7 @@ class CreateCustomer implements UseCase<Customer, CreateCustomerParams> {
   final CustomerRepository _repository;
 
   @override
-  Future<Either<Failure, Customer>> call(CreateCustomerParams params) =>
-      _repository.createCustomer(
+  Future<Either<Failure, Customer>> call(CreateCustomerParams params) => _repository.createCustomer(
         name: params.name,
         nameAr: params.nameAr,
         phone: params.phone,

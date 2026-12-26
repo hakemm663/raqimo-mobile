@@ -1,45 +1,61 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:intl/intl.dart' show Bidi;
 
-/// Text-to-speech for Raqimo AI replies.
-///
-/// - Speaks the AI's reply (and action notices) aloud after each response.
-/// - [languageCode] 'ar' → Arabic voice ('ar-SA'), else English ('en-US');
-///   the engine falls back to any installed voice for that language.
-/// - [muted] silences output; toggling to muted also stops in-progress speech.
-/// - One engine instance is reused for the lifetime of the chat page.
-class AiTtsService {
-  final FlutterTts _tts = FlutterTts();
-  bool _muted = false;
+/// Reads an answer aloud, only when the person asks for it. The value is the
+/// text being read, or null: the button under that answer then says Stop.
+class AiTtsService extends ValueNotifier<String?> {
+  AiTtsService() : super(null);
+  FlutterTts? _engine;
 
-  bool get muted => _muted;
-
-  void toggleMute() {
-    _muted = !_muted;
-    if (_muted) _tts.stop();
+  Future<FlutterTts> _ready() async {
+    if (_engine case final FlutterTts tts) return tts;
+    void done([dynamic _]) => value = null;
+    return _engine = FlutterTts()
+      ..setCompletionHandler(done)
+      ..setCancelHandler(done)
+      ..setErrorHandler(done);
   }
 
-  /// Speak [text] using the voice for [languageCode] ('ar' or 'en').
-  Future<void> speak(String text, {required String languageCode}) async {
-    if (_muted || text.trim().isEmpty) return;
+  /// Starts reading [text], or stops when it is already being read.
+  Future<void> toggle(String text) async {
+    if (value == text) return stop();
     try {
-      await _tts.setLanguage(languageCode == 'ar' ? 'ar-SA' : 'en-US');
-      await _tts.setSpeechRate(0.5);
-      await _tts.stop(); // interrupt any previous utterance
-      await _tts.speak(text);
+      final FlutterTts tts = await _ready();
+      await tts.stop();
+      // The answer's own language, which may differ from the app's.
+      await tts.setLanguage(Bidi.detectRtlDirectionality(text) ? 'ar-SA' : 'en-US');
+      await tts.setSpeechRate(0.5);
+      value = text;
+      await tts.speak(spoken(text));
     } catch (_) {
-      // TTS is a non-critical enhancement; never let it break the chat.
+      value = null; // No voice on this phone: the answer is still on screen.
     }
   }
 
-  /// Stop any currently playing speech.
   Future<void> stop() async {
+    value = null;
     try {
-      await _tts.stop();
+      await _engine?.stop();
     } catch (_) {}
   }
 
-  /// Release the engine. Call from [State.dispose].
+  /// Markdown without its signs, so the voice does not read "star star".
+  static String spoken(String markdown) => markdown
+      .replaceAllMapped(RegExp(r'\[([^\]]+)\]\([^)]*\)'), (Match m) => m[1]!)
+      .replaceAll(RegExp(r'^\s*\|?[\s:|-]+\|?\s*$', multiLine: true), '')
+      .replaceAll(RegExp(r'^\s*([-*•]|#+|>)\s+', multiLine: true), '')
+      .replaceAll(RegExp(r'[*_`~]+'), '')
+      .replaceAll('|', ', ')
+      .trim();
+
+  @override
   void dispose() {
-    _tts.stop();
+    _engine
+      ?..setCompletionHandler(() {})
+      ..setCancelHandler(() {})
+      ..setErrorHandler((_) {})
+      ..stop();
+    super.dispose();
   }
 }

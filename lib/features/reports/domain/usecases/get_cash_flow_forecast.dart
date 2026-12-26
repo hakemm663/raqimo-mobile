@@ -13,7 +13,6 @@ class GetCashFlowForecast {
   const GetCashFlowForecast(this._repository);
   final ReportsRepository _repository;
 
-  Future<Either<Failure, CashFlowForecast>> call(
-          GetCashFlowForecastParams params) =>
+  Future<Either<Failure, CashFlowForecast>> call(GetCashFlowForecastParams params) =>
       _repository.getCashFlowForecast(days: params.days);
 }
