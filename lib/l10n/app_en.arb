@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "dashboardGreeting": "Good morning 👋",
-  "netProfit": "Net Profit",
+  "cashLeft": "Cash left",
   "revenue": "Revenue",
   "collected": "Collected",
   "expenses": "Expenses",
@@ -10,23 +10,14 @@
   "incomeVsExpenses": "Income vs Expenses",
   "needsAttention": "Needs your attention",
   "retry": "Retry",
-
   "navHome": "Home",
   "navInvoices": "Invoices",
   "navAnalytics": "Analytics",
-  "navProfile": "Profile",
+  "navMore": "More",
   "navAiAccountant": "AI Accountant",
-
   "onboardingSkip": "Skip",
   "onboardingNext": "Next",
   "onboardingGetStarted": "Get started",
-  "onboardingSlide1Title": "Invoice in seconds",
-  "onboardingSlide1Body": "Create professional Egyptian-format invoices and share them by link or WhatsApp.",
-  "onboardingSlide2Title": "Your AI Accountant",
-  "onboardingSlide2Body": "Just say \"create an invoice for...\" — in Arabic or English — and it fills the form.",
-  "onboardingSlide3Title": "Know your numbers",
-  "onboardingSlide3Body": "Live profit, expenses, and collection insights, without spreadsheets.",
-
   "authWelcomeBack": "Welcome back",
   "authSignInSubtitle": "Sign in to keep track of your business.",
   "authEmail": "Email",
@@ -45,5 +36,4549 @@
   "authResetPasswordTitle": "Reset password",
   "authResetPasswordBody": "Enter your email and we'll send you a reset link.",
   "authSendResetLink": "Send reset link",
-  "authResetLinkSent": "Check your email for a reset link."
+  "authResetLinkSent": "Check your email for a reset link.",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "save": "Save",
+  "confirm": "Confirm",
+  "keep": "Keep",
+  "remove": "Remove",
+  "add": "Add",
+  "close": "Close",
+  "edit": "Edit",
+  "done": "Done",
+  "ok": "OK",
+  "soon": "Soon",
+  "tooltipNotifications": "Notifications",
+  "tooltipToggleTheme": "Toggle theme",
+  "tooltipToggleLanguage": "Toggle language",
+  "tooltipCustomers": "Customers",
+  "tooltipShare": "Share",
+  "tooltipCopyLink": "Copy link",
+  "tooltipRemovePayment": "Remove payment",
+  "tooltipRemoveReceipt": "Remove receipt",
+  "tooltipClear": "Clear",
+  "statusDraft": "Draft",
+  "statusSent": "Sent",
+  "statusPartlyPaid": "Partly paid",
+  "statusPaid": "Paid",
+  "statusOverdue": "Overdue",
+  "statusCancelled": "Cancelled",
+  "statusVoided": "Void",
+  "filterAll": "All",
+  "filterOverdue": "Overdue",
+  "filterSent": "Sent",
+  "filterPartlyPaid": "Partly paid",
+  "filterPaid": "Paid",
+  "filterDraft": "Draft",
+  "filterVoided": "Void",
+  "invoicesTitle": "Invoices",
+  "searchInvoices": "Search invoices…",
+  "clearSearch": "Clear",
+  "totalOutstanding": "Total outstanding",
+  "noInvoicesYet": "No invoices yet",
+  "createFirstInvoice": "Create your first invoice",
+  "noResultsForQuery": "No results for \"{query}\"",
+  "@noResultsForQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noFilteredInvoices": "No {filter} invoices",
+  "@noFilteredInvoices": {
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceCount": "{count, plural, one{1 invoice} other{{count} invoices}}",
+  "@invoiceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newInvoice": "New invoice",
+  "customer": "Customer",
+  "selectCustomer": "Select a customer",
+  "currency": "Currency",
+  "items": "Items",
+  "addItem": "Add item",
+  "noItemsYet": "No items yet — add at least one to continue.",
+  "discountAndVat": "Discount & VAT",
+  "discountPercent": "Discount %",
+  "discountCurrency": "Discount ({currency})",
+  "@discountCurrency": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "addVatToggleTitle": "Add VAT ({rate}%)",
+  "@addVatToggleTitle": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "vatBusinessRateNote": "Your business rate — change it in Business profile",
+  "noVatNote": "No VAT is added. To charge VAT, set your rate in Business profile.",
+  "applyVat": "Apply VAT",
+  "vatRatePercent": "VAT rate %",
+  "vatRateHint": "15 % standard",
+  "dueDate": "Due date",
+  "noDueDate": "No due date",
+  "notes": "Notes",
+  "notesOptional": "Notes (optional)",
+  "notesHint": "Payment terms, thank-you note…",
+  "subtotal": "Subtotal",
+  "discount": "Discount",
+  "vat": "VAT",
+  "total": "Total",
+  "createInvoice": "Create invoice",
+  "createInvoiceNote": "Next you can share it by link, WhatsApp or PDF.",
+  "itemDescription": "Description",
+  "itemDescriptionHint": "e.g. Consulting",
+  "required": "Required",
+  "qty": "Qty",
+  "enterQty": "Enter qty",
+  "unitPrice": "Unit price",
+  "enterPrice": "Enter price",
+  "lineTotal": "Line total: ",
+  "invoiceTitle": "Invoice",
+  "voidInvoice": "Void invoice",
+  "sendInvoice": "Send invoice",
+  "voidInvoiceTitle": "Void this invoice?",
+  "voidInvoiceBody": "This marks the invoice as void. Any payments remain. This action cannot be undone.",
+  "voidAction": "Void",
+  "removePaymentTitle": "Remove this payment?",
+  "removePaymentBody": "The invoice will go back to its previous state.",
+  "dates": "Dates",
+  "issued": "Issued",
+  "due": "Due",
+  "payments": "Payments",
+  "activity": "Activity",
+  "paid": "Paid",
+  "stillOwed": "Still owed",
+  "vatWithRate": "VAT ({rate}%)",
+  "@vatWithRate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "linkCopied": "Link copied",
+  "couldNotCreateShareLink": "Could not create a share link.",
+  "invoiceSentShareLink": "Invoice sent — share the link with your customer",
+  "invoiceVoided": "Invoice voided",
+  "paymentRecorded": "Payment recorded",
+  "recordPayment": "Record payment",
+  "invoiceRef": "Invoice {number}",
+  "@invoiceRef": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "amountReceived": "Amount received",
+  "howPaid": "How were you paid?",
+  "reference": "Reference (optional)",
+  "referenceHint": "Transaction ID, note…",
+  "savePayment": "Save payment",
+  "invoiceLinkForCustomer": "Invoice link for your customer",
+  "invoiceLinkNote": "You'll see in Activity when they open it.",
+  "sendOnWhatsApp": "Send on WhatsApp",
+  "shareEllipsis": "Share…",
+  "enterValidAmount": "Enter a valid amount",
+  "moreThanOwed": "More than the {max} still owed",
+  "@moreThanOwed": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "customersTitle": "Customers",
+  "selectCustomerTitle": "Select customer",
+  "noCustomersYet": "No customers yet",
+  "addFirstCustomer": "Add your first customer",
+  "overdueCount": "{count, plural, one{1 overdue} other{{count} overdue}}",
+  "@overdueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "owesYou": "Owes you",
+  "noCustomerActivity": "No customer activity yet",
+  "noCustomer": "No customer",
+  "newCustomerSuffix": "{name} (new customer)",
+  "@newCustomerSuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "expensesTitle": "Expenses",
+  "totalThisPeriod": "Total this period",
+  "expenseCount": "{count, plural, one{1 expense} other{{count} expenses}}",
+  "@expenseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noExpensesYet": "No expenses yet",
+  "trackExpensesBody": "Track your business expenses to see accurate profit & loss.",
+  "recordFirstExpense": "Record first expense",
+  "recordExpense": "Record expense",
+  "whatWasItFor": "What was it for? *",
+  "amount": "Amount *",
+  "amountInBusinessCurrency": "In your business currency",
+  "category": "Category",
+  "selectCategory": "Select category",
+  "today": "Today",
+  "date": "Date",
+  "saveExpense": "Save expense",
+  "scanOrAttachReceipt": "Scan or attach a receipt",
+  "receiptAttached": "Receipt attached",
+  "readingReceipt": "Reading the receipt…",
+  "receiptStoredPrivately": "Stored privately — only your team can see it.",
+  "takePhoto": "Take a photo",
+  "chooseFromPhotos": "Choose from photos",
+  "cameraPermissionError": "Couldn't open the camera or photos. Check Raqimo's permission in Settings.",
+  "receiptTooLarge": "Receipts must be 8 MB or smaller.",
+  "analysisTitle": "Analysis",
+  "analysisSubtitle": "Your business, by the numbers",
+  "collectionRate": "Collection rate",
+  "noCustomerActivityYet": "No customer activity yet",
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all read",
+  "timeAgoNow": "now",
+  "timeAgoMinutes": "{minutes}m",
+  "@timeAgoMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAgoHours": "{hours}h",
+  "@timeAgoHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAgoDays": "{days}d",
+  "@timeAgoDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "moreTitle": "More",
+  "moreSubtitle": "Everything else in your business",
+  "sectionManage": "MANAGE",
+  "sectionBusiness": "BUSINESS",
+  "sectionAccount": "ACCOUNT",
+  "menuExpenses": "Expenses",
+  "menuExpensesSubtitle": "Track what you spend",
+  "menuCustomers": "Customers",
+  "menuCustomersSubtitle": "Directory & statements",
+  "menuProducts": "Products & services",
+  "menuProductsSubtitle": "Reusable invoice line items",
+  "menuBusinessProfile": "Business profile",
+  "menuBusinessProfileSubtitle": "Details, tax & payment info",
+  "menuSubscription": "Subscription",
+  "menuSubscriptionSubtitle": "Plan, billing & upgrades",
+  "menuTeam": "Team",
+  "menuTeamSubtitle": "Invite & manage members",
+  "menuProfileSettings": "Profile & settings",
+  "menuProfileSettingsSubtitle": "Account, theme & language",
+  "profileTitle": "Profile",
+  "sectionAccountTitle": "Account",
+  "accountAndSecurity": "Account & security",
+  "accountAndSecuritySubtitle": "Owner details, contact & delete account",
+  "sectionAppearance": "Appearance",
+  "sectionAppInfo": "App info",
+  "version": "Version",
+  "privacyPolicy": "Privacy Policy",
+  "signOut": "Sign out",
+  "signOutTitle": "Sign out?",
+  "signOutBody": "You will need to sign in again to access your account.",
+  "themeLabel": "Theme",
+  "languageLabel": "Language",
+  "ownerBadge": "Owner",
+  "businessOwner": "Business owner",
+  "newExpense": "New expense",
+  "confirmAction": "Confirm action",
+  "labelAmount": "Amount",
+  "aiReview": "Review",
+  "aiConfirmProceed": "Tap Confirm to proceed.",
+  "aiMissingDetails": "Tell Raqimo AI the missing details to fix this.",
+  "aiItem": "Item",
+  "aiDue": "Due",
+  "aiBeforeVat": "Before VAT",
+  "aiMissing": "missing",
+  "aiMethod": "Method",
+  "aiPriceQuestion": "price?",
+  "notificationTypeInvoice": "Invoices",
+  "notificationTypePayment": "Payments",
+  "notificationsEmptyTitle": "No notifications yet",
+  "notificationsEmptyBody": "Share an invoice link and we'll tell you here when your customer opens it.",
+  "invoiceDraftBannerText": "This is a draft. It isn't counted as money owed and has no link until you send it.",
+  "whatsAppInvoiceMessage": "Hi {name}, here is your invoice {number} for {amount}:\n{url}",
+  "@whatsAppInvoiceMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "recordPaymentSubtitle": "Invoice {number}",
+  "@recordPaymentSubtitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "homeSubtitleBusiness": "Here's your {name} summary today",
+  "@homeSubtitleBusiness": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSubtitleDefault": "Here's your business summary today",
+  "homeMoneyKept": "Cash left",
+  "homeLossLabel": "LOSS",
+  "homeMoneyKeptCaption": "What came in, minus what you spent",
+  "homeNoChangeVsLastMonth": "No change vs last month",
+  "homeChangeVsLastMonth": "{change} vs last month",
+  "@homeChangeVsLastMonth": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "homeToday": "Today",
+  "homeTodayOverdueHeadline": "You're owed {money} — a quick nudge could bring it in.",
+  "@homeTodayOverdueHeadline": {
+    "placeholders": {
+      "money": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTodayIncomingHeadline": "{amount} is on its way over the next 90 days.",
+  "@homeTodayIncomingHeadline": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTodayLossHeadline": "You spent {amount} more than you made this month.",
+  "@homeTodayLossHeadline": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTodayProfitHeadline": "You kept {amount} this month. Nice work.",
+  "@homeTodayProfitHeadline": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTodaySeeWhoOwes": "See who owes you",
+  "homeTodayOpenInvoices": "Open invoices",
+  "homeTodayCreateInvoice": "Create an invoice",
+  "homeLetAiDoIt": "Let Raqimo AI do it",
+  "homeAiCreateInvoiceLabel": "Create invoice",
+  "homeAiRecordExpenseLabel": "Record expense",
+  "homeAiBusinessCheckupLabel": "Business check-up",
+  "homeAiCreateInvoicePrompt": "Create a new invoice",
+  "homeAiRecordExpensePrompt": "Record a new expense",
+  "homeAiCheckupPrompt": "Give me a quick check-up of my business — what needs my attention right now?",
+  "homeGetPaidFaster": "💸 Get paid faster",
+  "homeSendReminder": "Send a reminder",
+  "homeShareInvoice": "Share an invoice",
+  "homeRecordPaymentAction": "Record a payment",
+  "homeRaqimoIntelligence": "Raqimo Intelligence",
+  "homeRaqimoIntelligenceSubtitle": "Answers, worked out for you",
+  "homeMoneyBilled": "Money you billed",
+  "homeMoneyIn": "Money you got in",
+  "homeMoneySpent": "Money you spent",
+  "homePeopleOweYou": "People who owe you",
+  "homeAcrossInvoices": "{count, plural, one{across 1 invoice} other{across {count} invoices}}",
+  "@homeAcrossInvoices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homePaidRateNone": "No invoices issued yet this period",
+  "homePaidRate": "You've been paid {rate}% of what you billed",
+  "@homePaidRate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBestCustomers": "🏆 Your best customers",
+  "homeBestCustomersEmpty": "No customer activity in this period yet.",
+  "homeMoneyOnTheWay": "📅 When you'll get paid",
+  "homeMoneyOnTheWayEmpty": "Nothing outstanding — you're all caught up.",
+  "homeCashForecast": "🚀 Money on its way",
+  "homeMonthlyPosition": "📊 How this month's going",
+  "homeSmartTips": "💡 Smart tips",
+  "homeSmartTipsEmpty": "Nothing to flag right now — you're on track.",
+  "productsTitle": "Products & Services",
+  "productsSubtitle": "Reusable invoice line items",
+  "productsTracked": "Products tracked",
+  "unitsSold": "Units sold",
+  "totalRevenueStat": "Total revenue",
+  "topByRevenue": "Top by revenue",
+  "highestMargin": "Highest margin",
+  "notSellingLately": "Not selling lately",
+  "addCostPrompt": "Add a cost price to see real profit margin",
+  "addCostBody": "{count, plural, one{1 product has} other{{count} products have}} sales but no cost set.",
+  "@addCostBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productName": "Product name",
+  "productNameAr": "Name in Arabic (optional)",
+  "costPriceOptional": "Cost price (optional)",
+  "costPriceHint": "Your buying price — not shown to customers",
+  "unitLabel": "Unit",
+  "addProduct": "Add product",
+  "editProduct": "Edit product",
+  "saveProduct": "Save",
+  "noProductsYet": "No products yet",
+  "addFirstProduct": "Add your first product or service",
+  "deleteProductTitle": "Delete this product?",
+  "deleteProductBody": "If it's been used in invoices it will be archived, not deleted.",
+  "marginLabel": "{pct}% margin",
+  "@marginLabel": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "soldCount": "{count, plural, one{sold once} other{sold {count}×}}",
+  "@soldCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "neverSold": "never sold",
+  "pickSavedProduct": "Pick a saved product",
+  "searchProducts": "Search products…",
+  "productPrivateCost": "Private — not shown to customers",
+  "noActiveProducts": "No products match your search.",
+  "pdfCouldNotBeCreated": "The PDF couldn't be created. Please try again.",
+  "reportsInBriefTitle": "This Period in Brief",
+  "reportsTopCustomers": "Top Customers",
+  "reportsExpensesByCategory": "Expenses by Category",
+  "reportsReceivablesAging": "Receivables Aging",
+  "reportsNoCustomerActivity": "No customer activity yet",
+  "reportsNoActivity": "No activity in this period yet",
+  "reportsLoadError": "Could not load reports.",
+  "notifSettingsTitle": "Notification Settings",
+  "notifSettingsMasterLabel": "Push notifications",
+  "notifSettingsMasterSubtitle": "Receive notifications on this device",
+  "notifSettingsTypesSectionTitle": "What you want to hear about",
+  "notifSettingsPermissionBanner": "Notifications are blocked. Enable them in your device settings.",
+  "notifSettingsOpenSettings": "Open Settings",
+  "notifSettingsOsInstructions": "Go to Settings → Notifications → Raqimo and enable notifications.",
+  "saveChanges": "Save changes",
+  "profileYou": "You",
+  "profileNotificationsSubtitle": "Push alerts & per-type settings",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "accountOwner": "Owner",
+  "accountContact": "Contact",
+  "accountOwnerName": "Owner name",
+  "accountOwnerNameAr": "Owner name (Arabic)",
+  "accountPhone": "Phone",
+  "accountSignInMethods": "Sign-in methods",
+  "accountUpdated": "Account updated",
+  "dangerZone": "DANGER ZONE",
+  "deleteAccountTitle": "Delete your account",
+  "deleteAccountBody": "This permanently deletes your account and every business you own — invoices, customers, expenses and payments. This cannot be undone.",
+  "deleteAccountAction": "Delete account",
+  "accountDeleting": "Deleting…",
+  "deleteAccountDialogTitle": "Delete account?",
+  "deleteAccountDialogBody": "This is permanent and cannot be undone. Type \"delete\" to confirm.",
+  "googleLabel": "Google",
+  "googleConnected": "Connected",
+  "googleConnectedEmail": "Connected — {email}",
+  "@googleConnectedEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "googleNotConnected": "Not connected",
+  "googleLinked": "Linked",
+  "bpBusinessDetails": "Business details",
+  "bpTaxRegistration": "Tax & registration",
+  "bpPaymentDetails": "Payment details",
+  "bpBusinessNameAr": "Business name (Arabic)",
+  "bpAddress": "Address",
+  "bpTaxNumber": "Tax number",
+  "bpCommercialRegister": "Commercial register",
+  "bpDefaultCurrency": "Default currency",
+  "bpDefaultVatRate": "Default VAT rate (%)",
+  "bpBankName": "Bank name",
+  "bpBankAccountNumber": "Bank account number",
+  "bpIban": "IBAN",
+  "bpInstapayHandle": "InstaPay handle",
+  "bpWalletNumber": "Wallet number",
+  "bpLogoTitle": "Business logo",
+  "bpLogoSubtitle": "PNG, JPG or WebP · up to 5 MB. Appears on your invoices.",
+  "bpChangeLogo": "Change logo",
+  "bpAddLogo": "Add logo",
+  "bpGalleryError": "Couldn't open the gallery: {error}",
+  "@bpGalleryError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "bpLogoTooLarge": "Logo must be 5 MB or smaller.",
+  "bpLogoFormat": "Use a PNG, JPG or WebP image.",
+  "bpSaved": "Business profile saved",
+  "vatRangeError": "0–100 only",
+  "subChoosePlan": "Choose your plan",
+  "subCurrentPlan": "Current plan",
+  "subPopular": "Popular",
+  "subFree": "Free",
+  "subKeepPlan": "Keep plan",
+  "subCheckoutUnavailableBody": "Online checkout is temporarily unavailable.\n\nEmail us at raqimosupport@gmail.com and we'll upgrade your account within one business day.",
+  "subCouldNotOpenPayment": "Could not open the payment page",
+  "ppSubtitle": "How Raqimo collects, uses, and protects your data.",
+  "ppSection1Title": "1. Information We Collect",
+  "ppSection1Body": "Raqimo collects information you provide directly:\n\n• Account data — your name, email address, and password when you create an account.\n• Business data — your business name, logo, tax number, and payment details you enter.\n• Transaction data — invoices, expenses, customers, products, and payments you create inside the app.\n• Device data — your device type, operating system version, and a push-notification token (FCM) so we can deliver alerts.",
+  "ppSection2Title": "2. How We Use Your Information",
+  "ppSection2Body": "We use your information solely to provide and improve Raqimo:\n\n• Delivering the features you request (invoicing, expenses, reports, AI insights).\n• Sending push notifications about invoice views, payments, and overdue alerts — only when you have enabled them.\n• Diagnosing errors and improving app reliability.\n• Processing your subscription through our payment partner.",
+  "ppSection3Title": "3. Data Storage and Security",
+  "ppSection3Body": "Your data is stored on Supabase (supabase.com), a SOC 2 Type II certified infrastructure provider hosted in the EU. All data is encrypted in transit (TLS 1.3) and at rest (AES-256). We never sell, rent, or trade your personal information.",
+  "ppSection4Title": "4. Third-Party Services",
+  "ppSection4Body": "Raqimo integrates with the following third parties:\n\n• Supabase — database and authentication.\n• Firebase Cloud Messaging — push notifications.\n• Paymob — subscription billing (card data never touches our servers).\n• Google Sign-In / Apple Sign-In — optional OAuth login.\n\nEach third party has its own privacy policy which governs the data they process.",
+  "ppSection5Title": "5. Data Retention",
+  "ppSection5Body": "We retain your data for as long as your account is active. If you delete your account, all personal data and business records are permanently erased within 30 days. Anonymised aggregate statistics may be retained for product analytics.",
+  "ppSection6Title": "6. Your Rights",
+  "ppSection6Body": "You may at any time:\n\n• Access — request a copy of your data.\n• Correct — update inaccurate information in the app.\n• Delete — remove your account and all associated data from the Account & security screen.\n• Portability — request an export of your data.\n\nTo exercise these rights, email raqimosupport@gmail.com.",
+  "ppSection7Title": "7. Children's Privacy",
+  "ppSection7Body": "Raqimo is designed for business use by adults. We do not knowingly collect personal information from anyone under the age of 18.",
+  "ppSection8Title": "8. Changes to This Policy",
+  "ppSection8Body": "We may update this privacy policy from time to time. When we do, we will update the \"Last updated\" date below and, for material changes, notify you via email or an in-app notice.",
+  "ppSection9Title": "9. Contact Us",
+  "ppSection9Body": "Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: www.raqmio.com",
+  "ppLastUpdated": "Last updated: 1 October 2025",
+  "homeSendReminderPrompt": "Draft a payment reminder for my most overdue customer and help me send it.",
+  "homeShareInvoicePrompt": "Help me share my latest unpaid invoice with my customer.",
+  "homeRecordPaymentPrompt": "Help me record a payment on my top outstanding invoice.",
+  "aiChatTitle": "Raqimo AI",
+  "aiChatWelcomeTitle": "Welcome 👋",
+  "aiChatWelcomeBody": "I'm Raqimo AI, your specialist accountant. Try: \"create an invoice for Ahmed Trading\" or ask about this month's profit.",
+  "aiChatQuickStart": "Quick start:",
+  "aiChatHintText": "Ask your AI Accountant…",
+  "aiChatListening": "Listening…",
+  "aiChatVoiceInput": "Voice input",
+  "aiChatVoiceUnavailable": "Voice input unavailable",
+  "aiChatMute": "Mute voice",
+  "aiChatUnmute": "Unmute voice",
+  "aiChatSuggestion1": "Analyze this month's profit",
+  "aiChatSuggestion2": "Which invoices are overdue?",
+  "aiChatSuggestion3": "Draft a WhatsApp reminder for my oldest unpaid invoice",
+  "aiChatSuggestion4": "What should I focus on to improve cash flow?",
+  "aiActionDone": "Done — saved to your books.",
+  "aiActionCancelled": "Cancelled.",
+  "aiCouldNotReachAi": "Could not reach the AI Accountant.",
+  "aiCouldNotComplete": "Could not complete that action.",
+  "aiCouldNotCancel": "Could not cancel that action.",
+  "expenseCatOfficeSupplies": "Office & Supplies",
+  "expenseCatSalariesPayroll": "Salaries & Payroll",
+  "expenseCatMarketingAds": "Marketing & Ads",
+  "expenseCatSoftwareSubscriptions": "Software & Subscriptions",
+  "expenseCatTravelTransportation": "Travel & Transportation",
+  "expenseCatUtilitiesBills": "Utilities & Bills",
+  "expenseCatEquipment": "Equipment",
+  "expenseCatRent": "Rent",
+  "expenseCatLegalProfessional": "Legal & Professional",
+  "expenseCatOther": "Other",
+  "deleteExpenseTitle": "Delete expense?",
+  "deleteExpenseBody": "Remove \"{description}\" permanently?",
+  "@deleteExpenseBody": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptTooltip": "Receipt",
+  "reportsThisMonth": "This month",
+  "reportsLastMonth": "Last month",
+  "reportsLast3Months": "Last 3 months",
+  "reportsThisYear": "This year",
+  "authInvalidEmail": "Enter a valid email",
+  "authHidePassword": "Hide password",
+  "authShowPassword": "Show password",
+  "authMinPassword": "At least 6 characters",
+  "authRememberMe": "Remember me",
+  "authRequired": "Required",
+  "authConfirmPassword": "Confirm password",
+  "authPasswordsMismatch": "Passwords do not match",
+  "authHaveAccount": "Already have an account?",
+  "authSendOtp": "Send OTP Code",
+  "authNewCodeSent": "A new code is on its way.",
+  "authEnterCode": "Enter the code",
+  "authOtpSent": "OTP code sent successfully.",
+  "authContinue": "Continue",
+  "authResendCode": "Resend code",
+  "authSetNewPassword": "Set a new password",
+  "authSetNewPasswordSubtitle": "Choose a strong password for your account.",
+  "authNewPassword": "New password",
+  "authUpdatePassword": "Update password",
+  "authTagline": "Your Business, Clearly.",
+  "authBack": "Back",
+  "authCodeSentTo": "We sent a {length}-digit code to {email}.",
+  "@authCodeSentTo": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      },
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "gateLoading": "Opening your business…",
+  "gateErrorTitle": "We couldn't open your business",
+  "gateErrorBody": "Something went wrong on our side. Please try again.",
+  "gateOfflineBody": "You're offline. Check your connection and try again.",
+  "gateEmptyTitle": "Set up your business",
+  "gateEmptyBody": "This account has no business yet. If you were invited as an employee, sign out and ask your manager to check your invitation.",
+  "gateNameLabel": "Business name",
+  "gateCreate": "Create business",
+  "errorStateTitle": "Something went wrong",
+  "errorStateBody": "We couldn't load your data. Try again.",
+  "offlineStateTitle": "You're offline",
+  "offlineStateBody": "Check your connection and try again.",
+  "noProductsYetTitle": "No products yet",
+  "addFirstProductAction": "Add first product",
+  "loadExpensesError": "Couldn't load expenses",
+  "loadCustomersError": "Couldn't load customers",
+  "loadProductsError": "Couldn't load products",
+  "ownerTodayCaughtUp": "You're all caught up",
+  "ownerTodayCaughtUpMsg": "Nothing needs your attention right now.",
+  "ownerSectionErrorTitle": "Couldn't load this",
+  "ownerSectionErrorMsg": "Something went wrong. Try again.",
+  "ownerMoneyTitle": "Money",
+  "ownerStatReceived": "Received",
+  "ownerStatSpent": "Spent",
+  "ownerStatLeft": "Cash left",
+  "ownerStatOwed": "Owed to you",
+  "ownerVsLastMonth": "vs last month",
+  "ownerChartTitle": "Money in & out",
+  "ownerChartIn": "In",
+  "ownerChartOut": "Out",
+  "ownerChartEmpty": "No movements yet",
+  "ownerChartEmptyMsg": "Your money in and out will show here.",
+  "ownerQuickViewTitle": "Quick view",
+  "ownerCardTodaysSales": "Today's sales",
+  "ownerCardOpenShift": "Open shift",
+  "ownerCardLowStock": "Low stock",
+  "ownerCardOrdersToPrepare": "Orders to prepare",
+  "ownerCardNewOrders": "New orders",
+  "ownerCardDeliveriesOnRoad": "On the road",
+  "ownerCardOrdersInProgress": "In progress",
+  "ownerCardDepositsDue": "Deposits due",
+  "ownerCardDeliveries": "Deliveries",
+  "ownerCardDealsToFollowUp": "Follow up deals",
+  "ownerCardProjectsAtRisk": "Projects at risk",
+  "ownerCardProposalsWaiting": "Proposals waiting",
+  "ownerCardDeals": "Deals",
+  "ownerCardTasks": "Tasks",
+  "loadInvoicesError": "Couldn't load invoices",
+  "sendReminderTitle": "Send reminder",
+  "sendReminderSubtitle": "Choose how to reach your customer. This will send a real message.",
+  "reminderSentSuccess": "Reminder sent",
+  "sendViaWhatsApp": "Send on WhatsApp",
+  "sendViaEmail": "Send by email",
+  "sendViaSms": "Send by SMS",
+  "remindCustomer": "Remind customer",
+  "invoiceQuotaUsed": "{used} of {limit} invoices used this month",
+  "@invoiceQuotaUsed": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "invoiceQuotaUnlimited": "Invoices: unlimited on your plan",
+  "empHomeTitle": "My day",
+  "empHomeGreeting": "Hi, {name}",
+  "@empHomeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "empHomeGreetingDefault": "Your day",
+  "empHomeNotClockedIn": "Not clocked in yet",
+  "empHomeOnShift": "You're on shift",
+  "empHomeShiftDone": "Shift done",
+  "empHomeClockIn": "Clock in",
+  "empHomeClockOut": "Clock out",
+  "empHomeStartBreak": "Take a break",
+  "empHomeBreakLunch": "Lunch",
+  "empHomeBreakPrayer": "Prayer",
+  "empHomeBreakShort": "Short",
+  "empHomeEndBreak": "Back to work",
+  "empHomeMyTasks": "My tasks",
+  "empHomeMyDeliveries": "Today's stops",
+  "empHomeAttendance": "Attendance",
+  "empHomeMyHr": "My HR",
+  "empHomeTeam": "Team",
+  "empHomeProjects": "Projects",
+  "empHomeLoadError": "Couldn't load your day",
+  "empHomeLocationExplain": "Raqimo checks your location when you clock in to confirm you're at the workplace.",
+  "empHomeLocationGot": "Location confirmed ✓",
+  "empHomeLocationFailed": "No location — record submitted without it",
+  "empHomeTasks": "{count} open tasks",
+  "@empHomeTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "empHomeDeliveries": "{count} active stops",
+  "@empHomeDeliveries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attendancePageTitle": "Attendance & leave",
+  "attendanceIn": "In",
+  "attendanceOut": "Out",
+  "attendanceOnSite": "On site",
+  "attendanceOffSite": "Off site",
+  "attendanceLocationNotice": "Raqimo records your location when you clock in to confirm you're in the right place.",
+  "attendanceBreaksTitle": "Breaks",
+  "attendanceLeaveTitle": "Leave",
+  "attendanceRequestLeave": "Request leave",
+  "attendanceLeaveSent": "Request sent to your manager.",
+  "attendanceLeaveNone": "No leave requests.",
+  "attendanceApprove": "Approve",
+  "attendanceReject": "Reject",
+  "attendanceCancelRequest": "Cancel request",
+  "attendanceBreakStarted": "Break started",
+  "attendanceBreakEnded": "Back on shift",
+  "deliveriesPageTitle": "Deliveries",
+  "deliveriesMineTitle": "My deliveries",
+  "deliveriesActive": "Active",
+  "deliveriesFinished": "Finished",
+  "deliveriesEmpty": "No deliveries",
+  "deliveriesMineEmpty": "No deliveries assigned",
+  "deliveriesMineEmptyBody": "You'll get a notification when one is assigned.",
+  "deliveriesCustomer": "Customer",
+  "deliveriesNoAddress": "No address",
+  "deliveriesCall": "Call",
+  "deliveriesDirections": "Directions",
+  "deliveriesPickedUp": "Picked up",
+  "deliveriesOnTheWay": "On the way",
+  "deliveriesDelivered": "Delivered",
+  "deliveriesCannotDeliver": "Couldn't deliver",
+  "deliveriesConfirmDelivery": "Confirm delivery",
+  "deliveriesWhyFailed": "Why couldn't it be delivered?",
+  "deliveriesWhoReceived": "Who received it (optional)",
+  "deliveriesFailedHint": "No answer, wrong address…",
+  "deliveriesBack": "Back",
+  "deliveriesReport": "Report",
+  "deliveriesAddReason": "Add a short reason.",
+  "posOpenShift": "Open Shift",
+  "posCloseShift": "Close Shift",
+  "posShiftOpen": "Shift Open",
+  "posShiftClosed": "No Shift Open",
+  "posOpeningCash": "Opening Cash",
+  "posCountedCash": "Counted Cash",
+  "posNotes": "Notes (optional)",
+  "posOpenShiftTitle": "Open Shift",
+  "posCloseShiftTitle": "Close Shift",
+  "posCashier": "Cashier",
+  "posCart": "Cart",
+  "posAddItem": "Add Item",
+  "posSearchProducts": "Search products…",
+  "posScanBarcode": "Scan Barcode",
+  "posEmptyCart": "Cart is empty",
+  "posEmptyCartMessage": "Tap a product or scan a barcode to add items.",
+  "posTotal": "Total",
+  "posCharge": "Charge",
+  "posChargeCash": "Cash",
+  "posCashReceived": "Cash Received",
+  "posChange": "Change",
+  "posConfirmSale": "Confirm Sale",
+  "posPaymentMethod": "Payment Method",
+  "posMethodCash": "Cash",
+  "posMethodCard": "Card",
+  "posMethodInstapay": "Instapay",
+  "posMethodMobileWallet": "Mobile Wallet",
+  "posMethodBankTransfer": "Bank Transfer",
+  "posMethodOther": "Other",
+  "posCheckingPayment": "Checking payment…",
+  "posPaymentUnconfirmed": "Payment Not Confirmed",
+  "posPaymentUnconfirmedMessage": "The payment may have been recorded. Tap to check before trying again.",
+  "posRetryPayment": "Check Payment",
+  "posOrderUnknown": "Order Status Unknown",
+  "posOrderUnknownMessage": "The order could not be confirmed. Check recent orders before continuing.",
+  "posResetBasket": "Reset Basket",
+  "posReceiptTitle": "Receipt",
+  "posInvoiceNumber": "Invoice",
+  "posOrderNumber": "Order",
+  "posPaid": "Paid",
+  "posNewSale": "New Sale",
+  "posReturnExchange": "Return / Exchange",
+  "posLookupReturn": "Lookup Order",
+  "posLookupReturnHint": "Order or invoice number",
+  "posLookupReturnButton": "Look Up",
+  "posReturnTitle": "Return",
+  "posExchangeTitle": "Exchange",
+  "posRefundAmount": "Refund",
+  "posConfirmReturn": "Confirm Return",
+  "posConfirmExchange": "Confirm Exchange",
+  "posShiftLoadError": "Could not load shift",
+  "posNoProductsFound": "No products found",
+  "posQty": "Qty",
+  "posDiscount": "Discount",
+  "posSubtotal": "Subtotal",
+  "posVat": "VAT",
+  "posCashierSummary": "Sales: {amount}",
+  "@posCashierSummary": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "posShiftOpenedAt": "Opened {time}",
+  "@posShiftOpenedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "navSales": "Sales",
+  "navWork": "Work",
+  "navCreate": "Create",
+  "navDeliveries": "Deliveries",
+  "navTasks": "Tasks",
+  "navAttendance": "Attendance",
+  "createNewInvoice": "New invoice",
+  "createNewExpense": "New expense",
+  "createNewCustomer": "New customer",
+  "createAskAi": "Ask Raqimo AI",
+  "moreMyFile": "My file",
+  "moreSettings": "Settings",
+  "navReports": "Reports",
+  "openInvoiceCount": "{count, plural, one{1 open} other{{count} open}}",
+  "@openInvoiceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openInvoices": "{count} open",
+  "cashShort": "Cash short",
+  "@openInvoices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deliveriesNavigate": "Navigate",
+  "deliveriesNextStop": "Next stop",
+  "deliveriesStepAssigned": "Assigned",
+  "deliveriesAssignLabel": "Assign",
+  "deliveriesNoCourier": "No courier",
+  "deliveriesLocationNotice": "Sharing your location while this delivery is on the way.",
+  "deliveriesAllDone": "All done for today",
+  "deliveriesProofHint": "Who received it (optional)",
+  "hubLowStock": "{count} low",
+  "@hubLowStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubActive": "{count} active",
+  "@hubActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubToDecide": "{count} to decide",
+  "@hubToDecide": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubOpen": "{count} open",
+  "@hubOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyStepSent": "Sent",
+  "journeyStepOpened": "Opened",
+  "journeyStepPaid": "Paid",
+  "ownerHomeTitle": "Home",
+  "ownerSearchHint": "Search",
+  "ownerDoNextTitle": "Do next",
+  "ownerShowMore": "Show more",
+  "ownerYourMoneyTitle": "Your money",
+  "ownerStatCosts": "Costs",
+  "ownerStatCashLeft": "Cash left",
+  "ownerPeriodMonth": "This month",
+  "ownerPeriod30d": "Last 30 days",
+  "ownerPeriodQuarter": "This quarter",
+  "ownerPeriodYtd": "This year",
+  "ownerOwedTotalLabel": "Total owed to you",
+  "ownerOwedLateLabel": "Late",
+  "ownerOwedEmpty": "Nothing overdue",
+  "ownerOwedEmptyMsg": "You've collected everything due. Nice.",
+  "ownerTileOpenTasks": "Open tasks",
+  "ownerTileOverdueTasks": "My overdue tasks",
+  "ownerTileActiveDeliveries": "Active deliveries",
+  "ownerTileOpenDeals": "Open deals",
+  "ownerTileFollowUps": "Follow-ups due",
+  "ownerTileOrders": "Orders to fulfil",
+  "ownerTilePendingLeave": "Leave to approve",
+  "ownerTileSalesToday": "Received today",
+  "ownerVsLastWeek": "vs last week",
+  "daysLate": "{count, plural, one{1 day late} other{{count} days late}}",
+  "@daysLate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownerOwedTitle": "Owed to you",
+  "ownerTodayTitle": "Today",
+  "ownerReceivedToday": "Received today",
+  "ownerAgingNotDue": "Not due",
+  "ownerAging1_30": "1–30 days",
+  "ownerAging31_60": "31–60 days",
+  "ownerAging61_90": "61–90 days",
+  "ownerAging90Plus": "90+ days",
+  "ownerOwedSeeAll": "See all",
+  "deliveriesAssignCourier": "Assign courier",
+  "deliveriesChangeCourier": "Change courier",
+  "deliveriesLaterStops": "Later stops",
+  "ownerChartBalance": "Running balance",
+  "posDescription": "Description",
+  "posUnitPrice": "Unit Price",
+  "posUnitPiece": "piece",
+  "posUnitKg": "kg",
+  "posUnitHour": "hour",
+  "posUnitDay": "day",
+  "posUnitLitre": "litre",
+  "posUnitService": "service",
+  "posUnitUnit": "unit",
+  "posStockLeft": "{count} left",
+  "@posStockLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "posShiftOpenedAtTime": "Open since {time}",
+  "@posShiftOpenedAtTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "posMoreMenu": "More",
+  "posCloseShiftMenu": "Close shift",
+  "posOutOfStock": "Out of stock",
+  "ownerSegMonth": "Month",
+  "ownerSeg30d": "30 days",
+  "ownerSegQuarter": "Quarter",
+  "ownerSegYear": "Year",
+  "ownerChartPeak": "Peak",
+  "navAi": "AI",
+  "ownerActionRemind": "Remind",
+  "ownerActionSee": "See",
+  "ownerActionAssign": "Assign",
+  "ownerActionDecide": "Decide",
+  "navCustomers": "Customers",
+  "navProducts": "Products",
+  "salesNeedsAction": "Needs action",
+  "salesOwedToYou": "Owed to you",
+  "salesLateLabel": "Late",
+  "salesDueInDays": "{count, plural, zero{Due today} one{Due in 1 day} other{Due in {count} days}}",
+  "@salesDueInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "salesPaidOn": "Paid",
+  "salesInvoiceOpened": "opened",
+  "deliveriesAfterThat": "After that",
+  "salesWaitingForPayment": "Waiting for payment",
+  "deliveriesSelectCourier": "Select courier",
+  "deliveriesArrived": "Arrived",
+  "deliveriesRemoveCourier": "Remove courier",
+  "deliveriesLeft": "{count, plural, =1{1 delivery left} other{{count} deliveries left}}",
+  "@deliveriesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "barLightMode": "Light mode",
+  "barDarkMode": "Dark mode",
+  "barOtherLanguage": "العربية",
+  "deliveriesCourierAssigned": "Courier assigned",
+  "errorTryAgain": "Something went wrong. Please try again.",
+  "errorOffline": "You're offline. Check your connection and try again.",
+  "errorRemoteNotAllowed": "You're set to work on site. Ask your manager to allow working off site.",
+  "errorLocationRequired": "This workplace needs your location to clock in. Turn on location for Raqimo and try again.",
+  "errorOutsideWorkplace": "You're too far from the workplace to clock in on site.",
+  "errorAlreadyClockedIn": "You're already clocked in.",
+  "errorNotClockedIn": "Clock in first.",
+  "errorAlreadyOnBreak": "You're already on a break.",
+  "errorNotOnBreak": "You're not on a break.",
+  "errorAttendanceClosed": "You already clocked out today.",
+  "attendanceOffSiteNotice": "You're clocking in as off site. Your location is not recorded.",
+  "navSell": "Sell",
+  "roleOwner": "Owner",
+  "roleAdmin": "Admin",
+  "roleAccountant": "Accountant",
+  "roleViewer": "Viewer",
+  "roleSales": "Sales",
+  "roleCourier": "Courier",
+  "roleStaff": "Staff",
+  "roleCashier": "Cashier",
+  "accountMyName": "Your name",
+  "accountEmployeeSubtitle": "Your name, phone and sign-in",
+  "appleSignInUnavailable": "Apple sign-in isn't available now. Use your email.",
+  "googleSignInUnavailable": "Google sign-in isn't available now. Use your email.",
+  "continueWithGoogle": "Continue with Google",
+  "customerAddPhone": "Add phone number",
+  "notifYesterday": "Yesterday",
+  "notifEarlier": "Earlier",
+  "notifMarkReadAction": "Read",
+  "notifErrorTitle": "Couldn't load notifications",
+  "notifOfflineTitle": "You're offline",
+  "pushPermissionTitle": "Stay in the loop",
+  "pushPermissionBody": "Get an alert the moment a customer pays, an order comes in, or a task needs you.",
+  "pushPermissionAllow": "Turn on alerts",
+  "pushPermissionLater": "Not now",
+  "deliveriesEtaMinutes": "About {minutes} min",
+  "@deliveriesEtaMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "productsFilterAll": "All",
+  "@productsFilterAll": {
+    "placeholders": {}
+  },
+  "productsFilterLowStock": "Low stock",
+  "@productsFilterLowStock": {
+    "placeholders": {}
+  },
+  "productsFilterNoCost": "No cost",
+  "@productsFilterNoCost": {
+    "placeholders": {}
+  },
+  "productsFilterOutOfStock": "Out of stock",
+  "@productsFilterOutOfStock": {
+    "placeholders": {}
+  },
+  "productsLowStockBadge": "Low",
+  "@productsLowStockBadge": {
+    "placeholders": {}
+  },
+  "productsOutOfStockBadge": "Out",
+  "@productsOutOfStockBadge": {
+    "placeholders": {}
+  },
+  "productsServiceUnit": "{unit}",
+  "@productsServiceUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "productsQtyLeft": "{qty} left",
+  "@productsQtyLeft": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "productsReceiveStock": "Receive stock",
+  "@productsReceiveStock": {
+    "placeholders": {}
+  },
+  "productsAddToInvoice": "Add to invoice",
+  "@productsAddToInvoice": {
+    "placeholders": {}
+  },
+  "productsDetailTitle": "Product",
+  "@productsDetailTitle": {
+    "placeholders": {}
+  },
+  "productsCostLabel": "Cost",
+  "@productsCostLabel": {
+    "placeholders": {}
+  },
+  "productsRevenueLabel": "Revenue",
+  "@productsRevenueLabel": {
+    "placeholders": {}
+  },
+  "productsUnitsSoldLabel": "{qty} units sold",
+  "@productsUnitsSoldLabel": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "productsItemsSoldLabel": "{count} orders",
+  "@productsItemsSoldLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productsStockMovements": "Stock movements",
+  "@productsStockMovements": {
+    "placeholders": {}
+  },
+  "productsInactive": "Inactive",
+  "@productsInactive": {
+    "placeholders": {}
+  },
+  "productsMoreSection": "More details",
+  "@productsMoreSection": {
+    "placeholders": {}
+  },
+  "productsNameAr": "Name in Arabic",
+  "@productsNameAr": {
+    "placeholders": {}
+  },
+  "productsUnitLabel": "Unit",
+  "@productsUnitLabel": {
+    "placeholders": {}
+  },
+  "productsVatRate": "VAT rate (%)",
+  "@productsVatRate": {
+    "placeholders": {}
+  },
+  "productsLowStockThreshold": "Low-stock alert level",
+  "@productsLowStockThreshold": {
+    "placeholders": {}
+  },
+  "productsTrackStock": "Track stock",
+  "@productsTrackStock": {
+    "placeholders": {}
+  },
+  "productsSubtitleV2": "What you sell",
+  "@productsSubtitleV2": {
+    "placeholders": {}
+  },
+  "invoicesSharedHeader": "Outstanding",
+  "@invoicesSharedHeader": {
+    "placeholders": {}
+  },
+  "invoicesOpenCount": "{count, plural, one{1 open invoice} other{{count} open invoices}}",
+  "@invoicesOpenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsWhoOwesYou": "Who owes you",
+  "@reportsWhoOwesYou": {
+    "placeholders": {}
+  },
+  "reportsBestProducts": "Best products & services",
+  "@reportsBestProducts": {
+    "placeholders": {}
+  },
+  "reportsWhereMoneyGoes": "Where your money goes",
+  "@reportsWhereMoneyGoes": {
+    "placeholders": {}
+  },
+  "reportsFullReportOnWeb": "Full report on the web",
+  "@reportsFullReportOnWeb": {
+    "placeholders": {}
+  },
+  "reportsWhatNeedsDecision": "What needs a decision",
+  "@reportsWhatNeedsDecision": {
+    "placeholders": {}
+  },
+  "reportsDaysLate": "{days, plural, one{{days} day late} other{{days} days late}}",
+  "@reportsDaysLate": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsFullyPaid": "Fully paid",
+  "@reportsFullyPaid": {
+    "placeholders": {}
+  },
+  "reportsProfit": "Profit",
+  "@reportsProfit": {
+    "placeholders": {}
+  },
+  "reportsMargin": "Margin",
+  "@reportsMargin": {
+    "placeholders": {}
+  },
+  "reportsSeeAll": "See all",
+  "@reportsSeeAll": {
+    "placeholders": {}
+  },
+  "reportsManageOnWeb": "Manage on the web",
+  "@reportsManageOnWeb": {
+    "placeholders": {}
+  },
+  "reportsProfitNote": "Uses today's cost — not the same as cash flow",
+  "@reportsProfitNote": {
+    "placeholders": {}
+  },
+  "reportsOther": "Other",
+  "@reportsOther": {
+    "placeholders": {}
+  },
+  "reportsNoCostsYet": "No costs recorded yet",
+  "@reportsNoCostsYet": {
+    "placeholders": {}
+  },
+  "reportsNoDebtors": "Everyone is up to date",
+  "@reportsNoDebtors": {
+    "placeholders": {}
+  },
+  "reportsNoProducts": "No sales in this period yet",
+  "@reportsNoProducts": {
+    "placeholders": {}
+  },
+  "reportsReceivedLabel": "Received",
+  "@reportsReceivedLabel": {
+    "placeholders": {}
+  },
+  "reportsCostsLabel": "Costs",
+  "@reportsCostsLabel": {
+    "placeholders": {}
+  },
+  "reportsStillOwed": "Still owed",
+  "@reportsStillOwed": {
+    "placeholders": {}
+  },
+  "reportsMoneyInOut": "Money in, money out",
+  "@reportsMoneyInOut": {
+    "placeholders": {}
+  },
+  "reportsPartLoadError": "This part couldn't load.",
+  "@reportsPartLoadError": {
+    "placeholders": {}
+  },
+  "reportsDecisionsEmpty": "Nothing needs a decision right now.",
+  "@reportsDecisionsEmpty": {
+    "placeholders": {}
+  },
+  "reportsOutstandingSentence": "{amount} is still owed to you.",
+  "@reportsOutstandingSentence": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsDecisionTitle": "Needs a decision",
+  "@reportsDecisionTitle": {
+    "placeholders": {}
+  },
+  "reportsDecisionRetry": "Retry",
+  "@reportsDecisionRetry": {
+    "placeholders": {}
+  },
+  "attMyDay": "My attendance today",
+  "attWorking": "Working",
+  "attOnBreak": "On a break",
+  "attBreakWorked": "{kind} · worked {time}",
+  "@attBreakWorked": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "attBreakOther": "Other",
+  "attBreakAway": "Away",
+  "attClockInAgain": "Clock in again",
+  "attWorked": "Worked",
+  "attActive": "Active in Raqimo",
+  "attTasksDone": "Tasks finished today",
+  "attTimeOff": "Time off work",
+  "attNow": "now",
+  "attWorkingDay": "My working day",
+  "attWeek": "Last 7 days",
+  "attMissingOut": "A day with an amber dot has no clock-out, so its hours are not counted.",
+  "attMissingOutToday": "You didn't clock out, so this day has no hours.",
+  "attDue": "Due {date}",
+  "@attDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "attInProgress": "In progress",
+  "attPrivacy": "Raqimo reads your location only when you clock in at the workplace, never during the day.",
+  "attHm": "{h}h {m}m",
+  "@attHm": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "attMin": "{m}m",
+  "@attMin": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "attLeaveAnnual": "Annual leave",
+  "attLeaveSick": "Sick leave",
+  "attLeaveUnpaid": "Unpaid leave",
+  "attLeaveOther": "Other leave",
+  "attLeavePending": "Waiting",
+  "attLeaveApproved": "Approved",
+  "attLeaveRejected": "Declined",
+  "attLeaveCancelled": "Cancelled",
+  "attDays": "{count, plural, one{1 day} other{{count} days}}",
+  "@attDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quantityRequired": "Enter a valid quantity",
+  "expiryDate": "Expiry date",
+  "expiryDateRequired": "Enter an expiry date",
+  "unknownError": "Something went wrong",
+  "productsVariantOptions": "options",
+  "aiWorkingLine": "Working…",
+  "aiReadLine": "Read {count} {count, plural, one{thing} other{things}} in {secs}s",
+  "@aiReadLine": {
+    "placeholders": {
+      "count": {},
+      "secs": {}
+    }
+  },
+  "aiStepFailed": "Could not complete this step",
+  "aiPlanTitle": "Plan",
+  "aiStopButton": "Stop",
+  "aiStopTooltip": "Stop generating",
+  "aiCopyAnswer": "Copy",
+  "aiShareAnswer": "Share",
+  "aiReadAloud": "Read aloud",
+  "aiRetryAnswer": "Try again",
+  "aiSourcesLabel": "Sources",
+  "aiSuggestionsLabel": "Suggested questions",
+  "aiAnswerAborted": "Stopped.",
+  "aiAnswerError": "Something went wrong. Try again?",
+  "aiGreeting": "Hello, {name}!",
+  "@aiGreeting": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "aiGreetingGeneric": "Hello!",
+  "aiGreetingBody": "What can I help you with today?",
+  "aiHistoryTitle": "Chat history",
+  "aiHistorySearch": "Search chats",
+  "aiHistoryEmpty": "No previous chats",
+  "aiHistoryDelete": "Delete",
+  "aiHistoryDeleteConfirm": "Delete this chat?",
+  "aiHistoryRename": "Rename",
+  "aiNewChat": "New chat",
+  "aiHintText": "Ask Raqimo",
+  "aiProposalSaved": "Saved",
+  "aiProposalCancelled": "Cancelled",
+  "aiScrollToLatest": "Go to the end",
+  "aiProposalSaving": "Saving…",
+  "@aiProposalSaving": {
+    "placeholders": {}
+  },
+  "aiProposalSaveFailed": "Could not save: {reason}",
+  "@aiProposalSaveFailed": {
+    "placeholders": {
+      "reason": {}
+    }
+  },
+  "aiProposalMaybeSaved": "Network error — it may have been saved. Check before confirming again.",
+  "@aiProposalMaybeSaved": {
+    "placeholders": {}
+  },
+  "aiProposalCancelFailed": "Could not cancel: {reason}",
+  "@aiProposalCancelFailed": {
+    "placeholders": {
+      "reason": {}
+    }
+  },
+  "aiAnswerInterrupted": "Answer was interrupted.",
+  "@aiAnswerInterrupted": {
+    "placeholders": {}
+  },
+  "aiStreamTimedOut": "No response for a while — the connection may have dropped.",
+  "@aiStreamTimedOut": {
+    "placeholders": {}
+  },
+  "aiProposalTask": "Task",
+  "@aiProposalTask": {
+    "placeholders": {}
+  },
+  "aiProposalCustomer": "Customer",
+  "@aiProposalCustomer": {
+    "placeholders": {}
+  },
+  "aiProposalProduct": "Product",
+  "@aiProposalProduct": {
+    "placeholders": {}
+  },
+  "aiProposalOrder": "Order",
+  "@aiProposalOrder": {
+    "placeholders": {}
+  },
+  "aiProposalInvoice": "Invoice",
+  "@aiProposalInvoice": {
+    "placeholders": {}
+  },
+  "aiProposalExpense": "Expense",
+  "@aiProposalExpense": {
+    "placeholders": {}
+  },
+  "aiProposalPayment": "Payment",
+  "@aiProposalPayment": {
+    "placeholders": {}
+  },
+  "aiProposalOther": "Action",
+  "@aiProposalOther": {
+    "placeholders": {}
+  },
+  "aiProposalViewRecord": "View record",
+  "@aiProposalViewRecord": {
+    "placeholders": {}
+  },
+  "aiStreamErrorAuth": "You need to sign in again.",
+  "@aiStreamErrorAuth": {
+    "placeholders": {}
+  },
+  "aiStreamErrorPayment": "Subscription required.",
+  "@aiStreamErrorPayment": {
+    "placeholders": {}
+  },
+  "aiStreamErrorRate": "Too many requests — please wait a moment.",
+  "@aiStreamErrorRate": {
+    "placeholders": {}
+  },
+  "aiStreamErrorValidation": "Invalid request.",
+  "@aiStreamErrorValidation": {
+    "placeholders": {}
+  },
+  "aiStreamErrorServer": "Could not complete the response.",
+  "@aiStreamErrorServer": {
+    "placeholders": {}
+  },
+  "aiRestoreError": "Could not load this conversation.",
+  "@aiRestoreError": {
+    "placeholders": {}
+  },
+  "reviewTitle": "Business review",
+  "reviewKept": "You keep {n} of every 100 you receive",
+  "@reviewKept": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewSpentAll": "You spent more than you received",
+  "reviewNoMoney": "No money received in this period yet",
+  "reviewKeptPart": "Kept {n}%",
+  "@reviewKeptPart": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewCostPart": "Costs {n}%",
+  "@reviewCostPart": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewReceivedUp": "You received {pct} more than before",
+  "@reviewReceivedUp": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReceivedDown": "You received {pct} less than before",
+  "@reviewReceivedDown": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReceivedSame": "You received about the same as before",
+  "reviewCostsUp": "Your costs rose {pct}",
+  "@reviewCostsUp": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCostsDown": "Your costs fell {pct}",
+  "@reviewCostsDown": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCostsSame": "Your costs are about the same",
+  "reviewNowBefore": "{now} now, {before} before",
+  "@reviewNowBefore": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewBiggestCost": "{name} is your biggest cost",
+  "@reviewBiggestCost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewOfCosts": "{pct} of all costs",
+  "@reviewOfCosts": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewPaidShare": "Customers paid {pct} of what you billed",
+  "@reviewPaidShare": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewFootnote": "Compared with the same number of days before.",
+  "reportsNotLate": "Not late yet",
+  "aiHistoryDeleteFailed": "Couldn't delete this chat. Try again.",
+  "reportsNoCost": "Add its cost to see the profit",
+  "reportsMonthByMonth": "Month by month",
+  "reportsBestMonth": "{month} was your best month: {amount} left.",
+  "@reportsBestMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsLeft": "Left",
+  "attTooFarTitle": "You're too far from the workplace",
+  "attTooFarBody": "You can clock in off site instead. Your location will not be recorded.",
+  "attClockInOffSite": "Clock in off site",
+  "tasksTitle": "Tasks",
+  "tasksMine": "Mine",
+  "tasksTeam": "Team",
+  "tasksSearchHint": "Search tasks",
+  "tasksAllProjects": "All projects",
+  "tasksNewTask": "New task",
+  "tasksAddAction": "Add task",
+  "tasksEmptyTitle": "Nothing waiting here",
+  "tasksEmptyMineBody": "Add a task to plan your day.",
+  "tasksEmptyTeamBody": "No team tasks match this view.",
+  "tasksLoadError": "We couldn't load your tasks",
+  "tasksGroupLate": "Late",
+  "tasksGroupToday": "Today",
+  "tasksGroupThisWeek": "This week",
+  "tasksGroupLater": "Later",
+  "tasksGroupNoDate": "No date",
+  "tasksGroupDone": "Done",
+  "tasksFinished": "Task finished",
+  "tasksReopened": "Task reopened",
+  "tasksUndo": "Undo",
+  "tasksWorkloadTitle": "Team load this week",
+  "tasksWorkloadOpen": "{count} open",
+  "@tasksWorkloadOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksWorkloadLate": "{count} late",
+  "@tasksWorkloadLate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksOnLeave": "On leave",
+  "tasksUnassignedCount": "{count} unassigned",
+  "@tasksUnassignedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksTitleHint": "What needs doing?",
+  "tasksDetailsLabel": "Details (optional)",
+  "tasksProjectLabel": "Project",
+  "tasksNoProject": "No project",
+  "tasksAssigneeLabel": "Assignee",
+  "tasksAssignMe": "Me",
+  "tasksDueLabel": "Due date",
+  "tasksPriorityLabel": "Priority",
+  "taskPriorityNone": "None",
+  "taskPriorityLow": "Low",
+  "taskPriorityMedium": "Medium",
+  "taskPriorityHigh": "High",
+  "taskPriorityUrgent": "Urgent",
+  "taskStatusBacklog": "Backlog",
+  "taskStatusTodo": "To do",
+  "taskStatusInProgress": "In progress",
+  "taskStatusReview": "Review",
+  "taskStatusBlocked": "Blocked",
+  "taskStatusDone": "Done",
+  "taskStatusCancelled": "Cancelled",
+  "taskTitle": "Task",
+  "taskStatusLabel": "Status",
+  "taskNoDue": "No due date",
+  "taskUnassigned": "Unassigned",
+  "taskDescriptionLabel": "Description",
+  "taskNoDescription": "No description yet",
+  "taskChecklistTitle": "Checklist",
+  "taskChecklistProgress": "{done} of {total} done",
+  "@taskChecklistProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "taskBlockedBy": "Blocked by",
+  "taskBlocking": "Blocking",
+  "taskRelated": "Related",
+  "taskComments": "Comments",
+  "taskWriteComment": "Write a comment",
+  "taskNoComments": "No comments yet",
+  "taskEdit": "Edit",
+  "taskDelete": "Delete",
+  "taskSave": "Save",
+  "taskEditTitle": "Edit task",
+  "taskDeleteConfirmTitle": "Delete this task?",
+  "taskDeleteConfirmBody": "This cannot be undone.",
+  "taskDeleted": "Task deleted",
+  "taskCommentDeleteConfirm": "Delete this comment?",
+  "taskAttachments": "Attachments",
+  "taskOpenFile": "Open",
+  "taskFileError": "Could not open the file.",
+  "taskLoadError": "We couldn't load this task",
+  "empCall": "Call",
+  "empWhatsapp": "WhatsApp",
+  "empEmail": "Email",
+  "empLoadError": "Couldn't load this employee",
+  "empUnknown": "Unknown",
+  "empStatusActive": "Active",
+  "empStatusArchived": "Archived",
+  "empArchivedNotice": "This employee is archived and has no access to this business.",
+  "empToday": "Today",
+  "empTimeIn": "Clocked in",
+  "empTodayNotIn": "Not in",
+  "empTodayDone": "Done for the day",
+  "empShift": "Shift",
+  "empStarted": "Started {date}",
+  "@empStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "empTabAttendance": "Attendance",
+  "empTabLeave": "Leave",
+  "empTabTasks": "Tasks",
+  "empTabDocuments": "Documents",
+  "empTabGoals": "Goals",
+  "empTabPayslips": "Payslips",
+  "empNoAttendance": "No attendance records yet",
+  "empNoTasks": "No open tasks",
+  "empNoDocuments": "No documents",
+  "empNoGoals": "No goals yet",
+  "empNoPayslips": "No payslips yet",
+  "empLeaveBalance": "Leave balance",
+  "empDocContract": "Contract",
+  "empDocId": "ID",
+  "empDocCertificate": "Certificate",
+  "empDocOther": "Document",
+  "empDocOpenError": "Couldn't open the document",
+  "empGoalDone": "Done",
+  "empNet": "Net",
+  "empPayslipUnpaid": "Not paid",
+  "empEditTitle": "Edit employee",
+  "empFieldName": "Full name",
+  "empFieldPhone": "Phone",
+  "empFieldJobTitle": "Job title",
+  "empFieldDepartment": "Department",
+  "empFieldEmploymentType": "Employment type",
+  "empFieldWorkMode": "Work mode",
+  "empFieldStartDate": "Start date",
+  "empFieldAnnualLeave": "Annual leave days",
+  "empFieldSickLeave": "Sick leave days",
+  "empTypeFullTime": "Full-time",
+  "empTypePartTime": "Part-time",
+  "empTypeContract": "Contract",
+  "empTypeIntern": "Intern",
+  "empModeOnsite": "On-site",
+  "empModeRemote": "Remote",
+  "empModeHybrid": "Hybrid",
+  "empSaved": "Changes saved",
+  "empArchive": "Archive",
+  "empArchiveConfirm": "Archive this employee? They will lose access to this business.",
+  "empArchiveDone": "Employee archived",
+  "empRestore": "Restore",
+  "empRestoreDone": "Employee restored",
+  "empNoClockOut": "No clock-out",
+  "empCannotOpen": "No app on this phone can open this.",
+  "teamTitle": "Team",
+  "teamNowAll": "All",
+  "teamNowWorking": "Working",
+  "teamNowLate": "Late",
+  "teamNowCheckedOut": "Checked out",
+  "teamNowOnLeave": "On leave",
+  "teamNowNotIn": "Not in",
+  "teamPeopleTitle": "People",
+  "teamSearchHint": "Search by name",
+  "teamNoPeople": "No employees yet",
+  "teamNoPeopleBody": "Add your first employee to start tracking attendance and leave.",
+  "teamNoMatches": "No one matches your search",
+  "teamMapTitle": "Where the team is",
+  "teamMapInside": "In the work area",
+  "teamMapOutside": "Outside the work area",
+  "teamMapLeft": "Left for the day",
+  "teamMapError": "Couldn't load the map",
+  "teamMapEmpty": "No one has clocked in with a location today",
+  "teamMapOpen": "Open full map",
+  "teamMemberFallback": "Team member",
+  "teamSinceTime": "Since {time}",
+  "@teamSinceTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "teamLeftTime": "Left {time}",
+  "@teamLeftTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "teamSetWorkplaceTitle": "Set your workplace",
+  "teamSetWorkplaceBody": "Mark where the team clocks in. We read your location only when you tap below.",
+  "teamUseMyLocation": "Use my current location",
+  "teamRadius": "Allowed radius",
+  "teamRadiusMeters": "{meters} m",
+  "@teamRadiusMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "teamSetWorkplaceConfirm": "Set this spot as the workplace, with anyone within {meters} m counted as on site?",
+  "@teamSetWorkplaceConfirm": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "teamWorkplaceSaved": "Workplace saved",
+  "teamLocationUnavailable": "Couldn't get your location",
+  "teamLeaveTitle": "Leave requests",
+  "teamLeaveNone": "No requests waiting",
+  "teamAddEmployee": "Add employee",
+  "teamAddJobTitle": "Job title (optional)",
+  "teamAddRole": "Role",
+  "teamAddSubmit": "Add to team",
+  "teamAddSuccess": "Employee added",
+  "teamInviteNote": "They get an email to set a password and sign in.",
+  "teamAddName": "Full name",
+  "teamAddEmail": "Email",
+  "teamWorkplaceMapTitle": "Company location & live team map",
+  "teamWorkplaceLabel": "Workplace",
+  "teamWorkplaceLegend": "Green in the area · amber outside · grey left for the day",
+  "teamWorkplaceOffline": "Couldn't load the workplace map",
+  "teamSetTheWorkplace": "Set the workplace",
+  "teamWhereAmI": "Where am I?",
+  "teamYouAreFrom": "You are {distance} from the workplace, allowed {allowed}",
+  "@teamYouAreFrom": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "allowed": {
+        "type": "String"
+      }
+    }
+  },
+  "teamDistanceKm": "{km} km",
+  "@teamDistanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "teamWorkplaceMoveHint": "Tap the map to move the workplace",
+  "teamAddressSearch": "Search an address",
+  "teamAddressNoResults": "No places found",
+  "teamWorkplaceSaveConfirm": "Change the workplace? This changes who can clock in on site.",
+  "teamWorkplaceSearchNone": "No address found. Try other words, or tap the map.",
+  "teamWorkplaceSaveFailed": "The workplace was not saved. Please try again.",
+  "teamWorkplacePickFirst": "Search, use your location or tap the map to place the pin.",
+  "teamChangeWorkplace": "Change workplace",
+  "teamOneWorking": "Working",
+  "teamOneLate": "Late",
+  "teamOneNotIn": "Not in",
+  "teamOneLeft": "Checked out",
+  "homeNeedsYou": "Needs you today",
+  "homeAllClear": "Nothing is waiting for you right now.",
+  "homeOverdueTasks": "Overdue tasks",
+  "homeActiveDeliveries": "Active deliveries",
+  "homeFollowUps": "Follow-ups due",
+  "homeOpenDeals": "Open deals",
+  "homeOrdersToPrepare": "Orders to prepare",
+  "homeLowStock": "Running low",
+  "homeLeaveToApprove": "Leave to approve",
+  "homeNextTasks": "Your next tasks",
+  "homeSeeAll": "See all",
+  "deliveriesNew": "New delivery",
+  "deliveriesTrackingLink": "Share tracking link",
+  "deliveriesOrder": "Order",
+  "deliveriesNoOrder": "No order",
+  "deliveriesOrderHint": "With an order, empty details are filled in from its customer.",
+  "deliveriesCourier": "Courier",
+  "deliveriesAssignLater": "Assign later",
+  "deliveriesRecipient": "Recipient",
+  "deliveriesPhone": "Phone",
+  "deliveriesAddress": "Address",
+  "deliveriesCity": "City",
+  "deliveriesPin": "Customer's location (optional)",
+  "deliveriesPinHint": "Tap the map where the customer is. They can also share it from the tracking link.",
+  "deliveriesPinned": "Location set. Tap again to move it.",
+  "deliveriesCreate": "Create delivery",
+  "deliveriesCreated": "Delivery created",
+  "deliveriesLastSeen": "Seen {time}",
+  "@deliveriesLastSeen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveriesCustomerPinned": "The customer shared their location",
+  "taskCommentYou": "You",
+  "taskCommentTeammate": "Teammate",
+  "ordersTitle": "Orders",
+  "@ordersTitle": {
+    "placeholders": {}
+  },
+  "ordersNew": "New order",
+  "@ordersNew": {
+    "placeholders": {}
+  },
+  "ordersViewPrepare": "To prepare",
+  "@ordersViewPrepare": {
+    "placeholders": {}
+  },
+  "ordersViewWay": "On the way",
+  "@ordersViewWay": {
+    "placeholders": {}
+  },
+  "ordersViewDrafts": "Drafts",
+  "@ordersViewDrafts": {
+    "placeholders": {}
+  },
+  "ordersViewDelivered": "Delivered",
+  "@ordersViewDelivered": {
+    "placeholders": {}
+  },
+  "ordersViewCancelled": "Cancelled",
+  "@ordersViewCancelled": {
+    "placeholders": {}
+  },
+  "ordersViewAll": "All",
+  "@ordersViewAll": {
+    "placeholders": {}
+  },
+  "ordersSearch": "Order number…",
+  "@ordersSearch": {
+    "placeholders": {}
+  },
+  "ordersStatusDraft": "Draft",
+  "@ordersStatusDraft": {
+    "placeholders": {}
+  },
+  "ordersStatusConfirmed": "Confirmed",
+  "@ordersStatusConfirmed": {
+    "placeholders": {}
+  },
+  "ordersStatusPreparing": "Preparing",
+  "@ordersStatusPreparing": {
+    "placeholders": {}
+  },
+  "ordersStatusReady": "Ready",
+  "@ordersStatusReady": {
+    "placeholders": {}
+  },
+  "ordersStatusWay": "On the way",
+  "@ordersStatusWay": {
+    "placeholders": {}
+  },
+  "ordersStatusDelivered": "Delivered",
+  "@ordersStatusDelivered": {
+    "placeholders": {}
+  },
+  "ordersStatusCancelled": "Cancelled",
+  "@ordersStatusCancelled": {
+    "placeholders": {}
+  },
+  "ordersDoConfirm": "Confirm",
+  "@ordersDoConfirm": {
+    "placeholders": {}
+  },
+  "ordersDoPrepare": "Start preparing",
+  "@ordersDoPrepare": {
+    "placeholders": {}
+  },
+  "ordersDoReady": "Mark ready",
+  "@ordersDoReady": {
+    "placeholders": {}
+  },
+  "ordersDoDelivered": "Mark delivered",
+  "@ordersDoDelivered": {
+    "placeholders": {}
+  },
+  "ordersDoWay": "Out for delivery",
+  "@ordersDoWay": {
+    "placeholders": {}
+  },
+  "ordersDeliveredAsk": "Mark this order as delivered?",
+  "@ordersDeliveredAsk": {
+    "placeholders": {}
+  },
+  "ordersDeliveredNote": "A delivered order is closed and can't be changed.",
+  "@ordersDeliveredNote": {
+    "placeholders": {}
+  },
+  "ordersCancel": "Cancel order",
+  "@ordersCancel": {
+    "placeholders": {}
+  },
+  "ordersCancelAsk": "Cancel this order?",
+  "@ordersCancelAsk": {
+    "placeholders": {}
+  },
+  "ordersCancelNote": "Its products go back into stock. This can't be undone.",
+  "@ordersCancelNote": {
+    "placeholders": {}
+  },
+  "ordersCancelDraftNote": "This can't be undone.",
+  "@ordersCancelDraftNote": {
+    "placeholders": {}
+  },
+  "ordersCancelInvoiceNote": "Its products go back into stock. The invoice stays open, so cancel it from Invoices too.",
+  "@ordersCancelInvoiceNote": {
+    "placeholders": {}
+  },
+  "ordersKeep": "Keep it",
+  "@ordersKeep": {
+    "placeholders": {}
+  },
+  "ordersEmptyPrepare": "Nothing to prepare",
+  "@ordersEmptyPrepare": {
+    "placeholders": {}
+  },
+  "ordersEmpty": "No orders here",
+  "@ordersEmpty": {
+    "placeholders": {}
+  },
+  "ordersEmptyBody": "Sales from the counter, WhatsApp and social media show up here.",
+  "@ordersEmptyBody": {
+    "placeholders": {}
+  },
+  "ordersOlder": "Show older orders",
+  "@ordersOlder": {
+    "placeholders": {}
+  },
+  "ordersLoadError": "Couldn't load the orders",
+  "@ordersLoadError": {
+    "placeholders": {}
+  },
+  "ordersChannelManual": "Added by hand",
+  "@ordersChannelManual": {
+    "placeholders": {}
+  },
+  "ordersChannelPos": "Cashier",
+  "@ordersChannelPos": {
+    "placeholders": {}
+  },
+  "ordersChannelOnline": "Website",
+  "@ordersChannelOnline": {
+    "placeholders": {}
+  },
+  "ordersChannelSocial": "Social media",
+  "@ordersChannelSocial": {
+    "placeholders": {}
+  },
+  "ordersChannelWhatsapp": "WhatsApp",
+  "@ordersChannelWhatsapp": {
+    "placeholders": {}
+  },
+  "ordersNoCustomer": "No customer",
+  "@ordersNoCustomer": {
+    "placeholders": {}
+  },
+  "ordersItems": "Items",
+  "@ordersItems": {
+    "placeholders": {}
+  },
+  "ordersNote": "Note",
+  "@ordersNote": {
+    "placeholders": {}
+  },
+  "ordersTotal": "Total",
+  "@ordersTotal": {
+    "placeholders": {}
+  },
+  "ordersInvoice": "Invoice",
+  "@ordersInvoice": {
+    "placeholders": {}
+  },
+  "ordersInvoiced": "Invoice created",
+  "@ordersInvoiced": {
+    "placeholders": {}
+  },
+  "ordersInvoiceOpen": "Tap to open it",
+  "@ordersInvoiceOpen": {
+    "placeholders": {}
+  },
+  "ordersHowPaid": "How did the customer pay?",
+  "@ordersHowPaid": {
+    "placeholders": {}
+  },
+  "ordersPaidNow": "Paid now",
+  "@ordersPaidNow": {
+    "placeholders": {}
+  },
+  "ordersPayLater": "Pay later",
+  "@ordersPayLater": {
+    "placeholders": {}
+  },
+  "ordersInvoiceHint": "“Pay later” creates an unpaid invoice due in 7 days. Tax is added if your business charges it.",
+  "@ordersInvoiceHint": {
+    "placeholders": {}
+  },
+  "ordersPaidDone": "Payment recorded",
+  "@ordersPaidDone": {
+    "placeholders": {}
+  },
+  "ordersCourier": "Send with a courier",
+  "@ordersCourier": {
+    "placeholders": {}
+  },
+  "ordersCourierHint": "Create a delivery for this order",
+  "@ordersCourierHint": {
+    "placeholders": {}
+  },
+  "ordersCall": "Call the customer",
+  "@ordersCall": {
+    "placeholders": {}
+  },
+  "ordersCallFailed": "This phone can't make the call",
+  "@ordersCallFailed": {
+    "placeholders": {}
+  },
+  "ordersCustomer": "Customer",
+  "@ordersCustomer": {
+    "placeholders": {}
+  },
+  "ordersFrom": "Where did it come from?",
+  "@ordersFrom": {
+    "placeholders": {}
+  },
+  "ordersAddProduct": "Add a product",
+  "@ordersAddProduct": {
+    "placeholders": {}
+  },
+  "ordersConfirmNow": "Confirm now",
+  "@ordersConfirmNow": {
+    "placeholders": {}
+  },
+  "ordersConfirmNowHint": "Takes the products out of stock. Turn off to save a draft.",
+  "@ordersConfirmNowHint": {
+    "placeholders": {}
+  },
+  "ordersCreate": "Create order",
+  "@ordersCreate": {
+    "placeholders": {}
+  },
+  "ordersCreated": "Order created",
+  "@ordersCreated": {
+    "placeholders": {}
+  },
+  "ordersRemoveLine": "Remove",
+  "@ordersRemoveLine": {
+    "placeholders": {}
+  },
+  "ordersOutOfStock": "Out of stock",
+  "@ordersOutOfStock": {
+    "placeholders": {}
+  },
+  "ordersLeft": "{count} in stock",
+  "@ordersLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersStep": "Step {step} of 4: {name}",
+  "@ordersStep": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scanTitle": "Scan barcode",
+  "@scanTitle": {
+    "placeholders": {}
+  },
+  "scanHint": "Point the camera at a barcode",
+  "@scanHint": {
+    "placeholders": {}
+  },
+  "scanLight": "Light",
+  "@scanLight": {
+    "placeholders": {}
+  },
+  "scanDone": "Done",
+  "@scanDone": {
+    "placeholders": {}
+  },
+  "scanNoAccess": "Raqimo can't use the camera",
+  "@scanNoAccess": {
+    "placeholders": {}
+  },
+  "scanNoAccessBody": "Allow the camera in Settings to scan barcodes.",
+  "@scanNoAccessBody": {
+    "placeholders": {}
+  },
+  "scanOpenSettings": "Open Settings",
+  "@scanOpenSettings": {
+    "placeholders": {}
+  },
+  "scanNoCamera": "The camera isn't available",
+  "@scanNoCamera": {
+    "placeholders": {}
+  },
+  "scanNoCameraBody": "Type the code in the search field instead.",
+  "@scanNoCameraBody": {
+    "placeholders": {}
+  },
+  "posChooseVariant": "Choose a size or colour",
+  "@posChooseVariant": {
+    "placeholders": {}
+  },
+  "posSearchOrScan": "Search, or type a code",
+  "@posSearchOrScan": {
+    "placeholders": {}
+  },
+  "productsBarcode": "Barcode or code",
+  "@productsBarcode": {
+    "placeholders": {}
+  },
+  "scanUnknown": "No product has the code {code}",
+  "@scanUnknown": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "scanAdded": "{name} · {count} in the cart",
+  "@scanAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "scanNoMore": "{name}: no more in stock",
+  "@scanNoMore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "posVariantCount": "{count} options",
+  "@posVariantCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersMoreItems": "+{count} more",
+  "@ordersMoreItems": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tillOpenTitle": "Open your shift",
+  "tillOpenBody": "Count the cash in the drawer before the first sale.",
+  "tillCashNow": "Cash in the drawer now",
+  "tillOpenAction": "Open shift and start selling",
+  "tillOpenedAt": "Opened",
+  "tillSalesCount": "Sales",
+  "tillCashSales": "Cash sales",
+  "tillCashRefunds": "Cash refunds",
+  "tillOtherRefunds": "Card and wallet refunds",
+  "tillExpected": "Expected cash in the drawer",
+  "tillCounted": "Cash you counted",
+  "tillMatches": "The drawer matches.",
+  "tillShort": "Short by {amount}",
+  "@tillShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillOver": "Over by {amount}",
+  "@tillOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillNotesHint": "e.g. cash handed to the manager",
+  "tillClosedTitle": "Shift closed",
+  "tillManagerTold": "Your manager has been told about the difference.",
+  "tillNewShift": "Open a new shift",
+  "tillShiftDrawer": "Shift & drawer",
+  "tillReturns": "Returns",
+  "tillCurrentSale": "Current sale",
+  "tillAddDiscount": "Add a discount",
+  "tillVatRate": "VAT {rate}%",
+  "@tillVatRate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "tillWalkIn": "Walk-in customer",
+  "tillWalkInHint": "Tap to choose or add a customer",
+  "tillNoCustomer": "Remove customer",
+  "tillExchangeCredit": "Exchange credit",
+  "tillGiveBack": "Give back",
+  "tillToPay": "To pay",
+  "tillNotEnough": "Not enough cash",
+  "tillRxChecked": "Prescription checked",
+  "tillCharge": "Charge & finish · {amount}",
+  "@tillCharge": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillExchangeBack": "Exchange & give back {amount}",
+  "@tillExchangeBack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillHold": "Hold",
+  "tillPayLater": "Pay later",
+  "tillExchangeFor": "Exchange for {number}",
+  "@tillExchangeFor": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillCancelExchange": "Cancel the exchange",
+  "tillHeldTitle": "Held sales",
+  "tillHeldEmpty": "No held sales",
+  "tillHeldCount": "Held · {count}",
+  "@tillHeldCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDiscard": "Discard",
+  "tillOneLess": "One less",
+  "tillOneMore": "One more",
+  "tillAllProducts": "All",
+  "tillAddByHand": "Sell something not in the list",
+  "tillInStock": "{count} in stock",
+  "@tillInStock": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tillExpired": "Has expired stock",
+  "tillNotPaidYet": "Not paid yet",
+  "tillStockUpdated": "Stock updated",
+  "tillChangeToGive": "Change to give",
+  "tillTaxNumber": "Tax no. {number}",
+  "@tillTaxNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillThanks": "Thank you for your visit",
+  "tillKeepReceipt": "Keep this with your invoice",
+  "tillShareReceipt": "Share or print receipt",
+  "tillShareFailed": "The receipt could not be shared.",
+  "tillBackOnShelf": "{number} · back in stock",
+  "@tillBackOnShelf": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillReturnedTotal": "Total returned",
+  "tillReturnCode": "Invoice or order number on the receipt",
+  "tillFind": "Find the sale",
+  "tillReturnMissing": "No sale has this number. Check the receipt.",
+  "tillRefundUnknown": "The connection dropped. The refund may be recorded already: find the sale again before giving money back.",
+  "tillAlreadyReturned": "Already returned {amount}",
+  "@tillAlreadyReturned": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillReturnUnpaid": "This sale is not fully paid. Record its payment before taking a return.",
+  "tillReturnNothing": "Everything on this sale has already been returned.",
+  "tillSold": "sold {count}",
+  "@tillSold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tillReturned": "Returned",
+  "tillReturnValue": "Value with VAT",
+  "tillReason": "Reason (optional)",
+  "tillReasonHint": "e.g. wrong size",
+  "tillRefundBy": "Give the money back by",
+  "tillRefund": "Refund {amount}",
+  "@tillRefund": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillExchangeAction": "Exchange for other items",
+  "counterTitle": "Cashiers",
+  "counterToday": "Today",
+  "counterWeek": "7 days",
+  "counterMonth": "30 days",
+  "counterTaken": "Received at the counter",
+  "counterSales": "Sales: {count}",
+  "@counterSales": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "counterUnpaid": "not paid yet: {count}",
+  "@counterUnpaid": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "counterByCashier": "By cashier",
+  "counterCash": "{amount} in cash",
+  "@counterCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterUnknown": "Former team member",
+  "counterAlerts": "Worth checking",
+  "counterLatest": "Sales",
+  "counterEmpty": "No counter sales in this period",
+  "counterEmptyBody": "Sales your cashiers make show here as they happen.",
+  "counterLoadError": "Could not load the cashier sales",
+  "counterOpenTill": "Open the cashier screen",
+  "stockTitle": "Stock",
+  "stockTracked": "Tracked",
+  "stockLow": "Running low",
+  "stockOut": "Out of stock",
+  "stockReorder": "Reorder soon",
+  "stockReorderAt": "{left} left · reorder at {at}",
+  "@stockReorderAt": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMoves": "What moved",
+  "stockEmpty": "No stock movements yet",
+  "stockEmptyBody": "Record what you receive. Every sale then takes it out by itself.",
+  "stockLoadError": "Could not load the stock",
+  "stockRecord": "Record stock",
+  "stockReceive": "Receive",
+  "stockReasonPurchase": "Received",
+  "stockReasonSale": "Sale",
+  "stockReasonCancelled": "Order cancelled",
+  "stockReasonReturn": "Return",
+  "stockReasonAdjust": "Count correction",
+  "stockChooseProduct": "Choose a product",
+  "stockNow": "In stock now: {count}",
+  "@stockNow": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "stockNotTracked": "This product's stock is not counted. Turn on \"Track stock\" in the product first.",
+  "stockQtyIn": "How many came in",
+  "stockQtyCounted": "How many you counted",
+  "stockWillBe": "Stock will be {count}",
+  "@stockWillBe": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "stockSaved": "Stock updated",
+  "stockExpiryTitle": "Expiry dates",
+  "stockExpired": "Expired",
+  "stockDaysLeft": "{count} days",
+  "@stockDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "stockBatch": "Batch {number} · {left} left",
+  "@stockBatch": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "stockWriteOff": "Write off",
+  "stockWriteOffAsk": "Write off {name}?",
+  "@stockWriteOffAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stockWriteOffBody": "Leaves the stock: {count}. This cannot be undone.",
+  "@stockWriteOffBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "stockBy": "by {name}",
+  "@stockBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptHeroTitle": "Photograph the receipt",
+  "receiptHeroBody": "Raqimo reads the amount, the date and the category. You check them.",
+  "receiptAdd": "Add a receipt",
+  "receiptAdded": "Receipt saved",
+  "receiptTitle": "Receipt",
+  "receiptRetake": "Take another",
+  "stockOlder": "Older movements",
+  "@stockOlder": {
+    "placeholders": {}
+  },
+  "stockEnough": "Enough",
+  "@stockEnough": {
+    "placeholders": {}
+  },
+  "stockBatchNumber": "Batch number (optional)",
+  "@stockBatchNumber": {
+    "placeholders": {}
+  },
+  "stockSameCount": "The count matches. Nothing to change.",
+  "@stockSameCount": {
+    "placeholders": {}
+  },
+  "receiptRead": "We read the receipt. Check the details, then save.",
+  "@receiptRead": {
+    "placeholders": {}
+  },
+  "receiptNotReceipt": "This does not look like a receipt. It is still attached.",
+  "@receiptNotReceipt": {
+    "placeholders": {}
+  },
+  "receiptUnreadable": "The receipt could not be read. Fill in the details yourself.",
+  "@receiptUnreadable": {
+    "placeholders": {}
+  },
+  "receiptNotUploaded": "The expense is saved, but the receipt did not upload. Open the expense to add it again.",
+  "@receiptNotUploaded": {
+    "placeholders": {}
+  },
+  "receiptOpenBrowser": "Open in the browser",
+  "@receiptOpenBrowser": {
+    "placeholders": {}
+  },
+  "receiptLoadError": "The receipt cannot be shown here",
+  "@receiptLoadError": {
+    "placeholders": {}
+  },
+  "receiptView": "View the receipt",
+  "@receiptView": {
+    "placeholders": {}
+  },
+  "@receiptMissing": {
+    "placeholders": {}
+  },
+  "expenseMonthTotal": "Spent in {month}",
+  "@expenseMonthTotal": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "costsTitle": "Regular costs",
+  "@costsTitle": {
+    "placeholders": {}
+  },
+  "costsAbout": "About {amount} a month",
+  "@costsAbout": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costsHint": "Rent, electricity, subscriptions",
+  "@costsHint": {
+    "placeholders": {}
+  },
+  "costsNext": "next {date}",
+  "@costsNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "costsWeekly": "Every week",
+  "@costsWeekly": {
+    "placeholders": {}
+  },
+  "costsMonthly": "Every month",
+  "@costsMonthly": {
+    "placeholders": {}
+  },
+  "costsQuarterly": "Every 3 months",
+  "@costsQuarterly": {
+    "placeholders": {}
+  },
+  "costsYearly": "Every year",
+  "@costsYearly": {
+    "placeholders": {}
+  },
+  "costsPaused": "Paused",
+  "@costsPaused": {
+    "placeholders": {}
+  },
+  "costsEnded": "Ended",
+  "@costsEnded": {
+    "placeholders": {}
+  },
+  "costsEmpty": "Set your rent once",
+  "@costsEmpty": {
+    "placeholders": {}
+  },
+  "costsEmptyBody": "Raqimo adds it to your expenses on its day and reminds you before.",
+  "@costsEmptyBody": {
+    "placeholders": {}
+  },
+  "costsAdd": "Add a regular cost",
+  "@costsAdd": {
+    "placeholders": {}
+  },
+  "costsEdit": "Edit regular cost",
+  "@costsEdit": {
+    "placeholders": {}
+  },
+  "costsName": "What is it?",
+  "@costsName": {
+    "placeholders": {}
+  },
+  "costsRemind": "Remind me",
+  "@costsRemind": {
+    "placeholders": {}
+  },
+  "costsRemindNone": "No reminder",
+  "@costsRemindNone": {
+    "placeholders": {}
+  },
+  "costsRemind1": "1 day before",
+  "@costsRemind1": {
+    "placeholders": {}
+  },
+  "costsRemind3": "3 days before",
+  "@costsRemind3": {
+    "placeholders": {}
+  },
+  "costsRemind7": "7 days before",
+  "@costsRemind7": {
+    "placeholders": {}
+  },
+  "costsHow": "How often",
+  "@costsHow": {
+    "placeholders": {}
+  },
+  "costsFirst": "First payment",
+  "@costsFirst": {
+    "placeholders": {}
+  },
+  "costsFirstHint": "Pick a past date and the payments since then are added too.",
+  "@costsFirstHint": {
+    "placeholders": {}
+  },
+  "costsAmountHint": "A new amount applies from the next payment.",
+  "@costsAmountHint": {
+    "placeholders": {}
+  },
+  "costsPause": "Pause",
+  "@costsPause": {
+    "placeholders": {}
+  },
+  "costsResume": "Resume",
+  "@costsResume": {
+    "placeholders": {}
+  },
+  "costsDeleteAsk": "Delete {name}?",
+  "@costsDeleteAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "costsDeleteBody": "It stops from now on. What was already recorded stays in your expenses.",
+  "@costsDeleteBody": {
+    "placeholders": {}
+  },
+  "costsLoadError": "Could not load the regular costs",
+  "@costsLoadError": {
+    "placeholders": {}
+  },
+  "salTitle": "Salaries",
+  "@salTitle": {
+    "placeholders": {}
+  },
+  "salPrivate": "Only owners and managers see this",
+  "@salPrivate": {
+    "placeholders": {}
+  },
+  "salPaid": "Paid",
+  "@salPaid": {
+    "placeholders": {}
+  },
+  "salDue": "Still to pay",
+  "@salDue": {
+    "placeholders": {}
+  },
+  "salPeople": "People: {count}",
+  "@salPeople": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "salRecord": "Record salaries as paid",
+  "@salRecord": {
+    "placeholders": {}
+  },
+  "salAllPaid": "Everyone is paid",
+  "@salAllPaid": {
+    "placeholders": {}
+  },
+  "salUndo": "Undo this month",
+  "@salUndo": {
+    "placeholders": {}
+  },
+  "salUndoAsk": "Undo the salaries of {month}?",
+  "@salUndoAsk": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "salUndoBody": "{amount} leaves your expenses, and the month shows as unpaid again.",
+  "@salUndoBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "salNoSalary": "No salary on file: {count}. Type it when you record the month.",
+  "@salNoSalary": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "salEmpty": "No employees yet",
+  "@salEmpty": {
+    "placeholders": {}
+  },
+  "salEmptyBody": "Add your team with their salaries, then record each month here.",
+  "@salEmptyBody": {
+    "placeholders": {}
+  },
+  "salNoMove": "Raqimo does not move money. Pay your team as usual, then record it here. Your expenses show one total, not each person's salary.",
+  "@salNoMove": {
+    "placeholders": {}
+  },
+  "salPaidOn": "Paid on",
+  "@salPaidOn": {
+    "placeholders": {}
+  },
+  "salSalary": "Salary",
+  "@salSalary": {
+    "placeholders": {}
+  },
+  "salDeductions": "Deductions",
+  "@salDeductions": {
+    "placeholders": {}
+  },
+  "salTooMuch": "Deductions cannot be more than the salary.",
+  "@salTooMuch": {
+    "placeholders": {}
+  },
+  "salTotal": "Total",
+  "@salTotal": {
+    "placeholders": {}
+  },
+  "salSaved": "Salaries recorded",
+  "@salSaved": {
+    "placeholders": {}
+  },
+  "salPrevious": "Previous month",
+  "@salPrevious": {
+    "placeholders": {}
+  },
+  "salNextMonth": "Next month",
+  "@salNextMonth": {
+    "placeholders": {}
+  },
+  "salLoadError": "Could not load the salaries",
+  "@salLoadError": {
+    "placeholders": {}
+  },
+  "expenseSearch": "Search expenses",
+  "@expenseSearch": {
+    "placeholders": {}
+  },
+  "expenseShown": "Total shown",
+  "@expenseShown": {
+    "placeholders": {}
+  },
+  "expenseEdit": "Edit expense",
+  "@expenseEdit": {
+    "placeholders": {}
+  },
+  "expenseExport": "Export as a table (CSV)",
+  "@expenseExport": {
+    "placeholders": {}
+  },
+  "expensePayroll": "This is the month's salaries. Change it from Salaries.",
+  "@expensePayroll": {
+    "placeholders": {}
+  },
+  "expenseNone": "No expense matches",
+  "@expenseNone": {
+    "placeholders": {}
+  },
+  "expenseCatUtilities": "Utilities",
+  "@expenseCatUtilities": {
+    "placeholders": {}
+  },
+  "expenseCatSupplies": "Supplies",
+  "@expenseCatSupplies": {
+    "placeholders": {}
+  },
+  "expenseCatSoftware": "Software",
+  "@expenseCatSoftware": {
+    "placeholders": {}
+  },
+  "expenseCatMarketing": "Marketing",
+  "@expenseCatMarketing": {
+    "placeholders": {}
+  },
+  "expenseCatTransport": "Transport",
+  "@expenseCatTransport": {
+    "placeholders": {}
+  },
+  "expenseCatMaintenance": "Maintenance",
+  "@expenseCatMaintenance": {
+    "placeholders": {}
+  },
+  "expenseCatSalaries": "Salaries",
+  "@expenseCatSalaries": {
+    "placeholders": {}
+  },
+  "crmDeals": "Deals",
+  "crmLeads": "Leads",
+  "crmFollowUps": "Follow-ups",
+  "crmExpected": "Expected from open deals",
+  "crmOpenValue": "Open deals",
+  "crmWonMonth": "Won this month",
+  "crmOtherCurrencies": "{count, plural, one{1 deal in another currency is not added up here} other{{count} deals in other currencies are not added up here}}",
+  "@crmOtherCurrencies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crmLateDeals": "{count, plural, one{1 deal is past its closing date} other{{count} deals are past their closing date}}",
+  "@crmLateDeals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crmEveryone": "Everyone",
+  "crmMine": "Mine",
+  "crmOpenAll": "Open",
+  "crmStageNew": "New",
+  "crmStageQualified": "Qualified",
+  "crmStageProposal": "Proposal sent",
+  "crmStageNegotiation": "Negotiation",
+  "crmStageWon": "Won",
+  "crmStageLost": "Lost",
+  "crmMoveTo": "Move to {stage}",
+  "@crmMoveTo": {
+    "placeholders": {
+      "stage": {}
+    }
+  },
+  "crmMarkWon": "Mark as won",
+  "crmStageTitle": "Where it stands",
+  "crmDealNew": "New deal",
+  "crmDealEdit": "Edit deal",
+  "crmDealName": "Deal name",
+  "crmDealNameHint": "Website for Nile Foods",
+  "crmDealValue": "Value",
+  "crmDealChance": "Chance to win (%)",
+  "crmDealChanceHint": "Set by the stage",
+  "crmExpectedClose": "Expected to close",
+  "crmChooseContact": "Who are you selling to?",
+  "crmSearchContacts": "Search name, phone or company",
+  "crmNoContacts": "Nobody found",
+  "crmSearchDeals": "Search deal or customer",
+  "crmDealsEmpty": "No deals yet",
+  "crmDealsEmptyBody": "Add a sale you are working on, to know what money is coming.",
+  "crmNothingHere": "Nothing here",
+  "crmDealsError": "Deals did not load",
+  "crmLeadsError": "Leads did not load",
+  "crmFollowUpsError": "Follow-ups did not load",
+  "crmOpenError": "This did not open",
+  "crmNotInvoiced": "Not invoiced yet",
+  "crmChanceLabel": "{percent}% chance",
+  "@crmChanceLabel": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "crmWonBill": "Won. Bill it so the money comes in.",
+  "crmWonBilled": "Won and invoiced",
+  "crmWonAsk": "Won. Ask the owner or accountant to invoice it.",
+  "crmCreateInvoice": "Create invoice",
+  "crmOpenInvoice": "Open invoice",
+  "crmInvoiceDraft": "Invoice saved as a draft. Check it, then send it.",
+  "crmLostWhy": "Why was it lost?",
+  "crmLostBody": "The reason shows in your sales insights, so you can fix it.",
+  "crmLostReason": "Reason",
+  "crmMarkLost": "Mark as lost",
+  "crmLostPrice": "Price too high",
+  "crmLostCompetitor": "Chose a competitor",
+  "crmLostBudget": "No budget now",
+  "crmLostSilent": "No response",
+  "crmLostFit": "Not a fit",
+  "crmWonToast": "Won! Create the invoice to get paid.",
+  "crmWonProject": "{count, plural, =0{Won! The project started.} one{Won! The project started with 1 task.} other{Won! The project started with {count} tasks.}}",
+  "@crmWonProject": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crmDealDelete": "Delete deal",
+  "crmDealDeleteBody": "If the sale did not happen, mark it as lost instead. That keeps your win rate honest.",
+  "crmNextStep": "Next step",
+  "crmNoNextStep": "No next step. Deals without a follow-up usually stall.",
+  "crmNoNextStepLead": "Nothing planned with this person yet.",
+  "crmHistory": "History",
+  "crmHistoryEmpty": "Nothing written down yet",
+  "crmLog": "Log contact",
+  "crmSchedule": "Schedule follow-up",
+  "crmFollowUp": "Follow-up",
+  "crmReschedule": "Change the time",
+  "crmKindCall": "Call",
+  "crmKindMeeting": "Meeting",
+  "crmKindEmail": "Email",
+  "crmKindNote": "Note",
+  "crmKindWhatsapp": "WhatsApp",
+  "crmWhatHappened": "What happened? (optional)",
+  "crmWhatToDo": "What to do (optional)",
+  "crmPlanNext": "Plan the next follow-up",
+  "crmWhen": "When",
+  "crmIn3Days": "In 3 days",
+  "crmNextWeek": "In a week",
+  "crmTomorrow": "Tomorrow",
+  "crmYesterday": "Yesterday",
+  "crmDay": "Day",
+  "crmHour": "Time",
+  "crmInDays": "{count, plural, one{in 1 day} other{in {count} days}}",
+  "@crmInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crmDaysAgo": "{count, plural, one{1 day ago} other{{count} days ago}}",
+  "@crmDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crmLogged": "Written down",
+  "crmScheduled": "Follow-up planned",
+  "crmDoneToast": "Done",
+  "crmMarkDone": "Mark as done",
+  "crmPast": "Choose a time that is still to come.",
+  "crmOverdue": "Overdue",
+  "crmUpcoming": "Coming up",
+  "crmNoDate": "No date",
+  "crmFollowUpsEmpty": "Nobody to follow up",
+  "crmFollowUpsEmptyBody": "Plan your next calls so no lead goes cold.",
+  "crmTodayProgress": "Your calls for today",
+  "crmLeft": "{count, plural, =0{All done} one{1 left} other{{count} left}}",
+  "@crmLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crmLeadNew": "New lead",
+  "crmLeadEdit": "Edit lead",
+  "crmLeadName": "Full name",
+  "crmLeadPhone": "Phone or WhatsApp",
+  "crmLeadEmail": "Email",
+  "crmLeadCompany": "Company (optional)",
+  "crmLeadValue": "What they may spend",
+  "crmLeadSource": "Where did they come from?",
+  "crmLeadNotesHint": "What do they need? Budget? Timing?",
+  "crmLeadReach": "Add a phone or an email, so you can reach them.",
+  "crmLeadsEmpty": "No leads yet",
+  "crmLeadsEmptyBody": "Add people who message, call or visit you.",
+  "crmLeadsCold": "{count, plural, one{1 new lead has waited more than 2 days. Reach them today.} other{{count} new leads have waited more than 2 days. Reach them today.}}",
+  "@crmLeadsCold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crmLeadActive": "Active",
+  "crmLeadContacted": "Contacted",
+  "crmLeadQualified": "Qualified",
+  "crmLeadStatusNew": "New",
+  "crmLeadUnqualified": "Not a fit",
+  "crmNeverContacted": "Never contacted",
+  "crmLastContact": "Last contact: {when}",
+  "@crmLastContact": {
+    "placeholders": {
+      "when": {}
+    }
+  },
+  "crmQualify": "Qualify",
+  "crmQualifyBody": "They are interested and could buy. They move to prospects, and a deal tracks the sale.",
+  "crmOpenDeal": "Open a deal",
+  "crmQualified": "Qualified",
+  "crmQualifiedDeal": "Qualified. The deal is open.",
+  "crmNotFit": "Not a fit",
+  "crmBackActive": "Make active again",
+  "crmLifeProspect": "Prospect",
+  "crmLifeInactive": "Inactive",
+  "crmLifeLead": "Lead",
+  "crmMoneyRow": "Invoices and balance",
+  "crmSource": "Source",
+  "crmOwner": "Responsible",
+  "crmWeighted": "Value by chance",
+  "crmSrcWebsite": "Website",
+  "crmSrcReferral": "Referral",
+  "crmSrcWalkIn": "Walk-in",
+  "crmSrcPhone": "Phone call",
+  "crmSrcEvent": "Event",
+  "crmSrcOther": "Other",
+  "crmSrcTiktok": "TikTok",
+  "crmCantCall": "Your phone could not open this",
+  "chatTitle": "Messages",
+  "chatError": "Couldn't load your messages",
+  "chatOneError": "Couldn't open this chat",
+  "chatOpen": "Open",
+  "chatWaiting": "Waiting",
+  "chatUnread": "Unread",
+  "chatMine": "Mine",
+  "chatUnassigned": "No one's",
+  "chatDone": "Done",
+  "chatSearch": "Search by name or number",
+  "chatNoChannels": "No channel connected yet",
+  "chatNoChannelsBody": "Connect WhatsApp, Messenger or Instagram on the Raqimo website. Your customers' messages then arrive here.",
+  "chatEmpty": "No chats here",
+  "chatEmptyBody": "When a customer writes to you, the chat appears here.",
+  "chatWaitingCount": "{count, plural, =1{1 customer is waiting for a reply} other{{count} customers are waiting for a reply}}",
+  "@chatWaitingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatLongest": "The longest: {time}",
+  "@chatLongest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chatWaits": "Waiting {time}",
+  "@chatWaits": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chatMinutes": "{n} min",
+  "@chatMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chatHours": "{n} h",
+  "@chatHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chatDays": "{n} d",
+  "@chatDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNeedsPerson": "Needs a person",
+  "chatTemplateOnly": "Template only",
+  "chatUnreadCount": "{n} unread",
+  "@chatUnreadCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chatUnknown": "Unknown customer",
+  "chatBroken": "{name} has a connection problem. Fix it on the Raqimo website.",
+  "@chatBroken": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatHint": "Write a message",
+  "chatSend": "Send",
+  "chatAdd": "Add to the message",
+  "chatPhoto": "Photo",
+  "chatPhotoSend": "Send this photo?",
+  "chatCaption": "Caption (optional)",
+  "chatPhotoTooLarge": "This photo is over 8 MB. Choose a smaller one.",
+  "chatSaved": "Saved replies",
+  "chatSavedEmpty": "No saved replies yet. Add them on the Raqimo website.",
+  "chatSuggest": "Suggest a reply with AI",
+  "chatSuggestHandoff": "The AI thinks a person should answer this one",
+  "chatSuggestion": "AI suggestion, not sent",
+  "chatSuggestionEditing": "Editing the AI suggestion",
+  "chatDiscard": "Discard",
+  "chatTemplate": "Send a template",
+  "chatTemplatesEmpty": "No approved templates yet. Create them in WhatsApp Manager.",
+  "chatBlank": "Text {n}",
+  "@chatBlank": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRuleTemplate": "More than 24 hours since the customer wrote. WhatsApp allows only an approved template now.",
+  "chatRulePerson": "More than 24 hours since the customer wrote. You can still reply yourself until {time}.",
+  "@chatRulePerson": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRuleClosed": "You can reply again when the customer writes to you.",
+  "chatWindowEnds": "You can reply until {time}",
+  "@chatWindowEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chatFailed": "Not sent",
+  "chatTryAgain": "Try again",
+  "chatMaybeSent": "The connection dropped. Check the chat before you send it again.",
+  "chatStateSending": "Sending",
+  "chatStateSent": "Sent",
+  "chatStateDelivered": "Delivered",
+  "chatStateRead": "Read",
+  "chatByAi": "AI",
+  "chatKindVideo": "Video",
+  "chatKindAudio": "Voice message",
+  "chatKindFile": "File",
+  "chatKindLocation": "Location",
+  "chatKindSticker": "Sticker",
+  "chatKindOther": "This message can't be shown here",
+  "chatOptions": "Chat options",
+  "chatMessageOptions": "Message",
+  "chatCopy": "Copy",
+  "chatHide": "Remove from Raqimo",
+  "chatHideTitle": "Remove this message from Raqimo?",
+  "chatHideBody": "It stays on the customer's phone.",
+  "chatMarkDone": "Mark as done",
+  "chatReopen": "Open again",
+  "chatMarkedDone": "Chat marked as done",
+  "chatAiReplies": "AI replies in this chat",
+  "chatAiPaused": "Paused: only your team answers",
+  "chatAssignee": "Who answers",
+  "chatNobody": "No one yet",
+  "chatCustomer": "Open the customer",
+  "chatAskChoose": "Choose who answers",
+  "chatNoText": "No messages in this chat yet",
+  "chatAll": "All apps",
+  "chatCall": "Call",
+  "chatSeen": "Seen",
+  "chatSuggestionOld": "An older AI suggestion, not sent",
+  "chatHeader": "{name}, {app}. Open chat options",
+  "@chatHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "aiAsk": "Ask about your money, customers or team",
+  "aiAskNext": "Type the next question, it will wait",
+  "aiTools": "Mode and quick prompts",
+  "aiMode": "Mode",
+  "aiModeAct": "Act",
+  "aiModeActHint": "Can prepare invoices and expenses. You confirm.",
+  "aiModeAsk": "Ask",
+  "aiModeAskHint": "Answers only. Never prepares a change.",
+  "aiAskOnly": "Ask only",
+  "aiQuickPrompts": "Quick prompts",
+  "aiQuickInvoice": "Prepare an invoice for",
+  "aiQuickExpense": "Record an expense of",
+  "aiQuickAttention": "What needs my attention today?",
+  "aiModel": "Model: {name}",
+  "@aiModel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiModelAuto": "Auto",
+  "aiModelAutoHint": "Best available right now",
+  "aiModelProHint": "Deeper answers",
+  "aiModelFastHint": "Quickest replies",
+  "aiEffort": "Thinking",
+  "aiEffortLow": "Low",
+  "aiEffortMedium": "Medium",
+  "aiEffortHigh": "High",
+  "aiStopReading": "Stop reading",
+  "aiWaitingQuestion": "Waiting: {text}",
+  "@aiWaitingQuestion": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatOptions": "Chat options",
+  "aiHistoryError": "Couldn't load your chats",
+  "aiHistoryNoMatch": "No chat with this name",
+  "aiHistory7": "Previous 7 days",
+  "aiHistory30": "Previous 30 days",
+  "aiHistoryOlder": "Older",
+  "chatFormerMember": "Not in the team now",
+  "propTitle": "Proposals",
+  "propNew": "New proposal",
+  "propEdit": "Edit proposal",
+  "propLoadError": "Proposals did not load",
+  "propOpenError": "This proposal did not open",
+  "propEmpty": "No proposals yet",
+  "propEmptyBody": "Send a client a priced proposal. When they accept, it becomes an invoice with the same lines.",
+  "propWaiting": "Waiting for an answer",
+  "propCount": "{count, plural, =1{1 proposal} other{{count} proposals}}",
+  "@propCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "propToInvoice": "Accepted, not invoiced",
+  "propSearch": "Search by title, number or client",
+  "propAll": "All",
+  "propDraft": "Draft",
+  "propSent": "Sent",
+  "propAccepted": "Accepted",
+  "propRejected": "Declined",
+  "propExpired": "Expired",
+  "propConverted": "Invoiced",
+  "propNoClient": "No client yet",
+  "propEnds": "Ends {day}",
+  "@propEnds": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "propEnded": "Ended {day}",
+  "@propEnded": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "propSend": "Send",
+  "propSendWhatsapp": "Send on WhatsApp",
+  "propShare": "Share",
+  "propMarkSent": "Mark as sent",
+  "propDidSend": "Did you send it?",
+  "propDidSendBody": "Raqimo then marks it as sent and waits for the client’s answer.",
+  "propNotYet": "Not yet",
+  "propMarkedSent": "Marked as sent",
+  "propClientAccepted": "Client accepted",
+  "propClientDeclined": "Declined",
+  "propMarkedAccepted": "Accepted. Well done!",
+  "propMarkedDeclined": "Marked as declined",
+  "propCreateInvoice": "Create invoice",
+  "propOpenInvoice": "Open the invoice",
+  "propInvoiced": "Invoice created with the same lines",
+  "propAskInvoice": "Accepted. The owner or accountant can now turn it into an invoice.",
+  "propDelete": "Delete proposal",
+  "propDeleteAsk": "Delete this proposal?",
+  "propDeleteBody": "{number} will be removed. This can’t be undone.",
+  "@propDeleteBody": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "propName": "Title",
+  "propNameHint": "Website redesign",
+  "propWork": "What you will deliver",
+  "propFromCatalog": "From your products",
+  "propOwnLine": "Write a line",
+  "propLine": "Line",
+  "propLineWhat": "Description",
+  "propLineQty": "Quantity",
+  "propLinePrice": "Price for one",
+  "propLineRemove": "Remove line",
+  "propDiscount": "Discount",
+  "propDiscountBig": "The discount is more than the total",
+  "propValidUntil": "Valid until",
+  "propNotes": "Notes for the client",
+  "propSubtotal": "Subtotal",
+  "propTotal": "Total before VAT",
+  "propVatHint": "VAT is added on the invoice.",
+  "propSave": "Save draft",
+  "propSaveEdit": "Save changes",
+  "propSaved": "Draft saved",
+  "propDates": "Dates",
+  "propCreated": "Created",
+  "propSentOn": "Sent",
+  "propAnswered": "Client answered",
+  "propForDeal": "Make a proposal",
+  "repCharts": "Report charts",
+  "repNotes": "Notes & actions",
+  "repYourMoney": "Your money",
+  "repMoreThanBefore": "{pct} more than before",
+  "@repMoreThanBefore": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "repLessThanBefore": "{pct} less than before",
+  "@repLessThanBefore": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "repSameAsBefore": "Same as before",
+  "repLeftSoFar": "Cash left so far",
+  "repReceivedSoFar": "Received so far",
+  "repCostsSoFar": "Costs so far",
+  "repNoMoney": "No money moved in this period",
+  "repPipeline": "Pipeline by stage",
+  "repOpenPipeline": "Open pipeline",
+  "repNoDeals": "No deals yet",
+  "repDeals": "{count, plural, =0{No deals} =1{1 deal} other{{count} deals}}",
+  "@repDeals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repClosing": "{count, plural, =1{1 deal is} other{{count} deals are}} expected to close by month end",
+  "@repClosing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repBuyers": "Where your buyers come from",
+  "repPeople": "People",
+  "repNoSources": "Add a source to each lead to see which channel brings buyers",
+  "repWonFrom": "Won from these",
+  "repAllTime": "Today’s picture, not only this period",
+  "repQuick": "Quick actions",
+  "repAskAi": "Ask Raqimo AI",
+  "subYourPlan": "Your plan",
+  "subTrialName": "Free trial",
+  "subEndedName": "Plan ended",
+  "subTrialLeft": "{days, plural, =0{Ends today} =1{1 day left} other{{days} days left}}",
+  "@subTrialLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "subActive": "Active",
+  "subNothingToRenew": "Nothing to renew",
+  "subRenewsOn": "Renews {date}",
+  "@subRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subEndsOn": "Ends {date}, will not renew",
+  "@subEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subEndedBody": "Your data is safe. The free limits apply until you choose a plan.",
+  "subCard": "Card ending {last4}",
+  "@subCard": {
+    "placeholders": {
+      "last4": {
+        "type": "String"
+      }
+    }
+  },
+  "subUsage": "Usage and limits",
+  "subUseInvoices": "Invoices this month",
+  "subUseTeam": "Team logins",
+  "subUseAi": "AI questions today",
+  "subUseMessages": "WhatsApp messages this month",
+  "subUsedOf": "{used} of {limit}",
+  "@subUsedOf": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "subUnlimited": "{used} · no limit",
+  "@subUnlimited": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "subResets": "Starts again {date}",
+  "@subResets": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subLimitReached": "Limit reached",
+  "subChange": "See all plans",
+  "subChoose": "Choose {name}",
+  "@subChoose": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "subPriceMonth": "a month",
+  "subReview": "Review and pay",
+  "subReviewBody": "For this business, on web and mobile. It renews every month and you can stop it any time. The plan starts when Paymob confirms the payment.",
+  "subPay": "Pay {amount}",
+  "@subPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "subWaiting": "Waiting for the payment",
+  "subWaitingBody": "Finish the payment in the browser, then come back here.",
+  "subCheckAgain": "Check again",
+  "subPaid": "Payment confirmed. Your plan is active.",
+  "subPayFailed": "The payment did not go through. You were not moved to the new plan.",
+  "subNotHere": "Plans cannot be bought in this version of the app.",
+  "subStopTitle": "Stop the renewal?",
+  "subStopBody": "You keep the plan until the period you paid for ends.",
+  "subStop": "Stop renewal",
+  "subStopped": "The plan will not renew",
+  "subLoadError": "Your plan did not load",
+  "subMonthly": "Every month",
+  "subPaidWith": "Paid with",
+  "introWelcome": "WELCOME TO",
+  "@introWelcome": {
+    "placeholders": {}
+  },
+  "introName": "RAQIMO",
+  "@introName": {
+    "placeholders": {}
+  },
+  "introSkip": "Tap to skip",
+  "@introSkip": {
+    "placeholders": {}
+  },
+  "introStep1": "Setting up your workspace",
+  "@introStep1": {
+    "placeholders": {}
+  },
+  "introStep2": "Syncing invoices and customers",
+  "@introStep2": {
+    "placeholders": {}
+  },
+  "introStep3": "Waking Raqimo AI",
+  "@introStep3": {
+    "placeholders": {}
+  },
+  "onboardingSlide1Title": "All your chats in one inbox",
+  "@onboardingSlide1Title": {
+    "placeholders": {}
+  },
+  "onboardingSlide1Body": "Connect your WhatsApp, Instagram and Facebook Page once, through Meta. Raqimo brings every message to one place, so nobody waits for an answer.",
+  "@onboardingSlide1Body": {
+    "placeholders": {}
+  },
+  "onboardingSlide2Title": "From first hello to paid",
+  "@onboardingSlide2Title": {
+    "placeholders": {}
+  },
+  "onboardingSlide2Body": "A chat becomes a customer. Follow the lead, the deal, the proposal and the invoice, and always know who to call next.",
+  "@onboardingSlide2Body": {
+    "placeholders": {}
+  },
+  "onboardingSlide3Title": "An AI agent that knows your business",
+  "@onboardingSlide3Title": {
+    "placeholders": {}
+  },
+  "onboardingSlide3Body": "Ask in your own words. Raqimo AI reads your real numbers, prepares the invoice or the reply, and waits for your yes.",
+  "@onboardingSlide3Body": {
+    "placeholders": {}
+  },
+  "onboardingStageLead": "Lead",
+  "@onboardingStageLead": {
+    "placeholders": {}
+  },
+  "onboardingStageDeal": "Deal",
+  "@onboardingStageDeal": {
+    "placeholders": {}
+  },
+  "onboardingStageProposal": "Proposal",
+  "@onboardingStageProposal": {
+    "placeholders": {}
+  },
+  "onboardingStagePaid": "Paid",
+  "@onboardingStagePaid": {
+    "placeholders": {}
+  },
+  "onboardingAskInvoice": "Create an invoice",
+  "@onboardingAskInvoice": {
+    "placeholders": {}
+  },
+  "onboardingAskOwes": "Who owes me?",
+  "@onboardingAskOwes": {
+    "placeholders": {}
+  },
+  "onboardingAskStock": "What is running out?",
+  "@onboardingAskStock": {
+    "placeholders": {}
+  },
+  "onboardingAskReply": "Write the reply",
+  "@onboardingAskReply": {
+    "placeholders": {}
+  },
+  "settingsYourBusiness": "Your business",
+  "@settingsYourBusiness": {
+    "placeholders": {}
+  },
+  "settingsYou": "You",
+  "@settingsYou": {
+    "placeholders": {}
+  },
+  "settingsLook": "Look and language",
+  "@settingsLook": {
+    "placeholders": {}
+  },
+  "settingsAbout": "About",
+  "@settingsAbout": {
+    "placeholders": {}
+  },
+  "settingsMyDetails": "My details",
+  "@settingsMyDetails": {
+    "placeholders": {}
+  },
+  "settingsMyDetailsHint": "Name and phone",
+  "@settingsMyDetailsHint": {
+    "placeholders": {}
+  },
+  "settingsBusinessHint": "Logo, tax and how customers pay you",
+  "@settingsBusinessHint": {
+    "placeholders": {}
+  },
+  "settingsKnowledge": "Business & AI knowledge",
+  "@settingsKnowledge": {
+    "placeholders": {}
+  },
+  "settingsKnowledgeHint": "What Raqimo AI knows and may do",
+  "@settingsKnowledgeHint": {
+    "placeholders": {}
+  },
+  "settingsChecklists": "Onboarding checklists",
+  "@settingsChecklists": {
+    "placeholders": {}
+  },
+  "settingsChecklistsHint": "Tasks after a won deal or a payment",
+  "@settingsChecklistsHint": {
+    "placeholders": {}
+  },
+  "settingsCurrency": "Currency & tax",
+  "@settingsCurrency": {
+    "placeholders": {}
+  },
+  "settingsCurrencyHint": "Defaults for new invoices",
+  "@settingsCurrencyHint": {
+    "placeholders": {}
+  },
+  "settingsSecurity": "Security & access",
+  "@settingsSecurity": {
+    "placeholders": {}
+  },
+  "settingsSecurityHint": "Password, sign-in and devices",
+  "@settingsSecurityHint": {
+    "placeholders": {}
+  },
+  "settingsPlanHint": "Your plan, usage and limits",
+  "@settingsPlanHint": {
+    "placeholders": {}
+  },
+  "settingsNotifHint": "Choose what reaches you",
+  "@settingsNotifHint": {
+    "placeholders": {}
+  },
+  "themeAuto": "Auto",
+  "@themeAuto": {
+    "placeholders": {}
+  },
+  "currencyIntro": "Used for new invoices, orders and reports.",
+  "@currencyIntro": {
+    "placeholders": {}
+  },
+  "vatHint": "Applied to new lines that don't set their own rate.",
+  "@vatHint": {
+    "placeholders": {}
+  },
+  "vatNone": "No VAT",
+  "@vatNone": {
+    "placeholders": {}
+  },
+  "curEGP": "Egyptian pound",
+  "@curEGP": {
+    "placeholders": {}
+  },
+  "curUSD": "US dollar",
+  "@curUSD": {
+    "placeholders": {}
+  },
+  "curSAR": "Saudi riyal",
+  "@curSAR": {
+    "placeholders": {}
+  },
+  "curAED": "UAE dirham",
+  "@curAED": {
+    "placeholders": {}
+  },
+  "curEUR": "Euro",
+  "@curEUR": {
+    "placeholders": {}
+  },
+  "settingsSaved": "Saved",
+  "@settingsSaved": {
+    "placeholders": {}
+  },
+  "settingsReadOnly": "Only the owner or an admin can change this.",
+  "@settingsReadOnly": {
+    "placeholders": {}
+  },
+  "secPassword": "Password",
+  "@secPassword": {
+    "placeholders": {}
+  },
+  "secChange": "Change password",
+  "@secChange": {
+    "placeholders": {}
+  },
+  "secAdd": "Add a password",
+  "@secAdd": {
+    "placeholders": {}
+  },
+  "secAddHint": "You sign in with Google. Add a password to sign in with your email too.",
+  "@secAddHint": {
+    "placeholders": {}
+  },
+  "secCurrent": "Current password",
+  "@secCurrent": {
+    "placeholders": {}
+  },
+  "secRepeat": "Repeat new password",
+  "@secRepeat": {
+    "placeholders": {}
+  },
+  "secWrong": "Your current password isn't right.",
+  "@secWrong": {
+    "placeholders": {}
+  },
+  "secSame": "Choose a password different from the current one.",
+  "@secSame": {
+    "placeholders": {}
+  },
+  "secAgain": "For your safety, sign out and in again, then change it.",
+  "@secAgain": {
+    "placeholders": {}
+  },
+  "secDone": "Password changed",
+  "@secDone": {
+    "placeholders": {}
+  },
+  "secEmail": "Email and password",
+  "@secEmail": {
+    "placeholders": {}
+  },
+  "secLink": "Link",
+  "@secLink": {
+    "placeholders": {}
+  },
+  "secUnlink": "Unlink",
+  "@secUnlink": {
+    "placeholders": {}
+  },
+  "secUnlinkTitle": "Unlink Google?",
+  "@secUnlinkTitle": {
+    "placeholders": {}
+  },
+  "secUnlinkBody": "You will sign in with your email and password.",
+  "@secUnlinkBody": {
+    "placeholders": {}
+  },
+  "secUnlinkFirst": "Add a password first, or you could not sign in.",
+  "@secUnlinkFirst": {
+    "placeholders": {}
+  },
+  "secGoogleFail": "Google could not be linked. Please try again.",
+  "@secGoogleFail": {
+    "placeholders": {}
+  },
+  "secDevices": "Your devices",
+  "@secDevices": {
+    "placeholders": {}
+  },
+  "secThisDevice": "This phone",
+  "@secThisDevice": {
+    "placeholders": {}
+  },
+  "secSignedIn": "Signed in now",
+  "@secSignedIn": {
+    "placeholders": {}
+  },
+  "secOthers": "Sign out everywhere else",
+  "@secOthers": {
+    "placeholders": {}
+  },
+  "secOthersBody": "Every other phone and browser will need to sign in again.",
+  "@secOthersBody": {
+    "placeholders": {}
+  },
+  "secOthersDone": "Other devices are signed out",
+  "@secOthersDone": {
+    "placeholders": {}
+  },
+  "secAccess": "Your access",
+  "@secAccess": {
+    "placeholders": {}
+  },
+  "secRoleIn": "Your role in {business}",
+  "@secRoleIn": {
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "pwLen": "At least 8 characters",
+  "@pwLen": {
+    "placeholders": {}
+  },
+  "pwLower": "A lowercase letter",
+  "@pwLower": {
+    "placeholders": {}
+  },
+  "pwUpper": "An uppercase letter",
+  "@pwUpper": {
+    "placeholders": {}
+  },
+  "pwDigit": "A number",
+  "@pwDigit": {
+    "placeholders": {}
+  },
+  "pwSymbol": "A symbol (!?@#)",
+  "@pwSymbol": {
+    "placeholders": {}
+  },
+  "deleteTypeWord": "Type \"delete\" to confirm",
+  "@deleteTypeWord": {
+    "placeholders": {}
+  },
+  "kbHero": "What Raqimo AI knows",
+  "@kbHero": {
+    "placeholders": {}
+  },
+  "kbCount": "{count, plural, =0{Nothing learned yet} =1{1 thing learned} other{{count} things learned}}",
+  "@kbCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kbHeroHint": "The more it knows, the better it answers your customers.",
+  "@kbHeroHint": {
+    "placeholders": {}
+  },
+  "kbReady": "Ready",
+  "@kbReady": {
+    "placeholders": {}
+  },
+  "kbPartWebsite": "Website",
+  "@kbPartWebsite": {
+    "placeholders": {}
+  },
+  "kbPartAbout": "About you",
+  "@kbPartAbout": {
+    "placeholders": {}
+  },
+  "kbPartCustomer": "Ideal customer",
+  "@kbPartCustomer": {
+    "placeholders": {}
+  },
+  "kbPartQuestions": "Questions",
+  "@kbPartQuestions": {
+    "placeholders": {}
+  },
+  "kbWebsite": "Your website",
+  "@kbWebsite": {
+    "placeholders": {}
+  },
+  "kbWebsiteField": "Website address",
+  "@kbWebsiteField": {
+    "placeholders": {}
+  },
+  "kbWebsiteHint": "Raqimo AI reads up to 15 pages: services, prices, questions and policies.",
+  "@kbWebsiteHint": {
+    "placeholders": {}
+  },
+  "kbLearn": "Learn my website",
+  "@kbLearn": {
+    "placeholders": {}
+  },
+  "kbAgain": "Learn again",
+  "@kbAgain": {
+    "placeholders": {}
+  },
+  "kbLearning": "Reading your website…",
+  "@kbLearning": {
+    "placeholders": {}
+  },
+  "kbLearningHint": "Usually under a minute. You can leave this page.",
+  "@kbLearningHint": {
+    "placeholders": {}
+  },
+  "kbBadUrl": "Enter a full website address, like https://your-business.com",
+  "@kbBadUrl": {
+    "placeholders": {}
+  },
+  "kbLearned": "{count, plural, =1{Learned 1 page on {date}} other{Learned {count} pages on {date}}}",
+  "@kbLearned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kbFailed": "The last read failed. Check the address and try again.",
+  "@kbFailed": {
+    "placeholders": {}
+  },
+  "kbSlow": "Reading takes too long. Please try again.",
+  "@kbSlow": {
+    "placeholders": {}
+  },
+  "kbKnows": "Learned so far",
+  "@kbKnows": {
+    "placeholders": {}
+  },
+  "kbEmpty": "Nothing yet. Add your website above, or write a note.",
+  "@kbEmpty": {
+    "placeholders": {}
+  },
+  "kbShowAll": "Show all {count}",
+  "@kbShowAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kbAddNote": "Add a note",
+  "@kbAddNote": {
+    "placeholders": {}
+  },
+  "kbNoteTitle": "Title",
+  "@kbNoteTitle": {
+    "placeholders": {}
+  },
+  "kbNoteTitleHint": "e.g. Delivery to Alexandria",
+  "@kbNoteTitleHint": {
+    "placeholders": {}
+  },
+  "kbNoteText": "What should Raqimo AI know?",
+  "@kbNoteText": {
+    "placeholders": {}
+  },
+  "kbNoteShort": "Write at least 10 letters.",
+  "@kbNoteShort": {
+    "placeholders": {}
+  },
+  "kbForget": "Forget this",
+  "@kbForget": {
+    "placeholders": {}
+  },
+  "kbForgetTitle": "Forget this?",
+  "@kbForgetTitle": {
+    "placeholders": {}
+  },
+  "kbForgetBody": "Raqimo AI will no longer use it in its answers.",
+  "@kbForgetBody": {
+    "placeholders": {}
+  },
+  "kbKindPage": "Page",
+  "@kbKindPage": {
+    "placeholders": {}
+  },
+  "kbKindProduct": "Product or plan",
+  "@kbKindProduct": {
+    "placeholders": {}
+  },
+  "kbKindFaq": "Common question",
+  "@kbKindFaq": {
+    "placeholders": {}
+  },
+  "kbKindPolicy": "Policy",
+  "@kbKindPolicy": {
+    "placeholders": {}
+  },
+  "kbKindManual": "Added by you",
+  "@kbKindManual": {
+    "placeholders": {}
+  },
+  "kbWords": "In your own words",
+  "@kbWords": {
+    "placeholders": {}
+  },
+  "kbAbout": "What does your business do?",
+  "@kbAbout": {
+    "placeholders": {}
+  },
+  "kbAboutHint": "Services, what makes you different, areas you serve",
+  "@kbAboutHint": {
+    "placeholders": {}
+  },
+  "kbIdeal": "Who is your ideal customer?",
+  "@kbIdeal": {
+    "placeholders": {}
+  },
+  "kbIdealHint": "Helps Raqimo AI see if a lead fits",
+  "@kbIdealHint": {
+    "placeholders": {}
+  },
+  "kbQuestions": "Questions for every new lead",
+  "@kbQuestions": {
+    "placeholders": {}
+  },
+  "kbQuestionsHint": "Asked one or two at a time; the answers are saved on the lead.",
+  "@kbQuestionsHint": {
+    "placeholders": {}
+  },
+  "kbNoQuestions": "No questions yet. Raqimo AI uses its standard ones.",
+  "@kbNoQuestions": {
+    "placeholders": {}
+  },
+  "kbAddQuestion": "Add a question",
+  "@kbAddQuestion": {
+    "placeholders": {}
+  },
+  "kbEditQuestion": "Edit question",
+  "@kbEditQuestion": {
+    "placeholders": {}
+  },
+  "kbQuestion": "Question",
+  "@kbQuestion": {
+    "placeholders": {}
+  },
+  "kbQuestionHint": "e.g. How many people work with you?",
+  "@kbQuestionHint": {
+    "placeholders": {}
+  },
+  "kbAlone": "What may Raqimo AI do on its own?",
+  "@kbAlone": {
+    "placeholders": {}
+  },
+  "kbOwnerOnly": "Only the owner can change this.",
+  "@kbOwnerOnly": {
+    "placeholders": {}
+  },
+  "kbSuggest": "Suggest only",
+  "@kbSuggest": {
+    "placeholders": {}
+  },
+  "kbSuggestHint": "It tells you what it would do. You do it yourself.",
+  "@kbSuggestHint": {
+    "placeholders": {}
+  },
+  "kbApprove": "Ask me first",
+  "@kbApprove": {
+    "placeholders": {}
+  },
+  "kbApproveHint": "It prepares the work. Nothing happens until you approve.",
+  "@kbApproveHint": {
+    "placeholders": {}
+  },
+  "kbAuto": "Autopilot",
+  "@kbAuto": {
+    "placeholders": {}
+  },
+  "kbAutoHint": "Small safe steps run alone: tasks, follow-ups, notes. Messages, posts and payment links still wait for you.",
+  "@kbAutoHint": {
+    "placeholders": {}
+  },
+  "kbSaved": "Saved. Raqimo AI uses it from the next message.",
+  "@kbSaved": {
+    "placeholders": {}
+  },
+  "kbOff": "Not switched on yet",
+  "@kbOff": {
+    "placeholders": {}
+  },
+  "kbOffHint": "The Raqimo server is not ready to keep this yet. Please try later.",
+  "@kbOffHint": {
+    "placeholders": {}
+  },
+  "kbLoadError": "Could not load what the AI knows",
+  "@kbLoadError": {
+    "placeholders": {}
+  },
+  "clLoadError": "Could not load the checklists",
+  "@clLoadError": {
+    "placeholders": {}
+  },
+  "clIntro": "Each step becomes a task for the right person.",
+  "@clIntro": {
+    "placeholders": {}
+  },
+  "clEmpty": "No checklists yet",
+  "@clEmpty": {
+    "placeholders": {}
+  },
+  "clEmptyHint": "Start with the ones made for your kind of business.",
+  "@clEmptyHint": {
+    "placeholders": {}
+  },
+  "clSuggested": "Add suggested checklists",
+  "@clSuggested": {
+    "placeholders": {}
+  },
+  "clAdded": "{count, plural, =0{You already have them all} =1{1 checklist added} other{{count} checklists added}}",
+  "@clAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clNew": "New checklist",
+  "@clNew": {
+    "placeholders": {}
+  },
+  "clEdit": "Edit checklist",
+  "@clEdit": {
+    "placeholders": {}
+  },
+  "clName": "Name",
+  "@clName": {
+    "placeholders": {}
+  },
+  "clNameHint": "e.g. New client",
+  "@clNameHint": {
+    "placeholders": {}
+  },
+  "clRuns": "When it starts",
+  "@clRuns": {
+    "placeholders": {}
+  },
+  "clWon": "When a deal is won",
+  "@clWon": {
+    "placeholders": {}
+  },
+  "clPaid": "When an invoice is paid",
+  "@clPaid": {
+    "placeholders": {}
+  },
+  "clManual": "Only by hand",
+  "@clManual": {
+    "placeholders": {}
+  },
+  "clOn": "Turned on",
+  "@clOn": {
+    "placeholders": {}
+  },
+  "clOnHint": "New tasks are made from this list",
+  "@clOnHint": {
+    "placeholders": {}
+  },
+  "clSteps": "{count, plural, =1{1 step} other{{count} steps}}",
+  "@clSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clStep": "Step {n}",
+  "@clStep": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "clMore": "+{count} more",
+  "@clMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clStepTitle": "What needs doing?",
+  "@clStepTitle": {
+    "placeholders": {}
+  },
+  "clWho": "Who",
+  "@clWho": {
+    "placeholders": {}
+  },
+  "clAnyone": "Anyone",
+  "@clAnyone": {
+    "placeholders": {}
+  },
+  "clDue": "Due after",
+  "@clDue": {
+    "placeholders": {}
+  },
+  "clSameDay": "Same day",
+  "@clSameDay": {
+    "placeholders": {}
+  },
+  "clDay": "{count, plural, =1{1 day} other{{count} days}}",
+  "@clDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clAddStep": "Add a step",
+  "@clAddStep": {
+    "placeholders": {}
+  },
+  "clRemoveStep": "Remove step",
+  "@clRemoveStep": {
+    "placeholders": {}
+  },
+  "clNeedsTitle": "Write what needs doing",
+  "@clNeedsTitle": {
+    "placeholders": {}
+  },
+  "clSaved": "Checklist saved",
+  "@clSaved": {
+    "placeholders": {}
+  },
+  "clDeleteTitle": "Delete this checklist?",
+  "@clDeleteTitle": {
+    "placeholders": {}
+  },
+  "clDeleteBody": "No new tasks will come from it. Tasks already made stay.",
+  "@clDeleteBody": {
+    "placeholders": {}
+  },
+  "notifIphoneNote": "On this iPhone, alerts arrive while Raqimo is open and shortly after you leave it. iOS also lets it check for news from time to time.",
+  "notifNoIphonePush": "When the app is closed completely, nothing arrives.",
+  "coTitle": "Companies",
+  "coNew": "New company",
+  "coEdit": "Edit company",
+  "coName": "Company name",
+  "coIndustry": "Industry",
+  "coIndustryHint": "Food, real estate, schools…",
+  "coCity": "City",
+  "coWebsite": "Website",
+  "coPhone": "Phone",
+  "coSearch": "Search name, industry or city",
+  "coEmpty": "No companies yet",
+  "coEmptyBody": "Do you sell to businesses? Add one here to see its people and deals together. Qualifying a lead with a company name adds it for you.",
+  "coLoadError": "Companies did not load",
+  "coAll": "All",
+  "coBuying": "Bought before",
+  "coQuiet": "No deals",
+  "coPeople": "People",
+  "coPeopleCount": "{count, plural, =0{No people} one{1 person} other{{count} people}}",
+  "@coPeopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coDealsCount": "{count, plural, =0{No open deals} one{1 open deal} other{{count} open deals}}",
+  "@coDealsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coShare": "Who your sales depend on",
+  "coShareHint": "Open and won deals with companies",
+  "coTopShare": "{name} brings {percent} of it",
+  "@coTopShare": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "coOthers": "Others",
+  "coNoPeople": "Nobody is linked yet. Add who you talk to there.",
+  "coNoDeals": "No deals with this company yet.",
+  "coNoNext": "Nothing planned with this company yet.",
+  "coAddPerson": "Add a person",
+  "coNewPerson": "Someone new",
+  "coNewPersonHint": "Saved as a lead of this company",
+  "coKnownPerson": "Someone you already have",
+  "coKnownPersonHint": "Choose from your customers and leads",
+  "coLinked": "Added to {name}",
+  "@coLinked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "coDelete": "Delete company",
+  "coDeleteBody": "Its people and deals stay. They are just no longer linked to this company.",
+  "coDeleted": "Company deleted",
+  "coOpenSite": "Website",
+  "hubGroupCustomers": "Customers and deals",
+  "hubGroupStore": "Orders and delivery",
+  "hubGroupTeam": "Your team",
+  "hubGroupMoney": "Money and reports",
+  "hubGroupBusiness": "Your business",
+  "hubGroupWork": "Your work",
+  "invWhen": "When should they pay?",
+  "invInDays": "{count} days",
+  "@invInDays": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "invOtherDate": "Another date",
+  "invDueOn": "Due {date}",
+  "@invDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invWhat": "What did you sell?",
+  "invWhatHint": "Add a product or write a line. The total appears above.",
+  "invForWho": "Who is it for?",
+  "invDetails": "Discount, tax and notes",
+  "invCreateAmount": "Create · {amount}",
+  "@invCreateAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invNoEmail": "No email saved",
+  "invNoPhone": "No phone number saved",
+  "invRemindBody": "{name} gets a reminder with the invoice link.",
+  "@invRemindBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invPdfTitle": "Invoice PDF",
+  "invPdfSave": "Save to this phone",
+  "invPdfSaved": "PDF saved",
+  "invPdfSaveFailed": "The PDF could not be saved. Try sharing it.",
+  "invShareApps": "Share with another app",
+  "invSearch": "Search number or customer",
+  "invNoneFound": "No invoices match",
+  "custEdit": "Edit customer",
+  "custName": "Customer name",
+  "custCompany": "Company",
+  "custAddress": "Address",
+  "custTax": "Tax number",
+  "custContact": "How to reach them",
+  "custBilling": "On their invoices",
+  "custImport": "Choose from phone contacts",
+  "custNoContactsAccess": "Raqimo can't open your contacts. Allow it in the phone's settings.",
+  "custContactsFailed": "Your contacts could not be opened.",
+  "custSaved": "Customer saved",
+  "custLoadError": "Couldn't load this customer",
+  "custOwes": "Owes you",
+  "custInvoiced": "Invoiced",
+  "custNoInvoices": "No invoices for this customer yet",
+  "custNewInvoice": "New invoice",
+  "custRemindText": "Hi {name}, a friendly reminder that {amount} is still to pay. Thank you.",
+  "@custRemindText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "custHello": "Hi {name}",
+  "@custHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invRemindFromYou": "From your business number",
+  "invRemindOpensMail": "Opens your email app, ready to send",
+  "invRemindOpensSms": "Opens your messages app, ready to send",
+  "invSms": "Text message",
+  "myHrEmptyTitle": "Your file isn't ready yet",
+  "myHrEmptyBody": "Ask your manager to add you in Team.",
+  "myHrError": "Couldn't load your file",
+  "myHrNoShift": "No shift yet",
+  "myHrWork": "Shift and leave",
+  "myHrDocuments": "Contract and documents",
+  "myHrGoals": "My goals",
+  "filterOpen": "Waiting",
+  "myHrDaysLeft": "{count} days",
+  "@myHrDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

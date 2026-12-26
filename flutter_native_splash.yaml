@@ -1,0 +1,29 @@
+# Native splash screen — generated into the iOS/Android runners with:
+#   dart run flutter_native_splash:create
+#
+# Rationale for the two-tier setup (see point 3 of the splash/auth brief):
+#   • Android 11 and below  → the OS renders a full-window drawable, so we
+#     use the full brand splash image on the near-black brand ground.
+#   • Android 12 and above  → the platform SplashScreen API IGNORES a
+#     full-bleed image and shows a centered (circular-masked) icon instead,
+#     so the `android_12:` block feeds it the square brand icon, not the
+#     wide splash art (which would be cropped into a circle and look wrong).
+#   • iOS                   → uses the storyboard on all devices/sizes.
+flutter_native_splash:
+  color: "#04070C"          # Raqimo space ground — same as the boot intro
+  image: assets/brand/raqimo_splash_android12.png
+  # Keep the native status bar visible (fullscreen:true set iOS
+  # UIStatusBarHidden, which hid the wifi/battery/clock inside the app). The
+  # app draws its own dark ground behind it, so the bar reads fine on splash.
+  fullscreen: false
+
+  android: true
+  ios: true
+  web: false
+
+  # Android 12+ shows the launcher-style centered icon, not the wide art.
+  android_12:
+    color: "#04070C"
+    # 1152×1152, logo kept inside the 768 px circle the SplashScreen API masks.
+    image: assets/brand/raqimo_splash_android12.png
+    icon_background_color: "#04070C"

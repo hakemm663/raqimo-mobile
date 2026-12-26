@@ -13,6 +13,16 @@ class InvoicesLoaded extends InvoicesState {
   const InvoicesLoaded(this.invoices);
 }
 
+/// The list came back empty — no invoices for the current filter.
+class InvoicesEmpty extends InvoicesState {
+  const InvoicesEmpty();
+}
+
+/// No network connection; show cached data or prompt to retry.
+class InvoicesOffline extends InvoicesState {
+  const InvoicesOffline();
+}
+
 class InvoicesError extends InvoicesState {
   final String message;
   const InvoicesError(this.message);

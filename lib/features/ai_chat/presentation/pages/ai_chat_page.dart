@@ -1,268 +1,345 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:speech_to_text/speech_recognition_result.dart' as stt
-    show SpeechRecognitionResult;
-import 'package:speech_to_text/speech_to_text.dart' as stt;
+import 'package:speech_to_text/speech_recognition_result.dart' show SpeechRecognitionResult;
+import 'package:speech_to_text/speech_to_text.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/ui/ui.dart';
+import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/ai_alert.dart';
+import '../../domain/entities/chat_message.dart';
+import '../cubit/ai_prefs_cubit.dart';
 import '../cubit/chat_cubit.dart';
 import '../cubit/chat_state.dart';
+import '../services/ai_tts_service.dart';
+import '../widgets/ai_composer.dart';
+import '../widgets/ai_history_panel.dart';
 import '../widgets/chat_bubble.dart';
-import '../widgets/quick_suggestion_chips.dart';
 
-/// Real AI Accountant chat — replaces the earlier placeholder. Text and
-/// voice both go through the same ChatCubit.send(), which calls the
-/// shared ai-accountant Edge Function (see supabase/functions/
-/// ai-accountant) also used by the web dashboard.
 class AiChatPage extends StatelessWidget {
-  const AiChatPage({super.key});
+  const AiChatPage({this.initialPrompt, this.cubit, super.key});
+
+  /// Sent as the first question.
+  final String? initialPrompt;
+
+  /// For tests: a chat that already has messages.
+  final ChatCubit? cubit;
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider<ChatCubit>(
-      create: (_) => getIt<ChatCubit>(),
-      child: const _AiChatView(),
-    );
-  }
+  Widget build(BuildContext context) => MultiBlocProvider(
+        providers: <BlocProvider<dynamic>>[
+          if (cubit case final ChatCubit given)
+            BlocProvider<ChatCubit>.value(value: given)
+          else
+            BlocProvider<ChatCubit>(create: (_) => getIt<ChatCubit>()..loadAlerts()),
+          BlocProvider<AiPrefsCubit>(create: (_) => getIt<AiPrefsCubit>()),
+        ],
+        child: _View(initialPrompt),
+      );
 }
 
-class _AiChatView extends StatefulWidget {
-  const _AiChatView();
+class _View extends StatefulWidget {
+  const _View(this.initialPrompt);
+  final String? initialPrompt;
 
   @override
-  State<_AiChatView> createState() => _AiChatViewState();
+  State<_View> createState() => _ViewState();
 }
 
-class _AiChatViewState extends State<_AiChatView> {
-  final TextEditingController _controller = TextEditingController();
-  final ScrollController _scrollController = ScrollController();
-  final stt.SpeechToText _speech = stt.SpeechToText();
-  bool _speechAvailable = false;
+class _ViewState extends State<_View> {
+  final TextEditingController _text = TextEditingController();
+  final FocusNode _focus = FocusNode();
+  final ScrollController _scroll = ScrollController();
+  final SpeechToText _speech = SpeechToText();
+  final AiTtsService _tts = AiTtsService();
+  final ValueNotifier<bool> _far = ValueNotifier<bool>(false);
+
   bool _listening = false;
+
+  /// Questions typed while an answer is on its way, sent in order.
+  final List<String> _waiting = <String>[];
 
   @override
   void initState() {
     super.initState();
-    _initSpeech();
-  }
-
-  Future<void> _initSpeech() async {
-    try {
-      final bool available = await _speech.initialize(
-        onError: (_) => setState(() => _listening = false),
-        onStatus: (String status) {
-          if (status == 'done' || status == 'notListening') {
-            setState(() => _listening = false);
-          }
-        },
-      );
-      if (mounted) setState(() => _speechAvailable = available);
-    } catch (_) {
-      if (mounted) setState(() => _speechAvailable = false);
+    _scroll.addListener(() => _far.value = _scroll.position.maxScrollExtent - _scroll.offset > 120);
+    final String prompt = widget.initialPrompt?.trim() ?? '';
+    if (prompt.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _ask(prompt);
+      });
     }
-  }
-
-  Future<void> _toggleListening() async {
-    if (!_speechAvailable) return;
-    if (_listening) {
-      await _speech.stop();
-      setState(() => _listening = false);
-      return;
-    }
-    setState(() => _listening = true);
-    await _speech.listen(
-      onResult: (stt.SpeechRecognitionResult result) {
-        _controller.text = result.recognizedWords;
-        if (result.finalResult && result.recognizedWords.isNotEmpty) {
-          _send();
-        }
-      },
-    );
-  }
-
-  void _send([String? text]) {
-    final String message = (text ?? _controller.text).trim();
-    if (message.isEmpty) return;
-    context.read<ChatCubit>().send(message);
-    _controller.clear();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeOut,
-        );
-      }
-    });
   }
 
   @override
   void dispose() {
-    _controller.dispose();
-    _scrollController.dispose();
-    _speech.stop();
+    _text.dispose();
+    _focus.dispose();
+    _scroll.dispose();
+    _far.dispose();
+    _speech.cancel();
+    _tts.dispose();
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const RaqimoAppBar(title: 'AI Accountant'),
-      body: BlocConsumer<ChatCubit, ChatState>(
-        listener: (BuildContext context, ChatState state) {
-          if (state is ChatLoaded && state.actionNotice != null) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(state.actionNotice!)));
-            context.read<ChatCubit>().dismissNotice();
-          }
-          if (state is ChatLoaded && state.sendError != null) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(state.sendError!)));
-          }
-        },
-        builder: (BuildContext context, ChatState state) {
-          return switch (state) {
-            ChatLoading() => const Center(child: CircularProgressIndicator()),
-            ChatError(:final String message) => Center(child: Text(message)),
-            ChatLoaded(:final messages, :final sending) => Column(
-                children: <Widget>[
-                  Expanded(
-                    child: messages.isEmpty
-                        ? _EmptyChatView(
-                            onSuggestionTap: (String s) => _send(s),
-                          )
-                        : ListView.builder(
-                            controller: _scrollController,
-                            padding: const EdgeInsets.all(16),
-                            itemCount: messages.length,
-                            itemBuilder: (BuildContext context, int i) {
-                              final message = messages[i];
-                              return ChatBubble(
-                                message: message,
-                                onConfirmProposal: (String id) =>
-                                    context.read<ChatCubit>().confirmProposal(id),
-                                onRejectProposal: (String id) =>
-                                    context.read<ChatCubit>().rejectProposal(id),
-                              );
-                            },
-                          ),
-                  ),
-                  if (sending)
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 8),
-                      child: SizedBox(
-                        height: 18,
-                        width: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    ),
-                  _ChatInputBar(
-                    controller: _controller,
-                    listening: _listening,
-                    speechAvailable: _speechAvailable,
-                    onMicPressed: _toggleListening,
-                    onSend: () => _send(),
-                  ),
-                ],
-              ),
-          };
-        },
-      ),
-    );
+  ChatCubit get _cubit => context.read<ChatCubit>();
+
+  void _toEnd() {
+    if (!mounted || !_scroll.hasClients) return;
+    _scroll.animateTo(_scroll.position.maxScrollExtent,
+        duration: RqMotion.of(context, RqMotion.pageIn), curve: RqMotion.standard);
   }
-}
 
-class _EmptyChatView extends StatelessWidget {
-  const _EmptyChatView({required this.onSuggestionTap});
+  void _ask(String question) {
+    final String q = question.trim();
+    if (q.length < 2) return;
+    final ChatState s = _cubit.state;
+    if (s is ChatLoaded && s.sending) {
+      setState(() => _waiting.add(q));
+      return;
+    }
+    _tts.stop();
+    _cubit.send(q, locale: Localizations.localeOf(context).languageCode);
+  }
 
-  final ValueChanged<String> onSuggestionTap;
+  void _send() {
+    _ask(_text.text);
+    _text.clear();
+  }
+
+  void _setListening(bool on) {
+    if (mounted && _listening != on) setState(() => _listening = on);
+  }
+
+  /// The microphone is asked for on the first tap, not when the page opens.
+  Future<void> _mic() async {
+    if (_listening) {
+      await _speech.stop();
+      return _setListening(false);
+    }
+    bool ready = false;
+    try {
+      ready = await _speech.initialize(
+        onError: (_) => _setListening(false),
+        onStatus: (String s) {
+          if (s == 'done' || s == 'notListening') _setListening(false);
+        },
+      );
+    } catch (_) {}
+    if (!mounted) return;
+    if (!ready) return AppSnackbar.error(context, AppLocalizations.of(context)!.aiChatVoiceUnavailable);
+    await _tts.stop();
+    _setListening(true);
+    await _speech.listen(onResult: (SpeechRecognitionResult r) {
+      if (!mounted) return;
+      _text.text = r.recognizedWords;
+      if (r.finalResult) _send();
+    });
+  }
+
+  void _newChat() {
+    _tts.stop();
+    setState(_waiting.clear);
+    _cubit.startNewChat();
+  }
+
+  Future<void> _history() async {
+    _focus.unfocus();
+    final AiHistoryChoice? choice =
+        await showAiHistory(context, currentId: _cubit.conversationId, onDeleted: (String id) {
+      if (mounted && id == _cubit.conversationId) _newChat();
+    });
+    if (choice == null || !mounted) return;
+    _newChat();
+    if (choice.chat case final chat?) _cubit.restoreConversation(chat.conversation.id, chat.messages);
+  }
+
+  void _onState(BuildContext context, ChatState s) {
+    if (s is! ChatLoaded) return;
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    if (s.actionNotice case final ChatActionNotice notice) {
+      AppSnackbar.success(
+          context,
+          switch (notice) {
+            ChatActionNotice.done => l.aiActionDone,
+            ChatActionNotice.cancelled => l.aiActionCancelled,
+          });
+      _cubit.dismissNotice();
+    }
+    if (s.sendError case final String error) {
+      AppSnackbar.error(context, _resolveError(error, l));
+      // It did not work: the next question goes back to be read again.
+      if (_waiting.isNotEmpty) {
+        if (_text.text.isEmpty) _text.text = _waiting.first;
+        setState(_waiting.clear);
+      }
+      _cubit.dismissNotice();
+    }
+    if (s.scrollToBottom) WidgetsBinding.instance.addPostFrameCallback((_) => _toEnd());
+    if (!s.sending && s.sendError == null && _waiting.isNotEmpty && s.messages.isNotEmpty) {
+      final String next = _waiting.first;
+      setState(() => _waiting.removeAt(0));
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _ask(next);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          const Icon(Icons.auto_awesome, color: AppColors.brand, size: 40),
-          const SizedBox(height: 16),
-          Text('Welcome 👋', style: Theme.of(context).textTheme.headlineMedium),
-          const SizedBox(height: 8),
-          Text(
-            "I'm Raqimo AI, your specialist accountant. Try: \"create an "
-            'invoice for Ahmed Trading" or ask about this month\'s profit.',
-            style: Theme.of(context).textTheme.bodyMedium,
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    return OnTabTap(
+      onTap: (bool refresh) {
+        if (refresh) _cubit.loadAlerts();
+        _toEnd();
+      },
+      child: Scaffold(
+        appBar: RqAppBar(title: l.aiChatTitle, actions: <Widget>[
+          RqIconChip(tooltip: l.aiHistoryTitle, onTap: _history, child: const Icon(Icons.history_rounded)),
+          BlocSelector<ChatCubit, ChatState, bool>(
+            selector: (ChatState s) => s is ChatLoaded && s.messages.isNotEmpty,
+            builder: (_, bool started) => started
+                ? RqIconChip(tooltip: l.aiNewChat, onTap: _newChat, child: const Icon(Icons.add_comment_outlined))
+                : const SizedBox.shrink(),
           ),
-          const SizedBox(height: 20),
-          Text('Quick start:', style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: 8),
-          QuickSuggestionChips(onTap: onSuggestionTap),
-        ],
-      ),
-    );
-  }
-}
-
-class _ChatInputBar extends StatelessWidget {
-  const _ChatInputBar({
-    required this.controller,
-    required this.listening,
-    required this.speechAvailable,
-    required this.onMicPressed,
-    required this.onSend,
-  });
-
-  final TextEditingController controller;
-  final bool listening;
-  final bool speechAvailable;
-  final VoidCallback onMicPressed;
-  final VoidCallback onSend;
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: <Widget>[
-            Expanded(
-              child: TextField(
-                controller: controller,
-                minLines: 1,
-                maxLines: 4,
-                textInputAction: TextInputAction.send,
-                onSubmitted: (_) => onSend(),
-                decoration: InputDecoration(
-                  hintText:
-                      listening ? 'Listening…' : 'Ask your AI Accountant…',
-                  border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(24)),
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                ),
-              ),
-            ),
-            const SizedBox(width: 6),
-            IconButton(
-              tooltip:
-                  speechAvailable ? 'Voice input' : 'Voice input unavailable',
-              onPressed: speechAvailable ? onMicPressed : null,
-              icon: Icon(
-                listening ? Icons.stop_circle : Icons.mic_none,
-                color: listening ? AppColors.negative : null,
-              ),
-            ),
-            IconButton.filled(
-              onPressed: onSend,
-              icon: const Icon(Icons.arrow_upward),
-            ),
-          ],
+        ]),
+        body: SafeArea(
+          top: false,
+          child: BlocConsumer<ChatCubit, ChatState>(
+            listener: _onState,
+            builder: (_, ChatState s) => switch (s) {
+              ChatLoading() => const Padding(padding: AppSpacing.page, child: RqSkeletonList()),
+              ChatError() => RqErrorState(title: l.aiAnswerError, retryLabel: l.aiNewChat, onRetry: _newChat),
+              ChatLoaded() => Column(children: <Widget>[
+                  Expanded(
+                      child:
+                          s.messages.isEmpty ? _Welcome(alerts: _cubit.alerts, onTap: _ask) : _thread(l, s.messages)),
+                  for (final String q in _waiting)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: AppSpacing.xl, end: AppSpacing.sm),
+                      child: Row(children: <Widget>[
+                        Expanded(
+                          child: Text(l.aiWaitingQuestion(q),
+                              style: AppTextStyles.caption, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        ),
+                        IconButton(
+                            tooltip: l.remove,
+                            onPressed: () => setState(() => _waiting.remove(q)),
+                            icon: const Icon(Icons.close_rounded, size: 18)),
+                      ]),
+                    ),
+                  AiComposer(
+                    controller: _text,
+                    focus: _focus,
+                    listening: _listening,
+                    running: s.sending,
+                    onMic: _mic,
+                    onSend: _send,
+                    onStop: _cubit.stop,
+                  ),
+                ]),
+            },
+          ),
         ),
       ),
     );
   }
+
+  Widget _thread(AppLocalizations l, List<ChatMessage> messages) => Stack(children: <Widget>[
+        ListView.builder(
+          controller: _scroll,
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.xl),
+          itemCount: messages.length,
+          itemBuilder: (_, int i) => ChatBubble(
+            message: messages[i],
+            tts: _tts,
+            onConfirmProposal: _cubit.confirmProposal,
+            onRejectProposal: _cubit.rejectProposal,
+            onSuggestionTap: _ask,
+            onRetry: () {
+              if (i > 0 && messages[i - 1].role == ChatRole.user) _ask(messages[i - 1].content);
+            },
+          ),
+        ),
+        PositionedDirectional(
+          bottom: AppSpacing.sm,
+          end: AppSpacing.md,
+          child: ValueListenableBuilder<bool>(
+            valueListenable: _far,
+            builder: (BuildContext context, bool far, _) => far
+                ? IconButton.outlined(
+                    tooltip: l.aiScrollToLatest,
+                    onPressed: _toEnd,
+                    style: IconButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.surface,
+                      foregroundColor: AppColors.brandTeal.ink(context),
+                      minimumSize: const Size(48, 48),
+                    ),
+                    icon: const Icon(Icons.arrow_downward_rounded),
+                  )
+                : const SizedBox.shrink(),
+          ),
+        ),
+      ]);
 }
+
+/// Before the first question: what needs attention now, or ideas to start.
+class _Welcome extends StatelessWidget {
+  const _Welcome({required this.alerts, required this.onTap});
+  final List<AiAlert> alerts;
+  final ValueChanged<String> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final bool ar = Localizations.localeOf(context).languageCode == 'ar';
+    final List<String> questions = alerts.isEmpty
+        ? <String>[l.aiChatSuggestion1, l.aiChatSuggestion2, l.aiChatSuggestion3]
+        : <String>[for (final AiAlert a in alerts.take(3)) ar ? a.bodyAr : a.body];
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.xl),
+        child: Column(children: <Widget>[
+          const AiOrb(size: 72, floating: true),
+          const SizedBox(height: AppSpacing.xl),
+          Text(l.aiGreetingBody, textAlign: TextAlign.center, style: AppTextStyles.headline),
+          const SizedBox(height: AppSpacing.xl),
+          for (final String q in questions)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: RqCard(
+                onTap: () => onTap(q),
+                child: Row(children: <Widget>[
+                  Expanded(child: Text(q, style: AppTextStyles.body)),
+                  const SizedBox(width: AppSpacing.sm),
+                  const ExcludeSemantics(
+                      child: Icon(Icons.arrow_outward_rounded, size: 18, color: AppColors.brandTeal)),
+                ]),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
+// ── Error code → l10n ────────────────────────────────────────────────────────
+
+String _resolveError(String code, AppLocalizations l) => switch (code) {
+      ChatErrorReason.streamInterrupted => l.aiAnswerInterrupted,
+      ChatErrorReason.streamTimedOut => l.aiStreamTimedOut,
+      ChatErrorReason.streamServerError => l.aiStreamErrorServer,
+      ChatErrorReason.streamErrorAuth => l.aiStreamErrorAuth,
+      ChatErrorReason.streamErrorPayment => l.aiStreamErrorPayment,
+      ChatErrorReason.streamErrorRate => l.aiStreamErrorRate,
+      ChatErrorReason.streamErrorValidation => l.aiStreamErrorValidation,
+      ChatErrorReason.proposalMaybeSaved => l.aiProposalMaybeSaved,
+      ChatErrorReason.proposalSaveFailed => l.aiProposalSaveFailed(l.aiStreamErrorServer),
+      ChatErrorReason.proposalCancelFailed => l.aiProposalCancelFailed(l.aiStreamErrorServer),
+      _ => code, // already a human-readable string from the backend
+    };

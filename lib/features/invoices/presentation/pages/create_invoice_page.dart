@@ -1,360 +1,289 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection.dart';
-import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/error/failure_text.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
+import '../../../../core/utils/number_input.dart';
+import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../core/widgets/line_form.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../customers/domain/entities/customer.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
+import '../../../products/domain/entities/product.dart';
+import '../../../products/presentation/widgets/product_picker_sheet.dart';
 import '../../domain/entities/invoice_line_item.dart';
 import '../cubit/create_invoice_cubit.dart';
 import '../cubit/create_invoice_state.dart';
 
+/// Who, what and when. The card on top is the invoice so far and changes with
+/// every line; the button saves exactly that.
 class CreateInvoicePage extends StatelessWidget {
-  const CreateInvoicePage({super.key});
+  const CreateInvoicePage({this.prefilledCustomer, this.initialItem, super.key});
+
+  final Customer? prefilledCustomer;
+  final InvoiceLineItem? initialItem;
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider<CreateInvoiceCubit>(
-      create: (_) => getIt<CreateInvoiceCubit>(),
-      child: const _CreateInvoiceView(),
-    );
-  }
-}
-
-class _CreateInvoiceView extends StatelessWidget {
-  const _CreateInvoiceView();
-
-  Future<void> _pickCustomer(BuildContext context) async {
-    final CreateInvoiceCubit cubit = context.read<CreateInvoiceCubit>();
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => CustomersListPage(onSelect: cubit.setCustomer),
-      ),
-    );
-  }
-
-  Future<void> _addItem(BuildContext context) async {
-    final CreateInvoiceCubit cubit = context.read<CreateInvoiceCubit>();
-    final InvoiceLineItem? item = await showDialog<InvoiceLineItem>(
-      context: context,
-      builder: (_) => const _AddItemDialog(),
-    );
-    if (item != null) cubit.addItem(item);
-  }
-
-  Future<void> _pickDueDate(BuildContext context) async {
-    final CreateInvoiceCubit cubit = context.read<CreateInvoiceCubit>();
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(const Duration(days: 365)),
-      initialDate: DateTime.now().add(const Duration(days: 14)),
-    );
-    if (picked != null) cubit.setDueAt(picked);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const RaqimoAppBar(title: 'New invoice'),
-      body: BlocConsumer<CreateInvoiceCubit, CreateInvoiceState>(
-        listener: (BuildContext context, CreateInvoiceState state) {
-          if (state.submission is FormFailure) {
-            final String msg = (state.submission as FormFailure).message;
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(msg)));
-          } else if (state.submission is FormSuccess) {
-            Navigator.of(context).pop(true);
-          }
+  Widget build(BuildContext context) => BlocProvider<CreateInvoiceCubit>(
+        create: (_) {
+          final CreateInvoiceCubit cubit = getIt<CreateInvoiceCubit>();
+          if (prefilledCustomer case final Customer c) cubit.setCustomer(c);
+          if (initialItem case final InvoiceLineItem i) cubit.addItem(i);
+          return cubit;
         },
-        builder: (BuildContext context, CreateInvoiceState state) {
-          final CreateInvoiceCubit cubit = context.read<CreateInvoiceCubit>();
-          final bool submitting = state.submission is FormSubmitting;
-          return SafeArea(
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: <Widget>[
-                _SectionCard(
-                  title: 'Customer',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.person_outline),
-                    title: Text(state.customer?.name ?? 'Select a customer'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => _pickCustomer(context),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                _SectionCard(
-                  title: 'Currency',
-                  child: DropdownButtonFormField<String>(
-                    initialValue: state.currencyCode,
-                    items: supportedCurrencies
-                        .map((String c) => DropdownMenuItem<String>(value: c, child: Text(c)))
-                        .toList(growable: false),
-                    onChanged: (String? c) {
-                      if (c != null) cubit.setCurrency(c);
-                    },
-                    decoration: const InputDecoration(border: InputBorder.none),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                _SectionCard(
-                  title: 'Items',
-                  trailing: TextButton.icon(
-                    onPressed: () => _addItem(context),
-                    icon: const Icon(Icons.add),
-                    label: const Text('Add item'),
-                  ),
-                  child: state.items.isEmpty
-                      ? const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 8),
-                          child: Text('No items yet — add at least one to continue.'),
-                        )
-                      : Column(
-                          children: <Widget>[
-                            for (int i = 0; i < state.items.length; i++)
-                              ListTile(
-                                contentPadding: EdgeInsets.zero,
-                                title: Text(state.items[i].description),
-                                subtitle: Text(
-                                  '${state.items[i].quantity.toStringAsFixed(state.items[i].quantity.truncateToDouble() == state.items[i].quantity ? 0 : 2)} × '
-                                  '${formatMoney(state.items[i].unitPrice, currencyCode: state.currencyCode)}',
-                                ),
-                                trailing: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: <Widget>[
-                                    Text(formatMoney(state.items[i].lineTotal, currencyCode: state.currencyCode)),
-                                    IconButton(
-                                      icon: const Icon(Icons.close, size: 18),
-                                      onPressed: () => cubit.removeItemAt(i),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                          ],
-                        ),
-                ),
-                const SizedBox(height: 12),
-                _SectionCard(
-                  title: 'Discount & VAT',
-                  child: Column(
-                    children: <Widget>[
-                      TextFormField(
-                        initialValue: state.discount == 0 ? '' : state.discount.toString(),
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                        decoration: InputDecoration(
-                          labelText: 'Discount (${state.currencyCode})',
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                        ),
-                        onChanged: (String v) => cubit.setDiscount(double.tryParse(v) ?? 0),
-                      ),
-                      SwitchListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: const Text('Apply 14% VAT'),
-                        value: state.applyVat,
-                        onChanged: cubit.toggleVat,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 12),
-                _SectionCard(
-                  title: 'Due date',
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.event_outlined),
-                    title: Text(
-                      state.dueAt == null
-                          ? 'No due date set'
-                          : '${state.dueAt!.year}-${state.dueAt!.month.toString().padLeft(2, '0')}-${state.dueAt!.day.toString().padLeft(2, '0')}',
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => _pickDueDate(context),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                _SectionCard(
-                  title: 'Notes (optional)',
-                  child: TextFormField(
-                    maxLines: 2,
-                    decoration: InputDecoration(
-                      hintText: 'Payment terms, thank-you note, etc.',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                    ),
-                    onChanged: cubit.setNotes,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      children: <Widget>[
-                        _TotalsRow('Subtotal', state.subtotal, state.currencyCode),
-                        if (state.discount > 0)
-                          _TotalsRow('Discount', -state.discount, state.currencyCode),
-                        if (state.applyVat) _TotalsRow('VAT (14%)', state.tax, state.currencyCode),
-                        const Divider(),
-                        _TotalsRow('Total', state.total, state.currencyCode, emphasize: true),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                ElevatedButton(
-                  onPressed: (!state.canSubmit || submitting) ? null : cubit.submit,
-                  child: submitting
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text('Create & share invoice'),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'PDF and WhatsApp sharing come in a later phase — this saves '
-                  'the invoice to your account.',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
+        child: const CreateInvoiceView(),
+      );
 }
 
-class _SectionCard extends StatelessWidget {
-  const _SectionCard({required this.title, required this.child, this.trailing});
-
-  final String title;
-  final Widget child;
-  final Widget? trailing;
+@visibleForTesting
+class CreateInvoiceView extends StatefulWidget {
+  const CreateInvoiceView({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Text(title, style: Theme.of(context).textTheme.titleMedium),
-                if (trailing != null) trailing!,
-              ],
-            ),
-            const SizedBox(height: 8),
-            child,
-          ],
-        ),
-      ),
-    );
-  }
+  State<CreateInvoiceView> createState() => _CreateInvoiceViewState();
 }
 
-class _TotalsRow extends StatelessWidget {
-  const _TotalsRow(this.label, this.amount, this.currencyCode, {this.emphasize = false});
+class _CreateInvoiceViewState extends State<CreateInvoiceView> {
+  final TextEditingController _discount = TextEditingController();
+  final TextEditingController _notes = TextEditingController();
 
-  final String label;
-  final double amount;
-  final String currencyCode;
-  final bool emphasize;
-
-  @override
-  Widget build(BuildContext context) {
-    final TextStyle? style = emphasize
-        ? Theme.of(context).textTheme.titleMedium
-        : Theme.of(context).textTheme.bodyMedium;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: <Widget>[
-          Text(label, style: style),
-          Text(formatMoney(amount, currencyCode: currencyCode), style: style),
-        ],
-      ),
-    );
-  }
-}
-
-class _AddItemDialog extends StatefulWidget {
-  const _AddItemDialog();
-
-  @override
-  State<_AddItemDialog> createState() => _AddItemDialogState();
-}
-
-class _AddItemDialogState extends State<_AddItemDialog> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _description = TextEditingController();
-  final TextEditingController _quantity = TextEditingController(text: '1');
-  final TextEditingController _unitPrice = TextEditingController();
+  CreateInvoiceCubit get _cubit => context.read<CreateInvoiceCubit>();
 
   @override
   void dispose() {
-    _description.dispose();
-    _quantity.dispose();
-    _unitPrice.dispose();
+    _discount.dispose();
+    _notes.dispose();
     super.dispose();
+  }
+
+  Future<void> _chooseCustomer() async {
+    final Customer? c = await pickCustomer(context);
+    if (c != null && mounted) _cubit.setCustomer(c);
+  }
+
+  Future<void> _addProduct() async {
+    final Product? p = await pickProduct(context);
+    if (p == null || !mounted) return;
+    _cubit.addItem(InvoiceLineItem(
+      description: p.fullName,
+      quantity: 1,
+      unitPrice: p.unitPrice,
+      productId: p.id,
+      costPrice: p.costPrice,
+    ));
+  }
+
+  /// [at] is past the end for a new line.
+  Future<void> _line(int at) async {
+    final List<InvoiceLineItem> items = _cubit.state.items;
+    final InvoiceLineItem? old = at < items.length ? items[at] : null;
+    final LineAnswer? r = await showLineForm(
+      context,
+      currency: _cubit.state.currencyCode,
+      old: old == null ? null : (what: old.description, quantity: old.quantity, price: old.unitPrice),
+    );
+    if (r == null || !mounted) return;
+    final LineValue? line = r.line;
+    final InvoiceLineItem? item = line == null
+        ? null
+        : InvoiceLineItem(
+            description: line.what,
+            // The Arabic text belongs to the words it was written for.
+            descriptionAr: line.what == old?.description ? old?.descriptionAr : null,
+            quantity: line.quantity,
+            unitPrice: line.price,
+            productId: old?.productId,
+            costPrice: old?.costPrice,
+          );
+    _cubit.changeItem(at, item);
+  }
+
+  void _onState(BuildContext context, CreateInvoiceState state) {
+    if (state.failure case final failure?) {
+      AppSnackbar.error(context, failureText(AppLocalizations.of(context)!, failure));
+    } else if (state.created case final created?) {
+      // Straight to the invoice, to share it right away.
+      // Pop and push, not `pushReplacement`: go_router never answers the page that
+      // opened this form when it is replaced, and that page reloads on the answer.
+      final GoRouter router = GoRouter.of(context);
+      router.pop(true);
+      router.push<void>('/invoice/${created.id}');
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('Add item'),
-      content: Form(
-        key: _formKey,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    const SizedBox gap = SizedBox(height: AppSpacing.xl);
+    return Scaffold(
+      appBar: RqAppBar(title: l.newInvoice),
+      bottomNavigationBar: BlocBuilder<CreateInvoiceCubit, CreateInvoiceState>(
+        builder: (_, CreateInvoiceState s) => RqActionBar(
+          primary: RqButton.primary(
+            label: s.items.isEmpty
+                ? l.createInvoice
+                : l.invCreateAmount(formatMoney(s.total, currencyCode: s.currencyCode)),
+            loading: s.saving,
+            onPressed: s.canSubmit ? _cubit.submit : null,
+          ),
+        ),
+      ),
+      body: BlocConsumer<CreateInvoiceCubit, CreateInvoiceState>(
+        listenWhen: (CreateInvoiceState a, CreateInvoiceState b) => a.failure != b.failure || a.created != b.created,
+        listener: _onState,
+        builder: (_, CreateInvoiceState s) => ListView(
+          padding: AppSpacing.page.copyWith(bottom: AppSpacing.xxl),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           children: <Widget>[
-            TextFormField(
-              controller: _description,
-              decoration: const InputDecoration(labelText: 'Description'),
-              validator: (String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
-            ),
-            TextFormField(
-              controller: _quantity,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Quantity'),
-              validator: (String? v) =>
-                  (double.tryParse(v ?? '') ?? 0) <= 0 ? 'Enter a quantity' : null,
-            ),
-            TextFormField(
-              controller: _unitPrice,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Unit price'),
-              validator: (String? v) =>
-                  (double.tryParse(v ?? '') ?? -1) < 0 ? 'Enter a price' : null,
-            ),
+            _Preview(s),
+            gap,
+            RqGroup(title: l.invForWho, children: <Widget>[
+              RqListRow(
+                leading: s.customer == null
+                    ? const RqIconTile(icon: Icons.person_add_alt_outlined, color: AppColors.brandTeal)
+                    : RqAvatar(name: s.customer!.name),
+                title: s.customer == null ? l.selectCustomer : isolateText(s.customer!.nameFor(l.localeName)),
+                subtitle: s.customer?.phone == null ? null : isolateText(s.customer!.phone!),
+                onTap: _chooseCustomer,
+              ),
+            ]),
+            gap,
+            _lines(l, s),
+            gap,
+            _due(l, s),
+            gap,
+            _more(l, s),
           ],
         ),
       ),
-      actions: <Widget>[
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
-        ElevatedButton(
-          onPressed: () {
-            if (_formKey.currentState!.validate()) {
-              Navigator.of(context).pop(
-                InvoiceLineItem(
-                  description: _description.text.trim(),
-                  quantity: double.parse(_quantity.text),
-                  unitPrice: double.parse(_unitPrice.text),
+    );
+  }
+
+  Widget _lines(AppLocalizations l, CreateInvoiceState s) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          RqGroup(title: l.invWhat, children: <Widget>[
+            if (s.items.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Text(l.invWhatHint, style: Theme.of(context).textTheme.bodySmall),
+              ),
+            for (int i = 0; i < s.items.length; i++)
+              RqListRow(
+                leading: RqIconTile(
+                  icon: s.items[i].productId == null ? Icons.edit_note_rounded : Icons.inventory_2_outlined,
+                  color: AppColors.brandBlue,
                 ),
-              );
-            }
-          },
-          child: const Text('Add'),
+                title: isolateText(s.items[i].description),
+                subtitle: '${formatNumber(s.items[i].quantity)} × '
+                    '${formatMoney(s.items[i].unitPrice, currencyCode: s.currencyCode)}',
+                trailingText: formatMoney(s.items[i].lineTotal, currencyCode: s.currencyCode),
+                onTap: () => _line(i),
+              ),
+          ]),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: <Widget>[
+            RqButton.secondary(
+              label: l.propFromCatalog,
+              icon: Icons.inventory_2_outlined,
+              size: RqButtonSize.small,
+              expand: false,
+              onPressed: _addProduct,
+            ),
+            RqButton.secondary(
+              label: l.propOwnLine,
+              icon: Icons.add_rounded,
+              size: RqButtonSize.small,
+              expand: false,
+              onPressed: () => _line(s.items.length),
+            ),
+          ]),
+        ],
+      );
+
+  Widget _due(AppLocalizations l, CreateInvoiceState s) {
+    final DateTime now = DateTime.now();
+    DateTime after(int days) => CreateInvoiceCubit.dayAfter(now, days);
+    return RqGroup.form(title: l.invWhen, children: <Widget>[
+      Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: <Widget>[
+        for (final int days in const <int>[0, 7, defaultDueDays, 30])
+          RqChip(
+            label: days == 0 ? l.today : localDigits(l.attDays(days)),
+            selected: s.dueAt == after(days),
+            onTap: () => _cubit.setDueAt(after(days)),
+          ),
+      ]),
+      RqDatePicker(
+        label: l.invOtherDate,
+        valueLabel: s.dueAt == null ? null : formatDate(s.dueAt!),
+        initialDate: s.dueAt,
+        firstDate: after(0),
+        lastDate: after(365),
+        doneLabel: l.done,
+        onChanged: (DateTime d) => _cubit.setDueAt(DateUtils.dateOnly(d)),
+      ),
+    ]);
+  }
+
+  Widget _more(AppLocalizations l, CreateInvoiceState s) => RqGroup.form(title: l.invDetails, children: <Widget>[
+        RqMoneyField(
+          controller: _discount,
+          label: l.discount,
+          currency: s.currencyCode,
+          errorText: s.discountTooBig ? l.propDiscountBig : null,
+          onChanged: (_) => _cubit.setDiscount(numberOf(_discount) ?? 0),
         ),
+        if (s.vatRate > 0)
+          Row(children: <Widget>[
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                Text(l.addVatToggleTitle(formatNumber(s.vatRate)), style: AppTextStyles.bodyStrong),
+                Text(l.vatBusinessRateNote, style: Theme.of(context).textTheme.bodySmall),
+              ]),
+            ),
+            Switch.adaptive(value: s.applyVat, onChanged: _cubit.toggleVat),
+          ])
+        else
+          Text(l.noVatNote, style: Theme.of(context).textTheme.bodySmall),
+        RqSelect<String>(
+          label: l.currency,
+          sheetTitle: l.currency,
+          value: s.currencyCode,
+          options: <RqSelectOption<String>>[
+            for (final String c in <String>{s.currencyCode, ...supportedCurrencies})
+              RqSelectOption<String>(value: c, label: c),
+          ],
+          onChanged: _cubit.setCurrency,
+        ),
+        RqField(controller: _notes, label: l.notesOptional, hint: l.notesHint, maxLines: 3, onChanged: _cubit.setNotes),
+      ]);
+}
+
+/// The invoice so far.
+class _Preview extends StatelessWidget {
+  const _Preview(this.state);
+  final CreateInvoiceState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final CreateInvoiceState s = state;
+    String money(double v) => formatMoney(v, currencyCode: s.currencyCode);
+    return RqHeroCard(
+      label: s.customer == null ? l.total : isolateText(s.customer!.nameFor(l.localeName)),
+      amount: money(s.total),
+      subValues: <RqHeroSubValue>[
+        if (s.dueAt case final DateTime due) RqHeroSubValue(label: l.dueDate, value: formatDate(due)),
+        if (s.applyVat && s.tax > 0)
+          RqHeroSubValue(label: l.vat, value: money(s.tax))
+        else if (s.discount > 0 && !s.discountTooBig)
+          RqHeroSubValue(label: l.discount, value: money(s.discount)),
       ],
     );
   }

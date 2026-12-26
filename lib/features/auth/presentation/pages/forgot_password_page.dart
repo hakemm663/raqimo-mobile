@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../core/ui/ui.dart';
 import '../cubit/forgot_password_cubit.dart';
+import '../widgets/auth_shell.dart';
 import '../widgets/auth_text_field.dart';
 
 class ForgotPasswordPage extends StatelessWidget {
@@ -36,81 +40,52 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
     super.dispose();
   }
 
+  void _submit() {
+    FocusScope.of(context).unfocus();
+    if (_formKey.currentState!.validate()) {
+      context.read<ForgotPasswordCubit>().submit(_email.text.trim());
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const RaqimoAppBar(title: 'Reset password'),
-      body: SafeArea(
-        child: BlocConsumer<ForgotPasswordCubit, FormSubmissionState>(
-          listener: (BuildContext context, FormSubmissionState state) {
-            if (state is FormFailure) {
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(SnackBar(content: Text(state.message)));
-            }
-          },
-          builder: (BuildContext context, FormSubmissionState state) {
-            if (state is FormSuccess) {
-              return Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    const Icon(Icons.mark_email_read_outlined, size: 48),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Check your email for a reset link.',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ],
-                ),
-              );
-            }
-            final bool loading = state is FormSubmitting;
-            return Padding(
-              padding: const EdgeInsets.all(24),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      "Enter your email and we'll send you a reset link.",
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: 20),
-                    AuthTextField(
-                      controller: _email,
-                      label: 'Email',
-                      keyboardType: TextInputType.emailAddress,
-                      validator: (String? v) =>
-                          (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
-                    ),
-                    const SizedBox(height: 20),
-                    ElevatedButton(
-                      onPressed: loading
-                          ? null
-                          : () {
-                              if (_formKey.currentState!.validate()) {
-                                context.read<ForgotPasswordCubit>().submit(_email.text.trim());
-                              }
-                            },
-                      child: loading
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Text('Send reset link'),
-                    ),
-                  ],
-                ),
+    return BlocConsumer<ForgotPasswordCubit, FormSubmissionState>(
+      listener: (BuildContext context, FormSubmissionState state) {
+        if (state is FormFailure) {
+          AppSnackbar.error(context, state.message);
+        } else if (state is FormSuccess) {
+          // Code sent — move to the OTP entry screen, carrying the email.
+          context.push('/verify-otp', extra: _email.text.trim());
+        }
+      },
+      builder: (BuildContext context, FormSubmissionState state) {
+        return AuthShell(
+          title: AppLocalizations.of(context)!.authResetPasswordTitle,
+          subtitle: "Enter your email and we'll send you a code.",
+          onBack: () => context.pop(),
+          children: <Widget>[
+            Form(
+              key: _formKey,
+              child: AuthTextField(
+                controller: _email,
+                label: AppLocalizations.of(context)!.authEmail,
+                prefixIcon: Icons.mail_outline,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.done,
+                autofillHints: const <String>[AutofillHints.email],
+                validator: (String? v) =>
+                    (v == null || !v.contains('@')) ? AppLocalizations.of(context)!.authInvalidEmail : null,
               ),
-            );
-          },
-        ),
-      ),
+            ),
+            const SizedBox(height: 20),
+            RqButton.primary(
+              label: AppLocalizations.of(context)!.authSendOtp,
+              loading: state is FormSubmitting,
+              onPressed: _submit,
+            ),
+          ],
+        );
+      },
     );
   }
 }

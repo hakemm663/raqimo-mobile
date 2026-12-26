@@ -1,83 +1,132 @@
-# Raqimo | رقيمو
+<div align="center">
 
-Your business accountant in your pocket — invoicing, expenses, analytics,
-and an AI Accountant for Egyptian businesses.
+<img src="assets/brand/raqimo_icon.png" width="88" alt="Raqimo logo">
 
-This is a scaffold, not a finished app: one full vertical slice (the
-Dashboard/Home screen) is wired end to end so the pattern is obvious to
-copy for every other feature. See `CLAUDE.md` for architecture and status.
+# Raqimo Mobile | رقيمو
 
-## Prerequisites
+**Your whole business, in your pocket.**
 
-- Flutter 3.4+ (`flutter --version`)
-- A Supabase project
-- A Firebase project (push notifications only)
+The Flutter app of Raqimo, for owners and their teams: chats, cashier, stock, invoices, deliveries, attendance<br>
+and an AI that reads your real numbers. In Arabic and English, on Android and iPhone.
 
-This scaffold was generated without running `flutter pub get` or `flutter
-create` (no network access to pub.dev / the Flutter SDK from where it was
-built) — treat package versions in `pubspec.yaml` as a starting point and
-run `flutter pub get` / `flutter pub outdated` yourself before relying on
-them, then `flutter analyze` to catch anything the resolver's exact
-versions shift.
+[![CI](https://github.com/hakemm663/raqimo-mobile/actions/workflows/ci.yml/badge.svg)](https://github.com/hakemm663/raqimo-mobile/actions/workflows/ci.yml)
+![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-027DFD)
+![Clean Architecture](https://img.shields.io/badge/Clean%20Architecture-tested-0f7f86)
+![Arabic and English](https://img.shields.io/badge/UI-Arabic%20%2B%20English-0f7f86)
 
-## 1. Backend setup (Supabase)
+[**Open Raqimo**](https://www.raqmio.com/en) · [**Watch the film**](docs/readme/raqimo-mobile-film.mp4) · [Web app](https://github.com/hakemm663/raqimo-web) · [Backend and AI](https://github.com/hakemm663/raqimo-backend) · [Architecture](#how-it-works) · [Run it](#run-it)
 
-1. Create a project at supabase.com.
-2. In the SQL editor, run `supabase/schema.sql` — it creates
-   `businesses` / `customers` / `invoices` / `expenses`, RLS policies
-   scoped to the signed-in user, and the `dashboard_summary(period_start,
-   period_end)` RPC the Dashboard feature calls.
-3. Insert one row into `businesses` with `owner_id` = your test user's
-   `auth.users.id` (until the Auth feature exists, sign-up/sign-in isn't
-   wired in the app yet — create the user directly in Supabase Auth for
-   now).
-4. Optionally seed a few `invoices`/`expenses` rows so the Dashboard has
-   something to show.
+<a href="docs/readme/raqimo-mobile-film.mp4"><img src="docs/readme/raqimo-mobile-film.webp" width="800" alt="Raqimo Mobile film: intro, home, messages, deals, cashier, stock, orders, AI, reports and Arabic"></a>
 
-The SQL is a first draft — `net_profit = collected − expenses` and the
-%-change formulas are reasonable defaults, not confirmed Egyptian
-accounting rules. Treat that the way the project doc treats it: get it
-checked before it backs real numbers.
+<sub>40-second film made from the app's own screens. The businesses and people in it are invented.</sub>
 
-## 2. Push notifications (Firebase)
+</div>
 
-1. Create a Firebase project, add iOS/Android apps.
-2. Run `flutterfire configure` to generate `lib/firebase_options.dart`
-   (not included — gitignored, project-specific).
-3. Wire `firebase_options.dart` into `main.dart`'s
-   `Firebase.initializeApp(options: ...)` call.
+## The problem
 
-## 3. Run it
+A shop owner is never at a desk. The order is in WhatsApp, the stock is in a notebook, the courier is on the road, and the question at 11 p.m. is still the same: did I make money today?
 
-```bash
-flutter pub get
-flutter run \
-  --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co \
-  --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+Raqimo Mobile answers it in plain words, and gives everyone on the team the one screen their job needs.
+
+## What it does
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/readme/home.webp" width="190" alt="Home"><br><b>Know where you stand</b><br><sub>Money in, money out, what to do next</sub></td>
+<td align="center" width="25%"><img src="docs/readme/messages.webp" width="190" alt="Messages"><br><b>Every chat, one inbox</b><br><sub>WhatsApp, Instagram, Messenger</sub></td>
+<td align="center" width="25%"><img src="docs/readme/cashier.webp" width="190" alt="Cashier"><br><b>Sell in a few taps</b><br><sub>Scan, take the money, share the receipt</sub></td>
+<td align="center" width="25%"><img src="docs/readme/ai.webp" width="190" alt="Raqimo AI"><br><b>Just ask</b><br><sub>The AI prepares, you confirm</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/readme/deals.webp" width="190" alt="Deals"><br><b>From hello to paid</b><br><sub>Leads, deals, companies, proposals</sub></td>
+<td align="center"><img src="docs/readme/stock.webp" width="190" alt="Stock"><br><b>No empty shelf</b><br><sub>Batches, expiry dates, reorder list</sub></td>
+<td align="center"><img src="docs/readme/reports.webp" width="190" alt="Reports"><br><b>Reports you can touch</b><br><sub>Slide over a month and read it</sub></td>
+<td align="center"><img src="docs/readme/arabic.webp" width="190" alt="An invoice in Arabic"><br><b>Built both ways</b><br><sub>Right to left, light and dark</sub></td>
+</tr>
+</table>
+
+**One app, a different day for each person.** The owner sees the money. The cashier opens on the till, the courier on the next stop with a map, the salesperson on follow-ups, and everyone can clock in at work. The menu follows the role and the type of business.
+
+## How it works
+
+```
+ raqimo-web (React)      ─┐
+                          ├─►  raqimo-backend (NestJS)  ─►  Postgres + row-level security
+ raqimo-mobile (Flutter) ─┘          │        ▲
+                                     ▼        │ same API, same user, same permissions
+                               Raqimo AI (Python)
 ```
 
-Never commit real Supabase/Firebase credentials — `--dart-define` (or a
-`--dart-define-from-file` json kept out of git) only.
+Inside the app, each feature has three layers and dependencies point one way:
 
-## What's built vs. not
+```
+ presentation   pages, widgets, Cubits with sealed states
+      │         a Cubit receives use cases, nothing else
+      ▼
+ domain         entities, use cases, repository contracts: plain Dart, no Flutter
+      ▲
+      │
+ data           API and storage behind those contracts, errors become Either<Failure, T>
+```
 
-**Built:** app shell + 5-tab bottom nav (go_router), light/dark theme,
-DI (get_it), sealed `Failure`/`Either` error handling, and the Dashboard
-feature (domain → data → presentation) end to end against the
-`dashboard_summary` RPC above.
+```
+lib/features/   one folder per area: home, pos, stock, crm, social, ai_chat, invoices …
+lib/core/ui/    the design system: every button, sheet, chart and skeleton
+lib/core/       API client, saved copies, push, router, theme, dependency injection
+```
 
-**Not built yet:** Auth, Invoices, Customers, Expense entry, Insights/
-Reports, AI Accountant, the web Customer Portal, and localization wiring
-(ARB files exist in `lib/l10n/` with a handful of starter keys; screens
-still use hardcoded English strings — run `flutter gen-l10n` and replace
-them feature by feature).
+**Decisions worth reading**
 
-## Conventions for adding the next feature
+- **The architecture is a test.** [`architecture_test.dart`](test/core/architecture_test.dart) reads every import. A screen that reaches into data, a Cubit that holds a repository or a file nobody uses fails CI.
+- **Opens from the phone, then refreshes.** The main pages show the [last saved answer](lib/core/cache/snapshot_store.dart) first, so a slow connection does not mean an empty screen.
+- **One blurred surface.** Glass is the most expensive effect on a phone. Only [`RqGlass`](lib/core/ui/rq_glass.dart) may blur, and it turns solid when the device drops frames.
+- **The server owns the money.** Totals, tax and permissions come from the backend. The app shows them and never invents a number.
+- **The AI proposes, a person confirms.** An action it suggests is a card with Confirm and Cancel.
+- **Location is asked for a reason.** Read at clock-in and during an active delivery, never in the background.
+- **No code generation.** Dart 3 sealed classes, records and `switch` do the job, so a build has one step less.
 
-Copy the Dashboard feature's folder shape under `lib/features/<name>/`,
-register the new data source → repository → use case → cubit in
-`lib/core/di/injection.dart`, and add its route(s) in
-`lib/core/router/app_router.dart`. Use `.claude/skills/flutter-cubit`
-when scaffolding any new Cubit/state file, and
-`.claude/skills/flutter-code-review` as a self-check before calling a
-feature done.
+## Quality
+
+Every pull request has to pass one check, `ci-passed`, which stands for all of these:
+
+| Check | What it proves |
+|---|---|
+| Format and analyze | Strict casts and types; a single note fails |
+| 800+ tests | Business rules, data mapping, and screens in both languages, at 320 px and with large text |
+| Architecture and design guards | Layers stay apart; no raw colours, blurs or dialogs outside the design system |
+| Smoke test on an Android emulator | Intro, onboarding, sign-in and form checks in the real app |
+| Android and iOS builds | Both platforms compile in release mode |
+| gitleaks and dependency review | No secret in the history, no known vulnerable package added |
+
+## Run it
+
+Needs Flutter 3.47. The app talks to the live API or to [raqimo-backend](https://github.com/hakemm663/raqimo-backend) on your machine.
+
+```bash
+cp dart_defines.prod.example.json dart_defines.prod.json   # public values only: API and Supabase public key
+flutter pub get
+flutter run --flavor prod --dart-define-from-file=dart_defines.prod.json
+```
+
+Push needs your own Firebase files (`flutterfire configure`). Without them the app runs and push stays off.
+
+| Command | What it does |
+|---|---|
+| `flutter run --profile …` | Judge speed here, never in debug |
+| `flutter analyze` · `flutter test` | The same checks as CI |
+| `flutter test integration_test/smoke_test.dart --flavor dev --dart-define-from-file=dart_defines.prod.example.json` | First minute of a new user, on a device |
+| `python3 tool/add_strings.py file.json` | Adds a text in both languages |
+
+**Release flow:** `feat/*` → `development` → `main`. A merge to `development` builds a signed APK with Fastlane and Firebase e-mails it to the testers. A merge to `main` builds the signed bundle and uploads it to Google Play; what Google approved goes live when it is published in Play Console.
+
+More: [status](docs/STATUS.md) · [release](docs/RELEASE.md) · [performance](docs/PERFORMANCE.md) · [design direction](docs/design/MOBILE_DESIGN_DIRECTION.md) · [security](SECURITY.md)
+
+**Not in the app yet:** push on iPhone (waits for the Apple Developer account), connecting social channels, ads and publishing. Those stay on the web.
+
+## Who built it
+
+Designed and built by **Mohamed Hakem**, Flutter and full-stack engineer in Cairo, working with AI coding agents: product, mobile, web, backend and AI service. [Portfolio](https://hakem-portfolio.vercel.app) · [GitHub](https://github.com/hakemm663)
+
+## License
+
+Proprietary. The source is visible for review; see [LICENSE](LICENSE).

@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../local_settings_store.dart';
 
 /// App-wide theme mode, toggled from the app bar. Starts from whatever
-/// was persisted last session (defaults to system).
+/// was persisted last session (dark at first).
 class ThemeCubit extends Cubit<ThemeMode> {
   final LocalSettingsStore _store;
 
@@ -15,7 +15,9 @@ class ThemeCubit extends Cubit<ThemeMode> {
     return switch (store.themeMode) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
-      _ => ThemeMode.system,
+      'system' => ThemeMode.system,
+      // Raqimo is dark until the person says otherwise.
+      _ => ThemeMode.dark,
     };
   }
 

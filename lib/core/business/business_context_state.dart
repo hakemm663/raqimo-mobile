@@ -24,36 +24,27 @@ class BusinessContextLoaded extends BusinessContextState {
   final String businessName;
   final List<BusinessSummary> allBusinesses;
 
-  BusinessContextLoaded copyWith({String? businessId, String? businessName}) =>
-      BusinessContextLoaded(
+  BusinessContextLoaded copyWith({String? businessId, String? businessName}) => BusinessContextLoaded(
         businessId: businessId ?? this.businessId,
         businessName: businessName ?? this.businessName,
         allBusinesses: allBusinesses,
       );
 
   @override
-  List<Object?> get props => [businessId, businessName];
+  List<Object?> get props => [businessId, businessName, allBusinesses];
+}
+
+/// Signed in, but the account belongs to no business yet.
+class BusinessContextEmpty extends BusinessContextState {
+  const BusinessContextEmpty();
 }
 
 class BusinessContextError extends BusinessContextState {
-  const BusinessContextError(this.message);
-  final String message;
+  const BusinessContextError(this.failure);
+  final Failure failure;
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [failure];
 }
 
-class BusinessSummary extends Equatable {
-  const BusinessSummary({required this.id, required this.name, this.currencyCode = 'EGP'});
-  final String id;
-  final String name;
-  final String currencyCode;
-
-  factory BusinessSummary.fromJson(Map<String, dynamic> json) => BusinessSummary(
-        id: json['id'] as String,
-        name: json['name'] as String,
-        currencyCode: (json['currency_code'] as String?) ?? 'EGP',
-      );
-
-  @override
-  List<Object?> get props => [id];
-}
+// BusinessSummary now lives in domain/entities/business.dart and is re-exported
+// by business_context.dart.

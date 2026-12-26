@@ -1,112 +1,59 @@
-# CLAUDE.md
+# Raqimo mobile
 
-<!--
-Golden Test: "Would removing this rule cause Claude to make mistakes?"
-If not — cut it. Don't restate defaults Claude already knows.
--->
+Flutter app for business owners and their employees. English and Arabic, light and dark.
+State of the work: `docs/STATUS.md`. API gaps: `docs/BACKEND_REQUESTS.md`. This repo is **public**.
 
----
+## Commands
+- Run: `flutter run --flavor prod --dart-define-from-file=dart_defines.prod.json` (add `--profile` on a real phone to judge speed; debug is always slow)
+- Analyze one file: `dart analyze lib/path/file.dart`
+- Test one file: `flutter test test/path/file_test.dart`
+- All tests: `flutter test -j 5` (once per wave, by the lead)
+- Add texts: `python3 tool/add_strings.py file.json`, format `{"key":{"en":"","ar":"","placeholders":{}}}`
 
-# Section A — General Engineering Rules
+## Architecture
+- `features/<name>/{data,domain,presentation}`; presentation → domain → data, never skipped.
+- UI only draws and listens. Business rules live in the domain, API and storage in data.
+- Anything used in 2+ features lives in `core/`. Look there before writing something new.
+- `domain/` has no Flutter imports.
+- State: Cubit with `sealed` states. Cubits receive use cases in the constructor; never `getIt` inside, never a repository or data source.
+- `setState` only for local UI state, in the smallest widget.
+- No code generation (no Freezed, no build_runner). Dart 3 sealed classes, records and `switch`.
+- DI: `get_it`, registered in `core/di/`.
+- Data sources throw `BackendApiException`; repositories catch it and return `Either<Failure, T>` (fpdart).
+- Show errors with `failureText(l, failure)`. Never `toString()` of an error on screen.
+- Handle loading, saved copy, empty, error and offline.
 
-## 1) Architecture & Separation of Concerns (YOU MUST FOLLOW)
-- Follow the project's architecture layer boundaries strictly: presentation → domain → data
-- Never bypass layers or mix responsibilities
-- UI/presentation layer has ZERO business logic — only rendering, interaction, and state observation
-- Business logic lives in the domain layer
-- Data access (APIs, databases, storage) lives in the data layer
-- Do not introduce new abstractions or patterns without justification
+## Build methods
+- `const` where possible. No controllers, focus nodes or heavy work in `build()`; dispose them.
+- `BlocBuilder`/`BlocSelector` around the smallest part, never a whole page.
 
-## 2) Shared Code (IMPORTANT)
-- Any reusable logic, utility, constant, extension, or helper used in 2+ places goes in `core/`
-- Check `core/` before creating new shared code — never duplicate across features
+## Changes
+- Smallest change that fixes the cause. Do not refactor unrelated code. Read before editing.
+- New package: only by the lead, latest stable, with a reason.
+- Tests for domain and data logic; a bug fix has a test that fails without it. No timing-dependent tests.
+- Never commit secrets, `key.properties`, `*.jks`, `google-services.json`, `dart_defines*.json` values, or prompt files. Never log personal data.
 
-## 3) Error Handling
-- Errors flow cleanly across layers — never skip layers
-- Handle null, empty, loading, and error states explicitly — no silent failures
-- Catch errors at the boundary (data layer), not deep inside business logic
+## Raqimo look
+- Glass only for what floats: bottom bar, app bar while scrolling, sheets, in-app banner, Create button. Cards and lists are solid. Never glass on glass.
+- One `RqGlass` in `core/ui`; no other `BackdropFilter`. At most 2 blurred surfaces on a screen, each in a `RepaintBoundary`. Solid colour when transparency is reduced or frames drop.
+- One gradient card and one gradient button per screen.
+- Colour has a meaning: blue in, amber out or late, teal balance, green done, red only for deleting.
+- Icons: Material Symbols Rounded style, outlined when idle, filled when selected, 24 px, in a soft square in the colour of their meaning.
+- One memorable idea per main screen, tied to real data. No decoration without a job.
+- Movement: only durations from `core/ui/rq_motion.dart`, off when reduced motion is on.
+- Sheets only through `RqSheet`. Numbers, money and dates only through `core/utils/money_formatter.dart`.
 
-## 4) Change Discipline
-- Make the smallest change that solves the problem
-- Fix root causes, not symptoms
-- Don't refactor unrelated code unless explicitly requested
-- Never break existing functionality, APIs, flows, or UX unless explicitly instructed
-- Read relevant code before modifying it — state assumptions when unclear
+## Team
+- At most 3 agents at once, each in its own worktree. `app_router.dart`, `app_tabs.dart`, `l10n` and `core/ui` are changed only by the lead.
+- Same error twice: stop and tell the lead. Command output goes to a file; read only the errors.
+- An agent answers in at most 12 lines: done, not done, files, pictures. No code, logs or commit list.
+- Building or changing a screen: use the `raqimo-screen` skill.
 
-## 5) Dependencies
-- Don't add new packages without justification
-- Any new package must be: latest stable, well-maintained, production-grade
+## Never
+- A real message, call, reminder or push to a customer. The owner's live business account.
+- Invented data. If the API lacks something, write it in `docs/BACKEND_REQUESTS.md`.
+- `git stash`, force push, or a push to `main` or `development`. A store release needs the owner's yes.
+- Background location. Location is read only at clock-in and during an active delivery.
 
-## 6) Security
-- Never hardcode secrets, tokens, or credentials
-- Never log sensitive information
-- Validate all external and API input
-- Proactively flag security risks when spotted
-
-## 7) Testing
-- Write tests for domain and data layer logic
-- Bug fixes must include a reproducing test
-- Tests must be deterministic — no flaky or timing-dependent tests
-- One behavior per test case
-
-## 8) Workflow (Mandatory)
-- Before creating any new feature → invoke the `/flutter-feature` skill first for scaffolding and architecture reference
-- Before marking any task done → run the `/flutter-code-review` skill
-- After task approved → use the `@git-expert` agent for branch, commit, and PR output
-
-## 9) Agents — Proactively Suggest (YOU MUST FOLLOW)
-You MUST proactively suggest the appropriate agent when the situation matches. Do not wait for the user to ask.
-
-- `@debugger` — When a bug, crash, error, or unexpected behavior is encountered
-- `@code-reviewer` — After `/flutter-code-review` passes, ALWAYS suggest running `@code-reviewer` for a deeper independent review before proceeding to PR
-- `@test-writer` — When code is changed or added without corresponding tests, or when test coverage is missing
-- `@git-expert` — When it's time to create a branch, commit, or PR. Also for merge conflicts, rebases, or any complex git situation
-
----
-
-# Section B — Flutter / Dart Specific Rules
-
-<!--
-Follow official Dart style guide, Effective Dart, and flutter_lints defaults.
-Rules below only cover things that OVERRIDE defaults or encode project decisions.
--->
-
-## 1) State Management
-- Use **Cubit/Bloc** for feature and application state — not Riverpod, Provider, or GetX
-- Cubits depend ONLY on use cases — never directly on repositories or data sources
-- `setState` is allowed ONLY for local UI state (e.g., toggles, form focus) — never for business logic
-- Keep `setState` scoped to the smallest widget possible to avoid redundant rebuilds up the tree
-
-## 2) No Code Generation
-- **No Freezed. No build_runner.** Use Dart 3+ native features instead:
-  - `sealed class` for state unions with exhaustive pattern matching
-  - `switch` expressions and records for lightweight data
-
-## 3) Domain Layer Purity
-- Domain layer must have ZERO Flutter imports
-- No `package:flutter/...` in any file under `domain/`
-
-## 4) Feature Folder Structure
-- `features/{feature_name}/data/`
-- `features/{feature_name}/domain/`
-- `features/{feature_name}/presentation/`
-
-## 5) Error Handling Contract
-- Data layer: catch exceptions and map to typed `Failure` classes. Data
-  sources throw `BackendApiException`; repositories catch it.
-- Domain layer: return `Either<Failure, T>` (fpdart) from use cases and
-  repositories — NOT a custom `ApiResult`.
-- Presentation layer: map failures to user-friendly messages and UI states
-
-## 6) Dependency Injection
-- Use **`get_it`** as the service locator
-- Register dependencies in a single `core/di/` setup file
-- Cubits, use cases, and repositories are resolved via `get_it`, not instantiated manually
-
-## 7) Build Method Discipline (IMPORTANT)
-- Prefer `const` constructors wherever possible
-- NEVER create `TextEditingController`, `AnimationController`, `FocusNode`, or other expensive objects inside `build()`
-- Avoid heavy work inside `build()` methods
-- Dispose controllers and focus nodes in `StatefulWidget.dispose()`
-- Prefer small, composed widgets to minimize rebuild scope
-- Use `BlocBuilder`/`BlocSelector` on the smallest widget that needs the state — never at the top of the tree
+## Compact instructions
+Keep the open task list, decisions and file paths.

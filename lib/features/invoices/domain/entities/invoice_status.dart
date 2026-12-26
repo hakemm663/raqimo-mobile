@@ -5,10 +5,14 @@ enum InvoiceStatus {
   partial,
   paid,
   overdue,
-  cancelled;
+  cancelled,
+  voided;
 
-  static InvoiceStatus fromDb(String value) => InvoiceStatus.values.firstWhere(
-        (InvoiceStatus s) => s.name == value,
-        orElse: () => InvoiceStatus.draft,
-      );
+  static InvoiceStatus fromDb(String value) => switch (value) {
+        'void' => InvoiceStatus.voided,
+        _ => InvoiceStatus.values.firstWhere(
+            (InvoiceStatus s) => s.name == value,
+            orElse: () => InvoiceStatus.draft,
+          ),
+      };
 }

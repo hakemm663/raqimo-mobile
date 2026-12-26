@@ -1,43 +1,45 @@
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/usecases/usecase.dart';
+import '../entities/invoice.dart';
 import '../entities/invoice_line_item.dart';
-import '../entities/invoice_list_item.dart';
 import '../repositories/invoice_repository.dart';
 
-class CreateInvoice implements UseCase<InvoiceListItem, CreateInvoiceParams> {
+class CreateInvoice implements UseCase<Invoice, CreateInvoiceParams> {
   const CreateInvoice(this._repository);
   final InvoiceRepository _repository;
 
   @override
-  Future<Either<Failure, InvoiceListItem>> call(CreateInvoiceParams params) =>
-      _repository.createInvoice(
+  Future<Either<Failure, Invoice>> call(CreateInvoiceParams params) => _repository.createInvoice(
         customerId: params.customerId,
-        currencyCode: params.currencyCode,
-        discount: params.discount,
+        currency: params.currency,
+        discountAmount: params.discountAmount,
         vatRate: params.vatRate,
         items: params.items,
         notes: params.notes,
-        dueAt: params.dueAt,
+        dueDate: params.dueDate,
+        issueDate: params.issueDate,
       );
 }
 
 class CreateInvoiceParams {
   const CreateInvoiceParams({
     this.customerId,
-    required this.currencyCode,
-    required this.discount,
+    required this.currency,
+    required this.discountAmount,
     required this.vatRate,
     required this.items,
     this.notes,
-    this.dueAt,
+    this.dueDate,
+    this.issueDate,
   });
 
   final String? customerId;
-  final String currencyCode;
-  final double discount;
+  final String currency;
+  final double discountAmount;
   final double vatRate;
   final List<InvoiceLineItem> items;
   final String? notes;
-  final DateTime? dueAt;
+  final DateTime? dueDate;
+  final DateTime? issueDate;
 }

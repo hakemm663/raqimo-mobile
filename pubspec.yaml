@@ -1,10 +1,13 @@
 name: raqimo
-description: "Raqimo (احسبها) — your business accountant in your pocket."
+description: "Raqimo (رقيمو) — your business accountant in your pocket."
 publish_to: 'none'
-version: 0.1.0+1
+version: 2.1.0+11
 
 environment:
-  sdk: '>=3.4.0 <4.0.0'
+  # The lower bound is also the language version: raising it past 3.6 reformats
+  # every file, so that is a change of its own.
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
@@ -12,51 +15,95 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  # State management
-  flutter_bloc: ^8.1.6
-  equatable: ^2.0.5
+  # State, errors, routes, dependency injection
+  equatable: ^3.0.0
+  flutter_bloc: ^9.1.2
+  fpdart: ^1.2.0
+  get_it: ^9.3.0
+  go_router: ^18.2.1
 
-  # HTTP client for the NestJS backend API
-  http: ^1.2.2
+  # Backend: the Raqimo API, and Supabase for sign-in
+  crypto: ^3.0.8
+  google_sign_in: ^7.2.0
+  http: ^1.7.0
+  postgrest: ^2.9.2
+  sign_in_with_apple: ^8.2.0
+  supabase_flutter: ^2.18.6
 
-  # Functional error handling (Either/Failure)
-  fpdart: ^1.1.0
+  # On the phone
+  # Stays on 10 for this release: 10 moves the session that Raqimo 1 saved to the
+  # new cipher, 11 cannot read it and would sign everyone out.
+  flutter_secure_storage: ^10.3.1
+  path_provider: ^2.1.7
+  shared_preferences: ^2.5.6
 
-  # Routing
-  go_router: ^14.2.0
+  # Firebase and notifications
+  firebase_analytics: ^13.2.0
+  firebase_core: ^5.3.0
+  firebase_crashlytics: ^6.2.0
+  firebase_messaging: ^17.2.0
+  flutter_local_notifications: ^23.2.0
 
-  # Dependency injection
-  get_it: ^7.7.0
+  # Phone features
+  flutter_contacts: ^2.6.4
+  flutter_file_dialog: ^3.3.8
+  flutter_tts: ^4.2.0
+  geolocator: ^14.2.0
+  image_picker: ^1.2.4
+  mobile_scanner: ^7.5.1
+  package_info_plus: ^10.2.2
+  share_plus: ^13.3.1
+  speech_to_text: ^7.5.0
+  url_launcher: ^6.3.3
 
-  # Backend (Supabase / PostgreSQL)
-  supabase_flutter: ^2.17.2
-  postgrest: ^2.1.1 # used directly to catch PostgrestException
-
-  # Push notifications
-  firebase_core: ^3.3.0
-  firebase_messaging: ^15.0.4
-
-  # Secure local storage (session cache, secrets)
-  flutter_secure_storage: ^9.2.2
-
-  # Non-secret local prefs (theme mode, locale, onboarding-seen flag)
-  shared_preferences: ^2.3.2
-
-  # UI
-  google_fonts: ^6.2.1
-  fl_chart: ^0.68.0
+  # Interface
+  cupertino_icons: ^2.0.0
+  flutter_native_splash: ^2.4.8
+  flutter_svg: ^2.5.1
   intl: ^0.20.3
-  speech_to_text: ^7.4.0
-  cupertino_icons: ^1.0.8
-  flutter_contacts: ^2.3.1
+  maplibre_gl: ^0.28.1
+  markdown_widget: ^2.3.2
 
 dev_dependencies:
+  flutter_driver:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
+  integration_test:
+    sdk: flutter
+  visibility_detector: ^0.4.0
 
 flutter:
   uses-material-design: true
   generate: true
   assets:
     - assets/
+    - assets/brand/
+    - assets/icons/
+
+  # In the app, so text is right on the first frame and without internet.
+  fonts:
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700

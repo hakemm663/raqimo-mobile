@@ -1,43 +1,65 @@
-import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/error/failures.dart';
+import '../../domain/usecases/receipts.dart';
+
+/// What came out of reading the photo.
+enum ReceiptReading { none, busy, read, notReceipt, unreadable }
 
 class CreateExpenseState {
   const CreateExpenseState({
     this.description = '',
-    this.amount = 0.0,
-    this.currencyCode = 'EGP',
-    this.date,
+    this.amount = 0,
+    this.spentAt,
     this.category,
-    this.notes,
-    this.submission = const FormIdle(),
+    this.receipt,
+    this.reading = ReceiptReading.none,
+    this.saving = false,
+    this.failure,
+    this.savedWithReceipt,
   });
 
   final String description;
   final double amount;
-  final String currencyCode;
-  final DateTime? date;
+  final DateTime? spentAt;
   final String? category;
-  final String? notes;
-  final FormSubmissionState submission;
+
+  /// Attached once the expense is saved.
+  final ReceiptFile? receipt;
+  final ReceiptReading reading;
+  final bool saving;
+  final Failure? failure;
+
+  /// Null until the expense is saved; false when its receipt did not upload.
+  final bool? savedWithReceipt;
 
   bool get canSubmit =>
-      description.trim().isNotEmpty && amount > 0 && submission is! FormSubmitting;
+      description.trim().isNotEmpty &&
+      amount > 0 &&
+      !saving &&
+      savedWithReceipt == null &&
+      reading != ReceiptReading.busy;
 
+  /// [failure] lasts until the next change.
   CreateExpenseState copyWith({
     String? description,
     double? amount,
-    String? currencyCode,
-    DateTime? date,
+    DateTime? spentAt,
     String? category,
-    String? notes,
-    FormSubmissionState? submission,
+    ReceiptFile? receipt,
+    bool clearReceipt = false,
+    ReceiptReading? reading,
+    bool? saving,
+    Failure? failure,
+    bool? savedWithReceipt,
   }) =>
       CreateExpenseState(
         description: description ?? this.description,
         amount: amount ?? this.amount,
-        currencyCode: currencyCode ?? this.currencyCode,
-        date: date ?? this.date,
+        spentAt: spentAt ?? this.spentAt,
         category: category ?? this.category,
-        notes: notes ?? this.notes,
-        submission: submission ?? this.submission,
+        receipt: clearReceipt ? null : receipt ?? this.receipt,
+        reading: reading ?? this.reading,
+        saving: saving ?? this.saving,
+        failure: failure,
+        savedWithReceipt: savedWithReceipt ?? this.savedWithReceipt,
       );
 }

@@ -1,152 +1,249 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../core/di/injection.dart';
-import '../../../../core/presentation/form_submission_state.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
-import '../../../invoices/presentation/cubit/create_invoice_state.dart';
+import '../../../../core/error/failure_text.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/ui/ui.dart';
+import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/utils/number_input.dart';
+import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/expense.dart';
+import '../../domain/entities/receipt_draft.dart';
+import '../../domain/usecases/receipts.dart';
 import '../cubit/create_expense_cubit.dart';
 import '../cubit/create_expense_state.dart';
+import '../widgets/expense_labels.dart';
+import '../widgets/receipt_picker.dart';
+import '../../../../core/widgets/photo_view_page.dart';
 
+/// Photograph the receipt, check what was read, save. Typing works too.
 class CreateExpensePage extends StatelessWidget {
-  const CreateExpensePage({super.key});
+  const CreateExpensePage({this.expense, this.pick = pickReceipt, super.key});
+
+  /// The one to change. Null records a new one.
+  final Expense? expense;
+
+  /// Replaced in tests, where there is no camera.
+  final Future<ReceiptFile?> Function(BuildContext context) pick;
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<CreateExpenseCubit>(),
-      child: const _CreateExpenseView(),
-    );
-  }
+  Widget build(BuildContext context) => BlocProvider<CreateExpenseCubit>(
+        create: (_) {
+          final CreateExpenseCubit cubit = getIt<CreateExpenseCubit>();
+          if (expense case final Expense e) cubit.edit(e);
+          return cubit;
+        },
+        child: _View(pick: pick, expense: expense),
+      );
 }
 
-class _CreateExpenseView extends StatefulWidget {
-  const _CreateExpenseView();
+class _View extends StatefulWidget {
+  const _View({required this.pick, this.expense});
+  final Expense? expense;
+  final Future<ReceiptFile?> Function(BuildContext context) pick;
+
   @override
-  State<_CreateExpenseView> createState() => _CreateExpenseViewState();
+  State<_View> createState() => _ViewState();
 }
 
-class _CreateExpenseViewState extends State<_CreateExpenseView> {
-  final _descCtrl = TextEditingController();
-  final _amtCtrl = TextEditingController();
-  final _notesCtrl = TextEditingController();
+class _ViewState extends State<_View> {
+  late final TextEditingController _description = TextEditingController(text: widget.expense?.description);
+  late final TextEditingController _amount = TextEditingController(text: widget.expense?.amount.toStringAsFixed(2));
 
   @override
   void dispose() {
-    _descCtrl.dispose();
-    _amtCtrl.dispose();
-    _notesCtrl.dispose();
+    _description.dispose();
+    _amount.dispose();
     super.dispose();
   }
 
-  Future<void> _pickDate(BuildContext context) async {
-    final cubit = context.read<CreateExpenseCubit>();
-    final d = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(2020),
-      lastDate: DateTime.now(),
-    );
-    if (d != null) cubit.setDate(d);
+  Future<void> _photograph() async {
+    final CreateExpenseCubit cubit = context.read<CreateExpenseCubit>();
+    final ReceiptFile? file = await widget.pick(context);
+    if (file == null || !mounted) return;
+    final ReceiptDraft? read = await cubit.useReceipt(file);
+    if (read == null || !mounted) return;
+    if (read.description != null) _description.text = read.description!;
+    if (read.amount != null) _amount.text = read.amount!.toStringAsFixed(2);
+  }
+
+  void _done(BuildContext context, CreateExpenseState s) {
+    if (s.savedWithReceipt == false) AppSnackbar.error(context, AppLocalizations.of(context)!.receiptNotUploaded);
+    Navigator.of(context).pop(true);
   }
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final CreateExpenseCubit cubit = context.read<CreateExpenseCubit>();
+    const SizedBox gap = SizedBox(height: AppSpacing.md);
     return Scaffold(
-      appBar: const RaqimoAppBar(title: 'Record expense'),
+      appBar: RqAppBar(title: widget.expense == null ? l.recordExpense : l.expenseEdit),
       body: BlocConsumer<CreateExpenseCubit, CreateExpenseState>(
-        listener: (context, state) {
-          if (state.submission is FormFailure) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(
-                content: Text((state.submission as FormFailure).message),
-                backgroundColor: Theme.of(context).colorScheme.error,
-              ));
-          } else if (state.submission is FormSuccess) {
-            Navigator.of(context).pop(true);
-          }
-        },
-        builder: (context, state) {
-          final cubit = context.read<CreateExpenseCubit>();
-          final submitting = state.submission is FormSubmitting;
-          return SafeArea(
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                _Card(child: TextField(
-                  controller: _descCtrl,
-                  decoration: const InputDecoration(labelText: 'Description *', border: InputBorder.none),
-                  textCapitalization: TextCapitalization.sentences,
-                  onChanged: cubit.setDescription,
-                )),
-                const SizedBox(height: 12),
-                Row(children: [
-                  Expanded(flex: 2, child: _Card(child: TextField(
-                    controller: _amtCtrl,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: 'Amount *', border: InputBorder.none),
-                    onChanged: (v) => cubit.setAmount(double.tryParse(v) ?? 0),
-                  ))),
-                  const SizedBox(width: 12),
-                  Expanded(child: _Card(child: DropdownButtonFormField<String>(
-                    initialValue: state.currencyCode,
-                    decoration: const InputDecoration(labelText: 'Currency', border: InputBorder.none),
-                    items: supportedCurrencies.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
-                    onChanged: (c) { if (c != null) cubit.setCurrency(c); },
-                  ))),
-                ]),
-                const SizedBox(height: 12),
-                _Card(child: DropdownButtonFormField<String>(
-                  initialValue: state.category,
-                  decoration: const InputDecoration(labelText: 'Category', border: InputBorder.none),
-                  hint: const Text('Select category'),
-                  items: kExpenseCategories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
-                  onChanged: cubit.setCategory,
-                )),
-                const SizedBox(height: 12),
-                _Card(child: ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.event_outlined),
-                  title: Text(state.date == null
-                      ? 'Today'
-                      : '${state.date!.year}-${state.date!.month.toString().padLeft(2, '0')}-${state.date!.day.toString().padLeft(2, '0')}'),
-                  subtitle: const Text('Expense date'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => _pickDate(context),
-                )),
-                const SizedBox(height: 12),
-                _Card(child: TextField(
-                  controller: _notesCtrl,
-                  maxLines: 2,
-                  decoration: const InputDecoration(labelText: 'Notes (optional)', border: InputBorder.none),
-                  onChanged: cubit.setNotes,
-                )),
-                const SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: (!state.canSubmit || submitting) ? null : cubit.submit,
-                    child: submitting
-                        ? const SizedBox(height: 20, width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                        : const Text('Save expense'),
-                  ),
-                ),
-              ],
+        listenWhen: (CreateExpenseState a, CreateExpenseState b) => a.savedWithReceipt != b.savedWithReceipt,
+        listener: _done,
+        builder: (BuildContext ctx, CreateExpenseState s) => ListView(
+          padding: AppSpacing.page.copyWith(bottom: pageBottomPadding(context)),
+          children: <Widget>[
+            // Reading a photo fills the form, which is only wanted for a new one.
+            if (widget.expense == null) ...<Widget>[
+              if (s.receipt == null)
+                _PhotoButton(onTap: _photograph)
+              else
+                _Receipt(s, onRetake: _photograph, onRemove: cubit.removeReceipt),
+              const SizedBox(height: AppSpacing.lg),
+            ],
+            RqField(
+              controller: _amount,
+              label: l.amount,
+              hint: '0',
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: numberInput(),
+              onChanged: (_) => cubit.setAmount(numberOf(_amount) ?? 0),
             ),
-          );
-        },
+            gap,
+            RqField(controller: _description, label: l.whatWasItFor, onChanged: cubit.setDescription),
+            gap,
+            RqSelect<String>(
+              label: l.category,
+              hint: l.selectCategory,
+              sheetTitle: l.selectCategory,
+              value: s.category,
+              options: <RqSelectOption<String>>[
+                for (final String c in <String>{...kExpenseCategories, if (s.category != null) s.category!})
+                  RqSelectOption<String>(value: c, label: expenseCategoryLabel(l, c)),
+              ],
+              onChanged: cubit.setCategory,
+            ),
+            gap,
+            RqDatePicker(
+              label: l.date,
+              valueLabel: s.spentAt == null ? l.today : formatDate(s.spentAt!),
+              initialDate: s.spentAt ?? DateTime.now(),
+              firstDate: DateTime(2020),
+              lastDate: DateTime.now(),
+              doneLabel: l.done,
+              onChanged: cubit.setSpentAt,
+            ),
+            const SizedBox(height: AppSpacing.xl),
+            if (s.failure != null) RqInlineError(failureText(l, s.failure!)),
+            RqButton.primary(label: l.saveExpense, loading: s.saving, onPressed: s.canSubmit ? cubit.submit : null),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _Card extends StatelessWidget {
-  const _Card({required this.child});
-  final Widget child;
+class _PhotoButton extends StatelessWidget {
+  const _PhotoButton({required this.onTap});
+  final VoidCallback onTap;
+
   @override
-  Widget build(BuildContext context) => Card(
-    child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4), child: child),
-  );
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    return RqCard(
+      onTap: onTap,
+      child: Row(children: <Widget>[
+        const RqIconTile(icon: Icons.photo_camera_outlined, color: AppColors.brandTeal, size: 56),
+        const SizedBox(width: AppSpacing.lg),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+            Text(l.receiptHeroTitle, style: AppTextStyles.title),
+            const SizedBox(height: AppSpacing.xs),
+            Text(l.receiptHeroBody, style: AppTextStyles.caption),
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
+class _Receipt extends StatefulWidget {
+  const _Receipt(this.state, {required this.onRetake, required this.onRemove});
+  final CreateExpenseState state;
+  final VoidCallback onRetake;
+  final VoidCallback onRemove;
+
+  @override
+  State<_Receipt> createState() => _ReceiptState();
+}
+
+class _ReceiptState extends State<_Receipt> {
+  late MemoryImage _image = _read();
+
+  MemoryImage _read() => MemoryImage(Uint8List.fromList(widget.state.receipt!.bytes));
+
+  @override
+  void didUpdateWidget(_Receipt old) {
+    super.didUpdateWidget(old);
+    // Typing rebuilds this card; the photo is decoded again only when it changed.
+    if (!identical(old.state.receipt, widget.state.receipt)) _image = _read();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final ReceiptReading reading = widget.state.reading;
+    final bool busy = reading == ReceiptReading.busy;
+    return RqCard(
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+        Semantics(
+          container: true,
+          button: true,
+          label: l.receiptView,
+          child: GestureDetector(
+            onTap: () => PhotoViewPage.open(context, _image, title: AppLocalizations.of(context)!.receiptTitle),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image(
+                image: ResizeImage(_image, width: 260),
+                width: 84,
+                height: 112,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) =>
+                    const RqIconTile(icon: Icons.receipt_long_outlined, color: AppColors.brandTeal, size: 84),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.lg),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                switch (reading) {
+                  ReceiptReading.busy => l.readingReceipt,
+                  ReceiptReading.read => l.receiptRead,
+                  ReceiptReading.notReceipt => l.receiptNotReceipt,
+                  ReceiptReading.unreadable => l.receiptUnreadable,
+                  ReceiptReading.none => l.receiptAttached,
+                },
+                style: AppTextStyles.bodyStrong,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(l.receiptStoredPrivately, style: AppTextStyles.caption),
+            const SizedBox(height: AppSpacing.sm),
+            if (busy)
+              const LinearProgressIndicator()
+            else
+              Wrap(spacing: AppSpacing.sm, children: <Widget>[
+                RqButton.ghost(
+                    label: l.receiptRetake, size: RqButtonSize.small, expand: false, onPressed: widget.onRetake),
+                RqButton.ghost(
+                    label: l.tooltipRemoveReceipt, size: RqButtonSize.small, expand: false, onPressed: widget.onRemove),
+              ]),
+          ]),
+        ),
+      ]),
+    );
+  }
 }

@@ -1,0 +1,102 @@
+name: Release
+
+# Merge to main -> every check of ci.yml -> signed AAB -> Google Play -> a GitHub
+# Release named after the version in pubspec.yaml. See docs/RELEASE.md.
+# The repository variable PLAY_TRACK names the Play track. Without it nothing is uploaded.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    permissions:
+      contents: write
+      id-token: write # signs the attestation
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Version
+        id: version
+        run: |
+          echo "tag=v$(sed -n 's/^version: \(.*\)+.*/\1/p' pubspec.yaml)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
+        with:
+          ruby-version: '3.3'
+      - run: bundle install
+      - name: Restore signing and config
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_PROPERTIES: ${{ secrets.ANDROID_KEY_PROPERTIES }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          FIREBASE_OPTIONS_DART: ${{ secrets.FIREBASE_OPTIONS_DART }}
+          DART_DEFINES_JSON: ${{ secrets.DART_DEFINES_JSON }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: bash tool/ci/restore_release_config.sh
+      - uses: ./.github/actions/setup
+      # Play refuses a build number it has seen, so the number grows with every run.
+      - run: >-
+          flutter build appbundle --release --flavor prod
+          --build-number=$((100 + GITHUB_RUN_NUMBER))
+          --dart-define-from-file=dart_defines.prod.json
+          --obfuscate --split-debug-info=build/symbols
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: raqimo-${{ steps.version.outputs.tag }}
+          path: |
+            build/app/outputs/bundle/prodRelease/app-prod-release.aab
+            build/app/outputs/mapping/prodRelease/mapping.txt
+            build/symbols/
+      - name: Prove where the bundle was built
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: build/app/outputs/bundle/prodRelease/app-prod-release.aab
+      - name: Upload to Google Play
+        if: vars.PLAY_TRACK != ''
+        working-directory: android
+        env:
+          PLAY_TRACK: ${{ vars.PLAY_TRACK }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ github.workspace }}/firebase-service-account.json
+        run: bundle exec fastlane android play
+      - name: Summary
+        env:
+          PLAY_TRACK: ${{ vars.PLAY_TRACK }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          {
+            echo "### $TAG, build $((100 + GITHUB_RUN_NUMBER))"
+            if [ -n "$PLAY_TRACK" ]; then
+              echo "- Sent to the Google Play track \`$PLAY_TRACK\`"
+            else
+              echo "- Not sent to Google Play: the variable PLAY_TRACK is not set"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        # A fix merged under the same version keeps the release it already has.
+        run: >-
+          gh release view "$TAG" > /dev/null 2>&1
+          || gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes
+      - name: Remove signing files
+        if: always()
+        run: bash tool/ci/remove_release_config.sh

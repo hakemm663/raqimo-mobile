@@ -13,6 +13,16 @@ class CustomersLoaded extends CustomersState {
   const CustomersLoaded(this.customers);
 }
 
+/// No customers for the current filter.
+class CustomersEmpty extends CustomersState {
+  const CustomersEmpty();
+}
+
+/// Network was unavailable during load.
+class CustomersOffline extends CustomersState {
+  const CustomersOffline();
+}
+
 class CustomersError extends CustomersState {
   final String message;
   const CustomersError(this.message);

@@ -9,14 +9,13 @@ class CreateExpense implements UseCase<Expense, CreateExpenseParams> {
   final ExpenseRepository _repository;
 
   @override
-  Future<Either<Failure, Expense>> call(CreateExpenseParams params) =>
-      _repository.createExpense(
+  Future<Either<Failure, Expense>> call(CreateExpenseParams params) => _repository.createExpense(
         description: params.description,
         amount: params.amount,
-        currencyCode: params.currencyCode,
-        date: params.date,
+        currency: params.currency,
+        spentAt: params.spentAt,
         category: params.category,
-        notes: params.notes,
+        receiptUrl: params.receiptUrl,
       );
 }
 
@@ -24,16 +23,18 @@ class CreateExpenseParams {
   const CreateExpenseParams({
     required this.description,
     required this.amount,
-    required this.currencyCode,
-    required this.date,
+    this.currency,
+    required this.spentAt,
     this.category,
-    this.notes,
+    this.receiptUrl,
   });
 
   final String description;
   final double amount;
-  final String currencyCode;
-  final DateTime date;
+
+  /// Null → the business's default currency (decided by the backend).
+  final String? currency;
+  final DateTime spentAt;
   final String? category;
-  final String? notes;
+  final String? receiptUrl;
 }

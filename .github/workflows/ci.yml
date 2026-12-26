@@ -1,18 +1,173 @@
 name: CI
 
+# The checks of raqimo-mobile. Branch protection requires ONE check: `ci-passed`
+# (see .github/BRANCH_PROTECTION.md). Every blocking job goes into its `needs`.
+#
+# Supply chain: every third-party action is pinned to a full commit SHA with the
+# release it came from in a comment; Dependabot bumps both together.
+
 on:
-  push:
-    branches: [main, development]
   pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # distribute.yml and release.yml run these same checks before they build.
+  workflow_call:
+
+# Least privilege: jobs read the repository and nothing else.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  analyze:
+  secret-scan:
+    # gitleaks over the full history, with the reviewed allowlist in .gitleaks.toml.
+    # The release tarball is checked against its published SHA-256 before it runs.
+    name: Secret scan (gitleaks)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          channel: stable
-      - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter test
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks (pinned + checksum-verified)
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$tarball" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan the git history
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --no-banner -v --log-opts=HEAD .'
+
+  quality:
+    name: Format · Analyze · Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed lib test integration_test test_driver
+      - name: Texts are generated from the ARB files
+        run: |
+          flutter gen-l10n
+          dart format lib/l10n
+          git diff --exit-code -- lib/l10n
+      - name: Analyze (notes fail too)
+        run: flutter analyze
+      - name: Unit, widget and architecture tests
+        run: flutter test --coverage
+      - name: Coverage floor
+        run: python3 tool/ci/coverage.py coverage/lcov.info
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: coverage/lcov.info
+          retention-days: 7
+
+  e2e-smoke:
+    # The real app on an emulator: intro, onboarding, sign-in, form checks, Arabic.
+    # Signs nobody in. Signed-in flows are checked by hand with a demo business.
+    name: E2E smoke (Android emulator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - uses: ./.github/actions/setup
+      - name: Let the emulator use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      # Built first, so the emulator is not waiting on Gradle.
+      - run: flutter build apk --debug --flavor dev --target=integration_test/smoke_test.dart --dart-define-from-file=dart_defines.prod.example.json
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: false
+          # `drive` takes the result from the app itself; `flutter test` sometimes
+          # reports "No tests were found" after a test that passed.
+          script: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/smoke_test.dart --use-application-binary=build/app/outputs/flutter-apk/app-dev-debug.apk --flavor dev
+
+  android:
+    name: Android prod build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - uses: ./.github/actions/setup
+      - run: flutter build apk --release --flavor prod --dart-define-from-file=dart_defines.prod.example.json
+
+  ios:
+    name: iOS prod build (no codesign)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Firebase plist stand-in
+        run: |
+          [ -f ios/Runner/GoogleService-Info.plist ] || \
+            plutil -create xml1 ios/Runner/GoogleService-Info.plist
+      - run: flutter build ios --release --no-codesign --flavor prod --dart-define-from-file=dart_defines.prod.example.json
+
+  dependency-review:
+    # Blocks a change that ADDS a dependency with a known high or critical advisory:
+    # the pull request, or after a merge the commits of that push.
+    name: Dependency review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          base-ref: ${{ github.event.pull_request.base.sha || github.event.before || github.event.repository.default_branch }}
+          head-ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+  ci-passed:
+    # The single required check. Every job has to say "success". Anything else
+    # stops the merge, also a job that GitHub gave no machine and never ran.
+    name: ci-passed
+    if: always()
+    needs: [secret-scan, quality, e2e-smoke, android, ios, dependency-review]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every job passed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$NEEDS" | jq -e 'all(.[]; .result == "success")' > /dev/null \
+            || { echo "::error::A required job did not succeed"; exit 1; }

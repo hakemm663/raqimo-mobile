@@ -1,0 +1,14 @@
+# gitleaks configuration (CI job "Secret scan (gitleaks)", .github/workflows/ci.yml).
+#
+# Default rules, plus values that are PUBLIC BY DESIGN and were reviewed one by one.
+# Never add a real secret here: a leaked secret is changed at its provider first.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Supabase PUBLISHABLE key in an early run command: shipped in every app and web build, data is protected by row-level security"
+condition = "AND"
+targetRules = ["generic-api-key"]
+commits = ["5900da0edbf279c24ddf906bfda9d922e3732165"]
+paths = ['''^docs/PERFORMANCE\.md$''']
+regexes = ['''^sb_publishable_''']

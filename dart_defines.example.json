@@ -1,5 +1,0 @@
-{
-  "BACKEND_URL": "http://localhost:3001/api/v1",
-  "SUPABASE_URL": "https://YOUR-PROJECT.supabase.co",
-  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_XXXXXXXX"
-}
