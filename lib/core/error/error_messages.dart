@@ -25,8 +25,7 @@ String mapFailureToMessage(
 }) {
   return switch (failure) {
     NetworkFailure() => 'No internet connection.',
-    AuthFailure(:final String? debugMessage) =>
-      showAuthDebugMessage ? (debugMessage ?? fallback) : fallback,
+    AuthFailure(:final String? debugMessage) => showAuthDebugMessage ? (debugMessage ?? fallback) : fallback,
     ValidationFailure(:final String field) => 'Check $field and try again.',
     ServerFailure(:final String? userMessage) => userMessage ?? fallback,
     BusinessRequiredFailure() || CacheFailure() || UnknownFailure() => fallback,

@@ -8,27 +8,21 @@ class GetProjects implements UseCase<List<WorkProject>, String?> {
   const GetProjects(this._r);
   final ProjectRepository _r;
   @override
-  Future<Either<Failure, List<WorkProject>>> call(String? status) =>
-      _r.projects(status: status);
+  Future<Either<Failure, List<WorkProject>>> call(String? status) => _r.projects(status: status);
 }
 
 class GetProjectDetail implements UseCase<WorkProjectDetail, String> {
   const GetProjectDetail(this._r);
   final ProjectRepository _r;
   @override
-  Future<Either<Failure, WorkProjectDetail>> call(String id) =>
-      _r.projectDetail(id);
+  Future<Either<Failure, WorkProjectDetail>> call(String id) => _r.projectDetail(id);
 }
 
-class GetWorkCalendar
-    implements
-        UseCase<List<CalendarEntry>,
-            ({DateTime from, DateTime to, bool mine})> {
+class GetWorkCalendar implements UseCase<List<CalendarEntry>, ({DateTime from, DateTime to, bool mine})> {
   const GetWorkCalendar(this._r);
   final ProjectRepository _r;
   @override
-  Future<Either<Failure, List<CalendarEntry>>> call(
-      ({DateTime from, DateTime to, bool mine}) p) {
+  Future<Either<Failure, List<CalendarEntry>>> call(({DateTime from, DateTime to, bool mine}) p) {
     if (p.to.isBefore(p.from)) {
       return Future.value(left(const ValidationFailure('to')));
     }

@@ -16,7 +16,8 @@ class SubscriptionError extends SubscriptionState {
 }
 
 class SubscriptionLoaded extends SubscriptionState {
-  const SubscriptionLoaded({required this.current, required this.plans, required this.canBuy, this.usage, this.waitingFor});
+  const SubscriptionLoaded(
+      {required this.current, required this.plans, required this.canBuy, this.usage, this.waitingFor});
   final Subscription current;
   final List<Plan> plans;
 

@@ -39,14 +39,12 @@ Widget employeeSectionBody<T>(
         retryLabel: l.retry,
         onRetry: () => context.read<EmployeeCubit>().reloadTab(retryTab),
       ),
-    SectionReady<List<T>>(:final List<T> value) =>
-      isEmpty(value) ? EmployeeEmptyBox(text: emptyText) : content(value),
+    SectionReady<List<T>>(:final List<T> value) => isEmpty(value) ? EmployeeEmptyBox(text: emptyText) : content(value),
   };
 }
 
-Color employeeSoft(BuildContext context) => Theme.of(context).brightness == Brightness.dark
-    ? AppColors.darkTextSecondary
-    : AppColors.lightTextSecondary;
+Color employeeSoft(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
 /// A figure with its caption, used in Today and the leave balance.
 class EmployeeMetric extends StatelessWidget {

@@ -375,7 +375,13 @@ class _LostFormState extends State<_LostForm> with _Saves<_LostForm> {
       Text(l.crmLostBody, style: AppTextStyles.body),
       _gap,
       Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: <Widget>[
-        for (final String r in <String>[l.crmLostPrice, l.crmLostCompetitor, l.crmLostBudget, l.crmLostSilent, l.crmLostFit])
+        for (final String r in <String>[
+          l.crmLostPrice,
+          l.crmLostCompetitor,
+          l.crmLostBudget,
+          l.crmLostSilent,
+          l.crmLostFit
+        ])
           RqChip(label: r, selected: r == reason, onTap: () => setState(() => _reason.text = r)),
       ]),
       _gap,
@@ -448,8 +454,13 @@ class _LeadFormState extends State<_LeadForm> with _Saves<_LeadForm> {
       RqField(controller: _name, label: l.crmLeadName, textInputAction: TextInputAction.next, onChanged: clearError),
       _gap,
       RqField(
-        controller: _phone, label: l.crmLeadPhone, hint: '+20…', keyboardType: TextInputType.phone,
-        textDirection: TextDirection.ltr, textInputAction: TextInputAction.next, onChanged: clearError,
+        controller: _phone,
+        label: l.crmLeadPhone,
+        hint: '+20…',
+        keyboardType: TextInputType.phone,
+        textDirection: TextDirection.ltr,
+        textInputAction: TextInputAction.next,
+        onChanged: clearError,
       ),
       _gap,
       RqSelect<String>(
@@ -465,8 +476,11 @@ class _LeadFormState extends State<_LeadForm> with _Saves<_LeadForm> {
       RqMoneyField(controller: _value, label: l.crmLeadValue, currency: getIt<BusinessContextCubit>().currencyCode),
       _gap,
       RqField(
-        controller: _email, label: l.crmLeadEmail, keyboardType: TextInputType.emailAddress,
-        textDirection: TextDirection.ltr, onChanged: clearError,
+        controller: _email,
+        label: l.crmLeadEmail,
+        keyboardType: TextInputType.emailAddress,
+        textDirection: TextDirection.ltr,
+        onChanged: clearError,
       ),
       _gap,
       RqField(controller: _company, label: l.crmLeadCompany),
@@ -499,7 +513,15 @@ class _CompanyFormState extends State<_CompanyForm> with _Saves<_CompanyForm> {
 
   @override
   void dispose() {
-    for (final TextEditingController c in <TextEditingController>[_name, _industry, _city, _phone, _email, _website, _notes]) {
+    for (final TextEditingController c in <TextEditingController>[
+      _name,
+      _industry,
+      _city,
+      _phone,
+      _email,
+      _website,
+      _notes
+    ]) {
       c.dispose();
     }
     super.dispose();
@@ -524,7 +546,8 @@ class _CompanyFormState extends State<_CompanyForm> with _Saves<_CompanyForm> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    RqField field(TextEditingController c, String label, {String? hint, TextInputType? keyboard, bool ltr = false}) => RqField(
+    RqField field(TextEditingController c, String label, {String? hint, TextInputType? keyboard, bool ltr = false}) =>
+        RqField(
           controller: c,
           label: label,
           hint: hint,
@@ -563,8 +586,8 @@ class _QualifyForm extends StatefulWidget {
 class _QualifyFormState extends State<_QualifyForm> with _Saves<_QualifyForm> {
   late final TextEditingController _company = TextEditingController(text: widget.lead.company);
   final TextEditingController _title = TextEditingController();
-  late final TextEditingController _value = TextEditingController(
-      text: widget.lead.estimatedValue == null ? null : _plain(widget.lead.estimatedValue!));
+  late final TextEditingController _value =
+      TextEditingController(text: widget.lead.estimatedValue == null ? null : _plain(widget.lead.estimatedValue!));
   bool _withDeal = true;
   DateTime? _close;
 
@@ -662,7 +685,8 @@ class _ActivityFormState extends State<_ActivityForm> with _Saves<_ActivityForm>
     final bool ok = !plans ||
         await save<Unit>(widget.log
             ? add(_link!, ActivityKind.followUp, _short(title), dueAt: _when)
-            : add(_link!, _kind, _short(_text(_note) ?? (_kind == ActivityKind.followUp ? title : kindLabel(l, _kind))), dueAt: _when));
+            : add(_link!, _kind, _short(_text(_note) ?? (_kind == ActivityKind.followUp ? title : kindLabel(l, _kind))),
+                dueAt: _when));
     if (ok && mounted) Navigator.of(context).pop(true);
   }
 
@@ -676,8 +700,20 @@ class _ActivityFormState extends State<_ActivityForm> with _Saves<_ActivityForm>
       if (widget.link == null) ...<Widget>[WhoRow(name: _about, onTap: saving ? null : _choose), _gap],
       Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: <Widget>[
         for (final ActivityKind k in widget.log
-            ? const <ActivityKind>[ActivityKind.call, ActivityKind.whatsapp, ActivityKind.meeting, ActivityKind.email, ActivityKind.note]
-            : const <ActivityKind>[ActivityKind.followUp, ActivityKind.call, ActivityKind.whatsapp, ActivityKind.meeting, ActivityKind.email])
+            ? const <ActivityKind>[
+                ActivityKind.call,
+                ActivityKind.whatsapp,
+                ActivityKind.meeting,
+                ActivityKind.email,
+                ActivityKind.note
+              ]
+            : const <ActivityKind>[
+                ActivityKind.followUp,
+                ActivityKind.call,
+                ActivityKind.whatsapp,
+                ActivityKind.meeting,
+                ActivityKind.email
+              ])
           RqChip(
             label: kindLabel(l, k),
             icon: kindIcon(k),
@@ -697,10 +733,13 @@ class _ActivityFormState extends State<_ActivityForm> with _Saves<_ActivityForm>
         _Toggle(l.crmPlanNext, value: _planNext, onChanged: (bool v) => setState(() => _planNext = v))
       else
         _gap,
-      if (!widget.log || _planNext) _When(value: _when, onChanged: (DateTime d) => setState(() {
-            _when = d;
-            error = null;
-          })),
+      if (!widget.log || _planNext)
+        _When(
+            value: _when,
+            onChanged: (DateTime d) => setState(() {
+                  _when = d;
+                  error = null;
+                })),
       button(l.save, _link == null ? null : _save),
     ]);
   }
@@ -731,7 +770,11 @@ class _When extends StatelessWidget {
     times.sort();
     return _form(<Widget>[
       Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: <Widget>[
-        for (final (int days, String label) in <(int, String)>[(1, l.crmTomorrow), (3, l.crmIn3Days), (7, l.crmNextWeek)])
+        for (final (int days, String label) in <(int, String)>[
+          (1, l.crmTomorrow),
+          (3, l.crmIn3Days),
+          (7, l.crmNextWeek)
+        ])
           RqChip(
             label: label,
             selected: DateUtils.isSameDay(value, _daysFromNow(days, 0)),

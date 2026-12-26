@@ -8,6 +8,5 @@ class ShareInvoice implements UseCase<String, String> {
   final InvoiceRepository _repository;
 
   @override
-  Future<Either<Failure, String>> call(String id) =>
-      _repository.shareInvoice(id);
+  Future<Either<Failure, String>> call(String id) => _repository.shareInvoice(id);
 }

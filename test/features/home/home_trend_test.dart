@@ -44,6 +44,7 @@ void main() {
       TrendPoint(date: DateTime(2026, 11), income: 0, expenses: 0),
       TrendPoint(date: DateTime(2026, 12), income: 2, expenses: 3),
     ]);
-    expect(out.map((TrendPoint p) => (p.date.month, p.income, p.expenses)).toList(), <(int, double, double)>[(10, 15, 1), (11, 0, 0), (12, 2, 3)]);
+    expect(out.map((TrendPoint p) => (p.date.month, p.income, p.expenses)).toList(),
+        <(int, double, double)>[(10, 15, 1), (11, 0, 0), (12, 2, 3)]);
   });
 }

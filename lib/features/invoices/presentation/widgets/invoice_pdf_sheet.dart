@@ -79,14 +79,12 @@ class _InvoicePdfSheetState extends State<InvoicePdfSheet> {
         Container(
           width: 40,
           height: 4,
-          decoration: BoxDecoration(
-              color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
+          decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
         ),
         const SizedBox(height: 20),
         const Icon(Icons.picture_as_pdf_outlined, size: 40, color: AppColors.brand),
         const SizedBox(height: 12),
-        Text(widget.invoiceNumber,
-            style: Theme.of(context).textTheme.titleMedium),
+        Text(widget.invoiceNumber, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 20),
         SizedBox(
           width: double.infinity,

@@ -28,14 +28,12 @@ class InvoiceRecordPaymentSheet extends StatefulWidget {
   final Invoice invoice;
 
   @override
-  State<InvoiceRecordPaymentSheet> createState() =>
-      _InvoiceRecordPaymentSheetState();
+  State<InvoiceRecordPaymentSheet> createState() => _InvoiceRecordPaymentSheetState();
 }
 
-class _InvoiceRecordPaymentSheetState
-    extends State<InvoiceRecordPaymentSheet> {
-  late final TextEditingController _amountCtrl = TextEditingController(
-      text: widget.invoice.outstanding.toStringAsFixed(2));
+class _InvoiceRecordPaymentSheetState extends State<InvoiceRecordPaymentSheet> {
+  late final TextEditingController _amountCtrl =
+      TextEditingController(text: widget.invoice.outstanding.toStringAsFixed(2));
   final TextEditingController _refCtrl = TextEditingController();
   PaymentMethod _method = PaymentMethod.instapay;
   DateTime _paidAt = DateTime.now();
@@ -50,15 +48,13 @@ class _InvoiceRecordPaymentSheetState
 
   void _submit() {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final double? amount =
-        double.tryParse(_amountCtrl.text.trim().replaceAll(',', ''));
+    final double? amount = double.tryParse(_amountCtrl.text.trim().replaceAll(',', ''));
     if (amount == null || amount <= 0) {
       setState(() => _amountError = l.enterValidAmount);
       return;
     }
     if (amount > widget.invoice.outstanding + 0.005) {
-      final String max = formatMoney(widget.invoice.outstanding,
-          currencyCode: widget.invoice.currency);
+      final String max = formatMoney(widget.invoice.outstanding, currencyCode: widget.invoice.currency);
       setState(() => _amountError = l.moreThanOwed(max));
       return;
     }
@@ -87,11 +83,7 @@ class _InvoiceRecordPaymentSheetState
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final String locale = Localizations.localeOf(context).languageCode;
     return Container(
-      padding: EdgeInsets.only(
-          left: 20,
-          right: 20,
-          top: 16,
-          bottom: MediaQuery.of(context).viewInsets.bottom + 24),
+      padding: EdgeInsets.only(left: 20, right: 20, top: 16, bottom: MediaQuery.of(context).viewInsets.bottom + 24),
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
@@ -102,16 +94,14 @@ class _InvoiceRecordPaymentSheetState
             child: Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
-                  color: Colors.grey.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.circular(2)),
+              decoration:
+                  BoxDecoration(color: Colors.grey.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2)),
             ),
           ),
           const SizedBox(height: 18),
           Text(l.recordPayment, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 4),
-          Text(l.recordPaymentSubtitle(widget.invoice.invoiceNumber),
-              style: Theme.of(context).textTheme.bodySmall),
+          Text(l.recordPaymentSubtitle(widget.invoice.invoiceNumber), style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 18),
           TextField(
             controller: _amountCtrl,

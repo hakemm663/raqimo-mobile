@@ -8,8 +8,7 @@ class LocalizedText {
   final String ar;
 
   /// [languageCode] is the app's active code ('en' | 'ar').
-  String forLanguage(String languageCode) =>
-      languageCode.toLowerCase().startsWith('ar') ? ar : en;
+  String forLanguage(String languageCode) => languageCode.toLowerCase().startsWith('ar') ? ar : en;
 }
 
 /// One ranked "what to do next" item from GET /reports/decisions. All money

@@ -31,7 +31,9 @@ class AiAskResultModel {
           id: m['id'] as String,
           kind: _kindFromTool(m['tool'] as String?),
           summary: m['summary'] as String?,
-          problems: (m['problems'] as List<dynamic>? ?? const <dynamic>[]).map((dynamic e) => e.toString()).toList(growable: false),
+          problems: (m['problems'] as List<dynamic>? ?? const <dynamic>[])
+              .map((dynamic e) => e.toString())
+              .toList(growable: false),
         );
       }).toList(growable: false);
 

@@ -5,8 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// iOS closes an app that asks for access without its reason text.
 void main() {
   final String plist = File('ios/Runner/Info.plist').readAsStringSync();
-  final String manifest =
-      File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
+  final String manifest = File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
 
   for (final String key in <String>[
     'NSCameraUsageDescription',

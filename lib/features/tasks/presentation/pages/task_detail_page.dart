@@ -13,8 +13,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/presentation/cubit/workspace_cubits.dart'
-    show OsState, OsLoading, OsLoaded, OsFailed;
+import '../../../workspace/presentation/cubit/workspace_cubits.dart' show OsState, OsLoading, OsLoaded, OsFailed;
 import '../../domain/entities/task.dart';
 import '../cubit/task_comment_cubit.dart';
 import '../cubit/task_detail_cubit.dart';
@@ -94,8 +93,7 @@ class _DetailView extends StatelessWidget {
               retryLabel: l.retry,
               onRetry: () => ctx.read<TaskDetailCubit>().retry(),
             ),
-          OsLoaded<TaskDetailData>(:final TaskDetailData data, :final bool busy) =>
-            _body(ctx, l, data, busy),
+          OsLoaded<TaskDetailData>(:final TaskDetailData data, :final bool busy) => _body(ctx, l, data, busy),
         },
       ),
     );
@@ -169,8 +167,7 @@ class _DetailView extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           Text(
             t.description ?? l.taskNoDescription,
-            style: AppTextStyles.body.copyWith(
-                color: t.description == null ? _secondary(ctx) : null),
+            style: AppTextStyles.body.copyWith(color: t.description == null ? _secondary(ctx) : null),
           ),
           if (t.checklist case final ({int done, int total}) c) ...<Widget>[
             const SizedBox(height: AppSpacing.lg),
@@ -189,8 +186,7 @@ class _DetailView extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             Text(l.taskAttachments, style: AppTextStyles.title),
             const SizedBox(height: AppSpacing.xs),
-            for (final TaskAttachment a in d.attachments)
-              _AttachmentRow(attachment: a, busy: busy),
+            for (final TaskAttachment a in d.attachments) _AttachmentRow(attachment: a, busy: busy),
           ],
           const SizedBox(height: AppSpacing.xl),
           TaskCommentsSection(currentUserId: currentUserId),
@@ -215,9 +211,8 @@ class _DetailView extends StatelessWidget {
       DateTime(t.dueDate!.year, t.dueDate!.month, t.dueDate!.day)
           .isBefore(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day));
 
-  Color _secondary(BuildContext ctx) => Theme.of(ctx).brightness == Brightness.dark
-      ? AppColors.darkTextSecondary
-      : AppColors.lightTextSecondary;
+  Color _secondary(BuildContext ctx) =>
+      Theme.of(ctx).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
   // ── Actions ────────────────────────────────────────────────────────────────
   Future<void> _pickStatus(BuildContext context, TaskDetail t) async {
@@ -319,9 +314,7 @@ Future<T?> _pickOne<T>(
             RqListRow(
               title: label(o),
               showChevron: false,
-              trailing: o == selected
-                  ? const Icon(Icons.check_rounded, color: AppColors.info)
-                  : null,
+              trailing: o == selected ? const Icon(Icons.check_rounded, color: AppColors.info) : null,
               onTap: () => Navigator.of(ctx, rootNavigator: true).pop(o),
             ),
         ],
@@ -344,9 +337,8 @@ class _FieldRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color secondary = Theme.of(context).brightness == Brightness.dark
-        ? AppColors.darkTextSecondary
-        : AppColors.lightTextSecondary;
+    final Color secondary =
+        Theme.of(context).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -360,14 +352,11 @@ class _FieldRow extends StatelessWidget {
             child: Text(value,
                 textAlign: TextAlign.end,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.body.copyWith(
-                    fontWeight: FontWeight.w600, color: valueColor)),
+                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600, color: valueColor)),
           ),
           const SizedBox(width: AppSpacing.xs),
           // Keeps its place when there is nothing to change, so the values line up.
-          onTap == null
-              ? const SizedBox(width: 18)
-              : Icon(Icons.chevron_right_rounded, size: 18, color: secondary),
+          onTap == null ? const SizedBox(width: 18) : Icon(Icons.chevron_right_rounded, size: 18, color: secondary),
         ]),
       ),
     );

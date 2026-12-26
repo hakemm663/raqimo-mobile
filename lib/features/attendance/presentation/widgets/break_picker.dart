@@ -14,7 +14,10 @@ class BreakPicker extends StatelessWidget {
   final ValueChanged<BreakKind>? onPick;
 
   static const List<BreakKind> _kinds = <BreakKind>[
-    BreakKind.lunch, BreakKind.prayer, BreakKind.short, BreakKind.other,
+    BreakKind.lunch,
+    BreakKind.prayer,
+    BreakKind.short,
+    BreakKind.other,
   ];
 
   @override
@@ -39,7 +42,8 @@ class BreakPicker extends StatelessWidget {
                   const SizedBox(height: AppSpacing.xs),
                   FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(breakText(l, k), maxLines: 1, style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w600)),
+                    child: Text(breakText(l, k),
+                        maxLines: 1, style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w600)),
                   ),
                 ]),
               ),

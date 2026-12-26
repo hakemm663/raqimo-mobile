@@ -5,12 +5,24 @@ import 'package:raqimo/features/reports/domain/entities/report_summary.dart';
 import 'package:raqimo/features/reports/presentation/cubit/reports_state.dart';
 
 ReportSummary _s({double collected = 0, double expenses = 0, double revenue = 0, double rate = 0, double owed = 0}) =>
-    ReportSummary(revenue: revenue, expenses: expenses, netProfit: collected - expenses, collectionRate: rate,
-        collected: collected, outstanding: owed);
+    ReportSummary(
+        revenue: revenue,
+        expenses: expenses,
+        netProfit: collected - expenses,
+        collectionRate: rate,
+        collected: collected,
+        outstanding: owed);
 
 Decision _to(String section, [String? id]) => Decision(
-    code: 'x', severity: 'high', amount: 0, amountMeans: const LocalizedText('', ''), title: const LocalizedText('', ''),
-    why: const LocalizedText('', ''), action: const LocalizedText('', ''), toSection: section, toId: id);
+    code: 'x',
+    severity: 'high',
+    amount: 0,
+    amountMeans: const LocalizedText('', ''),
+    title: const LocalizedText('', ''),
+    why: const LocalizedText('', ''),
+    action: const LocalizedText('', ''),
+    toSection: section,
+    toId: id);
 
 void main() {
   test('explains the period against the one before', () {
@@ -47,7 +59,14 @@ void main() {
   });
 
   test('every decision the server sends opens a page', () {
-    for (final String section in <String>['invoices', 'new-invoice', 'expenses', 'products', 'ops-inventory', 'crm-leads']) {
+    for (final String section in <String>[
+      'invoices',
+      'new-invoice',
+      'expenses',
+      'products',
+      'ops-inventory',
+      'crm-leads'
+    ]) {
       expect(decisionRoute(_to(section)), isNotNull, reason: section);
     }
     expect(decisionRoute(_to('products', 'p1')), '/products/p1');

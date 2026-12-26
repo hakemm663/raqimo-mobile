@@ -5,7 +5,9 @@ import '../entities/inbox.dart';
 
 abstract interface class InboxRepository {
   Future<Either<Failure, InboxSetup>> getSetup();
-  Future<Either<Failure, List<Chat>>> getChats(ChatFilter filter, {ChatPlatform? platform, String? search, required int max});
+  Future<Either<Failure, List<Chat>>> getChats(ChatFilter filter,
+      {ChatPlatform? platform, String? search, required int max});
+
   /// Asks Meta for the profile photos again: their links run out.
   Future<Either<Failure, Map<String, String>>> getPhotos(List<String> chatIds);
   Future<Either<Failure, ChatThread>> getThread(String chatId);

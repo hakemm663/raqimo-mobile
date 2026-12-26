@@ -109,11 +109,9 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
   @override
   Future<bool> requestPermission() async {
     if (!_pushAvailable) return false;
-    final NotificationSettings s =
-        await FirebaseMessaging.instance.requestPermission();
-    final bool granted =
-        s.authorizationStatus == AuthorizationStatus.authorized ||
-            s.authorizationStatus == AuthorizationStatus.provisional;
+    final NotificationSettings s = await FirebaseMessaging.instance.requestPermission();
+    final bool granted = s.authorizationStatus == AuthorizationStatus.authorized ||
+        s.authorizationStatus == AuthorizationStatus.provisional;
     if (granted) await _sendToken();
     return granted;
   }
@@ -153,15 +151,13 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
   }
 
   @override
-  Stream<void> get pushes =>
-      _pushAvailable ? FirebaseMessaging.onMessage.map((_) {}) : const Stream<void>.empty();
+  Stream<void> get pushes => _pushAvailable ? FirebaseMessaging.onMessage.map((_) {}) : const Stream<void>.empty();
 
   @override
   Future<bool> isOsPermissionGranted() async {
     if (!_pushAvailable) return false;
     try {
-      final NotificationSettings s =
-          await FirebaseMessaging.instance.getNotificationSettings();
+      final NotificationSettings s = await FirebaseMessaging.instance.getNotificationSettings();
       return s.authorizationStatus == AuthorizationStatus.authorized ||
           s.authorizationStatus == AuthorizationStatus.provisional;
     } catch (_) {

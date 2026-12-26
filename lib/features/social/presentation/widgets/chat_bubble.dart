@@ -282,10 +282,16 @@ class SuggestionCard extends StatelessWidget {
         Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: <Widget>[
           if (onSend != null)
             RqButton.secondary(
-                label: l.chatSend, icon: Icons.send_rounded, size: RqButtonSize.small, expand: false, loading: busy, onPressed: busy ? null : onSend),
+                label: l.chatSend,
+                icon: Icons.send_rounded,
+                size: RqButtonSize.small,
+                expand: false,
+                loading: busy,
+                onPressed: busy ? null : onSend),
           if (onEdit != null)
             RqButton.ghost(label: l.edit, size: RqButtonSize.small, expand: false, onPressed: busy ? null : onEdit),
-          RqButton.ghost(label: l.chatDiscard, size: RqButtonSize.small, expand: false, onPressed: busy ? null : onDrop),
+          RqButton.ghost(
+              label: l.chatDiscard, size: RqButtonSize.small, expand: false, onPressed: busy ? null : onDrop),
         ]),
       ]),
     );

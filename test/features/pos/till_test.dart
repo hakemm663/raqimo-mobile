@@ -37,9 +37,24 @@ import 'package:raqimo/l10n/app_localizations.dart';
 
 final GlobalKey _shot = GlobalKey();
 
-Product _p(String id, String name, double price, {String? parent, String? label, String? sku, double? stock, String? group}) => Product(
-      id: id, name: name, unit: 'piece', unitPrice: price, isActive: true, timesSold: 0, totalQty: 0, totalRevenue: 0,
-      parentId: parent, variantLabel: label, sku: sku, trackStock: stock != null, stockQty: stock, collection: group, lowStockThreshold: 5,
+Product _p(String id, String name, double price,
+        {String? parent, String? label, String? sku, double? stock, String? group}) =>
+    Product(
+      id: id,
+      name: name,
+      unit: 'piece',
+      unitPrice: price,
+      isActive: true,
+      timesSold: 0,
+      totalQty: 0,
+      totalRevenue: 0,
+      parentId: parent,
+      variantLabel: label,
+      sku: sku,
+      trackStock: stock != null,
+      stockQty: stock,
+      collection: group,
+      lowStockThreshold: 5,
     );
 
 final List<Product> _shop = <Product>[
@@ -62,7 +77,9 @@ class _Products implements ProductRepository {
 
 /// VAT 14%, like a registered shop in Egypt.
 class _Business extends Cubit<BusinessContextState> implements BusinessContextCubit {
-  _Business() : super(const BusinessContextLoaded(businessId: 'b', businessName: 'Sample Store', allBusinesses: <BusinessSummary>[]));
+  _Business()
+      : super(const BusinessContextLoaded(
+            businessId: 'b', businessName: 'Sample Store', allBusinesses: <BusinessSummary>[]));
   @override
   String get currencyCode => 'EGP';
   @override
@@ -77,12 +94,19 @@ class _Held implements HeldSalesStore {
   Future<List<HeldSale>> read() async => saved;
   @override
   // Through JSON, as on the phone.
-  Future<void> write(List<HeldSale> s) async => saved = <HeldSale>[for (final HeldSale h in s) HeldSale.fromJson(h.toJson())];
+  Future<void> write(List<HeldSale> s) async =>
+      saved = <HeldSale>[for (final HeldSale h in s) HeldSale.fromJson(h.toJson())];
 }
 
 class _Pos implements PosRepository {
-  PosShift? shift = PosShift(id: 's', openingCash: 500, openedAt: DateTime(2026, 12, 25, 9), cashSales: 319.2, salesCount: 2,
-      byMethod: const <String, double>{'cash': 319.2, 'card': 100}, expectedCash: 819.2);
+  PosShift? shift = PosShift(
+      id: 's',
+      openingCash: 500,
+      openedAt: DateTime(2026, 12, 25, 9),
+      cashSales: 319.2,
+      salesCount: 2,
+      byMethod: const <String, double>{'cash': 319.2, 'card': 100},
+      expectedCash: 819.2);
   Failure? billFails;
   Failure? openFails;
   bool billed = false;
@@ -94,12 +118,20 @@ class _Pos implements PosRepository {
   @override
   Future<Either<Failure, PosShift?>> getCurrentShift() async => right(shift);
   @override
-  Future<Either<Failure, PosShift>> openShift(double c) async =>
-      openFails != null ? left(openFails!) : right(shift = PosShift(id: 's', openingCash: c, openedAt: DateTime(2026, 12, 25, 9)));
+  Future<Either<Failure, PosShift>> openShift(double c) async => openFails != null
+      ? left(openFails!)
+      : right(shift = PosShift(id: 's', openingCash: c, openedAt: DateTime(2026, 12, 25, 9)));
   @override
   Future<Either<Failure, PosShift>> closeShift(double counted, {String? notes}) async => right(PosShift(
-      id: 's', openingCash: 500, openedAt: shift!.openedAt, closedAt: DateTime(2026, 12, 25, 17), countedCash: counted,
-      expectedCash: 819.2, difference: money2(counted - 819.2), cashSales: 319.2, salesCount: 2));
+      id: 's',
+      openingCash: 500,
+      openedAt: shift!.openedAt,
+      closedAt: DateTime(2026, 12, 25, 17),
+      countedCash: counted,
+      expectedCash: 819.2,
+      difference: money2(counted - 819.2),
+      cashSales: 319.2,
+      salesCount: 2));
   @override
   Future<Either<Failure, String>> createPosOrder(PosSaleParams p) async {
     orders++;
@@ -113,16 +145,35 @@ class _Pos implements PosRepository {
     if (billFails case final Failure f) return left(f);
     billed = true;
     return right(PosSale(
-        id: id, items: const <PosSaleItem>[], total: 0, currency: 'EGP', createdAt: DateTime(2026),
+        id: id,
+        items: const <PosSaleItem>[],
+        total: 0,
+        currency: 'EGP',
+        createdAt: DateTime(2026),
         receipt: CheckoutReceipt(invoiceId: 'i', orderNumber: '', total: 0, currency: 'EGP', paid: !p.payLater)));
   }
 
   @override
   Future<Either<Failure, SaleReceipt>> getReceipt(String id) async => right(saleReceiptFromJson(<String, dynamic>{
-        'business': <String, dynamic>{'name': 'Sample Store', 'nameAr': 'متجر تجريبي', 'address': 'Cairo', 'phone': '0100 000 0000', 'taxNumber': '100-200-300'},
-        'orderNumber': 'ORD-7', 'invoiceNumber': billed ? 'INV-2026-0007' : null, 'issuedAt': '2026-12-25T10:00:00Z', 'currency': 'EGP',
-        'subtotal': 280, 'discount': 28, 'vatRate': 14, 'vatAmount': 35.28, 'total': 287.28,
-        'payments': <dynamic>[<String, dynamic>{'method': 'cash', 'amount': 287.28}],
+        'business': <String, dynamic>{
+          'name': 'Sample Store',
+          'nameAr': 'متجر تجريبي',
+          'address': 'Cairo',
+          'phone': '0100 000 0000',
+          'taxNumber': '100-200-300'
+        },
+        'orderNumber': 'ORD-7',
+        'invoiceNumber': billed ? 'INV-2026-0007' : null,
+        'issuedAt': '2026-12-25T10:00:00Z',
+        'currency': 'EGP',
+        'subtotal': 280,
+        'discount': 28,
+        'vatRate': 14,
+        'vatAmount': 35.28,
+        'total': 287.28,
+        'payments': <dynamic>[
+          <String, dynamic>{'method': 'cash', 'amount': 287.28}
+        ],
         'items': <dynamic>[
           <String, dynamic>{'description': 'Mint tea', 'quantity': 2, 'lineTotal': 80},
           <String, dynamic>{'description': 'Fresh Orange', 'quantity': 1, 'lineTotal': 200},
@@ -133,15 +184,30 @@ class _Pos implements PosRepository {
   @override
   Future<Either<Failure, PosReturn>> recordReturn(PosReturnParams p) async {
     returned = p;
-    return right(PosReturn(id: 'r', returnNumber: 'RET-2026-0001', kind: 'refund', createdAt: DateTime(2026, 12, 25), orderNumber: 'ORD-1', invoiceNumber: 'INV-1',
-        currency: 'EGP', vatRate: 14, subtotal: 90, vatAmount: 12.6, total: 102.6, refunded: 102.6, refundMethod: p.method, creditApplied: 0, items: const <PosReturnItemLine>[]));
+    return right(PosReturn(
+        id: 'r',
+        returnNumber: 'RET-2026-0001',
+        kind: 'refund',
+        createdAt: DateTime(2026, 12, 25),
+        orderNumber: 'ORD-1',
+        invoiceNumber: 'INV-1',
+        currency: 'EGP',
+        vatRate: 14,
+        subtotal: 90,
+        vatAmount: 12.6,
+        total: 102.6,
+        refunded: 102.6,
+        refundMethod: p.method,
+        creditApplied: 0,
+        items: const <PosReturnItemLine>[]));
   }
 
   @override
   Future<Either<Failure, PosExchange>> recordExchange(PosExchangeParams p) async {
     exchanged = p;
     billed = true;
-    final PosReturn r = (await recordReturn(PosReturnParams(orderId: p.returnOrderId, lines: p.lines, method: p.method))).toNullable()!;
+    final PosReturn r =
+        (await recordReturn(PosReturnParams(orderId: p.returnOrderId, lines: p.lines, method: p.method))).toNullable()!;
     return right(PosExchange(posReturn: r, invoiceId: 'i', total: 45.6, creditApplied: 45.6, due: 0, refund: 57));
   }
 
@@ -151,14 +217,33 @@ class _Pos implements PosRepository {
 
 /// Two items at 100, 10% off, 14% VAT: 205.20 paid.
 final ReturnLookupModel _lookup = ReturnLookupModel.fromJson(<String, dynamic>{
-  'orderId': 'old', 'orderNumber': 'ORD-1', 'invoiceNumber': 'INV-1', 'invoiceStatus': 'paid', 'issuedAt': '2026-12-20T10:00:00Z',
-  'currency': 'EGP', 'vatRate': 14, 'subtotal': 200, 'discount': 20, 'total': 205.2, 'returnedTotal': 0,
-  'lines': <dynamic>[<String, dynamic>{'orderItemId': 'line', 'description': 'Olive oil', 'quantity': 2, 'unitPrice': 100, 'returned': 0, 'vatRate': 14}],
+  'orderId': 'old',
+  'orderNumber': 'ORD-1',
+  'invoiceNumber': 'INV-1',
+  'invoiceStatus': 'paid',
+  'issuedAt': '2026-12-20T10:00:00Z',
+  'currency': 'EGP',
+  'vatRate': 14,
+  'subtotal': 200,
+  'discount': 20,
+  'total': 205.2,
+  'returnedTotal': 0,
+  'lines': <dynamic>[
+    <String, dynamic>{
+      'orderItemId': 'line',
+      'description': 'Olive oil',
+      'quantity': 2,
+      'unitPrice': 100,
+      'returned': 0,
+      'vatRate': 14
+    }
+  ],
 });
 
 PosSaleCubit _sale(_Pos r) => PosSaleCubit(CreatePosOrder(r), CheckoutPosOrder(r), RecordExchange(r), GetPosReceipt(r));
 
-Future<void> _pump(WidgetTester tester, _Pos pos, {_Held? held, ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
+Future<void> _pump(WidgetTester tester, _Pos pos,
+    {_Held? held, ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
   tester.platformDispatcher.textScaleFactorTestValue = text;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   tester.view
@@ -187,7 +272,8 @@ Future<void> _pump(WidgetTester tester, _Pos pos, {_Held? held, ThemeMode mode =
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       // A tab has a navigator of its own, as in the real shell.
       home: Navigator(
-        onGenerateRoute: (_) => MaterialPageRoute<void>(builder: (_) => CashierPage.buildForTest(shift: shift, sale: sale, cart: cart)),
+        onGenerateRoute: (_) =>
+            MaterialPageRoute<void>(builder: (_) => CashierPage.buildForTest(shift: shift, sale: sale, cart: cart)),
       ),
     ),
   ));
@@ -198,7 +284,8 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final ui.Image image = await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
+    final ui.Image image =
+        await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
     final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
@@ -296,21 +383,48 @@ void main() {
   });
 
   test('a shift without its opening cash is an error, never 0', () {
-    expect(() => PosShiftModel.fromJson(const <String, dynamic>{'id': 's', 'openedAt': '2026-12-25T08:00:00Z'}), throwsFormatException);
+    expect(() => PosShiftModel.fromJson(const <String, dynamic>{'id': 's', 'openedAt': '2026-12-25T08:00:00Z'}),
+        throwsFormatException);
   });
 
   test('the manager sees money received by cashier, without exchange credit', () {
-    Map<String, dynamic> order(String id, String by, String invoice, {String status = 'delivered'}) => <String, dynamic>{
-          'id': id, 'order_number': id, 'status': status, 'created_by': by, 'invoice_id': invoice, 'total': 100, 'created_at': '2026-12-25T10:00:00Z', 'items': <dynamic>[]};
+    Map<String, dynamic> order(String id, String by, String invoice, {String status = 'delivered'}) =>
+        <String, dynamic>{
+          'id': id,
+          'order_number': id,
+          'status': status,
+          'created_by': by,
+          'invoice_id': invoice,
+          'total': 100,
+          'created_at': '2026-12-25T10:00:00Z',
+          'items': <dynamic>[]
+        };
     Map<String, dynamic> pay(String invoice, String method, double amount, {String? ref, String status = 'paid'}) =>
-        <String, dynamic>{'invoice_id': invoice, 'method': method, 'amount': amount, 'reference': ref, 'invoice': <String, dynamic>{'status': status}};
+        <String, dynamic>{
+          'invoice_id': invoice,
+          'method': method,
+          'amount': amount,
+          'reference': ref,
+          'invoice': <String, dynamic>{'status': status}
+        };
     final CashierReview r = cashierReviewFromJson(
-      orders: <dynamic>[order('a', 'u1', 'i1'), order('b', 'u1', 'i2'), order('c', 'u2', 'i3'), order('d', 'u2', 'i4', status: 'cancelled'), order('e', 'u2', 'i5')],
-      payments: <dynamic>[
-        pay('i1', 'cash', 114), pay('i2', 'other', 60, ref: 'RET-2026-0001'), pay('i2', 'card', 54),
-        pay('i4', 'cash', 114, status: 'void'), pay('elsewhere', 'cash', 999),
+      orders: <dynamic>[
+        order('a', 'u1', 'i1'),
+        order('b', 'u1', 'i2'),
+        order('c', 'u2', 'i3'),
+        order('d', 'u2', 'i4', status: 'cancelled'),
+        order('e', 'u2', 'i5')
       ],
-      members: <dynamic>[<String, dynamic>{'userId': 'u1', 'fullName': 'Mona'}],
+      payments: <dynamic>[
+        pay('i1', 'cash', 114),
+        pay('i2', 'other', 60, ref: 'RET-2026-0001'),
+        pay('i2', 'card', 54),
+        pay('i4', 'cash', 114, status: 'void'),
+        pay('elsewhere', 'cash', 999),
+      ],
+      members: <dynamic>[
+        <String, dynamic>{'userId': 'u1', 'fullName': 'Mona'}
+      ],
     );
     expect((r.taken, r.count, r.unpaid), (168, 4, 2));
     expect((r.cashiers.first.name, r.cashiers.first.taken, r.cashiers.first.cash), ('Mona', 168, 114));
@@ -318,7 +432,9 @@ void main() {
   });
 
   testWidgets('opening a shift that fails says why and keeps the amount', (WidgetTester tester) async {
-    final _Pos pos = _Pos()..shift = null..openFails = const NetworkFailure();
+    final _Pos pos = _Pos()
+      ..shift = null
+      ..openFails = const NetworkFailure();
     await _pump(tester, pos, mode: ThemeMode.light, lang: 'ar');
     await _save(tester, 'till_open_light_ar');
     await tester.enterText(find.byType(EditableText), '٥٠٠');

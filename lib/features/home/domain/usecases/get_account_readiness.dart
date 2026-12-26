@@ -13,6 +13,5 @@ class GetAccountReadiness implements UseCase<AccountReadiness, NoParams> {
   final AccountHealthRepository _repository;
 
   @override
-  Future<Either<Failure, AccountReadiness>> call(NoParams params) =>
-      _repository.getAccountHealth();
+  Future<Either<Failure, AccountReadiness>> call(NoParams params) => _repository.getAccountHealth();
 }

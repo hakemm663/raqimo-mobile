@@ -105,7 +105,8 @@ class OrdersCubit extends Cubit<OrdersState> {
     if (isClosed || run != _run) return;
     emit(r.fold(
       (Failure f) => OrdersLoaded(s.orders, hasMore: true, canWrite: _canWrite, error: f),
-      (OrderBatch p) => OrdersLoaded(<CommerceOrder>[...s.orders, ...p.orders], hasMore: p.hasMore, canWrite: _canWrite),
+      (OrderBatch p) =>
+          OrdersLoaded(<CommerceOrder>[...s.orders, ...p.orders], hasMore: p.hasMore, canWrite: _canWrite),
     ));
   }
 

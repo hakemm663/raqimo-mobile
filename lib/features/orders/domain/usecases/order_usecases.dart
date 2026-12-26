@@ -32,7 +32,8 @@ class CreateOrder {
 class ChangeOrderStatus {
   const ChangeOrderStatus(this._repo);
   final OrdersRepository _repo;
-  Future<Either<Failure, CommerceOrder>> call(String orderId, OrderStatus status) => _repo.changeStatus(orderId, status);
+  Future<Either<Failure, CommerceOrder>> call(String orderId, OrderStatus status) =>
+      _repo.changeStatus(orderId, status);
 }
 
 class CheckoutOrder {

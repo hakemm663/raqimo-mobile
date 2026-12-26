@@ -8,5 +8,4 @@
 /// Enable for non-store builds with:
 ///   flutter build ... --dart-define=ENABLE_PLAN_PURCHASE=true
 /// or via a dart_defines file (see dart_defines.*.example.json).
-const bool kPlanPurchaseEnabled =
-    bool.fromEnvironment('ENABLE_PLAN_PURCHASE', defaultValue: false);
+const bool kPlanPurchaseEnabled = bool.fromEnvironment('ENABLE_PLAN_PURCHASE', defaultValue: false);

@@ -179,9 +179,5 @@ List<Citation> _parseCitations(dynamic raw) {
 
 List<String> _parseSuggestions(dynamic raw) {
   if (raw is! List<dynamic>) return const <String>[];
-  return raw
-      .whereType<String>()
-      .where((String s) => s.trim().isNotEmpty)
-      .take(3)
-      .toList(growable: false);
+  return raw.whereType<String>().where((String s) => s.trim().isNotEmpty).take(3).toList(growable: false);
 }

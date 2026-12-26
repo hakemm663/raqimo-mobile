@@ -40,12 +40,9 @@ class ReportDecisionsCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(l.reportsWhatNeedsDecision,
-                  style: AppTextStyles.bodyStrong),
+              Text(l.reportsWhatNeedsDecision, style: AppTextStyles.bodyStrong),
               const SizedBox(height: AppSpacing.sm),
-              Text(l.reportsPartLoadError,
-                  style: AppTextStyles.caption
-                      .copyWith(color: AppColors.warning)),
+              Text(l.reportsPartLoadError, style: AppTextStyles.caption.copyWith(color: AppColors.warning)),
               if (onRetry != null) ...<Widget>[
                 const SizedBox(height: AppSpacing.sm),
                 TextButton(
@@ -67,18 +64,13 @@ class ReportDecisionsCard extends StatelessWidget {
         children: <Widget>[
           // ── Header ──────────────────────────────────────────────────────
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
             child: Row(
               children: <Widget>[
-                const RqIconTile(
-                    icon: Icons.lightbulb_outline_rounded,
-                    color: AppColors.brandBlue,
-                    size: 32),
+                const RqIconTile(icon: Icons.lightbulb_outline_rounded, color: AppColors.brandBlue, size: 32),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  child: Text(l.reportsWhatNeedsDecision,
-                      style: AppTextStyles.bodyStrong),
+                  child: Text(l.reportsWhatNeedsDecision, style: AppTextStyles.bodyStrong),
                 ),
               ],
             ),
@@ -86,13 +78,10 @@ class ReportDecisionsCard extends StatelessWidget {
 
           if (items.isEmpty)
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
               child: Text(l.reportsDecisionsEmpty,
-                  style: AppTextStyles.caption.copyWith(
-                      color: isDark
-                          ? AppColors.darkTextSecondary
-                          : AppColors.lightTextSecondary)),
+                  style: AppTextStyles.caption
+                      .copyWith(color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary)),
             )
           else
             for (int i = 0; i < items.length && i < 4; i++) ...<Widget>[
@@ -131,20 +120,15 @@ class _DecisionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
-    final Color iconColor =
-        decision.isUrgent ? AppColors.warning : AppColors.brandBlue;
-    final IconData iconData = decision.isUrgent
-        ? Icons.warning_amber_rounded
-        : Icons.info_outline_rounded;
+    final Color iconColor = decision.isUrgent ? AppColors.warning : AppColors.brandBlue;
+    final IconData iconData = decision.isUrgent ? Icons.warning_amber_rounded : Icons.info_outline_rounded;
 
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
         child: Row(
           children: <Widget>[
             Icon(iconData, color: iconColor, size: 20),

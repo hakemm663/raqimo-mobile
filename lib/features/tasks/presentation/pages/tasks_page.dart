@@ -15,8 +15,7 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/entities/workspace_entities.dart' show WorkTask;
-import '../../../workspace/presentation/cubit/workspace_cubits.dart'
-    show OsState, OsLoading, OsLoaded, OsFailed;
+import '../../../workspace/presentation/cubit/workspace_cubits.dart' show OsState, OsLoading, OsLoaded, OsFailed;
 import '../../domain/entities/task.dart';
 import '../../domain/entities/task_group.dart';
 import '../cubit/tasks_list_cubit.dart';
@@ -102,8 +101,7 @@ class _TasksViewState extends State<_TasksView> {
               retryLabel: l.retry,
               onRetry: () => ctx.read<TasksListCubit>().load(),
             ),
-          OsLoaded<TasksData>(:final TasksData data, :final bool busy) =>
-            _loaded(ctx, l, data, busy),
+          OsLoaded<TasksData>(:final TasksData data, :final bool busy) => _loaded(ctx, l, data, busy),
         },
       ),
     );
@@ -277,12 +275,10 @@ class _Group extends StatelessWidget {
               Text(taskGroupText(l, group),
                   style: AppTextStyles.bodyStrong.copyWith(color: headColor, fontWeight: FontWeight.w700)),
               const SizedBox(width: AppSpacing.sm),
-              Text('${tasks.length}',
-                  style: AppTextStyles.caption.copyWith(color: headColor.withValues(alpha: .6))),
+              Text('${tasks.length}', style: AppTextStyles.caption.copyWith(color: headColor.withValues(alpha: .6))),
               if (onToggle != null) ...<Widget>[
                 const Spacer(),
-                Icon(collapsed ? Icons.expand_more_rounded : Icons.expand_less_rounded,
-                    size: 20, color: headColor),
+                Icon(collapsed ? Icons.expand_more_rounded : Icons.expand_less_rounded, size: 20, color: headColor),
               ],
             ]),
           ),
@@ -358,9 +354,7 @@ class _TaskRow extends StatelessWidget {
             if (meta.isNotEmpty) ...<Widget>[
               const SizedBox(height: 2),
               Text(meta.join(' · '),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.caption.copyWith(color: dueColor)),
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTextStyles.caption.copyWith(color: dueColor)),
             ],
           ]),
         ),

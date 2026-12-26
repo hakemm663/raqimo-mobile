@@ -21,8 +21,7 @@ const String _warn = '#D97706';
 const String _muted = '#9CA3AF';
 const String _area = '#1FA6C9';
 
-String _toneOf(TeamMemberLocation p) =>
-    p.checkedOut ? _muted : (p.withinGeofence == false ? _warn : _ok);
+String _toneOf(TeamMemberLocation p) => p.checkedOut ? _muted : (p.withinGeofence == false ? _warn : _ok);
 
 /// An OpenFreeMap view of the company geofence and a dot per person. Display-only
 /// when [interactive] is false (the home card); draggable on the full-screen page.
@@ -95,9 +94,7 @@ class _TeamMapState extends State<TeamMap> {
       initialCameraPosition: CameraPosition(target: _center, zoom: 13.5),
       onMapCreated: (MapLibreMapController c) => _ctrl = c,
       onStyleLoadedCallback: _onStyleLoaded,
-      onMapClick: widget.onTap == null
-          ? null
-          : (math.Point<double> _, LatLng coord) => widget.onTap!(coord),
+      onMapClick: widget.onTap == null ? null : (math.Point<double> _, LatLng coord) => widget.onTap!(coord),
       attributionButtonPosition: AttributionButtonPosition.bottomRight,
       compassEnabled: false,
       myLocationEnabled: false,
@@ -219,8 +216,7 @@ class _TeamMapState extends State<TeamMap> {
       if (g == null) return;
       final LatLng pin = LatLng(g.lat, g.lng);
       if (pin == _shown) return;
-      await ctrl.animateCamera(
-          _shown == null ? CameraUpdate.newLatLngZoom(pin, 15) : CameraUpdate.newLatLng(pin));
+      await ctrl.animateCamera(_shown == null ? CameraUpdate.newLatLngZoom(pin, 15) : CameraUpdate.newLatLng(pin));
       _shown = pin;
       return;
     }
@@ -239,7 +235,10 @@ class _TeamMapState extends State<TeamMap> {
         southwest: LatLng(minLat, minLng),
         northeast: LatLng(maxLat, maxLng),
       ),
-      top: 40, bottom: 40, left: 40, right: 40,
+      top: 40,
+      bottom: 40,
+      left: 40,
+      right: 40,
     ));
   }
 }
@@ -305,8 +304,7 @@ class _PersonRow extends StatelessWidget {
             Text(where, style: AppTextStyles.caption.copyWith(color: soft)),
           ]),
         ),
-        Text(l.teamSinceTime(formatTime(person.clockInAt)),
-            style: AppTextStyles.caption.copyWith(color: soft)),
+        Text(l.teamSinceTime(formatTime(person.clockInAt)), style: AppTextStyles.caption.copyWith(color: soft)),
       ]),
     );
   }

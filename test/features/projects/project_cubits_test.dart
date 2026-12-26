@@ -42,19 +42,16 @@ WorkProject _p(String id) => WorkProject(id: id, name: 'P $id', status: 'active'
 void main() {
   group('ProjectsCubit', () {
     test('emits Loaded with projects on success', () async {
-      final _FakeProjectRepo repo = _FakeProjectRepo()
-        ..projectsResult = <WorkProject>[_p('1'), _p('2')];
+      final _FakeProjectRepo repo = _FakeProjectRepo()..projectsResult = <WorkProject>[_p('1'), _p('2')];
       final ProjectsCubit cubit = ProjectsCubit(GetProjects(repo));
       await cubit.load();
       expect(cubit.state, isA<ProjectLoaded<List<WorkProject>>>());
-      expect(
-          (cubit.state as ProjectLoaded<List<WorkProject>>).data.length, 2);
+      expect((cubit.state as ProjectLoaded<List<WorkProject>>).data.length, 2);
       await cubit.close();
     });
 
     test('emits Failed on repo error', () async {
-      final _FakeProjectRepo repo = _FakeProjectRepo()
-        ..projectsFailure = const NetworkFailure();
+      final _FakeProjectRepo repo = _FakeProjectRepo()..projectsFailure = const NetworkFailure();
       final ProjectsCubit cubit = ProjectsCubit(GetProjects(repo));
       await cubit.load();
       expect(cubit.state, isA<ProjectFailed<List<WorkProject>>>());
@@ -62,8 +59,7 @@ void main() {
     });
 
     test('filter changes status and reloads', () async {
-      final _FakeProjectRepo repo = _FakeProjectRepo()
-        ..projectsResult = <WorkProject>[_p('1')];
+      final _FakeProjectRepo repo = _FakeProjectRepo()..projectsResult = <WorkProject>[_p('1')];
       final ProjectsCubit cubit = ProjectsCubit(GetProjects(repo));
       cubit.filter('completed');
       await Future<void>.delayed(Duration.zero);

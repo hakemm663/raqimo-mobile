@@ -87,17 +87,21 @@ class SocialScene extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
               color: AppColors.darkSurface,
               border: Border.all(color: AppColors.messengerAccent.withValues(alpha: 0.6)),
-              boxShadow: <BoxShadow>[BoxShadow(color: AppColors.messengerAccent.withValues(alpha: 0.35), blurRadius: 28)],
+              boxShadow: <BoxShadow>[
+                BoxShadow(color: AppColors.messengerAccent.withValues(alpha: 0.35), blurRadius: 28)
+              ],
             ),
             // A brand's lockup reads the same in every language.
-            child: Row(textDirection: TextDirection.ltr, mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
+            child:
+                Row(textDirection: TextDirection.ltr, mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
               SvgPicture.asset('assets/icons/meta.svg', width: 30, height: 30),
               const SizedBox(width: 9),
               Text('Meta', style: AppTextStyles.title.copyWith(color: AppColors.darkTextPrimary)),
             ]),
           ),
         ),
-        for (final (String name, Offset at, Color glow) in _apps) _on(at, 64, 64, _BrandPlate(name, side: 64, glow: glow)),
+        for (final (String name, Offset at, Color glow) in _apps)
+          _on(at, 64, 64, _BrandPlate(name, side: 64, glow: glow)),
       ]);
 }
 
@@ -270,7 +274,9 @@ class _Stage extends StatelessWidget {
       ),
       FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text(label, style: AppTextStyles.caption.copyWith(color: reached ? AppColors.darkTextPrimary : AppColors.darkTextSecondary)),
+        child: Text(label,
+            style: AppTextStyles.caption
+                .copyWith(color: reached ? AppColors.darkTextPrimary : AppColors.darkTextSecondary)),
       ),
     ]);
   }
@@ -305,9 +311,15 @@ class AiScene extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final List<(IconData, Color, String, AlignmentDirectional)> asks = <(IconData, Color, String, AlignmentDirectional)>[
+    final List<(IconData, Color, String, AlignmentDirectional)> asks =
+        <(IconData, Color, String, AlignmentDirectional)>[
       (Icons.receipt_long_rounded, AppColors.brandBlue, l.onboardingAskInvoice, const AlignmentDirectional(-1, -0.9)),
-      (Icons.account_balance_wallet_rounded, AppColors.warning, l.onboardingAskOwes, const AlignmentDirectional(1, -0.68)),
+      (
+        Icons.account_balance_wallet_rounded,
+        AppColors.warning,
+        l.onboardingAskOwes,
+        const AlignmentDirectional(1, -0.68)
+      ),
       (Icons.inventory_2_rounded, AppColors.brandTeal, l.onboardingAskStock, const AlignmentDirectional(-1, 0.72)),
       (Icons.forum_rounded, AppColors.positive, l.onboardingAskReply, const AlignmentDirectional(1, 0.94)),
     ];

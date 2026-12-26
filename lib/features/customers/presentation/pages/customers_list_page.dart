@@ -79,8 +79,7 @@ class _CustomersListView extends StatelessWidget {
       body: BlocBuilder<CustomersCubit, CustomersState>(
         builder: (BuildContext context, CustomersState state) {
           return switch (state) {
-            CustomersLoading() =>
-              const RqSkeletonPage(),
+            CustomersLoading() => const RqSkeletonPage(),
             CustomersError(:final String message) => RqErrorState(
                 title: AppLocalizations.of(context)!.loadCustomersError,
                 message: message,
@@ -99,11 +98,8 @@ class _CustomersListView extends StatelessWidget {
                 actionLabel: AppLocalizations.of(context)!.addFirstCustomer,
                 onAction: () => _addCustomer(context),
               ),
-            CustomersLoaded(:final List<Customer> customers) =>
-              ListView.builder(
-                padding: EdgeInsets.only(
-                    top: 4,
-                    bottom: pageBottomPadding(context)),
+            CustomersLoaded(:final List<Customer> customers) => ListView.builder(
+                padding: EdgeInsets.only(top: 4, bottom: pageBottomPadding(context)),
                 itemCount: customers.length,
                 itemBuilder: (BuildContext context, int i) {
                   final Customer customer = customers[i];
@@ -117,8 +113,7 @@ class _CustomersListView extends StatelessWidget {
                           }
                         : () => Navigator.of(context, rootNavigator: true).push(
                               MaterialPageRoute<void>(
-                                builder: (_) => CustomerDetailPage(
-                                    customerId: customer.id),
+                                builder: (_) => CustomerDetailPage(customerId: customer.id),
                               ),
                             ),
                   );
@@ -142,8 +137,7 @@ class _CustomersTabBody extends StatelessWidget {
     return BlocBuilder<CustomersCubit, CustomersState>(
       builder: (BuildContext context, CustomersState state) {
         return switch (state) {
-          CustomersLoading() =>
-            const RqSkeletonPage(),
+          CustomersLoading() => const RqSkeletonPage(),
           CustomersError(:final String message) => RqErrorState(
               title: AppLocalizations.of(context)!.loadCustomersError,
               message: message,
@@ -166,10 +160,8 @@ class _CustomersTabBody extends StatelessWidget {
                 ),
               ),
             ),
-          CustomersLoaded(:final List<Customer> customers) =>
-            ListView.builder(
-              padding: EdgeInsets.only(
-                  top: 4, bottom: pageBottomPadding(context)),
+          CustomersLoaded(:final List<Customer> customers) => ListView.builder(
+              padding: EdgeInsets.only(top: 4, bottom: pageBottomPadding(context)),
               itemCount: customers.length,
               itemBuilder: (BuildContext context, int i) {
                 final Customer customer = customers[i];
@@ -178,8 +170,7 @@ class _CustomersTabBody extends StatelessWidget {
                   currency: getIt<BusinessContextCubit>().currencyCode,
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialPageRoute<void>(
-                      builder: (_) =>
-                          CustomerDetailPage(customerId: customer.id),
+                      builder: (_) => CustomerDetailPage(customerId: customer.id),
                     ),
                   ),
                 );

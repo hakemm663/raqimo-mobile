@@ -189,16 +189,14 @@ void configureDependencies(SharedPreferences prefs) {
   getIt
     ..registerLazySingleton<SupabaseClient>(() => Supabase.instance.client)
     ..registerLazySingleton<SharedPreferences>(() => prefs)
-    ..registerLazySingleton<LocalSettingsStore>(
-        () => LocalSettingsStore(getIt()))
+    ..registerLazySingleton<LocalSettingsStore>(() => LocalSettingsStore(getIt()))
     // On-device last-good-answer store (stale-while-revalidate). Scoped by
     // user + business; cleared on sign-out.
     ..registerLazySingleton<SnapshotStore>(() => SnapshotStore())
     // Live infrastructure: page-refresh bus + in-app banner queue. Single
     // instances so push, Realtime and every screen share them.
     ..registerLazySingleton<LiveBus>(() => LiveBus())
-    ..registerLazySingleton<NotificationBannerBus>(
-        () => NotificationBannerBus());
+    ..registerLazySingleton<NotificationBannerBus>(() => NotificationBannerBus());
 
   // App-wide settings (single instance — provided once above the router)
   getIt
@@ -224,32 +222,27 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<BusinessRemoteDataSource>(
       () => BusinessRemoteDataSourceImpl(getIt()),
     )
-    ..registerLazySingleton<BusinessRepository>(
-        () => BusinessRepositoryImpl(getIt()))
+    ..registerLazySingleton<BusinessRepository>(() => BusinessRepositoryImpl(getIt()))
     ..registerLazySingleton<GetBusinesses>(() => GetBusinesses(getIt()))
     ..registerLazySingleton<CreateBusiness>(() => CreateBusiness(getIt()));
 
   // Business context — must be a singleton so the lazy businessIdProvider
   // callback always reads the same cubit instance.
   getIt.registerLazySingleton<BusinessContextCubit>(
-    () => BusinessContextCubit(
-        getIt<GetBusinesses>(), getIt<CreateBusiness>(), getIt(), getIt<SnapshotStore>()),
+    () => BusinessContextCubit(getIt<GetBusinesses>(), getIt<CreateBusiness>(), getIt(), getIt<SnapshotStore>()),
   );
 
   // Auth feature
   getIt
-    ..registerLazySingleton<AuthRemoteDataSource>(
-        () => AuthRemoteDataSourceImpl(getIt(), getIt()))
+    ..registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(getIt(), getIt()))
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(getIt()))
     ..registerLazySingleton<WatchAuthState>(() => WatchAuthState(getIt()))
     ..registerLazySingleton<SignInWithEmail>(() => SignInWithEmail(getIt()))
     ..registerLazySingleton<SignUpWithEmail>(() => SignUpWithEmail(getIt()))
     ..registerLazySingleton<SignInWithGoogle>(() => SignInWithGoogle(getIt()))
     ..registerLazySingleton<SignInWithApple>(() => SignInWithApple(getIt()))
-    ..registerLazySingleton<SendPasswordResetEmail>(
-        () => SendPasswordResetEmail(getIt()))
-    ..registerLazySingleton<VerifyPasswordResetOtp>(
-        () => VerifyPasswordResetOtp(getIt()))
+    ..registerLazySingleton<SendPasswordResetEmail>(() => SendPasswordResetEmail(getIt()))
+    ..registerLazySingleton<VerifyPasswordResetOtp>(() => VerifyPasswordResetOtp(getIt()))
     ..registerLazySingleton<UpdatePassword>(() => UpdatePassword(getIt()))
     ..registerLazySingleton<SignOut>(() => SignOut(getIt()))
     ..registerLazySingleton<DeleteAccount>(() => DeleteAccount(getIt()))
@@ -286,8 +279,7 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<GetCachedHomeSummary>(
       () => GetCachedHomeSummary(getIt<HomeRepository>()),
     )
-    ..registerLazySingleton<GetAccountReadiness>(
-        () => GetAccountReadiness(getIt<AccountHealthRepository>()))
+    ..registerLazySingleton<GetAccountReadiness>(() => GetAccountReadiness(getIt<AccountHealthRepository>()))
     ..registerLazySingleton<GetSmartTips>(() => const GetSmartTips())
     ..registerFactory<HomeCubit>(
       () => HomeCubit(
@@ -306,12 +298,10 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<CustomerRemoteDataSource>(
       () => CustomerRemoteDataSourceImpl(getIt()),
     )
-    ..registerLazySingleton<CustomerRepository>(
-        () => CustomerRepositoryImpl(getIt()))
+    ..registerLazySingleton<CustomerRepository>(() => CustomerRepositoryImpl(getIt()))
     ..registerLazySingleton<GetCustomers>(() => GetCustomers(getIt()))
     ..registerLazySingleton<CreateCustomer>(() => CreateCustomer(getIt()))
-    ..registerLazySingleton<GetCustomerStatement>(
-        () => GetCustomerStatement(getIt()))
+    ..registerLazySingleton<GetCustomerStatement>(() => GetCustomerStatement(getIt()))
     ..registerFactory<CustomersCubit>(() => CustomersCubit(getIt()))
     ..registerFactory<CreateCustomerCubit>(() => CreateCustomerCubit(getIt()))
     ..registerFactory<CustomerDetailCubit>(() => CustomerDetailCubit(getIt()));
@@ -321,8 +311,7 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<InvoiceRemoteDataSource>(
       () => InvoiceRemoteDataSourceImpl(getIt()),
     )
-    ..registerLazySingleton<InvoiceRepository>(
-        () => InvoiceRepositoryImpl(getIt()))
+    ..registerLazySingleton<InvoiceRepository>(() => InvoiceRepositoryImpl(getIt()))
     ..registerLazySingleton<GetInvoices>(() => GetInvoices(getIt()))
     ..registerLazySingleton<GetInvoice>(() => GetInvoice(getIt()))
     ..registerLazySingleton<CreateInvoice>(() => CreateInvoice(getIt()))
@@ -340,8 +329,8 @@ void configureDependencies(SharedPreferences prefs) {
           vatRate: getIt<BusinessContextCubit>().defaultVatRate,
         ))
     ..registerFactory<InvoiceDetailCubit>(
-      () => InvoiceDetailCubit(getIt(), getIt(), getIt(), getIt(), getIt(),
-          getIt(), getIt(), getIt(), getIt(), getIt(), getIt<RemindInvoice>()),
+      () => InvoiceDetailCubit(getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(),
+          getIt<RemindInvoice>()),
     )
     ..registerLazySingleton<RemindInvoice>(() => RemindInvoice(getIt()))
     ..registerLazySingleton<GetInvoiceQuota>(() => GetInvoiceQuota(getIt()));
@@ -369,17 +358,14 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<GetReportSummary>(() => GetReportSummary(getIt()))
     ..registerLazySingleton<GetReportSeries>(() => GetReportSeries(getIt()))
     ..registerLazySingleton<GetTopCustomers>(() => GetTopCustomers(getIt()))
-    ..registerLazySingleton<GetExpensesByCategory>(
-        () => GetExpensesByCategory(getIt()))
-    ..registerLazySingleton<GetReceivablesAging>(
-        () => GetReceivablesAging(getIt()))
-    ..registerLazySingleton<GetCashFlowForecast>(
-        () => GetCashFlowForecast(getIt()))
-    ..registerLazySingleton<GetMonthlyPosition>(
-        () => GetMonthlyPosition(getIt()))
+    ..registerLazySingleton<GetExpensesByCategory>(() => GetExpensesByCategory(getIt()))
+    ..registerLazySingleton<GetReceivablesAging>(() => GetReceivablesAging(getIt()))
+    ..registerLazySingleton<GetCashFlowForecast>(() => GetCashFlowForecast(getIt()))
+    ..registerLazySingleton<GetMonthlyPosition>(() => GetMonthlyPosition(getIt()))
     ..registerLazySingleton<GetTopDebtors>(() => GetTopDebtors(getIt()))
     ..registerLazySingleton<GetDecisions>(() => GetDecisions(getIt()))
-    ..registerFactory<ReportExtrasCubit>(() => ReportExtrasCubit(getIt<GetSalesOverview>(), getIt<GetWorkspaceAccess>()))
+    ..registerFactory<ReportExtrasCubit>(
+        () => ReportExtrasCubit(getIt<GetSalesOverview>(), getIt<GetWorkspaceAccess>()))
     ..registerFactory<ReportsCubit>(
       () => ReportsCubit(
         getIt(),
@@ -402,19 +388,17 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<StartCheckout>(() => StartCheckout(getIt()))
     ..registerLazySingleton<GetCheckoutStatus>(() => GetCheckoutStatus(getIt()))
     ..registerLazySingleton<CancelSubscription>(() => CancelSubscription(getIt()))
-    ..registerFactory<SubscriptionCubit>(
-        () => SubscriptionCubit(getIt(), getIt(), getIt(), getIt(), getIt(), getIt()));
+    ..registerFactory<SubscriptionCubit>(() => SubscriptionCubit(getIt(), getIt(), getIt(), getIt(), getIt(), getIt()));
 
   // Notifications inbox + push registration (one app-wide cubit for badge + page)
   getIt
     ..registerLazySingleton<NotificationsRemoteDataSource>(() => NotificationsRemoteDataSourceImpl(getIt()))
-    ..registerLazySingleton<NotificationsRealtimeDataSource>(
-        () => NotificationsRealtimeDataSourceImpl(
-              () => getIt<SupabaseClient>(),
-              getIt<LiveBus>(),
-              getIt<NotificationBannerBus>(),
-              () => getIt<BusinessContextCubit>().businessId,
-            ))
+    ..registerLazySingleton<NotificationsRealtimeDataSource>(() => NotificationsRealtimeDataSourceImpl(
+          () => getIt<SupabaseClient>(),
+          getIt<LiveBus>(),
+          getIt<NotificationBannerBus>(),
+          () => getIt<BusinessContextCubit>().businessId,
+        ))
     ..registerLazySingleton<NotificationsRepository>(() => NotificationsRepositoryImpl(getIt(), getIt()))
     ..registerLazySingleton<GetNotifications>(() => GetNotifications(getIt()))
     ..registerLazySingleton<MarkNotificationRead>(() => MarkNotificationRead(getIt()))
@@ -426,17 +410,15 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<WatchPushes>(() => WatchPushes(getIt()))
     ..registerLazySingleton<WatchLiveNotifications>(() => WatchLiveNotifications(getIt()))
     ..registerLazySingleton<SetLiveNotifications>(() => SetLiveNotifications(getIt()))
-    ..registerLazySingleton<NotificationsCubit>(
-        () => NotificationsCubit(getIt(), getIt(), getIt(), getIt(), getIt(),
-            getIt(), getIt(), getIt(), getIt<GetWorkspaceAccess>(), getIt()));
+    ..registerLazySingleton<NotificationsCubit>(() => NotificationsCubit(
+        getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt<GetWorkspaceAccess>(), getIt()));
 
   // Expenses feature
   getIt
     ..registerLazySingleton<ExpenseRemoteDataSource>(
       () => ExpenseRemoteDataSourceImpl(getIt()),
     )
-    ..registerLazySingleton<ExpenseRepository>(
-        () => ExpenseRepositoryImpl(getIt()))
+    ..registerLazySingleton<ExpenseRepository>(() => ExpenseRepositoryImpl(getIt()))
     ..registerLazySingleton<GetExpenses>(() => GetExpenses(getIt()))
     ..registerLazySingleton<CreateExpense>(() => CreateExpense(getIt()))
     ..registerLazySingleton<UpdateExpense>(() => UpdateExpense(getIt()))
@@ -458,14 +440,10 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<BusinessProfileRepository>(
       () => BusinessProfileRepositoryImpl(getIt()),
     )
-    ..registerLazySingleton<GetBusinessProfile>(
-        () => GetBusinessProfile(getIt()))
-    ..registerLazySingleton<UpdateBusinessProfile>(
-        () => UpdateBusinessProfile(getIt()))
-    ..registerLazySingleton<UploadBusinessLogo>(
-        () => UploadBusinessLogo(getIt()))
-    ..registerLazySingleton<DeleteBusinessLogo>(
-        () => DeleteBusinessLogo(getIt()))
+    ..registerLazySingleton<GetBusinessProfile>(() => GetBusinessProfile(getIt()))
+    ..registerLazySingleton<UpdateBusinessProfile>(() => UpdateBusinessProfile(getIt()))
+    ..registerLazySingleton<UploadBusinessLogo>(() => UploadBusinessLogo(getIt()))
+    ..registerLazySingleton<DeleteBusinessLogo>(() => DeleteBusinessLogo(getIt()))
     ..registerFactory<BusinessProfileCubit>(
       () => BusinessProfileCubit(getIt(), getIt(), getIt(), getIt()),
     );
@@ -476,10 +454,8 @@ void configureDependencies(SharedPreferences prefs) {
     () => AccountCubit(getIt(), getIt(), getIt()),
   );
   getIt
-    ..registerLazySingleton<MyProfileRepository>(
-        () => MyProfileRepositoryImpl(MyProfileRemoteDataSource(getIt())))
-    ..registerFactory<MyProfileCubit>(() =>
-        MyProfileCubit(GetMyProfile(getIt()), UpdateMyProfile(getIt())));
+    ..registerLazySingleton<MyProfileRepository>(() => MyProfileRepositoryImpl(MyProfileRemoteDataSource(getIt())))
+    ..registerFactory<MyProfileCubit>(() => MyProfileCubit(GetMyProfile(getIt()), UpdateMyProfile(getIt())));
 
   // Push service — orchestrates Android channel, iOS foreground options,
   // foreground notification display, and deep-link tap routing.
@@ -536,8 +512,7 @@ void configureDependencies(SharedPreferences prefs) {
   // Fiscal settings (wired into ReportsRepository — registered above)
   getIt
     ..registerLazySingleton<GetFiscalSettings>(() => GetFiscalSettings(getIt()))
-    ..registerLazySingleton<UpdateFiscalSettings>(
-        () => UpdateFiscalSettings(getIt()));
+    ..registerLazySingleton<UpdateFiscalSettings>(() => UpdateFiscalSettings(getIt()));
 
   // AI Accountant feature
   getIt
@@ -546,8 +521,7 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerLazySingleton<AiChatRemoteDataSource>(
       () => AiChatRemoteDataSourceImpl(getIt(), getIt()),
     )
-    ..registerLazySingleton<AiChatRepository>(
-        () => AiChatRepositoryImpl(getIt()))
+    ..registerLazySingleton<AiChatRepository>(() => AiChatRepositoryImpl(getIt()))
     ..registerLazySingleton<AskAi>(() => AskAi(getIt()))
     ..registerLazySingleton<AskAiStream>(() => AskAiStream(getIt()))
     ..registerLazySingleton<ConfirmProposal>(() => ConfirmProposal(getIt()))
@@ -566,8 +540,8 @@ void configureDependencies(SharedPreferences prefs) {
 
   // Business OS (v2): role-shaped home, tasks, deliveries + GPS, attendance, team
   getIt
-    ..registerLazySingleton<WorkspaceRemoteDataSource>(() => WorkspaceRemoteDataSource(getIt(),
-        userId: () => getIt<SupabaseClient>().auth.currentUser?.id))
+    ..registerLazySingleton<WorkspaceRemoteDataSource>(
+        () => WorkspaceRemoteDataSource(getIt(), userId: () => getIt<SupabaseClient>().auth.currentUser?.id))
     ..registerLazySingleton<WorkspaceRepository>(() => WorkspaceRepositoryImpl(getIt()))
     ..registerLazySingleton<LocationRepository>(() => const DeviceLocationRepository())
     ..registerLazySingleton<GetWorkspaceAccess>(() => GetWorkspaceAccess(getIt()))
@@ -597,8 +571,8 @@ void configureDependencies(SharedPreferences prefs) {
         savedAccess: GetWorkspaceAccess(_savedWorkspace()), savedToday: GetTodayCounters(_savedWorkspace())))
     ..registerFactory<DeliveriesCubit>(() => DeliveriesCubit(getIt(), getIt(), getIt(), getIt(), getIt(), getIt(),
         saved: GetDeliveries(_savedWorkspace()), access: getIt()))
-    ..registerFactory<AttendanceCubit>(() => AttendanceCubit(getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(),
-        getIt(), getIt(), getIt()))
+    ..registerFactory<AttendanceCubit>(() => AttendanceCubit(
+        getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt()))
     ..registerFactory<MyHrCubit>(() => MyHrCubit(getIt(), getIt(), getIt()));
 
   // Each newer feature registers itself in its own <feature>_di.dart.

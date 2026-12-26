@@ -87,8 +87,10 @@ class _ViewState extends State<_View> {
 
   List<Widget> _slivers(FollowUpsView v) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final FollowUps f = FollowUps(
-        <CrmActivity>[for (final CrmActivity a in v.open) if (!_done.contains(a.id)) a], DateTime.now());
+    final FollowUps f = FollowUps(<CrmActivity>[
+      for (final CrmActivity a in v.open)
+        if (!_done.contains(a.id)) a
+    ], DateTime.now());
     final int due = f.overdue.length + f.today.length;
     Widget row(CrmActivity a) => ActivityRow(
           a,

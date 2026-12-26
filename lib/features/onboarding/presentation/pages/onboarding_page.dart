@@ -100,7 +100,8 @@ class _OnboardingPageState extends State<OnboardingPage> with SingleTickerProvid
                         const Spacer(),
                         TextButton(
                           onPressed: _finish,
-                          style: TextButton.styleFrom(foregroundColor: AppColors.darkTextSecondary, minimumSize: const Size(64, 48)),
+                          style: TextButton.styleFrom(
+                              foregroundColor: AppColors.darkTextSecondary, minimumSize: const Size(64, 48)),
                           child: Text(l.onboardingSkip),
                         ),
                       ]),
@@ -112,7 +113,8 @@ class _OnboardingPageState extends State<OnboardingPage> with SingleTickerProvid
                     controller: _controller,
                     onPageChanged: (int i) => setState(() => _index = i),
                     children: <Widget>[
-                      for (final (Widget scene, String title, String body) in pages) _Slide(scene: scene, title: title, body: body),
+                      for (final (Widget scene, String title, String body) in pages)
+                        _Slide(scene: scene, title: title, body: body),
                     ],
                   ),
                 ),

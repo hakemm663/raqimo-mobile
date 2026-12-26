@@ -65,7 +65,8 @@ class CashierReviewCubit extends Cubit<CashierReviewState> {
     r.fold(
       (Failure f) => quiet && state is CashierReviewLoaded ? null : emit(CashierReviewFailed(f)),
       (CashierReview v) => emit(CashierReviewLoaded(v, <AppNotification>[
-        for (final AppNotification n in all) if (_alertTypes.contains(n.type) && !n.createdAt.isBefore(from)) n,
+        for (final AppNotification n in all)
+          if (_alertTypes.contains(n.type) && !n.createdAt.isBefore(from)) n,
       ])),
     );
   }

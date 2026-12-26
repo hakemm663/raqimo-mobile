@@ -10,7 +10,6 @@ List<Delivery> courierRoute(List<Delivery> deliveries) {
         _ => 2,
       };
   return <Delivery>[
-    for (int r = 0; r <= 2; r++)
-      ...deliveries.where((Delivery d) => d.isOpen && rank(d) == r),
+    for (int r = 0; r <= 2; r++) ...deliveries.where((Delivery d) => d.isOpen && rank(d) == r),
   ];
 }

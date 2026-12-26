@@ -26,21 +26,55 @@ final GlobalKey _shot = GlobalKey();
 DateTime _d(int back) => DateTime.now().subtract(Duration(days: back));
 
 final Employee _mona = Employee(
-  id: 'emp1', userId: 'u1', employeeCode: 'E-007', fullName: 'Mona Khaled',
-  email: 'mona@shop.com', phone: '01001234567', jobTitle: 'Cashier', department: 'Front desk',
-  employmentType: 'full_time', workMode: 'onsite', startDate: DateTime(2025, 3, 1),
-  status: 'active', accessRole: 'cashier', shiftName: 'Morning', shiftStart: '09:00', shiftEnd: '17:00',
-  annualLeaveDays: 21, sickLeaveDays: 7, hasLogin: true,
+  id: 'emp1',
+  userId: 'u1',
+  employeeCode: 'E-007',
+  fullName: 'Mona Khaled',
+  email: 'mona@shop.com',
+  phone: '01001234567',
+  jobTitle: 'Cashier',
+  department: 'Front desk',
+  employmentType: 'full_time',
+  workMode: 'onsite',
+  startDate: DateTime(2025, 3, 1),
+  status: 'active',
+  accessRole: 'cashier',
+  shiftName: 'Morning',
+  shiftStart: '09:00',
+  shiftEnd: '17:00',
+  annualLeaveDays: 21,
+  sickLeaveDays: 7,
+  hasLogin: true,
 );
 
 List<EmployeeDay> _days() {
   final DateTime n = DateTime.now();
   DateTime at(int back, int h, int m) => DateTime(n.year, n.month, n.day - back, h, m);
   return <EmployeeDay>[
-    EmployeeDay(date: DateTime(n.year, n.month, n.day), clockIn: at(0, 9, 2), workedMinutes: 300, breakMinutes: 20, onBreakNow: true),
-    EmployeeDay(date: DateTime(_d(1).year, _d(1).month, _d(1).day), clockIn: at(1, 9, 0), clockOut: at(1, 17, 10), workedMinutes: 470, breakMinutes: 30),
-    EmployeeDay(date: DateTime(_d(2).year, _d(2).month, _d(2).day), clockIn: at(2, 8, 55), workedMinutes: 0, breakMinutes: 0, missingClockOut: true),
-    EmployeeDay(date: DateTime(_d(3).year, _d(3).month, _d(3).day), clockIn: at(3, 9, 5), clockOut: at(3, 16, 40), workedMinutes: 420, breakMinutes: 35),
+    EmployeeDay(
+        date: DateTime(n.year, n.month, n.day),
+        clockIn: at(0, 9, 2),
+        workedMinutes: 300,
+        breakMinutes: 20,
+        onBreakNow: true),
+    EmployeeDay(
+        date: DateTime(_d(1).year, _d(1).month, _d(1).day),
+        clockIn: at(1, 9, 0),
+        clockOut: at(1, 17, 10),
+        workedMinutes: 470,
+        breakMinutes: 30),
+    EmployeeDay(
+        date: DateTime(_d(2).year, _d(2).month, _d(2).day),
+        clockIn: at(2, 8, 55),
+        workedMinutes: 0,
+        breakMinutes: 0,
+        missingClockOut: true),
+    EmployeeDay(
+        date: DateTime(_d(3).year, _d(3).month, _d(3).day),
+        clockIn: at(3, 9, 5),
+        clockOut: at(3, 16, 40),
+        workedMinutes: 420,
+        breakMinutes: 35),
   ];
 }
 
@@ -56,8 +90,9 @@ class _Repo implements EmployeeRepository {
   @override
   Future<Either<Failure, List<EmployeeDay>>> attendance(String u, DateTime f, DateTime t) async => right(_days());
   @override
-  Future<Either<Failure, List<HrDocument>>> documents(String id) async =>
-      right(<HrDocument>[HrDocument(id: 'd1', title: 'Employment contract', category: 'contract', createdAt: DateTime(2025, 3, 1))]);
+  Future<Either<Failure, List<HrDocument>>> documents(String id) async => right(<HrDocument>[
+        HrDocument(id: 'd1', title: 'Employment contract', category: 'contract', createdAt: DateTime(2025, 3, 1))
+      ]);
   @override
   Future<Either<Failure, List<HrGoal>>> goals(String id) async =>
       right(const <HrGoal>[HrGoal(id: 'g1', title: 'Raise basket size', progress: 60, status: 'active')]);
@@ -69,7 +104,14 @@ class _Repo implements EmployeeRepository {
 class _Ws implements WorkspaceRepository {
   @override
   Future<Either<Failure, List<LeaveRequest>>> leave() async => <LeaveRequest>[
-        LeaveRequest(id: 'lr1', userId: 'u1', kind: 'annual', start: DateTime(2027, 1, 10), end: DateTime(2027, 1, 14), status: 'pending', reason: 'Family trip'),
+        LeaveRequest(
+            id: 'lr1',
+            userId: 'u1',
+            kind: 'annual',
+            start: DateTime(2027, 1, 10),
+            end: DateTime(2027, 1, 14),
+            status: 'pending',
+            reason: 'Family trip'),
       ].let(right);
   @override
   Future<Either<Failure, Unit>> decideLeave(String id, bool a) async => right(unit);
@@ -86,7 +128,15 @@ extension<T> on T {
 class _Pay implements PayslipRepository {
   @override
   Future<Either<Failure, List<Payslip>>> myPayslips(String id) async => right(<Payslip>[
-        Payslip(id: 'p1', employeeId: id, periodMonth: '2026-11', gross: 6000, deductions: 600, net: 5400, createdAt: DateTime(2026, 12, 1), paidAt: DateTime(2026, 12, 2)),
+        Payslip(
+            id: 'p1',
+            employeeId: id,
+            periodMonth: '2026-11',
+            gross: 6000,
+            deductions: 600,
+            net: 5400,
+            createdAt: DateTime(2026, 12, 1),
+            paidAt: DateTime(2026, 12, 2)),
       ]);
 }
 
@@ -95,15 +145,25 @@ EmployeeCubit _cubit() {
   final _Ws w = _Ws();
   final _Pay p = _Pay();
   return EmployeeCubit('emp1',
-      getEmployee: GetEmployee(r), getAttendance: GetEmployeeAttendance(r),
-      getDocuments: GetEmployeeDocuments(r), getGoals: GetEmployeeGoals(r),
-      getTasks: GetEmployeeTasks(r), getPayslips: GetMyPayslips(p), getLeave: GetLeave(w),
-      updateEmployee: UpdateEmployee(r), archiveEmployee: ArchiveEmployee(r),
-      restoreEmployee: RestoreEmployee(r), decideLeave: DecideLeave(w), documentUrl: GetHrDocumentUrl(w));
+      getEmployee: GetEmployee(r),
+      getAttendance: GetEmployeeAttendance(r),
+      getDocuments: GetEmployeeDocuments(r),
+      getGoals: GetEmployeeGoals(r),
+      getTasks: GetEmployeeTasks(r),
+      getPayslips: GetMyPayslips(p),
+      getLeave: GetLeave(w),
+      updateEmployee: UpdateEmployee(r),
+      archiveEmployee: ArchiveEmployee(r),
+      restoreEmployee: RestoreEmployee(r),
+      decideLeave: DecideLeave(w),
+      documentUrl: GetHrDocumentUrl(w));
 }
 
 Future<void> _pump(WidgetTester tester, EmployeeCubit cubit,
-    {ThemeMode mode = ThemeMode.dark, Locale locale = const Locale('en'), Size size = const Size(390, 844), double scale = 1}) async {
+    {ThemeMode mode = ThemeMode.dark,
+    Locale locale = const Locale('en'),
+    Size size = const Size(390, 844),
+    double scale = 1}) async {
   tester.view
     ..devicePixelRatio = 2
     ..physicalSize = size * 2
@@ -149,6 +209,7 @@ Future<void> _loadFonts() async {
     }
     return loader.load();
   }
+
   const List<String> w = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
   await load('Plus Jakarta Sans', w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
   await load('Cairo', w.map((String x) => 'assets/fonts/Cairo-$x.ttf'));

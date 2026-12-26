@@ -93,7 +93,10 @@ class _ViewState extends State<_View> {
           children: <Widget>[
             // Reading a photo fills the form, which is only wanted for a new one.
             if (widget.expense == null) ...<Widget>[
-              if (s.receipt == null) _PhotoButton(onTap: _photograph) else _Receipt(s, onRetake: _photograph, onRemove: cubit.removeReceipt),
+              if (s.receipt == null)
+                _PhotoButton(onTap: _photograph)
+              else
+                _Receipt(s, onRetake: _photograph, onRemove: cubit.removeReceipt),
               const SizedBox(height: AppSpacing.lg),
             ],
             RqField(
@@ -113,7 +116,8 @@ class _ViewState extends State<_View> {
               sheetTitle: l.selectCategory,
               value: s.category,
               options: <RqSelectOption<String>>[
-                for (final String c in <String>{...kExpenseCategories, if (s.category != null) s.category!}) RqSelectOption<String>(value: c, label: expenseCategoryLabel(l, c)),
+                for (final String c in <String>{...kExpenseCategories, if (s.category != null) s.category!})
+                  RqSelectOption<String>(value: c, label: expenseCategoryLabel(l, c)),
               ],
               onChanged: cubit.setCategory,
             ),
@@ -203,7 +207,8 @@ class _ReceiptState extends State<_Receipt> {
                 width: 84,
                 height: 112,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const RqIconTile(icon: Icons.receipt_long_outlined, color: AppColors.brandTeal, size: 84),
+                errorBuilder: (_, __, ___) =>
+                    const RqIconTile(icon: Icons.receipt_long_outlined, color: AppColors.brandTeal, size: 84),
               ),
             ),
           ),
@@ -231,8 +236,10 @@ class _ReceiptState extends State<_Receipt> {
               const LinearProgressIndicator()
             else
               Wrap(spacing: AppSpacing.sm, children: <Widget>[
-                RqButton.ghost(label: l.receiptRetake, size: RqButtonSize.small, expand: false, onPressed: widget.onRetake),
-                RqButton.ghost(label: l.tooltipRemoveReceipt, size: RqButtonSize.small, expand: false, onPressed: widget.onRemove),
+                RqButton.ghost(
+                    label: l.receiptRetake, size: RqButtonSize.small, expand: false, onPressed: widget.onRetake),
+                RqButton.ghost(
+                    label: l.tooltipRemoveReceipt, size: RqButtonSize.small, expand: false, onPressed: widget.onRemove),
               ]),
           ]),
         ),

@@ -92,7 +92,8 @@ class _LeaveCard extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-              Text(manager && r.employeeName != null ? r.employeeName! : _kind(l, r.kind), style: AppTextStyles.bodyStrong),
+              Text(manager && r.employeeName != null ? r.employeeName! : _kind(l, r.kind),
+                  style: AppTextStyles.bodyStrong),
               const SizedBox(height: AppSpacing.xs),
               Text(
                 <String>[
@@ -132,7 +133,8 @@ class _LeaveCard extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
-              child: RqButton.ghost(label: l.attendanceReject, onPressed: busy ? null : () => cubit.decide(r.id, false)),
+              child:
+                  RqButton.ghost(label: l.attendanceReject, onPressed: busy ? null : () => cubit.decide(r.id, false)),
             ),
           ]),
         ] else if (pending) ...<Widget>[

@@ -42,8 +42,7 @@ class InboxCubit extends LoadCubit<InboxView> {
       _known = null; // Someone may connect one on the web meanwhile.
       return right((chats: const <Chat>[], setup: setup, hasMore: false));
     }
-    return (await _chats(filter, platform: platform, search: search, max: _max))
-        .map((List<Chat> c) {
+    return (await _chats(filter, platform: platform, search: search, max: _max)).map((List<Chat> c) {
       unawaited(_photosFor(c));
       return (chats: _dressed(c), setup: setup, hasMore: c.length >= _max);
     });
@@ -111,6 +110,7 @@ class ThreadCubit extends LoadCubit<ThreadView> {
     _aiReady ??= canAnswer ? (await _setup()).toNullable()?.aiReady : false;
     // Someone who only looks must not tell the customer it was read.
     if (canAnswer && (r.toNullable()?.chat.unread ?? 0) > 0) await _read(id);
-    return r.map((ChatThread t) => (chat: t.chat, messages: t.messages, canAnswer: canAnswer, aiReady: _aiReady ?? false));
+    return r
+        .map((ChatThread t) => (chat: t.chat, messages: t.messages, canAnswer: canAnswer, aiReady: _aiReady ?? false));
   }
 }

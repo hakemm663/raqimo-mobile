@@ -16,7 +16,9 @@ void main() {
   });
 
   test('the best month is a finished one that left money', () {
-    expect(bestMonth(<CashFlowPoint>[_p(2026, 12, 100, 40), _p(2027, 1, 90, 80), _p(2027, 2, 999, 0)], today)?.month.month, 12);
+    expect(
+        bestMonth(<CashFlowPoint>[_p(2026, 12, 100, 40), _p(2027, 1, 90, 80), _p(2027, 2, 999, 0)], today)?.month.month,
+        12);
     expect(bestMonth(<CashFlowPoint>[_p(2026, 12, 10, 40), _p(2027, 1, 0, 80)], today), isNull);
     expect(bestMonth(<CashFlowPoint>[_p(2027, 1, 90, 80), _p(2027, 2, 9, 0)], today), isNull);
   });

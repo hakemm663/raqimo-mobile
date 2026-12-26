@@ -24,7 +24,8 @@ class EmployeeRepositoryImpl implements EmployeeRepository {
   @override
   Future<Either<Failure, Employee>> employee(String id) => _guard(() => _remote.employee(id));
   @override
-  Future<Either<Failure, Employee>> update(String id, EmployeeFields fields) => _guard(() => _remote.update(id, fields));
+  Future<Either<Failure, Employee>> update(String id, EmployeeFields fields) =>
+      _guard(() => _remote.update(id, fields));
   @override
   Future<Either<Failure, Employee>> archive(String id) => _guard(() => _remote.archive(id));
   @override

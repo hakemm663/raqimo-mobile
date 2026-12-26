@@ -157,9 +157,17 @@ class _ProposalFormPageState extends State<ProposalFormPage> {
           ],
           Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: <Widget>[
             RqButton.secondary(
-                label: l.propFromCatalog, icon: Icons.inventory_2_outlined, size: RqButtonSize.small, expand: false, onPressed: _addProduct),
+                label: l.propFromCatalog,
+                icon: Icons.inventory_2_outlined,
+                size: RqButtonSize.small,
+                expand: false,
+                onPressed: _addProduct),
             RqButton.secondary(
-                label: l.propOwnLine, icon: Icons.add_rounded, size: RqButtonSize.small, expand: false, onPressed: () => _line(_lines.length)),
+                label: l.propOwnLine,
+                icon: Icons.add_rounded,
+                size: RqButtonSize.small,
+                expand: false,
+                onPressed: () => _line(_lines.length)),
           ]),
           gap,
           RqMoneyField(

@@ -35,9 +35,7 @@ class _OfflineRepo implements BusinessRepository {
   }
 
   @override
-  Future<Either<Failure, BusinessSummary>> createBusiness(
-          {required String name}) =>
-      throw UnimplementedError();
+  Future<Either<Failure, BusinessSummary>> createBusiness({required String name}) => throw UnimplementedError();
 }
 
 class _NoAuth implements AuthRepository {
@@ -58,18 +56,14 @@ class _SignedIn extends Cubit<AuthState> implements AuthCubit {
 }
 
 void main() {
-  testWidgets(
-      'a failed business load stops at the gate with Retry, not a skeleton',
-      (WidgetTester tester) async {
+  testWidgets('a failed business load stops at the gate with Retry, not a skeleton', (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
-    final LocalSettingsStore store =
-        LocalSettingsStore(await SharedPreferences.getInstance());
+    final LocalSettingsStore store = LocalSettingsStore(await SharedPreferences.getInstance());
     final _OfflineRepo repo = _OfflineRepo();
-    final BusinessContextCubit business = BusinessContextCubit(
-        GetBusinesses(repo), CreateBusiness(repo), store, SnapshotStore.memory());
+    final BusinessContextCubit business =
+        BusinessContextCubit(GetBusinesses(repo), CreateBusiness(repo), store, SnapshotStore.memory());
     final _SignedIn auth = _SignedIn();
-    final GoRouter router = buildAppRouter(
-        authCubit: auth, businessContext: business, onboardingSeen: () => true);
+    final GoRouter router = buildAppRouter(authCubit: auth, businessContext: business, onboardingSeen: () => true);
     addTearDown(() {
       router.dispose();
       unawaited(business.close());

@@ -79,8 +79,7 @@ class ChatCubit extends Cubit<ChatState> {
   Future<void> send(String text, {String locale = 'en'}) async {
     if (text.trim().isEmpty) return;
     final ChatState current = state;
-    final List<ChatMessage> existing =
-        current is ChatLoaded ? current.messages : <ChatMessage>[];
+    final List<ChatMessage> existing = current is ChatLoaded ? current.messages : <ChatMessage>[];
 
     await _cancelStream();
 
@@ -203,13 +202,12 @@ class ChatCubit extends Cubit<ChatState> {
       final String id = current.streamingTurnId!;
       final int idx = current.messages.indexWhere((ChatMessage m) => m.id == id);
       if (idx != -1) {
-        final ChatMessage aborted =
-            current.messages[idx].copyWith(streamStatus: ChatStreamStatus.aborted);
+        final ChatMessage aborted = current.messages[idx].copyWith(streamStatus: ChatStreamStatus.aborted);
         emit(current.upsertMessage(aborted).copyWith(
-          sending: false,
-          streaming: false,
-          clearStreamingTurnId: true,
-        ));
+              sending: false,
+              streaming: false,
+              clearStreamingTurnId: true,
+            ));
         return;
       }
     }
@@ -229,8 +227,8 @@ class ChatCubit extends Cubit<ChatState> {
     if (!_inFlight.add(proposalId)) return;
 
     // Show "Saving…" with both buttons disabled.
-    emit(_setProposal(current, proposalId,
-        (AiProposal p) => p.copyWith(outcome: ProposalOutcome.saving, clearFailure: true)));
+    emit(_setProposal(
+        current, proposalId, (AiProposal p) => p.copyWith(outcome: ProposalOutcome.saving, clearFailure: true)));
 
     final Either<Failure, Unit> result = await _confirmProposal(proposalId);
     _inFlight.remove(proposalId);
@@ -241,7 +239,9 @@ class ChatCubit extends Cubit<ChatState> {
         final String reason = f is NetworkFailure
             ? ChatErrorReason.proposalMaybeSaved
             : mapFailureToMessage(f, fallback: ChatErrorReason.proposalSaveFailed);
-        emit(_setProposal(state as ChatLoaded, proposalId,
+        emit(_setProposal(
+            state as ChatLoaded,
+            proposalId,
             (AiProposal p) => p.copyWith(
                   outcome: ProposalOutcome.pending,
                   failureReason: reason,
@@ -261,8 +261,8 @@ class ChatCubit extends Cubit<ChatState> {
     if (current is! ChatLoaded) return;
     if (!_inFlight.add(proposalId)) return;
 
-    emit(_setProposal(current, proposalId,
-        (AiProposal p) => p.copyWith(outcome: ProposalOutcome.saving, clearFailure: true)));
+    emit(_setProposal(
+        current, proposalId, (AiProposal p) => p.copyWith(outcome: ProposalOutcome.saving, clearFailure: true)));
 
     final Either<Failure, Unit> result = await _rejectProposal(proposalId);
     _inFlight.remove(proposalId);
@@ -270,9 +270,10 @@ class ChatCubit extends Cubit<ChatState> {
 
     result.fold(
       (Failure f) {
-        final String reason =
-            mapFailureToMessage(f, fallback: ChatErrorReason.proposalCancelFailed);
-        emit(_setProposal(state as ChatLoaded, proposalId,
+        final String reason = mapFailureToMessage(f, fallback: ChatErrorReason.proposalCancelFailed);
+        emit(_setProposal(
+            state as ChatLoaded,
+            proposalId,
             (AiProposal p) => p.copyWith(
                   outcome: ProposalOutcome.pending,
                   failureReason: reason,
@@ -325,8 +326,7 @@ class ChatCubit extends Cubit<ChatState> {
     if (cur is! ChatLoaded) return;
     final int idx = cur.messages.indexWhere((ChatMessage m) => m.id == assistantId);
     if (idx == -1) return;
-    final ChatMessage updated =
-        cur.messages[idx].copyWith(streamStatus: ChatStreamStatus.streaming);
+    final ChatMessage updated = cur.messages[idx].copyWith(streamStatus: ChatStreamStatus.streaming);
     emit(cur.upsertMessage(updated).copyWith(streaming: true));
   }
 
@@ -337,14 +337,13 @@ class ChatCubit extends Cubit<ChatState> {
     final int idx = cur.messages.indexWhere((ChatMessage m) => m.id == assistantId);
     if (idx == -1) return;
     // Keep whatever partial answer arrived; just change status.
-    final ChatMessage interrupted =
-        cur.messages[idx].copyWith(streamStatus: ChatStreamStatus.error);
+    final ChatMessage interrupted = cur.messages[idx].copyWith(streamStatus: ChatStreamStatus.error);
     emit(cur.upsertMessage(interrupted).copyWith(
-      sending: false,
-      streaming: false,
-      clearStreamingTurnId: true,
-      sendError: reason,
-    ));
+          sending: false,
+          streaming: false,
+          clearStreamingTurnId: true,
+          sendError: reason,
+        ));
   }
 
   void _setErrorReason(String assistantId, String reason) {
@@ -353,14 +352,13 @@ class ChatCubit extends Cubit<ChatState> {
     if (cur is! ChatLoaded) return;
     final int idx = cur.messages.indexWhere((ChatMessage m) => m.id == assistantId);
     if (idx == -1) return;
-    final ChatMessage errMsg =
-        cur.messages[idx].copyWith(streamStatus: ChatStreamStatus.error);
+    final ChatMessage errMsg = cur.messages[idx].copyWith(streamStatus: ChatStreamStatus.error);
     emit(cur.upsertMessage(errMsg).copyWith(
-      sending: false,
-      streaming: false,
-      clearStreamingTurnId: true,
-      sendError: reason,
-    ));
+          sending: false,
+          streaming: false,
+          clearStreamingTurnId: true,
+          sendError: reason,
+        ));
   }
 
   void _applyEvent(String assistantId, AiStreamEvent event) {
@@ -410,14 +408,13 @@ class ChatCubit extends Cubit<ChatState> {
           suggestions: done.suggestions,
         );
         emit(cur.upsertMessage(finished).copyWith(
-          sending: false,
-          streaming: false,
-          clearStreamingTurnId: true,
-        ));
+              sending: false,
+              streaming: false,
+              clearStreamingTurnId: true,
+            ));
 
       case AiStreamErrorEvent(:final String message):
-        _setErrorReason(
-            assistantId, message.isNotEmpty ? message : ChatErrorReason.streamServerError);
+        _setErrorReason(assistantId, message.isNotEmpty ? message : ChatErrorReason.streamServerError);
     }
   }
 
@@ -444,19 +441,17 @@ class ChatCubit extends Cubit<ChatState> {
         if (cur is! ChatLoaded) return;
         final int idx = cur.messages.indexWhere((ChatMessage m) => m.id == assistantId);
         if (idx != -1) {
-          final ChatMessage errMsg =
-              cur.messages[idx].copyWith(streamStatus: ChatStreamStatus.error);
+          final ChatMessage errMsg = cur.messages[idx].copyWith(streamStatus: ChatStreamStatus.error);
           emit(cur.upsertMessage(errMsg).copyWith(
-            sending: false,
-            streaming: false,
-            clearStreamingTurnId: true,
-            sendError: mapFailureToMessage(f, fallback: ChatErrorReason.streamServerError),
-          ));
+                sending: false,
+                streaming: false,
+                clearStreamingTurnId: true,
+                sendError: mapFailureToMessage(f, fallback: ChatErrorReason.streamServerError),
+              ));
         }
       },
       (AiAskResult res) {
-        _conversationId =
-            res.conversationId.isNotEmpty ? res.conversationId : _conversationId;
+        _conversationId = res.conversationId.isNotEmpty ? res.conversationId : _conversationId;
         final ChatState cur = state;
         if (cur is! ChatLoaded) return;
         final int idx = cur.messages.indexWhere((ChatMessage m) => m.id == assistantId);
@@ -470,17 +465,16 @@ class ChatCubit extends Cubit<ChatState> {
           streamStatus: ChatStreamStatus.done,
         );
         emit(cur.upsertMessage(replacement).copyWith(
-          sending: false,
-          streaming: false,
-          clearStreamingTurnId: true,
-        ));
+              sending: false,
+              streaming: false,
+              clearStreamingTurnId: true,
+            ));
       },
     );
   }
 
   /// Apply [transform] to the proposal with [proposalId] in every message.
-  ChatLoaded _setProposal(
-      ChatLoaded state, String proposalId, AiProposal Function(AiProposal) transform) {
+  ChatLoaded _setProposal(ChatLoaded state, String proposalId, AiProposal Function(AiProposal) transform) {
     final List<ChatMessage> updated = state.messages.map((ChatMessage m) {
       if (m.proposals.isEmpty) return m;
       bool changed = false;
@@ -501,8 +495,7 @@ class ChatCubit extends Cubit<ChatState> {
         401 || 403 => const _SedError(ChatErrorReason.streamErrorAuth),
         402 => const _SedError(ChatErrorReason.streamErrorPayment),
         429 => const _SedError(ChatErrorReason.streamErrorRate),
-        400 => _SedError(
-            err.message.isNotEmpty ? err.message : ChatErrorReason.streamErrorValidation),
+        400 => _SedError(err.message.isNotEmpty ? err.message : ChatErrorReason.streamErrorValidation),
         404 => const _SedFallback(),
         _ => const _SedFallback(),
       };

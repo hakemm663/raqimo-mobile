@@ -40,7 +40,8 @@ class RegularCostsPage extends StatelessWidget {
     final RegularCostsCubit cubit = context.read<RegularCostsCubit>();
     return Scaffold(
       appBar: RqAppBar(title: l.costsTitle, actions: <Widget>[
-        if (canWrite) RqIconChip(tooltip: l.costsAdd, onTap: () => _edit(context), child: const Icon(Icons.add_rounded)),
+        if (canWrite)
+          RqIconChip(tooltip: l.costsAdd, onTap: () => _edit(context), child: const Icon(Icons.add_rounded)),
       ]),
       body: RqRefresh(
         onRefresh: () => cubit.load(quiet: true),
@@ -52,7 +53,10 @@ class RegularCostsPage extends StatelessWidget {
                 FixedState<RegularCosts>(:final Failure failure?) => SliverFillRemaining(
                     hasScrollBody: false,
                     child: RqErrorState(
-                        title: l.costsLoadError, message: failureText(l, failure), retryLabel: l.retry, onRetry: cubit.load),
+                        title: l.costsLoadError,
+                        message: failureText(l, failure),
+                        retryLabel: l.retry,
+                        onRetry: cubit.load),
                   ),
                 FixedState<RegularCosts>(data: null) => const SliverPadding(
                     padding: AppSpacing.page, sliver: SliverToBoxAdapter(child: RqSkeleton(height: 220, radius: 20))),
@@ -69,7 +73,8 @@ class RegularCostsPage extends StatelessWidget {
                 FixedState<RegularCosts>(:final RegularCosts data?) => SliverPadding(
                     padding: AppSpacing.page,
                     sliver: SliverList.list(children: <Widget>[
-                      Text(l.costsAbout(formatMoney(data.monthlyTotal, currencyCode: currency)), style: AppTextStyles.title),
+                      Text(l.costsAbout(formatMoney(data.monthlyTotal, currencyCode: currency)),
+                          style: AppTextStyles.title),
                       const SizedBox(height: AppSpacing.md),
                       RqCard(
                         padding: EdgeInsets.zero,
@@ -79,7 +84,8 @@ class RegularCostsPage extends StatelessWidget {
                             RqListRow(
                               leading: RqIconTile(
                                   icon: expenseCategoryIcon(c.category),
-                                  color: c.status == CostStatus.active ? AppColors.moneyOut : AppColors.darkTextTertiary),
+                                  color:
+                                      c.status == CostStatus.active ? AppColors.moneyOut : AppColors.darkTextTertiary),
                               title: isolateText(c.name),
                               subtitle: <String>[
                                 _every(l, c.frequency),
@@ -184,7 +190,10 @@ class _CostFormState extends State<_CostForm> {
           inputFormatters: numberInput(),
           onChanged: (_) => setState(() {}),
         ),
-        if (_started) ...<Widget>[const SizedBox(height: AppSpacing.xs), Text(l.costsAmountHint, style: AppTextStyles.caption)],
+        if (_started) ...<Widget>[
+          const SizedBox(height: AppSpacing.xs),
+          Text(l.costsAmountHint, style: AppTextStyles.caption)
+        ],
         gap,
         RqSelect<String>(
           label: l.category,
@@ -204,7 +213,8 @@ class _CostFormState extends State<_CostForm> {
             sheetTitle: l.costsHow,
             value: _frequency,
             options: <RqSelectOption<CostFrequency>>[
-              for (final CostFrequency f in CostFrequency.values) RqSelectOption<CostFrequency>(value: f, label: _every(l, f)),
+              for (final CostFrequency f in CostFrequency.values)
+                RqSelectOption<CostFrequency>(value: f, label: _every(l, f)),
             ],
             onChanged: (CostFrequency v) => setState(() => _frequency = v),
           ),
@@ -270,7 +280,9 @@ class _CostFormState extends State<_CostForm> {
             Expanded(
               child: RqButton.secondary(
                 label: cost.status == CostStatus.active ? l.costsPause : l.costsResume,
-                onPressed: _busy ? null : () => _run(() => widget.cubit.pause(cost.id, paused: cost.status == CostStatus.active)),
+                onPressed: _busy
+                    ? null
+                    : () => _run(() => widget.cubit.pause(cost.id, paused: cost.status == CostStatus.active)),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),

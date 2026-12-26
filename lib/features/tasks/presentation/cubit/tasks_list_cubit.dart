@@ -5,8 +5,7 @@ import '../../../../core/error/failures.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../../../workspace/domain/entities/workspace_entities.dart' show WorkTask, WorkspaceAccess;
 import '../../../workspace/domain/usecases/workspace_usecases.dart' show GetWorkspaceAccess;
-import '../../../workspace/presentation/cubit/workspace_cubits.dart'
-    show OsState, OsLoading, OsLoaded, OsFailed;
+import '../../../workspace/presentation/cubit/workspace_cubits.dart' show OsState, OsLoading, OsLoaded, OsFailed;
 import '../../domain/entities/task.dart';
 import '../../domain/usecases/work_task_usecases.dart';
 
@@ -57,7 +56,9 @@ class TasksListCubit extends Cubit<OsState<TasksData>> {
         await (
       _tasks(team ? false : true),
       _projects(const NoParams()),
-      access.isManager ? _workload(const NoParams()) : Future<Either<Failure, Workload>>.value(left(const CacheFailure())),
+      access.isManager
+          ? _workload(const NoParams())
+          : Future<Either<Failure, Workload>>.value(left(const CacheFailure())),
     ).wait;
     // Tasks are the spine; projects and workload are a bonus and never fail the page.
     return t.map((List<WorkTask> tasks) => (
@@ -89,7 +90,9 @@ class TasksListCubit extends Cubit<OsState<TasksData>> {
     if (isClosed || run != _run) return;
     final OsState<TasksData> now = state;
     emit(r.fold(
-      (Failure f) => now is OsLoaded<TasksData> ? OsLoaded<TasksData>(now.data, actionError: quiet ? null : f) : OsFailed<TasksData>(f),
+      (Failure f) => now is OsLoaded<TasksData>
+          ? OsLoaded<TasksData>(now.data, actionError: quiet ? null : f)
+          : OsFailed<TasksData>(f),
       (TasksData d) => OsLoaded<TasksData>(d),
     ));
   }
@@ -118,6 +121,14 @@ class TasksListCubit extends Cubit<OsState<TasksData>> {
   Future<bool> create(CreateTaskParams params) => _act(() => _create(params));
 
   /// Finish a task, or re-open it (Undo); always re-reads the server's answer.
-  Future<bool> setStatus(String id, String status) =>
-      _act(() => _update((id: id, title: null, description: null, status: status, priority: null, projectId: null, assigneeUserId: null, dueDate: null)));
+  Future<bool> setStatus(String id, String status) => _act(() => _update((
+        id: id,
+        title: null,
+        description: null,
+        status: status,
+        priority: null,
+        projectId: null,
+        assigneeUserId: null,
+        dueDate: null
+      )));
 }

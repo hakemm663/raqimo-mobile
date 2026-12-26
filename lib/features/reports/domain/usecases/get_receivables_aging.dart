@@ -9,6 +9,5 @@ class GetReceivablesAging implements UseCase<List<AgingBucket>, NoParams> {
   final ReportsRepository _repository;
 
   @override
-  Future<Either<Failure, List<AgingBucket>>> call(NoParams params) =>
-      _repository.getReceivablesAging();
+  Future<Either<Failure, List<AgingBucket>>> call(NoParams params) => _repository.getReceivablesAging();
 }

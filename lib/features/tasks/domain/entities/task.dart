@@ -54,9 +54,8 @@ class TaskDetail {
   bool get isClosed => status == 'done' || status == 'cancelled';
 
   /// Done subtasks over total; null when there are none.
-  ({int done, int total})? get checklist => subtasks.isEmpty
-      ? null
-      : (done: subtasks.where((TaskLink s) => s.isDone).length, total: subtasks.length);
+  ({int done, int total})? get checklist =>
+      subtasks.isEmpty ? null : (done: subtasks.where((TaskLink s) => s.isDone).length, total: subtasks.length);
 }
 
 /// A project, for the filter chips and the create sheet picker.

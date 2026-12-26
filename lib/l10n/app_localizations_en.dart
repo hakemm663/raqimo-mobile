@@ -111,8 +111,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authResetPasswordTitle => 'Reset password';
 
   @override
-  String get authResetPasswordBody =>
-      'Enter your email and we\'ll send you a reset link.';
+  String get authResetPasswordBody => 'Enter your email and we\'ll send you a reset link.';
 
   @override
   String get authSendResetLink => 'Send reset link';
@@ -302,12 +301,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get vatBusinessRateNote =>
-      'Your business rate — change it in Business profile';
+  String get vatBusinessRateNote => 'Your business rate — change it in Business profile';
 
   @override
-  String get noVatNote =>
-      'No VAT is added. To charge VAT, set your rate in Business profile.';
+  String get noVatNote => 'No VAT is added. To charge VAT, set your rate in Business profile.';
 
   @override
   String get applyVat => 'Apply VAT';
@@ -349,8 +346,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createInvoice => 'Create invoice';
 
   @override
-  String get createInvoiceNote =>
-      'Next you can share it by link, WhatsApp or PDF.';
+  String get createInvoiceNote => 'Next you can share it by link, WhatsApp or PDF.';
 
   @override
   String get itemDescription => 'Description';
@@ -389,8 +385,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voidInvoiceTitle => 'Void this invoice?';
 
   @override
-  String get voidInvoiceBody =>
-      'This marks the invoice as void. Any payments remain. This action cannot be undone.';
+  String get voidInvoiceBody => 'This marks the invoice as void. Any payments remain. This action cannot be undone.';
 
   @override
   String get voidAction => 'Void';
@@ -399,8 +394,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get removePaymentTitle => 'Remove this payment?';
 
   @override
-  String get removePaymentBody =>
-      'The invoice will go back to its previous state.';
+  String get removePaymentBody => 'The invoice will go back to its previous state.';
 
   @override
   String get dates => 'Dates';
@@ -435,8 +429,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldNotCreateShareLink => 'Could not create a share link.';
 
   @override
-  String get invoiceSentShareLink =>
-      'Invoice sent — share the link with your customer';
+  String get invoiceSentShareLink => 'Invoice sent — share the link with your customer';
 
   @override
   String get invoiceVoided => 'Invoice voided';
@@ -545,8 +538,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noExpensesYet => 'No expenses yet';
 
   @override
-  String get trackExpensesBody =>
-      'Track your business expenses to see accurate profit & loss.';
+  String get trackExpensesBody => 'Track your business expenses to see accurate profit & loss.';
 
   @override
   String get recordFirstExpense => 'Record first expense';
@@ -588,8 +580,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readingReceipt => 'Reading the receipt…';
 
   @override
-  String get receiptStoredPrivately =>
-      'Stored privately — only your team can see it.';
+  String get receiptStoredPrivately => 'Stored privately — only your team can see it.';
 
   @override
   String get takePhoto => 'Take a photo';
@@ -598,8 +589,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseFromPhotos => 'Choose from photos';
 
   @override
-  String get cameraPermissionError =>
-      'Couldn\'t open the camera or photos. Check Raqimo\'s permission in Settings.';
+  String get cameraPermissionError => 'Couldn\'t open the camera or photos. Check Raqimo\'s permission in Settings.';
 
   @override
   String get receiptTooLarge => 'Receipts must be 8 MB or smaller.';
@@ -707,8 +697,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountAndSecurity => 'Account & security';
 
   @override
-  String get accountAndSecuritySubtitle =>
-      'Owner details, contact & delete account';
+  String get accountAndSecuritySubtitle => 'Owner details, contact & delete account';
 
   @override
   String get sectionAppearance => 'Appearance';
@@ -729,8 +718,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOutTitle => 'Sign out?';
 
   @override
-  String get signOutBody =>
-      'You will need to sign in again to access your account.';
+  String get signOutBody => 'You will need to sign in again to access your account.';
 
   @override
   String get themeLabel => 'Theme';
@@ -760,8 +748,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiConfirmProceed => 'Tap Confirm to proceed.';
 
   @override
-  String get aiMissingDetails =>
-      'Tell Raqimo AI the missing details to fix this.';
+  String get aiMissingDetails => 'Tell Raqimo AI the missing details to fix this.';
 
   @override
   String get aiItem => 'Item';
@@ -791,16 +778,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsEmptyTitle => 'No notifications yet';
 
   @override
-  String get notificationsEmptyBody =>
-      'Share an invoice link and we\'ll tell you here when your customer opens it.';
+  String get notificationsEmptyBody => 'Share an invoice link and we\'ll tell you here when your customer opens it.';
 
   @override
   String get invoiceDraftBannerText =>
       'This is a draft. It isn\'t counted as money owed and has no link until you send it.';
 
   @override
-  String whatsAppInvoiceMessage(
-      String name, String number, String amount, String url) {
+  String whatsAppInvoiceMessage(String name, String number, String amount, String url) {
     return 'Hi $name, here is your invoice $number for $amount:\n$url';
   }
 
@@ -894,8 +879,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeAiRecordExpensePrompt => 'Record a new expense';
 
   @override
-  String get homeAiCheckupPrompt =>
-      'Give me a quick check-up of my business — what needs my attention right now?';
+  String get homeAiCheckupPrompt => 'Give me a quick check-up of my business — what needs my attention right now?';
 
   @override
   String get homeGetPaidFaster => '💸 Get paid faster';
@@ -950,15 +934,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeBestCustomers => '🏆 Your best customers';
 
   @override
-  String get homeBestCustomersEmpty =>
-      'No customer activity in this period yet.';
+  String get homeBestCustomersEmpty => 'No customer activity in this period yet.';
 
   @override
   String get homeMoneyOnTheWay => '📅 When you\'ll get paid';
 
   @override
-  String get homeMoneyOnTheWayEmpty =>
-      'Nothing outstanding — you\'re all caught up.';
+  String get homeMoneyOnTheWayEmpty => 'Nothing outstanding — you\'re all caught up.';
 
   @override
   String get homeCashForecast => '🚀 Money on its way';
@@ -970,8 +952,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSmartTips => '💡 Smart tips';
 
   @override
-  String get homeSmartTipsEmpty =>
-      'Nothing to flag right now — you\'re on track.';
+  String get homeSmartTipsEmpty => 'Nothing to flag right now — you\'re on track.';
 
   @override
   String get productsTitle => 'Products & Services';
@@ -1045,8 +1026,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteProductTitle => 'Delete this product?';
 
   @override
-  String get deleteProductBody =>
-      'If it\'s been used in invoices it will be archived, not deleted.';
+  String get deleteProductBody => 'If it\'s been used in invoices it will be archived, not deleted.';
 
   @override
   String marginLabel(String pct) {
@@ -1080,8 +1060,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noActiveProducts => 'No products match your search.';
 
   @override
-  String get pdfCouldNotBeCreated =>
-      'The PDF couldn\'t be created. Please try again.';
+  String get pdfCouldNotBeCreated => 'The PDF couldn\'t be created. Please try again.';
 
   @override
   String get reportsInBriefTitle => 'This Period in Brief';
@@ -1111,22 +1090,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifSettingsMasterLabel => 'Push notifications';
 
   @override
-  String get notifSettingsMasterSubtitle =>
-      'Receive notifications on this device';
+  String get notifSettingsMasterSubtitle => 'Receive notifications on this device';
 
   @override
   String get notifSettingsTypesSectionTitle => 'What you want to hear about';
 
   @override
-  String get notifSettingsPermissionBanner =>
-      'Notifications are blocked. Enable them in your device settings.';
+  String get notifSettingsPermissionBanner => 'Notifications are blocked. Enable them in your device settings.';
 
   @override
   String get notifSettingsOpenSettings => 'Open Settings';
 
   @override
-  String get notifSettingsOsInstructions =>
-      'Go to Settings → Notifications → Raqimo and enable notifications.';
+  String get notifSettingsOsInstructions => 'Go to Settings → Notifications → Raqimo and enable notifications.';
 
   @override
   String get saveChanges => 'Save changes';
@@ -1187,8 +1163,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccountDialogTitle => 'Delete account?';
 
   @override
-  String get deleteAccountDialogBody =>
-      'This is permanent and cannot be undone. Type \"delete\" to confirm.';
+  String get deleteAccountDialogBody => 'This is permanent and cannot be undone. Type \"delete\" to confirm.';
 
   @override
   String get googleLabel => 'Google';
@@ -1253,8 +1228,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bpLogoTitle => 'Business logo';
 
   @override
-  String get bpLogoSubtitle =>
-      'PNG, JPG or WebP · up to 5 MB. Appears on your invoices.';
+  String get bpLogoSubtitle => 'PNG, JPG or WebP · up to 5 MB. Appears on your invoices.';
 
   @override
   String get bpChangeLogo => 'Change logo';
@@ -1371,16 +1345,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ppLastUpdated => 'Last updated: 1 October 2025';
 
   @override
-  String get homeSendReminderPrompt =>
-      'Draft a payment reminder for my most overdue customer and help me send it.';
+  String get homeSendReminderPrompt => 'Draft a payment reminder for my most overdue customer and help me send it.';
 
   @override
-  String get homeShareInvoicePrompt =>
-      'Help me share my latest unpaid invoice with my customer.';
+  String get homeShareInvoicePrompt => 'Help me share my latest unpaid invoice with my customer.';
 
   @override
-  String get homeRecordPaymentPrompt =>
-      'Help me record a payment on my top outstanding invoice.';
+  String get homeRecordPaymentPrompt => 'Help me record a payment on my top outstanding invoice.';
 
   @override
   String get aiChatTitle => 'Raqimo AI';
@@ -1420,12 +1391,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiChatSuggestion2 => 'Which invoices are overdue?';
 
   @override
-  String get aiChatSuggestion3 =>
-      'Draft a WhatsApp reminder for my oldest unpaid invoice';
+  String get aiChatSuggestion3 => 'Draft a WhatsApp reminder for my oldest unpaid invoice';
 
   @override
-  String get aiChatSuggestion4 =>
-      'What should I focus on to improve cash flow?';
+  String get aiChatSuggestion4 => 'What should I focus on to improve cash flow?';
 
   @override
   String get aiActionDone => 'Done — saved to your books.';
@@ -1544,8 +1513,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authSetNewPassword => 'Set a new password';
 
   @override
-  String get authSetNewPasswordSubtitle =>
-      'Choose a strong password for your account.';
+  String get authSetNewPasswordSubtitle => 'Choose a strong password for your account.';
 
   @override
   String get authNewPassword => 'New password';
@@ -1571,12 +1539,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gateErrorTitle => 'We couldn\'t open your business';
 
   @override
-  String get gateErrorBody =>
-      'Something went wrong on our side. Please try again.';
+  String get gateErrorBody => 'Something went wrong on our side. Please try again.';
 
   @override
-  String get gateOfflineBody =>
-      'You\'re offline. Check your connection and try again.';
+  String get gateOfflineBody => 'You\'re offline. Check your connection and try again.';
 
   @override
   String get gateEmptyTitle => 'Set up your business';
@@ -1715,8 +1681,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendReminderTitle => 'Send reminder';
 
   @override
-  String get sendReminderSubtitle =>
-      'Choose how to reach your customer. This will send a real message.';
+  String get sendReminderSubtitle => 'Choose how to reach your customer. This will send a real message.';
 
   @override
   String get reminderSentSuccess => 'Reminder sent';
@@ -1811,8 +1776,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get empHomeLocationGot => 'Location confirmed ✓';
 
   @override
-  String get empHomeLocationFailed =>
-      'No location — record submitted without it';
+  String get empHomeLocationFailed => 'No location — record submitted without it';
 
   @override
   String empHomeTasks(int count) {
@@ -1892,8 +1856,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deliveriesMineEmpty => 'No deliveries assigned';
 
   @override
-  String get deliveriesMineEmptyBody =>
-      'You\'ll get a notification when one is assigned.';
+  String get deliveriesMineEmptyBody => 'You\'ll get a notification when one is assigned.';
 
   @override
   String get deliveriesCustomer => 'Customer';
@@ -1986,8 +1949,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get posEmptyCart => 'Cart is empty';
 
   @override
-  String get posEmptyCartMessage =>
-      'Tap a product or scan a barcode to add items.';
+  String get posEmptyCartMessage => 'Tap a product or scan a barcode to add items.';
 
   @override
   String get posTotal => 'Total';
@@ -2035,8 +1997,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get posPaymentUnconfirmed => 'Payment Not Confirmed';
 
   @override
-  String get posPaymentUnconfirmedMessage =>
-      'The payment may have been recorded. Tap to check before trying again.';
+  String get posPaymentUnconfirmedMessage => 'The payment may have been recorded. Tap to check before trying again.';
 
   @override
   String get posRetryPayment => 'Check Payment';
@@ -2045,8 +2006,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get posOrderUnknown => 'Order Status Unknown';
 
   @override
-  String get posOrderUnknownMessage =>
-      'The order could not be confirmed. Check recent orders before continuing.';
+  String get posOrderUnknownMessage => 'The order could not be confirmed. Check recent orders before continuing.';
 
   @override
   String get posResetBasket => 'Reset Basket';
@@ -2195,8 +2155,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deliveriesNoCourier => 'No courier';
 
   @override
-  String get deliveriesLocationNotice =>
-      'Sharing your location while this delivery is on the way.';
+  String get deliveriesLocationNotice => 'Sharing your location while this delivery is on the way.';
 
   @override
   String get deliveriesAllDone => 'All done for today';
@@ -2506,20 +2465,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorTryAgain => 'Something went wrong. Please try again.';
 
   @override
-  String get errorOffline =>
-      'You\'re offline. Check your connection and try again.';
+  String get errorOffline => 'You\'re offline. Check your connection and try again.';
 
   @override
-  String get errorRemoteNotAllowed =>
-      'You\'re set to work on site. Ask your manager to allow working off site.';
+  String get errorRemoteNotAllowed => 'You\'re set to work on site. Ask your manager to allow working off site.';
 
   @override
   String get errorLocationRequired =>
       'This workplace needs your location to clock in. Turn on location for Raqimo and try again.';
 
   @override
-  String get errorOutsideWorkplace =>
-      'You\'re too far from the workplace to clock in on site.';
+  String get errorOutsideWorkplace => 'You\'re too far from the workplace to clock in on site.';
 
   @override
   String get errorAlreadyClockedIn => 'You\'re already clocked in.';
@@ -2537,8 +2493,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorAttendanceClosed => 'You already clocked out today.';
 
   @override
-  String get attendanceOffSiteNotice =>
-      'You\'re clocking in as off site. Your location is not recorded.';
+  String get attendanceOffSiteNotice => 'You\'re clocking in as off site. Your location is not recorded.';
 
   @override
   String get navSell => 'Sell';
@@ -2574,12 +2529,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountEmployeeSubtitle => 'Your name, phone and sign-in';
 
   @override
-  String get appleSignInUnavailable =>
-      'Apple sign-in isn\'t available now. Use your email.';
+  String get appleSignInUnavailable => 'Apple sign-in isn\'t available now. Use your email.';
 
   @override
-  String get googleSignInUnavailable =>
-      'Google sign-in isn\'t available now. Use your email.';
+  String get googleSignInUnavailable => 'Google sign-in isn\'t available now. Use your email.';
 
   @override
   String get continueWithGoogle => 'Continue with Google';
@@ -2606,8 +2559,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pushPermissionTitle => 'Stay in the loop';
 
   @override
-  String get pushPermissionBody =>
-      'Get an alert the moment a customer pays, an order comes in, or a task needs you.';
+  String get pushPermissionBody => 'Get an alert the moment a customer pays, an order comes in, or a task needs you.';
 
   @override
   String get pushPermissionAllow => 'Turn on alerts';
@@ -2756,8 +2708,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsManageOnWeb => 'Manage on the web';
 
   @override
-  String get reportsProfitNote =>
-      'Uses today\'s cost — not the same as cash flow';
+  String get reportsProfitNote => 'Uses today\'s cost — not the same as cash flow';
 
   @override
   String get reportsOther => 'Other';
@@ -2845,12 +2796,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attWeek => 'Last 7 days';
 
   @override
-  String get attMissingOut =>
-      'A day with an amber dot has no clock-out, so its hours are not counted.';
+  String get attMissingOut => 'A day with an amber dot has no clock-out, so its hours are not counted.';
 
   @override
-  String get attMissingOutToday =>
-      'You didn\'t clock out, so this day has no hours.';
+  String get attMissingOutToday => 'You didn\'t clock out, so this day has no hours.';
 
   @override
   String attDue(String date) {
@@ -2861,8 +2810,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attInProgress => 'In progress';
 
   @override
-  String get attPrivacy =>
-      'Raqimo reads your location only when you clock in at the workplace, never during the day.';
+  String get attPrivacy => 'Raqimo reads your location only when you clock in at the workplace, never during the day.';
 
   @override
   String attHm(int h, int m) {
@@ -3027,8 +2975,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aiProposalMaybeSaved =>
-      'Network error — it may have been saved. Check before confirming again.';
+  String get aiProposalMaybeSaved => 'Network error — it may have been saved. Check before confirming again.';
 
   @override
   String aiProposalCancelFailed(Object reason) {
@@ -3039,8 +2986,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiAnswerInterrupted => 'Answer was interrupted.';
 
   @override
-  String get aiStreamTimedOut =>
-      'No response for a while — the connection may have dropped.';
+  String get aiStreamTimedOut => 'No response for a while — the connection may have dropped.';
 
   @override
   String get aiProposalTask => 'Task';
@@ -3184,8 +3130,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attTooFarTitle => 'You\'re too far from the workplace';
 
   @override
-  String get attTooFarBody =>
-      'You can clock in off site instead. Your location will not be recorded.';
+  String get attTooFarBody => 'You can clock in off site instead. Your location will not be recorded.';
 
   @override
   String get attClockInOffSite => 'Clock in off site';
@@ -3433,8 +3378,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get empStatusArchived => 'Archived';
 
   @override
-  String get empArchivedNotice =>
-      'This employee is archived and has no access to this business.';
+  String get empArchivedNotice => 'This employee is archived and has no access to this business.';
 
   @override
   String get empToday => 'Today';
@@ -3574,8 +3518,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get empArchive => 'Archive';
 
   @override
-  String get empArchiveConfirm =>
-      'Archive this employee? They will lose access to this business.';
+  String get empArchiveConfirm => 'Archive this employee? They will lose access to this business.';
 
   @override
   String get empArchiveDone => 'Employee archived';
@@ -3623,8 +3566,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teamNoPeople => 'No employees yet';
 
   @override
-  String get teamNoPeopleBody =>
-      'Add your first employee to start tracking attendance and leave.';
+  String get teamNoPeopleBody => 'Add your first employee to start tracking attendance and leave.';
 
   @override
   String get teamNoMatches => 'No one matches your search';
@@ -3667,8 +3609,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teamSetWorkplaceTitle => 'Set your workplace';
 
   @override
-  String get teamSetWorkplaceBody =>
-      'Mark where the team clocks in. We read your location only when you tap below.';
+  String get teamSetWorkplaceBody => 'Mark where the team clocks in. We read your location only when you tap below.';
 
   @override
   String get teamUseMyLocation => 'Use my current location';
@@ -3714,8 +3655,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teamAddSuccess => 'Employee added';
 
   @override
-  String get teamInviteNote =>
-      'They get an email to set a password and sign in.';
+  String get teamInviteNote => 'They get an email to set a password and sign in.';
 
   @override
   String get teamAddName => 'Full name';
@@ -3730,8 +3670,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teamWorkplaceLabel => 'Workplace';
 
   @override
-  String get teamWorkplaceLegend =>
-      'Green in the area · amber outside · grey left for the day';
+  String get teamWorkplaceLegend => 'Green in the area · amber outside · grey left for the day';
 
   @override
   String get teamWorkplaceOffline => 'Couldn\'t load the workplace map';
@@ -3762,20 +3701,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teamAddressNoResults => 'No places found';
 
   @override
-  String get teamWorkplaceSaveConfirm =>
-      'Change the workplace? This changes who can clock in on site.';
+  String get teamWorkplaceSaveConfirm => 'Change the workplace? This changes who can clock in on site.';
 
   @override
-  String get teamWorkplaceSearchNone =>
-      'No address found. Try other words, or tap the map.';
+  String get teamWorkplaceSearchNone => 'No address found. Try other words, or tap the map.';
 
   @override
-  String get teamWorkplaceSaveFailed =>
-      'The workplace was not saved. Please try again.';
+  String get teamWorkplaceSaveFailed => 'The workplace was not saved. Please try again.';
 
   @override
-  String get teamWorkplacePickFirst =>
-      'Search, use your location or tap the map to place the pin.';
+  String get teamWorkplacePickFirst => 'Search, use your location or tap the map to place the pin.';
 
   @override
   String get teamChangeWorkplace => 'Change workplace';
@@ -3838,8 +3773,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deliveriesNoOrder => 'No order';
 
   @override
-  String get deliveriesOrderHint =>
-      'With an order, empty details are filled in from its customer.';
+  String get deliveriesOrderHint => 'With an order, empty details are filled in from its customer.';
 
   @override
   String get deliveriesCourier => 'Courier';
@@ -3863,8 +3797,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deliveriesPin => 'Customer\'s location (optional)';
 
   @override
-  String get deliveriesPinHint =>
-      'Tap the map where the customer is. They can also share it from the tracking link.';
+  String get deliveriesPinHint => 'Tap the map where the customer is. They can also share it from the tracking link.';
 
   @override
   String get deliveriesPinned => 'Location set. Tap again to move it.';
@@ -3956,8 +3889,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ordersDeliveredAsk => 'Mark this order as delivered?';
 
   @override
-  String get ordersDeliveredNote =>
-      'A delivered order is closed and can\'t be changed.';
+  String get ordersDeliveredNote => 'A delivered order is closed and can\'t be changed.';
 
   @override
   String get ordersCancel => 'Cancel order';
@@ -3966,8 +3898,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ordersCancelAsk => 'Cancel this order?';
 
   @override
-  String get ordersCancelNote =>
-      'Its products go back into stock. This can\'t be undone.';
+  String get ordersCancelNote => 'Its products go back into stock. This can\'t be undone.';
 
   @override
   String get ordersCancelDraftNote => 'This can\'t be undone.';
@@ -3986,8 +3917,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ordersEmpty => 'No orders here';
 
   @override
-  String get ordersEmptyBody =>
-      'Sales from the counter, WhatsApp and social media show up here.';
+  String get ordersEmptyBody => 'Sales from the counter, WhatsApp and social media show up here.';
 
   @override
   String get ordersOlder => 'Show older orders';
@@ -4072,8 +4002,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ordersConfirmNow => 'Confirm now';
 
   @override
-  String get ordersConfirmNowHint =>
-      'Takes the products out of stock. Turn off to save a draft.';
+  String get ordersConfirmNowHint => 'Takes the products out of stock. Turn off to save a draft.';
 
   @override
   String get ordersCreate => 'Create order';
@@ -4113,8 +4042,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanNoAccess => 'Raqimo can\'t use the camera';
 
   @override
-  String get scanNoAccessBody =>
-      'Allow the camera in Settings to scan barcodes.';
+  String get scanNoAccessBody => 'Allow the camera in Settings to scan barcodes.';
 
   @override
   String get scanOpenSettings => 'Open Settings';
@@ -4163,8 +4091,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillOpenTitle => 'Open your shift';
 
   @override
-  String get tillOpenBody =>
-      'Count the cash in the drawer before the first sale.';
+  String get tillOpenBody => 'Count the cash in the drawer before the first sale.';
 
   @override
   String get tillCashNow => 'Cash in the drawer now';
@@ -4213,8 +4140,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillClosedTitle => 'Shift closed';
 
   @override
-  String get tillManagerTold =>
-      'Your manager has been told about the difference.';
+  String get tillManagerTold => 'Your manager has been told about the difference.';
 
   @override
   String get tillNewShift => 'Open a new shift';
@@ -4371,12 +4297,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tillReturnUnpaid =>
-      'This sale is not fully paid. Record its payment before taking a return.';
+  String get tillReturnUnpaid => 'This sale is not fully paid. Record its payment before taking a return.';
 
   @override
-  String get tillReturnNothing =>
-      'Everything on this sale has already been returned.';
+  String get tillReturnNothing => 'Everything on this sale has already been returned.';
 
   @override
   String tillSold(String count) {
@@ -4452,8 +4376,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get counterEmpty => 'No counter sales in this period';
 
   @override
-  String get counterEmptyBody =>
-      'Sales your cashiers make show here as they happen.';
+  String get counterEmptyBody => 'Sales your cashiers make show here as they happen.';
 
   @override
   String get counterLoadError => 'Could not load the cashier sales';
@@ -4488,8 +4411,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEmpty => 'No stock movements yet';
 
   @override
-  String get stockEmptyBody =>
-      'Record what you receive. Every sale then takes it out by itself.';
+  String get stockEmptyBody => 'Record what you receive. Every sale then takes it out by itself.';
 
   @override
   String get stockLoadError => 'Could not load the stock';
@@ -4524,8 +4446,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get stockNotTracked =>
-      'This product\'s stock is not counted. Turn on \"Track stock\" in the product first.';
+  String get stockNotTracked => 'This product\'s stock is not counted. Turn on \"Track stock\" in the product first.';
 
   @override
   String get stockQtyIn => 'How many came in';
@@ -4579,8 +4500,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiptHeroTitle => 'Photograph the receipt';
 
   @override
-  String get receiptHeroBody =>
-      'Raqimo reads the amount, the date and the category. You check them.';
+  String get receiptHeroBody => 'Raqimo reads the amount, the date and the category. You check them.';
 
   @override
   String get receiptAdd => 'Add a receipt';
@@ -4607,16 +4527,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockSameCount => 'The count matches. Nothing to change.';
 
   @override
-  String get receiptRead =>
-      'We read the receipt. Check the details, then save.';
+  String get receiptRead => 'We read the receipt. Check the details, then save.';
 
   @override
-  String get receiptNotReceipt =>
-      'This does not look like a receipt. It is still attached.';
+  String get receiptNotReceipt => 'This does not look like a receipt. It is still attached.';
 
   @override
-  String get receiptUnreadable =>
-      'The receipt could not be read. Fill in the details yourself.';
+  String get receiptUnreadable => 'The receipt could not be read. Fill in the details yourself.';
 
   @override
   String get receiptNotUploaded =>
@@ -4674,8 +4591,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get costsEmpty => 'Set your rent once';
 
   @override
-  String get costsEmptyBody =>
-      'Raqimo adds it to your expenses on its day and reminds you before.';
+  String get costsEmptyBody => 'Raqimo adds it to your expenses on its day and reminds you before.';
 
   @override
   String get costsAdd => 'Add a regular cost';
@@ -4708,8 +4624,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get costsFirst => 'First payment';
 
   @override
-  String get costsFirstHint =>
-      'Pick a past date and the payments since then are added too.';
+  String get costsFirstHint => 'Pick a past date and the payments since then are added too.';
 
   @override
   String get costsAmountHint => 'A new amount applies from the next payment.';
@@ -4726,8 +4641,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get costsDeleteBody =>
-      'It stops from now on. What was already recorded stays in your expenses.';
+  String get costsDeleteBody => 'It stops from now on. What was already recorded stays in your expenses.';
 
   @override
   String get costsLoadError => 'Could not load the regular costs';
@@ -4777,8 +4691,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salEmpty => 'No employees yet';
 
   @override
-  String get salEmptyBody =>
-      'Add your team with their salaries, then record each month here.';
+  String get salEmptyBody => 'Add your team with their salaries, then record each month here.';
 
   @override
   String get salNoMove =>
@@ -4824,8 +4737,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseExport => 'Export as a table (CSV)';
 
   @override
-  String get expensePayroll =>
-      'This is the month\'s salaries. Change it from Salaries.';
+  String get expensePayroll => 'This is the month\'s salaries. Change it from Salaries.';
 
   @override
   String get expenseNone => 'No expense matches';
@@ -4969,8 +4881,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crmDealsEmpty => 'No deals yet';
 
   @override
-  String get crmDealsEmptyBody =>
-      'Add a sale you are working on, to know what money is coming.';
+  String get crmDealsEmptyBody => 'Add a sale you are working on, to know what money is coming.';
 
   @override
   String get crmNothingHere => 'Nothing here';
@@ -5011,15 +4922,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crmOpenInvoice => 'Open invoice';
 
   @override
-  String get crmInvoiceDraft =>
-      'Invoice saved as a draft. Check it, then send it.';
+  String get crmInvoiceDraft => 'Invoice saved as a draft. Check it, then send it.';
 
   @override
   String get crmLostWhy => 'Why was it lost?';
 
   @override
-  String get crmLostBody =>
-      'The reason shows in your sales insights, so you can fix it.';
+  String get crmLostBody => 'The reason shows in your sales insights, so you can fix it.';
 
   @override
   String get crmLostReason => 'Reason';
@@ -5068,8 +4977,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crmNextStep => 'Next step';
 
   @override
-  String get crmNoNextStep =>
-      'No next step. Deals without a follow-up usually stall.';
+  String get crmNoNextStep => 'No next step. Deals without a follow-up usually stall.';
 
   @override
   String get crmNoNextStepLead => 'Nothing planned with this person yet.';
@@ -5187,8 +5095,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crmFollowUpsEmpty => 'Nobody to follow up';
 
   @override
-  String get crmFollowUpsEmptyBody =>
-      'Plan your next calls so no lead goes cold.';
+  String get crmFollowUpsEmptyBody => 'Plan your next calls so no lead goes cold.';
 
   @override
   String get crmTodayProgress => 'Your calls for today';
@@ -5279,8 +5186,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crmQualify => 'Qualify';
 
   @override
-  String get crmQualifyBody =>
-      'They are interested and could buy. They move to prospects, and a deal tracks the sale.';
+  String get crmQualifyBody => 'They are interested and could buy. They move to prospects, and a deal tracks the sale.';
 
   @override
   String get crmOpenDeal => 'Open a deal';
@@ -5383,8 +5289,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatEmpty => 'No chats here';
 
   @override
-  String get chatEmptyBody =>
-      'When a customer writes to you, the chat appears here.';
+  String get chatEmptyBody => 'When a customer writes to you, the chat appears here.';
 
   @override
   String chatWaitingCount(int count) {
@@ -5460,22 +5365,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatCaption => 'Caption (optional)';
 
   @override
-  String get chatPhotoTooLarge =>
-      'This photo is over 8 MB. Choose a smaller one.';
+  String get chatPhotoTooLarge => 'This photo is over 8 MB. Choose a smaller one.';
 
   @override
   String get chatSaved => 'Saved replies';
 
   @override
-  String get chatSavedEmpty =>
-      'No saved replies yet. Add them on the Raqimo website.';
+  String get chatSavedEmpty => 'No saved replies yet. Add them on the Raqimo website.';
 
   @override
   String get chatSuggest => 'Suggest a reply with AI';
 
   @override
-  String get chatSuggestHandoff =>
-      'The AI thinks a person should answer this one';
+  String get chatSuggestHandoff => 'The AI thinks a person should answer this one';
 
   @override
   String get chatSuggestion => 'AI suggestion, not sent';
@@ -5490,8 +5392,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatTemplate => 'Send a template';
 
   @override
-  String get chatTemplatesEmpty =>
-      'No approved templates yet. Create them in WhatsApp Manager.';
+  String get chatTemplatesEmpty => 'No approved templates yet. Create them in WhatsApp Manager.';
 
   @override
   String chatBlank(String n) {
@@ -5508,8 +5409,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chatRuleClosed =>
-      'You can reply again when the customer writes to you.';
+  String get chatRuleClosed => 'You can reply again when the customer writes to you.';
 
   @override
   String chatWindowEnds(String time) {
@@ -5523,8 +5423,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatTryAgain => 'Try again';
 
   @override
-  String get chatMaybeSent =>
-      'The connection dropped. Check the chat before you send it again.';
+  String get chatMaybeSent => 'The connection dropped. Check the chat before you send it again.';
 
   @override
   String get chatStateSending => 'Sending';
@@ -5813,8 +5712,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get propDidSend => 'Did you send it?';
 
   @override
-  String get propDidSendBody =>
-      'Raqimo then marks it as sent and waits for the client’s answer.';
+  String get propDidSendBody => 'Raqimo then marks it as sent and waits for the client’s answer.';
 
   @override
   String get propNotYet => 'Not yet';
@@ -5844,8 +5742,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get propInvoiced => 'Invoice created with the same lines';
 
   @override
-  String get propAskInvoice =>
-      'Accepted. The owner or accountant can now turn it into an invoice.';
+  String get propAskInvoice => 'Accepted. The owner or accountant can now turn it into an invoice.';
 
   @override
   String get propDelete => 'Delete proposal';
@@ -6006,8 +5903,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repPeople => 'People';
 
   @override
-  String get repNoSources =>
-      'Add a source to each lead to see which channel brings buyers';
+  String get repNoSources => 'Add a source to each lead to see which channel brings buyers';
 
   @override
   String get repWonFrom => 'Won from these';
@@ -6059,8 +5955,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get subEndedBody =>
-      'Your data is safe. The free limits apply until you choose a plan.';
+  String get subEndedBody => 'Your data is safe. The free limits apply until you choose a plan.';
 
   @override
   String subCard(String last4) {
@@ -6127,8 +6022,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subWaiting => 'Waiting for the payment';
 
   @override
-  String get subWaitingBody =>
-      'Finish the payment in the browser, then come back here.';
+  String get subWaitingBody => 'Finish the payment in the browser, then come back here.';
 
   @override
   String get subCheckAgain => 'Check again';
@@ -6137,8 +6031,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subPaid => 'Payment confirmed. Your plan is active.';
 
   @override
-  String get subPayFailed =>
-      'The payment did not go through. You were not moved to the new plan.';
+  String get subPayFailed => 'The payment did not go through. You were not moved to the new plan.';
 
   @override
   String get subNotHere => 'Plans cannot be bought in this version of the app.';
@@ -6147,8 +6040,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subStopTitle => 'Stop the renewal?';
 
   @override
-  String get subStopBody =>
-      'You keep the plan until the period you paid for ends.';
+  String get subStopBody => 'You keep the plan until the period you paid for ends.';
 
   @override
   String get subStop => 'Stop renewal';
@@ -6322,8 +6214,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get secAdd => 'Add a password';
 
   @override
-  String get secAddHint =>
-      'You sign in with Google. Add a password to sign in with your email too.';
+  String get secAddHint => 'You sign in with Google. Add a password to sign in with your email too.';
 
   @override
   String get secCurrent => 'Current password';
@@ -6338,8 +6229,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get secSame => 'Choose a password different from the current one.';
 
   @override
-  String get secAgain =>
-      'For your safety, sign out and in again, then change it.';
+  String get secAgain => 'For your safety, sign out and in again, then change it.';
 
   @override
   String get secDone => 'Password changed';
@@ -6360,8 +6250,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get secUnlinkBody => 'You will sign in with your email and password.';
 
   @override
-  String get secUnlinkFirst =>
-      'Add a password first, or you could not sign in.';
+  String get secUnlinkFirst => 'Add a password first, or you could not sign in.';
 
   @override
   String get secGoogleFail => 'Google could not be linked. Please try again.';
@@ -6379,8 +6268,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get secOthers => 'Sign out everywhere else';
 
   @override
-  String get secOthersBody =>
-      'Every other phone and browser will need to sign in again.';
+  String get secOthersBody => 'Every other phone and browser will need to sign in again.';
 
   @override
   String get secOthersDone => 'Other devices are signed out';
@@ -6427,8 +6315,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get kbHeroHint =>
-      'The more it knows, the better it answers your customers.';
+  String get kbHeroHint => 'The more it knows, the better it answers your customers.';
 
   @override
   String get kbReady => 'Ready';
@@ -6452,8 +6339,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kbWebsiteField => 'Website address';
 
   @override
-  String get kbWebsiteHint =>
-      'Raqimo AI reads up to 15 pages: services, prices, questions and policies.';
+  String get kbWebsiteHint => 'Raqimo AI reads up to 15 pages: services, prices, questions and policies.';
 
   @override
   String get kbLearn => 'Learn my website';
@@ -6465,12 +6351,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kbLearning => 'Reading your website…';
 
   @override
-  String get kbLearningHint =>
-      'Usually under a minute. You can leave this page.';
+  String get kbLearningHint => 'Usually under a minute. You can leave this page.';
 
   @override
-  String get kbBadUrl =>
-      'Enter a full website address, like https://your-business.com';
+  String get kbBadUrl => 'Enter a full website address, like https://your-business.com';
 
   @override
   String kbLearned(int count, String date) {
@@ -6484,8 +6368,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get kbFailed =>
-      'The last read failed. Check the address and try again.';
+  String get kbFailed => 'The last read failed. Check the address and try again.';
 
   @override
   String get kbSlow => 'Reading takes too long. Please try again.';
@@ -6547,8 +6430,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kbAbout => 'What does your business do?';
 
   @override
-  String get kbAboutHint =>
-      'Services, what makes you different, areas you serve';
+  String get kbAboutHint => 'Services, what makes you different, areas you serve';
 
   @override
   String get kbIdeal => 'Who is your ideal customer?';
@@ -6560,12 +6442,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kbQuestions => 'Questions for every new lead';
 
   @override
-  String get kbQuestionsHint =>
-      'Asked one or two at a time; the answers are saved on the lead.';
+  String get kbQuestionsHint => 'Asked one or two at a time; the answers are saved on the lead.';
 
   @override
-  String get kbNoQuestions =>
-      'No questions yet. Raqimo AI uses its standard ones.';
+  String get kbNoQuestions => 'No questions yet. Raqimo AI uses its standard ones.';
 
   @override
   String get kbAddQuestion => 'Add a question';
@@ -6589,15 +6469,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kbSuggest => 'Suggest only';
 
   @override
-  String get kbSuggestHint =>
-      'It tells you what it would do. You do it yourself.';
+  String get kbSuggestHint => 'It tells you what it would do. You do it yourself.';
 
   @override
   String get kbApprove => 'Ask me first';
 
   @override
-  String get kbApproveHint =>
-      'It prepares the work. Nothing happens until you approve.';
+  String get kbApproveHint => 'It prepares the work. Nothing happens until you approve.';
 
   @override
   String get kbAuto => 'Autopilot';
@@ -6613,8 +6491,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kbOff => 'Not switched on yet';
 
   @override
-  String get kbOffHint =>
-      'The Raqimo server is not ready to keep this yet. Please try later.';
+  String get kbOffHint => 'The Raqimo server is not ready to keep this yet. Please try later.';
 
   @override
   String get kbLoadError => 'Could not load what the AI knows';
@@ -6629,8 +6506,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clEmpty => 'No checklists yet';
 
   @override
-  String get clEmptyHint =>
-      'Start with the ones made for your kind of business.';
+  String get clEmptyHint => 'Start with the ones made for your kind of business.';
 
   @override
   String get clSuggested => 'Add suggested checklists';
@@ -6740,16 +6616,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clDeleteTitle => 'Delete this checklist?';
 
   @override
-  String get clDeleteBody =>
-      'No new tasks will come from it. Tasks already made stay.';
+  String get clDeleteBody => 'No new tasks will come from it. Tasks already made stay.';
 
   @override
   String get notifIphoneNote =>
       'On this iPhone, alerts arrive while Raqimo is open and shortly after you leave it. iOS also lets it check for news from time to time.';
 
   @override
-  String get notifNoIphonePush =>
-      'When the app is closed completely, nothing arrives.';
+  String get notifNoIphonePush => 'When the app is closed completely, nothing arrives.';
 
   @override
   String get coTitle => 'Companies';
@@ -6874,8 +6748,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coDelete => 'Delete company';
 
   @override
-  String get coDeleteBody =>
-      'Its people and deals stay. They are just no longer linked to this company.';
+  String get coDeleteBody => 'Its people and deals stay. They are just no longer linked to this company.';
 
   @override
   String get coDeleted => 'Company deleted';

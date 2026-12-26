@@ -25,19 +25,82 @@ final GetIt _it = GetIt.instance;
 /// What `GET /crm/companies/:id` sends: the row, then three lists without the
 /// joined names and, for activities, without `created_at`.
 final Map<String, dynamic> _json = <String, dynamic>{
-  'id': 'a', 'name': 'Sample Foods', 'industry': 'Food', 'city': 'Cairo', 'website': 'sample.example', 'phone': '01000000000',
-  'email': null, 'notes': 'Pays on the first of the month.', 'owner_user_id': 'u', 'created_at': '2026-12-01T10:00:00Z',
+  'id': 'a',
+  'name': 'Sample Foods',
+  'industry': 'Food',
+  'city': 'Cairo',
+  'website': 'sample.example',
+  'phone': '01000000000',
+  'email': null,
+  'notes': 'Pays on the first of the month.',
+  'owner_user_id': 'u',
+  'created_at': '2026-12-01T10:00:00Z',
   'contacts': <Map<String, dynamic>>[
-    <String, dynamic>{'id': 'p1', 'name': 'Mona Example', 'phone': '01000000000', 'email': null, 'job_title': 'Buyer', 'lifecycle_stage': 'customer', 'lead_status': null, 'last_contacted_at': null},
+    <String, dynamic>{
+      'id': 'p1',
+      'name': 'Mona Example',
+      'phone': '01000000000',
+      'email': null,
+      'job_title': 'Buyer',
+      'lifecycle_stage': 'customer',
+      'lead_status': null,
+      'last_contacted_at': null
+    },
   ],
   'deals': <Map<String, dynamic>>[
-    <String, dynamic>{'id': 'd1', 'title': 'Yearly supply', 'value': '40000.00', 'currency_code': 'EGP', 'stage': 'negotiation', 'probability': 75, 'expected_close': '2027-01-10', 'won_at': null, 'invoice_id': null},
-    <String, dynamic>{'id': 'd2', 'title': 'Samples', 'value': 3000, 'currency_code': 'EGP', 'stage': 'won', 'probability': 100, 'expected_close': null, 'won_at': '2026-12-02T10:00:00Z', 'invoice_id': 'i'},
-    <String, dynamic>{'id': 'd3', 'title': 'Old', 'value': 900, 'currency_code': 'EGP', 'stage': 'lost', 'probability': 0, 'expected_close': null, 'won_at': null, 'invoice_id': null},
+    <String, dynamic>{
+      'id': 'd1',
+      'title': 'Yearly supply',
+      'value': '40000.00',
+      'currency_code': 'EGP',
+      'stage': 'negotiation',
+      'probability': 75,
+      'expected_close': '2027-01-10',
+      'won_at': null,
+      'invoice_id': null
+    },
+    <String, dynamic>{
+      'id': 'd2',
+      'title': 'Samples',
+      'value': 3000,
+      'currency_code': 'EGP',
+      'stage': 'won',
+      'probability': 100,
+      'expected_close': null,
+      'won_at': '2026-12-02T10:00:00Z',
+      'invoice_id': 'i'
+    },
+    <String, dynamic>{
+      'id': 'd3',
+      'title': 'Old',
+      'value': 900,
+      'currency_code': 'EGP',
+      'stage': 'lost',
+      'probability': 0,
+      'expected_close': null,
+      'won_at': null,
+      'invoice_id': null
+    },
   ],
   'activities': <Map<String, dynamic>>[
-    <String, dynamic>{'id': 'x1', 'kind': 'call', 'title': 'Call about the price', 'body': null, 'due_at': '2099-01-02T10:00:00Z', 'done_at': null, 'customer_id': 'p1'},
-    <String, dynamic>{'id': 'x2', 'kind': 'meeting', 'title': 'First meeting', 'body': 'Liked the samples', 'due_at': null, 'done_at': '2026-12-20T10:00:00Z', 'customer_id': 'p1'},
+    <String, dynamic>{
+      'id': 'x1',
+      'kind': 'call',
+      'title': 'Call about the price',
+      'body': null,
+      'due_at': '2099-01-02T10:00:00Z',
+      'done_at': null,
+      'customer_id': 'p1'
+    },
+    <String, dynamic>{
+      'id': 'x2',
+      'kind': 'meeting',
+      'title': 'First meeting',
+      'body': 'Liked the samples',
+      'due_at': null,
+      'done_at': '2026-12-20T10:00:00Z',
+      'customer_id': 'p1'
+    },
   ],
 };
 
@@ -45,7 +108,15 @@ class _Companies implements CompanyRepository {
   List<Company> all = const <Company>[
     Company(id: 'b', name: 'Nile Schools', industry: 'Education', city: 'Giza', people: 1, wonValue: 20000),
     Company(id: 'q', name: 'Quiet Traders'),
-    Company(id: 'a', name: 'Sample Foods', industry: 'Food', city: 'Cairo', people: 2, openDeals: 1, openValue: 40000, wonValue: 3000),
+    Company(
+        id: 'a',
+        name: 'Sample Foods',
+        industry: 'Food',
+        city: 'Cairo',
+        people: 2,
+        openDeals: 1,
+        openValue: 40000,
+        wonValue: 3000),
     Company(id: 'c', name: 'Delta Homes', industry: 'Real estate', people: 3, openDeals: 2, openValue: 12000),
     Company(id: 'd', name: 'Blue Clinic', people: 1, openDeals: 1, openValue: 5000),
   ];
@@ -81,8 +152,12 @@ class _Companies implements CompanyRepository {
 class _Crm implements CrmRepository {
   DealDraft? deal;
   ActivityLink? link;
-  static final Contact _known =
-      Contact(id: 'k', name: 'Omar Example', lifecycle: Lifecycle.customer, leadStatus: LeadStatus.qualified, createdAt: DateTime(2026));
+  static final Contact _known = Contact(
+      id: 'k',
+      name: 'Omar Example',
+      lifecycle: Lifecycle.customer,
+      leadStatus: LeadStatus.qualified,
+      createdAt: DateTime(2026));
   @override
   Future<Either<Failure, List<Contact>>> getContacts({Lifecycle? lifecycle}) async => right(<Contact>[_known]);
   @override
@@ -94,7 +169,8 @@ class _Crm implements CrmRepository {
   }
 
   @override
-  Future<Either<Failure, Unit>> addActivity(ActivityLink link, ActivityKind kind, String title, {String? body, DateTime? dueAt}) async {
+  Future<Either<Failure, Unit>> addActivity(ActivityLink link, ActivityKind kind, String title,
+      {String? body, DateTime? dueAt}) async {
     this.link = link;
     return right(unit);
   }
@@ -108,7 +184,10 @@ class _Ws implements WorkspaceRepository {
   final WorkRole role;
   @override
   Future<Either<Failure, WorkspaceAccess>> access() async => right(WorkspaceAccess(
-      role: role, businessName: 'Demo', modules: const <String>{'crm'}, writable: <String>{if (role != WorkRole.viewer) 'crm'}));
+      role: role,
+      businessName: 'Demo',
+      modules: const <String>{'crm'},
+      writable: <String>{if (role != WorkRole.viewer) 'crm'}));
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
@@ -168,7 +247,13 @@ void main() {
 
   test('the form sends every field, an empty one as empty text', () {
     expect(companyToJson(const CompanyDraft(name: 'A', city: 'Cairo')), <String, dynamic>{
-      'name': 'A', 'industry': '', 'website': '', 'phone': '', 'email': '', 'city': 'Cairo', 'notes': '',
+      'name': 'A',
+      'industry': '',
+      'website': '',
+      'phone': '',
+      'email': '',
+      'city': 'Cairo',
+      'notes': '',
     });
   });
 

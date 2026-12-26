@@ -25,15 +25,21 @@ class _FakeRepo implements ReportsRepository {
   dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError(invocation.memberName.toString());
 
   @override
-  Future<Either<Failure, ReportSummary>> getSummary({required DateTime from, required DateTime to}) => throw UnimplementedError();
+  Future<Either<Failure, ReportSummary>> getSummary({required DateTime from, required DateTime to}) =>
+      throw UnimplementedError();
   @override
-  Future<Either<Failure, List<CashFlowPoint>>> getCashFlow({DateTime? from, DateTime? to}) => throw UnimplementedError();
+  Future<Either<Failure, List<CashFlowPoint>>> getCashFlow({DateTime? from, DateTime? to}) =>
+      throw UnimplementedError();
   @override
-  Future<Either<Failure, List<TrendDataPoint>>> getSeries({required DateTime from, required DateTime to}) => throw UnimplementedError();
+  Future<Either<Failure, List<TrendDataPoint>>> getSeries({required DateTime from, required DateTime to}) =>
+      throw UnimplementedError();
   @override
-  Future<Either<Failure, List<TopCustomer>>> getTopCustomers({DateTime? from, DateTime? to}) => throw UnimplementedError();
+  Future<Either<Failure, List<TopCustomer>>> getTopCustomers({DateTime? from, DateTime? to}) =>
+      throw UnimplementedError();
   @override
-  Future<Either<Failure, List<ExpenseByCategory>>> getExpensesByCategory({required DateTime from, required DateTime to}) => throw UnimplementedError();
+  Future<Either<Failure, List<ExpenseByCategory>>> getExpensesByCategory(
+          {required DateTime from, required DateTime to}) =>
+      throw UnimplementedError();
   @override
   Future<Either<Failure, List<AgingBucket>>> getReceivablesAging() => throw UnimplementedError();
   @override
@@ -51,9 +57,14 @@ DecisionsReport _report({bool withDecisions = true}) => DecisionsReport(
       decisions: withDecisions
           ? <Decision>[
               const Decision(
-                code: 'cash_gap', severity: 'medium', amount: 1000,
-                amountMeans: LocalizedText('', ''), title: LocalizedText('', ''),
-                why: LocalizedText('', ''), action: LocalizedText('', ''), toSection: 'new-invoice',
+                code: 'cash_gap',
+                severity: 'medium',
+                amount: 1000,
+                amountMeans: LocalizedText('', ''),
+                title: LocalizedText('', ''),
+                why: LocalizedText('', ''),
+                action: LocalizedText('', ''),
+                toSection: 'new-invoice',
               ),
             ]
           : const <Decision>[],

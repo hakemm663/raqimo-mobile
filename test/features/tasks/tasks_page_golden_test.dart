@@ -39,8 +39,16 @@ DateTime _day(int offset) {
   return DateTime(n.year, n.month, n.day).add(Duration(days: offset));
 }
 
-WorkTask _t(String id, String title, {String status = 'todo', String priority = 'medium', DateTime? due, String? project, String? assignee}) =>
-    WorkTask(id: id, title: title, status: status, priority: priority, dueDate: due, projectName: project, assigneeId: assignee);
+WorkTask _t(String id, String title,
+        {String status = 'todo', String priority = 'medium', DateTime? due, String? project, String? assignee}) =>
+    WorkTask(
+        id: id,
+        title: title,
+        status: status,
+        priority: priority,
+        dueDate: due,
+        projectName: project,
+        assigneeId: assignee);
 
 final List<WorkTask> _tasks = <WorkTask>[
   _t('1', 'Call the late supplier', priority: 'urgent', due: _day(-2), project: 'Launch', assignee: 'u1'),
@@ -54,7 +62,14 @@ final List<WorkTask> _tasks = <WorkTask>[
 const Workload _workload = Workload(
   unassigned: 2,
   members: <WorkloadMember>[
-    WorkloadMember(userId: 'u1', name: 'Mona Khaled', active: 6, overdue: 2, dueThisWeek: 3, onLeaveToday: false, estimatedHoursThisWeek: 14),
+    WorkloadMember(
+        userId: 'u1',
+        name: 'Mona Khaled',
+        active: 6,
+        overdue: 2,
+        dueThisWeek: 3,
+        onLeaveToday: false,
+        estimatedHoursThisWeek: 14),
     WorkloadMember(userId: 'u2', name: 'Omar Said', active: 3, overdue: 0, dueThisWeek: 2, onLeaveToday: true),
   ],
 );
@@ -68,8 +83,14 @@ WorkspaceAccess _access({required bool manager}) => WorkspaceAccess(
     );
 
 final TaskDetail _detail = TaskDetail(
-  id: '1', title: 'Call the late supplier', status: 'in_progress', priority: 'urgent',
-  description: 'Ask for a new date and write it here.', dueDate: _day(-2), projectName: 'Launch', assigneeId: 'u1',
+  id: '1',
+  title: 'Call the late supplier',
+  status: 'in_progress',
+  priority: 'urgent',
+  description: 'Ask for a new date and write it here.',
+  dueDate: _day(-2),
+  projectName: 'Launch',
+  assigneeId: 'u1',
   subtasks: const <TaskLink>[
     TaskLink(id: 's1', title: 'Find the order number', status: 'done'),
     TaskLink(id: 's2', title: 'Agree on a new date', status: 'todo'),
@@ -80,7 +101,8 @@ final TaskDetail _detail = TaskDetail(
 class _FakeComments implements TaskCommentRepository {
   @override
   Future<Either<Failure, List<TaskComment>>> comments(String taskId) async => right(<TaskComment>[
-        TaskComment(id: 'c1', body: 'They promised Sunday.', authorId: 'u1', authorName: 'Mona Khaled', createdAt: _day(-1)),
+        TaskComment(
+            id: 'c1', body: 'They promised Sunday.', authorId: 'u1', authorName: 'Mona Khaled', createdAt: _day(-1)),
       ]);
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
@@ -90,7 +112,8 @@ class _FakeComments implements TaskCommentRepository {
   final _FakeComments c = _FakeComments();
   return (
     TaskDetailCubit(GetWorkspaceAccess(_FakeWsRepo(_access(manager: true))), GetTaskDetail(r), GetTaskAttachments(r),
-        GetWorkload(r), UpdateWorkTask(r), DeleteWorkTask(r), GetTaskAttachmentUrl(r), currentUserId: 'u1'),
+        GetWorkload(r), UpdateWorkTask(r), DeleteWorkTask(r), GetTaskAttachmentUrl(r),
+        currentUserId: 'u1'),
     TaskCommentCubit(GetTaskComments(c), AddTaskComment(c), UpdateTaskComment(c), DeleteTaskComment(c)),
   );
 }
@@ -105,11 +128,16 @@ Widget _withInbox(Widget child) {
   final _FakeInbox r = _FakeInbox();
   return BlocProvider<NotificationsCubit>(
     create: (_) => NotificationsCubit(
-        GetNotifications(r), MarkNotificationRead(r),
-        MarkAllNotificationsRead(r), RegisterPushDevice(r),
-        UnregisterPushDevice(r), WatchPushes(r),
-        WatchLiveNotifications(r), SetLiveNotifications(r),
-        GetWorkspaceAccess(r), RequestPushPermission(r)),
+        GetNotifications(r),
+        MarkNotificationRead(r),
+        MarkAllNotificationsRead(r),
+        RegisterPushDevice(r),
+        UnregisterPushDevice(r),
+        WatchPushes(r),
+        WatchLiveNotifications(r),
+        SetLiveNotifications(r),
+        GetWorkspaceAccess(r),
+        RequestPushPermission(r)),
     child: child,
   );
 }
@@ -140,16 +168,24 @@ class _FakeTaskRepo implements WorkTaskRepository {
     asked = id;
     return offline ? left(const NetworkFailure()) : right(_detail);
   }
+
   @override
   Future<Either<Failure, List<TaskAttachment>>> attachments(String taskId) async => right(<TaskAttachment>[
         TaskAttachment(id: 'f1', fileName: 'quote.pdf', contentType: 'application/pdf', createdAt: _day(-1)),
       ]);
   @override
-  Future<Either<Failure, TaskDetail>> create({required String title, String? description, String? priority, String? projectId, String? assigneeUserId, DateTime? dueDate}) async {
+  Future<Either<Failure, TaskDetail>> create(
+      {required String title,
+      String? description,
+      String? priority,
+      String? projectId,
+      String? assigneeUserId,
+      DateTime? dueDate}) async {
     if (refuse != null) return left(refuse!);
     createdTitle = title;
     return right(_detail);
   }
+
   @override
   Future<Either<Failure, List<TaskProject>>> projects() async =>
       right(const <TaskProject>[TaskProject(id: 'p1', name: 'Launch')]);
@@ -157,11 +193,19 @@ class _FakeTaskRepo implements WorkTaskRepository {
   Future<Either<Failure, Workload>> workload() async =>
       workloadData == null ? left(const CacheFailure()) : right(workloadData!);
   @override
-  Future<Either<Failure, TaskDetail>> update(String id, {String? title, String? description, String? status, String? priority, String? projectId, String? assigneeUserId, DateTime? dueDate}) async {
+  Future<Either<Failure, TaskDetail>> update(String id,
+      {String? title,
+      String? description,
+      String? status,
+      String? priority,
+      String? projectId,
+      String? assigneeUserId,
+      DateTime? dueDate}) async {
     updates++;
     lastStatus = status;
     return right(TaskDetail(id: id, title: 't', status: status ?? 'todo', priority: 'medium'));
   }
+
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
@@ -181,7 +225,8 @@ TasksListCubit _cubit(WorkspaceAccess access, {Workload? workload, _FakeTaskRepo
   );
 }
 
-Future<void> _pump(WidgetTester tester, {required Widget page, ThemeMode mode = ThemeMode.dark, Locale locale = const Locale('en')}) async {
+Future<void> _pump(WidgetTester tester,
+    {required Widget page, ThemeMode mode = ThemeMode.dark, Locale locale = const Locale('en')}) async {
   tester.view
     ..devicePixelRatio = 2
     ..physicalSize = const Size(390, 844) * 2
@@ -225,6 +270,7 @@ Future<void> _loadFonts() async {
     }
     return loader.load();
   }
+
   const List<String> w = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
   await load('Plus Jakarta Sans', w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
   await load('Cairo', w.map((String x) => 'assets/fonts/Cairo-$x.ttf'));
@@ -321,7 +367,10 @@ void main() {
     addTearDown(comments.close);
     await detail.load('1');
     await comments.load('1');
-    await _pump(tester, page: TaskDetailPage.buildForTest(detail: detail, comments: comments), mode: ThemeMode.light, locale: const Locale('ar'));
+    await _pump(tester,
+        page: TaskDetailPage.buildForTest(detail: detail, comments: comments),
+        mode: ThemeMode.light,
+        locale: const Locale('ar'));
     repo
       ..offline = false
       ..asked = null;

@@ -27,7 +27,11 @@ class _Checkout extends StatefulWidget {
 
 class _CheckoutState extends State<_Checkout> {
   static const List<PaymentMethod> _methods = <PaymentMethod>[
-    PaymentMethod.cash, PaymentMethod.card, PaymentMethod.instapay, PaymentMethod.wallet, PaymentMethod.bankTransfer,
+    PaymentMethod.cash,
+    PaymentMethod.card,
+    PaymentMethod.instapay,
+    PaymentMethod.wallet,
+    PaymentMethod.bankTransfer,
   ];
   PaymentMethod _method = PaymentMethod.cash;
 

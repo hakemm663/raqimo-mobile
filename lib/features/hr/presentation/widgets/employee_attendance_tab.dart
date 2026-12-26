@@ -67,8 +67,7 @@ class _Row extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
         Text(
           durationText(l, Duration(minutes: day.workedMinutes)),
-          style: AppTextStyles.bodyStrong
-              .copyWith(color: day.missingClockOut ? AppColors.warning : AppColors.positive),
+          style: AppTextStyles.bodyStrong.copyWith(color: day.missingClockOut ? AppColors.warning : AppColors.positive),
         ),
       ]),
     );

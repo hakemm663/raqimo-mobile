@@ -34,8 +34,7 @@ class OrdersPage extends StatelessWidget {
       );
 
   @visibleForTesting
-  static Widget buildForTest(OrdersCubit cubit) =>
-      BlocProvider<OrdersCubit>.value(value: cubit, child: const _View());
+  static Widget buildForTest(OrdersCubit cubit) => BlocProvider<OrdersCubit>.value(value: cubit, child: const _View());
 }
 
 class _View extends StatefulWidget {
@@ -80,7 +79,8 @@ class _ViewState extends State<_View> {
           BlocSelector<OrdersCubit, OrdersState, bool>(
             selector: (OrdersState s) => s is OrdersLoaded && s.canWrite,
             builder: (_, bool canWrite) => canWrite
-                ? RqIconChip(tooltip: l.ordersNew, onTap: () => _open('/orders/new'), child: const Icon(Icons.add_rounded))
+                ? RqIconChip(
+                    tooltip: l.ordersNew, onTap: () => _open('/orders/new'), child: const Icon(Icons.add_rounded))
                 : const SizedBox.shrink(),
           ),
         ],
@@ -118,7 +118,11 @@ class _ViewState extends State<_View> {
                       Padding(
                         padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                         child: RqChip(
-                          label: v == cubit.view && cubit.query.isEmpty && s is OrdersLoaded && !v.isPaged && s.orders.isNotEmpty
+                          label: v == cubit.view &&
+                                  cubit.query.isEmpty &&
+                                  s is OrdersLoaded &&
+                                  !v.isPaged &&
+                                  s.orders.isNotEmpty
                               ? '${_label(l, v)} · ${formatNumber(s.orders.length)}'
                               : _label(l, v),
                           selected: v == cubit.view && cubit.query.isEmpty,
@@ -158,7 +162,8 @@ class _ViewState extends State<_View> {
         return <Widget>[
           SliverFillRemaining(
             hasScrollBody: false,
-            child: RqErrorState(title: l.ordersLoadError, message: failureText(l, failure), retryLabel: l.retry, onRetry: cubit.load),
+            child: RqErrorState(
+                title: l.ordersLoadError, message: failureText(l, failure), retryLabel: l.retry, onRetry: cubit.load),
           ),
         ];
       case OrdersLoaded(orders: []):
@@ -216,7 +221,9 @@ class _OrderCard extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final CommerceOrder o = order;
     final TextStyle soft = AppTextStyles.caption.copyWith(
-        color: Theme.of(context).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
+        color: Theme.of(context).brightness == Brightness.dark
+            ? AppColors.darkTextSecondary
+            : AppColors.lightTextSecondary);
     final OrderStatus? next = o.status.next;
     final DateTime now = DateTime.now();
     final bool today = DateUtils.isSameDay(o.createdAt, now);
@@ -242,7 +249,8 @@ class _OrderCard extends StatelessWidget {
         ),
         if (o.items.isNotEmpty) ...<Widget>[
           const SizedBox(height: AppSpacing.sm),
-          for (final OrderItem i in o.items.take(3)) Text(orderLine(i), style: AppTextStyles.body, maxLines: 1, overflow: TextOverflow.ellipsis),
+          for (final OrderItem i in o.items.take(3))
+            Text(orderLine(i), style: AppTextStyles.body, maxLines: 1, overflow: TextOverflow.ellipsis),
           if (o.items.length > 3) Text(l.ordersMoreItems(formatNumber(o.items.length - 3)), style: soft),
         ],
         const SizedBox(height: AppSpacing.md),

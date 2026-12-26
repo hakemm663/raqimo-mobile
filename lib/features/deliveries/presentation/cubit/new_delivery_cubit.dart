@@ -67,8 +67,8 @@ class NewDeliveryCubit extends Cubit<NewDeliveryState> {
   Future<void> save(NewDelivery delivery) async {
     final NewDeliveryState s = state;
     if (s is! NewDeliveryReady || s.saving) return;
-    NewDeliveryReady ready({bool saving = false, Failure? error}) => NewDeliveryReady(
-        orders: s.orders, couriers: s.couriers, shop: s.shop, saving: saving, error: error);
+    NewDeliveryReady ready({bool saving = false, Failure? error}) =>
+        NewDeliveryReady(orders: s.orders, couriers: s.couriers, shop: s.shop, saving: saving, error: error);
     emit(ready(saving: true));
     final Either<Failure, DeliveryDetail> r = await _create(delivery);
     if (isClosed) return;

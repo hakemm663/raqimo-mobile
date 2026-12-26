@@ -55,8 +55,7 @@ class RqIconChipFace extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color fg =
-        isDark ? AppColors.darkTextPrimary : AppColors.brandBlueDeep;
+    final Color fg = isDark ? AppColors.darkTextPrimary : AppColors.brandBlueDeep;
     final double tint = isDark ? 0.38 : 0.20;
     return SizedBox.square(
       dimension: AppSpacing.minTouchTarget,
@@ -76,16 +75,13 @@ class RqIconChipFace extends StatelessWidget {
               ],
             ),
             border: Border.all(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.18)
-                  : AppColors.brandBlue.withValues(alpha: 0.22),
+              color: isDark ? Colors.white.withValues(alpha: 0.18) : AppColors.brandBlue.withValues(alpha: 0.22),
             ),
           ),
           child: IconTheme(
             data: IconThemeData(color: fg, size: 20),
             child: DefaultTextStyle.merge(
-              style: TextStyle(
-                  color: fg, fontSize: 13, fontWeight: FontWeight.w700),
+              style: TextStyle(color: fg, fontSize: 13, fontWeight: FontWeight.w700),
               child: child,
             ),
           ),

@@ -22,16 +22,13 @@ class DeliveryDetailRepositoryImpl implements DeliveryDetailRepository {
   }
 
   @override
-  Future<Either<Failure, DeliveryDetail>> create(NewDelivery delivery) =>
-      _guard(() => _remote.create(delivery));
+  Future<Either<Failure, DeliveryDetail>> create(NewDelivery delivery) => _guard(() => _remote.create(delivery));
 
   @override
-  Future<Either<Failure, DeliveryDetail>> detail(String id) =>
-      _guard(() => _remote.detail(id));
+  Future<Either<Failure, DeliveryDetail>> detail(String id) => _guard(() => _remote.detail(id));
 
   @override
-  Future<Either<Failure, DeliveryDetail>> assign(
-          String id, String? courierUserId) =>
+  Future<Either<Failure, DeliveryDetail>> assign(String id, String? courierUserId) =>
       _guard(() => _remote.assign(id, courierUserId));
 
   @override
@@ -42,6 +39,5 @@ class DeliveryDetailRepositoryImpl implements DeliveryDetailRepository {
     String? failureReason,
     GeoPoint? at,
   }) =>
-      _guard(() => _remote.progress(id, status,
-          proofNote: proofNote, failureReason: failureReason, at: at));
+      _guard(() => _remote.progress(id, status, proofNote: proofNote, failureReason: failureReason, at: at));
 }

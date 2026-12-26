@@ -35,7 +35,8 @@ void registerInboxUseCases(GetIt getIt) {
     ..registerLazySingleton(() => GetSavedReplies(repo()))
     ..registerLazySingleton(() => GetChatTemplates(repo()))
     ..registerLazySingleton(() => WatchInbox(repo()))
-    ..registerFactory(() => InboxCubit(getIt<GetInboxSetup>(), getIt<GetChats>(), getIt<GetChatPhotos>(), getIt<GetWorkspaceAccess>()))
+    ..registerFactory(() =>
+        InboxCubit(getIt<GetInboxSetup>(), getIt<GetChats>(), getIt<GetChatPhotos>(), getIt<GetWorkspaceAccess>()))
     ..registerFactoryParam<ThreadCubit, String, void>((String id, _) => ThreadCubit(
         getIt<GetChatThread>(), getIt<MarkChatRead>(), getIt<GetInboxSetup>(), getIt<GetWorkspaceAccess>(), id));
 }

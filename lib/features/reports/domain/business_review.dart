@@ -62,7 +62,9 @@ BusinessReview reviewBusiness({
       if (before != null && before.expenses > 0) CostsChanged(now: now.expenses, before: before.expenses),
       if (cost != null && now.expenses > 0)
         BiggestCost(
-            category: cost.category, amount: cost.total, percent: (cost.total / now.expenses * 100).round().clamp(0, 100)),
+            category: cost.category,
+            amount: cost.total,
+            percent: (cost.total / now.expenses * 100).round().clamp(0, 100)),
       if (now.revenue > 0) BillsPaid(percent: now.collectionRate.round().clamp(0, 100), stillOwed: now.outstanding),
     ],
   );

@@ -13,8 +13,7 @@ import 'account_state.dart';
 /// through the auth [DeleteAccount] use case. Depends only on use cases
 /// (CLAUDE.md §Flutter-1).
 class AccountCubit extends Cubit<AccountState> {
-  AccountCubit(this._getProfile, this._updateProfile, this._deleteAccount)
-      : super(const AccountLoading());
+  AccountCubit(this._getProfile, this._updateProfile, this._deleteAccount) : super(const AccountLoading());
 
   final GetBusinessProfile _getProfile;
   final UpdateBusinessProfile _updateProfile;
@@ -72,8 +71,7 @@ class AccountCubit extends Cubit<AccountState> {
     result.fold(
       (f) => emit(AccountReady(
         current.profile,
-        saveError:
-            mapFailureToMessage(f, fallback: 'Could not save your changes.'),
+        saveError: mapFailureToMessage(f, fallback: 'Could not save your changes.'),
       )),
       (p) => emit(AccountReady(p, justSaved: true)),
     );
@@ -90,8 +88,7 @@ class AccountCubit extends Cubit<AccountState> {
     result.fold(
       (f) => emit(AccountReady(
         current.profile,
-        deleteError:
-            mapFailureToMessage(f, fallback: 'Could not delete your account.'),
+        deleteError: mapFailureToMessage(f, fallback: 'Could not delete your account.'),
       )),
       (_) {
         // Session cleared inside the use case → router handles navigation.

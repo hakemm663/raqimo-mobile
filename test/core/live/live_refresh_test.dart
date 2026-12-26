@@ -4,8 +4,7 @@ import 'package:raqimo/core/live/live_bus.dart';
 import 'package:raqimo/core/live/live_refresh.dart';
 
 void main() {
-  testWidgets('fires once for a burst on a watched route, ignores others',
-      (WidgetTester tester) async {
+  testWidgets('fires once for a burst on a watched route, ignores others', (WidgetTester tester) async {
     final LiveBus bus = LiveBus();
     int calls = 0;
 

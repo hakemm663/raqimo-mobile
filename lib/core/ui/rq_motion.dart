@@ -44,12 +44,10 @@ abstract final class RqMotion {
   /// A light spring: passes the target by a hair and settles.
   static const Curve spring = Cubic(0.3, 1.25, 0.5, 1);
 
-  static bool enabled(BuildContext context) =>
-      !MediaQuery.disableAnimationsOf(context);
+  static bool enabled(BuildContext context) => !MediaQuery.disableAnimationsOf(context);
 
   /// [d], or zero when motion is reduced.
-  static Duration of(BuildContext context, Duration d) =>
-      enabled(context) ? d : Duration.zero;
+  static Duration of(BuildContext context, Duration d) => enabled(context) ? d : Duration.zero;
 }
 
 /// Shrinks its child slightly while a finger is on it. It only watches the
@@ -108,8 +106,7 @@ class RqRise extends StatelessWidget {
       return child;
     }
     final Duration total = RqMotion.row + RqMotion.rowGap * index;
-    final double start =
-        (RqMotion.rowGap * index).inMilliseconds / total.inMilliseconds;
+    final double start = (RqMotion.rowGap * index).inMilliseconds / total.inMilliseconds;
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0, end: 1),
       duration: total,
@@ -151,8 +148,8 @@ class _RqCountUpState extends State<RqCountUp> {
       curve: RqMotion.standard,
       onEnd: () => setState(() => _done = true),
       // Whole numbers on the way, the exact amount at the end.
-      builder: (BuildContext context, double t, _) => widget.builder(
-          context, t == 1 ? widget.value : (widget.value * t).roundToDouble()),
+      builder: (BuildContext context, double t, _) =>
+          widget.builder(context, t == 1 ? widget.value : (widget.value * t).roundToDouble()),
     );
   }
 }

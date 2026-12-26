@@ -43,11 +43,13 @@ class Catalog {
   List<Product> search(String text, {String? collection}) {
     final String q = text.trim().toLowerCase();
     final String? group = collection?.toLowerCase();
-    bool hit(Product p) =>
-        <String?>[p.name, p.nameAr, p.sku, p.variantLabel, p.collection].any((String? v) => v != null && v.toLowerCase().contains(q));
+    bool hit(Product p) => <String?>[p.name, p.nameAr, p.sku, p.variantLabel, p.collection]
+        .any((String? v) => v != null && v.toLowerCase().contains(q));
     return <Product>[
       for (final Product p in styles)
-        if ((group == null || p.collection?.trim().toLowerCase() == group) && (q.isEmpty || hit(p) || variantsOf(p).any(hit))) p,
+        if ((group == null || p.collection?.trim().toLowerCase() == group) &&
+            (q.isEmpty || hit(p) || variantsOf(p).any(hit)))
+          p,
     ];
   }
 

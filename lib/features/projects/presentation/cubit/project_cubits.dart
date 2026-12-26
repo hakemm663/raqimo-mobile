@@ -78,8 +78,7 @@ class CalendarCubit extends Cubit<ProjectState<List<CalendarEntry>>> {
     final DateTime from = DateTime(ref.year, ref.month);
     final DateTime to = DateTime(ref.year, ref.month + 1, 0); // last day
     emit(const ProjectLoading());
-    final Either<Failure, List<CalendarEntry>> r =
-        await _get((from: from, to: to, mine: mine));
+    final Either<Failure, List<CalendarEntry>> r = await _get((from: from, to: to, mine: mine));
     if (isClosed) return;
     emit(r.fold(ProjectFailed.new, ProjectLoaded.new));
   }
@@ -95,8 +94,7 @@ class CalendarCubit extends Cubit<ProjectState<List<CalendarEntry>>> {
     } else {
       emit(const ProjectLoading());
     }
-    final Either<Failure, List<CalendarEntry>> r =
-        await _get((from: from, to: to, mine: mine));
+    final Either<Failure, List<CalendarEntry>> r = await _get((from: from, to: to, mine: mine));
     if (isClosed) return;
     emit(r.fold(ProjectFailed.new, ProjectLoaded.new));
   }

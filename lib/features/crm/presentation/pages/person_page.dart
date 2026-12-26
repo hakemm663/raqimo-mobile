@@ -118,7 +118,10 @@ class _ViewState extends State<_View> {
     final DateTime? last = c.lastContactedAt;
     // The next step has its own card.
     final CrmActivity? next = !out ? nextStep(v.history) : null;
-    final List<CrmActivity> history = <CrmActivity>[for (final CrmActivity a in v.history) if (a.id != next?.id) a];
+    final List<CrmActivity> history = <CrmActivity>[
+      for (final CrmActivity a in v.history)
+        if (a.id != next?.id) a
+    ];
     return <Widget>[
       pageBox(RqCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
@@ -146,14 +149,21 @@ class _ViewState extends State<_View> {
         pageBox(Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: <Widget>[
           if (out)
             RqButton.secondary(
-                label: l.crmBackActive, size: RqButtonSize.small, expand: false,
+                label: l.crmBackActive,
+                size: RqButtonSize.small,
+                expand: false,
                 onPressed: _busy ? null : () => _setStatus(c, LeadStatus.contacted))
           else ...<Widget>[
             RqButton.secondary(
-                label: l.crmQualify, icon: Icons.verified_outlined, size: RqButtonSize.small, expand: false,
+                label: l.crmQualify,
+                icon: Icons.verified_outlined,
+                size: RqButtonSize.small,
+                expand: false,
                 onPressed: _busy ? null : () => _qualify(c)),
             RqButton.ghost(
-                label: l.crmNotFit, size: RqButtonSize.small, expand: false,
+                label: l.crmNotFit,
+                size: RqButtonSize.small,
+                expand: false,
                 onPressed: _busy ? null : () => _setStatus(c, LeadStatus.unqualified)),
           ],
         ])),
@@ -179,8 +189,8 @@ class _ViewState extends State<_View> {
               RqListRow(
                 leading: const RqIconTile(icon: Icons.receipt_long_outlined, color: AppColors.brandBlue),
                 title: l.crmMoneyRow,
-                onTap: () => Navigator.of(context, rootNavigator: true).push<void>(
-                    MaterialPageRoute<void>(builder: (_) => CustomerDetailPage(customerId: c.id))),
+                onTap: () => Navigator.of(context, rootNavigator: true)
+                    .push<void>(MaterialPageRoute<void>(builder: (_) => CustomerDetailPage(customerId: c.id))),
               ),
             if (c.phone case final String p) FactRow(l.crmLeadPhone, p),
             if (c.email case final String e) FactRow(l.crmLeadEmail, e),

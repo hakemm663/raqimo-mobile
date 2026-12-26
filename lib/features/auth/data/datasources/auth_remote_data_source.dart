@@ -106,7 +106,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     await _client.auth.refreshSession();
   }
 
-
   @override
   Stream<AppUserModel?> watchAuthState() {
     return _client.auth.onAuthStateChange.map((AuthState data) {
@@ -256,12 +255,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     // Apple so the resulting ID token is bound to this specific request
     // (anti-replay). Supabase receives the RAW nonce to verify the binding.
     final String rawNonce = generateNonce();
-    final String hashedNonce =
-        sha256.convert(utf8.encode(rawNonce)).toString();
+    final String hashedNonce = sha256.convert(utf8.encode(rawNonce)).toString();
 
     try {
-      final AuthorizationCredentialAppleID credential =
-          await SignInWithApple.getAppleIDCredential(
+      final AuthorizationCredentialAppleID credential = await SignInWithApple.getAppleIDCredential(
         scopes: <AppleIDAuthorizationScopes>[
           AppleIDAuthorizationScopes.email,
           AppleIDAuthorizationScopes.fullName,
@@ -312,7 +309,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<void> updatePassword(String newPassword) async {
     // Also clears the "temporary password" flag set when an employer created the account.
-    await _client.auth.updateUser(UserAttributes(password: newPassword, data: <String, dynamic>{'must_change_password': false}));
+    await _client.auth
+        .updateUser(UserAttributes(password: newPassword, data: <String, dynamic>{'must_change_password': false}));
   }
 
   @override

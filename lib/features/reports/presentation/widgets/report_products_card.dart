@@ -48,8 +48,7 @@ class ReportProductsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
     final List<DecisionProduct>? products = switch (decisionsResult) {
       CardOk<DecisionsReport>(:final data) => data.products,
@@ -62,21 +61,16 @@ class ReportProductsCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    const RqIconTile(
-                        icon: Icons.inventory_2_outlined,
-                        color: AppColors.brandTeal,
-                        size: 32),
+                    const RqIconTile(icon: Icons.inventory_2_outlined, color: AppColors.brandTeal, size: 32),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
-                      child: Text(l.reportsBestProducts,
-                          style: AppTextStyles.bodyStrong),
+                      child: Text(l.reportsBestProducts, style: AppTextStyles.bodyStrong),
                     ),
                   ],
                 ),
@@ -95,21 +89,17 @@ class ReportProductsCard extends StatelessWidget {
     );
   }
 
-  List<Widget> _buildContent(BuildContext context, AppLocalizations l,
-      bool isDark, Color secondary, List<DecisionProduct>? products) {
+  List<Widget> _buildContent(
+      BuildContext context, AppLocalizations l, bool isDark, Color secondary, List<DecisionProduct>? products) {
     if (products == null) {
       return <Widget>[
         Padding(
-          padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
           child: Row(
             children: <Widget>[
               Expanded(
-                  child: Text(l.reportsPartLoadError,
-                      style: AppTextStyles.caption
-                          .copyWith(color: AppColors.warning))),
-              if (onRetry != null)
-                Flexible(child: TextButton(onPressed: onRetry, child: Text(l.retry))),
+                  child: Text(l.reportsPartLoadError, style: AppTextStyles.caption.copyWith(color: AppColors.warning))),
+              if (onRetry != null) Flexible(child: TextButton(onPressed: onRetry, child: Text(l.retry))),
             ],
           ),
         ),
@@ -118,10 +108,8 @@ class ReportProductsCard extends StatelessWidget {
     if (products.isEmpty) {
       return <Widget>[
         Padding(
-          padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
-          child: Text(l.reportsNoProducts,
-              style: AppTextStyles.caption.copyWith(color: secondary)),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+          child: Text(l.reportsNoProducts, style: AppTextStyles.caption.copyWith(color: secondary)),
         ),
       ];
     }
@@ -163,24 +151,21 @@ class _ProductRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color primary =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color primary = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
     // Margin badge tone: < 15% warn, < 25% neutral, >= 25% good.
     final double? margin = product.marginPct;
     final RqStatusTone marginTone = margin == null || margin < 15
-            ? RqStatusTone.warning
-            : margin < 25
-                ? RqStatusTone.neutral
-                : RqStatusTone.positive;
+        ? RqStatusTone.warning
+        : margin < 25
+            ? RqStatusTone.neutral
+            : RqStatusTone.positive;
 
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
         child: Row(
           children: <Widget>[
             // Coloured initial tile
@@ -193,11 +178,8 @@ class _ProductRow extends StatelessWidget {
               ),
               alignment: Alignment.center,
               child: Text(
-                product.name.isNotEmpty
-                    ? product.name[0].toUpperCase()
-                    : '?',
-                style: AppTextStyles.bodyStrong
-                    .copyWith(color: AppColors.brandTeal),
+                product.name.isNotEmpty ? product.name[0].toUpperCase() : '?',
+                style: AppTextStyles.bodyStrong.copyWith(color: AppColors.brandTeal),
               ),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -213,8 +195,7 @@ class _ProductRow extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     switch (product.profit) {
-                      final double profit =>
-                        '${l.reportsProfit}: ${formatMoney(profit, currencyCode: currencyCode)}',
+                      final double profit => '${l.reportsProfit}: ${formatMoney(profit, currencyCode: currencyCode)}',
                       null => l.reportsNoCost,
                     },
                     style: AppTextStyles.caption.copyWith(color: secondary),

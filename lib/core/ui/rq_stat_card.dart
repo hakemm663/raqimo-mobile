@@ -47,10 +47,8 @@ class RqStatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
-    final Color primary =
-        valueColor ?? (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary);
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color primary = valueColor ?? (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary);
 
     return RqCard(
       onTap: onTap,
@@ -113,9 +111,7 @@ class _TrendPill extends StatelessWidget {
       RqTrendDirection.up => (AppColors.positive, Icons.arrow_upward_rounded),
       RqTrendDirection.down => (AppColors.negative, Icons.arrow_downward_rounded),
       RqTrendDirection.flat => (
-          Theme.of(context).brightness == Brightness.dark
-              ? AppColors.darkTextSecondary
-              : AppColors.lightTextSecondary,
+          Theme.of(context).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
           Icons.remove_rounded,
         ),
     };

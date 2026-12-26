@@ -19,8 +19,8 @@ abstract final class RqDialog {
     String? cancelLabel,
     bool destructive = false,
   }) {
-    final bool cupertino = Theme.of(context).platform == TargetPlatform.iOS ||
-        Theme.of(context).platform == TargetPlatform.macOS;
+    final bool cupertino =
+        Theme.of(context).platform == TargetPlatform.iOS || Theme.of(context).platform == TargetPlatform.macOS;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (cupertino) {
@@ -51,8 +51,7 @@ abstract final class RqDialog {
       );
     }
 
-    final Color fg =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color fg = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
     return showDialog<bool>(
       context: context,
       builder: (BuildContext ctx) => AlertDialog(
@@ -68,8 +67,7 @@ abstract final class RqDialog {
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: TextButton.styleFrom(
-              foregroundColor:
-                  destructive ? AppColors.negative : AppColors.brand,
+              foregroundColor: destructive ? AppColors.negative : AppColors.brand,
             ),
             child: Text(confirmLabel),
           ),

@@ -9,7 +9,8 @@ class WorkspaceRemoteDataSource {
   final String? Function()? _userId;
   final BackendApiClient _c;
 
-  static List<dynamic> _list(dynamic d) => d is List ? d : ((d as Map<String, dynamic>)['data'] as List<dynamic>? ?? const <dynamic>[]);
+  static List<dynamic> _list(dynamic d) =>
+      d is List ? d : ((d as Map<String, dynamic>)['data'] as List<dynamic>? ?? const <dynamic>[]);
   static DateTime? _date(dynamic v) => v is String && v.isNotEmpty ? DateTime.tryParse(v)?.toLocal() : null;
   static double? _num(dynamic v) => v is num ? v.toDouble() : (v is String ? double.tryParse(v) : null);
 
@@ -25,13 +26,19 @@ class WorkspaceRemoteDataSource {
       hasGeofence: biz['geofence'] != null,
       businessType: biz['type'] as String?,
       modules: mods.map((m) => (m as Map<String, dynamic>)['key'] as String).toSet(),
-      writable: mods.where((m) => (m as Map<String, dynamic>)['canWrite'] == true).map((m) => (m as Map<String, dynamic>)['key'] as String).toSet(),
+      writable: mods
+          .where((m) => (m as Map<String, dynamic>)['canWrite'] == true)
+          .map((m) => (m as Map<String, dynamic>)['key'] as String)
+          .toSet(),
     );
   }
 
   Future<TodayCounters> today() async {
     final Map<String, dynamic> j = await _c.get('/workspace/today') as Map<String, dynamic>;
-    return TodayCounters(<String, int>{for (final MapEntry<String, dynamic> e in j.entries) if (e.value is num) e.key: (e.value as num).toInt()});
+    return TodayCounters(<String, int>{
+      for (final MapEntry<String, dynamic> e in j.entries)
+        if (e.value is num) e.key: (e.value as num).toInt()
+    });
   }
 
   WorkTask _task(Map<String, dynamic> t) => WorkTask(
@@ -44,12 +51,13 @@ class WorkspaceRemoteDataSource {
         assigneeId: t['assignee_user_id'] as String?,
       );
 
-  Future<List<WorkTask>> tasks({required bool mine, required String due}) async =>
-      _list(await _c.get('/work/tasks', query: <String, String?>{'assignee': mine ? 'me' : null, 'due': due, 'limit': '100'}))
-          .map((e) => _task(e as Map<String, dynamic>))
-          .toList();
+  Future<List<WorkTask>> tasks({required bool mine, required String due}) async => _list(await _c
+          .get('/work/tasks', query: <String, String?>{'assignee': mine ? 'me' : null, 'due': due, 'limit': '100'}))
+      .map((e) => _task(e as Map<String, dynamic>))
+      .toList();
 
-  Future<WorkTask> createTask(String title, DateTime? due, String? assigneeId) async => _task(await _c.post('/work/tasks', body: <String, dynamic>{
+  Future<WorkTask> createTask(String title, DateTime? due, String? assigneeId) async =>
+      _task(await _c.post('/work/tasks', body: <String, dynamic>{
         'title': title,
         if (due != null) 'dueDate': due.toIso8601String().substring(0, 10),
         if (assigneeId != null) 'assigneeUserId': assigneeId,
@@ -79,12 +87,14 @@ class WorkspaceRemoteDataSource {
         customerPinned: d['dest_source'] == 'customer',
       );
 
-  Future<List<Delivery>> deliveries({required bool mine, required bool active}) async =>
-      _list(await _c.get('/deliveries', query: <String, String?>{'courier': mine ? 'me' : null, 'state': active ? 'active' : 'done', 'limit': '100'}))
-          .map((e) => _delivery(e as Map<String, dynamic>))
-          .toList();
+  Future<List<Delivery>> deliveries({required bool mine, required bool active}) async => _list(await _c.get(
+          '/deliveries',
+          query: <String, String?>{'courier': mine ? 'me' : null, 'state': active ? 'active' : 'done', 'limit': '100'}))
+      .map((e) => _delivery(e as Map<String, dynamic>))
+      .toList();
 
-  Future<Delivery> progress(String id, String status, String? note, GeoPoint? at) async => _delivery(await _c.post('/deliveries/$id/progress', body: <String, dynamic>{
+  Future<Delivery> progress(String id, String status, String? note, GeoPoint? at) async =>
+      _delivery(await _c.post('/deliveries/$id/progress', body: <String, dynamic>{
         'status': status,
         if (note != null && status == 'delivered') 'proofNote': note,
         if (note != null && status == 'failed') 'failureReason': note,
@@ -92,10 +102,12 @@ class WorkspaceRemoteDataSource {
         if (at != null) 'lng': at.lng,
       }) as Map<String, dynamic>);
 
-  Future<void> ping(String id, GeoPoint at) => _c.post('/deliveries/$id/location', body: <String, dynamic>{'lat': at.lat, 'lng': at.lng});
+  Future<void> ping(String id, GeoPoint at) =>
+      _c.post('/deliveries/$id/location', body: <String, dynamic>{'lat': at.lat, 'lng': at.lng});
 
   Future<Delivery> assign(String id, String? courierUserId) async => _delivery(
-        await _c.post('/deliveries/$id/assign', body: <String, dynamic>{'courierUserId': courierUserId}) as Map<String, dynamic>,
+        await _c.post('/deliveries/$id/assign', body: <String, dynamic>{'courierUserId': courierUserId})
+            as Map<String, dynamic>,
       );
 
   Future<AttendanceToday> attendanceToday() async =>
@@ -107,7 +119,10 @@ class WorkspaceRemoteDataSource {
     final String? me = _userId?.call();
     if (me == null) return const <AttendanceDay>[];
     final dynamic rows = await _c.get('/hr/attendance', query: <String, String?>{
-      'from': _day(from), 'to': _day(to), 'userId': me, 'limit': '50',
+      'from': _day(from),
+      'to': _day(to),
+      'userId': me,
+      'limit': '50',
     });
     return _list(rows).map((dynamic e) => attendanceDayFrom(e as Map<String, dynamic>)).toList();
   }
@@ -122,8 +137,8 @@ class WorkspaceRemoteDataSource {
       });
   Future<void> clockOut() => _c.post('/hr/attendance/clock-out', body: const <String, dynamic>{});
 
-  Future<List<LeaveRequest>> leave() async => _list(await _c.get('/hr/leave', query: const <String, String?>{'limit': '100'}))
-      .map((e) {
+  Future<List<LeaveRequest>> leave() async =>
+      _list(await _c.get('/hr/leave', query: const <String, String?>{'limit': '100'})).map((e) {
         final Map<String, dynamic> l = e as Map<String, dynamic>;
         return LeaveRequest(
           id: l['id'] as String,
@@ -135,23 +150,23 @@ class WorkspaceRemoteDataSource {
           reason: l['reason'] as String?,
           employeeName: (l['employee'] as Map<String, dynamic>?)?['fullName'] as String?,
         );
-      })
-      .toList();
+      }).toList();
 
-  Future<void> requestLeave(String kind, DateTime start, DateTime end, String? reason) => _c.post('/hr/leave', body: <String, dynamic>{
+  Future<void> requestLeave(String kind, DateTime start, DateTime end, String? reason) =>
+      _c.post('/hr/leave', body: <String, dynamic>{
         'kind': kind,
         'startDate': start.toIso8601String().substring(0, 10),
         'endDate': end.toIso8601String().substring(0, 10),
         if (reason != null && reason.trim().isNotEmpty) 'reason': reason.trim(),
       });
 
-  Future<void> decideLeave(String id, bool approve) => _c.post('/hr/leave/$id/decision', body: <String, dynamic>{'decision': approve ? 'approved' : 'rejected'});
+  Future<void> decideLeave(String id, bool approve) =>
+      _c.post('/hr/leave/$id/decision', body: <String, dynamic>{'decision': approve ? 'approved' : 'rejected'});
 
   Future<void> cancelLeave(String id) => _c.post('/hr/leave/$id/cancel', body: const <String, dynamic>{});
 
   /// HR employee records (owner/admin see everyone; RLS).
-  Future<List<TeamMember>> team() async => _list(await _c.get('/hr/employees'))
-      .map((e) {
+  Future<List<TeamMember>> team() async => _list(await _c.get('/hr/employees')).map((e) {
         final Map<String, dynamic> m = e as Map<String, dynamic>;
         return TeamMember(
           userId: (m['userId'] ?? m['id']) as String,
@@ -162,8 +177,7 @@ class WorkspaceRemoteDataSource {
           employeeCode: m['employeeCode'] as String?,
           department: m['department'] as String?,
         );
-      })
-      .toList();
+      }).toList();
 
   /// Creates the login (credentials e-mailed by the server) and the HR record.
   Future<String> createEmployee(String name, String email, WorkRole role, String? jobTitle) async {
@@ -202,7 +216,11 @@ class WorkspaceRemoteDataSource {
       ),
       documents: _list(r[0]).map((e) {
         final Map<String, dynamic> d = e as Map<String, dynamic>;
-        return HrDocument(id: d['id'] as String, title: d['title'] as String? ?? '', category: d['category'] as String? ?? 'other', createdAt: _date(d['createdAt']) ?? DateTime.now());
+        return HrDocument(
+            id: d['id'] as String,
+            title: d['title'] as String? ?? '',
+            category: d['category'] as String? ?? 'other',
+            createdAt: _date(d['createdAt']) ?? DateTime.now());
       }).toList(),
       goals: _list(r[1]).map((e) => _goal(e as Map<String, dynamic>)).toList(),
     );
@@ -220,6 +238,6 @@ class WorkspaceRemoteDataSource {
   Future<String> documentUrl(String id) async =>
       ((await _c.get('/hr/documents/$id/url')) as Map<String, dynamic>)['signedUrl'] as String;
 
-  Future<HrGoal> goalProgress(String id, int progress) async =>
-      _goal(await _c.post('/hr/goals/$id/progress', body: <String, dynamic>{'progress': progress}) as Map<String, dynamic>);
+  Future<HrGoal> goalProgress(String id, int progress) async => _goal(
+      await _c.post('/hr/goals/$id/progress', body: <String, dynamic>{'progress': progress}) as Map<String, dynamic>);
 }

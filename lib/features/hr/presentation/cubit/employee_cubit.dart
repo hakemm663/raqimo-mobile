@@ -81,8 +81,8 @@ class EmployeeCubit extends Cubit<EmployeePageState> {
       case Left<Failure, Employee>(:final Failure value):
         _set(actionError: value);
       case Right<Failure, Employee>(:final Employee value):
-        emit(EmployeePageReady(EmployeeData(
-            employee: value, attendance: _data?.attendance ?? const SectionLoading<List<EmployeeDay>>())));
+        emit(EmployeePageReady(
+            EmployeeData(employee: value, attendance: _data?.attendance ?? const SectionLoading<List<EmployeeDay>>())));
         await <Future<void>>[
           _loadAttendance(),
           if (open != EmployeeTab.attendance) reloadTab(open),

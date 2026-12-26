@@ -161,7 +161,10 @@ class _ViewState extends State<_View> {
     final Company c = a.company;
     final String currency = getIt<BusinessContextCubit>().currencyCode;
     final CrmActivity? next = nextStep(a.history);
-    final List<CrmActivity> history = <CrmActivity>[for (final CrmActivity x in a.history) if (x.id != next?.id) x];
+    final List<CrmActivity> history = <CrmActivity>[
+      for (final CrmActivity x in a.history)
+        if (x.id != next?.id) x
+    ];
     final String about = <String>[
       if (c.industry case final String s) isolateText(s),
       if (c.city case final String s) isolateText(s),
@@ -219,7 +222,8 @@ class _ViewState extends State<_View> {
       pageBox(
         top: AppSpacing.lg,
         RqGroup(title: l.coPeople, children: <Widget>[
-          if (a.people.isEmpty) Padding(padding: const EdgeInsets.all(AppSpacing.lg), child: Text(l.coNoPeople, style: AppTextStyles.body)),
+          if (a.people.isEmpty)
+            Padding(padding: const EdgeInsets.all(AppSpacing.lg), child: Text(l.coNoPeople, style: AppTextStyles.body)),
           for (final Contact p in a.people)
             RqListRow(
               leading: RqAvatar(name: p.name),
@@ -240,7 +244,8 @@ class _ViewState extends State<_View> {
       pageBox(
         top: AppSpacing.xl,
         RqGroup(title: l.crmDeals, children: <Widget>[
-          if (a.deals.isEmpty) Padding(padding: const EdgeInsets.all(AppSpacing.lg), child: Text(l.coNoDeals, style: AppTextStyles.body)),
+          if (a.deals.isEmpty)
+            Padding(padding: const EdgeInsets.all(AppSpacing.lg), child: Text(l.coNoDeals, style: AppTextStyles.body)),
           for (final Deal d in a.deals)
             RqListRow(
               leading: RqIconTile(icon: Icons.handshake_outlined, color: stageColor(d.stage)),
@@ -264,7 +269,8 @@ class _ViewState extends State<_View> {
       if (v.canWrite)
         pageBox(
           top: AppSpacing.xxl,
-          RqButton.ghost(label: l.coDelete, icon: Icons.delete_outline_rounded, onPressed: _busy ? null : () => _delete(c)),
+          RqButton.ghost(
+              label: l.coDelete, icon: Icons.delete_outline_rounded, onPressed: _busy ? null : () => _delete(c)),
         ),
     ];
   }

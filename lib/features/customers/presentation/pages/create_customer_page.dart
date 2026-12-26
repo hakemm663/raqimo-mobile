@@ -28,8 +28,7 @@ class CreateCustomerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<CreateCustomerCubit>(
       create: (_) => getIt<CreateCustomerCubit>(),
-      child: _CreateCustomerView(
-          onCreated: onCreated, initialCustomer: initialCustomer),
+      child: _CreateCustomerView(onCreated: onCreated, initialCustomer: initialCustomer),
     );
   }
 }
@@ -70,10 +69,8 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
     // Request READ_CONTACTS before opening the picker — the manifest
     // already declares the permission; we just need to ask at runtime.
     try {
-      final PermissionStatus status =
-          await FlutterContacts.permissions.request(PermissionType.read);
-      final bool granted = status == PermissionStatus.granted ||
-          status == PermissionStatus.limited;
+      final PermissionStatus status = await FlutterContacts.permissions.request(PermissionType.read);
+      final bool granted = status == PermissionStatus.granted || status == PermissionStatus.limited;
       if (!mounted) return;
       if (!granted) {
         final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
@@ -121,12 +118,8 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
     return Scaffold(
       appBar: RqAppBar(
         title: widget.initialCustomer != null
-            ? (Localizations.localeOf(context).languageCode == 'ar'
-                ? 'تعديل العميل'
-                : 'Edit customer')
-            : (Localizations.localeOf(context).languageCode == 'ar'
-                ? 'عميل جديد'
-                : 'New customer'),
+            ? (Localizations.localeOf(context).languageCode == 'ar' ? 'تعديل العميل' : 'Edit customer')
+            : (Localizations.localeOf(context).languageCode == 'ar' ? 'عميل جديد' : 'New customer'),
       ),
       body: SafeArea(
         child: BlocListener<CreateCustomerCubit, FormSubmissionState>(
@@ -134,8 +127,7 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
             if (state is FormFailure) {
               AppSnackbar.error(context, state.message);
             } else if (state is FormSuccess) {
-              final Customer? created =
-                  context.read<CreateCustomerCubit>().created;
+              final Customer? created = context.read<CreateCustomerCubit>().created;
               if (created != null) widget.onCreated?.call(created);
               Navigator.of(context).pop(created);
             }
@@ -156,11 +148,9 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
                     controller: _name,
                     decoration: InputDecoration(
                       labelText: 'Customer name',
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                     ),
-                    validator: (String? v) =>
-                        (v == null || v.trim().isEmpty) ? 'Required' : null,
+                    validator: (String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -168,8 +158,7 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
                     keyboardType: TextInputType.phone,
                     decoration: InputDecoration(
                       labelText: 'Phone (optional)',
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -178,8 +167,7 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
                       labelText: 'Email (optional)',
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -195,12 +183,8 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
                                 if (_formKey.currentState!.validate()) {
                                   context.read<CreateCustomerCubit>().submit(
                                         name: _name.text.trim(),
-                                        phone: _phone.text.trim().isEmpty
-                                            ? null
-                                            : _phone.text.trim(),
-                                        email: _email.text.trim().isEmpty
-                                            ? null
-                                            : _email.text.trim(),
+                                        phone: _phone.text.trim().isEmpty ? null : _phone.text.trim(),
+                                        email: _email.text.trim().isEmpty ? null : _email.text.trim(),
                                       );
                                 }
                               },

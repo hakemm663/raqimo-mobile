@@ -11,10 +11,8 @@ class DeliveryDetailRemoteDataSource {
   const DeliveryDetailRemoteDataSource(this._c);
   final BackendApiClient _c;
 
-  static DateTime? _date(dynamic v) =>
-      v is String && v.isNotEmpty ? DateTime.tryParse(v)?.toLocal() : null;
-  static double? _dbl(dynamic v) =>
-      v is num ? v.toDouble() : (v is String ? double.tryParse(v) : null);
+  static DateTime? _date(dynamic v) => v is String && v.isNotEmpty ? DateTime.tryParse(v)?.toLocal() : null;
+  static double? _dbl(dynamic v) => v is num ? v.toDouble() : (v is String ? double.tryParse(v) : null);
 
   DeliveryDetail _detail(Map<String, dynamic> d) => DeliveryDetail(
         id: d['id'] as String,
@@ -25,8 +23,7 @@ class DeliveryDetailRemoteDataSource {
         city: d['city'] as String?,
         destLat: _dbl(d['dest_lat']),
         destLng: _dbl(d['dest_lng']),
-        orderNumber:
-            (d['order'] as Map<String, dynamic>?)?['order_number'] as String?,
+        orderNumber: (d['order'] as Map<String, dynamic>?)?['order_number'] as String?,
         failureReason: d['failure_reason'] as String?,
         proofNote: d['proof_note'] as String?,
         trackingUrl: d['tracking_url'] as String?,
@@ -39,8 +36,7 @@ class DeliveryDetailRemoteDataSource {
 
   /// POST /deliveries — CreateDeliveryDto. Empty fields are left out, so the
   /// server can fill them from the order's customer.
-  Future<DeliveryDetail> create(NewDelivery n) async =>
-      _detail(await _c.post('/deliveries', body: <String, dynamic>{
+  Future<DeliveryDetail> create(NewDelivery n) async => _detail(await _c.post('/deliveries', body: <String, dynamic>{
         if (n.orderId != null) 'orderId': n.orderId,
         if (n.courierUserId != null) 'courierUserId': n.courierUserId,
         for (final (String key, String value) in <(String, String)>[
@@ -54,13 +50,12 @@ class DeliveryDetailRemoteDataSource {
       }) as Map<String, dynamic>);
 
   /// GET /deliveries/{id}
-  Future<DeliveryDetail> detail(String id) async =>
-      _detail(await _c.get('/deliveries/$id') as Map<String, dynamic>);
+  Future<DeliveryDetail> detail(String id) async => _detail(await _c.get('/deliveries/$id') as Map<String, dynamic>);
 
   /// POST /deliveries/{id}/assign
   Future<DeliveryDetail> assign(String id, String? courierUserId) async =>
-      _detail(await _c.post('/deliveries/$id/assign',
-          body: <String, dynamic>{'courierUserId': courierUserId}) as Map<String, dynamic>);
+      _detail(await _c.post('/deliveries/$id/assign', body: <String, dynamic>{'courierUserId': courierUserId})
+          as Map<String, dynamic>);
 
   /// POST /deliveries/{id}/progress
   Future<DeliveryDetail> progress(

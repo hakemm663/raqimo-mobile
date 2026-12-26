@@ -38,18 +38,13 @@ class ReportOwedCard extends StatelessWidget {
         children: <Widget>[
           // ── Header ──────────────────────────────────────────────────────
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
             child: Row(
               children: <Widget>[
-                const RqIconTile(
-                    icon: Icons.handshake_outlined,
-                    color: AppColors.warning,
-                    size: 32),
+                const RqIconTile(icon: Icons.handshake_outlined, color: AppColors.warning, size: 32),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  child: Text(l.reportsWhoOwesYou,
-                      style: AppTextStyles.bodyStrong),
+                  child: Text(l.reportsWhoOwesYou, style: AppTextStyles.bodyStrong),
                 ),
               ],
             ),
@@ -62,33 +57,25 @@ class ReportOwedCard extends StatelessWidget {
     );
   }
 
-  List<Widget> _buildContent(
-      BuildContext context, AppLocalizations l, bool isDark) {
+  List<Widget> _buildContent(BuildContext context, AppLocalizations l, bool isDark) {
     return switch (debtorsResult) {
       CardErr<List<TopDebtor>>() => <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
             child: Row(
               children: <Widget>[
                 Expanded(
-                  child: Text(l.reportsPartLoadError,
-                      style: AppTextStyles.caption
-                          .copyWith(color: AppColors.warning)),
+                  child: Text(l.reportsPartLoadError, style: AppTextStyles.caption.copyWith(color: AppColors.warning)),
                 ),
-                if (onRetry != null)
-                  Flexible(child: TextButton(onPressed: onRetry, child: Text(l.retry))),
+                if (onRetry != null) Flexible(child: TextButton(onPressed: onRetry, child: Text(l.retry))),
               ],
             ),
           ),
         ],
       CardOk<List<TopDebtor>>(:final data) when data.isEmpty => <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
-            child: Text(l.reportsNoDebtors,
-                style: AppTextStyles.caption
-                    .copyWith(color: AppColors.positive)),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+            child: Text(l.reportsNoDebtors, style: AppTextStyles.caption.copyWith(color: AppColors.positive)),
           ),
         ],
       CardOk<List<TopDebtor>>(:final data) => <Widget>[
@@ -98,9 +85,7 @@ class ReportOwedCard extends StatelessWidget {
                   height: 1,
                   indent: AppSpacing.lg,
                   endIndent: AppSpacing.lg,
-                  color: isDark
-                      ? AppColors.darkBorder
-                      : AppColors.lightBorder),
+                  color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
             _DebtorRow(
               debtor: data[i],
               currencyCode: currencyCode,
@@ -128,9 +113,7 @@ class _DebtorRow extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final String subtitle = debtor.isLate
-        ? l.reportsDaysLate(debtor.oldestOverdueDays)
-        : l.reportsNotLate;
+    final String subtitle = debtor.isLate ? l.reportsDaysLate(debtor.oldestOverdueDays) : l.reportsNotLate;
 
     final Color subtitleColor = debtor.isLate
         ? AppColors.warning
@@ -138,14 +121,12 @@ class _DebtorRow extends StatelessWidget {
             ? AppColors.darkTextSecondary
             : AppColors.lightTextSecondary;
 
-    final Color primary =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color primary = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
 
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
         child: Row(
           children: <Widget>[
             RqAvatar(name: debtor.name, size: 36),
@@ -161,8 +142,7 @@ class _DebtorRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 2),
                   Text(subtitle,
-                      style:
-                          AppTextStyles.caption.copyWith(color: subtitleColor),
+                      style: AppTextStyles.caption.copyWith(color: subtitleColor),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis),
                 ],
@@ -178,9 +158,7 @@ class _DebtorRow extends StatelessWidget {
             Icon(
               Icons.chevron_right_rounded,
               size: 18,
-              color: isDark
-                  ? AppColors.darkTextSecondary
-                  : AppColors.lightTextSecondary,
+              color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
             ),
           ],
         ),

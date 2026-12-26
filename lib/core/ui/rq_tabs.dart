@@ -71,9 +71,7 @@ class _RqTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color fg = selected
-        ? AppColors.brand
-        : (isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
+    final Color fg = selected ? AppColors.brand : (isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
     return Semantics(
       button: true,
       selected: selected,

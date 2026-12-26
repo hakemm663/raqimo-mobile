@@ -42,7 +42,8 @@ class CrmRemoteDataSource {
 
   Future<void> deleteDeal(String id) => _client.delete('/crm/deals/$id');
 
-  Future<List<CrmActivity>> getActivities({required String state, String? dealId, String? customerId, bool mine = false}) async =>
+  Future<List<CrmActivity>> getActivities(
+          {required String state, String? dealId, String? customerId, bool mine = false}) async =>
       (await _list('/crm/activities', <String, String?>{
         'state': state,
         if (dealId != null) 'dealId': dealId,
@@ -63,7 +64,8 @@ class CrmRemoteDataSource {
         if (dueAt != null) 'dueAt': dueAt.toUtc().toIso8601String() else 'logged': true,
       });
 
-  Future<void> updateActivity(String id, {bool? done, DateTime? dueAt}) => _client.patch('/crm/activities/$id', body: <String, dynamic>{
+  Future<void> updateActivity(String id, {bool? done, DateTime? dueAt}) =>
+      _client.patch('/crm/activities/$id', body: <String, dynamic>{
         if (done != null) 'done': done,
         if (dueAt != null) 'dueAt': dueAt.toUtc().toIso8601String(),
       });
@@ -82,7 +84,8 @@ class CrmRemoteDataSource {
   Future<void> setLeadStatus(String id, LeadStatus status) =>
       _client.patch('/customers/$id', body: <String, dynamic>{'leadStatus': status.api});
 
-  Future<String?> qualifyLead(String id, {String? company, String? dealTitle, double? dealValue, DateTime? expectedClose}) async =>
+  Future<String?> qualifyLead(String id,
+          {String? company, String? dealTitle, double? dealValue, DateTime? expectedClose}) async =>
       unwrapObject(await _client.post('/crm/leads/$id/convert', body: <String, dynamic>{
         if (company != null) 'companyName': company,
         if (dealTitle != null) 'dealTitle': dealTitle,

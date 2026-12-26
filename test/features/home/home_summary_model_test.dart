@@ -57,8 +57,7 @@ void main() {
       expect(s.netProfitChangePct, isNull);
     });
 
-    test('hero change preserves a real 0 (distinct from null -> "No change")',
-        () {
+    test('hero change preserves a real 0 (distinct from null -> "No change")', () {
       final HomeSummaryModel s = HomeSummaryModel.fromJson(<String, dynamic>{
         'net_cash_change_pct': 0,
       });

@@ -19,12 +19,14 @@ abstract interface class InvoiceRemoteDataSource {
     DateTime? dueDate,
     DateTime? issueDate,
   });
+
   /// Draft → sent. Returns the public link.
   Future<String?> sendInvoice(String id);
   Future<void> voidInvoice(String id);
   Future<String> shareInvoice(String id);
   Future<List<InvoiceEvent>> getTimeline(String id);
   Future<List<int>> downloadPdf(String id);
+
   /// Records that the owner shared the link (adds "delivered" to the timeline).
   Future<void> recordShared(String id, String channel);
 
@@ -45,11 +47,8 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
     final dynamic data = limit != null
         ? await _client.get('/invoices', query: {'status': status, 'limit': '$limit'})
         : await _client.getAll('/invoices', query: {'status': status});
-    final List<dynamic> list =
-        unwrapList(data);
-    return list
-        .map((e) => InvoiceListItemModel.fromJson(e as Map<String, dynamic>))
-        .toList();
+    final List<dynamic> list = unwrapList(data);
+    return list.map((e) => InvoiceListItemModel.fromJson(e as Map<String, dynamic>)).toList();
   }
 
   @override
@@ -69,8 +68,7 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
     DateTime? dueDate,
     DateTime? issueDate,
   }) async {
-    String fmtDate(DateTime d) =>
-        '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    String fmtDate(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
     final dynamic data = await _client.post('/invoices', body: {
       if (customerId != null) 'customerId': customerId,
@@ -82,8 +80,7 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
       'items': items
           .map((i) => <String, dynamic>{
                 'description': i.description,
-                if (i.descriptionAr != null && i.descriptionAr!.isNotEmpty)
-                  'descriptionAr': i.descriptionAr,
+                if (i.descriptionAr != null && i.descriptionAr!.isNotEmpty) 'descriptionAr': i.descriptionAr,
                 'quantity': i.quantity,
                 'unitPrice': i.unitPrice,
                 if (i.productId != null) 'productId': i.productId,
@@ -115,17 +112,15 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
   @override
   Future<List<InvoiceEvent>> getTimeline(String id) async {
     final dynamic data = await _client.get('/invoices/$id/timeline');
-    return unwrapList(data)
-        .map((dynamic e) {
-          final Map<String, dynamic> m = e as Map<String, dynamic>;
-          return InvoiceEvent(
-            id: m['id'] as String? ?? '',
-            type: m['type'] as String? ?? '',
-            channel: m['channel'] as String?,
-            createdAt: DateTime.tryParse(m['created_at'] as String? ?? '')?.toLocal() ?? DateTime.now(),
-          );
-        })
-        .toList(growable: false);
+    return unwrapList(data).map((dynamic e) {
+      final Map<String, dynamic> m = e as Map<String, dynamic>;
+      return InvoiceEvent(
+        id: m['id'] as String? ?? '',
+        type: m['type'] as String? ?? '',
+        channel: m['channel'] as String?,
+        createdAt: DateTime.tryParse(m['created_at'] as String? ?? '')?.toLocal() ?? DateTime.now(),
+      );
+    }).toList(growable: false);
   }
 
   @override

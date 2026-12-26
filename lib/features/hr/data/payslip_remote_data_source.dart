@@ -20,15 +20,12 @@ class PayslipRemoteDataSource {
         deductions: (p['deductions'] as num?) ?? 0,
         net: (p['net'] as num?) ?? 0,
         notes: p['notes'] as String?,
-        paidAt: p['paidAt'] != null
-            ? DateTime.tryParse(p['paidAt'] as String)?.toLocal()
-            : null,
+        paidAt: p['paidAt'] != null ? DateTime.tryParse(p['paidAt'] as String)?.toLocal() : null,
         createdAt: DateTime.tryParse(p['createdAt'] as String? ?? '')?.toLocal() ?? DateTime.now(),
       );
 
   /// GET /hr/employees/{employeeId}/payslips
   Future<List<Payslip>> myPayslips(String employeeId) async => _list(
-        await _c.get('$_basePath/$employeeId/payslips',
-            query: const <String, String?>{'limit': '60'}),
+        await _c.get('$_basePath/$employeeId/payslips', query: const <String, String?>{'limit': '60'}),
       ).map((e) => _payslip(e as Map<String, dynamic>)).toList();
 }

@@ -11,6 +11,7 @@ import 'package:raqimo/features/ai_chat/presentation/services/ai_tts_service.dar
 class _Client extends BackendApiClient {
   _Client() : super(businessIdProvider: () => 'b');
   Object? body;
+
   /// Exactly what the server sends for one chat: there is no `id`.
   @override
   Future<dynamic> get(String path, {Map<String, String?>? query}) async => <String, dynamic>{
@@ -38,7 +39,10 @@ void main() {
   final List<ChatMessage> history = <ChatMessage>[
     for (int i = 0; i < 25; i++)
       ChatMessage(
-          id: '$i', role: i.isEven ? ChatRole.user : ChatRole.assistant, content: 'x' * 3000, createdAt: DateTime(2026)),
+          id: '$i',
+          role: i.isEven ? ChatRole.user : ChatRole.assistant,
+          content: 'x' * 3000,
+          createdAt: DateTime(2026)),
   ];
 
   Future<Map<String, dynamic>> sent({String? conversationId}) async {
@@ -51,7 +55,8 @@ void main() {
 
   test('sends the choices, and no more history than the server takes', () async {
     final Map<String, dynamic> body = await sent();
-    expect(<Object?>[body['model'], body['effort'], body['mode'], body['locale']], <String>['fast', 'low', 'ask', 'ar']);
+    expect(
+        <Object?>[body['model'], body['effort'], body['mode'], body['locale']], <String>['fast', 'low', 'ask', 'ar']);
     final List<Map<String, String>> turns = body['history'] as List<Map<String, String>>;
     expect(turns, hasLength(20));
     expect(turns.first['content'], hasLength(2000));

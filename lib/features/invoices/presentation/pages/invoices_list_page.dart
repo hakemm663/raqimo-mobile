@@ -28,8 +28,7 @@ class InvoicesListPage extends StatelessWidget {
 
   @visibleForTesting
   static Widget buildForTest({required InvoicesCubit cubit}) =>
-      BlocProvider<InvoicesCubit>.value(
-          value: cubit, child: const _InvoicesListView());
+      BlocProvider<InvoicesCubit>.value(value: cubit, child: const _InvoicesListView());
 }
 
 /// Client-side status filters (snappy; the full list is already loaded).
@@ -169,8 +168,7 @@ class _InvoicesListViewState extends State<_InvoicesListView> {
                         actionLabel: AppLocalizations.of(context)!.createFirstInvoice,
                         onAction: () => _createInvoice(context),
                       ),
-                    InvoicesLoaded(:final List<InvoiceListItem> invoices) =>
-                      _LoadedList(
+                    InvoicesLoaded(:final List<InvoiceListItem> invoices) => _LoadedList(
                         invoices: invoices,
                         filter: _filter,
                         onFilter: (f) => setState(() => _filter = f),
@@ -202,9 +200,8 @@ class _LoadedList extends StatelessWidget {
 
   /// Non-voided invoices — used for the banner count and outstanding total
   /// so voided invoices do not inflate these figures.
-  List<InvoiceListItem> _activeInvoices() => invoices
-      .where((InvoiceListItem i) => i.status != InvoiceStatus.voided)
-      .toList();
+  List<InvoiceListItem> _activeInvoices() =>
+      invoices.where((InvoiceListItem i) => i.status != InvoiceStatus.voided).toList();
 
   @override
   Widget build(BuildContext context) {
@@ -213,24 +210,18 @@ class _LoadedList extends StatelessWidget {
     // The total and its count describe the same invoices: every open one,
     // partly paid included, whatever the filter or search shows.
     // Only issued invoices (sent/partial/overdue) count — not drafts.
-    final List<InvoiceListItem> open =
-        invoices.where((InvoiceListItem i) => i.isOpen).toList();
-    final double outstanding =
-        open.fold<double>(0, (double s, InvoiceListItem i) => s + i.outstanding);
-    final String currency =
-        invoices.isNotEmpty ? invoices.first.currencyCode : 'EGP';
+    final List<InvoiceListItem> open = invoices.where((InvoiceListItem i) => i.isOpen).toList();
+    final double outstanding = open.fold<double>(0, (double s, InvoiceListItem i) => s + i.outstanding);
+    final String currency = invoices.isNotEmpty ? invoices.first.currencyCode : 'EGP';
 
     // Filter by status first, then apply search query.
-    final List<InvoiceListItem> byStatus = filter.status == null
-        ? invoices
-        : invoices.where(filter.matches).toList();
+    final List<InvoiceListItem> byStatus = filter.status == null ? invoices : invoices.where(filter.matches).toList();
 
     final List<InvoiceListItem> filtered = searchQuery.isEmpty
         ? byStatus
         : byStatus.where((InvoiceListItem i) {
             final String q = searchQuery;
-            return i.invoiceNumber.toLowerCase().contains(q) ||
-                (i.customerName?.toLowerCase().contains(q) ?? false);
+            return i.invoiceNumber.toLowerCase().contains(q) || (i.customerName?.toLowerCase().contains(q) ?? false);
           }).toList();
 
     return RqRefresh(
@@ -240,19 +231,12 @@ class _LoadedList extends StatelessWidget {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-              child: _OutstandingBanner(
-                  outstanding: outstanding,
-                  currency: currency,
-                  openCount: open.length),
+              child: _OutstandingBanner(outstanding: outstanding, currency: currency, openCount: open.length),
             ),
           ),
           SliverToBoxAdapter(
             // Pass the full list so the 'Void' chip still shows its count.
-            child: _FilterBar(
-                invoices: invoices,
-                active: active,
-                selected: filter,
-                onSelect: onFilter),
+            child: _FilterBar(invoices: invoices, active: active, selected: filter, onSelect: onFilter),
           ),
           if (filtered.isEmpty)
             SliverToBoxAdapter(
@@ -282,8 +266,7 @@ class _LoadedList extends StatelessWidget {
               ),
             ),
           SliverPadding(
-            padding: EdgeInsets.only(
-                bottom: pageBottomPadding(context)),
+            padding: EdgeInsets.only(bottom: pageBottomPadding(context)),
           ),
         ],
       ),
@@ -320,16 +303,12 @@ class _OutstandingBanner extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(AppLocalizations.of(context)!.totalOutstanding,
-                  style: Theme.of(context).textTheme.bodySmall),
+              Text(AppLocalizations.of(context)!.totalOutstanding, style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 4),
               AnimatedCountText.money(
                 outstanding,
                 currencyCode: currency,
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineMedium
-                    ?.copyWith(fontWeight: FontWeight.w800),
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
               ),
             ],
           ),
@@ -338,10 +317,7 @@ class _OutstandingBanner extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: <Widget>[
               Text('$openCount',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium
-                      ?.copyWith(fontWeight: FontWeight.w800)),
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
               Text(AppLocalizations.of(context)!.openInvoiceCount(openCount),
                   style: Theme.of(context).textTheme.bodySmall),
             ],
@@ -397,4 +373,3 @@ class _FilterBar extends StatelessWidget {
     );
   }
 }
-

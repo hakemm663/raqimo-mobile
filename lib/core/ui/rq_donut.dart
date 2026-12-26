@@ -57,7 +57,8 @@ class _RqDonutState extends State<RqDonut> {
     final double total = _total;
     if (total <= 0) return const SizedBox.shrink();
     final bool dark = Theme.of(context).brightness == Brightness.dark;
-    final TextStyle soft = AppTextStyles.caption.copyWith(color: dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
+    final TextStyle soft =
+        AppTextStyles.caption.copyWith(color: dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
     final int? at = _at;
     final Widget ring = ExcludeSemantics(
       child: GestureDetector(
@@ -70,7 +71,8 @@ class _RqDonutState extends State<RqDonut> {
             tween: Tween<double>(begin: 0, end: 1),
             duration: RqMotion.of(context, RqMotion.chart),
             curve: RqMotion.standard,
-            builder: (_, double t, Widget? middle) => CustomPaint(painter: _RingPainter(widget.shares, total, t, at), child: middle),
+            builder: (_, double t, Widget? middle) =>
+                CustomPaint(painter: _RingPainter(widget.shares, total, t, at), child: middle),
             child: Padding(
               padding: const EdgeInsets.all(_ring + AppSpacing.sm),
               child: FittedBox(
@@ -96,11 +98,16 @@ class _RqDonutState extends State<RqDonut> {
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.xs),
               child: Row(children: <Widget>[
-                Container(width: 10, height: 10, decoration: BoxDecoration(color: widget.shares[i].color, shape: BoxShape.circle)),
+                Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(color: widget.shares[i].color, shape: BoxShape.circle)),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(widget.shares[i].label,
-                      style: at == i ? AppTextStyles.bodyStrong : AppTextStyles.body, maxLines: 2, overflow: TextOverflow.ellipsis),
+                      style: at == i ? AppTextStyles.bodyStrong : AppTextStyles.body,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Text(widget.format(widget.shares[i].value), style: AppTextStyles.bodyStrong),
@@ -134,7 +141,10 @@ class _RingPainter extends CustomPainter {
     for (int i = 0; i < shares.length; i++) {
       final double sweep = shares[i].value / total * 2 * math.pi * t;
       canvas.drawArc(
-        r, from + gap / 2, math.max(0.01, sweep - gap), false,
+        r,
+        from + gap / 2,
+        math.max(0.01, sweep - gap),
+        false,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = picked == i ? ring + 6 : ring

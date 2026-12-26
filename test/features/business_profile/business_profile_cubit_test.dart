@@ -48,8 +48,7 @@ class _FakeRepo implements BusinessProfileRepository {
       right('https://logo.example/new.png');
 
   @override
-  Future<Either<Failure, Unit>> deleteLogo(String businessId) async =>
-      right(unit);
+  Future<Either<Failure, Unit>> deleteLogo(String businessId) async => right(unit);
 }
 
 const BusinessProfile _profile = BusinessProfile(

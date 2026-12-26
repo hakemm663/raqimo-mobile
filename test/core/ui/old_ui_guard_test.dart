@@ -19,8 +19,7 @@ void main() {
       'MorePage',
     ];
     final List<String> found = <String>[
-      for (final FileSystemEntity f
-          in Directory('lib').listSync(recursive: true))
+      for (final FileSystemEntity f in Directory('lib').listSync(recursive: true))
         if (f is File && f.path.endsWith('.dart'))
           for (final String name in removed)
             if (f.readAsStringSync().contains(name)) '${f.path}: $name',
@@ -29,17 +28,11 @@ void main() {
   });
 
   test('pages opened from a tab cover the bottom bar', () {
-    final RegExp insideTab =
-        RegExp(r'Navigator\.of\(context\)\s*\.push(Replacement)?\b');
+    final RegExp insideTab = RegExp(r'Navigator\.of\(context\)\s*\.push(Replacement)?\b');
     final List<String> found = <String>[
-      for (final FileSystemEntity f
-          in Directory('lib/features').listSync(recursive: true))
-        if (f is File &&
-            f.path.endsWith('.dart') &&
-            insideTab.hasMatch(f.readAsStringSync()))
-          f.path,
+      for (final FileSystemEntity f in Directory('lib/features').listSync(recursive: true))
+        if (f is File && f.path.endsWith('.dart') && insideTab.hasMatch(f.readAsStringSync())) f.path,
     ];
-    expect(found, isEmpty,
-        reason: 'use context.push or Navigator.of(context, rootNavigator: true)');
+    expect(found, isEmpty, reason: 'use context.push or Navigator.of(context, rootNavigator: true)');
   });
 }

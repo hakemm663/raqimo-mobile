@@ -7,7 +7,10 @@ void main() {
   final Map<String, dynamic> json = <String, dynamic>{
     'state': 'on_shift',
     'record': <String, dynamic>{
-      'clock_in_at': '2027-01-10T08:00:00Z', 'clock_out_at': null, 'within_geofence': true, 'work_mode': 'onsite',
+      'clock_in_at': '2027-01-10T08:00:00Z',
+      'clock_out_at': null,
+      'within_geofence': true,
+      'work_mode': 'onsite',
     },
     'workMode': 'onsite',
     'breaks': <dynamic>[
@@ -18,8 +21,11 @@ void main() {
     'presence': <String, dynamic>{'activeMinutes': 90},
     'shift': <String, dynamic>{'name': 'Morning', 'startTime': '09:00', 'endTime': '17:00'},
     'tasks': <String, dynamic>{
-      'open': 1, 'doneToday': 2,
-      'now': <dynamic>[<String, dynamic>{'id': 't', 'title': 'Pack', 'status': 'in_progress', 'dueDate': null}],
+      'open': 1,
+      'doneToday': 2,
+      'now': <dynamic>[
+        <String, dynamic>{'id': 't', 'title': 'Pack', 'status': 'in_progress', 'dueDate': null}
+      ],
     },
   };
   final DateTime now = DateTime.utc(2027, 1, 10, 12, 20);

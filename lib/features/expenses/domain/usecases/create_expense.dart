@@ -9,8 +9,7 @@ class CreateExpense implements UseCase<Expense, CreateExpenseParams> {
   final ExpenseRepository _repository;
 
   @override
-  Future<Either<Failure, Expense>> call(CreateExpenseParams params) =>
-      _repository.createExpense(
+  Future<Either<Failure, Expense>> call(CreateExpenseParams params) => _repository.createExpense(
         description: params.description,
         amount: params.amount,
         currency: params.currency,
@@ -32,6 +31,7 @@ class CreateExpenseParams {
 
   final String description;
   final double amount;
+
   /// Null → the business's default currency (decided by the backend).
   final String? currency;
   final DateTime spentAt;

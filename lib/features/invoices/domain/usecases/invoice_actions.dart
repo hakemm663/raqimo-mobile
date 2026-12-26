@@ -43,8 +43,7 @@ class RecordInvoiceShared implements UseCase<Unit, RecordInvoiceSharedParams> {
   final InvoiceRepository _repository;
 
   @override
-  Future<Either<Failure, Unit>> call(RecordInvoiceSharedParams p) =>
-      _repository.recordShared(p.id, p.channel);
+  Future<Either<Failure, Unit>> call(RecordInvoiceSharedParams p) => _repository.recordShared(p.id, p.channel);
 }
 
 class RemindInvoiceParams {

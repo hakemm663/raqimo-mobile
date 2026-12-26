@@ -6,8 +6,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/employee.dart';
 
 /// Opens the edit form for a manager and returns the fields to save, or null.
-Future<EmployeeFields?> showEmployeeEditSheet(BuildContext context, Employee e) =>
-    RqSheet.show<EmployeeFields>(
+Future<EmployeeFields?> showEmployeeEditSheet(BuildContext context, Employee e) => RqSheet.show<EmployeeFields>(
       context: context,
       title: AppLocalizations.of(context)!.empEditTitle,
       builder: (BuildContext ctx) => _EmployeeEditForm(employee: e),

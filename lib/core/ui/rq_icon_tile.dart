@@ -12,8 +12,7 @@ class RqIconTile extends StatelessWidget {
     this.initials,
     this.size = 40,
     super.key,
-  }) : assert((icon == null) != (initials == null),
-            'Give an icon or initials, not both');
+  }) : assert((icon == null) != (initials == null), 'Give an icon or initials, not both');
 
   final Color color;
   final IconData? icon;
@@ -24,9 +23,7 @@ class RqIconTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     // Darker ink on light backgrounds, lighter on dark: readable on its tint.
-    final Color ink = isDark
-        ? Color.lerp(color, Colors.white, 0.28)!
-        : Color.lerp(color, Colors.black, 0.28)!;
+    final Color ink = isDark ? Color.lerp(color, Colors.white, 0.28)! : Color.lerp(color, Colors.black, 0.28)!;
 
     return ExcludeSemantics(
       child: Container(
@@ -50,8 +47,7 @@ class RqIconTile extends StatelessWidget {
             : Text(
                 initials!,
                 textScaler: TextScaler.noScaling,
-                style: AppTextStyles.bodyStrong
-                    .copyWith(color: ink, fontSize: size * 0.34),
+                style: AppTextStyles.bodyStrong.copyWith(color: ink, fontSize: size * 0.34),
               ),
       ),
     );

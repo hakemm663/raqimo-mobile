@@ -29,22 +29,15 @@ List<GroupedExpense> groupExpenses(
 }) {
   if (expenses.isEmpty) return const [];
   if (expenses.length <= maxGroups) {
-    return expenses
-        .map((ExpenseByCategory e) =>
-            GroupedExpense(category: e.category, amount: e.total))
-        .toList();
+    return expenses.map((ExpenseByCategory e) => GroupedExpense(category: e.category, amount: e.total)).toList();
   }
   final List<GroupedExpense> top = expenses
       .sublist(0, maxGroups)
-      .map((ExpenseByCategory e) =>
-          GroupedExpense(category: e.category, amount: e.total))
+      .map((ExpenseByCategory e) => GroupedExpense(category: e.category, amount: e.total))
       .toList();
-  final double otherTotal = expenses
-      .sublist(maxGroups)
-      .fold(0.0, (double s, ExpenseByCategory e) => s + e.total);
+  final double otherTotal = expenses.sublist(maxGroups).fold(0.0, (double s, ExpenseByCategory e) => s + e.total);
   if (otherTotal > 0.5) {
-    top.add(GroupedExpense(
-        category: otherLabel, amount: otherTotal, isOther: true));
+    top.add(GroupedExpense(category: otherLabel, amount: otherTotal, isOther: true));
   }
   return top;
 }

@@ -70,9 +70,8 @@ class _ViewState extends State<_View> {
       appBar: RqAppBar(title: l.chatTitle),
       body: Column(children: <Widget>[
         BlocBuilder<InboxCubit, LoadState<InboxView>>(
-          builder: (_, LoadState<InboxView> s) => s is LoadDone<InboxView> && !s.data.setup.connected
-              ? const SizedBox.shrink()
-              : _filters(l),
+          builder: (_, LoadState<InboxView> s) =>
+              s is LoadDone<InboxView> && !s.data.setup.connected ? const SizedBox.shrink() : _filters(l),
         ),
         Expanded(child: LoadBody<InboxCubit, InboxView>(errorTitle: l.chatError, slivers: _slivers)),
       ]),
@@ -138,7 +137,10 @@ class _ViewState extends State<_View> {
         ),
       ];
     }
-    final List<int> waits = <int>[for (final Chat c in v.chats) if (c.waitingMinutes case final int m) m]..sort();
+    final List<int> waits = <int>[
+      for (final Chat c in v.chats)
+        if (c.waitingMinutes case final int m) m
+    ]..sort();
     return <Widget>[
       for (final String name in v.setup.broken) pageBox(_Broken(name)),
       if (_cubit.filter == ChatFilter.open && waits.isNotEmpty)
@@ -230,7 +232,8 @@ class _ChatRow extends StatelessWidget {
     final bool fresh = c.unread > 0;
     final List<Widget> badges = <Widget>[
       if (c.waitingMinutes case final int m)
-        RqBadge(label: l.chatWaits(waitLabel(l, m)), variant: RqBadgeVariant.warning, icon: Icons.hourglass_top_rounded),
+        RqBadge(
+            label: l.chatWaits(waitLabel(l, m)), variant: RqBadgeVariant.warning, icon: Icons.hourglass_top_rounded),
       if (c.needsPerson) RqBadge(label: l.chatNeedsPerson, variant: RqBadgeVariant.warning),
       if (c.isOpen && c.rule(DateTime.now()) == ReplyRule.templateOnly)
         RqBadge(label: l.chatTemplateOnly, icon: Icons.lock_outline_rounded),

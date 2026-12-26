@@ -26,15 +26,11 @@ class RqChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color fg = selected
-        ? AppColors.brandTeal
-        : (isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
-    final Color border = selected
-        ? AppColors.brandTeal.withValues(alpha: 0.5)
-        : (isDark ? AppColors.darkBorder : AppColors.lightBorder);
-    final Color fill = selected
-        ? AppColors.brandTeal.withValues(alpha: isDark ? 0.18 : 0.12)
-        : Colors.transparent;
+    final Color fg =
+        selected ? AppColors.brandTeal : (isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
+    final Color border =
+        selected ? AppColors.brandTeal.withValues(alpha: 0.5) : (isDark ? AppColors.darkBorder : AppColors.lightBorder);
+    final Color fill = selected ? AppColors.brandTeal.withValues(alpha: isDark ? 0.18 : 0.12) : Colors.transparent;
     final BorderRadius radius = BorderRadius.circular(AppRadius.pill);
 
     // A chip hugs its label — no `alignment` on the box (that would expand it to

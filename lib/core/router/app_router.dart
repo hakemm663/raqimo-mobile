@@ -103,8 +103,7 @@ GoRouter buildAppRouter(
       // Authenticated. During password recovery, verifying the OTP creates a
       // real session — keep the user on the OTP/reset screens until they set
       // the new password (or leave), instead of bouncing to /home.
-      if (authCubit.inPasswordRecovery &&
-          (location == '/verify-otp' || location == '/reset-password')) {
+      if (authCubit.inPasswordRecovery && (location == '/verify-otp' || location == '/reset-password')) {
         return null;
       }
 
@@ -126,28 +125,24 @@ GoRouter buildAppRouter(
         ),
       GoRoute(
         path: '/start',
-        pageBuilder: (context, state) => fadeSlidePage(
-            context: context, state: state, child: const BusinessGatePage()),
+        pageBuilder: (context, state) => fadeSlidePage(context: context, state: state, child: const BusinessGatePage()),
       ),
       GoRoute(
         path: '/onboarding',
-        pageBuilder: (context, state) => fadeSlidePage(
-            context: context, state: state, child: const OnboardingPage()),
+        pageBuilder: (context, state) => fadeSlidePage(context: context, state: state, child: const OnboardingPage()),
       ),
       GoRoute(
         path: '/sign-in',
-        pageBuilder: (context, state) => fadeSlidePage(
-            context: context, state: state, child: const SignInPage()),
+        pageBuilder: (context, state) => fadeSlidePage(context: context, state: state, child: const SignInPage()),
       ),
       GoRoute(
         path: '/sign-up',
-        pageBuilder: (context, state) => fadeSlidePage(
-            context: context, state: state, child: const SignUpPage()),
+        pageBuilder: (context, state) => fadeSlidePage(context: context, state: state, child: const SignUpPage()),
       ),
       GoRoute(
         path: '/forgot-password',
-        pageBuilder: (context, state) => fadeSlidePage(
-            context: context, state: state, child: const ForgotPasswordPage()),
+        pageBuilder: (context, state) =>
+            fadeSlidePage(context: context, state: state, child: const ForgotPasswordPage()),
       ),
       GoRoute(
         path: '/verify-otp',
@@ -155,17 +150,15 @@ GoRouter buildAppRouter(
           final Object? email = state.extra;
           // Reached only via push from forgot-password (carries the email).
           // Guard against a direct/cold navigation with no argument.
-          final Widget page = email is String
-              ? OtpVerificationPage(email: email)
-              : const ForgotPasswordPage();
+          final Widget page = email is String ? OtpVerificationPage(email: email) : const ForgotPasswordPage();
           return fadeSlidePage(context: context, state: state, child: page);
         },
       ),
       GoRoute(
         path: '/reset-password',
         // Reached only after the OTP is verified (recovery session active).
-        pageBuilder: (context, state) => fadeSlidePage(
-            context: context, state: state, child: const ResetPasswordPage()),
+        pageBuilder: (context, state) =>
+            fadeSlidePage(context: context, state: state, child: const ResetPasswordPage()),
       ),
       GoRoute(
         path: '/ai-chat',
@@ -175,16 +168,14 @@ GoRouter buildAppRouter(
         pageBuilder: (context, GoRouterState state) => fadeSlidePage(
           context: context,
           state: state,
-          child: AiChatPage(
-              initialPrompt:
-                  state.extra is String ? state.extra as String : null),
+          child: AiChatPage(initialPrompt: state.extra is String ? state.extra as String : null),
         ),
       ),
       GoRoute(
         path: '/notifications',
         parentNavigatorKey: rootNavigatorKey,
-        pageBuilder: (context, state) => fadeSlidePage(
-            context: context, state: state, child: const NotificationsPage()),
+        pageBuilder: (context, state) =>
+            fadeSlidePage(context: context, state: state, child: const NotificationsPage()),
       ),
       // Deep-link target for push-notification taps that carry an invoice_id.
       // Allows PushService to navigate here directly from a cold-start or
@@ -201,16 +192,14 @@ GoRouter buildAppRouter(
       GoRoute(
         path: '/profile',
         parentNavigatorKey: rootNavigatorKey,
-        pageBuilder: (context, state) => fadeSlidePage(
-            context: context, state: state, child: const ProfilePage()),
+        pageBuilder: (context, state) => fadeSlidePage(context: context, state: state, child: const ProfilePage()),
       ),
       GoRoute(
         // A go_router route (not an imperative push) so deleting the account
         // flips auth state and the redirect replaces the whole stack cleanly.
         path: '/account',
         parentNavigatorKey: rootNavigatorKey,
-        pageBuilder: (context, state) => fadeSlidePage(
-            context: context, state: state, child: const AccountPage()),
+        pageBuilder: (context, state) => fadeSlidePage(context: context, state: state, child: const AccountPage()),
       ),
       ...ownerRoutes,
       ...moneyRoutes,
@@ -218,8 +207,7 @@ GoRouter buildAppRouter(
       ...sellRoutes,
       ...settingsRoutes,
       StatefulShellRoute.indexedStack(
-        builder: (BuildContext context, GoRouterState state,
-            StatefulNavigationShell shell) {
+        builder: (BuildContext context, GoRouterState state, StatefulNavigationShell shell) {
           return RqSky(child: AppShell(navigationShell: shell));
         },
         // One branch per [AppTab], in its order. The shell shows each person
@@ -227,14 +215,13 @@ GoRouter buildAppRouter(
         branches: <StatefulShellBranch>[
           for (final AppTab tab in AppTab.values)
             StatefulShellBranch(
-                routes: <RouteBase>[
-                  GoRoute(
-                    path: tab.path,
-                    pageBuilder: (context, state) => fadeSlidePage(
-                        context: context, state: state, child: _tabPage(tab)),
-                  ),
-                ],
-              ),
+              routes: <RouteBase>[
+                GoRoute(
+                  path: tab.path,
+                  pageBuilder: (context, state) => fadeSlidePage(context: context, state: state, child: _tabPage(tab)),
+                ),
+              ],
+            ),
         ],
       ),
     ],
@@ -254,6 +241,6 @@ Widget _tabPage(AppTab tab) => switch (tab) {
       AppTab.more => const HubPage.more(),
       // Another business gets another chat.
       AppTab.ai => Builder(
-          builder: (BuildContext context) =>
-              AiChatPage(key: ValueKey<String?>(BlocProvider.of<BusinessContextCubit>(context, listen: true).businessId))),
+          builder: (BuildContext context) => AiChatPage(
+              key: ValueKey<String?>(BlocProvider.of<BusinessContextCubit>(context, listen: true).businessId))),
     };

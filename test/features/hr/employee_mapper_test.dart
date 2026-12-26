@@ -64,7 +64,11 @@ void main() {
         'breakMinutes': 30,
         'missingCheckOut': false,
         'breaks': <dynamic>[
-          <String, dynamic>{'kind': 'lunch', 'startedAt': '2026-12-20T12:00:00.000Z', 'endedAt': '2026-12-20T12:30:00.000Z'},
+          <String, dynamic>{
+            'kind': 'lunch',
+            'startedAt': '2026-12-20T12:00:00.000Z',
+            'endedAt': '2026-12-20T12:30:00.000Z'
+          },
         ],
       });
       expect(d.date, DateTime(2026, 12, 20));
@@ -119,11 +123,24 @@ void main() {
     test('no row is not in', () => expect(todayStateOf(null, today), EmployeeTodayState.notIn));
     test('clocked in, no out is working',
         () => expect(todayStateOf(day(inAt: DateTime(2026, 12, 25, 9)), today), EmployeeTodayState.working));
-    test('an open break is on a break',
-        () => expect(todayStateOf(day(inAt: DateTime(2026, 12, 25, 9), onBreak: true), today), EmployeeTodayState.onBreak));
-    test('clocked out is done',
-        () => expect(todayStateOf(day(inAt: DateTime(2026, 12, 25, 9), outAt: DateTime(2026, 12, 25, 17)), today), EmployeeTodayState.done));
-    test('a row from another day is not in',
-        () => expect(todayStateOf(EmployeeDay(date: DateTime(2026, 12, 24), clockIn: DateTime(2026, 12, 24, 9), workedMinutes: 100, breakMinutes: 0), today), EmployeeTodayState.notIn));
+    test(
+        'an open break is on a break',
+        () => expect(
+            todayStateOf(day(inAt: DateTime(2026, 12, 25, 9), onBreak: true), today), EmployeeTodayState.onBreak));
+    test(
+        'clocked out is done',
+        () => expect(todayStateOf(day(inAt: DateTime(2026, 12, 25, 9), outAt: DateTime(2026, 12, 25, 17)), today),
+            EmployeeTodayState.done));
+    test(
+        'a row from another day is not in',
+        () => expect(
+            todayStateOf(
+                EmployeeDay(
+                    date: DateTime(2026, 12, 24),
+                    clockIn: DateTime(2026, 12, 24, 9),
+                    workedMinutes: 100,
+                    breakMinutes: 0),
+                today),
+            EmployeeTodayState.notIn));
   });
 }

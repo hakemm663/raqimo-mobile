@@ -23,21 +23,44 @@ bool _ar(BuildContext c) => Localizations.localeOf(c).languageCode == 'ar';
 String tr(BuildContext c, String en, String ar) => _ar(c) ? ar : en;
 
 const Map<String, List<String>> _labels = <String, List<String>>{
-  'contract': <String>['Contract', 'عقد'], 'id': <String>['ID', 'هوية'], 'certificate': <String>['Certificate', 'شهادة'],
-  'todo': <String>['To do', 'للتنفيذ'], 'in_progress': <String>['In progress', 'قيد التنفيذ'], 'review': <String>['Review', 'مراجعة'],
-  'done': <String>['Done', 'منجز'], 'blocked': <String>['Blocked', 'متوقف'], 'backlog': <String>['Backlog', 'مؤجل'],
-  'pending': <String>['Pending', 'معلّق'], 'assigned': <String>['Assigned', 'مُسند'], 'picked_up': <String>['Picked up', 'تم الاستلام'],
-  'in_transit': <String>['On the way', 'في الطريق'], 'delivered': <String>['Delivered', 'تم التسليم'], 'failed': <String>['Failed', 'تعذّر'],
-  'cancelled': <String>['Cancelled', 'ملغي'], 'approved': <String>['Approved', 'موافق عليها'], 'rejected': <String>['Rejected', 'مرفوضة'],
-  'annual': <String>['Annual', 'سنوية'], 'sick': <String>['Sick', 'مرضية'], 'unpaid': <String>['Unpaid', 'بدون أجر'], 'other': <String>['Other', 'أخرى'],
-  'owner': <String>['Owner', 'المالك'], 'admin': <String>['Admin', 'مدير'], 'accountant': <String>['Accountant', 'محاسب'], 'viewer': <String>['Viewer', 'مشاهد'],
-  'sales': <String>['Sales', 'مبيعات'], 'courier': <String>['Courier', 'مندوب توصيل'], 'staff': <String>['Staff', 'موظف'],
-  'low': <String>['Low', 'منخفضة'], 'medium': <String>['Medium', 'متوسطة'], 'high': <String>['High', 'عالية'], 'urgent': <String>['Urgent', 'عاجلة'],
+  'contract': <String>['Contract', 'عقد'],
+  'id': <String>['ID', 'هوية'],
+  'certificate': <String>['Certificate', 'شهادة'],
+  'todo': <String>['To do', 'للتنفيذ'],
+  'in_progress': <String>['In progress', 'قيد التنفيذ'],
+  'review': <String>['Review', 'مراجعة'],
+  'done': <String>['Done', 'منجز'],
+  'blocked': <String>['Blocked', 'متوقف'],
+  'backlog': <String>['Backlog', 'مؤجل'],
+  'pending': <String>['Pending', 'معلّق'],
+  'assigned': <String>['Assigned', 'مُسند'],
+  'picked_up': <String>['Picked up', 'تم الاستلام'],
+  'in_transit': <String>['On the way', 'في الطريق'],
+  'delivered': <String>['Delivered', 'تم التسليم'],
+  'failed': <String>['Failed', 'تعذّر'],
+  'cancelled': <String>['Cancelled', 'ملغي'],
+  'approved': <String>['Approved', 'موافق عليها'],
+  'rejected': <String>['Rejected', 'مرفوضة'],
+  'annual': <String>['Annual', 'سنوية'],
+  'sick': <String>['Sick', 'مرضية'],
+  'unpaid': <String>['Unpaid', 'بدون أجر'],
+  'other': <String>['Other', 'أخرى'],
+  'owner': <String>['Owner', 'المالك'],
+  'admin': <String>['Admin', 'مدير'],
+  'accountant': <String>['Accountant', 'محاسب'],
+  'viewer': <String>['Viewer', 'مشاهد'],
+  'sales': <String>['Sales', 'مبيعات'],
+  'courier': <String>['Courier', 'مندوب توصيل'],
+  'staff': <String>['Staff', 'موظف'],
+  'low': <String>['Low', 'منخفضة'],
+  'medium': <String>['Medium', 'متوسطة'],
+  'high': <String>['High', 'عالية'],
+  'urgent': <String>['Urgent', 'عاجلة'],
 };
 String label(BuildContext c, String key) => _labels[key]?[_ar(c) ? 1 : 0] ?? key;
 
-
-String _fail(BuildContext c, Failure f) => mapFailureToMessage(f, fallback: tr(c, 'Something went wrong. Please try again.', 'حدث خطأ. حاول مرة أخرى.'));
+String _fail(BuildContext c, Failure f) =>
+    mapFailureToMessage(f, fallback: tr(c, 'Something went wrong. Please try again.', 'حدث خطأ. حاول مرة أخرى.'));
 String _d(BuildContext c, DateTime? d) => d == null ? '—' : MaterialLocalizations.of(c).formatShortMonthDay(d);
 
 class _Badge extends StatelessWidget {
@@ -47,14 +70,18 @@ class _Badge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(color: color.withValues(alpha: .14), borderRadius: BorderRadius.circular(99), border: Border.all(color: color.withValues(alpha: .35))),
+        decoration: BoxDecoration(
+            color: color.withValues(alpha: .14),
+            borderRadius: BorderRadius.circular(99),
+            border: Border.all(color: color.withValues(alpha: .35))),
         child: Text(text, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600)),
       );
 }
 
 /// Page frame: space background, transparent app bar, standard states.
 class _Frame<T> extends StatelessWidget {
-  const _Frame({required this.title, required this.state, required this.onRetry, required this.builder, this.fab, this.actions});
+  const _Frame(
+      {required this.title, required this.state, required this.onRetry, required this.builder, this.fab, this.actions});
   final String title;
   final OsState<T> state;
   final VoidCallback onRetry;
@@ -69,12 +96,13 @@ class _Frame<T> extends StatelessWidget {
       appBar: Navigator.of(context).canPop()
           ? RqAppBar(title: title, actions: <Widget>[...?actions, if (s is OsLoaded<T> && fab != null) fab!])
           : RqBrandBar(title: title, action: s is OsLoaded<T> ? fab : null),
-        body: switch (s) {
-          OsLoading<T>() => const RqSkeletonPage(),
-          OsFailed<T>(:final Failure failure) => _ErrorState(message: _fail(context, failure), onRetry: onRetry),
-          OsLoaded<T>(:final T data, :final bool busy) => RqRefresh(onRefresh: () async => onRetry(), child: builder(data, busy)),
-        },
-      );
+      body: switch (s) {
+        OsLoading<T>() => const RqSkeletonPage(),
+        OsFailed<T>(:final Failure failure) => _ErrorState(message: _fail(context, failure), onRetry: onRetry),
+        OsLoaded<T>(:final T data, :final bool busy) =>
+          RqRefresh(onRefresh: () async => onRetry(), child: builder(data, busy)),
+      },
+    );
   }
 }
 
@@ -89,7 +117,8 @@ class _ErrorState extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
             const Icon(Icons.cloud_off_rounded, size: 40),
             const SizedBox(height: 12),
-            Text(tr(context, "We couldn't load this", 'تعذّر تحميل البيانات'), style: Theme.of(context).textTheme.titleMedium),
+            Text(tr(context, "We couldn't load this", 'تعذّر تحميل البيانات'),
+                style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 6),
             Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 16),
@@ -110,7 +139,10 @@ class _Empty extends StatelessWidget {
         Icon(icon, size: 44, color: AppColors.info),
         const SizedBox(height: 12),
         Text(title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
-        if (body != null) Padding(padding: const EdgeInsets.fromLTRB(32, 6, 32, 0), child: Text(body!, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall)),
+        if (body != null)
+          Padding(
+              padding: const EdgeInsets.fromLTRB(32, 6, 32, 0),
+              child: Text(body!, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall)),
       ]);
 }
 
@@ -146,24 +178,55 @@ class WorkHubBody extends StatelessWidget {
     final TodayCounters t = snapshot.today;
     void push(Widget p) => Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(builder: (_) => p));
     final List<(IconData, String, int?, Widget, bool)> tiles = <(IconData, String, int?, Widget, bool)>[
-      (Icons.check_circle_outline, tr(context, 'My tasks', 'مهامي'), t['myOpenTasks'], const TasksPage(), a.can('tasks')),
-      (Icons.local_shipping_outlined, a.role == WorkRole.courier ? tr(context, 'My deliveries', 'توصيلاتي') : tr(context, 'Deliveries', 'التوصيل'), t['activeDeliveries'], DeliveriesPage(mine: a.role == WorkRole.courier), a.can('deliveries')),
-      (Icons.schedule_outlined, tr(context, 'Attendance & leave', 'الحضور والإجازات'), a.isManager ? t['pendingLeave'] : null, AttendancePage(manager: a.isManager), a.can('attendance')),
+      (
+        Icons.check_circle_outline,
+        tr(context, 'My tasks', 'مهامي'),
+        t['myOpenTasks'],
+        const TasksPage(),
+        a.can('tasks')
+      ),
+      (
+        Icons.local_shipping_outlined,
+        a.role == WorkRole.courier ? tr(context, 'My deliveries', 'توصيلاتي') : tr(context, 'Deliveries', 'التوصيل'),
+        t['activeDeliveries'],
+        DeliveriesPage(mine: a.role == WorkRole.courier),
+        a.can('deliveries')
+      ),
+      (
+        Icons.schedule_outlined,
+        tr(context, 'Attendance & leave', 'الحضور والإجازات'),
+        a.isManager ? t['pendingLeave'] : null,
+        AttendancePage(manager: a.isManager),
+        a.can('attendance')
+      ),
       (Icons.group_outlined, tr(context, 'Team', 'الفريق'), null, const TeamPage(), a.isManager),
-      (Icons.badge_outlined, tr(context, 'My HR', 'شؤوني'), null, const MyHrPage(), a.can('attendance') && !a.isManager),
+      (
+        Icons.badge_outlined,
+        tr(context, 'My HR', 'شؤوني'),
+        null,
+        const MyHrPage(),
+        a.can('attendance') && !a.isManager
+      ),
     ];
     return ListView(
       shrinkWrap: shrinkWrap,
       physics: shrinkWrap ? const NeverScrollableScrollPhysics() : const AlwaysScrollableScrollPhysics(),
       padding: EdgeInsets.fromLTRB(16, 8, 16, pageBottomPadding(context)),
       children: <Widget>[
-        Text('${a.businessName ?? ''} · ${label(context, a.role.name)}', style: Theme.of(context).textTheme.labelMedium?.copyWith(color: AppColors.info, letterSpacing: 1.2)),
+        Text('${a.businessName ?? ''} · ${label(context, a.role.name)}',
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(color: AppColors.info, letterSpacing: 1.2)),
         const SizedBox(height: 4),
-        Text(a.displayName != null ? tr(context, 'Hi ${a.displayName!.split(' ').first}', 'أهلًا ${a.displayName!.split(' ').first}') : tr(context, 'Your day', 'يومك'),
+        Text(
+            a.displayName != null
+                ? tr(context, 'Hi ${a.displayName!.split(' ').first}', 'أهلًا ${a.displayName!.split(' ').first}')
+                : tr(context, 'Your day', 'يومك'),
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
         const SizedBox(height: 14),
         if ((t['myOverdueTasks'] ?? 0) > 0)
-          Padding(padding: const EdgeInsets.only(bottom: 10), child: _Badge(tr(context, '${t['myOverdueTasks']} overdue task(s)', '${t['myOverdueTasks']} مهمة متأخرة'), AppColors.negative)),
+          Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _Badge(tr(context, '${t['myOverdueTasks']} overdue task(s)', '${t['myOverdueTasks']} مهمة متأخرة'),
+                  AppColors.negative)),
         GridView.count(
           crossAxisCount: 2,
           shrinkWrap: true,
@@ -176,13 +239,20 @@ class WorkHubBody extends StatelessWidget {
               if (show)
                 PressableCard(
                   onTap: () => push(page),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: <Widget>[
-                    Icon(icon, color: AppColors.info),
-                    Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-                      if (count != null) Text('$count', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-                      Text(title, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-                    ]),
-                  ]),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Icon(icon, color: AppColors.info),
+                        Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                          if (count != null)
+                            Text('$count',
+                                style:
+                                    Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+                          Text(title,
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                        ]),
+                      ]),
                 ),
           ],
         ),
@@ -208,19 +278,31 @@ class MyHrPage extends StatelessWidget {
               builder: (data, busy) {
                 final EmployeeProfile? p = data.profile;
                 if (p == null) {
-                  return _Empty(Icons.badge_outlined, tr(context, "Your employee profile isn't set up yet", 'لم يتم إعداد ملفك الوظيفي بعد'), tr(context, 'Ask your manager to add you in Team & HRMS.', 'اطلب من مديرك إضافتك في الفريق والموارد البشرية.'));
+                  return _Empty(
+                      Icons.badge_outlined,
+                      tr(context, "Your employee profile isn't set up yet", 'لم يتم إعداد ملفك الوظيفي بعد'),
+                      tr(context, 'Ask your manager to add you in Team & HRMS.',
+                          'اطلب من مديرك إضافتك في الفريق والموارد البشرية.'));
                 }
                 String fmt(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toString();
                 return ListView(padding: EdgeInsets.fromLTRB(16, 8, 16, pageBottomPadding(context)), children: <Widget>[
                   PressableCard(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-                      Text(p.employeeCode, style: const TextStyle(color: AppColors.info, fontSize: 12, fontWeight: FontWeight.w700)),
+                      Text(p.employeeCode,
+                          style: const TextStyle(color: AppColors.info, fontSize: 12, fontWeight: FontWeight.w700)),
                       const SizedBox(height: 2),
-                      Text(p.fullName, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-                      Text(<String?>[p.jobTitle, p.department].whereType<String>().where((x) => x.isNotEmpty).join(' · '), style: const TextStyle(color: AppColors.darkTextSecondary)),
+                      Text(p.fullName,
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                      Text(
+                          <String?>[p.jobTitle, p.department]
+                              .whereType<String>()
+                              .where((x) => x.isNotEmpty)
+                              .join(' · '),
+                          style: const TextStyle(color: AppColors.darkTextSecondary)),
                       const SizedBox(height: 10),
                       Text(p.email, style: const TextStyle(fontSize: 12, color: AppColors.darkTextSecondary)),
-                      if (p.phone != null && p.phone!.isNotEmpty) Text(p.phone!, style: const TextStyle(fontSize: 12, color: AppColors.darkTextSecondary)),
+                      if (p.phone != null && p.phone!.isNotEmpty)
+                        Text(p.phone!, style: const TextStyle(fontSize: 12, color: AppColors.darkTextSecondary)),
                     ]),
                   ),
                   const SizedBox(height: 12),
@@ -236,17 +318,21 @@ class MyHrPage extends StatelessWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          p.shiftName == null ? tr(context, 'No shift assigned yet', 'لا توجد وردية بعد') : '${p.shiftName} · ${p.shiftStart}–${p.shiftEnd}',
+                          p.shiftName == null
+                              ? tr(context, 'No shift assigned yet', 'لا توجد وردية بعد')
+                              : '${p.shiftName} · ${p.shiftStart}–${p.shiftEnd}',
                           style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
                     ]),
                   ),
                   const SizedBox(height: 20),
-                  Text(tr(context, 'Contract & documents', 'العقد والمستندات'), style: Theme.of(context).textTheme.titleMedium),
+                  Text(tr(context, 'Contract & documents', 'العقد والمستندات'),
+                      style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 8),
                   if (data.documents.isEmpty)
-                    Text(tr(context, 'No documents shared with you yet.', 'لا توجد مستندات بعد.'), style: const TextStyle(color: AppColors.darkTextSecondary)),
+                    Text(tr(context, 'No documents shared with you yet.', 'لا توجد مستندات بعد.'),
+                        style: const TextStyle(color: AppColors.darkTextSecondary)),
                   for (final HrDocument d in data.documents)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
@@ -257,8 +343,10 @@ class MyHrPage extends StatelessWidget {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-                              Text(d.title, style: const TextStyle(fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
-                              Text('${label(context, d.category)} · ${_d(context, d.createdAt)}', style: const TextStyle(fontSize: 12, color: AppColors.darkTextSecondary)),
+                              Text(d.title,
+                                  style: const TextStyle(fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
+                              Text('${label(context, d.category)} · ${_d(context, d.createdAt)}',
+                                  style: const TextStyle(fontSize: 12, color: AppColors.darkTextSecondary)),
                             ]),
                           ),
                           const Icon(Icons.open_in_new, size: 18, color: AppColors.darkTextSecondary),
@@ -269,9 +357,12 @@ class MyHrPage extends StatelessWidget {
                   Text(tr(context, 'My goals', 'أهدافي'), style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 8),
                   if (data.goals.isEmpty)
-                    Text(tr(context, 'No goals yet.', 'لا توجد أهداف بعد.'), style: const TextStyle(color: AppColors.darkTextSecondary)),
+                    Text(tr(context, 'No goals yet.', 'لا توجد أهداف بعد.'),
+                        style: const TextStyle(color: AppColors.darkTextSecondary)),
                   for (final HrGoal g in data.goals.where((g) => g.status != 'cancelled'))
-                    Padding(padding: const EdgeInsets.only(bottom: 10), child: _GoalCard(goal: g, busy: busy, onSet: (v) => cubit.setProgress(g.id, v))),
+                    Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: _GoalCard(goal: g, busy: busy, onSet: (v) => cubit.setProgress(g.id, v))),
                 ]);
               },
             );
@@ -283,7 +374,8 @@ class MyHrPage extends StatelessWidget {
     final String? url = await cubit.documentUrl(id);
     if (url == null) return;
     final bool ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-    if (!ok && context.mounted) AppSnackbar.error(context, tr(context, 'Could not open the document.', 'تعذّر فتح المستند.'));
+    if (!ok && context.mounted)
+      AppSnackbar.error(context, tr(context, 'Could not open the document.', 'تعذّر فتح المستند.'));
   }
 }
 
@@ -326,8 +418,11 @@ class _GoalCardState extends State<_GoalCard> {
             Expanded(child: Text(widget.goal.title, style: const TextStyle(fontWeight: FontWeight.w600))),
             Text('${_v.round()}%', style: const TextStyle(color: AppColors.positive, fontWeight: FontWeight.w800)),
           ]),
-          if (widget.goal.description != null) Text(widget.goal.description!, style: const TextStyle(fontSize: 12, color: AppColors.darkTextSecondary)),
-          if (widget.goal.dueDate != null) Text('${tr(context, 'Due', 'الموعد')} ${_d(context, widget.goal.dueDate)}', style: const TextStyle(fontSize: 12, color: AppColors.darkTextSecondary)),
+          if (widget.goal.description != null)
+            Text(widget.goal.description!, style: const TextStyle(fontSize: 12, color: AppColors.darkTextSecondary)),
+          if (widget.goal.dueDate != null)
+            Text('${tr(context, 'Due', 'الموعد')} ${_d(context, widget.goal.dueDate)}',
+                style: const TextStyle(fontSize: 12, color: AppColors.darkTextSecondary)),
           Slider(
             value: _v,
             max: 100,

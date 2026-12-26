@@ -14,8 +14,14 @@ import 'package:raqimo/features/workspace/domain/repositories/workspace_reposito
 import 'package:raqimo/features/workspace/domain/usecases/workspace_usecases.dart';
 
 Employee _emp({String? userId = 'u1', String status = 'active', String fullName = 'Mona'}) => Employee(
-      id: 'emp1', userId: userId, employeeCode: 'E1', fullName: fullName, email: 'm@x.com',
-      status: status, annualLeaveDays: 21, sickLeaveDays: 7,
+      id: 'emp1',
+      userId: userId,
+      employeeCode: 'E1',
+      fullName: fullName,
+      email: 'm@x.com',
+      status: status,
+      annualLeaveDays: 21,
+      sickLeaveDays: 7,
     );
 
 EmployeeDay _day(int back, {bool missing = false}) {
@@ -24,7 +30,9 @@ EmployeeDay _day(int back, {bool missing = false}) {
     date: DateTime(d.year, d.month, d.day),
     clockIn: DateTime(d.year, d.month, d.day, 9),
     clockOut: back == 0 ? null : DateTime(d.year, d.month, d.day, 17),
-    workedMinutes: 480, breakMinutes: 30, missingClockOut: missing,
+    workedMinutes: 480,
+    breakMinutes: 30,
+    missingClockOut: missing,
   );
 }
 
@@ -54,11 +62,13 @@ class _FakeEmployeeRepo implements EmployeeRepository {
 
   @override
   Future<Either<Failure, List<EmployeeDay>>> attendance(String userId, DateTime from, DateTime to) async =>
-      attendanceFailure != null ? left(attendanceFailure!) : right(<EmployeeDay>[_day(0), _day(1), _day(2, missing: true)]);
+      attendanceFailure != null
+          ? left(attendanceFailure!)
+          : right(<EmployeeDay>[_day(0), _day(1), _day(2, missing: true)]);
 
   @override
-  Future<Either<Failure, List<HrDocument>>> documents(String id) async =>
-      right(<HrDocument>[HrDocument(id: 'd1', title: 'Contract', category: 'contract', createdAt: DateTime(2026, 1, 1))]);
+  Future<Either<Failure, List<HrDocument>>> documents(String id) async => right(
+      <HrDocument>[HrDocument(id: 'd1', title: 'Contract', category: 'contract', createdAt: DateTime(2026, 1, 1))]);
 
   @override
   Future<Either<Failure, List<HrGoal>>> goals(String id) async =>
@@ -71,8 +81,20 @@ class _FakeEmployeeRepo implements EmployeeRepository {
 
 class _FakeWorkspaceRepo implements WorkspaceRepository {
   List<LeaveRequest> requests = <LeaveRequest>[
-    LeaveRequest(id: 'lr1', userId: 'u1', kind: 'annual', start: DateTime(2027, 1, 10), end: DateTime(2027, 1, 12), status: 'pending'),
-    LeaveRequest(id: 'lr2', userId: 'other', kind: 'sick', start: DateTime(2027, 1, 1), end: DateTime(2027, 1, 1), status: 'approved'),
+    LeaveRequest(
+        id: 'lr1',
+        userId: 'u1',
+        kind: 'annual',
+        start: DateTime(2027, 1, 10),
+        end: DateTime(2027, 1, 12),
+        status: 'pending'),
+    LeaveRequest(
+        id: 'lr2',
+        userId: 'other',
+        kind: 'sick',
+        start: DateTime(2027, 1, 1),
+        end: DateTime(2027, 1, 1),
+        status: 'approved'),
   ];
   int decideCalls = 0;
 
@@ -84,7 +106,13 @@ class _FakeWorkspaceRepo implements WorkspaceRepository {
     decideCalls++;
     requests = requests
         .map((LeaveRequest r) => r.id == id
-            ? LeaveRequest(id: r.id, userId: r.userId, kind: r.kind, start: r.start, end: r.end, status: approve ? 'approved' : 'rejected')
+            ? LeaveRequest(
+                id: r.id,
+                userId: r.userId,
+                kind: r.kind,
+                start: r.start,
+                end: r.end,
+                status: approve ? 'approved' : 'rejected')
             : r)
         .toList();
     return right(unit);
@@ -99,8 +127,17 @@ class _FakeWorkspaceRepo implements WorkspaceRepository {
 
 class _FakePayslipRepo implements PayslipRepository {
   @override
-  Future<Either<Failure, List<Payslip>>> myPayslips(String employeeId) async =>
-      right(<Payslip>[Payslip(id: 'p1', employeeId: employeeId, periodMonth: '2026-11', gross: 5000, deductions: 500, net: 4500, createdAt: DateTime(2026, 12, 1), paidAt: DateTime(2026, 12, 2))]);
+  Future<Either<Failure, List<Payslip>>> myPayslips(String employeeId) async => right(<Payslip>[
+        Payslip(
+            id: 'p1',
+            employeeId: employeeId,
+            periodMonth: '2026-11',
+            gross: 5000,
+            deductions: 500,
+            net: 4500,
+            createdAt: DateTime(2026, 12, 1),
+            paidAt: DateTime(2026, 12, 2))
+      ]);
 }
 
 EmployeeCubit _build(_FakeEmployeeRepo emp, _FakeWorkspaceRepo ws, _FakePayslipRepo pay) => EmployeeCubit(

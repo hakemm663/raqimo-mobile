@@ -13,9 +13,8 @@ List<CashFlowPoint> lastSixMonths(List<CashFlowPoint> points, DateTime today) {
 /// The month that left the most money, or null when there is nothing to compare or
 /// no month left anything. The running month is not finished, so it does not count.
 CashFlowPoint? bestMonth(List<CashFlowPoint> months, DateTime today) {
-  final List<CashFlowPoint> finished = months
-      .where((CashFlowPoint m) => m.month.isBefore(DateTime(today.year, today.month)))
-      .toList();
+  final List<CashFlowPoint> finished =
+      months.where((CashFlowPoint m) => m.month.isBefore(DateTime(today.year, today.month))).toList();
   if (finished.length < 2) return null;
   final CashFlowPoint best = finished.reduce((CashFlowPoint a, CashFlowPoint b) => b.left > a.left ? b : a);
   return best.left > 0 ? best : null;

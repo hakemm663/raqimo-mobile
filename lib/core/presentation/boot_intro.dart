@@ -208,7 +208,10 @@ class _BootIntroState extends State<BootIntro> with TickerProviderStateMixin {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(side * 0.217),
                               boxShadow: <BoxShadow>[
-                                BoxShadow(color: AppColors.brandBlue.withValues(alpha: 0.5 * _settle.value), blurRadius: 44, spreadRadius: 2),
+                                BoxShadow(
+                                    color: AppColors.brandBlue.withValues(alpha: 0.5 * _settle.value),
+                                    blurRadius: 44,
+                                    spreadRadius: 2),
                               ],
                             ),
                             child: child,
@@ -378,7 +381,8 @@ class IntroGridPainter extends CustomPainter {
       ..shader = RadialGradient(colors: <Color>[
         AppColors.starTeal.withValues(alpha: 0.10),
         AppColors.starTeal.withValues(alpha: 0),
-      ], radius: 0.9).createShader(all);
+      ], radius: 0.9)
+          .createShader(all);
     const double step = 56;
     for (double x = c.dx % step; x < size.width; x += step) {
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), line);
@@ -452,7 +456,12 @@ class _DialPainter extends CustomPainter {
           ..strokeWidth = 2.6
           ..strokeCap = StrokeCap.round
           ..shader = SweepGradient(
-            colors: <Color>[AppColors.brandBlue.withValues(alpha: 0), AppColors.brandBlue, AppColors.brandTeal, AppColors.positive],
+            colors: <Color>[
+              AppColors.brandBlue.withValues(alpha: 0),
+              AppColors.brandBlue,
+              AppColors.brandTeal,
+              AppColors.positive
+            ],
             stops: const <double>[0, 0.1, 0.22, 0.34],
           ).createShader(arc),
       )

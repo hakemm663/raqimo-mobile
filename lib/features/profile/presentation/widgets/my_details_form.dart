@@ -21,10 +21,8 @@ class MyDetailsForm extends StatefulWidget {
 }
 
 class _MyDetailsFormState extends State<MyDetailsForm> {
-  late final TextEditingController _name =
-      TextEditingController(text: widget.state.profile.name);
-  late final TextEditingController _phone =
-      TextEditingController(text: widget.state.profile.phone);
+  late final TextEditingController _name = TextEditingController(text: widget.state.profile.name);
+  late final TextEditingController _phone = TextEditingController(text: widget.state.profile.phone);
 
   @override
   void dispose() {
@@ -40,11 +38,9 @@ class _MyDetailsFormState extends State<MyDetailsForm> {
       listener: (BuildContext context, MyProfileState s) {
         if (s is! MyProfileReady) return;
         if (s.saved) {
-          RqToast.show(context, l.accountUpdated,
-              variant: RqToastVariant.success);
+          RqToast.show(context, l.accountUpdated, variant: RqToastVariant.success);
         } else if (s.saveError != null) {
-          RqToast.show(context, failureText(l, s.saveError!),
-              variant: RqToastVariant.error);
+          RqToast.show(context, failureText(l, s.saveError!), variant: RqToastVariant.error);
         }
       },
       child: Column(
@@ -68,9 +64,7 @@ class _MyDetailsFormState extends State<MyDetailsForm> {
             loading: widget.state.saving,
             onPressed: () {
               FocusScope.of(context).unfocus();
-              context
-                  .read<MyProfileCubit>()
-                  .save(name: _name.text, phone: _phone.text);
+              context.read<MyProfileCubit>().save(name: _name.text, phone: _phone.text);
             },
           ),
         ],

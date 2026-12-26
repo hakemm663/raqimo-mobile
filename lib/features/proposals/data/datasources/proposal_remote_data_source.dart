@@ -12,8 +12,8 @@ class ProposalRemoteDataSource {
   Future<List<Proposal>> getAll() async {
     final List<Proposal> all = <Proposal>[];
     for (int page = 1;; page++) {
-      final Map<String, dynamic> j = unwrapObject(
-          await _client.get('/proposals', query: <String, String?>{'page': '$page', 'limit': '100'}));
+      final Map<String, dynamic> j =
+          unwrapObject(await _client.get('/proposals', query: <String, String?>{'page': '$page', 'limit': '100'}));
       final List<dynamic> rows = j['items'] as List<dynamic>? ?? const <dynamic>[];
       all.addAll(rows.cast<Map<String, dynamic>>().map(proposalFromJson));
       if (rows.isEmpty || all.length >= ((j['total'] as num?)?.toInt() ?? 0)) return all;

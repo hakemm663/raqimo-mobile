@@ -104,9 +104,15 @@ class Pipeline {
 /// server sent them (newest change first).
 List<Deal> dealsInOrder(Iterable<Deal> deals) {
   final List<Deal> all = deals.toList();
-  final List<Deal> dated = <Deal>[for (final Deal d in all) if (d.stage.isOpen && d.expectedClose != null) d]
-    ..sort((Deal a, Deal b) => a.expectedClose!.compareTo(b.expectedClose!));
-  return <Deal>[...dated, for (final Deal d in all) if (!d.stage.isOpen || d.expectedClose == null) d];
+  final List<Deal> dated = <Deal>[
+    for (final Deal d in all)
+      if (d.stage.isOpen && d.expectedClose != null) d
+  ]..sort((Deal a, Deal b) => a.expectedClose!.compareTo(b.expectedClose!));
+  return <Deal>[
+    ...dated,
+    for (final Deal d in all)
+      if (!d.stage.isOpen || d.expectedClose == null) d
+  ];
 }
 
 /// What moving a deal did. A won deal can start a project with tasks.
@@ -114,7 +120,13 @@ typedef DealMove = ({Deal deal, int tasksCreated, bool projectCreated});
 
 /// What the deal form sends.
 class DealDraft {
-  const DealDraft({required this.title, required this.customerId, required this.value, this.companyId, this.expectedClose, this.probability});
+  const DealDraft(
+      {required this.title,
+      required this.customerId,
+      required this.value,
+      this.companyId,
+      this.expectedClose,
+      this.probability});
   final String title;
   final String customerId;
   final String? companyId;
@@ -189,8 +201,10 @@ class FollowUps {
   FollowUps(List<CrmActivity> open, DateTime now) {
     final DateTime today = DateTime(now.year, now.month, now.day);
     final DateTime tomorrow = DateTime(now.year, now.month, now.day + 1);
-    final List<CrmActivity> dated = <CrmActivity>[for (final CrmActivity a in open) if (a.dueAt != null) a]
-      ..sort((CrmActivity a, CrmActivity b) => a.dueAt!.compareTo(b.dueAt!));
+    final List<CrmActivity> dated = <CrmActivity>[
+      for (final CrmActivity a in open)
+        if (a.dueAt != null) a
+    ]..sort((CrmActivity a, CrmActivity b) => a.dueAt!.compareTo(b.dueAt!));
     for (final CrmActivity a in dated) {
       (a.dueAt!.isBefore(today)
               ? overdue
@@ -282,7 +296,8 @@ class Contact {
 
 /// What the lead form sends.
 class LeadDraft {
-  const LeadDraft({required this.name, this.phone, this.email, this.company, this.source, this.estimatedValue, this.notes});
+  const LeadDraft(
+      {required this.name, this.phone, this.email, this.company, this.source, this.estimatedValue, this.notes});
   final String name;
   final String? phone;
   final String? email;
@@ -294,5 +309,14 @@ class LeadDraft {
 
 /// Where leads come from, as the server stores it.
 const List<String> leadSources = <String>[
-  'instagram', 'facebook', 'whatsapp', 'tiktok', 'website', 'referral', 'walk_in', 'phone', 'event', 'other',
+  'instagram',
+  'facebook',
+  'whatsapp',
+  'tiktok',
+  'website',
+  'referral',
+  'walk_in',
+  'phone',
+  'event',
+  'other',
 ];

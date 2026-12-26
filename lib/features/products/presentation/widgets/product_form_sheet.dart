@@ -40,8 +40,19 @@ class _ProductFormSheetState extends State<ProductFormSheet> {
   bool _showMore = false;
 
   static const List<String> _units = <String>[
-    'unit', 'piece', 'service', 'hour', 'day', 'kg', 'litre',
-    'carton', 'box', 'bag', 'basket', 'pallet', 'ton',
+    'unit',
+    'piece',
+    'service',
+    'hour',
+    'day',
+    'kg',
+    'litre',
+    'carton',
+    'box',
+    'bag',
+    'basket',
+    'pallet',
+    'ton',
   ];
 
   @override
@@ -49,15 +60,11 @@ class _ProductFormSheetState extends State<ProductFormSheet> {
     super.initState();
     final Product? p = widget.existing;
     _nameCtrl = TextEditingController(text: p?.name ?? '');
-    _priceCtrl = TextEditingController(
-        text: p != null ? p.unitPrice.toStringAsFixed(2) : '');
-    _costCtrl = TextEditingController(
-        text: p?.costPrice != null ? p!.costPrice!.toStringAsFixed(2) : '');
+    _priceCtrl = TextEditingController(text: p != null ? p.unitPrice.toStringAsFixed(2) : '');
+    _costCtrl = TextEditingController(text: p?.costPrice != null ? p!.costPrice!.toStringAsFixed(2) : '');
     _nameArCtrl = TextEditingController(text: p?.nameAr ?? '');
-    _vatCtrl = TextEditingController(
-        text: p?.vatRate != null ? p!.vatRate!.toStringAsFixed(0) : '');
-    _thresholdCtrl = TextEditingController(
-        text: p?.lowStockThreshold?.toString() ?? '');
+    _vatCtrl = TextEditingController(text: p?.vatRate != null ? p!.vatRate!.toStringAsFixed(0) : '');
+    _thresholdCtrl = TextEditingController(text: p?.lowStockThreshold?.toString() ?? '');
     _skuCtrl = TextEditingController(text: p?.sku ?? '');
     _unit = p?.unit ?? 'piece';
     _isActive = p?.isActive ?? true;
@@ -79,28 +86,19 @@ class _ProductFormSheetState extends State<ProductFormSheet> {
   void _submit() {
     final AppLocalizations l = AppLocalizations.of(context)!;
     setState(() {
-      _nameError =
-          _nameCtrl.text.trim().isEmpty ? l.required : null;
+      _nameError = _nameCtrl.text.trim().isEmpty ? l.required : null;
     });
     if (_nameError != null) return;
-    final double? price =
-        double.tryParse(_priceCtrl.text.replaceAll(',', '.'));
-    final double? cost = _costCtrl.text.trim().isEmpty
-        ? null
-        : double.tryParse(_costCtrl.text.replaceAll(',', '.'));
-    final double? vat = _vatCtrl.text.trim().isEmpty
-        ? null
-        : double.tryParse(_vatCtrl.text);
-    final int? threshold = _thresholdCtrl.text.trim().isEmpty
-        ? null
-        : int.tryParse(_thresholdCtrl.text);
+    final double? price = double.tryParse(_priceCtrl.text.replaceAll(',', '.'));
+    final double? cost = _costCtrl.text.trim().isEmpty ? null : double.tryParse(_costCtrl.text.replaceAll(',', '.'));
+    final double? vat = _vatCtrl.text.trim().isEmpty ? null : double.tryParse(_vatCtrl.text);
+    final int? threshold = _thresholdCtrl.text.trim().isEmpty ? null : int.tryParse(_thresholdCtrl.text);
     if (price == null) return;
 
     final Product product = Product(
       id: widget.existing?.id ?? '',
       name: _nameCtrl.text.trim(),
-      nameAr:
-          _nameArCtrl.text.trim().isEmpty ? null : _nameArCtrl.text.trim(),
+      nameAr: _nameArCtrl.text.trim().isEmpty ? null : _nameArCtrl.text.trim(),
       unit: _unit,
       unitPrice: price,
       costPrice: cost,
@@ -132,18 +130,12 @@ class _ProductFormSheetState extends State<ProductFormSheet> {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return ListView(
-      padding: EdgeInsets.fromLTRB(
-          16, 20, 16, MediaQuery.viewInsetsOf(context).bottom + 20),
+      padding: EdgeInsets.fromLTRB(16, 20, 16, MediaQuery.viewInsetsOf(context).bottom + 20),
       shrinkWrap: true,
       children: <Widget>[
         Text(
-          widget.existing != null
-              ? l.editProduct
-              : l.addFirstProductAction,
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.w700),
+          widget.existing != null ? l.editProduct : l.addFirstProductAction,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 20),
         RqField(
@@ -162,9 +154,7 @@ class _ProductFormSheetState extends State<ProductFormSheet> {
         RqSelect<String>(
           label: l.productsUnitLabel,
           value: _unit,
-          options: _units
-              .map((String u) => RqSelectOption<String>(value: u, label: u))
-              .toList(),
+          options: _units.map((String u) => RqSelectOption<String>(value: u, label: u)).toList(),
           onChanged: (String v) => setState(() => _unit = v),
         ),
         const SizedBox(height: 12),
@@ -188,12 +178,9 @@ class _ProductFormSheetState extends State<ProductFormSheet> {
         const SizedBox(height: 12),
         TextButton.icon(
           onPressed: () => setState(() => _showMore = !_showMore),
-          icon: Icon(_showMore
-              ? Icons.expand_less_rounded
-              : Icons.expand_more_rounded),
+          icon: Icon(_showMore ? Icons.expand_less_rounded : Icons.expand_more_rounded),
           label: Text(l.productsMoreSection),
-          style:
-              TextButton.styleFrom(alignment: AlignmentDirectional.centerStart),
+          style: TextButton.styleFrom(alignment: AlignmentDirectional.centerStart),
         ),
         if (_showMore) ...<Widget>[
           const SizedBox(height: 4),
@@ -206,8 +193,7 @@ class _ProductFormSheetState extends State<ProductFormSheet> {
           RqField(
             label: l.productsVatRate,
             controller: _vatCtrl,
-            keyboardType:
-                const TextInputType.numberWithOptions(decimal: true),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
           ),
           const SizedBox(height: 12),
           SwitchListTile(
@@ -245,5 +231,4 @@ class _ProductFormSheetState extends State<ProductFormSheet> {
 }
 
 /// Helper so callers can pass [currencyCode] from context (not getIt).
-String resolveProductCurrency(BuildContext context) =>
-    getIt<BusinessContextCubit>().currencyCode;
+String resolveProductCurrency(BuildContext context) => getIt<BusinessContextCubit>().currencyCode;

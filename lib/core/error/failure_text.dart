@@ -8,8 +8,7 @@ import 'failures.dart';
 /// one plain sentence: never a class name or a driver message.
 String failureText(AppLocalizations l, Failure failure) => switch (failure) {
       NetworkFailure() => l.errorOffline,
-      ServerFailure(:final String? code, :final String? userMessage) =>
-        switch (code) {
+      ServerFailure(:final String? code, :final String? userMessage) => switch (code) {
           'remote_not_allowed' => l.errorRemoteNotAllowed,
           'location_required' => l.errorLocationRequired,
           'outside_geofence' => l.errorOutsideWorkplace,

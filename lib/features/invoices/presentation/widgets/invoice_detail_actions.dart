@@ -16,26 +16,19 @@ import 'invoice_record_payment_sheet.dart';
 import 'invoice_remind_sheet.dart';
 import 'invoice_share_sheet.dart';
 
-String _whatsAppMessage(
-    BuildContext context, InvoiceDetailLoaded state, String url) {
-  final String amount = formatMoney(
-      state.invoice.outstanding > 0
-          ? state.invoice.outstanding
-          : state.invoice.total,
+String _whatsAppMessage(BuildContext context, InvoiceDetailLoaded state, String url) {
+  final String amount = formatMoney(state.invoice.outstanding > 0 ? state.invoice.outstanding : state.invoice.total,
       currencyCode: state.invoice.currency);
   final String name = state.invoice.customer?.name ?? '';
-  return AppLocalizations.of(context)!
-      .whatsAppInvoiceMessage(name, state.invoice.invoiceNumber, amount, url);
+  return AppLocalizations.of(context)!.whatsAppInvoiceMessage(name, state.invoice.invoiceNumber, amount, url);
 }
 
-Future<void> invoiceShare(
-    BuildContext context, InvoiceDetailLoaded state) async {
+Future<void> invoiceShare(BuildContext context, InvoiceDetailLoaded state) async {
   final InvoiceDetailCubit cubit = context.read<InvoiceDetailCubit>();
   final (String? url, String? error) = await cubit.share();
   if (!context.mounted) return;
   if (url == null) {
-    AppSnackbar.error(
-        context, error ?? AppLocalizations.of(context)!.couldNotCreateShareLink);
+    AppSnackbar.error(context, error ?? AppLocalizations.of(context)!.couldNotCreateShareLink);
     return;
   }
   await RqSheet.show<void>(
@@ -55,16 +48,13 @@ Future<void> invoiceSend(BuildContext context) async {
   if (error != null) {
     AppSnackbar.error(context, error);
   } else {
-    AppSnackbar.success(
-        context, AppLocalizations.of(context)!.invoiceSentShareLink);
+    AppSnackbar.success(context, AppLocalizations.of(context)!.invoiceSentShareLink);
   }
 }
 
-Future<void> invoicePdf(
-    BuildContext context, InvoiceDetailLoaded state) async {
+Future<void> invoicePdf(BuildContext context, InvoiceDetailLoaded state) async {
   final AppLocalizations l = AppLocalizations.of(context)!;
-  final (List<int>? bytes, String? error) =
-      await context.read<InvoiceDetailCubit>().pdf();
+  final (List<int>? bytes, String? error) = await context.read<InvoiceDetailCubit>().pdf();
   if (!context.mounted) return;
   if (bytes == null) {
     AppSnackbar.error(context, error ?? l.pdfCouldNotBeCreated);
@@ -98,9 +88,7 @@ Future<void> invoiceVoid(BuildContext context) async {
       title: Text(l.voidInvoiceTitle),
       content: Text(l.voidInvoiceBody),
       actions: <Widget>[
-        TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l.keep)),
+        TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l.keep)),
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(true),
           style: TextButton.styleFrom(foregroundColor: AppColors.negative),
@@ -110,8 +98,7 @@ Future<void> invoiceVoid(BuildContext context) async {
     ),
   );
   if (confirmed != true || !context.mounted) return;
-  final String? error =
-      await context.read<InvoiceDetailCubit>().voidInvoice();
+  final String? error = await context.read<InvoiceDetailCubit>().voidInvoice();
   if (!context.mounted) return;
   if (error != null) {
     AppSnackbar.error(context, error);
@@ -126,19 +113,16 @@ Future<void> invoiceRemind(BuildContext context) async {
     builder: (_) => const InvoiceRemindSheet(),
   );
   if (channel == null || !context.mounted) return;
-  final String? error =
-      await context.read<InvoiceDetailCubit>().remind(channel: channel);
+  final String? error = await context.read<InvoiceDetailCubit>().remind(channel: channel);
   if (!context.mounted) return;
   if (error == null) {
-    AppSnackbar.success(
-        context, AppLocalizations.of(context)!.reminderSentSuccess);
+    AppSnackbar.success(context, AppLocalizations.of(context)!.reminderSentSuccess);
   } else {
     AppSnackbar.error(context, error);
   }
 }
 
-Future<void> invoiceRecordPayment(
-    BuildContext context, InvoiceDetailLoaded state) async {
+Future<void> invoiceRecordPayment(BuildContext context, InvoiceDetailLoaded state) async {
   final InvoiceDetailCubit cubit = context.read<InvoiceDetailCubit>();
   final PaymentFormResult? result = await RqSheet.show<PaymentFormResult>(
     context: context,
@@ -154,8 +138,7 @@ Future<void> invoiceRecordPayment(
   );
   if (!context.mounted) return;
   if (error == null) {
-    AppSnackbar.success(
-        context, AppLocalizations.of(context)!.paymentRecorded);
+    AppSnackbar.success(context, AppLocalizations.of(context)!.paymentRecorded);
   } else {
     AppSnackbar.error(context, error);
   }
@@ -169,9 +152,7 @@ Future<void> invoiceDeletePayment(BuildContext context, Payment p) async {
       title: Text(l.removePaymentTitle),
       content: Text(l.removePaymentBody),
       actions: <Widget>[
-        TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l.cancel)),
+        TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l.cancel)),
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(true),
           style: TextButton.styleFrom(foregroundColor: AppColors.negative),
@@ -181,8 +162,7 @@ Future<void> invoiceDeletePayment(BuildContext context, Payment p) async {
     ),
   );
   if (ok != true || !context.mounted) return;
-  final String? error =
-      await context.read<InvoiceDetailCubit>().deletePayment(p.id);
+  final String? error = await context.read<InvoiceDetailCubit>().deletePayment(p.id);
   if (!context.mounted) return;
   if (error != null) AppSnackbar.error(context, error);
 }

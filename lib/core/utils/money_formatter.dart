@@ -21,8 +21,7 @@ const String _isolateEnd = '\u2069';
 /// amounts; a minus always sits in front of the number.
 String formatMoney(double amount, {String currencyCode = 'EGP'}) {
   final bool whole = amount.truncateToDouble() == amount;
-  final String number =
-      NumberFormat(whole ? '#,##0' : '#,##0.00', 'en_US').format(amount.abs());
+  final String number = NumberFormat(whole ? '#,##0' : '#,##0.00', 'en_US').format(amount.abs());
   final String sign = amount < 0 ? '-' : '';
   if (!_arabic) return '$sign$currencyCode $number';
   final String currency = currencyCode == 'EGP' ? 'ج.م' : currencyCode;
@@ -30,9 +29,8 @@ String formatMoney(double amount, {String currencyCode = 'EGP'}) {
       ' $currency$_isolateEnd';
 }
 
-String _date(DateTime date, {required String en, required String ar}) => _arabic
-    ? _western(DateFormat(ar, 'ar').format(date))
-    : DateFormat(en, 'en').format(date);
+String _date(DateTime date, {required String en, required String ar}) =>
+    _arabic ? _western(DateFormat(ar, 'ar').format(date)) : DateFormat(en, 'en').format(date);
 
 /// "Dec 1, 2026" in English, "1 ديسمبر 2026" in Arabic.
 String formatDate(DateTime date) => _date(date, en: 'MMM d, y', ar: 'd MMMM y');
@@ -53,33 +51,25 @@ String formatWeekday(DateTime date) => _date(date, en: 'EEEE', ar: 'EEEE');
 String formatWeekdayShort(DateTime date) => _date(date, en: 'E', ar: 'EEEE');
 
 /// "6:34 PM" / "6:34 م".
-String formatTime(DateTime date) =>
-    '${DateFormat('h:mm', 'en').format(date)} '
+String formatTime(DateTime date) => '${DateFormat('h:mm', 'en').format(date)} '
     '${DateFormat('a', _arabic ? 'ar' : 'en').format(date)}';
 
 /// "Dec 1, 2026 · 6:34 PM".
-String formatDateTime(DateTime date) =>
-    '${formatDate(date)} · ${formatTime(date)}';
+String formatDateTime(DateTime date) => '${formatDate(date)} · ${formatTime(date)}';
 
 /// A count or a quantity: "1,250", "2.5".
-String formatNumber(num value) =>
-    NumberFormat('#,##0.##', 'en_US').format(value);
+String formatNumber(num value) => NumberFormat('#,##0.##', 'en_US').format(value);
 
 /// For a chart axis: "15K" / "15 ألف".
 String formatCompact(num value) {
   final String s = NumberFormat.compact(locale: 'en_US').format(value);
   if (!_arabic) return s;
-  return s
-      .replaceFirst('K', ' ألف')
-      .replaceFirst('M', ' مليون')
-      .replaceFirst('B', ' مليار');
+  return s.replaceFirst('K', ' ألف').replaceFirst('M', ' مليون').replaceFirst('B', ' مليار');
 }
 
 /// "28%". [value] is already a percentage, not a fraction.
 String formatPercent(num value) =>
-    _arabic
-        ? '$_ltrStart${formatNumber(value)}%$_isolateEnd'
-        : '${formatNumber(value)}%';
+    _arabic ? '$_ltrStart${formatNumber(value)}%$_isolateEnd' : '${formatNumber(value)}%';
 
 /// For a sentence that contains numbers, ours or the server's.
 String localDigits(String text) => _western(text);
@@ -89,8 +79,7 @@ String localDigits(String text) => _western(text);
 String isolateText(String text) => '$_autoStart$text$_isolateEnd';
 
 /// Dates in Arabic, and some server texts, arrive with ٠١٢…: write them 012….
-String _western(String s) => s.replaceAllMapped(RegExp('[٠-٩]'),
-    (Match m) => '${_arabicDigits.indexOf(m[0]!)}');
+String _western(String s) => s.replaceAllMapped(RegExp('[٠-٩]'), (Match m) => '${_arabicDigits.indexOf(m[0]!)}');
 
 /// Formats a percentage change with an explicit sign, e.g. "+18.4%".
 String formatChangePct(double pct) {

@@ -51,31 +51,40 @@ class _ReturnsState extends State<_Returns> {
         builder: (BuildContext context, ReturnsState s) {
           final AppLocalizations l = AppLocalizations.of(context)!;
           final ReturnsCubit cubit = context.read<ReturnsCubit>();
-          if (s case ReturnsDone(:final PosReturn result)) return RefundDoneSheet(result: result, shopName: widget.shopName);
-          return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
-            RqField(
-              controller: _code,
-              label: l.tillReturnCode,
-              hint: 'INV-2026-0001',
-              textDirection: TextDirection.ltr,
-              textInputAction: TextInputAction.search,
-              onSubmitted: cubit.find,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            ...switch (s) {
-              ReturnsAsk() => <Widget>[
-                  if (s.notFound) RqInlineError(l.tillReturnMissing),
-                  if (s.failure case final Failure f) RqInlineError(failureText(l, f)),
-                  RqButton.primary(label: l.tillFind, icon: Icons.search_rounded, loading: s.busy, onPressed: () => cubit.find(_code.text)),
-                ],
-              ReturnsUnknown(:final String code) => <Widget>[
-                  RqInlineError(l.tillRefundUnknown),
-                  RqButton.primary(label: l.tillFind, icon: Icons.search_rounded, onPressed: () => cubit.find(code)),
-                ],
-              ReturnsFound() => _found(l, cubit, s),
-              ReturnsDone() => const <Widget>[],
-            },
-          ]);
+          if (s case ReturnsDone(:final PosReturn result))
+            return RefundDoneSheet(result: result, shopName: widget.shopName);
+          return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                RqField(
+                  controller: _code,
+                  label: l.tillReturnCode,
+                  hint: 'INV-2026-0001',
+                  textDirection: TextDirection.ltr,
+                  textInputAction: TextInputAction.search,
+                  onSubmitted: cubit.find,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                ...switch (s) {
+                  ReturnsAsk() => <Widget>[
+                      if (s.notFound) RqInlineError(l.tillReturnMissing),
+                      if (s.failure case final Failure f) RqInlineError(failureText(l, f)),
+                      RqButton.primary(
+                          label: l.tillFind,
+                          icon: Icons.search_rounded,
+                          loading: s.busy,
+                          onPressed: () => cubit.find(_code.text)),
+                    ],
+                  ReturnsUnknown(:final String code) => <Widget>[
+                      RqInlineError(l.tillRefundUnknown),
+                      RqButton.primary(
+                          label: l.tillFind, icon: Icons.search_rounded, onPressed: () => cubit.find(code)),
+                    ],
+                  ReturnsFound() => _found(l, cubit, s),
+                  ReturnsDone() => const <Widget>[],
+                },
+              ]);
         },
       );
 
@@ -94,7 +103,8 @@ class _ReturnsState extends State<_Returns> {
         ].join(' · '),
         style: soft,
       ),
-      if (sale.returnedTotal > 0) Text(l.tillAlreadyReturned(m(sale.returnedTotal)), style: soft.copyWith(color: AppColors.warning)),
+      if (sale.returnedTotal > 0)
+        Text(l.tillAlreadyReturned(m(sale.returnedTotal)), style: soft.copyWith(color: AppColors.warning)),
       const SizedBox(height: AppSpacing.md),
       if (!sale.isPaid)
         RqInlineError(l.tillReturnUnpaid)
@@ -107,7 +117,8 @@ class _ReturnsState extends State<_Returns> {
             child: Row(children: <Widget>[
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-                  Text(isolateText(line.description), style: AppTextStyles.bodyStrong, maxLines: 2, overflow: TextOverflow.ellipsis),
+                  Text(isolateText(line.description),
+                      style: AppTextStyles.bodyStrong, maxLines: 2, overflow: TextOverflow.ellipsis),
                   Text('${m(line.unitPrice)} · ${l.tillSold(formatNumber(line.quantity))}', style: soft),
                 ]),
               ),

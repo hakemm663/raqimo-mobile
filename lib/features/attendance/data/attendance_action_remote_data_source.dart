@@ -14,13 +14,10 @@ class AttendanceActionRemoteDataSource {
   Future<void> startBreak(BreakKind kind) =>
       _c.post('/hr/attendance/break', body: <String, dynamic>{'kind': kind.name});
 
-  Future<void> endBreak() =>
-      _c.post('/hr/attendance/break/end', body: const <String, dynamic>{});
+  Future<void> endBreak() => _c.post('/hr/attendance/break/end', body: const <String, dynamic>{});
 
   /// POST /hr/attendance/ping — no body.
-  Future<void> ping() =>
-      _c.post('/hr/attendance/ping', body: const <String, dynamic>{});
+  Future<void> ping() => _c.post('/hr/attendance/ping', body: const <String, dynamic>{});
 
-  Future<void> logAway(BreakKind kind) =>
-      _c.post('/hr/attendance/away', body: <String, dynamic>{'kind': kind.name});
+  Future<void> logAway(BreakKind kind) => _c.post('/hr/attendance/away', body: <String, dynamic>{'kind': kind.name});
 }

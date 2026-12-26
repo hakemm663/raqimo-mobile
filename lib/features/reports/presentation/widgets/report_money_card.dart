@@ -14,7 +14,8 @@ import 'report_card.dart';
 /// Received, costs and cash left against the period before. A month or 30 days
 /// is drawn day by day as running totals; a quarter or a year month by month.
 class ReportMoneyCard extends StatelessWidget {
-  const ReportMoneyCard({required this.result, required this.period, required this.currencyCode, required this.onRetry, super.key});
+  const ReportMoneyCard(
+      {required this.result, required this.period, required this.currencyCode, required this.onRetry, super.key});
   final CardData<HomeSummary> result;
   final ReportsPeriod period;
   final String currencyCode;
@@ -61,19 +62,34 @@ class ReportMoneyCard extends StatelessWidget {
       format: money,
       series: monthly
           ? <RqChartSeries>[
-              RqChartSeries(label: l.ownerStatReceived, color: AppColors.moneyIn, values: <double>[for (final TrendPoint p in trend) p.income]),
-              RqChartSeries(label: l.ownerStatCosts, color: AppColors.moneyOut, values: <double>[for (final TrendPoint p in trend) p.expenses]),
-              RqChartSeries(label: l.repLeftSoFar, kind: RqChartKind.line, values: <double>[for (final SoFarPoint p in total) p.cashSoFar]),
+              RqChartSeries(
+                  label: l.ownerStatReceived,
+                  color: AppColors.moneyIn,
+                  values: <double>[for (final TrendPoint p in trend) p.income]),
+              RqChartSeries(
+                  label: l.ownerStatCosts,
+                  color: AppColors.moneyOut,
+                  values: <double>[for (final TrendPoint p in trend) p.expenses]),
+              RqChartSeries(
+                  label: l.repLeftSoFar,
+                  kind: RqChartKind.line,
+                  values: <double>[for (final SoFarPoint p in total) p.cashSoFar]),
             ]
           : <RqChartSeries>[
               RqChartSeries(
-                  label: l.repReceivedSoFar, kind: RqChartKind.area, color: AppColors.moneyIn,
+                  label: l.repReceivedSoFar,
+                  kind: RqChartKind.area,
+                  color: AppColors.moneyIn,
                   values: <double>[for (final SoFarPoint p in total) p.incomeSoFar]),
               RqChartSeries(
-                  label: l.repCostsSoFar, kind: RqChartKind.area, color: AppColors.moneyOut,
+                  label: l.repCostsSoFar,
+                  kind: RqChartKind.area,
+                  color: AppColors.moneyOut,
                   values: <double>[for (final SoFarPoint p in total) p.expensesSoFar]),
             ],
-      notes: monthly ? null : <String>[for (final SoFarPoint p in total) '${l.ownerStatCashLeft} ${isolateText(money(p.cashSoFar))}'],
+      notes: monthly
+          ? null
+          : <String>[for (final SoFarPoint p in total) '${l.ownerStatCashLeft} ${isolateText(money(p.cashSoFar))}'],
     );
   }
 }
@@ -112,8 +128,12 @@ class _Figure extends StatelessWidget {
                 : pct > 0
                     ? l.repMoreThanBefore(formatPercent(pct))
                     : l.repLessThanBefore(formatPercent(-pct)),
-            style: AppTextStyles.caption
-                .copyWith(color: pct == 0 ? soft : (pct > 0) == moreIsGood ? AppColors.positive : AppColors.warning),
+            style: AppTextStyles.caption.copyWith(
+                color: pct == 0
+                    ? soft
+                    : (pct > 0) == moreIsGood
+                        ? AppColors.positive
+                        : AppColors.warning),
           ),
       ]),
     );

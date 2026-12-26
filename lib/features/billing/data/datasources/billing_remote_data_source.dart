@@ -23,7 +23,8 @@ class BillingRemoteDataSource {
     return (url: j['checkoutUrl'] as String, orderId: j['merchantOrderId'] as String);
   }
 
-  Future<CheckoutStatus> checkoutStatus(String orderId) async => switch ((await _get('/billing/checkout/$orderId'))['status']) {
+  Future<CheckoutStatus> checkoutStatus(String orderId) async =>
+      switch ((await _get('/billing/checkout/$orderId'))['status']) {
         'paid' => CheckoutStatus.paid,
         'failed' => CheckoutStatus.failed,
         _ => CheckoutStatus.pending,

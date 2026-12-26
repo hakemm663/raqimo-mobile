@@ -56,7 +56,8 @@ class _AiOrbState extends State<AiOrb> with SingleTickerProviderStateMixin {
                 transform: GradientRotation(t * 2 * math.pi),
               ),
               boxShadow: <BoxShadow>[
-                BoxShadow(color: AppColors.brandTeal.withValues(alpha: 0.55), blurRadius: s * 0.6, spreadRadius: -s * 0.1),
+                BoxShadow(
+                    color: AppColors.brandTeal.withValues(alpha: 0.55), blurRadius: s * 0.6, spreadRadius: -s * 0.1),
               ],
             ),
             child: Container(

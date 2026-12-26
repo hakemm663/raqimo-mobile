@@ -28,7 +28,8 @@ class CartCubit extends Cubit<CartState> {
   }
 
   void setQuantity(int index, int quantity) => _set(cart.setQuantity(index, quantity));
-  void setDiscount(double value, {required bool percent}) => _set(cart.copyWith(discountValue: value, discountIsPercent: percent));
+  void setDiscount(double value, {required bool percent}) =>
+      _set(cart.copyWith(discountValue: value, discountIsPercent: percent));
   void setCustomer(CartCustomer? c) => _set(cart.withCustomer(c));
   void setExchange(ExchangeDraft? e) => _set(cart.withExchange(e));
   void setRxChecked(bool v) => _set(cart.copyWith(rxChecked: v));
@@ -41,11 +42,15 @@ class CartCubit extends Cubit<CartState> {
 
   /// A sale already open is put aside in its place.
   Future<void> resume(HeldSale sale) => _update(sale.cart, <HeldSale>[
-        for (final HeldSale h in state.held) if (h != sale) h,
+        for (final HeldSale h in state.held)
+          if (h != sale) h,
         if (!cart.isEmpty) HeldSale(at: DateTime.now(), cart: cart),
       ]);
 
-  Future<void> discard(HeldSale sale) => _update(cart, <HeldSale>[for (final HeldSale h in state.held) if (h != sale) h]);
+  Future<void> discard(HeldSale sale) => _update(cart, <HeldSale>[
+        for (final HeldSale h in state.held)
+          if (h != sale) h
+      ]);
 
   Future<void> _update(Cart next, List<HeldSale> held) async {
     emit((cart: next, held: held));

@@ -21,7 +21,9 @@ class FixedCostsRemoteDataSource {
       if (d.frequency != null) 'frequency': d.frequency!.name,
       if (d.start != null) 'startDate': _day(d.start!),
     };
-    await (id == null ? _client.post('/recurring-expenses', body: body) : _client.patch('/recurring-expenses/$id', body: body));
+    await (id == null
+        ? _client.post('/recurring-expenses', body: body)
+        : _client.patch('/recurring-expenses/$id', body: body));
   }
 
   Future<void> setPaused(String id, {required bool paused}) =>
@@ -30,7 +32,8 @@ class FixedCostsRemoteDataSource {
   Future<void> deleteCost(String id) => _client.delete('/recurring-expenses/$id');
 
   Future<MonthPayroll> getPayroll(DateTime month) async => MonthPayroll(<PayrollLine>[
-        for (final dynamic r in unwrapList(await _client.get('/hr/payroll/summary', query: <String, String?>{'month': _month(month)})))
+        for (final dynamic r
+            in unwrapList(await _client.get('/hr/payroll/summary', query: <String, String?>{'month': _month(month)})))
           payrollLineFromJson((r as Map<dynamic, dynamic>).cast<String, dynamic>()),
       ]);
 
@@ -39,7 +42,8 @@ class FixedCostsRemoteDataSource {
         'month': _month(month),
         'paidAt': _day(paidAt),
         'lines': <Map<String, dynamic>>[
-          for (final PayLine l in lines) <String, dynamic>{'employeeId': l.employeeId, 'gross': l.gross, 'deductions': l.deductions},
+          for (final PayLine l in lines)
+            <String, dynamic>{'employeeId': l.employeeId, 'gross': l.gross, 'deductions': l.deductions},
         ],
       });
 

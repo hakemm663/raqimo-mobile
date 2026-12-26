@@ -11,8 +11,7 @@ class FakeProductRepository implements ProductRepository {
   Either<Failure, ({List<Product> products, int total})>? _listResult;
   Either<Failure, ProductInsights>? _insightsResult;
 
-  void stubList(List<Product> products) =>
-      _listResult = right((products: products, total: products.length));
+  void stubList(List<Product> products) => _listResult = right((products: products, total: products.length));
   void stubListFailure(Failure f) => _listResult = left(f);
   void stubInsights(Either<Failure, ProductInsights> r) => _insightsResult = r;
 
@@ -37,13 +36,16 @@ class FakeProductRepository implements ProductRepository {
       _listResult ?? right((products: const <Product>[], total: 0));
 
   @override
-  Future<Either<Failure, ProductInsights>> getInsights() async =>
-      _insightsResult ?? right(emptyInsights());
+  Future<Either<Failure, ProductInsights>> getInsights() async => _insightsResult ?? right(emptyInsights());
 
-  @override Future<Either<Failure, Product>> getProduct(String id) => throw UnimplementedError();
-  @override Future<Either<Failure, Product>> createProduct(Product p) => throw UnimplementedError();
-  @override Future<Either<Failure, Product>> updateProduct(String id, Product p) => throw UnimplementedError();
-  @override Future<Either<Failure, ({bool archived, bool deleted})>> deleteProduct(String id) => throw UnimplementedError();
+  @override
+  Future<Either<Failure, Product>> getProduct(String id) => throw UnimplementedError();
+  @override
+  Future<Either<Failure, Product>> createProduct(Product p) => throw UnimplementedError();
+  @override
+  Future<Either<Failure, Product>> updateProduct(String id, Product p) => throw UnimplementedError();
+  @override
+  Future<Either<Failure, ({bool archived, bool deleted})>> deleteProduct(String id) => throw UnimplementedError();
 }
 
 Product sampleProduct(String id) => Product(

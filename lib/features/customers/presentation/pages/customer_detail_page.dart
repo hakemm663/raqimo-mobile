@@ -49,8 +49,7 @@ class _CustomerDetailView extends StatelessWidget {
             appBar: const RqAppBar(title: 'Customer'),
             body: Center(child: Text(message)),
           ),
-        CustomerDetailLoaded(:final statement) =>
-          _LoadedView(statement: statement),
+        CustomerDetailLoaded(:final statement) => _LoadedView(statement: statement),
         CustomerDetailOffline() => const Scaffold(
             body: Center(child: Text('No internet connection.')),
           ),
@@ -71,8 +70,7 @@ class _LoadedView extends StatelessWidget {
     final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
 
     // Use Arabic name if available and locale is Arabic.
-    final String displayName =
-        isAr && (customer.nameAr?.isNotEmpty ?? false) ? customer.nameAr! : customer.name;
+    final String displayName = isAr && (customer.nameAr?.isNotEmpty ?? false) ? customer.nameAr! : customer.name;
 
     return Scaffold(
       appBar: RqAppBar(
@@ -111,8 +109,7 @@ class _LoadedView extends StatelessWidget {
                 const SizedBox(height: 12),
                 // ── Action row: Call + WhatsApp, or Add phone CTA ───────
                 if (customer.phone != null)
-                  _ActionRow(customer: customer, isAr: isAr, currency: customer.currency,
-                      totals: totals)
+                  _ActionRow(customer: customer, isAr: isAr, currency: customer.currency, totals: totals)
                 else
                   _AddPhoneButton(customer: customer, isAr: isAr),
                 const SizedBox(height: 12),
@@ -121,9 +118,7 @@ class _LoadedView extends StatelessWidget {
                 const SizedBox(height: 16),
                 // ── Invoices header ─────────────────────────────────────
                 Text(
-                  isAr
-                      ? 'الفواتير (${totals.invoiceCount})'
-                      : 'Invoices (${totals.invoiceCount})',
+                  isAr ? 'الفواتير (${totals.invoiceCount})' : 'Invoices (${totals.invoiceCount})',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 8),
@@ -137,9 +132,7 @@ class _LoadedView extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     child: Text(
-                      isAr
-                          ? 'لا فواتير لهذا العميل بعد.'
-                          : 'No invoices for this customer yet.',
+                      isAr ? 'لا فواتير لهذا العميل بعد.' : 'No invoices for this customer yet.',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
@@ -148,15 +141,12 @@ class _LoadedView extends StatelessWidget {
             else
               SliverList.separated(
                 itemCount: statement.invoices.length,
-                separatorBuilder: (_, __) =>
-                    const Divider(height: 1, indent: 16, endIndent: 16),
-                itemBuilder: (BuildContext context, int i) =>
-                    _InvoiceRow(invoice: statement.invoices[i], isAr: isAr),
+                separatorBuilder: (_, __) => const Divider(height: 1, indent: 16, endIndent: 16),
+                itemBuilder: (BuildContext context, int i) => _InvoiceRow(invoice: statement.invoices[i], isAr: isAr),
               ),
             // ── "New invoice for this customer" CTA ─────────────────────
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(
-                  16, 16, 16, pageBottomPadding(context)),
+              padding: EdgeInsets.fromLTRB(16, 16, 16, pageBottomPadding(context)),
               sliver: SliverToBoxAdapter(
                 child: RaqimoButton.filled(
                   icon: const Icon(Icons.add, color: Colors.white, size: 18),
@@ -164,8 +154,7 @@ class _LoadedView extends StatelessWidget {
                   onPressed: () {
                     Navigator.of(context, rootNavigator: true).push<void>(
                       MaterialPageRoute<void>(
-                        builder: (_) =>
-                            CreateInvoicePage(prefilledCustomer: customer),
+                        builder: (_) => CreateInvoicePage(prefilledCustomer: customer),
                       ),
                     );
                   },
@@ -187,62 +176,44 @@ class _ContactCard extends StatelessWidget {
   });
   final Customer customer;
   final bool isDark;
+
   /// When true, the name row is omitted — it is already in the app bar.
   final bool hideName;
 
   @override
   Widget build(BuildContext context) {
     final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
-    final String displayName = isAr && (customer.nameAr?.isNotEmpty ?? false)
-        ? customer.nameAr!
-        : customer.name;
+    final String displayName = isAr && (customer.nameAr?.isNotEmpty ?? false) ? customer.nameAr! : customer.name;
     // Show company only when it differs from the display name.
-    final String? company = customer.company?.isNotEmpty == true &&
-            customer.company != customer.name
-        ? customer.company
-        : null;
+    final String? company =
+        customer.company?.isNotEmpty == true && customer.company != customer.name ? customer.company : null;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
         if (customer.code != null)
-          Text(customer.code!,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelSmall
-                  ?.copyWith(color: AppColors.brand)),
+          Text(customer.code!, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.brand)),
         if (!hideName) ...<Widget>[
           const SizedBox(height: 4),
-          Text(displayName,
-              style: Theme.of(context).textTheme.titleMedium,
-              overflow: TextOverflow.ellipsis),
+          Text(displayName, style: Theme.of(context).textTheme.titleMedium, overflow: TextOverflow.ellipsis),
         ],
         if (company != null) ...<Widget>[
           const SizedBox(height: 2),
-          Text(company,
-              style: Theme.of(context).textTheme.bodySmall,
-              overflow: TextOverflow.ellipsis),
+          Text(company, style: Theme.of(context).textTheme.bodySmall, overflow: TextOverflow.ellipsis),
         ],
         if (customer.phone != null || customer.email != null || customer.address != null) ...<Widget>[
           const SizedBox(height: 8),
           const Divider(height: 1),
           const SizedBox(height: 8),
         ],
-        if (customer.phone != null)
-          _InfoRow(icon: Icons.phone_outlined, text: customer.phone!),
-        if (customer.email != null)
-          _InfoRow(icon: Icons.email_outlined, text: customer.email!),
-        if (customer.address != null)
-          _InfoRow(icon: Icons.location_on_outlined, text: customer.address!),
-        if (customer.taxNumber != null)
-          _InfoRow(
-              icon: Icons.receipt_outlined,
-              text: 'TRN: ${customer.taxNumber!}'),
+        if (customer.phone != null) _InfoRow(icon: Icons.phone_outlined, text: customer.phone!),
+        if (customer.email != null) _InfoRow(icon: Icons.email_outlined, text: customer.email!),
+        if (customer.address != null) _InfoRow(icon: Icons.location_on_outlined, text: customer.address!),
+        if (customer.taxNumber != null) _InfoRow(icon: Icons.receipt_outlined, text: 'TRN: ${customer.taxNumber!}'),
       ]),
     );
   }
@@ -261,9 +232,7 @@ class _InfoRow extends StatelessWidget {
         Icon(icon, size: 16, color: Theme.of(context).colorScheme.primary),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(text,
-              style: Theme.of(context).textTheme.bodySmall,
-              overflow: TextOverflow.ellipsis),
+          child: Text(text, style: Theme.of(context).textTheme.bodySmall, overflow: TextOverflow.ellipsis),
         ),
       ]),
     );
@@ -282,8 +251,7 @@ class _AddPhoneButton extends StatelessWidget {
       icon: const Icon(Icons.phone_outlined),
       label: Text(AppLocalizations.of(context)!.customerAddPhone),
       onPressed: () async {
-        final Customer? updated = await Navigator.of(context, rootNavigator: true)
-            .push<Customer>(
+        final Customer? updated = await Navigator.of(context, rootNavigator: true).push<Customer>(
           MaterialPageRoute<Customer>(
             builder: (_) => CreateCustomerPage(
               initialCustomer: customer,
@@ -315,12 +283,9 @@ class _ActionRow extends StatelessWidget {
   final CustomerTotals totals;
 
   String _buildWhatsAppMessage(BuildContext context) {
-    final String name = isAr && (customer.nameAr?.isNotEmpty ?? false)
-        ? customer.nameAr!
-        : customer.name;
+    final String name = isAr && (customer.nameAr?.isNotEmpty ?? false) ? customer.nameAr! : customer.name;
     if (totals.outstanding > 0) {
-      final String amount =
-          formatMoney(totals.outstanding, currencyCode: currency);
+      final String amount = formatMoney(totals.outstanding, currencyCode: currency);
       return isAr
           ? 'مرحبًا $name، نذكّرك بأن المبلغ المستحق لدينا هو $amount. شكرًا لك.'
           : 'Hi $name, a friendly reminder that $amount is currently outstanding. Thank you.';
@@ -345,9 +310,7 @@ class _ActionRow extends StatelessWidget {
             isDark: isDark,
             onTap: hasPhone
                 ? () async {
-                    final Uri uri = Uri(
-                        scheme: 'tel',
-                        path: customer.phone!.replaceAll(' ', ''));
+                    final Uri uri = Uri(scheme: 'tel', path: customer.phone!.replaceAll(' ', ''));
                     if (await canLaunchUrl(uri)) {
                       await launchUrl(uri);
                     } else if (context.mounted) {
@@ -365,9 +328,7 @@ class _ActionRow extends StatelessWidget {
         Expanded(
           child: _ActionButton(
             icon: Icons.chat_outlined,
-            label: totals.outstanding > 0
-                ? (isAr ? 'تذكير واتساب' : 'WhatsApp reminder')
-                : 'WhatsApp',
+            label: totals.outstanding > 0 ? (isAr ? 'تذكير واتساب' : 'WhatsApp reminder') : 'WhatsApp',
             iconColor: AppColors.positive,
             tint: AppColors.positive,
             isDark: isDark,
@@ -415,9 +376,8 @@ class _ActionButton extends StatelessWidget {
     final Color bg = tint != null
         ? tint!.withValues(alpha: isDark ? 0.14 : 0.10)
         : (isDark ? Colors.white.withValues(alpha: 0.06) : Colors.black.withValues(alpha: 0.04));
-    final Color border = tint != null
-        ? tint!.withValues(alpha: 0.22)
-        : (isDark ? AppColors.darkBorder : AppColors.lightBorder);
+    final Color border =
+        tint != null ? tint!.withValues(alpha: 0.22) : (isDark ? AppColors.darkBorder : AppColors.lightBorder);
     final Color textColor = tint ?? (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary);
 
     return Opacity(
@@ -459,8 +419,7 @@ class _ActionButton extends StatelessWidget {
 }
 
 class _TotalsCard extends StatelessWidget {
-  const _TotalsCard(
-      {required this.totals, required this.currency, required this.isDark});
+  const _TotalsCard({required this.totals, required this.currency, required this.isDark});
   final CustomerTotals totals;
   final String currency;
   final bool isDark;
@@ -473,8 +432,7 @@ class _TotalsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
       ),
       child: Row(children: <Widget>[
         _StatItem(
@@ -509,10 +467,7 @@ class _StatItem extends StatelessWidget {
         Text(label, style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: 4),
         Text(value,
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(fontWeight: FontWeight.w600, color: color),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600, color: color),
             maxLines: 1,
             overflow: TextOverflow.ellipsis),
       ]),
@@ -535,10 +490,7 @@ class _InvoiceRow extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           Text(formatMoney(invoice.total, currencyCode: invoice.currencyCode),
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(fontWeight: FontWeight.w600)),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: 4),
           InvoiceStatusChip(status: invoice.status),
         ],

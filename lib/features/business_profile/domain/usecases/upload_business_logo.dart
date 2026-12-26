@@ -11,8 +11,7 @@ class UploadBusinessLogo implements UseCase<String, UploadBusinessLogoParams> {
   final BusinessProfileRepository _repository;
 
   @override
-  Future<Either<Failure, String>> call(UploadBusinessLogoParams params) =>
-      _repository.uploadLogo(
+  Future<Either<Failure, String>> call(UploadBusinessLogoParams params) => _repository.uploadLogo(
         businessId: params.businessId,
         fileName: params.fileName,
         contentType: params.contentType,

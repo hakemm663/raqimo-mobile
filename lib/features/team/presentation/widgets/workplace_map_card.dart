@@ -107,9 +107,7 @@ class _Loaded extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final Color soft = _soft(context);
-    final LatLng? me = state.myLocation == null
-        ? null
-        : LatLng(state.myLocation!.lat, state.myLocation!.lng);
+    final LatLng? me = state.myLocation == null ? null : LatLng(state.myLocation!.lat, state.myLocation!.lng);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
       Text(l.teamWorkplaceMapTitle, style: AppTextStyles.title),
       const SizedBox(height: AppSpacing.md),
@@ -175,6 +173,5 @@ String _formatDistance(AppLocalizations l, double meters) {
   return l.teamDistanceKm(km >= 10 ? km.round().toString() : km.toStringAsFixed(1));
 }
 
-Color _soft(BuildContext context) => Theme.of(context).brightness == Brightness.dark
-    ? AppColors.darkTextSecondary
-    : AppColors.lightTextSecondary;
+Color _soft(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;

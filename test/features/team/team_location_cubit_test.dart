@@ -53,8 +53,7 @@ TeamMemberLocation _loc(String userId) => TeamMemberLocation(
 void main() {
   group('TeamLocationCubit.load', () {
     test('emits TeamLocationLoaded on success', () async {
-      final _FakeTeamLocationRepo repo = _FakeTeamLocationRepo()
-        ..result = <TeamMemberLocation>[_loc('u1'), _loc('u2')];
+      final _FakeTeamLocationRepo repo = _FakeTeamLocationRepo()..result = <TeamMemberLocation>[_loc('u1'), _loc('u2')];
       final TeamLocationCubit cubit = TeamLocationCubit(GetTeamLocations(repo));
       await cubit.load();
       expect(cubit.state, isA<TeamLocationLoaded>());
@@ -63,8 +62,7 @@ void main() {
     });
 
     test('emits TeamLocationEmpty when list is empty', () async {
-      final _FakeTeamLocationRepo repo = _FakeTeamLocationRepo()
-        ..result = <TeamMemberLocation>[];
+      final _FakeTeamLocationRepo repo = _FakeTeamLocationRepo()..result = <TeamMemberLocation>[];
       final TeamLocationCubit cubit = TeamLocationCubit(GetTeamLocations(repo));
       await cubit.load();
       expect(cubit.state, isA<TeamLocationEmpty>());
@@ -72,8 +70,7 @@ void main() {
     });
 
     test('emits TeamLocationFailed on network error', () async {
-      final _FakeTeamLocationRepo repo = _FakeTeamLocationRepo()
-        ..failure = const NetworkFailure();
+      final _FakeTeamLocationRepo repo = _FakeTeamLocationRepo()..failure = const NetworkFailure();
       final TeamLocationCubit cubit = TeamLocationCubit(GetTeamLocations(repo));
       await cubit.load();
       expect(cubit.state, isA<TeamLocationFailed>());
@@ -93,8 +90,7 @@ void main() {
     });
 
     test('invite emits InviteFailed on error', () async {
-      final _FakeTeamLocationRepo repo = _FakeTeamLocationRepo()
-        ..inviteFailure = const ServerFailure();
+      final _FakeTeamLocationRepo repo = _FakeTeamLocationRepo()..inviteFailure = const ServerFailure();
       final InviteCubit cubit = InviteCubit(InviteEmployee(repo));
       final bool ok = await cubit.invite('emp-1');
       expect(ok, isFalse);
@@ -124,11 +120,9 @@ void main() {
 
   group('GetTeamLocations use case', () {
     test('passes through repo result', () async {
-      final _FakeTeamLocationRepo repo = _FakeTeamLocationRepo()
-        ..result = <TeamMemberLocation>[_loc('u1')];
+      final _FakeTeamLocationRepo repo = _FakeTeamLocationRepo()..result = <TeamMemberLocation>[_loc('u1')];
       final GetTeamLocations uc = GetTeamLocations(repo);
-      final Either<Failure, List<TeamMemberLocation>> r =
-          await uc(const NoParams());
+      final Either<Failure, List<TeamMemberLocation>> r = await uc(const NoParams());
       expect(r.isRight(), isTrue);
       expect(r.getOrElse((_) => <TeamMemberLocation>[]).length, 1);
     });

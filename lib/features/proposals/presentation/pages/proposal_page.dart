@@ -71,21 +71,26 @@ class _ViewState extends State<_View> {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final Proposal? done = await _run(() => getIt<MoveProposal>()(p.id, move));
     if (done == null || !mounted) return;
-    AppSnackbar.success(context, switch (move) {
-      ProposalMove.send => l.propMarkedSent,
-      ProposalMove.accept => l.propMarkedAccepted,
-      ProposalMove.reject => l.propMarkedDeclined,
-    });
+    AppSnackbar.success(
+        context,
+        switch (move) {
+          ProposalMove.send => l.propMarkedSent,
+          ProposalMove.accept => l.propMarkedAccepted,
+          ProposalMove.reject => l.propMarkedDeclined,
+        });
   }
 
   /// Opens WhatsApp or the share sheet with the text; the person sends it.
   /// Only they know whether they did, so a draft asks before it counts as sent.
   Future<void> _send(Proposal p, {required bool canWrite}) async {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final String text = proposalMessage(l, p, switch (getIt<BusinessContextCubit>().state) {
-      BusinessContextLoaded(:final String businessName) => businessName,
-      _ => '',
-    });
+    final String text = proposalMessage(
+        l,
+        p,
+        switch (getIt<BusinessContextCubit>().state) {
+          BusinessContextLoaded(:final String businessName) => businessName,
+          _ => '',
+        });
     if (p.customerPhone case final String phone) {
       if (!await reach(context, whatsAppUri(text, phone: phone))) return;
     } else {
@@ -158,17 +163,21 @@ class _ViewState extends State<_View> {
     final Proposal p = v.proposal;
     return switch (p.status) {
       ProposalStatus.draft when v.canWrite => RqActionBar(
-          secondary: RqButton.secondary(label: l.propMarkSent, onPressed: _busy ? null : () => _move(p, ProposalMove.send)),
+          secondary:
+              RqButton.secondary(label: l.propMarkSent, onPressed: _busy ? null : () => _move(p, ProposalMove.send)),
           primary: RqButton.primary(label: l.propSend, loading: _busy, onPressed: () => _send(p, canWrite: true)),
         ),
       ProposalStatus.sent when v.canWrite => RqActionBar(
-          secondary: RqButton.secondary(label: l.propClientDeclined, onPressed: _busy ? null : () => _move(p, ProposalMove.reject)),
-          primary: RqButton.primary(label: l.propClientAccepted, loading: _busy, onPressed: () => _move(p, ProposalMove.accept)),
+          secondary: RqButton.secondary(
+              label: l.propClientDeclined, onPressed: _busy ? null : () => _move(p, ProposalMove.reject)),
+          primary: RqButton.primary(
+              label: l.propClientAccepted, loading: _busy, onPressed: () => _move(p, ProposalMove.accept)),
         ),
-      ProposalStatus.accepted when v.canInvoice =>
-        RqActionBar(primary: RqButton.primary(label: l.propCreateInvoice, loading: _busy, onPressed: () => _invoice(p))),
+      ProposalStatus.accepted when v.canInvoice => RqActionBar(
+          primary: RqButton.primary(label: l.propCreateInvoice, loading: _busy, onPressed: () => _invoice(p))),
       ProposalStatus.converted when p.invoiceId != null && v.canInvoice => RqActionBar(
-          primary: RqButton.primary(label: l.propOpenInvoice, onPressed: () => context.push('/invoice/${p.invoiceId}'))),
+          primary:
+              RqButton.primary(label: l.propOpenInvoice, onPressed: () => context.push('/invoice/${p.invoiceId}'))),
       _ => null,
     };
   }

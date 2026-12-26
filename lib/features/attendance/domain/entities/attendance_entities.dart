@@ -4,10 +4,8 @@
 
 enum AttendanceMode { onsite, remote }
 
-AttendanceMode attendanceModeFrom(String? v) =>
-    v == 'onsite' ? AttendanceMode.onsite : AttendanceMode.remote;
+AttendanceMode attendanceModeFrom(String? v) => v == 'onsite' ? AttendanceMode.onsite : AttendanceMode.remote;
 
 enum BreakKind { lunch, prayer, short, other, away }
 
-BreakKind breakKindFrom(String? v) =>
-    BreakKind.values.firstWhere((k) => k.name == v, orElse: () => BreakKind.other);
+BreakKind breakKindFrom(String? v) => BreakKind.values.firstWhere((k) => k.name == v, orElse: () => BreakKind.other);

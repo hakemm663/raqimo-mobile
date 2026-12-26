@@ -94,23 +94,20 @@ class PosRemoteDataSourceImpl implements PosRemoteDataSource {
   /// Step 2: POST /commerce/orders/{orderId}/checkout (OrderInvoiceDto).
   /// Returns [PosSaleModel] from {order, receipt} shape.
   @override
-  Future<PosSaleModel> checkoutPosOrder(
-      String orderId, PosSaleParams params) async {
+  Future<PosSaleModel> checkoutPosOrder(String orderId, PosSaleParams params) async {
     final Map<String, dynamic> body = {
       'mode': params.payLater ? 'sent' : 'paid_now',
       if (!params.payLater) 'paymentMethod': params.paymentMethod,
       if ((params.discount ?? 0) > 0) 'discount': params.discount,
     };
-    final dynamic data =
-        await _client.post('/commerce/orders/$orderId/checkout', body: body);
+    final dynamic data = await _client.post('/commerce/orders/$orderId/checkout', body: body);
     return PosSaleModel.fromInvoiceOrder(data as Map<String, dynamic>);
   }
 
   /// GET /commerce/pos/returns/lookup?code=...
   @override
   Future<ReturnLookupModel?> lookupReturn(String code) async {
-    final dynamic data =
-        await _client.get('/commerce/pos/returns/lookup', query: {'code': code});
+    final dynamic data = await _client.get('/commerce/pos/returns/lookup', query: {'code': code});
     if (data == null) return null;
     final Map<String, dynamic> obj = data as Map<String, dynamic>;
     if (obj.isEmpty) return null;
@@ -122,9 +119,7 @@ class PosRemoteDataSourceImpl implements PosRemoteDataSource {
   Future<PosReturnModel> recordReturn(PosReturnParams params) async {
     final dynamic data = await _client.post('/commerce/pos/returns', body: {
       'orderId': params.orderId,
-      'lines': params.lines
-          .map((l) => {'orderItemId': l.orderItemId, 'quantity': l.quantity})
-          .toList(),
+      'lines': params.lines.map((l) => {'orderItemId': l.orderItemId, 'quantity': l.quantity}).toList(),
       'method': params.method,
       if (params.reason != null) 'reason': params.reason,
     });
@@ -136,9 +131,7 @@ class PosRemoteDataSourceImpl implements PosRemoteDataSource {
   Future<PosExchangeModel> recordExchange(PosExchangeParams params) async {
     final dynamic data = await _client.post('/commerce/pos/exchange', body: {
       'returnOrderId': params.returnOrderId,
-      'lines': params.lines
-          .map((l) => {'orderItemId': l.orderItemId, 'quantity': l.quantity})
-          .toList(),
+      'lines': params.lines.map((l) => {'orderItemId': l.orderItemId, 'quantity': l.quantity}).toList(),
       'newOrderId': params.newOrderId,
       'method': params.method,
       if (params.reason != null) 'reason': params.reason,
@@ -149,8 +142,7 @@ class PosRemoteDataSourceImpl implements PosRemoteDataSource {
   /// GET /commerce/orders/{id}/receipt
   @override
   Future<Map<String, dynamic>> getReceipt(String orderId) async {
-    final dynamic data =
-        await _client.get('/commerce/orders/$orderId/receipt');
+    final dynamic data = await _client.get('/commerce/orders/$orderId/receipt');
     return unwrapObject(data);
   }
 

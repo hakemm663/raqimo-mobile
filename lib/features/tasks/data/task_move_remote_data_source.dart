@@ -1,6 +1,5 @@
 import '../../../core/api/backend_api_client.dart';
-import '../../../features/workspace/domain/entities/workspace_entities.dart'
-    show WorkTask;
+import '../../../features/workspace/domain/entities/workspace_entities.dart' show WorkTask;
 import '../domain/entities/task_move.dart';
 
 /// REST calls for POST /work/tasks/{id}/move.
@@ -16,18 +15,15 @@ class TaskMoveRemoteDataSource {
         title: t['title'] as String? ?? '',
         status: t['status'] as String? ?? 'todo',
         priority: t['priority'] as String? ?? 'medium',
-        dueDate: t['due_date'] is String
-            ? DateTime.tryParse(t['due_date'] as String)?.toLocal()
-            : null,
-        projectName:
-            (t['project'] as Map<String, dynamic>?)?['name'] as String?,
+        dueDate: t['due_date'] is String ? DateTime.tryParse(t['due_date'] as String)?.toLocal() : null,
+        projectName: (t['project'] as Map<String, dynamic>?)?['name'] as String?,
         assigneeId: t['assignee_user_id'] as String?,
       );
 
   Future<WorkTask> move(TaskMoveParams p) async => _task(
         await _c.post('/work/tasks/${p.id}/move', body: <String, dynamic>{
-              'status': p.status,
-              'index': p.index,
-            }) as Map<String, dynamic>,
+          'status': p.status,
+          'index': p.index,
+        }) as Map<String, dynamic>,
       );
 }

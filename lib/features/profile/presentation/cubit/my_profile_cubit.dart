@@ -18,8 +18,7 @@ class MyProfileFailed extends MyProfileState {
 }
 
 class MyProfileReady extends MyProfileState {
-  const MyProfileReady(this.profile,
-      {this.saving = false, this.saved = false, this.saveError});
+  const MyProfileReady(this.profile, {this.saving = false, this.saved = false, this.saveError});
   final MyProfile profile;
   final bool saving;
   final bool saved;
@@ -48,11 +47,7 @@ class MyProfileCubit extends Cubit<MyProfileState> {
     emit(result.fold(
       (Failure f) => MyProfileReady(s.profile, saveError: f),
       (_) => MyProfileReady(
-        MyProfile(
-            name: name.trim(),
-            phone: phone.trim(),
-            email: s.profile.email,
-            roles: s.profile.roles),
+        MyProfile(name: name.trim(), phone: phone.trim(), email: s.profile.email, roles: s.profile.roles),
         saved: true,
       ),
     ));

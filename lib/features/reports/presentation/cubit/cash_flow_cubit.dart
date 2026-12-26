@@ -48,8 +48,7 @@ class CashFlowCubit extends Cubit<CashFlowState> {
         NetworkFailure() => const CashFlowOffline(),
         _ => CashFlowError(mapFailureToMessage(f, fallback: 'Could not load cash flow.')),
       }),
-      (List<CashFlowPoint> pts) =>
-          emit(pts.isEmpty ? const CashFlowEmpty() : CashFlowLoaded(pts)),
+      (List<CashFlowPoint> pts) => emit(pts.isEmpty ? const CashFlowEmpty() : CashFlowLoaded(pts)),
     );
   }
 

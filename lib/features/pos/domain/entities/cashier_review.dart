@@ -31,7 +31,8 @@ class CounterSale {
 }
 
 class CashierTotal {
-  const CashierTotal({required this.id, required this.name, required this.sales, required this.taken, required this.cash});
+  const CashierTotal(
+      {required this.id, required this.name, required this.sales, required this.taken, required this.cash});
   final String? id;
 
   /// Null when this person is no longer in the team.

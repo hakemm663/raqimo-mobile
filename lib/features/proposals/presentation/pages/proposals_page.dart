@@ -97,7 +97,8 @@ class _ViewState extends State<_View> {
     final List<Proposal> shown = <Proposal>[
       for (final Proposal p in v.all)
         if ((_status == null || p.status == _status) &&
-            (q.isEmpty || <String?>[p.title, p.number, p.customerName].any((String? s) => s?.toLowerCase().contains(q) ?? false)))
+            (q.isEmpty ||
+                <String?>[p.title, p.number, p.customerName].any((String? s) => s?.toLowerCase().contains(q) ?? false)))
           p,
     ];
     return <Widget>[
@@ -168,7 +169,9 @@ class _ProposalCard extends StatelessWidget {
         Text(isolateText(p.title), style: AppTextStyles.bodyStrong, maxLines: 2, overflow: TextOverflow.ellipsis),
         Text(
           '${isolateText(p.customerName ?? l.propNoClient)} · ${isolateText(p.number)}',
-          style: AppTextStyles.caption, maxLines: 1, overflow: TextOverflow.ellipsis,
+          style: AppTextStyles.caption,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
         const SizedBox(height: AppSpacing.md),
         SizedBox(

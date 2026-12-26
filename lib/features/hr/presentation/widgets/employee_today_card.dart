@@ -23,7 +23,8 @@ class EmployeeTodayCard extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final Color soft = employeeSoft(context);
     final Widget inner = switch (attendance) {
-      SectionIdle<List<EmployeeDay>>() || SectionLoading<List<EmployeeDay>>() =>
+      SectionIdle<List<EmployeeDay>>() ||
+      SectionLoading<List<EmployeeDay>>() =>
         const RqSkeleton(height: 48, radius: AppRadius.md),
       SectionFailed<List<EmployeeDay>>() => Text(l.empUnknown, style: AppTextStyles.body.copyWith(color: soft)),
       SectionReady<List<EmployeeDay>>(:final List<EmployeeDay> value) => _content(context, l, value),
@@ -55,9 +56,19 @@ class EmployeeTodayCard extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Row(children: <Widget>[
           if (today.clockIn != null)
-            Expanded(child: EmployeeMetric(label: l.empTimeIn, value: formatTime(today.clockIn!), color: AppColors.brandBlue)),
-          Expanded(child: EmployeeMetric(label: l.attWorked, value: durationText(l, Duration(minutes: today.workedMinutes)), color: AppColors.positive)),
-          Expanded(child: EmployeeMetric(label: l.attendanceBreaksTitle, value: durationText(l, Duration(minutes: today.breakMinutes)), color: AppColors.warning)),
+            Expanded(
+                child:
+                    EmployeeMetric(label: l.empTimeIn, value: formatTime(today.clockIn!), color: AppColors.brandBlue)),
+          Expanded(
+              child: EmployeeMetric(
+                  label: l.attWorked,
+                  value: durationText(l, Duration(minutes: today.workedMinutes)),
+                  color: AppColors.positive)),
+          Expanded(
+              child: EmployeeMetric(
+                  label: l.attendanceBreaksTitle,
+                  value: durationText(l, Duration(minutes: today.breakMinutes)),
+                  color: AppColors.warning)),
         ]),
       ],
     ]);

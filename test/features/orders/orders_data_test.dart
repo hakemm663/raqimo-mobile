@@ -7,11 +7,26 @@ import 'package:raqimo/features/orders/domain/entities/order.dart';
 
 /// One order exactly as ORDER_SELECT returns it.
 Map<String, dynamic> row(String status, {String id = 'o1', String at = '2026-12-20T10:00:00Z'}) => <String, dynamic>{
-      'id': id, 'order_number': 'ORD-7', 'status': status, 'channel': 'whatsapp', 'currency_code': 'SAR',
-      'total': '46.50', 'notes': null, 'invoice_id': null, 'customer_id': 'c1', 'created_at': at,
+      'id': id,
+      'order_number': 'ORD-7',
+      'status': status,
+      'channel': 'whatsapp',
+      'currency_code': 'SAR',
+      'total': '46.50',
+      'notes': null,
+      'invoice_id': null,
+      'customer_id': 'c1',
+      'created_at': at,
       'customer': <String, dynamic>{'id': 'c1', 'name': 'Sample customer', 'phone': '+100'},
       'items': <dynamic>[
-        <String, dynamic>{'id': 'i1', 'product_id': null, 'description': 'Coffee beans', 'quantity': 1.5, 'unit_price': 31, 'line_total': 46.5},
+        <String, dynamic>{
+          'id': 'i1',
+          'product_id': null,
+          'description': 'Coffee beans',
+          'quantity': 1.5,
+          'unit_price': 31,
+          'line_total': 46.5
+        },
       ],
     };
 
@@ -21,7 +36,9 @@ class _Api implements BackendApiClient {
   @override
   Future<dynamic> get(String path, {Map<String, String?>? query}) async {
     calls.add((path, query));
-    return <String, dynamic>{'data': <dynamic>[row('delivered')]};
+    return <String, dynamic>{
+      'data': <dynamic>[row('delivered')]
+    };
   }
 
   @override
@@ -38,7 +55,10 @@ class _Api implements BackendApiClient {
   Future<dynamic> post(String path, {Object? body}) async {
     calls.add((path, body));
     return path.endsWith('/checkout')
-        ? <String, dynamic>{'order': <String, dynamic>{...row('confirmed'), 'invoice_id': 'inv'}, 'receipt': <String, dynamic>{}}
+        ? <String, dynamic>{
+            'order': <String, dynamic>{...row('confirmed'), 'invoice_id': 'inv'},
+            'receipt': <String, dynamic>{}
+          }
         : row('confirmed');
   }
 
@@ -66,16 +86,23 @@ void main() {
   test('to prepare asks for each open status and puts the oldest first', () async {
     final List<CommerceOrder> orders = (await source.getOrders(OrdersView.toPrepare)).orders;
     expect(orders.map((CommerceOrder o) => o.id), <String>['old', 'new']);
-    expect(api.calls.map(((String, Object?) c) => (c.$2! as Map<String, String?>)['status']), <String>['confirmed', 'fulfilling', 'ready']);
+    expect(api.calls.map(((String, Object?) c) => (c.$2! as Map<String, String?>)['status']),
+        <String>['confirmed', 'fulfilling', 'ready']);
   });
 
   test('create sends only what the server accepts', () async {
     await source.createOrder(const CreateOrderParams(
-      lines: <NewOrderLine>[NewOrderLine(productId: 'p', name: 'Tea', unitPrice: 5, quantity: 2)], currency: 'EGP', confirmNow: false,
+      lines: <NewOrderLine>[NewOrderLine(productId: 'p', name: 'Tea', unitPrice: 5, quantity: 2)],
+      currency: 'EGP',
+      confirmNow: false,
     ));
     expect(api.calls.single.$2, <String, dynamic>{
-      'items': <Map<String, dynamic>>[<String, dynamic>{'productId': 'p', 'description': 'Tea', 'quantity': 2, 'unitPrice': 5.0}],
-      'channel': 'manual', 'status': 'draft', 'currency': 'EGP',
+      'items': <Map<String, dynamic>>[
+        <String, dynamic>{'productId': 'p', 'description': 'Tea', 'quantity': 2, 'unitPrice': 5.0}
+      ],
+      'channel': 'manual',
+      'status': 'draft',
+      'currency': 'EGP',
     });
   });
 

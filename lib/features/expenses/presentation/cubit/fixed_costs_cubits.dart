@@ -65,7 +65,8 @@ class SalariesCubit extends Cubit<FixedState<MonthPayroll>> {
     emit(FixedState<MonthPayroll>(data: r.toNullable(), failure: r.getLeft().toNullable()));
   }
 
-  Future<Failure?> pay({required DateTime paidAt, required List<PayLine> lines}) => _run(_record.pay(month, paidAt: paidAt, lines: lines));
+  Future<Failure?> pay({required DateTime paidAt, required List<PayLine> lines}) =>
+      _run(_record.pay(month, paidAt: paidAt, lines: lines));
   Future<Failure?> undo() => _run(_record.undo(month));
 
   Future<Failure?> _run(Future<Either<Failure, Unit>> job) async {

@@ -47,8 +47,7 @@ class BusinessSummary extends Equatable {
         'logo_url': logoUrl,
       };
 
-  static String? _nonEmpty(String? s) =>
-      s == null || s.trim().isEmpty ? null : s.trim();
+  static String? _nonEmpty(String? s) => s == null || s.trim().isEmpty ? null : s.trim();
 
   @override
   List<Object?> get props => <Object?>[id];

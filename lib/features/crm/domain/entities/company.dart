@@ -35,7 +35,8 @@ class Company {
   double get total => openValue + wonValue;
   bool get isQuiet => openDeals == 0 && wonValue == 0;
 
-  bool matches(String q) => <String?>[name, industry, city, website].any((String? s) => s?.toLowerCase().contains(q) ?? false);
+  bool matches(String q) =>
+      <String?>[name, industry, city, website].any((String? s) => s?.toLowerCase().contains(q) ?? false);
 }
 
 /// Everything about one company.
@@ -75,7 +76,9 @@ List<({Company company, double part})> biggestCompanies(List<Company> all, {int 
   final List<Company> buying = companiesInOrder(all.where((Company c) => c.total > 0));
   if (buying.length < 2) return const <({Company company, double part})>[];
   final double sum = buying.fold(0, (double n, Company c) => n + c.total);
-  return <({Company company, double part})>[for (final Company c in buying.take(most)) (company: c, part: c.total / sum)];
+  return <({Company company, double part})>[
+    for (final Company c in buying.take(most)) (company: c, part: c.total / sum)
+  ];
 }
 
 /// "nile.example" → a link that opens; null when it is not one.

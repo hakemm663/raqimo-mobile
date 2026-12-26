@@ -53,8 +53,7 @@ class _AttendanceViewState extends State<_AttendanceView> {
   void initState() {
     super.initState();
     // The day may have changed on the web or another phone meanwhile.
-    _life = AppLifecycleListener(
-        onResume: () => unawaited(context.read<AttendanceCubit>().load(quiet: true)));
+    _life = AppLifecycleListener(onResume: () => unawaited(context.read<AttendanceCubit>().load(quiet: true)));
   }
 
   @override
@@ -68,9 +67,8 @@ class _AttendanceViewState extends State<_AttendanceView> {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
       // A main tab for employees, a pushed page for managers.
-      appBar: Navigator.of(context).canPop()
-          ? RqAppBar(title: l.attendancePageTitle)
-          : RqBrandBar(title: l.navAttendance),
+      appBar:
+          Navigator.of(context).canPop() ? RqAppBar(title: l.attendancePageTitle) : RqBrandBar(title: l.navAttendance),
       body: BlocConsumer<AttendanceCubit, OsState<AttendanceData>>(
         listener: (BuildContext ctx, OsState<AttendanceData> s) {
           // The day card asks instead.

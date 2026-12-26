@@ -20,7 +20,8 @@ class _Part extends StatelessWidget {
         ]),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.xs, AppSpacing.lg, pageBottomPadding(context) + AppSpacing.lg),
+          padding: EdgeInsets.fromLTRB(
+              AppSpacing.lg, AppSpacing.xs, AppSpacing.lg, pageBottomPadding(context) + AppSpacing.lg),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
         ),
       );

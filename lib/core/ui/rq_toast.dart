@@ -29,10 +29,8 @@ abstract final class RqToast {
       HapticFeedback.lightImpact();
     }
 
-    final Color surface =
-        isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface;
-    final Color fg =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color surface = isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface;
+    final Color fg = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
     final Color border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
 
     ScaffoldMessenger.of(context)

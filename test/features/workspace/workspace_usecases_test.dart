@@ -22,13 +22,15 @@ class _FakeRepo implements WorkspaceRepository {
   }
 
   @override
-  Future<Either<Failure, Unit>> requestLeave({required String kind, required DateTime start, required DateTime end, String? reason}) async {
+  Future<Either<Failure, Unit>> requestLeave(
+      {required String kind, required DateTime start, required DateTime end, String? reason}) async {
     calls.add('leave:$kind');
     return right(unit);
   }
 
   @override
-  Future<Either<Failure, String>> createEmployee({required String name, required String email, required WorkRole role, String? jobTitle}) async {
+  Future<Either<Failure, String>> createEmployee(
+      {required String name, required String email, required WorkRole role, String? jobTitle}) async {
     calls.add('employee:$email:${role.name}');
     return right('ok');
   }
@@ -71,7 +73,8 @@ void main() {
   test('Leave cannot end before it starts', () async {
     final RequestLeave uc = RequestLeave(repo);
     final DateTime d = DateTime(2026, 12, 20);
-    expect((await uc((kind: 'annual', start: d, end: d.subtract(const Duration(days: 1)), reason: null))).isLeft(), isTrue);
+    expect((await uc((kind: 'annual', start: d, end: d.subtract(const Duration(days: 1)), reason: null))).isLeft(),
+        isTrue);
     expect((await uc((kind: 'annual', start: d, end: d, reason: null))).isRight(), isTrue);
   });
 
@@ -84,7 +87,8 @@ void main() {
   });
 
   test('WorkspaceAccess: employees are not finance users', () {
-    const WorkspaceAccess courier = WorkspaceAccess(role: WorkRole.courier, businessName: 'X', modules: <String>{'deliveries'}, writable: <String>{'deliveries'});
+    const WorkspaceAccess courier = WorkspaceAccess(
+        role: WorkRole.courier, businessName: 'X', modules: <String>{'deliveries'}, writable: <String>{'deliveries'});
     expect(courier.isEmployee, isTrue);
     expect(courier.seesFinance, isFalse);
     expect(courier.can('invoices'), isFalse);
@@ -159,7 +163,13 @@ void main() {
     });
 
     test('leave length counts both ends', () {
-      final LeaveRequest l = LeaveRequest(id: 'x', userId: 'u', kind: 'annual', start: DateTime(2027, 1, 1), end: DateTime(2027, 1, 3), status: 'pending');
+      final LeaveRequest l = LeaveRequest(
+          id: 'x',
+          userId: 'u',
+          kind: 'annual',
+          start: DateTime(2027, 1, 1),
+          end: DateTime(2027, 1, 3),
+          status: 'pending');
       expect(l.days, 3);
     });
   });

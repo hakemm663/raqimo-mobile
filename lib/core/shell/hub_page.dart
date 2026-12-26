@@ -32,8 +32,7 @@ class HubPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final OsState<WorkspaceSnapshot> state =
-        context.watch<WorkspaceCubit>().state;
+    final OsState<WorkspaceSnapshot> state = context.watch<WorkspaceCubit>().state;
     if (state is! OsLoaded<WorkspaceSnapshot>) return const Scaffold();
     final WorkspaceSnapshot data = state.data;
 
@@ -68,25 +67,12 @@ class HubPage extends StatelessWidget {
     );
   }
 
-  List<List<HubLink>> _groups(AppLocalizations l, WorkspaceAccess access) =>
-      switch (_kind) {
+  List<List<HubLink>> _groups(AppLocalizations l, WorkspaceAccess access) => switch (_kind) {
         _Hub.work => <List<HubLink>>[
             <HubLink>[
               if (access.seesChats)
-                (
-                  icon: Icons.forum_outlined,
-                  title: l.chatTitle,
-                  path: '/messages',
-                  module: null,
-                  count: null
-                ),
-              (
-                icon: Icons.handshake_outlined,
-                title: l.crmDeals,
-                path: '/deals',
-                module: 'crm',
-                count: null
-              ),
+                (icon: Icons.forum_outlined, title: l.chatTitle, path: '/messages', module: null, count: null),
+              (icon: Icons.handshake_outlined, title: l.crmDeals, path: '/deals', module: 'crm', count: null),
               (
                 icon: Icons.request_quote_outlined,
                 title: l.propTitle,
@@ -101,20 +87,8 @@ class HubPage extends StatelessWidget {
                 module: 'crm',
                 count: 'followUpsDue'
               ),
-              (
-                icon: Icons.person_add_alt_outlined,
-                title: l.crmLeads,
-                path: '/leads',
-                module: 'crm',
-                count: null
-              ),
-              (
-                icon: Icons.apartment_rounded,
-                title: l.coTitle,
-                path: '/companies',
-                module: 'crm',
-                count: null
-              ),
+              (icon: Icons.person_add_alt_outlined, title: l.crmLeads, path: '/leads', module: 'crm', count: null),
+              (icon: Icons.apartment_rounded, title: l.coTitle, path: '/companies', module: 'crm', count: null),
             ],
             <HubLink>[
               if (access.reviewsTill)
@@ -162,13 +136,7 @@ class HubPage extends StatelessWidget {
                 module: 'attendance',
                 count: 'pendingLeave'
               ),
-              (
-                icon: Icons.group_outlined,
-                title: l.menuTeam,
-                path: '/team',
-                module: 'team',
-                count: null
-              ),
+              (icon: Icons.group_outlined, title: l.menuTeam, path: '/team', module: 'team', count: null),
             ],
           ],
         _Hub.more => <List<HubLink>>[
@@ -176,8 +144,7 @@ class HubPage extends StatelessWidget {
             // is not one of their tabs is listed here.
             if (access.isEmployee)
               <HubLink>[
-                if (access.role == WorkRole.sales &&
-                    !tabsFor(access).contains(AppTab.attendance))
+                if (access.role == WorkRole.sales && !tabsFor(access).contains(AppTab.attendance))
                   (
                     icon: Icons.schedule_rounded,
                     title: l.attendancePageTitle,
@@ -199,20 +166,8 @@ class HubPage extends StatelessWidget {
                   module: 'crm',
                   count: 'followUpsDue'
                 ),
-                (
-                  icon: Icons.person_add_alt_outlined,
-                  title: l.crmLeads,
-                  path: '/leads',
-                  module: 'crm',
-                  count: null
-                ),
-                (
-                  icon: Icons.apartment_rounded,
-                  title: l.coTitle,
-                  path: '/companies',
-                  module: 'crm',
-                  count: null
-                ),
+                (icon: Icons.person_add_alt_outlined, title: l.crmLeads, path: '/leads', module: 'crm', count: null),
+                (icon: Icons.apartment_rounded, title: l.coTitle, path: '/companies', module: 'crm', count: null),
                 // A cashier has it as a tab.
                 if (access.hasTill && !tabsFor(access).contains(AppTab.sell))
                   (
@@ -259,13 +214,7 @@ class HubPage extends StatelessWidget {
                 ),
               ],
             <HubLink>[
-              (
-                icon: Icons.insights_outlined,
-                title: l.navReports,
-                path: '/reports',
-                module: 'reports',
-                count: null
-              ),
+              (icon: Icons.insights_outlined, title: l.navReports, path: '/reports', module: 'reports', count: null),
               (
                 icon: Icons.payments_outlined,
                 title: l.menuExpenses,
@@ -274,23 +223,11 @@ class HubPage extends StatelessWidget {
                 count: null
               ),
               if (!tabsFor(access).contains(AppTab.ai))
-                (
-                  icon: Icons.auto_awesome_outlined,
-                  title: l.aiChatTitle,
-                  path: '/ai-chat',
-                  module: 'ai',
-                  count: null
-                ),
+                (icon: Icons.auto_awesome_outlined, title: l.aiChatTitle, path: '/ai-chat', module: 'ai', count: null),
             ],
             <HubLink>[
               if (access.isEmployee)
-                (
-                  icon: Icons.badge_outlined,
-                  title: l.moreMyFile,
-                  path: '/my-hr',
-                  module: null,
-                  count: null
-                ),
+                (icon: Icons.badge_outlined, title: l.moreMyFile, path: '/my-hr', module: null, count: null),
               (
                 icon: Icons.storefront_outlined,
                 title: l.menuBusinessProfile,
@@ -305,13 +242,7 @@ class HubPage extends StatelessWidget {
                 module: 'settings',
                 count: null
               ),
-              (
-                icon: Icons.settings_outlined,
-                title: l.moreSettings,
-                path: '/profile',
-                module: null,
-                count: null
-              ),
+              (icon: Icons.settings_outlined, title: l.moreSettings, path: '/profile', module: null, count: null),
             ],
           ],
       };
@@ -331,15 +262,11 @@ class _Group extends StatelessWidget {
         child: Column(
           children: <Widget>[
             for (int i = 0; i < links.length; i++) ...<Widget>[
-              if (i > 0)
-                const Divider(
-                    height: 1, indent: 68, endIndent: AppSpacing.lg),
+              if (i > 0) const Divider(height: 1, indent: 68, endIndent: AppSpacing.lg),
               RqListRow(
-                leading: RqIconTile(
-                    icon: links[i].icon, color: _tint(links[i].path)),
+                leading: RqIconTile(icon: links[i].icon, color: _tint(links[i].path)),
                 title: links[i].title,
-                trailingText:
-                    _count(links[i].count, AppLocalizations.of(context)!),
+                trailingText: _count(links[i].count, AppLocalizations.of(context)!),
                 onTap: () => context.push(links[i].path),
               ),
             ],

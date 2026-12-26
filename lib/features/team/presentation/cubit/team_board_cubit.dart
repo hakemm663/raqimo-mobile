@@ -94,7 +94,8 @@ class TeamBoardCubit extends Cubit<TeamBoardState> {
     }
     emit(TeamBoardLoaded((
       overview: overview,
-      pendingLeave: lv.getOrElse((_) => const <LeaveRequest>[]).where((LeaveRequest r) => r.status == 'pending').toList(),
+      pendingLeave:
+          lv.getOrElse((_) => const <LeaveRequest>[]).where((LeaveRequest r) => r.status == 'pending').toList(),
       locations: loc,
       geofence: geo,
     )));
@@ -139,8 +140,7 @@ class TeamBoardCubit extends Cubit<TeamBoardState> {
     });
   }
 
-  Future<bool> decide(String id, bool approve) =>
-      _act(() => _decide((id: id, approve: approve)));
+  Future<bool> decide(String id, bool approve) => _act(() => _decide((id: id, approve: approve)));
 
   Future<bool> addEmployee(String name, String email, WorkRole role, String? jobTitle) =>
       _act(() => _create((name: name, email: email, role: role, jobTitle: jobTitle)));

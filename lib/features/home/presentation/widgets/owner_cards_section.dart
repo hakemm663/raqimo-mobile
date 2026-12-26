@@ -111,7 +111,8 @@ class _CardTile extends StatelessWidget {
           Expanded(
             child: Text(label,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-                maxLines: 2, overflow: TextOverflow.ellipsis),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis),
           ),
           Icon(Icons.chevron_right_rounded, size: 20, color: Theme.of(context).hintColor),
         ],

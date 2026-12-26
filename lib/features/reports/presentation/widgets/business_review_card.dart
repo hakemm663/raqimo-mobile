@@ -88,9 +88,9 @@ class _SplitBar extends StatelessWidget {
       SizedBox(
         width: double.infinity,
         child: Wrap(alignment: WrapAlignment.spaceBetween, spacing: AppSpacing.md, children: <Widget>[
-        Text(l.reviewKeptPart(kept), style: label.copyWith(color: AppColors.brandTeal)),
-        Text(l.reviewCostPart(100 - kept), style: label.copyWith(color: AppColors.warning)),
-      ]),
+          Text(l.reviewKeptPart(kept), style: label.copyWith(color: AppColors.brandTeal)),
+          Text(l.reviewCostPart(100 - kept), style: label.copyWith(color: AppColors.warning)),
+        ]),
       ),
     ]);
   }

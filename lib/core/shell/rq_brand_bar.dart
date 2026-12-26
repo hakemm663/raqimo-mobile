@@ -28,8 +28,7 @@ class RqBrandBar extends StatelessWidget implements PreferredSizeWidget {
   static const double _height = 64;
 
   @override
-  Size get preferredSize =>
-      Size.fromHeight(_height + (bottom?.preferredSize.height ?? 0));
+  Size get preferredSize => Size.fromHeight(_height + (bottom?.preferredSize.height ?? 0));
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +45,7 @@ class RqBrandBar extends StatelessWidget implements PreferredSizeWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
-        backgroundColor:
-            isDark ? Colors.transparent : AppColors.lightBackground,
+        backgroundColor: isDark ? Colors.transparent : AppColors.lightBackground,
         // The brand light belongs to the bar, so content never shows through it.
         // It fades out before the edge, so there is no line under the bar.
         flexibleSpace: ShaderMask(
@@ -66,8 +64,8 @@ class RqBrandBar extends StatelessWidget implements PreferredSizeWidget {
                 children: <Widget>[
                   ClipRRect(
                     borderRadius: BorderRadius.circular(10),
-                    child: Image.asset('assets/brand/raqimo_icon.png',
-                        width: 34, height: 34, excludeFromSemantics: true),
+                    child:
+                        Image.asset('assets/brand/raqimo_icon.png', width: 34, height: 34, excludeFromSemantics: true),
                   ),
                   const SizedBox(width: 10),
                   Flexible(
@@ -75,15 +73,13 @@ class RqBrandBar extends StatelessWidget implements PreferredSizeWidget {
                       fit: BoxFit.scaleDown,
                       alignment: AlignmentDirectional.centerStart,
                       child: Text(
-                      title!,
-                      maxLines: 1,
-                      style: AppTextStyles.headline.copyWith(
-                      fontSize: 20,
-                        color: isDark
-                            ? AppColors.darkTextPrimary
-                            : AppColors.lightTextPrimary,
+                        title!,
+                        maxLines: 1,
+                        style: AppTextStyles.headline.copyWith(
+                          fontSize: 20,
+                          color: isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary,
+                        ),
                       ),
-                    ),
                     ),
                   ),
                 ],
@@ -111,9 +107,7 @@ class _ThemeChip extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return RqIconChip(
       tooltip: isDark ? l.barLightMode : l.barDarkMode,
-      onTap: () => context
-          .read<ThemeCubit>()
-          .setMode(isDark ? ThemeMode.light : ThemeMode.dark),
+      onTap: () => context.read<ThemeCubit>().setMode(isDark ? ThemeMode.light : ThemeMode.dark),
       child: Icon(isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
     );
   }
@@ -124,8 +118,7 @@ class _NotificationsChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final int unread =
-        context.select((NotificationsCubit c) => c.state.unread);
+    final int unread = context.select((NotificationsCubit c) => c.state.unread);
     return RqIconChip(
       tooltip: AppLocalizations.of(context)!.tooltipNotifications,
       onTap: () => context.push('/notifications'),
@@ -134,9 +127,7 @@ class _NotificationsChip extends StatelessWidget {
         backgroundColor: AppColors.negative,
         textColor: Colors.white,
         label: Text(localDigits(unread > 9 ? '9+' : '$unread')),
-        child: Icon(unread > 0
-            ? Icons.notifications_active_outlined
-            : Icons.notifications_none_rounded),
+        child: Icon(unread > 0 ? Icons.notifications_active_outlined : Icons.notifications_none_rounded),
       ),
     );
   }
@@ -150,9 +141,7 @@ class _LanguageChip extends StatelessWidget {
     final bool arabic = Localizations.localeOf(context).languageCode == 'ar';
     return RqIconChip(
       tooltip: AppLocalizations.of(context)!.barOtherLanguage,
-      onTap: () => context
-          .read<LocaleCubit>()
-          .setLocale(Locale(arabic ? 'en' : 'ar')),
+      onTap: () => context.read<LocaleCubit>().setLocale(Locale(arabic ? 'en' : 'ar')),
       child: Text(arabic ? 'EN' : 'AR', textScaler: TextScaler.noScaling),
     );
   }

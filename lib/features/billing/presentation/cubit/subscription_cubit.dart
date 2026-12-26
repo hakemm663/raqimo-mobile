@@ -26,7 +26,8 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
     final SubscriptionState before = state;
     final bool keep = quiet && before is SubscriptionLoaded;
     if (!keep) emit(const SubscriptionLoading());
-    final (Either<Failure, Subscription> sub, Either<Failure, List<Plan>> plans) = await (_subscription(), _plans()).wait;
+    final (Either<Failure, Subscription> sub, Either<Failure, List<Plan>> plans) =
+        await (_subscription(), _plans()).wait;
     if (isClosed) return;
     final Failure? failure = sub.getLeft().toNullable() ?? plans.getLeft().toNullable();
     if (failure != null) {

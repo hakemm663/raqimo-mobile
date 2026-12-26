@@ -100,8 +100,7 @@ class WorkplaceCubit extends Cubit<WorkplaceState> {
   Future<GeoPoint?> currentPosition() => _position();
 
   Future<bool> save({required double lat, required double lng, required int radiusM}) async {
-    final Either<Failure, CompanyGeofence?> r =
-        await _setGeofence((lat: lat, lng: lng, radiusM: radiusM));
+    final Either<Failure, CompanyGeofence?> r = await _setGeofence((lat: lat, lng: lng, radiusM: radiusM));
     if (isClosed) return false;
     final bool ok = r.isRight();
     if (ok) await load();

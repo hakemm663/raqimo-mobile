@@ -34,8 +34,7 @@ class RqStepper extends StatelessWidget {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final bool canDec = value - step >= min;
     final bool canInc = max == null || value + step <= max!;
-    final Color fg =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color fg = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
     final Color border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
 
     return DecoratedBox(
@@ -91,8 +90,7 @@ class _StepButton extends StatelessWidget {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color color = enabled
         ? AppColors.brand
-        : (isDark ? AppColors.darkTextTertiary : AppColors.lightTextSecondary)
-            .withValues(alpha: 0.5);
+        : (isDark ? AppColors.darkTextTertiary : AppColors.lightTextSecondary).withValues(alpha: 0.5);
     return Semantics(
       button: true,
       enabled: enabled,

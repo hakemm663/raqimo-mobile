@@ -104,10 +104,7 @@ class Product {
 
   /// True when stock tracking is on AND the current qty is zero or less AND
   /// back-ordering is not permitted.
-  bool get isOutOfStock =>
-      trackStock == true &&
-      (stockQty ?? 0) <= 0 &&
-      allowNegativeStock != true;
+  bool get isOutOfStock => trackStock == true && (stockQty ?? 0) <= 0 && allowNegativeStock != true;
 
   /// True when stock tracking is on AND qty is positive AND at or under the
   /// threshold (so the cashier sees a "low stock" warning).
@@ -119,13 +116,9 @@ class Product {
       stockQty! <= lowStockThreshold!;
 
   /// Maximum units a cashier may add to a cart: null means no cap.
-  int? get cartMax =>
-      (trackStock == true && allowNegativeStock != true && stockQty != null)
-          ? stockQty!.floor()
-          : null;
+  int? get cartMax => (trackStock == true && allowNegativeStock != true && stockQty != null) ? stockQty!.floor() : null;
 
-  static double _dbl(dynamic v) =>
-      v == null ? 0.0 : (v is num ? v.toDouble() : double.tryParse(v.toString()) ?? 0.0);
+  static double _dbl(dynamic v) => v == null ? 0.0 : (v is num ? v.toDouble() : double.tryParse(v.toString()) ?? 0.0);
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
         id: json['id'] as String,
@@ -139,14 +132,11 @@ class Product {
         timesSold: (json['times_sold'] as num?)?.toInt() ?? 0,
         totalQty: _dbl(json['total_qty']),
         totalRevenue: _dbl(json['total_revenue']),
-        lastSoldAt: json['last_sold_at'] != null
-            ? DateTime.tryParse(json['last_sold_at'] as String)?.toLocal()
-            : null,
+        lastSoldAt: json['last_sold_at'] != null ? DateTime.tryParse(json['last_sold_at'] as String)?.toLocal() : null,
         trackStock: json['track_stock'] as bool?,
         trackBatches: json['track_batches'] == true,
         stockQty: json['stock_qty'] != null ? _dbl(json['stock_qty']) : null,
-        lowStockThreshold:
-            (json['low_stock_threshold'] as num?)?.toInt(),
+        lowStockThreshold: (json['low_stock_threshold'] as num?)?.toInt(),
         allowNegativeStock: json['allow_negative_stock'] as bool?,
         imageUrl: json['image_url'] as String?,
         parentId: json['parent_id'] as String?,
@@ -202,15 +192,10 @@ class ProductInsightItem {
   /// Gross margin percentage (0–100) — null when `costPrice` is absent.
   final double? marginPct;
 
-  static ProductInsightItem fromJson(Map<String, dynamic> json) =>
-      ProductInsightItem(
+  static ProductInsightItem fromJson(Map<String, dynamic> json) => ProductInsightItem(
         product: Product.fromJson(json),
-        unitMargin: json['unit_margin'] != null
-            ? (json['unit_margin'] as num).toDouble()
-            : null,
-        marginPct: json['margin_pct'] != null
-            ? (json['margin_pct'] as num).toDouble()
-            : null,
+        unitMargin: json['unit_margin'] != null ? (json['unit_margin'] as num).toDouble() : null,
+        marginPct: json['margin_pct'] != null ? (json['margin_pct'] as num).toDouble() : null,
       );
 }
 
@@ -257,11 +242,9 @@ class ProductInsights {
   final List<ProductInsightItem> missingCost;
 
   factory ProductInsights.fromJson(Map<String, dynamic> json) {
-    List<ProductInsightItem> toItems(dynamic raw) =>
-        (raw is List ? raw : const [])
-            .map((e) => ProductInsightItem.fromJson(
-                (e as Map).cast<String, dynamic>()))
-            .toList(growable: false);
+    List<ProductInsightItem> toItems(dynamic raw) => (raw is List ? raw : const [])
+        .map((e) => ProductInsightItem.fromJson((e as Map).cast<String, dynamic>()))
+        .toList(growable: false);
 
     final totals = json['totals'] as Map<String, dynamic>? ?? const {};
     return ProductInsights(

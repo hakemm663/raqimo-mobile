@@ -27,9 +27,17 @@ class InboxLiveDataSource {
             PostgresChangeFilter(type: PostgresChangeFilterType.eq, column: 'business_id', value: business);
         channel = _client().channel('inbox-$business-${++_topic}')
           ..onPostgresChanges(
-              event: PostgresChangeEvent.all, schema: 'public', table: 'social_messages', filter: mine, callback: changed)
+              event: PostgresChangeEvent.all,
+              schema: 'public',
+              table: 'social_messages',
+              filter: mine,
+              callback: changed)
           ..onPostgresChanges(
-              event: PostgresChangeEvent.all, schema: 'public', table: 'social_conversations', filter: mine, callback: changed)
+              event: PostgresChangeEvent.all,
+              schema: 'public',
+              table: 'social_conversations',
+              filter: mine,
+              callback: changed)
           ..subscribe();
       },
       onCancel: () {

@@ -13,9 +13,8 @@ class AppUserModel extends AppUser {
 
   factory AppUserModel.fromSupabaseUser(User user) {
     final Map<String, dynamic> meta = user.userMetadata ?? const <String, dynamic>{};
-    final List<String> providers = (user.identities ?? const <UserIdentity>[])
-        .map((UserIdentity i) => i.provider)
-        .toList(growable: false);
+    final List<String> providers =
+        (user.identities ?? const <UserIdentity>[]).map((UserIdentity i) => i.provider).toList(growable: false);
     return AppUserModel(
       id: user.id,
       email: user.email,

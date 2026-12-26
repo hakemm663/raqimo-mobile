@@ -39,8 +39,7 @@ class _RqCardState extends State<RqCard> {
     final BorderRadius radius = BorderRadius.circular(AppRadius.card);
     final Color baseBorder = isDark ? AppColors.darkBorder : AppColors.lightBorder;
     final Color cardColor = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final Color onCard =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color onCard = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
 
     // Background colour AND the default text/icon colour both come from the same
     // `isDark` in this one build, so they change together on a theme switch —

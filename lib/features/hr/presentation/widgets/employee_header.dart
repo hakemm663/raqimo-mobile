@@ -21,9 +21,8 @@ class EmployeeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final Color soft = employeeSoft(context);
-    final String role = <String?>[employee.jobTitle, employee.department]
-        .where((String? s) => s != null && s.isNotEmpty)
-        .join(' · ');
+    final String role =
+        <String?>[employee.jobTitle, employee.department].where((String? s) => s != null && s.isNotEmpty).join(' · ');
     final List<String> meta = <String>[
       if (employee.employeeCode.isNotEmpty) '#${employee.employeeCode}',
       if (employee.shiftStart != null && employee.shiftEnd != null)
@@ -39,8 +38,7 @@ class EmployeeHeader extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
               Text(isolateText(employee.fullName), style: AppTextStyles.title),
               const SizedBox(height: AppSpacing.xxs),
-              Text(role.isEmpty ? l.empUnknown : isolateText(role),
-                  style: AppTextStyles.body.copyWith(color: soft)),
+              Text(role.isEmpty ? l.empUnknown : isolateText(role), style: AppTextStyles.body.copyWith(color: soft)),
             ]),
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -85,7 +83,8 @@ class EmployeeContactRow extends StatelessWidget {
         _ContactTile(Icons.chat_outlined, l.empWhatsapp, () => _launch(context, whatsAppUri('', phone: phone))),
       ],
       if (email.isNotEmpty)
-        _ContactTile(Icons.mail_outline_rounded, l.empEmail, () => _launch(context, Uri(scheme: 'mailto', path: email))),
+        _ContactTile(
+            Icons.mail_outline_rounded, l.empEmail, () => _launch(context, Uri(scheme: 'mailto', path: email))),
     ];
     if (tiles.isEmpty) return const SizedBox.shrink();
     return IntrinsicHeight(

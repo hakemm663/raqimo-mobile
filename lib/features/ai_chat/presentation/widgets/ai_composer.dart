@@ -49,7 +49,8 @@ class AiComposer extends StatelessWidget {
     final bool dark = Theme.of(context).brightness == Brightness.dark;
     final Color quiet = Theme.of(context).colorScheme.onSurfaceVariant;
     final ButtonStyle soft = IconButton.styleFrom(
-        backgroundColor: dark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceAlt, minimumSize: const Size(44, 44));
+        backgroundColor: dark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceAlt,
+        minimumSize: const Size(44, 44));
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, AppSpacing.sm),
       child: DecoratedBox(
@@ -73,7 +74,11 @@ class AiComposer extends StatelessWidget {
               keyboardType: TextInputType.multiline,
               style: AppTextStyles.body.copyWith(fontSize: 16),
               decoration: InputDecoration(
-                hintText: listening ? l.aiChatListening : running ? l.aiAskNext : l.aiAsk,
+                hintText: listening
+                    ? l.aiChatListening
+                    : running
+                        ? l.aiAskNext
+                        : l.aiAsk,
                 hintMaxLines: 1,
                 filled: false,
                 border: InputBorder.none,
@@ -108,7 +113,9 @@ class AiComposer extends StatelessWidget {
                   child: TextButton(
                     onPressed: () => showAiModels(context, prefs, context.read<AiPrefsCubit>().change),
                     style: TextButton.styleFrom(
-                        foregroundColor: quiet, minimumSize: const Size(48, 48), padding: const EdgeInsets.symmetric(horizontal: 10)),
+                        foregroundColor: quiet,
+                        minimumSize: const Size(48, 48),
+                        padding: const EdgeInsets.symmetric(horizontal: 10)),
                     child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 120),

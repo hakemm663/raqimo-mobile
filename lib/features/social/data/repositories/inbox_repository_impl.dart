@@ -31,10 +31,12 @@ class InboxRepositoryImpl implements InboxRepository {
   @override
   Future<Either<Failure, InboxSetup>> getSetup() => _try(_remote.getSetup);
   @override
-  Future<Either<Failure, List<Chat>>> getChats(ChatFilter filter, {ChatPlatform? platform, String? search, required int max}) =>
+  Future<Either<Failure, List<Chat>>> getChats(ChatFilter filter,
+          {ChatPlatform? platform, String? search, required int max}) =>
       _try(() => _remote.getChats(filter, platform: platform, search: search, max: max));
   @override
-  Future<Either<Failure, Map<String, String>>> getPhotos(List<String> chatIds) => _try(() => _remote.getPhotos(chatIds));
+  Future<Either<Failure, Map<String, String>>> getPhotos(List<String> chatIds) =>
+      _try(() => _remote.getPhotos(chatIds));
   @override
   Future<Either<Failure, ChatThread>> getThread(String chatId) => _try(() => _remote.getThread(chatId));
   @override

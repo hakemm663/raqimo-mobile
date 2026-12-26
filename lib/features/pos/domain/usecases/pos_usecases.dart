@@ -17,8 +17,7 @@ class GetCurrentShift {
 class OpenShift {
   const OpenShift(this._repo);
   final PosRepository _repo;
-  Future<Either<Failure, PosShift>> call(double openingCash) =>
-      _repo.openShift(openingCash);
+  Future<Either<Failure, PosShift>> call(double openingCash) => _repo.openShift(openingCash);
 }
 
 class CloseShift {
@@ -32,8 +31,7 @@ class CloseShift {
 class CreatePosOrder {
   const CreatePosOrder(this._repo);
   final PosRepository _repo;
-  Future<Either<Failure, String>> call(PosSaleParams params) =>
-      _repo.createPosOrder(params);
+  Future<Either<Failure, String>> call(PosSaleParams params) => _repo.createPosOrder(params);
 }
 
 /// Step 2: checkout for a specific orderId.
@@ -48,29 +46,25 @@ class CheckoutPosOrder {
 class LookupReturn {
   const LookupReturn(this._repo);
   final PosRepository _repo;
-  Future<Either<Failure, ReturnLookup?>> call(String code) =>
-      _repo.lookupReturn(code);
+  Future<Either<Failure, ReturnLookup?>> call(String code) => _repo.lookupReturn(code);
 }
 
 class RecordReturn {
   const RecordReturn(this._repo);
   final PosRepository _repo;
-  Future<Either<Failure, PosReturn>> call(PosReturnParams params) =>
-      _repo.recordReturn(params);
+  Future<Either<Failure, PosReturn>> call(PosReturnParams params) => _repo.recordReturn(params);
 }
 
 class RecordExchange {
   const RecordExchange(this._repo);
   final PosRepository _repo;
-  Future<Either<Failure, PosExchange>> call(PosExchangeParams params) =>
-      _repo.recordExchange(params);
+  Future<Either<Failure, PosExchange>> call(PosExchangeParams params) => _repo.recordExchange(params);
 }
 
 class GetPosReceipt {
   const GetPosReceipt(this._repo);
   final PosRepository _repo;
-  Future<Either<Failure, SaleReceipt>> call(String orderId) =>
-      _repo.getReceipt(orderId);
+  Future<Either<Failure, SaleReceipt>> call(String orderId) => _repo.getReceipt(orderId);
 }
 
 class ReadHeldSales {

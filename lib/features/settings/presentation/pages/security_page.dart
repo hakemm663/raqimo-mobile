@@ -152,7 +152,9 @@ class _SecurityView extends StatelessWidget {
                     leading: const RqIconTile(icon: Icons.phonelink_erase_rounded, color: AppColors.warning),
                     title: l.secOthers,
                     showChevron: task != SecurityTask.others,
-                    trailing: task == SecurityTask.others ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)) : null,
+                    trailing: task == SecurityTask.others
+                        ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                        : null,
                     onTap: idle ? () => _others(context) : null,
                   ),
                 ]),

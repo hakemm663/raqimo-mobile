@@ -33,7 +33,8 @@ class OrdersRepositoryImpl implements OrdersRepository {
   Future<Either<Failure, CommerceOrder>> getOrder(String id) => _guard(() => _remote.getOrder(id));
 
   @override
-  Future<Either<Failure, CommerceOrder>> createOrder(CreateOrderParams params) => _guard(() => _remote.createOrder(params));
+  Future<Either<Failure, CommerceOrder>> createOrder(CreateOrderParams params) =>
+      _guard(() => _remote.createOrder(params));
 
   @override
   Future<Either<Failure, CommerceOrder>> changeStatus(String orderId, OrderStatus status) =>

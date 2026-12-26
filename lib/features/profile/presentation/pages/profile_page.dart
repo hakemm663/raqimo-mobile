@@ -42,12 +42,10 @@ class _SettingsView extends StatelessWidget {
     final AuthState auth = context.watch<AuthCubit>().state;
     final AppUser? user = auth is Authenticated ? auth.user : null;
     final MyProfileState mine = context.watch<MyProfileCubit>().state;
-    final WorkRole? role =
-        mine is MyProfileReady ? mine.profile.roles[getIt<BusinessContextCubit>().businessId] : null;
+    final WorkRole? role = mine is MyProfileReady ? mine.profile.roles[getIt<BusinessContextCubit>().businessId] : null;
     final bool manages = role == WorkRole.owner || role == WorkRole.admin;
-    final String name = mine is MyProfileReady && mine.profile.name.trim().isNotEmpty
-        ? mine.profile.name
-        : user?.displayName ?? '';
+    final String name =
+        mine is MyProfileReady && mine.profile.name.trim().isNotEmpty ? mine.profile.name : user?.displayName ?? '';
 
     Widget row(IconData icon, Color color, String title, String hint, String path) => RqListRow(
           leading: RqIconTile(icon: icon, color: color),
@@ -74,18 +72,26 @@ class _SettingsView extends StatelessWidget {
           ] else if (manages) ...<Widget>[
             const SizedBox(height: AppSpacing.xl),
             RqGroup(title: l.settingsYourBusiness, children: <Widget>[
-              row(Icons.storefront_outlined, AppColors.brandBlue, l.menuBusinessProfile, l.settingsBusinessHint, '/business-profile'),
-              row(Icons.auto_awesome_outlined, AppColors.brandTeal, l.settingsKnowledge, l.settingsKnowledgeHint, '/settings/knowledge'),
-              row(Icons.checklist_rounded, AppColors.positive, l.settingsChecklists, l.settingsChecklistsHint, '/settings/checklists'),
-              row(Icons.currency_exchange_rounded, AppColors.brandBlue, l.settingsCurrency, l.settingsCurrencyHint, '/settings/currency'),
-              row(Icons.workspace_premium_outlined, AppColors.positive, l.menuSubscription, l.settingsPlanHint, '/subscription'),
+              row(Icons.storefront_outlined, AppColors.brandBlue, l.menuBusinessProfile, l.settingsBusinessHint,
+                  '/business-profile'),
+              row(Icons.auto_awesome_outlined, AppColors.brandTeal, l.settingsKnowledge, l.settingsKnowledgeHint,
+                  '/settings/knowledge'),
+              row(Icons.checklist_rounded, AppColors.positive, l.settingsChecklists, l.settingsChecklistsHint,
+                  '/settings/checklists'),
+              row(Icons.currency_exchange_rounded, AppColors.brandBlue, l.settingsCurrency, l.settingsCurrencyHint,
+                  '/settings/currency'),
+              row(Icons.workspace_premium_outlined, AppColors.positive, l.menuSubscription, l.settingsPlanHint,
+                  '/subscription'),
             ]),
           ],
           const SizedBox(height: AppSpacing.xl),
           RqGroup(title: l.settingsYou, children: <Widget>[
-            row(Icons.person_outline_rounded, AppColors.brandTeal, l.settingsMyDetails, l.settingsMyDetailsHint, '/account'),
-            row(Icons.shield_outlined, AppColors.brandTeal, l.settingsSecurity, l.settingsSecurityHint, '/settings/security'),
-            row(Icons.notifications_none_rounded, AppColors.brandBlue, l.notificationsTitle, l.settingsNotifHint, '/settings/notifications'),
+            row(Icons.person_outline_rounded, AppColors.brandTeal, l.settingsMyDetails, l.settingsMyDetailsHint,
+                '/account'),
+            row(Icons.shield_outlined, AppColors.brandTeal, l.settingsSecurity, l.settingsSecurityHint,
+                '/settings/security'),
+            row(Icons.notifications_none_rounded, AppColors.brandBlue, l.notificationsTitle, l.settingsNotifHint,
+                '/settings/notifications'),
           ]),
           const SizedBox(height: AppSpacing.xl),
           const _Look(),

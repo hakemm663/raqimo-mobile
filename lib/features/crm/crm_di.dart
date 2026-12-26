@@ -14,8 +14,8 @@ import 'presentation/cubit/company_cubits.dart';
 import 'presentation/cubit/crm_cubits.dart';
 
 void registerCrm(GetIt getIt) {
-  getIt.registerLazySingleton<CrmRepository>(() => CrmRepositoryImpl(CrmRemoteDataSource(getIt<BackendApiClient>(),
-      userId: () => getIt<SupabaseClient>().auth.currentUser?.id)));
+  getIt.registerLazySingleton<CrmRepository>(() => CrmRepositoryImpl(
+      CrmRemoteDataSource(getIt<BackendApiClient>(), userId: () => getIt<SupabaseClient>().auth.currentUser?.id)));
   getIt.registerLazySingleton<CompanyRepository>(() => CompanyRepositoryImpl(getIt<BackendApiClient>()));
   registerCrmUseCases(getIt);
 }
@@ -54,8 +54,8 @@ void registerCrmUseCases(GetIt getIt) {
     ..registerFactory(() => DealsCubit(getIt<GetDeals>(), getIt<GetWorkspaceAccess>()))
     ..registerFactory(() => LeadsCubit(getIt<GetContacts>(), getIt<GetWorkspaceAccess>()))
     ..registerFactory(() => FollowUpsCubit(getIt<GetFollowUps>(), getIt<GetWorkspaceAccess>()))
-    ..registerFactoryParam<DealCubit, String, void>((String id, _) => DealCubit(
-        getIt<GetDeal>(), getIt<GetCrmHistory>(), getIt<GetCrmPeople>(), getIt<GetWorkspaceAccess>(), id))
+    ..registerFactoryParam<DealCubit, String, void>((String id, _) =>
+        DealCubit(getIt<GetDeal>(), getIt<GetCrmHistory>(), getIt<GetCrmPeople>(), getIt<GetWorkspaceAccess>(), id))
     ..registerFactoryParam<ContactCubit, String, void>((String id, _) => ContactCubit(
         getIt<GetContact>(), getIt<GetCrmHistory>(), getIt<GetCrmPeople>(), getIt<GetWorkspaceAccess>(), id));
 }

@@ -12,8 +12,13 @@ import 'package:raqimo/features/reports/domain/usecases/get_receivables_aging.da
 import 'package:raqimo/features/reports/domain/usecases/get_top_debtors.dart';
 
 HomeSummary _summary(double netCash) => HomeSummary(
-      netProfit: netCash, revenue: 100, collected: 90, expenses: 50,
-      outstanding: 10, outstandingInvoiceCount: 1, currencyCode: 'EGP',
+      netProfit: netCash,
+      revenue: 100,
+      collected: 90,
+      expenses: 50,
+      outstanding: 10,
+      outstandingInvoiceCount: 1,
+      currencyCode: 'EGP',
     );
 
 /// Fake home repo: a saved copy from [cached], a live answer from [live]

@@ -22,7 +22,8 @@ class _FakeHomeRepo implements HomeRepository {
   _FakeHomeRepo(this.result);
   final Either<Failure, HomeSummary> result;
   @override
-  Future<Either<Failure, HomeSummary>> getSummary({String period = 'month', DateTime? from, DateTime? to}) async => result;
+  Future<Either<Failure, HomeSummary>> getSummary({String period = 'month', DateTime? from, DateTime? to}) async =>
+      result;
   @override
   Future<HomeSummary?> cachedSummary({String period = 'month', DateTime? from, DateTime? to}) async => null;
 }
@@ -54,8 +55,7 @@ class _FakeReportsRepo implements ReportsRepository {
       topCustomers;
 
   @override
-  Future<Either<Failure, List<AgingBucket>>> getReceivablesAging() async =>
-      aging;
+  Future<Either<Failure, List<AgingBucket>>> getReceivablesAging() async => aging;
 
   @override
   Future<Either<Failure, CashFlowForecast>> getCashFlowForecast({
@@ -64,8 +64,7 @@ class _FakeReportsRepo implements ReportsRepository {
       forecast;
 
   @override
-  Future<Either<Failure, MonthlyPosition>> getMonthlyPosition() async =>
-      position;
+  Future<Either<Failure, MonthlyPosition>> getMonthlyPosition() async => position;
 
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError();
@@ -169,8 +168,7 @@ void main() {
     await cubit.close();
   });
 
-  test('a failing summary degrades ONLY its section — others stay loaded',
-      () async {
+  test('a failing summary degrades ONLY its section — others stay loaded', () async {
     final HomeCubit cubit = _buildCubit(
       summary: left(const ServerFailure()),
     );

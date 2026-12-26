@@ -38,8 +38,7 @@ class ProductDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<StockMovementsCubit>(
-      create: (_) =>
-          getIt<StockMovementsCubit>()..load(productId),
+      create: (_) => getIt<StockMovementsCubit>()..load(productId),
       child: _ProductDetailView(product: product),
     );
   }
@@ -59,13 +58,9 @@ class _ProductDetailViewState extends State<_ProductDetailView> {
   /// Read again after its stock changes.
   late Product product = widget.product;
 
-  bool get _isService =>
-      product.unit == 'service' ||
-      product.unit == 'hour' ||
-      product.unit == 'day';
+  bool get _isService => product.unit == 'service' || product.unit == 'hour' || product.unit == 'day';
 
-  bool get _hasStock =>
-      !_isService && product.trackStock == true && product.stockQty != null;
+  bool get _hasStock => !_isService && product.trackStock == true && product.stockQty != null;
 
   @override
   Widget build(BuildContext context) {
@@ -95,47 +90,36 @@ class _ProductDetailViewState extends State<_ProductDetailView> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              ProductGlyphTile(name: product.name, imageUrl: product.imageUrl, size: 72,
-                  borderRadius: BorderRadius.circular(20)),
+              ProductGlyphTile(
+                  name: product.name, imageUrl: product.imageUrl, size: 72, borderRadius: BorderRadius.circular(20)),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(product.name,
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.w700)),
+                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
                     if (product.nameAr != null) ...<Widget>[
                       const SizedBox(height: 2),
                       Text(product.nameAr!,
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium
-                              ?.copyWith(
-                                  color: isDark
-                                      ? AppColors.darkTextSecondary
-                                      : AppColors.lightTextSecondary)),
+                              ?.copyWith(color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary)),
                     ],
                     if (!product.isActive) ...<Widget>[
                       const SizedBox(height: 6),
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: AppColors.darkTextTertiary
-                              .withValues(alpha: 0.14),
+                          color: AppColors.darkTextTertiary.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(l.productsInactive,
                             style: Theme.of(context)
                                 .textTheme
                                 .labelSmall
-                                ?.copyWith(
-                                    color: isDark
-                                        ? AppColors.darkTextSecondary
-                                        : AppColors.lightTextSecondary)),
+                                ?.copyWith(color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary)),
                       ),
                     ],
                   ],
@@ -176,21 +160,17 @@ class _ProductDetailViewState extends State<_ProductDetailView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   RqListRow(
-                    title: l.productsQtyLeft(
-                        formatNumber(product.stockQty!)),
+                    title: l.productsQtyLeft(formatNumber(product.stockQty!)),
                     showChevron: false,
                     trailing: product.isOutOfStock
-                        ? _StatusPill(label: l.productsOutOfStockBadge,
-                            color: AppColors.warning)
+                        ? _StatusPill(label: l.productsOutOfStockBadge, color: AppColors.warning)
                         : product.isLowStock
-                            ? _StatusPill(label: l.productsLowStockBadge,
-                                color: AppColors.warning)
+                            ? _StatusPill(label: l.productsLowStockBadge, color: AppColors.warning)
                             : null,
                   ),
                   const RqRowDivider(),
                   Padding(
-                    padding:
-                        const EdgeInsets.fromLTRB(16, 4, 16, 14),
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
                     child: ProductStockBar(
                       qty: product.stockQty!,
                       threshold: product.lowStockThreshold ?? 5,
@@ -219,8 +199,7 @@ class _ProductDetailViewState extends State<_ProductDetailView> {
               ),
               if (product.totalQty > 0)
                 _Stat(
-                  label: l.productsUnitsSoldLabel(
-                      formatNumber(product.totalQty)),
+                  label: l.productsUnitsSoldLabel(formatNumber(product.totalQty)),
                   value: formatNumber(product.totalQty),
                   accent: AppColors.brandTeal,
                 ),
@@ -320,11 +299,7 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(title,
-        style: Theme.of(context)
-            .textTheme
-            .titleSmall
-            ?.copyWith(fontWeight: FontWeight.w700));
+    return Text(title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700));
   }
 }
 
@@ -346,8 +321,7 @@ class _StatRow extends StatelessWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat(
-      {required this.label, required this.value, required this.accent});
+  const _Stat({required this.label, required this.value, required this.accent});
   final String label;
   final String value;
   final Color accent;
@@ -360,8 +334,7 @@ class _Stat extends StatelessWidget {
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -375,18 +348,13 @@ class _Stat extends StatelessWidget {
             child: Icon(Icons.bar_chart_rounded, size: 12, color: accent),
           ),
           const SizedBox(height: 6),
-          Text(value,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleSmall
-                  ?.copyWith(fontWeight: FontWeight.w800)),
+          Text(value, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 2),
           Text(label,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .onSurface
-                      .withValues(alpha: 0.55)),
+              style: Theme.of(context)
+                  .textTheme
+                  .labelSmall
+                  ?.copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.55)),
               maxLines: 2,
               overflow: TextOverflow.ellipsis),
         ],
@@ -409,10 +377,7 @@ class _StatusPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(100),
       ),
       child: Text(label,
-          style: Theme.of(context)
-              .textTheme
-              .labelSmall
-              ?.copyWith(color: color, fontWeight: FontWeight.w700)),
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color, fontWeight: FontWeight.w700)),
     );
   }
 }

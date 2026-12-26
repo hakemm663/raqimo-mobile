@@ -29,8 +29,7 @@ class RqStatusBadge extends StatelessWidget {
       RqStatusTone.warning => AppColors.warning,
       RqStatusTone.danger => AppColors.negative,
       RqStatusTone.info => AppColors.info,
-      RqStatusTone.neutral =>
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+      RqStatusTone.neutral => isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
     };
 
     return Container(

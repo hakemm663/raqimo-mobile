@@ -99,9 +99,7 @@ class _OtpInputFieldState extends State<OtpInputField> {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final Color borderColor = widget.hasError
-        ? AppColors.negative
-        : theme.dividerColor;
+    final Color borderColor = widget.hasError ? AppColors.negative : theme.dividerColor;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

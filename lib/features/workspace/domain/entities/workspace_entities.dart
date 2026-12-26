@@ -3,8 +3,7 @@ export '../../../attendance/domain/entities/attendance_day.dart';
 
 enum WorkRole { owner, admin, accountant, viewer, sales, courier, staff, cashier }
 
-WorkRole workRoleFrom(String? v) =>
-    WorkRole.values.firstWhere((r) => r.name == v, orElse: () => WorkRole.viewer);
+WorkRole workRoleFrom(String? v) => WorkRole.values.firstWhere((r) => r.name == v, orElse: () => WorkRole.viewer);
 
 class WorkspaceAccess {
   const WorkspaceAccess({
@@ -22,6 +21,7 @@ class WorkspaceAccess {
   final Set<String> modules;
   final Set<String> writable;
   final bool hasGeofence;
+
   /// The business type string from GET /workspace/context (business.type).
   /// Matches the [type] parameter of homeCardsFor(). Null when the backend
   /// omits it. Never used for role-gating — use can()/canWrite() for that.
@@ -128,19 +128,25 @@ class Delivery {
   final String? failureReason;
   final String? trackingUrl;
   final String? courierId;
+
   /// Estimated minutes to destination — only shown when [courierSeenAt] is recent.
   final int? etaMinutes;
+
   /// When the courier arrived at the destination. Stale when not today.
   final DateTime? arrivedAt;
+
   /// Courier's last reported latitude.
   final double? lastLat;
+
   /// Courier's last reported longitude.
   final double? lastLng;
+
   /// When the courier's location was last seen — used to gate ETA display.
   final DateTime? courierSeenAt;
 
   /// The customer set the destination from the tracking link.
   final bool customerPinned;
+
   /// Minutes left worth showing: the courier was seen in the last 10 minutes and the
   /// answer is believable for one trip. A wrong position gives thousands of minutes.
   int? freshEta(DateTime now) {
@@ -181,7 +187,14 @@ class LeaveRequest {
 }
 
 class TeamMember {
-  const TeamMember({required this.userId, required this.role, this.name, this.email, this.jobTitle, this.employeeCode, this.department});
+  const TeamMember(
+      {required this.userId,
+      required this.role,
+      this.name,
+      this.email,
+      this.jobTitle,
+      this.employeeCode,
+      this.department});
   final String userId;
   final WorkRole role;
   final String? name;
@@ -237,7 +250,13 @@ class HrDocument {
 }
 
 class HrGoal {
-  const HrGoal({required this.id, required this.title, required this.progress, required this.status, this.description, this.dueDate});
+  const HrGoal(
+      {required this.id,
+      required this.title,
+      required this.progress,
+      required this.status,
+      this.description,
+      this.dueDate});
   final String id;
   final String title;
   final String? description;

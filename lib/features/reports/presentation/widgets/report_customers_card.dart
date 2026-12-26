@@ -36,18 +36,13 @@ class ReportCustomersCard extends StatelessWidget {
       child: Column(
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
             child: Row(
               children: <Widget>[
-                const RqIconTile(
-                    icon: Icons.people_outline_rounded,
-                    color: AppColors.brandBlue,
-                    size: 32),
+                const RqIconTile(icon: Icons.people_outline_rounded, color: AppColors.brandBlue, size: 32),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  child: Text(l.reportsTopCustomers,
-                      style: AppTextStyles.bodyStrong),
+                  child: Text(l.reportsTopCustomers, style: AppTextStyles.bodyStrong),
                 ),
               ],
             ),
@@ -58,34 +53,27 @@ class ReportCustomersCard extends StatelessWidget {
     );
   }
 
-  List<Widget> _buildContent(AppLocalizations l, bool isDark) =>
-      switch (customersResult) {
+  List<Widget> _buildContent(AppLocalizations l, bool isDark) => switch (customersResult) {
         CardErr<List<TopCustomer>>() => <Widget>[
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
               child: Row(
                 children: <Widget>[
                   Expanded(
-                    child: Text(l.reportsPartLoadError,
-                        style: AppTextStyles.caption
-                            .copyWith(color: AppColors.warning)),
+                    child:
+                        Text(l.reportsPartLoadError, style: AppTextStyles.caption.copyWith(color: AppColors.warning)),
                   ),
-                  if (onRetry != null)
-                    Flexible(child: TextButton(onPressed: onRetry, child: Text(l.retry))),
+                  if (onRetry != null) Flexible(child: TextButton(onPressed: onRetry, child: Text(l.retry))),
                 ],
               ),
             ),
           ],
         CardOk<List<TopCustomer>>(:final data) when data.isEmpty => <Widget>[
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
               child: Text(l.reportsNoCustomerActivity,
-                  style: AppTextStyles.caption.copyWith(
-                      color: isDark
-                          ? AppColors.darkTextSecondary
-                          : AppColors.lightTextSecondary)),
+                  style: AppTextStyles.caption
+                      .copyWith(color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary)),
             ),
           ],
         CardOk<List<TopCustomer>>(:final data) => <Widget>[
@@ -95,9 +83,7 @@ class ReportCustomersCard extends StatelessWidget {
                     height: 1,
                     indent: AppSpacing.lg,
                     endIndent: AppSpacing.lg,
-                    color: isDark
-                        ? AppColors.darkBorder
-                        : AppColors.lightBorder),
+                    color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
               _CustomerRow(
                 customer: data[i],
                 currencyCode: currencyCode,
@@ -124,18 +110,15 @@ class _CustomerRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color primary =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color primary = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
     final bool hasOwed = customer.outstanding > 0.5;
 
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
         child: Row(
           children: <Widget>[
             RqAvatar(name: customer.name, size: 36),
@@ -154,15 +137,12 @@ class _CustomerRow extends StatelessWidget {
                     Text(
                       '${l.outstanding}: '
                       '${formatMoney(customer.outstanding, currencyCode: currencyCode)}',
-                      style: AppTextStyles.caption
-                          .copyWith(color: AppColors.warning),
+                      style: AppTextStyles.caption.copyWith(color: AppColors.warning),
                       maxLines: 1,
                     ),
                   ] else ...<Widget>[
                     const SizedBox(height: 2),
-                    Text(l.reportsFullyPaid,
-                        style:
-                            AppTextStyles.caption.copyWith(color: secondary)),
+                    Text(l.reportsFullyPaid, style: AppTextStyles.caption.copyWith(color: secondary)),
                   ],
                 ],
               ),

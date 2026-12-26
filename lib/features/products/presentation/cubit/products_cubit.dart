@@ -43,8 +43,7 @@ class ProductsCubit extends Cubit<ProductsState> {
       _getProductInsights(const NoParams()),
     ]);
 
-    final page1Result =
-        results[0] as Either<Failure, ({List<Product> products, int total})>;
+    final page1Result = results[0] as Either<Failure, ({List<Product> products, int total})>;
     final insightsResult = results[1] as Either<Failure, ProductInsights>;
 
     // If the first page failed, surface the error immediately.
@@ -58,8 +57,7 @@ class ProductsCubit extends Cubit<ProductsState> {
       return;
     }
 
-    final ({List<Product> products, int total}) page1 =
-        page1Result.getOrElse((_) => (products: <Product>[], total: 0));
+    final ({List<Product> products, int total}) page1 = page1Result.getOrElse((_) => (products: <Product>[], total: 0));
 
     if (page1.products.isEmpty && page1.total == 0) {
       emit(const ProductsEmpty());
@@ -71,8 +69,7 @@ class ProductsCubit extends Cubit<ProductsState> {
     if (page1.total > page1.products.length) {
       int offset = page1.products.length;
       while (offset < page1.total) {
-        final result = await _getProducts(
-            GetProductsParams(limit: _pageSize, offset: offset));
+        final result = await _getProducts(GetProductsParams(limit: _pageSize, offset: offset));
         final extra = result.fold((_) => <Product>[], (v) => v.products);
         if (extra.isEmpty) break;
         all = <Product>[...all, ...extra];
@@ -84,10 +81,8 @@ class ProductsCubit extends Cubit<ProductsState> {
       (_) => ProductInsights(
         totalProducts: page1.total,
         totalSold: all.where((Product p) => p.timesSold > 0).length,
-        totalUnits:
-            all.fold<double>(0, (double s, Product p) => s + p.totalQty),
-        totalRevenue:
-            all.fold<double>(0, (double s, Product p) => s + p.totalRevenue),
+        totalUnits: all.fold<double>(0, (double s, Product p) => s + p.totalQty),
+        totalRevenue: all.fold<double>(0, (double s, Product p) => s + p.totalRevenue),
         bestSellers: const <ProductInsightItem>[],
         marginLeaders: const <ProductInsightItem>[],
         slowMovers: const <ProductInsightItem>[],

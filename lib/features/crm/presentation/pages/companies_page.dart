@@ -106,8 +106,10 @@ class _ViewState extends State<_View> {
       ];
     }
     final String q = _search.text.trim().toLowerCase();
-    final List<Company> shown =
-        <Company>[for (final Company c in v.companies) if (_fits(c, _show) && (q.isEmpty || c.matches(q))) c];
+    final List<Company> shown = <Company>[
+      for (final Company c in v.companies)
+        if (_fits(c, _show) && (q.isEmpty || c.matches(q))) c
+    ];
     final List<({Company company, double part})> biggest = biggestCompanies(v.companies);
     return <Widget>[
       if (biggest.isNotEmpty) pageBox(_ShareCard(biggest: biggest, all: v.companies, onOpen: _open)),
@@ -207,8 +209,7 @@ class _ShareCard extends StatelessWidget {
                     flex: (biggest[i].part * 1000).round().clamp(10, 1000),
                     child: Container(margin: const EdgeInsetsDirectional.only(end: 2), color: _parts[i]),
                   ),
-                if (rest > 0.001)
-                  Expanded(flex: (rest * 1000).round().clamp(10, 1000), child: ColoredBox(color: line)),
+                if (rest > 0.001) Expanded(flex: (rest * 1000).round().clamp(10, 1000), child: ColoredBox(color: line)),
               ]),
             ),
           ),
@@ -236,7 +237,8 @@ class _CompanyCard extends StatelessWidget {
       if (c.industry case final String s) isolateText(s),
       if (c.city case final String s) isolateText(s),
     ].join(' · ');
-    Widget money(String label, double value, Color color) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+    Widget money(String label, double value, Color color) =>
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
           Text(label, style: AppTextStyles.caption),
           Text(formatMoney(value, currencyCode: currency), style: AppTextStyles.bodyStrong.copyWith(color: color)),
         ]);
@@ -249,7 +251,8 @@ class _CompanyCard extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
               Text(isolateText(c.name), style: AppTextStyles.bodyStrong, maxLines: 2, overflow: TextOverflow.ellipsis),
-              if (about.isNotEmpty) Text(about, style: AppTextStyles.caption, maxLines: 1, overflow: TextOverflow.ellipsis),
+              if (about.isNotEmpty)
+                Text(about, style: AppTextStyles.caption, maxLines: 1, overflow: TextOverflow.ellipsis),
               Text(
                 localDigits('${l.coPeopleCount(c.people)} · ${l.coDealsCount(c.openDeals)}'),
                 style: AppTextStyles.caption,

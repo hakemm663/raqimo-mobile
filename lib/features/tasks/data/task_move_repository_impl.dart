@@ -2,8 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import '../../../core/api/backend_api_client.dart';
 import '../../../core/error/api_failure.dart';
 import '../../../core/error/failures.dart';
-import '../../../features/workspace/domain/entities/workspace_entities.dart'
-    show WorkTask;
+import '../../../features/workspace/domain/entities/workspace_entities.dart' show WorkTask;
 import '../domain/entities/task_move.dart';
 import '../domain/repositories/task_move_repository.dart';
 import 'task_move_remote_data_source.dart';
@@ -23,6 +22,5 @@ class TaskMoveRepositoryImpl implements TaskMoveRepository {
   }
 
   @override
-  Future<Either<Failure, WorkTask>> move(TaskMoveParams params) =>
-      _guard(() => _remote.move(params));
+  Future<Either<Failure, WorkTask>> move(TaskMoveParams params) => _guard(() => _remote.move(params));
 }

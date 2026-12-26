@@ -29,9 +29,11 @@ class FixedCostsRepositoryImpl implements FixedCostsRepository {
   @override
   Future<Either<Failure, RegularCosts>> getCosts() => _try(_remote.getCosts);
   @override
-  Future<Either<Failure, Unit>> saveCost(RegularCostDraft draft, {String? id}) => _do(() => _remote.saveCost(draft, id: id));
+  Future<Either<Failure, Unit>> saveCost(RegularCostDraft draft, {String? id}) =>
+      _do(() => _remote.saveCost(draft, id: id));
   @override
-  Future<Either<Failure, Unit>> setPaused(String id, {required bool paused}) => _do(() => _remote.setPaused(id, paused: paused));
+  Future<Either<Failure, Unit>> setPaused(String id, {required bool paused}) =>
+      _do(() => _remote.setPaused(id, paused: paused));
   @override
   Future<Either<Failure, Unit>> deleteCost(String id) => _do(() => _remote.deleteCost(id));
   @override

@@ -29,24 +29,66 @@ final DateTime _now = DateTime.now();
 GoRouter _router(String at) => GoRouter(
         initialLocation: at,
         initialExtra: at == '/proposals/new'
-            ? Deal(id: 'd1', title: 'Website', value: 20000, currency: 'EGP', stage: DealStage.proposal, probability: 60, customerId: 'c1', customerName: 'Mona Adel')
+            ? Deal(
+                id: 'd1',
+                title: 'Website',
+                value: 20000,
+                currency: 'EGP',
+                stage: DealStage.proposal,
+                probability: 60,
+                customerId: 'c1',
+                customerName: 'Mona Adel')
             : null,
         routes: <RouteBase>[
           ...sellRoutes,
-          GoRoute(path: '/invoice/:id', builder: (_, GoRouterState s) => Scaffold(body: Text('invoice ${s.pathParameters['id']}'))),
+          GoRoute(
+              path: '/invoice/:id',
+              builder: (_, GoRouterState s) => Scaffold(body: Text('invoice ${s.pathParameters['id']}'))),
         ]);
 
 /// As the server answers: the row is snake_case, its lines camelCase.
-Map<String, dynamic> _row(String id, String status, {num total = 11500, String title = 'Website redesign', String? until}) => <String, dynamic>{
-      'id': id, 'proposal_number': 'PROP-$id', 'title': title, 'status': status, 'currency': 'EGP',
+Map<String, dynamic> _row(String id, String status,
+        {num total = 11500, String title = 'Website redesign', String? until}) =>
+    <String, dynamic>{
+      'id': id,
+      'proposal_number': 'PROP-$id',
+      'title': title,
+      'status': status,
+      'currency': 'EGP',
       'line_items': <dynamic>[
-        <String, dynamic>{'description': 'Design', 'descriptionAr': 'تصميم', 'quantity': 1, 'unitPrice': 8000, 'lineTotal': 8000, 'productId': 'p1'},
-        <String, dynamic>{'description': 'Pages', 'quantity': 2.5, 'unitPrice': 1600, 'lineTotal': 4000, 'productId': null},
+        <String, dynamic>{
+          'description': 'Design',
+          'descriptionAr': 'تصميم',
+          'quantity': 1,
+          'unitPrice': 8000,
+          'lineTotal': 8000,
+          'productId': 'p1'
+        },
+        <String, dynamic>{
+          'description': 'Pages',
+          'quantity': 2.5,
+          'unitPrice': 1600,
+          'lineTotal': 4000,
+          'productId': null
+        },
       ],
-      'subtotal': '12000.00', 'discount': 500, 'total': total, 'valid_until': until, 'notes': 'Half before we start.',
-      'sent_at': status == 'draft' ? null : '2026-12-20T09:00:00+00:00', 'responded_at': null,
-      'converted_invoice_id': status == 'converted' ? 'inv' : null, 'created_at': '2026-12-19T09:00:00+00:00',
-      'customer': <String, dynamic>{'id': 'c1', 'code': 'C-1', 'name': 'Mona Adel', 'name_ar': null, 'phone': null, 'email': null},
+      'subtotal': '12000.00',
+      'discount': 500,
+      'total': total,
+      'valid_until': until,
+      'notes': 'Half before we start.',
+      'sent_at': status == 'draft' ? null : '2026-12-20T09:00:00+00:00',
+      'responded_at': null,
+      'converted_invoice_id': status == 'converted' ? 'inv' : null,
+      'created_at': '2026-12-19T09:00:00+00:00',
+      'customer': <String, dynamic>{
+        'id': 'c1',
+        'code': 'C-1',
+        'name': 'Mona Adel',
+        'name_ar': null,
+        'phone': null,
+        'email': null
+      },
       'deal': <String, dynamic>{'id': 'd1', 'title': 'Website', 'stage': 'proposal'},
     };
 
@@ -78,11 +120,13 @@ class _Proposals implements ProposalRepository {
   Future<Either<Failure, Proposal>> move(String id, ProposalMove m) async {
     if (fails case final Failure f) return left(f);
     calls.add('${m.name} $id');
-    final Proposal next = proposalFromJson(_row(id, switch (m) {
-      ProposalMove.send => 'sent',
-      ProposalMove.accept => 'accepted',
-      ProposalMove.reject => 'rejected',
-    }));
+    final Proposal next = proposalFromJson(_row(
+        id,
+        switch (m) {
+          ProposalMove.send => 'sent',
+          ProposalMove.accept => 'accepted',
+          ProposalMove.reject => 'rejected',
+        }));
     all = <Proposal>[for (final Proposal p in all) p.id == id ? next : p];
     return right(next);
   }
@@ -101,7 +145,8 @@ class _Proposals implements ProposalRepository {
 }
 
 class _Business extends Cubit<BusinessContextState> implements BusinessContextCubit {
-  _Business() : super(const BusinessContextLoaded(businessId: 'b', businessName: 'Sample', allBusinesses: <BusinessSummary>[]));
+  _Business()
+      : super(const BusinessContextLoaded(businessId: 'b', businessName: 'Sample', allBusinesses: <BusinessSummary>[]));
   @override
   String get currencyCode => 'EGP';
   @override
@@ -112,13 +157,14 @@ class _Workspace implements WorkspaceRepository {
   Set<String> write = <String>{'proposals', 'invoices'};
   WorkRole role = WorkRole.owner;
   @override
-  Future<Either<Failure, WorkspaceAccess>> access() async =>
-      right(WorkspaceAccess(role: role, businessName: 'Sample', modules: const <String>{'crm', 'proposals'}, writable: write));
+  Future<Either<Failure, WorkspaceAccess>> access() async => right(WorkspaceAccess(
+      role: role, businessName: 'Sample', modules: const <String>{'crm', 'proposals'}, writable: write));
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
-Future<void> _pump(WidgetTester tester, String at, {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
+Future<void> _pump(WidgetTester tester, String at,
+    {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
   tester.platformDispatcher.textScaleFactorTestValue = text;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   tester.view
@@ -145,7 +191,8 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final ui.Image image = await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
+    final ui.Image image =
+        await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
     final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
@@ -193,11 +240,16 @@ void main() {
   });
 
   test('a new proposal leaves empty fields out, an edit clears them', () {
-    const ProposalDraft d = ProposalDraft(title: ' Site ', currency: 'EGP', lines: <ProposalLine>[ProposalLine(description: 'Work', quantity: 1, unitPrice: 5)]);
+    const ProposalDraft d = ProposalDraft(
+        title: ' Site ',
+        currency: 'EGP',
+        lines: <ProposalLine>[ProposalLine(description: 'Work', quantity: 1, unitPrice: 5)]);
     expect(proposalToJson(d, isNew: true), <String, dynamic>{
       'title': 'Site',
       'currency': 'EGP',
-      'items': <Map<String, dynamic>>[<String, dynamic>{'description': 'Work', 'quantity': 1.0, 'unitPrice': 5.0}],
+      'items': <Map<String, dynamic>>[
+        <String, dynamic>{'description': 'Work', 'quantity': 1.0, 'unitPrice': 5.0}
+      ],
     });
     final Map<String, dynamic> edit = proposalToJson(d, isNew: false);
     expect(edit.containsKey('customerId') && edit['customerId'] == null, isTrue);

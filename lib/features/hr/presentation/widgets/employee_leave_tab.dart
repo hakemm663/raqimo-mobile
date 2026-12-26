@@ -63,9 +63,13 @@ class _Balance extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Row(children: <Widget>[
           if (employee.annualLeaveDays != null)
-            Expanded(child: EmployeeMetric(label: l.attLeaveAnnual, value: days(employee.annualLeaveDays!), color: AppColors.info)),
+            Expanded(
+                child: EmployeeMetric(
+                    label: l.attLeaveAnnual, value: days(employee.annualLeaveDays!), color: AppColors.info)),
           if (employee.sickLeaveDays != null)
-            Expanded(child: EmployeeMetric(label: l.attLeaveSick, value: days(employee.sickLeaveDays!), color: AppColors.info)),
+            Expanded(
+                child:
+                    EmployeeMetric(label: l.attLeaveSick, value: days(employee.sickLeaveDays!), color: AppColors.info)),
         ]),
       ]),
     );

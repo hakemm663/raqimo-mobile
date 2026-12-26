@@ -25,15 +25,13 @@ class _Repo implements MyProfileRepository {
   Future<Either<Failure, MyProfile>> get() async => const Right(_courier);
 
   @override
-  Future<Either<Failure, Unit>> update(
-      {required String name, required String phone}) async {
+  Future<Either<Failure, Unit>> update({required String name, required String phone}) async {
     sent = (name: name, phone: phone);
     return updateFails ? const Left(NetworkFailure()) : const Right(unit);
   }
 }
 
-MyProfileCubit _cubit(_Repo r) =>
-    MyProfileCubit(GetMyProfile(r), UpdateMyProfile(r));
+MyProfileCubit _cubit(_Repo r) => MyProfileCubit(GetMyProfile(r), UpdateMyProfile(r));
 
 void main() {
   test('reads the person and their role in each business', () {
@@ -48,8 +46,7 @@ void main() {
     });
     expect(p.name, 'Test Courier');
     expect(p.phone, '');
-    expect(p.roles,
-        <String, WorkRole>{'b1': WorkRole.courier, 'b2': WorkRole.owner});
+    expect(p.roles, <String, WorkRole>{'b1': WorkRole.courier, 'b2': WorkRole.owner});
   });
 
   test('a failed save keeps the old details and says why', () async {
@@ -62,8 +59,7 @@ void main() {
     await c.close();
   });
 
-  testWidgets('an employee edits only their own name and phone',
-      (WidgetTester tester) async {
+  testWidgets('an employee edits only their own name and phone', (WidgetTester tester) async {
     final _Repo repo = _Repo();
     final MyProfileCubit c = _cubit(repo);
     addTearDown(c.close);
@@ -74,8 +70,7 @@ void main() {
       home: Scaffold(
         body: BlocProvider<MyProfileCubit>.value(
           value: c,
-          child: SingleChildScrollView(
-              child: MyDetailsForm(state: c.state as MyProfileReady)),
+          child: SingleChildScrollView(child: MyDetailsForm(state: c.state as MyProfileReady)),
         ),
       ),
     ));

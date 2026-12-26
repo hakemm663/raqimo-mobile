@@ -91,8 +91,7 @@ class _OwnerHomeView extends StatelessWidget {
           return HomePage._reload(context);
         },
         child: ListView(
-          padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm,
-              AppSpacing.lg, pageBottomPadding(context)),
+          padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, pageBottomPadding(context)),
           children: <Widget>[
             const OwnerGreeting(),
             const SizedBox(height: AppSpacing.lg),

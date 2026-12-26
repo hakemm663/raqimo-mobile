@@ -92,7 +92,12 @@ class _EmployeeViewState extends State<_EmployeeView> {
       const SizedBox(height: AppSpacing.xl),
       RqTabs(
         tabs: <String>[
-          l.empTabAttendance, l.empTabLeave, l.empTabTasks, l.empTabDocuments, l.empTabGoals, l.empTabPayslips,
+          l.empTabAttendance,
+          l.empTabLeave,
+          l.empTabTasks,
+          l.empTabDocuments,
+          l.empTabGoals,
+          l.empTabPayslips,
         ],
         index: _tab.index,
         scrollable: true,

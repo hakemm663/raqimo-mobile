@@ -56,8 +56,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
             builder: (BuildContext context, int unread) => unread == 0
                 ? const SizedBox.shrink()
                 : TextButton(
-                    onPressed: () =>
-                        context.read<NotificationsCubit>().markAllRead(),
+                    onPressed: () => context.read<NotificationsCubit>().markAllRead(),
                     child: Text(l.markAllRead),
                   ),
           ),
@@ -71,14 +70,12 @@ class _NotificationsPageState extends State<NotificationsPage> {
 
           final List<AppNotification> items = switch (state) {
             NotificationsLoaded(:final List<AppNotification> items) => items,
-            NotificationsError(:final List<AppNotification> previous) =>
-              previous,
+            NotificationsError(:final List<AppNotification> previous) => previous,
             NotificationsInitial() => const <AppNotification>[],
           };
 
           if (state is NotificationsError && items.isEmpty) {
-            final bool offline =
-                state.message.toLowerCase().contains('internet');
+            final bool offline = state.message.toLowerCase().contains('internet');
             return offline
                 ? RqErrorState.offline(
                     title: l.notifOfflineTitle,
@@ -106,22 +103,16 @@ class _NotificationsPageState extends State<NotificationsPage> {
           return RqRefresh(
             onRefresh: () => context.read<NotificationsCubit>().load(),
             child: ListView.builder(
-              padding: EdgeInsets.fromLTRB(
-                  16, 12, 16, pageBottomPadding(context)),
+              padding: EdgeInsets.fromLTRB(16, 12, 16, pageBottomPadding(context)),
               itemCount: rows.length,
               itemBuilder: (BuildContext context, int i) {
                 final _Row row = rows[i];
                 return switch (row) {
                   _HeaderRow(:final String label) => Padding(
-                      padding: EdgeInsets.only(
-                          top: i == 0 ? 0 : AppSpacing.lg,
-                          bottom: AppSpacing.sm, left: 4),
+                      padding: EdgeInsets.only(top: i == 0 ? 0 : AppSpacing.lg, bottom: AppSpacing.sm, left: 4),
                       child: Text(
                         label,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               color: AppColors.brand,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.6,
@@ -150,8 +141,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
     final List<_Row> rows = <_Row>[];
     String? current;
     for (final AppNotification n in items) {
-      final DateTime day =
-          DateTime(n.createdAt.year, n.createdAt.month, n.createdAt.day);
+      final DateTime day = DateTime(n.createdAt.year, n.createdAt.month, n.createdAt.day);
       final String bucket = day == today
           ? l.today
           : day == yesterday
@@ -194,8 +184,7 @@ class _NotificationCard extends StatelessWidget {
     final (IconData icon, Color color) = notificationTypeStyle(n.type, n.route);
     final String title = (ar ? n.titleAr : n.titleEn).trim();
     final String body = humanizeAttentionText((ar ? n.bodyAr : n.bodyEn).trim());
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
     final Widget card = RqCard(
       onTap: onTap,
@@ -218,26 +207,21 @@ class _NotificationCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              fontWeight:
-                                  n.isRead ? FontWeight.w500 : FontWeight.w700,
+                              fontWeight: n.isRead ? FontWeight.w500 : FontWeight.w700,
                             ),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Text(
                       _when(context, n.createdAt),
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(color: secondary),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary),
                     ),
                     if (!n.isRead) ...<Widget>[
                       const SizedBox(width: 6),
                       Container(
                         width: 8,
                         height: 8,
-                        decoration:
-                            BoxDecoration(color: color, shape: BoxShape.circle),
+                        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
                       ),
                     ],
                   ],
@@ -248,10 +232,7 @@ class _NotificationCard extends StatelessWidget {
                     body,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall
-                        ?.copyWith(color: secondary),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary),
                   ),
                 ],
               ],
@@ -286,12 +267,9 @@ class _NotificationCard extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Icon(Icons.done_all_rounded,
-                size: 18, color: AppColors.positive),
+            const Icon(Icons.done_all_rounded, size: 18, color: AppColors.positive),
             const SizedBox(width: 6),
-            Text(l.notifMarkReadAction,
-                style: const TextStyle(
-                    color: AppColors.positive, fontWeight: FontWeight.w600)),
+            Text(l.notifMarkReadAction, style: const TextStyle(color: AppColors.positive, fontWeight: FontWeight.w600)),
           ],
         ),
       );

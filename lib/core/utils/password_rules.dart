@@ -25,6 +25,5 @@ abstract final class PasswordRules {
   static bool isValid(String password) => all.every((PasswordRule r) => r.test(password));
 
   /// Count of satisfied rules — drives the strength meter (0..all.length).
-  static int satisfiedCount(String password) =>
-      all.where((PasswordRule r) => r.test(password)).length;
+  static int satisfiedCount(String password) => all.where((PasswordRule r) => r.test(password)).length;
 }

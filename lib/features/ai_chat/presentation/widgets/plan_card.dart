@@ -25,9 +25,7 @@ class PlanCard extends StatelessWidget {
       margin: const EdgeInsets.only(top: 8, bottom: 4),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: dark
-            ? AppColors.brandBlue.withValues(alpha: 0.08)
-            : AppColors.brandBlue.withValues(alpha: 0.05),
+        color: dark ? AppColors.brandBlue.withValues(alpha: 0.08) : AppColors.brandBlue.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: AppColors.brandBlue.withValues(alpha: dark ? 0.25 : 0.18),
@@ -40,8 +38,7 @@ class PlanCard extends StatelessWidget {
             const Icon(Icons.format_list_numbered_outlined, size: 15, color: AppColors.brandBlue),
             const SizedBox(width: 6),
             Text(l.aiPlanTitle,
-                style: theme.textTheme.labelMedium
-                    ?.copyWith(color: AppColors.brandBlue, fontWeight: FontWeight.w700)),
+                style: theme.textTheme.labelMedium?.copyWith(color: AppColors.brandBlue, fontWeight: FontWeight.w700)),
           ]),
           const SizedBox(height: 8),
           ...plan.steps.map((AgentPlanStep ps) {
@@ -57,9 +54,7 @@ class PlanCard extends StatelessWidget {
                     child: Text(
                       ps.text,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        decoration: status == AgentStepStatus.done
-                            ? TextDecoration.lineThrough
-                            : null,
+                        decoration: status == AgentStepStatus.done ? TextDecoration.lineThrough : null,
                         color: status == AgentStepStatus.done
                             ? theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5)
                             : null,
@@ -96,18 +91,17 @@ class _StepIcon extends StatelessWidget {
       AgentStepStatus.done => const Icon(Icons.check_circle, size: 16, color: AppColors.brandTeal),
       AgentStepStatus.error => const Icon(Icons.error_outline, size: 16, color: AppColors.warning),
       AgentStepStatus.running => const SizedBox(
-          width: 16, height: 16,
-          child: CircularProgressIndicator(strokeWidth: 1.5, color: AppColors.brandBlue)),
+          width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 1.5, color: AppColors.brandBlue)),
       AgentStepStatus.prepared => Container(
-          width: 16, height: 16,
+          width: 16,
+          height: 16,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(color: AppColors.brandBlue.withValues(alpha: 0.4)),
           ),
           child: Center(
             child: Text('$n',
-                style: const TextStyle(fontSize: 9, color: AppColors.brandBlue,
-                    fontWeight: FontWeight.w700)),
+                style: const TextStyle(fontSize: 9, color: AppColors.brandBlue, fontWeight: FontWeight.w700)),
           ),
         ),
     };

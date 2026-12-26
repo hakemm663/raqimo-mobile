@@ -56,8 +56,7 @@ class DecisionsCubit extends Cubit<DecisionsState> {
         NetworkFailure() => const DecisionsOffline(),
         _ => DecisionsError(mapFailureToMessage(f, fallback: 'Could not load your next steps.')),
       }),
-      (DecisionsReport r) =>
-          emit(r.hasDecisions ? DecisionsLoaded(r) : DecisionsEmpty(r)),
+      (DecisionsReport r) => emit(r.hasDecisions ? DecisionsLoaded(r) : DecisionsEmpty(r)),
     );
   }
 

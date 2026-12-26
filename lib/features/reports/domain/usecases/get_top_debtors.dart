@@ -10,6 +10,5 @@ class GetTopDebtors implements UseCase<List<TopDebtor>, int> {
   final ReportsRepository _repository;
 
   @override
-  Future<Either<Failure, List<TopDebtor>>> call(int limit) =>
-      _repository.getTopDebtors(limit: limit);
+  Future<Either<Failure, List<TopDebtor>>> call(int limit) => _repository.getTopDebtors(limit: limit);
 }

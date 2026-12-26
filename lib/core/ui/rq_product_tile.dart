@@ -82,24 +82,18 @@ class _RqProductTileState extends State<RqProductTile> {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color surface =
-        isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final Color border =
-        isDark ? AppColors.darkBorder : AppColors.lightBorder;
-    final Color textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
-    final Color textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
+    final Color border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
+    final Color textPrimary = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color textSecondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
     final bool disabled = widget.outOfStock || widget.onTap == null;
     final double opacity = disabled ? 0.45 : (_pressed ? 0.75 : 1.0);
 
-    final bool showStockBadge = !widget.outOfStock &&
-        widget.stockLeft != null &&
-        widget.stockLeft! <= widget.stockLowThreshold;
+    final bool showStockBadge =
+        !widget.outOfStock && widget.stockLeft != null && widget.stockLeft! <= widget.stockLowThreshold;
 
-    final String stockLabel =
-        widget.stockLeftLabel ?? '${widget.stockLeft} left';
+    final String stockLabel = widget.stockLeftLabel ?? '${widget.stockLeft} left';
 
     return Semantics(
       button: !disabled,
@@ -116,8 +110,7 @@ class _RqProductTileState extends State<RqProductTile> {
           child: Container(
             decoration: BoxDecoration(
               color: surface,
-              borderRadius:
-                  const BorderRadius.all(Radius.circular(AppRadius.card)),
+              borderRadius: const BorderRadius.all(Radius.circular(AppRadius.card)),
               border: Border.all(
                 color: _pressed ? AppColors.pressBorder : border,
               ),
@@ -136,10 +129,9 @@ class _RqProductTileState extends State<RqProductTile> {
                       fit: StackFit.expand,
                       children: <Widget>[
                         () {
-                          final Widget placeholder =
-                              _Placeholder(name: widget.name, isDark: isDark);
-                          final ImageProvider? img =
-                              widget.image ?? (widget.imageUrl != null
+                          final Widget placeholder = _Placeholder(name: widget.name, isDark: isDark);
+                          final ImageProvider? img = widget.image ??
+                              (widget.imageUrl != null
                                   ? ResizeImage(NetworkImage(widget.imageUrl!), width: 600)
                                   : null);
                           return img != null
@@ -155,9 +147,7 @@ class _RqProductTileState extends State<RqProductTile> {
                             start: AppSpacing.sm,
                             bottom: AppSpacing.xs,
                             child: _Badge(
-                              label: widget.outOfStock
-                                  ? widget.outOfStockLabel
-                                  : stockLabel,
+                              label: widget.outOfStock ? widget.outOfStockLabel : stockLabel,
                               color: widget.outOfStock
                                   ? AppColors.negative
                                   : widget.stockIsLow
@@ -171,8 +161,7 @@ class _RqProductTileState extends State<RqProductTile> {
                 ),
                 // Text area.
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.sm, AppSpacing.xs, AppSpacing.sm, AppSpacing.sm),
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.xs, AppSpacing.sm, AppSpacing.sm),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
@@ -180,8 +169,7 @@ class _RqProductTileState extends State<RqProductTile> {
                       // Name.
                       Text(
                         widget.name,
-                        style: AppTextStyles.caption
-                            .copyWith(color: textPrimary),
+                        style: AppTextStyles.caption.copyWith(color: textPrimary),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -193,8 +181,7 @@ class _RqProductTileState extends State<RqProductTile> {
                         children: [
                           Expanded(
                             child: Text(
-                              widget.priceText ?? formatMoney(widget.unitPrice,
-                                  currencyCode: widget.currency),
+                              widget.priceText ?? formatMoney(widget.unitPrice, currencyCode: widget.currency),
                               style: AppTextStyles.caption.copyWith(
                                 color: textPrimary,
                                 fontWeight: FontWeight.w600,
@@ -233,15 +220,10 @@ class _Placeholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color bg = isDark
-        ? AppColors.darkSurfaceAlt
-        : AppColors.lightSurfaceAlt;
-    final Color fg = isDark
-        ? AppColors.darkTextTertiary
-        : AppColors.lightTextSecondary.withValues(alpha: 0.6);
+    final Color bg = isDark ? AppColors.darkSurfaceAlt : AppColors.lightSurfaceAlt;
+    final Color fg = isDark ? AppColors.darkTextTertiary : AppColors.lightTextSecondary.withValues(alpha: 0.6);
 
-    final String initial =
-        name.isNotEmpty ? name.trim()[0].toUpperCase() : '?';
+    final String initial = name.isNotEmpty ? name.trim()[0].toUpperCase() : '?';
 
     return Container(
       color: bg,
@@ -267,17 +249,12 @@ class _Badge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 2),
       decoration: BoxDecoration(
         // Solid: it lies on a photo.
-        color: Color.alphaBlend(
-            color.withValues(alpha: 0.14),
-            Theme.of(context).brightness == Brightness.dark
-                ? AppColors.darkSurface
-                : AppColors.lightSurface),
-        borderRadius:
-            const BorderRadius.all(Radius.circular(AppRadius.pill)),
+        color: Color.alphaBlend(color.withValues(alpha: 0.14),
+            Theme.of(context).brightness == Brightness.dark ? AppColors.darkSurface : AppColors.lightSurface),
+        borderRadius: const BorderRadius.all(Radius.circular(AppRadius.pill)),
       ),
       child: Text(
         label,

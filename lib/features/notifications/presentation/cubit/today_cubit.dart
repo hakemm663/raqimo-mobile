@@ -60,8 +60,7 @@ class TodayCubit extends Cubit<TodayState> {
         NetworkFailure() => const TodayOffline(),
         _ => TodayError(mapFailureToMessage(f, fallback: 'Could not load your day.')),
       }),
-      (List<AttentionItem> items) =>
-          emit(items.isEmpty ? const TodayEmpty() : TodayLoaded(items)),
+      (List<AttentionItem> items) => emit(items.isEmpty ? const TodayEmpty() : TodayLoaded(items)),
     );
   }
 

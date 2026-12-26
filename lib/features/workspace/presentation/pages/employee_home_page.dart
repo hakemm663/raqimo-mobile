@@ -81,7 +81,8 @@ class _Body extends StatelessWidget {
                   const SizedBox(height: AppSpacing.xxl),
                 ],
                 _NeedsYou(today: snapshot.today),
-                if (s case OsLoaded<AttendanceData>(:final AttendanceData data) when data.today.tasks.isNotEmpty) ...<Widget>[
+                if (s case OsLoaded<AttendanceData>(:final AttendanceData data)
+                    when data.today.tasks.isNotEmpty) ...<Widget>[
                   const SizedBox(height: AppSpacing.xxl),
                   _NextTasks(tasks: data.today.tasks),
                 ],
@@ -121,9 +122,8 @@ class _Shift extends StatelessWidget {
     final AttendanceCubit cubit = context.read<AttendanceCubit>();
     final AttendanceBreak? pause = day.currentBreak;
     final bool started = day.clockIn != null;
-    final String? hours = day.shiftStart != null && day.shiftEnd != null
-        ? localDigits('${day.shiftStart} – ${day.shiftEnd}')
-        : null;
+    final String? hours =
+        day.shiftStart != null && day.shiftEnd != null ? localDigits('${day.shiftStart} – ${day.shiftEnd}') : null;
     final (String action, IconData icon, VoidCallback run) = pause != null
         ? (l.empHomeEndBreak, Icons.play_arrow_rounded, cubit.endBreak)
         : switch (day.state) {
@@ -167,13 +167,55 @@ class _NeedsYou extends StatelessWidget {
   final TodayCounters today;
 
   static List<_Need> _all(AppLocalizations l) => <_Need>[
-        (key: 'myOverdueTasks', title: l.homeOverdueTasks, icon: Icons.running_with_errors_rounded, color: AppColors.warning, path: '/tasks'),
-        (key: 'activeDeliveries', title: l.homeActiveDeliveries, icon: Icons.local_shipping_outlined, color: AppColors.brandBlue, path: '/deliveries'),
-        (key: 'followUpsDue', title: l.homeFollowUps, icon: Icons.phone_callback_outlined, color: AppColors.warning, path: null),
-        (key: 'ordersToFulfil', title: l.homeOrdersToPrepare, icon: Icons.shopping_bag_outlined, color: AppColors.brandBlue, path: '/orders'),
-        (key: 'openDeals', title: l.homeOpenDeals, icon: Icons.handshake_outlined, color: AppColors.brandTeal, path: null),
-        (key: 'lowStock', title: l.homeLowStock, icon: Icons.inventory_2_outlined, color: AppColors.warning, path: '/stock'),
-        (key: 'pendingLeave', title: l.homeLeaveToApprove, icon: Icons.event_available_outlined, color: AppColors.brandTeal, path: '/team'),
+        (
+          key: 'myOverdueTasks',
+          title: l.homeOverdueTasks,
+          icon: Icons.running_with_errors_rounded,
+          color: AppColors.warning,
+          path: '/tasks'
+        ),
+        (
+          key: 'activeDeliveries',
+          title: l.homeActiveDeliveries,
+          icon: Icons.local_shipping_outlined,
+          color: AppColors.brandBlue,
+          path: '/deliveries'
+        ),
+        (
+          key: 'followUpsDue',
+          title: l.homeFollowUps,
+          icon: Icons.phone_callback_outlined,
+          color: AppColors.warning,
+          path: null
+        ),
+        (
+          key: 'ordersToFulfil',
+          title: l.homeOrdersToPrepare,
+          icon: Icons.shopping_bag_outlined,
+          color: AppColors.brandBlue,
+          path: '/orders'
+        ),
+        (
+          key: 'openDeals',
+          title: l.homeOpenDeals,
+          icon: Icons.handshake_outlined,
+          color: AppColors.brandTeal,
+          path: null
+        ),
+        (
+          key: 'lowStock',
+          title: l.homeLowStock,
+          icon: Icons.inventory_2_outlined,
+          color: AppColors.warning,
+          path: '/stock'
+        ),
+        (
+          key: 'pendingLeave',
+          title: l.homeLeaveToApprove,
+          icon: Icons.event_available_outlined,
+          color: AppColors.brandTeal,
+          path: '/team'
+        ),
       ];
 
   @override
@@ -187,7 +229,8 @@ class _NeedsYou extends StatelessWidget {
       title: l.homeNeedsYou,
       child: RqCard(
         // The rows bring their own side padding.
-        padding: waiting.isEmpty ? const EdgeInsets.all(AppSpacing.lg) : const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+        padding:
+            waiting.isEmpty ? const EdgeInsets.all(AppSpacing.lg) : const EdgeInsets.symmetric(vertical: AppSpacing.sm),
         child: waiting.isEmpty
             ? Row(children: <Widget>[
                 const RqIconTile(icon: Icons.check_rounded, color: AppColors.positive),

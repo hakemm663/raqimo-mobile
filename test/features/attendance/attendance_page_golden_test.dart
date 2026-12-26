@@ -60,14 +60,21 @@ const AttendanceToday _notClockedIn = AttendanceToday(
 
 final List<LeaveRequest> _leaveRequests = <LeaveRequest>[
   LeaveRequest(
-    id: 'lr1', userId: 'u1', kind: 'annual',
-    start: DateTime(2027, 1, 10), end: DateTime(2027, 1, 14),
-    status: 'pending', reason: 'Family trip',
+    id: 'lr1',
+    userId: 'u1',
+    kind: 'annual',
+    start: DateTime(2027, 1, 10),
+    end: DateTime(2027, 1, 14),
+    status: 'pending',
+    reason: 'Family trip',
     employeeName: 'Mona Khaled',
   ),
   LeaveRequest(
-    id: 'lr2', userId: 'u2', kind: 'sick',
-    start: DateTime(2027, 1, 7), end: DateTime(2027, 1, 7),
+    id: 'lr2',
+    userId: 'u2',
+    kind: 'sick',
+    start: DateTime(2027, 1, 7),
+    end: DateTime(2027, 1, 7),
     status: 'approved',
   ),
 ];
@@ -86,8 +93,16 @@ class _FakeWorkspaceRepo implements WorkspaceRepository, LocationRepository {
 
   @override
   Future<Either<Failure, List<AttendanceDay>>> myAttendance(DateTime from, DateTime to) async => right(<AttendanceDay>[
-        for (final (int back, int minutes) in const <(int, int)>[(0, 330), (1, 465), (2, 0), (3, 510), (4, 420), (5, 480)])
-          AttendanceDay(date: DateTime(to.year, to.month, to.day - back), workedMinutes: minutes, missingClockOut: back == 2),
+        for (final (int back, int minutes) in const <(int, int)>[
+          (0, 330),
+          (1, 465),
+          (2, 0),
+          (3, 510),
+          (4, 420),
+          (5, 480)
+        ])
+          AttendanceDay(
+              date: DateTime(to.year, to.month, to.day - back), workedMinutes: minutes, missingClockOut: back == 2),
       ]);
 
   @override
@@ -104,8 +119,12 @@ class _FakeWorkspaceRepo implements WorkspaceRepository, LocationRepository {
 
   @override
   Future<Either<Failure, Unit>> requestLeave({
-    required String kind, required DateTime start, required DateTime end, String? reason,
-  }) async => right(unit);
+    required String kind,
+    required DateTime start,
+    required DateTime end,
+    String? reason,
+  }) async =>
+      right(unit);
 
   @override
   Future<Either<Failure, Unit>> decideLeave(String id, bool approve) async => right(unit);
@@ -138,23 +157,29 @@ class _FakeActionRepo implements AttendanceActionRepository {
     ended++;
     return right(unit);
   }
+
   @override
   Future<Either<Failure, Unit>> ping() async => right(unit);
   @override
   Future<Either<Failure, Unit>> logAway(BreakKind kind) async => right(unit);
 }
 
-AttendanceCubit _makeCubit(AttendanceToday today) =>
-    _cubitFor(_FakeWorkspaceRepo(today));
+AttendanceCubit _makeCubit(AttendanceToday today) => _cubitFor(_FakeWorkspaceRepo(today));
 
 AttendanceCubit _cubitFor(_FakeWorkspaceRepo r, [_FakeActionRepo? actions]) {
   final _FakeActionRepo a = actions ?? _FakeActionRepo();
   return AttendanceCubit(
-    GetAttendanceToday(r), GetLeave(r),
-    ClockIn(r), ClockOut(r),
-    RequestLeave(r), DecideLeave(r),
-    GetCurrentPosition(r), CancelLeave(r),
-    StartBreak(a), EndBreak(a), GetMyWeek(r),
+    GetAttendanceToday(r),
+    GetLeave(r),
+    ClockIn(r),
+    ClockOut(r),
+    RequestLeave(r),
+    DecideLeave(r),
+    GetCurrentPosition(r),
+    CancelLeave(r),
+    StartBreak(a),
+    EndBreak(a),
+    GetMyWeek(r),
   );
 }
 
@@ -184,11 +209,16 @@ Future<void> _pump(
         create: (_) {
           final _FakeInbox r = _FakeInbox();
           return NotificationsCubit(
-              GetNotifications(r), MarkNotificationRead(r),
-              MarkAllNotificationsRead(r), RegisterPushDevice(r),
-              UnregisterPushDevice(r), WatchPushes(r),
-              WatchLiveNotifications(r), SetLiveNotifications(r),
-              GetWorkspaceAccess(r), RequestPushPermission(r));
+              GetNotifications(r),
+              MarkNotificationRead(r),
+              MarkAllNotificationsRead(r),
+              RegisterPushDevice(r),
+              UnregisterPushDevice(r),
+              WatchPushes(r),
+              WatchLiveNotifications(r),
+              SetLiveNotifications(r),
+              GetWorkspaceAccess(r),
+              RequestPushPermission(r));
         },
         child: page,
       ),
@@ -202,8 +232,7 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final RenderRepaintBoundary box =
-        _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary box = _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image image = await box.toImage(pixelRatio: 2);
     final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
@@ -220,6 +249,7 @@ Future<void> _loadFonts() async {
     }
     return loader.load();
   }
+
   const List<String> w = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
   await load('Plus Jakarta Sans', w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
   await load('Cairo', w.map((String x) => 'assets/fonts/Cairo-$x.ttf'));
@@ -230,7 +260,8 @@ Future<void> _loadFonts() async {
 void main() {
   setUpAll(_loadFonts);
 
-  for (final (String name, AttendanceToday day, ThemeMode mode, Locale locale) in <(String, AttendanceToday, ThemeMode, Locale)>[
+  for (final (String name, AttendanceToday day, ThemeMode mode, Locale locale)
+      in <(String, AttendanceToday, ThemeMode, Locale)>[
     ('attendance_dark_en', _onBreak, ThemeMode.dark, const Locale('en')),
     ('attendance_work_light_ar', _onShift, ThemeMode.light, const Locale('ar')),
     ('attendance_start_light_ar', _notClockedIn, ThemeMode.light, const Locale('ar')),
@@ -290,14 +321,12 @@ void main() {
   ]) {
     testWidgets('off site is sent, reads no location, and a refusal is readable ($locale)',
         (WidgetTester tester) async {
-      final _FakeWorkspaceRepo repo = _FakeWorkspaceRepo(_notClockedIn,
-          refusal: const ServerFailure(code: 'remote_not_allowed'));
+      final _FakeWorkspaceRepo repo =
+          _FakeWorkspaceRepo(_notClockedIn, refusal: const ServerFailure(code: 'remote_not_allowed'));
       final AttendanceCubit cubit = _cubitFor(repo);
       addTearDown(cubit.close);
       await cubit.load();
-      await _pump(tester,
-          page: AttendancePage.buildForTest(attendanceCubit: cubit),
-          locale: locale);
+      await _pump(tester, page: AttendancePage.buildForTest(attendanceCubit: cubit), locale: locale);
       final AppLocalizations l = lookupAppLocalizations(locale);
       await tester.tap(find.text(l.attendanceOffSite));
       await tester.pumpAndSettle();

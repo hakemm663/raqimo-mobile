@@ -35,8 +35,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 // always resolves the same high-importance channel.
 const String _kChannelId = 'raqimo_main';
 const String _kChannelName = 'Raqimo Alerts';
-const String _kChannelDescription =
-    'Invoice views, payments received and account alerts.';
+const String _kChannelDescription = 'Invoice views, payments received and account alerts.';
 
 /// Wraps all OS push-notification plumbing for Raqimo:
 ///
@@ -67,8 +66,7 @@ class PushService {
   final LiveBus _liveBus;
   final GlobalKey<NavigatorState> _navigatorKey;
 
-  final FlutterLocalNotificationsPlugin _localPlugin =
-      FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _localPlugin = FlutterLocalNotificationsPlugin();
 
   bool get _firebaseReady => Firebase.apps.isNotEmpty;
 
@@ -91,8 +89,7 @@ class PushService {
 
     // We show our own Raqimo banner while the app is open, so suppress the
     // iOS system foreground presentation entirely.
-    await FirebaseMessaging.instance
-        .setForegroundNotificationPresentationOptions(
+    await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
       alert: false,
       badge: false,
       sound: false,
@@ -102,9 +99,8 @@ class PushService {
     FirebaseMessaging.onMessage.listen(_handleForegroundMessage);
     FirebaseMessaging.onMessageOpenedApp.listen(_handleTap);
 
-    final RemoteMessage? initial = await FirebaseMessaging.instance
-        .getInitialMessage()
-        .timeout(const Duration(seconds: 5), onTimeout: () => null);
+    final RemoteMessage? initial =
+        await FirebaseMessaging.instance.getInitialMessage().timeout(const Duration(seconds: 5), onTimeout: () => null);
     if (initial != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _handleTap(initial));
     }
@@ -128,8 +124,7 @@ class PushService {
     // gate, and drop the tap if the user turns out to be signed out.
     if (_businessContext.state is! BusinessContextLoaded) {
       final BusinessContextState next = await _businessContext.stream.firstWhere(
-        (BusinessContextState s) =>
-            s is BusinessContextLoaded || s is BusinessContextInitial,
+        (BusinessContextState s) => s is BusinessContextLoaded || s is BusinessContextInitial,
         orElse: () => const BusinessContextInitial(),
       );
       if (next is! BusinessContextLoaded) return;
@@ -141,9 +136,7 @@ class PushService {
 
     // Business the notification belongs to.
     bool otherUnknownBusiness = false;
-    if (businessId != null &&
-        businessId.isNotEmpty &&
-        businessId != bstate.businessId) {
+    if (businessId != null && businessId.isNotEmpty && businessId != bstate.businessId) {
       BusinessSummary? target;
       for (final BusinessSummary b in bstate.allBusinesses) {
         if (b.id == businessId) {
@@ -161,9 +154,7 @@ class PushService {
     }
 
     // Mark read in the app-wide inbox (and the backend) if we know the id.
-    if (notificationId != null &&
-        notificationId.isNotEmpty &&
-        getIt.isRegistered<NotificationsCubit>()) {
+    if (notificationId != null && notificationId.isNotEmpty && getIt.isRegistered<NotificationsCubit>()) {
       unawaited(getIt<NotificationsCubit>().markRead(notificationId));
     }
 
@@ -259,10 +250,8 @@ class PushService {
   }
 
   Future<void> _ensureAndroidChannel() async {
-    const AndroidInitializationSettings androidInit =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
-    const DarwinInitializationSettings darwinInit =
-        DarwinInitializationSettings(
+    const AndroidInitializationSettings androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const DarwinInitializationSettings darwinInit = DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
       requestSoundPermission: false,
@@ -278,8 +267,7 @@ class PushService {
     // (delivered by the system on this channel) pop up with sound. Creating it
     // twice is a no-op. Permission is requested separately, after sign-in.
     await _localPlugin
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(
           const AndroidNotificationChannel(
             _kChannelId,
@@ -294,8 +282,7 @@ class PushService {
 
   void _handleForegroundMessage(RemoteMessage message) {
     final Map<String, dynamic> data = message.data;
-    final String id = (data['notification_id'] ?? message.messageId ?? '')
-        .toString();
+    final String id = (data['notification_id'] ?? message.messageId ?? '').toString();
     final RemoteNotification? n = message.notification;
     // Show the Raqimo in-app banner instead of the system one. The banner bus
     // dedupes by id, so a Realtime row for the same event won't double up.

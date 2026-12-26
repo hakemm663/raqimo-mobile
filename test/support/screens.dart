@@ -56,7 +56,8 @@ Widget screen(Widget page, {String lang = 'en', bool dark = true, double text = 
     );
 
 /// The same for pages that open others through the app's [router].
-Widget routedScreen(RouterConfig<Object> router, {String lang = 'en', bool dark = true, double text = 1}) => MaterialApp.router(
+Widget routedScreen(RouterConfig<Object> router, {String lang = 'en', bool dark = true, double text = 1}) =>
+    MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: dark ? AppTheme.dark : AppTheme.light,
       locale: Locale(lang),
@@ -70,7 +71,8 @@ Widget routedScreen(RouterConfig<Object> router, {String lang = 'en', bool dark 
     );
 
 /// Shows [app], lets pictures load, moves [at] forward and saves the screen.
-Future<void> shootFrame(WidgetTester tester, String name, Widget app, [Duration at = const Duration(milliseconds: 400)]) async {
+Future<void> shootFrame(WidgetTester tester, String name, Widget app,
+    [Duration at = const Duration(milliseconds: 400)]) async {
   await tester.pumpWidget(RepaintBoundary(key: _shot, child: app));
   if (_dir != null) {
     await tester.runAsync(() async {

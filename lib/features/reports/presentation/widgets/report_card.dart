@@ -35,7 +35,8 @@ class ReportCard<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final bool dark = Theme.of(context).brightness == Brightness.dark;
-    final TextStyle soft = AppTextStyles.caption.copyWith(color: dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
+    final TextStyle soft =
+        AppTextStyles.caption.copyWith(color: dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
     return RqCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
         Row(children: <Widget>[

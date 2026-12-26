@@ -38,14 +38,12 @@ class InvoiceShareSheet extends StatelessWidget {
         Container(
           width: 40,
           height: 4,
-          decoration: BoxDecoration(
-              color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
+          decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
         ),
         const SizedBox(height: 20),
         const Icon(Icons.share_outlined, size: 40, color: AppColors.brand),
         const SizedBox(height: 12),
-        Text(l.invoiceLinkForCustomer,
-            style: Theme.of(context).textTheme.titleMedium),
+        Text(l.invoiceLinkForCustomer, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 4),
         Text(l.invoiceLinkNote, style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: 8),
@@ -58,9 +56,8 @@ class InvoiceShareSheet extends StatelessWidget {
           width: double.infinity,
           child: RaqimoButton.filled(
             onPressed: () async {
-              final bool opened = await launchUrl(
-                  whatsAppUri(message, phone: phone),
-                  mode: LaunchMode.externalApplication);
+              final bool opened =
+                  await launchUrl(whatsAppUri(message, phone: phone), mode: LaunchMode.externalApplication);
               if (opened) await onShared('whatsapp');
               if (context.mounted) Navigator.of(context).pop();
             },

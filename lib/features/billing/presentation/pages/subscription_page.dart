@@ -149,14 +149,19 @@ class _SubscriptionViewState extends State<_SubscriptionView> {
           for (final Plan p in s.plans)
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.md),
-              child: _PlanCard(p, current: sub.isPaid && p.id == sub.plan, onChoose: _busy || !p.cardPayments ? null : () => _choose(p)),
+              child: _PlanCard(p,
+                  current: sub.isPaid && p.id == sub.plan,
+                  onChoose: _busy || !p.cardPayments ? null : () => _choose(p)),
             ),
           if (!s.plans.any((Plan p) => p.cardPayments)) ...<Widget>[
             const SizedBox(height: AppSpacing.md),
             Text(l.subCheckoutUnavailableBody, style: AppTextStyles.body),
           ],
         ],
-      ] else if (!sub.isActive) ...<Widget>[gap, Text(l.subNotHere, style: AppTextStyles.body)],
+      ] else if (!sub.isActive) ...<Widget>[
+        gap,
+        Text(l.subNotHere, style: AppTextStyles.body)
+      ],
       if (sub.isPaid && !sub.cancelAtPeriodEnd && sub.periodEnd != null) ...<Widget>[
         const SizedBox(height: AppSpacing.sm),
         RqButton.ghost(label: l.subStop, onPressed: _stop),

@@ -8,14 +8,11 @@ class GetTaskComments implements UseCase<List<TaskComment>, String> {
   const GetTaskComments(this._r);
   final TaskCommentRepository _r;
   @override
-  Future<Either<Failure, List<TaskComment>>> call(String taskId) =>
-      _r.comments(taskId);
+  Future<Either<Failure, List<TaskComment>>> call(String taskId) => _r.comments(taskId);
 }
 
 class AddTaskComment
-    implements
-        UseCase<TaskComment,
-            ({String taskId, String body, String? parentCommentId, List<String> mentions})> {
+    implements UseCase<TaskComment, ({String taskId, String body, String? parentCommentId, List<String> mentions})> {
   const AddTaskComment(this._r);
   final TaskCommentRepository _r;
   @override
@@ -37,8 +34,7 @@ class AddTaskComment
   }
 }
 
-class UpdateTaskComment
-    implements UseCase<TaskComment, ({String commentId, String body})> {
+class UpdateTaskComment implements UseCase<TaskComment, ({String commentId, String body})> {
   const UpdateTaskComment(this._r);
   final TaskCommentRepository _r;
   @override
@@ -55,6 +51,5 @@ class DeleteTaskComment implements UseCase<Unit, String> {
   const DeleteTaskComment(this._r);
   final TaskCommentRepository _r;
   @override
-  Future<Either<Failure, Unit>> call(String commentId) =>
-      _r.deleteComment(commentId);
+  Future<Either<Failure, Unit>> call(String commentId) => _r.deleteComment(commentId);
 }

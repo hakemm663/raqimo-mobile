@@ -23,7 +23,9 @@ class RqSky extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: <Widget>[
-        RepaintBoundary(child: ColoredBox(color: pageColor(context), child: CustomPaint(painter: dark ? const RqStarsPainter() : null))),
+        RepaintBoundary(
+            child: ColoredBox(
+                color: pageColor(context), child: CustomPaint(painter: dark ? const RqStarsPainter() : null))),
         Theme(data: dark ? AppTheme.darkOnSky : theme, child: child),
       ],
     );

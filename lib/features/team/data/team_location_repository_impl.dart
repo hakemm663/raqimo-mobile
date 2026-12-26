@@ -24,8 +24,7 @@ class TeamLocationRepositoryImpl implements TeamLocationRepository {
   Future<Either<Failure, TeamOverview>> overview() => _guard(_remote.overview);
 
   @override
-  Future<Either<Failure, List<TeamMemberLocation>>> teamLocations() =>
-      _guard(_remote.teamLocations);
+  Future<Either<Failure, List<TeamMemberLocation>>> teamLocations() => _guard(_remote.teamLocations);
 
   @override
   Future<Either<Failure, CompanyGeofence?>> geofence() => _guard(_remote.geofence);
@@ -39,8 +38,7 @@ class TeamLocationRepositoryImpl implements TeamLocationRepository {
       _guard(() => _remote.setGeofence(lat: lat, lng: lng, radiusM: radiusM));
 
   @override
-  Future<Either<Failure, Unit>> inviteEmployee(String employeeId) =>
-      _guard(() async {
+  Future<Either<Failure, Unit>> inviteEmployee(String employeeId) => _guard(() async {
         await _remote.inviteEmployee(employeeId);
         return unit;
       });

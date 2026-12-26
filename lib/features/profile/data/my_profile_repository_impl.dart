@@ -13,22 +13,18 @@ class MyProfileRemoteDataSource {
 
   Future<MyProfile> get() async => parse(await _api.get('/me'));
 
-  Future<void> update({required String name, required String phone}) => _api
-      .patch('/me', body: <String, String>{'fullName': name, 'phone': phone});
+  Future<void> update({required String name, required String phone}) =>
+      _api.patch('/me', body: <String, String>{'fullName': name, 'phone': phone});
 
   static MyProfile parse(dynamic raw) {
-    final Map<dynamic, dynamic> me = (raw is Map && raw['data'] is Map
-        ? raw['data']
-        : raw) as Map<dynamic, dynamic>;
+    final Map<dynamic, dynamic> me = (raw is Map && raw['data'] is Map ? raw['data'] : raw) as Map<dynamic, dynamic>;
     return MyProfile(
       name: me['full_name'] as String? ?? '',
       phone: me['phone'] as String? ?? '',
       email: me['email'] as String? ?? '',
       roles: <String, WorkRole>{
-        for (final dynamic b
-            in me['businesses'] as List<dynamic>? ?? const <dynamic>[])
-          if (b is Map && b['id'] is String)
-            b['id'] as String: workRoleFrom(b['role'] as String?),
+        for (final dynamic b in me['businesses'] as List<dynamic>? ?? const <dynamic>[])
+          if (b is Map && b['id'] is String) b['id'] as String: workRoleFrom(b['role'] as String?),
       },
     );
   }
@@ -42,9 +38,7 @@ class MyProfileRepositoryImpl implements MyProfileRepository {
   Future<Either<Failure, MyProfile>> get() => _guard(_remote.get);
 
   @override
-  Future<Either<Failure, Unit>> update(
-          {required String name, required String phone}) =>
-      _guard(() async {
+  Future<Either<Failure, Unit>> update({required String name, required String phone}) => _guard(() async {
         await _remote.update(name: name, phone: phone);
         return unit;
       });

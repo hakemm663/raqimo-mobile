@@ -13,13 +13,9 @@ class BusinessRemoteDataSourceImpl implements BusinessRemoteDataSource {
   @override
   Future<List<BusinessSummary>> getBusinesses() async {
     final dynamic data = await _client.get('/businesses');
-    final List<dynamic> list = data is List
-        ? data
-        : (data is Map ? (data['data'] as List<dynamic>? ?? <dynamic>[]) : <dynamic>[]);
-    return list
-        .whereType<Map<String, dynamic>>()
-        .map(BusinessSummary.fromJson)
-        .toList(growable: false);
+    final List<dynamic> list =
+        data is List ? data : (data is Map ? (data['data'] as List<dynamic>? ?? <dynamic>[]) : <dynamic>[]);
+    return list.whereType<Map<String, dynamic>>().map(BusinessSummary.fromJson).toList(growable: false);
   }
 
   @override

@@ -45,8 +45,7 @@ class NotificationsRepositoryImpl implements NotificationsRepository {
       });
 
   @override
-  Future<Either<Failure, bool>> requestPermission() =>
-      _guard(_remote.requestPermission);
+  Future<Either<Failure, bool>> requestPermission() => _guard(_remote.requestPermission);
 
   @override
   Future<Either<Failure, Unit>> unregisterDevice() => _guard(() async {

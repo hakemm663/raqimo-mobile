@@ -34,7 +34,8 @@ final class OrderDetailLoaded extends OrderDetailState {
 }
 
 class OrderDetailCubit extends Cubit<OrderDetailState> {
-  OrderDetailCubit(this._getOrder, this._access, this._changeStatus, this._checkout) : super(const OrderDetailLoading());
+  OrderDetailCubit(this._getOrder, this._access, this._changeStatus, this._checkout)
+      : super(const OrderDetailLoading());
   final GetOrder _getOrder;
   final GetWorkspaceAccess _access;
   final ChangeOrderStatus _changeStatus;
@@ -70,7 +71,8 @@ class OrderDetailCubit extends Cubit<OrderDetailState> {
 
   Future<bool> move(OrderStatus to) => _act((CommerceOrder o) => _changeStatus(o.id, to));
 
-  Future<bool> payNow(String method) => _act((CommerceOrder o) => _checkout(CheckoutParams.paidNow(o.id, method: method)));
+  Future<bool> payNow(String method) =>
+      _act((CommerceOrder o) => _checkout(CheckoutParams.paidNow(o.id, method: method)));
 
   Future<bool> payLater() => _act((CommerceOrder o) => _checkout(CheckoutParams.payLater(o.id)));
 

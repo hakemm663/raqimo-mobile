@@ -73,7 +73,11 @@ class ActivityRow extends StatelessWidget {
         child: Row(children: <Widget>[
           RqIconTile(
             icon: kindIcon(a.kind),
-            color: late ? AppColors.warning : a.doneAt != null ? AppColors.positive : AppColors.brandTeal,
+            color: late
+                ? AppColors.warning
+                : a.doneAt != null
+                    ? AppColors.positive
+                    : AppColors.brandTeal,
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
@@ -126,7 +130,8 @@ class FactRow extends StatelessWidget {
             Flexible(
               flex: 3,
               fit: FlexFit.tight,
-              child: Text(isolateText(value), textAlign: TextAlign.end, style: AppTextStyles.bodyStrong.copyWith(color: color)),
+              child: Text(isolateText(value),
+                  textAlign: TextAlign.end, style: AppTextStyles.bodyStrong.copyWith(color: color)),
             ),
           ]),
         ),
@@ -202,19 +207,31 @@ class ReachButtons extends StatelessWidget {
     return Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: <Widget>[
       if (phone case final String p) ...<Widget>[
         RqButton.secondary(
-            label: l.crmKindCall, icon: Icons.phone_outlined, size: RqButtonSize.small, expand: false,
+            label: l.crmKindCall,
+            icon: Icons.phone_outlined,
+            size: RqButtonSize.small,
+            expand: false,
             onPressed: () => reach(context, Uri(scheme: 'tel', path: p.replaceAll(' ', '')))),
         RqButton.secondary(
-            label: l.crmKindWhatsapp, icon: Icons.chat_outlined, size: RqButtonSize.small, expand: false,
+            label: l.crmKindWhatsapp,
+            icon: Icons.chat_outlined,
+            size: RqButtonSize.small,
+            expand: false,
             onPressed: () => reach(context, whatsAppUri('', phone: p))),
       ],
       if (email case final String e)
         RqButton.secondary(
-            label: l.crmKindEmail, icon: Icons.mail_outline_rounded, size: RqButtonSize.small, expand: false,
+            label: l.crmKindEmail,
+            icon: Icons.mail_outline_rounded,
+            size: RqButtonSize.small,
+            expand: false,
             onPressed: () => reach(context, Uri(scheme: 'mailto', path: e))),
       if (website case final Uri w)
         RqButton.secondary(
-            label: l.coOpenSite, icon: Icons.language_rounded, size: RqButtonSize.small, expand: false,
+            label: l.coOpenSite,
+            icon: Icons.language_rounded,
+            size: RqButtonSize.small,
+            expand: false,
             onPressed: () => reach(context, w)),
     ]);
   }
@@ -225,6 +242,7 @@ Future<bool> completeActivity(BuildContext context, CrmActivity a) async {
   final AppLocalizations l = AppLocalizations.of(context)!;
   final Either<Failure, Unit> r = await getIt<SetActivityDone>()(a.id);
   if (!context.mounted) return r.isRight();
-  r.fold((Failure f) => AppSnackbar.error(context, failureText(l, f)), (_) => AppSnackbar.success(context, l.crmDoneToast));
+  r.fold((Failure f) => AppSnackbar.error(context, failureText(l, f)),
+      (_) => AppSnackbar.success(context, l.crmDoneToast));
   return r.isRight();
 }

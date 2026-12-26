@@ -25,8 +25,7 @@ class RqBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color accent = switch (variant) {
-      RqBadgeVariant.neutral =>
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+      RqBadgeVariant.neutral => isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
       RqBadgeVariant.brand => AppColors.brand,
       RqBadgeVariant.positive => AppColors.positive,
       RqBadgeVariant.warning => AppColors.warning,

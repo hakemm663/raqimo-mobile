@@ -22,8 +22,7 @@ import 'core/ui/rq_glass.dart';
 
 Future<void> main() async {
   StartupTrace.markProcessStart();
-  final WidgetsBinding widgetsBinding =
-      WidgetsFlutterBinding.ensureInitialized();
+  final WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
 
   // Preserve the native splash until the initial session is resolved.
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
@@ -51,8 +50,7 @@ Future<void> main() async {
   configureDependencies(prefs);
 
   // Respect the Remember Me setting.
-  if (!getIt<LocalSettingsStore>().rememberMe &&
-      Supabase.instance.client.auth.currentSession != null) {
+  if (!getIt<LocalSettingsStore>().rememberMe && Supabase.instance.client.auth.currentSession != null) {
     await Supabase.instance.client.auth.signOut();
   }
 
@@ -71,9 +69,7 @@ Future<bool> _startFirebase() async {
     await Firebase.initializeApp(
       // Android reads google-services.json. The generated options cover iPhone
       // only and throw here, which silently turned off push on every Android.
-      options: defaultTargetPlatform == TargetPlatform.android
-          ? null
-          : DefaultFirebaseOptions.currentPlatform,
+      options: defaultTargetPlatform == TargetPlatform.android ? null : DefaultFirebaseOptions.currentPlatform,
     );
 
     // Enable Crashlytics in Profile and Release builds.

@@ -23,8 +23,7 @@ class WorkingLine extends StatefulWidget {
   State<WorkingLine> createState() => _WorkingLineState();
 }
 
-class _WorkingLineState extends State<WorkingLine>
-    with SingleTickerProviderStateMixin {
+class _WorkingLineState extends State<WorkingLine> with SingleTickerProviderStateMixin {
   bool _expanded = false;
   late final AnimationController _dotController;
 
@@ -48,8 +47,7 @@ class _WorkingLineState extends State<WorkingLine>
     final AppLocalizations l = AppLocalizations.of(context)!;
     final ThemeData theme = Theme.of(context);
     final bool streaming =
-        widget.streamStatus == ChatStreamStatus.pending ||
-        widget.streamStatus == ChatStreamStatus.streaming;
+        widget.streamStatus == ChatStreamStatus.pending || widget.streamStatus == ChatStreamStatus.streaming;
 
     final String headlineText = _buildHeadline(l, streaming);
 
@@ -57,9 +55,7 @@ class _WorkingLineState extends State<WorkingLine>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         GestureDetector(
-          onTap: widget.steps.isNotEmpty
-              ? () => setState(() => _expanded = !_expanded)
-              : null,
+          onTap: widget.steps.isNotEmpty ? () => setState(() => _expanded = !_expanded) : null,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
@@ -107,9 +103,11 @@ class _WorkingLineState extends State<WorkingLine>
   String _buildHeadline(AppLocalizations l, bool streaming) {
     if (streaming) {
       // Show label of the running step, or generic "Working…"
-      final AgentStep? running = widget.steps.where(
-        (AgentStep s) => s.status == AgentStepStatus.running,
-      ).firstOrNull;
+      final AgentStep? running = widget.steps
+          .where(
+            (AgentStep s) => s.status == AgentStepStatus.running,
+          )
+          .firstOrNull;
       return running?.label ?? l.aiWorkingLine;
     }
 
@@ -149,9 +147,7 @@ class _StepRow extends StatelessWidget {
           const SizedBox(width: 5),
           Flexible(
             child: Text(
-              isError
-                  ? '${step.label} — ${AppLocalizations.of(context)!.aiStepFailed}'
-                  : step.summary ?? step.label,
+              isError ? '${step.label} — ${AppLocalizations.of(context)!.aiStepFailed}' : step.summary ?? step.label,
               style: theme.textTheme.bodySmall?.copyWith(color: color, fontSize: 12),
             ),
           ),

@@ -65,10 +65,8 @@ class PosSaleModel extends PosSale {
   /// Built from invoiceOrder = {order, receipt}.
   /// order.total is required; missing = parse failure.
   factory PosSaleModel.fromInvoiceOrder(Map<String, dynamic> invoiceOrder) {
-    final Map<String, dynamic> order =
-        invoiceOrder['order'] as Map<String, dynamic>;
-    final Map<String, dynamic> receiptJson =
-        invoiceOrder['receipt'] as Map<String, dynamic>;
+    final Map<String, dynamic> order = invoiceOrder['order'] as Map<String, dynamic>;
+    final Map<String, dynamic> receiptJson = invoiceOrder['receipt'] as Map<String, dynamic>;
 
     final rawTotal = order['total'];
     if (rawTotal == null) throw const FormatException('order missing total');
@@ -76,9 +74,7 @@ class PosSaleModel extends PosSale {
     final rawItems = order['items'] as List<dynamic>? ?? [];
     return PosSaleModel(
       id: order['id'] as String,
-      items: rawItems
-          .map((e) => PosSaleItemModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      items: rawItems.map((e) => PosSaleItemModel.fromJson(e as Map<String, dynamic>)).toList(),
       total: (rawTotal as num).toDouble(),
       currency: order['currency_code'] as String,
       receipt: CheckoutReceiptModel.fromJson(receiptJson),
@@ -158,10 +154,7 @@ class PosReturnModel extends PosReturn {
       creditApplied: (json['creditApplied'] as num? ?? 0).toDouble(),
       reason: json['reason'] as String?,
       cashier: json['cashier'] as String?,
-      items: rawItems
-          .map((e) =>
-              PosReturnItemLineModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      items: rawItems.map((e) => PosReturnItemLineModel.fromJson(e as Map<String, dynamic>)).toList(),
     );
   }
 }
@@ -181,8 +174,7 @@ class PosExchangeModel extends PosExchange {
     final rawTotal = json['total'];
     if (rawTotal == null) throw const FormatException('pos_exchange missing total');
     return PosExchangeModel(
-      posReturn:
-          PosReturnModel.fromJson(json['return'] as Map<String, dynamic>),
+      posReturn: PosReturnModel.fromJson(json['return'] as Map<String, dynamic>),
       invoiceId: json['invoiceId'] as String,
       total: (rawTotal as num).toDouble(),
       creditApplied: (json['creditApplied'] as num? ?? 0).toDouble(),
@@ -245,9 +237,7 @@ class ReturnLookupModel extends ReturnLookup {
       orderNumber: json['orderNumber'] as String? ?? '',
       invoiceNumber: json['invoiceNumber'] as String?,
       invoiceStatus: json['invoiceStatus'] as String?,
-      issuedAt: json['issuedAt'] != null
-          ? DateTime.parse(json['issuedAt'] as String).toLocal()
-          : null,
+      issuedAt: json['issuedAt'] != null ? DateTime.parse(json['issuedAt'] as String).toLocal() : null,
       customer: json['customer'] as String?,
       currency: json['currency'] as String,
       vatRate: (json['vatRate'] as num? ?? 0).toDouble(),
@@ -255,10 +245,7 @@ class ReturnLookupModel extends ReturnLookup {
       returnedTotal: (json['returnedTotal'] as num? ?? 0).toDouble(),
       subtotal: (json['subtotal'] as num?)?.toDouble(),
       discount: (json['discount'] as num? ?? 0).toDouble(),
-      lines: rawLines
-          .map((e) =>
-              ReturnLookupLineModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      lines: rawLines.map((e) => ReturnLookupLineModel.fromJson(e as Map<String, dynamic>)).toList(),
     );
   }
 }

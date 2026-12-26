@@ -95,8 +95,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     final NotificationsState s = state;
     if (s is NotificationsLoaded) {
       if (s.items.any((AppNotification x) => x.id == n.id)) return;
-      emit(NotificationsLoaded(
-          <AppNotification>[n.toAppNotification(), ...s.items]));
+      emit(NotificationsLoaded(<AppNotification>[n.toAppNotification(), ...s.items]));
     } else {
       load();
     }
@@ -186,7 +185,8 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   Future<void> markRead(String id) async {
     final NotificationsState s = state;
     if (s is NotificationsLoaded) {
-      emit(NotificationsLoaded(s.items.map((n) => n.id == id ? n.markRead(DateTime.now()) : n).toList(growable: false)));
+      emit(
+          NotificationsLoaded(s.items.map((n) => n.id == id ? n.markRead(DateTime.now()) : n).toList(growable: false)));
     }
     await _markRead(id);
   }

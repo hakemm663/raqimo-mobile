@@ -17,7 +17,6 @@ class GetTopCustomers {
   const GetTopCustomers(this._repository);
   final ReportsRepository _repository;
 
-  Future<Either<Failure, List<TopCustomer>>> call(
-          GetTopCustomersParams params) =>
+  Future<Either<Failure, List<TopCustomer>>> call(GetTopCustomersParams params) =>
       _repository.getTopCustomers(from: params.from, to: params.to);
 }

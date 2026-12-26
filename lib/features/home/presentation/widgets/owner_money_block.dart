@@ -32,13 +32,18 @@ class OwnerMoneyBlock extends StatelessWidget {
             _PeriodSwitch(selected: state.period),
             const SizedBox(height: AppSpacing.md),
             switch (state.money) {
-              SectionLoading<HomeSummary>() => const RqCard(child: SizedBox(height: 150, child: RqSkeletonList(lines: 4))),
+              SectionLoading<HomeSummary>() =>
+                const RqCard(child: SizedBox(height: 150, child: RqSkeletonList(lines: 4))),
               SectionOffline<HomeSummary>() => RqErrorState.offline(
-                  title: l.offlineStateTitle, message: l.offlineStateBody,
-                  retryLabel: l.retry, onRetry: () => context.read<OwnerHomeCubit>().load()),
+                  title: l.offlineStateTitle,
+                  message: l.offlineStateBody,
+                  retryLabel: l.retry,
+                  onRetry: () => context.read<OwnerHomeCubit>().load()),
               SectionError<HomeSummary>(:final String message) => RqErrorState(
-                  title: l.ownerSectionErrorTitle, message: message,
-                  retryLabel: l.retry, onRetry: () => context.read<OwnerHomeCubit>().load()),
+                  title: l.ownerSectionErrorTitle,
+                  message: message,
+                  retryLabel: l.retry,
+                  onRetry: () => context.read<OwnerHomeCubit>().load()),
               SectionEmpty<HomeSummary>() => const SizedBox.shrink(),
               SectionData<HomeSummary>(:final HomeSummary data) => Column(
                   children: <Widget>[
@@ -53,8 +58,11 @@ class OwnerMoneyBlock extends StatelessWidget {
                         amount: formatMoney(v, currencyCode: currencyCode),
                         onTap: () => context.push('/reports'),
                         subValues: <RqHeroSubValue>[
-                          RqHeroSubValue(label: l.ownerStatReceived, value: formatMoney(data.collected, currencyCode: currencyCode)),
-                          RqHeroSubValue(label: l.ownerStatCosts, value: formatMoney(data.expenses, currencyCode: currencyCode)),
+                          RqHeroSubValue(
+                              label: l.ownerStatReceived,
+                              value: formatMoney(data.collected, currencyCode: currencyCode)),
+                          RqHeroSubValue(
+                              label: l.ownerStatCosts, value: formatMoney(data.expenses, currencyCode: currencyCode)),
                         ],
                         child: data.trend.length > 1 ? _HeroSparkline(points: soFar(data.trend)) : null,
                       ),
@@ -163,10 +171,14 @@ class _ChartCard extends StatelessWidget {
         format: (double v) => formatMoney(v, currencyCode: currencyCode),
         series: <RqChartSeries>[
           RqChartSeries(
-              label: l.ownerChartIn, kind: RqChartKind.area, color: AppColors.moneyIn,
+              label: l.ownerChartIn,
+              kind: RqChartKind.area,
+              color: AppColors.moneyIn,
               values: <double>[for (final SoFarPoint p in pts) p.incomeSoFar]),
           RqChartSeries(
-              label: l.ownerChartOut, kind: RqChartKind.area, color: AppColors.moneyOut,
+              label: l.ownerChartOut,
+              kind: RqChartKind.area,
+              color: AppColors.moneyOut,
               values: <double>[for (final SoFarPoint p in pts) p.expensesSoFar]),
         ],
       ),

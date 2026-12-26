@@ -23,8 +23,7 @@ class RqActionBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color surface =
-        isDark ? AppColors.darkSurface : AppColors.lightSurface;
+    final Color surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
     final Color border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
 
     return DecoratedBox(

@@ -60,8 +60,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
         NetworkFailure() => const OnboardingOffline(),
         _ => OnboardingError(mapFailureToMessage(f, fallback: 'Could not load your setup steps.')),
       }),
-      (OnboardingSteps s) =>
-          emit(s.isFullyOnboarded ? OnboardingDone(s) : OnboardingLoaded(s)),
+      (OnboardingSteps s) => emit(s.isFullyOnboarded ? OnboardingDone(s) : OnboardingLoaded(s)),
     );
   }
 }

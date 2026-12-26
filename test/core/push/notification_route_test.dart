@@ -3,7 +3,9 @@ import 'package:raqimo/core/push/notification_route.dart';
 
 void main() {
   test('a customer message opens its chat', () {
-    expect(notificationRoute(route: 'social', entityId: notificationEntityId(<String, dynamic>{'conversationId': 'c1'})), '/messages/c1');
+    expect(
+        notificationRoute(route: 'social', entityId: notificationEntityId(<String, dynamic>{'conversationId': 'c1'})),
+        '/messages/c1');
   });
 
   group('notificationRoute — routing table (manager vs employee)', () {

@@ -17,8 +17,7 @@ void main() {
     });
 
     test('parses step event running', () {
-      final event = fromSse('step',
-          '{"id":"s1","kind":"read","label":"Reading expenses","status":"running"}');
+      final event = fromSse('step', '{"id":"s1","kind":"read","label":"Reading expenses","status":"running"}');
       expect(event, isA<AiStreamStepEvent>());
       final step = (event as AiStreamStepEvent).step;
       expect(step.status, AgentStepStatus.running);
@@ -26,8 +25,8 @@ void main() {
     });
 
     test('parses step event done with summary', () {
-      final event = fromSse('step',
-          '{"id":"s1","kind":"read","label":"Done","status":"done","durationMs":420,"summary":"12 found"}');
+      final event = fromSse(
+          'step', '{"id":"s1","kind":"read","label":"Done","status":"done","durationMs":420,"summary":"12 found"}');
       final step = (event as AiStreamStepEvent).step;
       expect(step.status, AgentStepStatus.done);
       expect(step.durationMs, 420);
@@ -44,8 +43,8 @@ void main() {
     });
 
     test('parses proposal event', () {
-      final event = fromSse('proposal',
-          '{"id":"pr1","tool":"create_invoice","summary":"Invoice 500 EGP","problems":[]}');
+      final event =
+          fromSse('proposal', '{"id":"pr1","tool":"create_invoice","summary":"Invoice 500 EGP","problems":[]}');
       expect(event, isA<AiStreamProposalEvent>());
       final p = (event as AiStreamProposalEvent).proposal;
       expect(p.kind, ProposalKind.invoice);
@@ -87,8 +86,7 @@ void main() {
     });
 
     test('suggestions capped at 3', () {
-      final event = fromSse('done',
-          '{"suggestions":["a","b","c","d","e"]}');
+      final event = fromSse('done', '{"suggestions":["a","b","c","d","e"]}');
       expect((event as AiStreamDoneEvent).suggestions.length, 3);
     });
   });

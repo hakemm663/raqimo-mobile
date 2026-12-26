@@ -23,8 +23,7 @@ part 'business_context_state.dart';
 /// Depends only on use cases (see CLAUDE.md §Flutter-1), never on the API client
 /// or repository directly.
 class BusinessContextCubit extends Cubit<BusinessContextState> {
-  BusinessContextCubit(
-      this._getBusinesses, this._createBusiness, this._store, this._snapshots)
+  BusinessContextCubit(this._getBusinesses, this._createBusiness, this._store, this._snapshots)
       : super(const BusinessContextInitial());
 
   final GetBusinesses _getBusinesses;
@@ -39,8 +38,7 @@ class BusinessContextCubit extends Cubit<BusinessContextState> {
   /// Bumped on every load and sign-out so a late response is dropped.
   int _session = 0;
 
-  String? get businessId =>
-      state is BusinessContextLoaded ? (state as BusinessContextLoaded).businessId : null;
+  String? get businessId => state is BusinessContextLoaded ? (state as BusinessContextLoaded).businessId : null;
 
   /// Currency of the active business (defaults to EGP before one is resolved).
   String get currencyCode {
@@ -80,8 +78,7 @@ class BusinessContextCubit extends Cubit<BusinessContextState> {
   /// every token refresh, so a business already resolved for them is kept.
   Future<void> load({required String userId}) async {
     final BusinessContextState s = state;
-    if (userId == _userId &&
-        (s is BusinessContextLoaded || s is BusinessContextLoading)) {
+    if (userId == _userId && (s is BusinessContextLoaded || s is BusinessContextLoading)) {
       return;
     }
     _userId = userId;
@@ -113,8 +110,7 @@ class BusinessContextCubit extends Cubit<BusinessContextState> {
   }
 
   Future<void> _revalidate(int session, {required bool keepOnFailure}) async {
-    final Either<Failure, List<BusinessSummary>> result =
-        await _getBusinesses(const NoParams());
+    final Either<Failure, List<BusinessSummary>> result = await _getBusinesses(const NoParams());
     if (isClosed || session != _session) return;
     if (result.isLeft()) {
       if (!keepOnFailure) emit(BusinessContextError(result.getLeft().toNullable()!));
@@ -177,8 +173,7 @@ class BusinessContextCubit extends Cubit<BusinessContextState> {
   /// their own. Returns the failure, or null when it worked.
   Future<Failure?> createFirst(String name) async {
     final int session = _session;
-    final Either<Failure, BusinessSummary> created =
-        await _createBusiness(CreateBusinessParams(name: name.trim()));
+    final Either<Failure, BusinessSummary> created = await _createBusiness(CreateBusinessParams(name: name.trim()));
     if (isClosed || session != _session) return null;
     if (created.isLeft()) return created.getLeft().toNullable();
     final BusinessSummary b = created.getOrElse((_) => throw StateError('unreachable'));

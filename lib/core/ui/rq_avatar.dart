@@ -27,27 +27,24 @@ class RqAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color bg = backgroundColor ??
-        AppColors.chartPalette[(name ?? '').hashCode.abs() %
-            AppColors.chartPalette.length]
-            .withValues(alpha: 0.22);
+        AppColors.chartPalette[(name ?? '').hashCode.abs() % AppColors.chartPalette.length].withValues(alpha: 0.22);
     final Color fg = backgroundColor != null
-        ? (ThemeData.estimateBrightnessForColor(backgroundColor!) ==
-                Brightness.dark
+        ? (ThemeData.estimateBrightnessForColor(backgroundColor!) == Brightness.dark
             ? Colors.white
             : AppColors.lightTextPrimary)
         : AppColors.brand;
 
     final Widget letters = Text(
-                _initials,
-                textDirection: TextDirection.ltr,
-                // The circle does not grow, so its letters must not either.
-                textScaler: TextScaler.noScaling,
-                maxLines: 1,
-                style: AppTextStyles.bodyStrong.copyWith(
-                  color: fg,
-                  fontSize: size * 0.38,
-                ),
-              );
+      _initials,
+      textDirection: TextDirection.ltr,
+      // The circle does not grow, so its letters must not either.
+      textScaler: TextScaler.noScaling,
+      maxLines: 1,
+      style: AppTextStyles.bodyStrong.copyWith(
+        color: fg,
+        fontSize: size * 0.38,
+      ),
+    );
 
     return Semantics(
       label: name,

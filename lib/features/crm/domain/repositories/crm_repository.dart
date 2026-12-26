@@ -19,7 +19,8 @@ abstract interface class CrmRepository {
   Future<Either<Failure, List<CrmActivity>>> getFollowUps({bool mine = false});
 
   /// Without [dueAt] it already happened.
-  Future<Either<Failure, Unit>> addActivity(ActivityLink link, ActivityKind kind, String title, {String? body, DateTime? dueAt});
+  Future<Either<Failure, Unit>> addActivity(ActivityLink link, ActivityKind kind, String title,
+      {String? body, DateTime? dueAt});
   Future<Either<Failure, Unit>> setDone(String activityId, {required bool done});
   Future<Either<Failure, Unit>> reschedule(String activityId, DateTime dueAt);
 
@@ -31,7 +32,8 @@ abstract interface class CrmRepository {
 
   /// Moves a lead to prospects. With [dealTitle] it also opens a deal and
   /// returns its id.
-  Future<Either<Failure, String?>> qualifyLead(String id, {String? company, String? dealTitle, double? dealValue, DateTime? expectedClose});
+  Future<Either<Failure, String?>> qualifyLead(String id,
+      {String? company, String? dealTitle, double? dealValue, DateTime? expectedClose});
 
   /// Names by user id.
   Future<Either<Failure, Map<String, String>>> getPeople();

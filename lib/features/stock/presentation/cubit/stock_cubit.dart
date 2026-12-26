@@ -34,7 +34,8 @@ class StockLoaded extends StockState {
     this.people = const <String, String>{},
   }) : counted = <Product>[
           // A style with sizes holds no stock itself.
-          for (final Product p in catalog.products) if (p.trackStock == true && catalog.variantsOf(p).isEmpty) p,
+          for (final Product p in catalog.products)
+            if (p.trackStock == true && catalog.variantsOf(p).isEmpty) p,
         ];
 
   StockLoaded._(this.counted, this.movements, this.hasMore, this.canWrite, this.batches, this.people);
@@ -52,7 +53,8 @@ class StockLoaded extends StockState {
 
   /// At or below the reorder point (5 when none is set), as the server counts it.
   late final List<Product> low = <Product>[
-    for (final Product p in counted) if ((p.stockQty ?? 0) <= (p.lowStockThreshold ?? 5)) p,
+    for (final Product p in counted)
+      if ((p.stockQty ?? 0) <= (p.lowStockThreshold ?? 5)) p,
   ]..sort((Product a, Product b) => (a.stockQty ?? 0).compareTo(b.stockQty ?? 0));
 
   int get out => counted.where((Product p) => (p.stockQty ?? 0) <= 0).length;
@@ -93,8 +95,12 @@ class StockCubit extends Cubit<StockState> {
     }
     final List<StockMovement> rows = m.toNullable()!;
     emit(StockLoaded(
-      catalog: c!, movements: rows, hasMore: rows.length == _page,
-      canWrite: access?.canWrite('inventory') ?? false, batches: batches, people: names,
+      catalog: c!,
+      movements: rows,
+      hasMore: rows.length == _page,
+      canWrite: access?.canWrite('inventory') ?? false,
+      batches: batches,
+      people: names,
     ));
   }
 

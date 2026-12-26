@@ -5,13 +5,22 @@ import 'package:raqimo/core/live/notification_banner.dart';
 import 'package:raqimo/core/push/local_alerts.dart';
 
 NotificationBanner _n(String id, {String type = 'payment_received'}) => NotificationBanner(
-    id: id, type: type, titleEn: 'Paid', titleAr: 'دُفعت', bodyEn: 'EGP 500', bodyAr: '٥٠٠', route: 'invoices', invoiceId: 'i1', businessId: 'b1');
+    id: id,
+    type: type,
+    titleEn: 'Paid',
+    titleAr: 'دُفعت',
+    bodyEn: 'EGP 500',
+    bodyAr: '٥٠٠',
+    route: 'invoices',
+    invoiceId: 'i1',
+    businessId: 'b1');
 
 class _Plugin implements FlutterLocalNotificationsPlugin {
   final List<(int, String?, String?)> shown = <(int, String?, String?)>[];
   bool broken = false;
   @override
-  Future<void> show({required int id, String? title, String? body, NotificationDetails? notificationDetails, String? payload}) async {
+  Future<void> show(
+      {required int id, String? title, String? body, NotificationDetails? notificationDetails, String? payload}) async {
     if (broken) throw PlatformException(code: 'x');
     shown.add((id, title, payload));
   }
@@ -29,7 +38,8 @@ void main() {
     expect(await a.show(_n('1')), isTrue);
     expect(p.shown.single.$2, 'دُفعت');
     final Map<String, String?> to = LocalAlerts.decode(p.shown.single.$3);
-    expect(<String?>[to['id'], to['route'], to['invoiceId'], to['businessId'], to['entityId']], <String?>['1', 'invoices', 'i1', 'b1', null]);
+    expect(<String?>[to['id'], to['route'], to['invoiceId'], to['businessId'], to['entityId']],
+        <String?>['1', 'invoices', 'i1', 'b1', null]);
     expect(LocalAlerts.decode('not json'), isEmpty);
     expect(LocalAlerts.decode(null), isEmpty);
   });

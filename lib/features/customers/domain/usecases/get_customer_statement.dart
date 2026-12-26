@@ -9,6 +9,5 @@ class GetCustomerStatement implements UseCase<CustomerStatement, String> {
   final CustomerRepository _repository;
 
   @override
-  Future<Either<Failure, CustomerStatement>> call(String customerId) =>
-      _repository.getCustomerStatement(customerId);
+  Future<Either<Failure, CustomerStatement>> call(String customerId) => _repository.getCustomerStatement(customerId);
 }

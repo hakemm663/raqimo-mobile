@@ -37,7 +37,9 @@ class _SaleSheet extends StatefulWidget {
 
 class _SaleSheetState extends State<_SaleSheet> {
   late final TextEditingController _discount = TextEditingController(
-      text: widget.cubit.cart.discountValue > 0 ? '${widget.cubit.cart.discountValue}'.replaceAll(RegExp(r'\.0$'), '') : '');
+      text: widget.cubit.cart.discountValue > 0
+          ? '${widget.cubit.cart.discountValue}'.replaceAll(RegExp(r'\.0$'), '')
+          : '');
   final TextEditingController _cash = TextEditingController();
   late bool _showDiscount = widget.cubit.cart.discountValue > 0;
   String _method = 'cash';
@@ -55,7 +57,8 @@ class _SaleSheetState extends State<_SaleSheet> {
       widget.cubit.setDiscount(moneyOf(_discount) ?? 0, percent: percent ?? widget.cubit.cart.discountIsPercent);
 
   Future<void> _pickCustomer() => Navigator.of(context, rootNavigator: true).push<void>(MaterialPageRoute<void>(
-        builder: (_) => CustomersListPage(onSelect: (Customer c) => widget.cubit.setCustomer((id: c.id, name: c.displayName))),
+        builder: (_) =>
+            CustomersListPage(onSelect: (Customer c) => widget.cubit.setCustomer((id: c.id, name: c.displayName))),
       ));
 
   void _sell(Cart cart, {bool later = false}) {
@@ -99,15 +102,21 @@ class _SaleSheetState extends State<_SaleSheet> {
     final bool ready = !cart.isEmpty && !short && !needsRx;
     final TextStyle soft = AppTextStyles.caption.copyWith(color: softText(context));
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
-      if (cart.exchange case final ExchangeDraft x) _ExchangeNote(x, credit: _m(x.credit), onCancel: () => widget.cubit.setExchange(null)),
+      if (cart.exchange case final ExchangeDraft x)
+        _ExchangeNote(x, credit: _m(x.credit), onCancel: () => widget.cubit.setExchange(null)),
       for (final (int i, CartLine line) in cart.lines.indexed)
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
           child: Row(children: <Widget>[
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-                Text(isolateText(line.description), style: AppTextStyles.bodyStrong, maxLines: 2, overflow: TextOverflow.ellipsis),
-                Text(line.quantity == 1 ? _m(line.unitPrice) : '${_m(line.unitPrice)} × ${formatNumber(line.quantity)} = ${_m(line.total)}', style: soft),
+                Text(isolateText(line.description),
+                    style: AppTextStyles.bodyStrong, maxLines: 2, overflow: TextOverflow.ellipsis),
+                Text(
+                    line.quantity == 1
+                        ? _m(line.unitPrice)
+                        : '${_m(line.unitPrice)} × ${formatNumber(line.quantity)} = ${_m(line.total)}',
+                    style: soft),
               ]),
             ),
             RqStepper(
@@ -126,7 +135,9 @@ class _SaleSheetState extends State<_SaleSheet> {
       AmountRow(l.posTotal, _m(bill.total), strong: true),
       if (cart.exchange case final ExchangeDraft x) ...<Widget>[
         AmountRow(l.tillExchangeCredit, '−${_m(x.credit > bill.total ? bill.total : x.credit)}'),
-        back > 0 ? AmountRow(l.tillGiveBack, _m(back), strong: true, color: AppColors.warning) : AmountRow(l.tillToPay, _m(due), strong: true),
+        back > 0
+            ? AmountRow(l.tillGiveBack, _m(back), strong: true, color: AppColors.warning)
+            : AmountRow(l.tillToPay, _m(due), strong: true),
       ],
       if (cart.exchange == null)
         if (_showDiscount)
@@ -156,7 +167,11 @@ class _SaleSheetState extends State<_SaleSheet> {
         else
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: RqButton.ghost(label: l.tillAddDiscount, icon: Icons.percent_rounded, expand: false, onPressed: () => setState(() => _showDiscount = true)),
+            child: RqButton.ghost(
+                label: l.tillAddDiscount,
+                icon: Icons.percent_rounded,
+                expand: false,
+                onPressed: () => setState(() => _showDiscount = true)),
           ),
       const SizedBox(height: AppSpacing.sm),
       RqListRow(
@@ -167,7 +182,10 @@ class _SaleSheetState extends State<_SaleSheet> {
         showChevron: cart.customer == null,
         trailing: cart.customer == null
             ? null
-            : RqIconChip(tooltip: l.tillNoCustomer, onTap: () => widget.cubit.setCustomer(null), child: const Icon(Icons.close_rounded)),
+            : RqIconChip(
+                tooltip: l.tillNoCustomer,
+                onTap: () => widget.cubit.setCustomer(null),
+                child: const Icon(Icons.close_rounded)),
       ),
       const SizedBox(height: AppSpacing.md),
       Text(back > 0 ? l.tillRefundBy : l.ordersHowPaid, style: AppTextStyles.bodyStrong),
@@ -210,9 +228,12 @@ class _SaleSheetState extends State<_SaleSheet> {
       if (cart.exchange == null) ...<Widget>[
         const SizedBox(height: AppSpacing.sm),
         Row(children: <Widget>[
-          Expanded(child: RqButton.secondary(label: l.tillHold, icon: Icons.pause_rounded, onPressed: widget.cubit.hold)),
+          Expanded(
+              child: RqButton.secondary(label: l.tillHold, icon: Icons.pause_rounded, onPressed: widget.cubit.hold)),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(child: RqButton.secondary(label: l.tillPayLater, onPressed: needsRx ? null : () => _sell(cart, later: true))),
+          Expanded(
+              child: RqButton.secondary(
+                  label: l.tillPayLater, onPressed: needsRx ? null : () => _sell(cart, later: true))),
         ]),
       ],
     ]);
@@ -236,7 +257,8 @@ class _ExchangeNote extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
             Text(l.tillExchangeFor(isolateText(draft.invoiceNumber)), style: AppTextStyles.bodyStrong),
-            Text('${draft.items.map(isolateText).join('، ')} · $credit', style: AppTextStyles.caption.copyWith(color: softText(context))),
+            Text('${draft.items.map(isolateText).join('، ')} · $credit',
+                style: AppTextStyles.caption.copyWith(color: softText(context))),
           ]),
         ),
         RqIconChip(tooltip: l.tillCancelExchange, onTap: onCancel, child: const Icon(Icons.close_rounded)),
@@ -268,7 +290,8 @@ Future<void> showHeldSales(BuildContext context, {required String currency, requ
                     cubit.resume(h);
                     Navigator.of(sheet).pop();
                   },
-                  trailing: RqIconChip(tooltip: l.tillDiscard, onTap: () => cubit.discard(h), child: const Icon(Icons.close_rounded)),
+                  trailing: RqIconChip(
+                      tooltip: l.tillDiscard, onTap: () => cubit.discard(h), child: const Icon(Icons.close_rounded)),
                 ),
             ]);
           },

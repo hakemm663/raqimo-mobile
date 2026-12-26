@@ -41,13 +41,20 @@ class _FakeRemote implements PosRemoteDataSource {
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 
   // ---- Unused in these tests ----
-  @override Future<PosShiftModel?> getCurrentShift() => throw UnimplementedError();
-  @override Future<PosShiftModel> openShift(double c) => throw UnimplementedError();
-  @override Future<PosShiftModel> closeShift(double c, {String? notes}) => throw UnimplementedError();
-  @override Future<String> createPosOrder(PosSaleParams p) => throw UnimplementedError();
-  @override Future<ReturnLookupModel?> lookupReturn(String c) => throw UnimplementedError();
-  @override Future<PosReturnModel> recordReturn(PosReturnParams p) => throw UnimplementedError();
-  @override Future<PosExchangeModel> recordExchange(PosExchangeParams p) => throw UnimplementedError();
+  @override
+  Future<PosShiftModel?> getCurrentShift() => throw UnimplementedError();
+  @override
+  Future<PosShiftModel> openShift(double c) => throw UnimplementedError();
+  @override
+  Future<PosShiftModel> closeShift(double c, {String? notes}) => throw UnimplementedError();
+  @override
+  Future<String> createPosOrder(PosSaleParams p) => throw UnimplementedError();
+  @override
+  Future<ReturnLookupModel?> lookupReturn(String c) => throw UnimplementedError();
+  @override
+  Future<PosReturnModel> recordReturn(PosReturnParams p) => throw UnimplementedError();
+  @override
+  Future<PosExchangeModel> recordExchange(PosExchangeParams p) => throw UnimplementedError();
 }
 
 // ---------------------------------------------------------------------------
@@ -59,8 +66,7 @@ PosSaleParams get _params => PosSaleParams(
       paymentMethod: 'cash',
     );
 
-BackendApiException conflict409(String? code) =>
-    BackendApiException(409, 'conflict', code: code);
+BackendApiException conflict409(String? code) => BackendApiException(409, 'conflict', code: code);
 
 Map<String, dynamic> _receiptWith({String invoiceId = 'INV-1'}) => {
       'invoiceNumber': invoiceId,
@@ -85,18 +91,15 @@ void main() {
       final repo = PosRepositoryImpl(remote);
 
       final result = await repo.checkoutPosOrder('ord-1', _params);
-      expect(result.isRight(), isTrue,
-          reason: 'order_already_invoiced should be treated as success');
+      expect(result.isRight(), isTrue, reason: 'order_already_invoiced should be treated as success');
     });
 
     test('code=stock_insufficient → error (never success)', () async {
-      final remote = _FakeRemote()
-        ..checkoutThrows = conflict409('stock_insufficient');
+      final remote = _FakeRemote()..checkoutThrows = conflict409('stock_insufficient');
       final repo = PosRepositoryImpl(remote);
 
       final result = await repo.checkoutPosOrder('ord-1', _params);
-      expect(result.isLeft(), isTrue,
-          reason: 'stock_insufficient is a sale refusal, not a double-submit');
+      expect(result.isLeft(), isTrue, reason: 'stock_insufficient is a sale refusal, not a double-submit');
       result.fold(
         (f) => expect(f, isA<ServerFailure>()),
         (_) => fail('expected failure'),
@@ -104,8 +107,7 @@ void main() {
     });
 
     test('code=batch_insufficient → error', () async {
-      final remote = _FakeRemote()
-        ..checkoutThrows = conflict409('batch_insufficient');
+      final remote = _FakeRemote()..checkoutThrows = conflict409('batch_insufficient');
       final repo = PosRepositoryImpl(remote);
 
       final result = await repo.checkoutPosOrder('ord-1', _params);
@@ -113,8 +115,7 @@ void main() {
     });
 
     test('code=batch_expired → error', () async {
-      final remote = _FakeRemote()
-        ..checkoutThrows = conflict409('batch_expired');
+      final remote = _FakeRemote()..checkoutThrows = conflict409('batch_expired');
       final repo = PosRepositoryImpl(remote);
 
       final result = await repo.checkoutPosOrder('ord-1', _params);
@@ -122,41 +123,35 @@ void main() {
     });
 
     test('code=shift_not_open → error', () async {
-      final remote = _FakeRemote()
-        ..checkoutThrows = conflict409('shift_not_open');
+      final remote = _FakeRemote()..checkoutThrows = conflict409('shift_not_open');
       final repo = PosRepositoryImpl(remote);
 
       final result = await repo.checkoutPosOrder('ord-1', _params);
       expect(result.isLeft(), isTrue);
     });
 
-    test('code=null + receipt has invoiceId → success (network lost response)',
-        () async {
+    test('code=null + receipt has invoiceId → success (network lost response)', () async {
       final remote = _FakeRemote()
         ..checkoutThrows = conflict409(null)
         ..receiptData = _receiptWith(invoiceId: 'inv-2');
       final repo = PosRepositoryImpl(remote);
 
       final result = await repo.checkoutPosOrder('ord-1', _params);
-      expect(result.isRight(), isTrue,
-          reason: 'no code but invoice exists → assume already invoiced');
+      expect(result.isRight(), isTrue, reason: 'no code but invoice exists → assume already invoiced');
     });
 
-    test('code=null + receipt has empty invoiceId → error (not proven paid)',
-        () async {
+    test('code=null + receipt has empty invoiceId → error (not proven paid)', () async {
       final remote = _FakeRemote()
         ..checkoutThrows = conflict409(null)
         ..receiptData = _receiptWith(invoiceId: '');
       final repo = PosRepositoryImpl(remote);
 
       final result = await repo.checkoutPosOrder('ord-1', _params);
-      expect(result.isLeft(), isTrue,
-          reason: 'no invoice id in receipt means sale was not confirmed');
+      expect(result.isLeft(), isTrue, reason: 'no invoice id in receipt means sale was not confirmed');
     });
 
     test('unknown 409 code → error', () async {
-      final remote = _FakeRemote()
-        ..checkoutThrows = conflict409('some_future_conflict_code');
+      final remote = _FakeRemote()..checkoutThrows = conflict409('some_future_conflict_code');
       final repo = PosRepositoryImpl(remote);
 
       final result = await repo.checkoutPosOrder('ord-1', _params);

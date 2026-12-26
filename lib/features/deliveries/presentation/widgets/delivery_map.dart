@@ -94,9 +94,8 @@ class _DeliveryMapState extends State<DeliveryMap> {
           myLocationEnabled: widget.showMyLocation && _locationGranted,
           myLocationTrackingMode: MyLocationTrackingMode.none,
           // The map asserts when compass is asked for without a location.
-          myLocationRenderMode: widget.showMyLocation && _locationGranted
-              ? MyLocationRenderMode.compass
-              : MyLocationRenderMode.normal,
+          myLocationRenderMode:
+              widget.showMyLocation && _locationGranted ? MyLocationRenderMode.compass : MyLocationRenderMode.normal,
           // Attribution required by the OpenStreetMap tile license.
           attributionButtonPosition: AttributionButtonPosition.bottomRight,
           compassEnabled: false,
@@ -178,7 +177,10 @@ class _DeliveryMapState extends State<DeliveryMap> {
           southwest: LatLng(minLat, minLng),
           northeast: LatLng(maxLat, maxLng),
         ),
-        top: 48, bottom: 48, left: 32, right: 32,
+        top: 48,
+        bottom: 48,
+        left: 32,
+        right: 32,
       ),
     );
   }

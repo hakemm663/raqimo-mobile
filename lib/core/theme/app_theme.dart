@@ -14,7 +14,8 @@ abstract final class AppTheme {
 
   /// The dark theme for a page that lies on [RqSky]: its own background is
   /// clear, so the stars show.
-  static final ThemeData darkOnSky = _build(brightness: Brightness.dark).copyWith(scaffoldBackgroundColor: Colors.transparent);
+  static final ThemeData darkOnSky =
+      _build(brightness: Brightness.dark).copyWith(scaffoldBackgroundColor: Colors.transparent);
 
   static ThemeData _build({required Brightness brightness}) {
     final bool isDark = brightness == Brightness.dark;
@@ -32,19 +33,15 @@ abstract final class AppTheme {
     );
 
     final Color onSurface = colorScheme.onSurface;
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
     final Color surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final Color inset =
-        isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceAlt;
+    final Color inset = isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceAlt;
     final Color border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
     // A field edge must be visible against the inset fill — stronger than the
     // soft card hairline, matching RqField.
-    final Color fieldBorder = isDark
-        ? Colors.white.withValues(alpha: 0.14)
-        : const Color(0xFF0B1220).withValues(alpha: 0.16);
-    final Color scaffoldBg =
-        isDark ? AppColors.darkBackground : AppColors.lightBackground;
+    final Color fieldBorder =
+        isDark ? Colors.white.withValues(alpha: 0.14) : const Color(0xFF0B1220).withValues(alpha: 0.16);
+    final Color scaffoldBg = isDark ? AppColors.darkBackground : AppColors.lightBackground;
     const double rInput = 14;
     OutlineInputBorder inputBorder(Color c, [double w = 1]) => OutlineInputBorder(
           borderRadius: BorderRadius.circular(rInput),
@@ -110,8 +107,7 @@ abstract final class AppTheme {
         side: BorderSide(color: border),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
         labelStyle: AppTextStyles.caption.copyWith(color: secondary),
-        secondaryLabelStyle:
-            AppTextStyles.caption.copyWith(color: AppColors.brandTeal),
+        secondaryLabelStyle: AppTextStyles.caption.copyWith(color: AppColors.brandTeal),
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: scaffoldBg,
@@ -140,11 +136,10 @@ abstract final class AppTheme {
       ),
       switchTheme: SwitchThemeData(
         thumbColor: const WidgetStatePropertyAll<Color>(Colors.white),
-        trackColor: WidgetStateProperty.resolveWith<Color>((Set<WidgetState> s) =>
-            s.contains(WidgetState.selected) ? AppColors.brand : inset),
-        trackOutlineColor:
-            WidgetStateProperty.resolveWith<Color>((Set<WidgetState> s) =>
-                s.contains(WidgetState.selected) ? Colors.transparent : border),
+        trackColor: WidgetStateProperty.resolveWith<Color>(
+            (Set<WidgetState> s) => s.contains(WidgetState.selected) ? AppColors.brand : inset),
+        trackOutlineColor: WidgetStateProperty.resolveWith<Color>(
+            (Set<WidgetState> s) => s.contains(WidgetState.selected) ? Colors.transparent : border),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: surface,

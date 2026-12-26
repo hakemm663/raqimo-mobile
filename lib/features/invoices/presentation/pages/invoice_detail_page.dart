@@ -53,8 +53,7 @@ class _InvoiceDetailView extends StatelessWidget {
             ),
           ),
         InvoiceDetailLoaded() => InvoiceDetailBody(state: state),
-        InvoiceDetailActing(:final InvoiceDetailLoaded previous) =>
-          InvoiceDetailBody(state: previous),
+        InvoiceDetailActing(:final InvoiceDetailLoaded previous) => InvoiceDetailBody(state: previous),
       },
     );
   }

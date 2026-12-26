@@ -88,19 +88,9 @@ final InvoiceDetailLoaded _fakeState = InvoiceDetailLoaded(
     ),
   ],
   events: <InvoiceEvent>[
-    InvoiceEvent(
-        id: 'e3',
-        type: 'viewed',
-        createdAt: DateTime(2026, 12, 14, 10)),
-    InvoiceEvent(
-        id: 'e2',
-        type: 'delivered',
-        channel: 'whatsapp',
-        createdAt: DateTime(2026, 12, 2, 9)),
-    InvoiceEvent(
-        id: 'e1',
-        type: 'sent',
-        createdAt: DateTime(2026, 12, 1, 15)),
+    InvoiceEvent(id: 'e3', type: 'viewed', createdAt: DateTime(2026, 12, 14, 10)),
+    InvoiceEvent(id: 'e2', type: 'delivered', channel: 'whatsapp', createdAt: DateTime(2026, 12, 2, 9)),
+    InvoiceEvent(id: 'e1', type: 'sent', createdAt: DateTime(2026, 12, 1, 15)),
   ],
 );
 
@@ -113,15 +103,13 @@ Future<void> _loadFonts() async {
   Future<void> load(String family, Iterable<String> files) {
     final FontLoader loader = FontLoader(family);
     for (final String f in files) {
-      loader.addFont(
-          File(f).readAsBytes().then((Uint8List b) => ByteData.sublistView(b)));
+      loader.addFont(File(f).readAsBytes().then((Uint8List b) => ByteData.sublistView(b)));
     }
     return loader.load();
   }
 
   const List<String> w = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
-  await load('Plus Jakarta Sans',
-      w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
+  await load('Plus Jakarta Sans', w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
   await load('Cairo', w.map((String x) => 'assets/fonts/Cairo-$x.ttf'));
   final String? icons = Platform.environment['ICON_FONT'];
   if (icons != null) await load('MaterialIcons', <String>[icons]);
@@ -131,11 +119,9 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final RenderRepaintBoundary box =
-        _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary box = _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image img = await box.toImage(pixelRatio: 2);
-    final ByteData? png =
-        await img.toByteData(format: ui.ImageByteFormat.png);
+    final ByteData? png = await img.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
 }

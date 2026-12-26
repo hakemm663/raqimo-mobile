@@ -79,8 +79,8 @@ void main() {
       final List<SmartTip> tips = _tips(SmartTipsInput(
         summary: _summary(revenue: 10000, collected: 6000, collectionRate: 60),
       ));
-      final SmartTip t = tips.firstWhere((x) =>
-          x.action == SmartTipAction.invoices && x.messageEn.contains('collected'));
+      final SmartTip t =
+          tips.firstWhere((x) => x.action == SmartTipAction.invoices && x.messageEn.contains('collected'));
       expect(t.messageEn, contains('60%'));
       expect(t.messageEn, contains('EGP 4,000'));
     });

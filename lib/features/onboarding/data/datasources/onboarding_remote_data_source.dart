@@ -40,8 +40,7 @@ class OnboardingRemoteDataSourceImpl implements OnboardingRemoteDataSource {
   }
 
   @override
-  Future<OnboardingSteps> getSteps() async =>
-      _parse(await _client.get('/workspace/onboarding-steps'));
+  Future<OnboardingSteps> getSteps() async => _parse(await _client.get('/workspace/onboarding-steps'));
 
   @override
   Future<OnboardingSteps> skipStep(String key) async {

@@ -24,7 +24,13 @@ typedef PaperRow = ({String label, String value, bool strong});
 
 /// Paper is paper: black on white in both themes, as it will be printed.
 class ReceiptPaper extends StatelessWidget {
-  const ReceiptPaper({required this.shop, required this.meta, required this.items, required this.rows, required this.footer, super.key});
+  const ReceiptPaper(
+      {required this.shop,
+      required this.meta,
+      required this.items,
+      required this.rows,
+      required this.footer,
+      super.key});
   final String shop;
   final List<String> meta;
   final List<PaperRow> items;
@@ -48,10 +54,12 @@ class ReceiptPaper extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: const BoxDecoration(color: AppColors.lightSurface, borderRadius: BorderRadius.all(Radius.circular(AppRadius.card))),
+      decoration: const BoxDecoration(
+          color: AppColors.lightSurface, borderRadius: BorderRadius.all(Radius.circular(AppRadius.card))),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
         Text(shop, style: AppTextStyles.title.copyWith(color: AppColors.lightTextPrimary), textAlign: TextAlign.center),
-        for (final String m in meta) if (m.isNotEmpty) Text(m, style: ink, textAlign: TextAlign.center),
+        for (final String m in meta)
+          if (m.isNotEmpty) Text(m, style: ink, textAlign: TextAlign.center),
         Divider(height: AppSpacing.xl, color: AppColors.lightBorder),
         ...items.map(line),
         Divider(height: AppSpacing.xl, color: AppColors.lightBorder),
@@ -82,7 +90,9 @@ class SaleDoneSheet extends StatelessWidget {
     final bool later = done.params.payLater;
     return _Done(
       amount: m(due),
-      note: later ? l.tillNotPaidYet : (r?.invoiceNumber == null ? l.tillStockUpdated : '${l.posInvoiceNumber} ${isolateText(r!.invoiceNumber!)}'),
+      note: later
+          ? l.tillNotPaidYet
+          : (r?.invoiceNumber == null ? l.tillStockUpdated : '${l.posInvoiceNumber} ${isolateText(r!.invoiceNumber!)}'),
       action: l.posNewSale,
       callout: (swap?.refund ?? 0) > 0
           ? (l.tillGiveBack, m(swap!.refund))
@@ -94,7 +104,11 @@ class SaleDoneSheet extends StatelessWidget {
           : ReceiptPaper(
               shop: _shop(context, r) ?? shopName,
               meta: <String>[
-                <String?>[r.shopAddress, r.shopPhone].nonNulls.where((String s) => s.isNotEmpty).map(isolateText).join(' · '),
+                <String?>[r.shopAddress, r.shopPhone]
+                    .nonNulls
+                    .where((String s) => s.isNotEmpty)
+                    .map(isolateText)
+                    .join(' · '),
                 if ((r.taxNumber ?? '').isNotEmpty) l.tillTaxNumber(isolateText(r.taxNumber!)),
                 '${l.posInvoiceNumber} ${isolateText(r.invoiceNumber ?? r.orderNumber ?? '')}',
                 formatDateTime(r.issuedAt),
@@ -106,11 +120,18 @@ class SaleDoneSheet extends StatelessWidget {
               rows: <PaperRow>[
                 if (r.vat > 0 || r.discount > 0) (label: l.posSubtotal, value: m(r.subtotal), strong: false),
                 if (r.discount > 0) (label: l.posDiscount, value: '−${m(r.discount)}', strong: false),
-                if (r.vat > 0) (label: r.vatMixed ? l.posVat : l.tillVatRate(formatNumber(r.vatRate)), value: m(r.vat), strong: false),
+                if (r.vat > 0)
+                  (
+                    label: r.vatMixed ? l.posVat : l.tillVatRate(formatNumber(r.vatRate)),
+                    value: m(r.vat),
+                    strong: false
+                  ),
                 (label: l.posTotal, value: m(r.total), strong: true),
                 for (final p in r.payments)
                   (
-                    label: swap != null && p.method == 'other' ? l.tillExchangeCredit : '${l.posPaid} · ${methodLabel(l, p.method)}',
+                    label: swap != null && p.method == 'other'
+                        ? l.tillExchangeCredit
+                        : '${l.posPaid} · ${methodLabel(l, p.method)}',
                     value: m(p.amount),
                     strong: false
                   ),
@@ -156,7 +177,11 @@ class RefundDoneSheet extends StatelessWidget {
         ],
         items: <PaperRow>[
           for (final PosReturnItemLine i in r.items)
-            (label: '${isolateText(i.description)} × ${formatNumber(i.quantity)}', value: m(i.lineTotal), strong: false),
+            (
+              label: '${isolateText(i.description)} × ${formatNumber(i.quantity)}',
+              value: m(i.lineTotal),
+              strong: false
+            ),
         ],
         rows: <PaperRow>[
           if (r.vatAmount > 0) (label: l.posSubtotal, value: m(r.subtotal), strong: false),
@@ -170,7 +195,8 @@ class RefundDoneSheet extends StatelessWidget {
 }
 
 class _Done extends StatefulWidget {
-  const _Done({required this.amount, required this.note, required this.action, required this.callout, required this.paper});
+  const _Done(
+      {required this.amount, required this.note, required this.action, required this.callout, required this.paper});
   final String amount;
   final String note;
   final String action;

@@ -72,9 +72,7 @@ class _TeamViewState extends State<_TeamView> {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: Navigator.of(context).canPop()
-          ? RqAppBar(title: l.teamTitle)
-          : RqBrandBar(title: l.teamTitle),
+      appBar: Navigator.of(context).canPop() ? RqAppBar(title: l.teamTitle) : RqBrandBar(title: l.teamTitle),
       body: BlocConsumer<TeamBoardCubit, TeamBoardState>(
         listener: (BuildContext ctx, TeamBoardState s) {
           if (s case TeamBoardLoaded(:final Failure actionError?)) {
@@ -92,8 +90,7 @@ class _TeamViewState extends State<_TeamView> {
           TeamBoardLoaded(:final TeamBoard data, :final bool busy) => RqRefresh(
               onRefresh: () => ctx.read<TeamBoardCubit>().load(quiet: true),
               child: ListView(
-                padding: EdgeInsets.fromLTRB(
-                    AppSpacing.lg, AppSpacing.md, AppSpacing.lg, pageBottomPadding(ctx)),
+                padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, pageBottomPadding(ctx)),
                 children: <Widget>[
                   _NowSummary(
                     overview: data.overview,
@@ -165,8 +162,7 @@ String _personLabel(AppLocalizations l, TeamState s) => switch (s) {
       TeamState.notIn => l.teamOneNotIn,
     };
 
-RqStatusTone _stateTone(TeamState s) =>
-    _states.firstWhere(((TeamState, RqStatusTone) e) => e.$1 == s).$2;
+RqStatusTone _stateTone(TeamState s) => _states.firstWhere(((TeamState, RqStatusTone) e) => e.$1 == s).$2;
 
 class _NowSummary extends StatelessWidget {
   const _NowSummary({required this.overview, required this.selected, required this.onSelect});
@@ -228,9 +224,8 @@ class _MapSection extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return board.geofence.fold(
       (Failure f) => _MapError(message: failureText(l, f)),
-      (CompanyGeofence? g) => g == null
-          ? _SetWorkplace(board: board)
-          : _LiveMap(geofence: g, locations: board.locations),
+      (CompanyGeofence? g) =>
+          g == null ? _SetWorkplace(board: board) : _LiveMap(geofence: g, locations: board.locations),
     );
   }
 }
@@ -334,8 +329,7 @@ class _SetWorkplaceState extends State<_SetWorkplace> {
           label: l.teamRadius,
           value: _radius,
           options: <RqSelectOption<int>>[
-            for (final int m in _options)
-              RqSelectOption<int>(value: m, label: l.teamRadiusMeters(m)),
+            for (final int m in _options) RqSelectOption<int>(value: m, label: l.teamRadiusMeters(m)),
           ],
           onChanged: (int? m) => setState(() => _radius = m ?? _radius),
         ),
@@ -396,8 +390,7 @@ class _PeopleListState extends State<_PeopleList> {
     final List<TeamDirectoryEntry> people = widget.overview.directory.where((TeamDirectoryEntry e) {
       if (widget.filter != null && e.state != widget.filter) return false;
       if (q.isEmpty) return true;
-      return (e.fullName ?? '').toLowerCase().contains(q) ||
-          (e.jobTitle ?? '').toLowerCase().contains(q);
+      return (e.fullName ?? '').toLowerCase().contains(q) || (e.jobTitle ?? '').toLowerCase().contains(q);
     }).toList();
 
     if (widget.overview.directory.isEmpty) {
@@ -545,8 +538,13 @@ class _LeaveCard extends StatelessWidget {
 // ── Add employee ─────────────────────────────────────────────────────────────
 
 const List<WorkRole> _roles = <WorkRole>[
-  WorkRole.staff, WorkRole.sales, WorkRole.cashier,
-  WorkRole.courier, WorkRole.accountant, WorkRole.admin, WorkRole.viewer,
+  WorkRole.staff,
+  WorkRole.sales,
+  WorkRole.cashier,
+  WorkRole.courier,
+  WorkRole.accountant,
+  WorkRole.admin,
+  WorkRole.viewer,
 ];
 
 class _AddEmployeeForm extends StatefulWidget {

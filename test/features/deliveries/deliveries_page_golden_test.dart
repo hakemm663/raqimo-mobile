@@ -54,9 +54,11 @@ final List<Delivery> _ownerData = <Delivery>[
   ),
   // delivered item — local filter must exclude it from active view
   const Delivery(
-    id: '3', status: 'delivered',
+    id: '3',
+    status: 'delivered',
     recipientName: 'Mohamed Ali',
-    address: '7 El Korba', city: 'Heliopolis',
+    address: '7 El Korba',
+    city: 'Heliopolis',
     orderNumber: 'ORD-003',
     courierId: 'cid-abc123',
   ),
@@ -65,22 +67,30 @@ final List<Delivery> _ownerData = <Delivery>[
 // Courier has 3 items: 1 active next stop + 1 assigned later + 1 delivered
 final List<Delivery> _courierData = <Delivery>[
   const Delivery(
-    id: '10', status: 'in_transit',
-    recipientName: 'Khalid Ibrahim', recipientPhone: '+201112223344',
-    address: '55 Nasr Road', city: 'Nasr City',
+    id: '10',
+    status: 'in_transit',
+    recipientName: 'Khalid Ibrahim',
+    recipientPhone: '+201112223344',
+    address: '55 Nasr Road',
+    city: 'Nasr City',
     orderNumber: 'ORD-010',
-    destLat: 30.0708, destLng: 31.3268,
+    destLat: 30.0708,
+    destLng: 31.3268,
   ),
   const Delivery(
-    id: '11', status: 'assigned',
+    id: '11',
+    status: 'assigned',
     recipientName: 'Nada Samir',
-    address: '21 Abbas El Akkad', city: 'Cairo',
+    address: '21 Abbas El Akkad',
+    city: 'Cairo',
     orderNumber: 'ORD-011',
   ),
   const Delivery(
-    id: '12', status: 'delivered',
+    id: '12',
+    status: 'delivered',
     recipientName: 'Youssef Fawzi',
-    address: '3 Makram Ebeid', city: 'Cairo',
+    address: '3 Makram Ebeid',
+    city: 'Cairo',
     orderNumber: 'ORD-012',
   ),
 ];
@@ -93,7 +103,8 @@ class _FakeRepo implements WorkspaceRepository, LocationRepository {
   Future<Either<Failure, List<Delivery>>> deliveries({
     required bool mine,
     required bool active,
-  }) async => right(_data);
+  }) async =>
+      right(_data);
 
   @override
   Future<Either<Failure, Delivery>> deliveryProgress(
@@ -101,34 +112,30 @@ class _FakeRepo implements WorkspaceRepository, LocationRepository {
     String status, {
     String? note,
     GeoPoint? at,
-  }) async => right(const Delivery(id: '1', status: 'picked_up'));
+  }) async =>
+      right(const Delivery(id: '1', status: 'picked_up'));
 
   @override
-  Future<Either<Failure, Unit>> pingLocation(String id, GeoPoint at) async =>
-      right(unit);
+  Future<Either<Failure, Unit>> pingLocation(String id, GeoPoint at) async => right(unit);
 
   @override
-  Future<Either<Failure, List<TeamMember>>> team() async =>
-      right(const <TeamMember>[]);
+  Future<Either<Failure, List<TeamMember>>> team() async => right(const <TeamMember>[]);
 
   @override
-  Future<Either<Failure, Delivery>> assignCourier(
-          String id, String? courierUserId) async =>
+  Future<Either<Failure, Delivery>> assignCourier(String id, String? courierUserId) async =>
       right(const Delivery(id: '1', status: 'assigned'));
 
   @override
   Future<GeoPoint?> current() async => null;
 
   @override
-  dynamic noSuchMethod(Invocation i) =>
-      throw UnimplementedError('${i.memberName}');
+  dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
 /// Never asked for anything: the page only reads the unread count.
 class _FakeInbox implements NotificationsRepository, WorkspaceRepository {
   @override
-  dynamic noSuchMethod(Invocation i) =>
-      throw UnimplementedError('${i.memberName}');
+  dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
 class _NewDeliveryRepo
@@ -137,7 +144,13 @@ class _NewDeliveryRepo
   @override
   Future<Either<Failure, OrderBatch>> getOrders(OrdersView view, {int offset = 0}) async => right((
         orders: <CommerceOrder>[
-          CommerceOrder(id: 'o', orderNumber: 'ORD-021', status: OrderStatus.ready, customerName: 'Sample customer', total: 850, createdAt: DateTime(2026, 12, 25)),
+          CommerceOrder(
+              id: 'o',
+              orderNumber: 'ORD-021',
+              status: OrderStatus.ready,
+              customerName: 'Sample customer',
+              total: 850,
+              createdAt: DateTime(2026, 12, 25)),
         ],
         hasMore: false,
       ));
@@ -149,6 +162,7 @@ class _NewDeliveryRepo
     created = delivery;
     return right(const DeliveryDetail(id: 'd', status: 'pending'));
   }
+
   @override
   dynamic noSuchMethod(Invocation i) => i.memberName == #geofence || i.memberName == #companyGeofence
       ? Future<Either<Failure, CompanyGeofence?>>.value(right(null))
@@ -157,15 +171,14 @@ class _NewDeliveryRepo
 
 DeliveriesCubit _ownerCubit() {
   final _FakeRepo r = _FakeRepo(_ownerData);
-  return DeliveriesCubit(GetDeliveries(r), UpdateDeliveryProgress(r),
-      PingDeliveryLocation(r), GetCurrentPosition(r), AssignCourier(r), GetTeam(r));
+  return DeliveriesCubit(GetDeliveries(r), UpdateDeliveryProgress(r), PingDeliveryLocation(r), GetCurrentPosition(r),
+      AssignCourier(r), GetTeam(r));
 }
 
 DeliveriesCubit _courierCubit() {
   final _FakeRepo r = _FakeRepo(_courierData);
-  final DeliveriesCubit c = DeliveriesCubit(GetDeliveries(r),
-      UpdateDeliveryProgress(r), PingDeliveryLocation(r), GetCurrentPosition(r),
-      AssignCourier(r), GetTeam(r))
+  final DeliveriesCubit c = DeliveriesCubit(GetDeliveries(r), UpdateDeliveryProgress(r), PingDeliveryLocation(r),
+      GetCurrentPosition(r), AssignCourier(r), GetTeam(r))
     ..mine = true;
   return c;
 }
@@ -197,11 +210,16 @@ Future<void> _pump(
         create: (_) {
           final _FakeInbox r = _FakeInbox();
           return NotificationsCubit(
-              GetNotifications(r), MarkNotificationRead(r),
-              MarkAllNotificationsRead(r), RegisterPushDevice(r),
-              UnregisterPushDevice(r), WatchPushes(r),
-              WatchLiveNotifications(r), SetLiveNotifications(r),
-              GetWorkspaceAccess(r), RequestPushPermission(r));
+              GetNotifications(r),
+              MarkNotificationRead(r),
+              MarkAllNotificationsRead(r),
+              RegisterPushDevice(r),
+              UnregisterPushDevice(r),
+              WatchPushes(r),
+              WatchLiveNotifications(r),
+              SetLiveNotifications(r),
+              GetWorkspaceAccess(r),
+              RequestPushPermission(r));
         },
         child: page,
       ),
@@ -214,11 +232,9 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final RenderRepaintBoundary box =
-        _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary box = _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image image = await box.toImage(pixelRatio: 2);
-    final ByteData? png =
-        await image.toByteData(format: ui.ImageByteFormat.png);
+    final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
     print('Saved: $dir/$name.png');
   });
@@ -229,16 +245,13 @@ Future<void> _loadFonts() async {
   Future<void> load(String family, Iterable<String> files) {
     final FontLoader loader = FontLoader(family);
     for (final String f in files) {
-      loader.addFont(File(f)
-          .readAsBytes()
-          .then((List<int> b) => ByteData.sublistView(b as Uint8List)));
+      loader.addFont(File(f).readAsBytes().then((List<int> b) => ByteData.sublistView(b as Uint8List)));
     }
     return loader.load();
   }
 
   const List<String> w = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
-  await load('Plus Jakarta Sans',
-      w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
+  await load('Plus Jakarta Sans', w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
   await load('Cairo', w.map((String x) => 'assets/fonts/Cairo-$x.ttf'));
   final String? icons = Platform.environment['ICON_FONT'];
   if (icons != null) await load('MaterialIcons', <String>[icons]);
@@ -249,22 +262,16 @@ void main() {
 
   // The native map and location plugins do not exist in tests.
   setUp(() {
-    final TestDefaultBinaryMessenger m = TestWidgetsFlutterBinding
-        .instance.defaultBinaryMessenger;
-    m.setMockMethodCallHandler(
-        SystemChannels.platform_views, (MethodCall _) async => 1);
-    m.setMockMethodCallHandler(
-        const MethodChannel('flutter.baseflow.com/geolocator'),
-        (MethodCall _) async => false);
+    final TestDefaultBinaryMessenger m = TestWidgetsFlutterBinding.instance.defaultBinaryMessenger;
+    m.setMockMethodCallHandler(SystemChannels.platform_views, (MethodCall _) async => 1);
+    m.setMockMethodCallHandler(const MethodChannel('flutter.baseflow.com/geolocator'), (MethodCall _) async => false);
   });
 
   testWidgets('deliveries owner — dark EN', (WidgetTester tester) async {
     final DeliveriesCubit cubit = _ownerCubit();
     await cubit.load();
     await _pump(tester,
-        page: DeliveriesPage.buildForTest(cubit: cubit),
-        mode: ThemeMode.dark,
-        locale: const Locale('en'));
+        page: DeliveriesPage.buildForTest(cubit: cubit), mode: ThemeMode.dark, locale: const Locale('en'));
     await _save(tester, 'deliveries_owner_dark_en');
     expect(find.byType(Scaffold), findsOneWidget);
     // The board refreshes itself while couriers are out: stop its timer.
@@ -275,9 +282,7 @@ void main() {
     final DeliveriesCubit cubit = _courierCubit();
     await cubit.load();
     await _pump(tester,
-        page: DeliveriesPage.buildForTest(mine: true, cubit: cubit),
-        mode: ThemeMode.light,
-        locale: const Locale('ar'));
+        page: DeliveriesPage.buildForTest(mine: true, cubit: cubit), mode: ThemeMode.light, locale: const Locale('ar'));
     await _save(tester, 'deliveries_courier_light_ar');
     expect(find.byType(Scaffold), findsOneWidget);
     // Close cubit before framework checks for pending timers.
@@ -288,8 +293,7 @@ void main() {
     TeamMap.debugDisableMap = true;
     addTearDown(() => TeamMap.debugDisableMap = false);
     final _NewDeliveryRepo r = _NewDeliveryRepo();
-    final NewDeliveryCubit cubit = NewDeliveryCubit(
-        GetOrders(r), GetTeam(r), GetCompanyGeofence(r), CreateDelivery(r));
+    final NewDeliveryCubit cubit = NewDeliveryCubit(GetOrders(r), GetTeam(r), GetCompanyGeofence(r), CreateDelivery(r));
     addTearDown(cubit.close);
     await cubit.load();
     await _pump(tester, page: NewDeliveryPage.buildForTest(cubit));

@@ -74,72 +74,71 @@ class _CreateTaskFormState extends State<_CreateTaskForm> {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          RqField(controller: _title, label: l.tasksTitleHint, textInputAction: TextInputAction.next),
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        RqField(controller: _title, label: l.tasksTitleHint, textInputAction: TextInputAction.next),
+        const SizedBox(height: AppSpacing.md),
+        RqField(controller: _details, label: l.tasksDetailsLabel, maxLines: 3),
+        const SizedBox(height: AppSpacing.md),
+        RqSelect<String>(
+          label: l.tasksPriorityLabel,
+          value: _priority,
+          onChanged: (String v) => setState(() => _priority = v),
+          options: <RqSelectOption<String>>[
+            for (final String p in kTaskPriorities) RqSelectOption<String>(value: p, label: taskPriorityText(l, p)),
+          ],
+        ),
+        if (widget.data.projects.isNotEmpty) ...<Widget>[
           const SizedBox(height: AppSpacing.md),
-          RqField(controller: _details, label: l.tasksDetailsLabel, maxLines: 3),
-          const SizedBox(height: AppSpacing.md),
-          RqSelect<String>(
-            label: l.tasksPriorityLabel,
-            value: _priority,
-            onChanged: (String v) => setState(() => _priority = v),
-            options: <RqSelectOption<String>>[
-              for (final String p in kTaskPriorities)
-                RqSelectOption<String>(value: p, label: taskPriorityText(l, p)),
+          RqSelect<String?>(
+            label: l.tasksProjectLabel,
+            value: _projectId,
+            onChanged: (String? v) => setState(() => _projectId = v),
+            options: <RqSelectOption<String?>>[
+              RqSelectOption<String?>(value: null, label: l.tasksNoProject),
+              for (final p in widget.data.projects) RqSelectOption<String?>(value: p.id, label: p.name),
             ],
           ),
-          if (widget.data.projects.isNotEmpty) ...<Widget>[
-            const SizedBox(height: AppSpacing.md),
-            RqSelect<String?>(
-              label: l.tasksProjectLabel,
-              value: _projectId,
-              onChanged: (String? v) => setState(() => _projectId = v),
-              options: <RqSelectOption<String?>>[
-                RqSelectOption<String?>(value: null, label: l.tasksNoProject),
-                for (final p in widget.data.projects) RqSelectOption<String?>(value: p.id, label: p.name),
-              ],
-            ),
-          ],
-          if (widget.data.access.isManager && _members(widget.data).isNotEmpty) ...<Widget>[
-            const SizedBox(height: AppSpacing.md),
-            RqSelect<String?>(
-              label: l.tasksAssigneeLabel,
-              value: _assigneeId,
-              onChanged: (String? v) => setState(() => _assigneeId = v),
-              options: <RqSelectOption<String?>>[
-                RqSelectOption<String?>(value: null, label: l.tasksAssignMe),
-                for (final (String id, String name) in _members(widget.data))
-                  RqSelectOption<String?>(value: id, label: name),
-              ],
-            ),
-          ],
+        ],
+        if (widget.data.access.isManager && _members(widget.data).isNotEmpty) ...<Widget>[
           const SizedBox(height: AppSpacing.md),
-          RqDatePicker(
-            label: l.tasksDueLabel,
-            valueLabel: _due == null ? null : formatDate(_due!),
-            initialDate: _due,
-            firstDate: DateTime.now(),
-            lastDate: DateTime.now().add(const Duration(days: 730)),
-            doneLabel: l.taskSave,
-            onChanged: (DateTime d) => setState(() => _due = d),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          if (_error case final Failure error) ...<Widget>[
-            Text(failureText(l, error), style: AppTextStyles.caption.copyWith(color: AppColors.negative)),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-          ValueListenableBuilder<TextEditingValue>(
-            valueListenable: _title,
-            builder: (_, TextEditingValue v, __) => RqButton.primary(
-              label: l.tasksAddAction,
-              loading: _submitting,
-              onPressed: v.text.trim().isEmpty || _submitting ? null : _submit,
-            ),
+          RqSelect<String?>(
+            label: l.tasksAssigneeLabel,
+            value: _assigneeId,
+            onChanged: (String? v) => setState(() => _assigneeId = v),
+            options: <RqSelectOption<String?>>[
+              RqSelectOption<String?>(value: null, label: l.tasksAssignMe),
+              for (final (String id, String name) in _members(widget.data))
+                RqSelectOption<String?>(value: id, label: name),
+            ],
           ),
         ],
-      );
+        const SizedBox(height: AppSpacing.md),
+        RqDatePicker(
+          label: l.tasksDueLabel,
+          valueLabel: _due == null ? null : formatDate(_due!),
+          initialDate: _due,
+          firstDate: DateTime.now(),
+          lastDate: DateTime.now().add(const Duration(days: 730)),
+          doneLabel: l.taskSave,
+          onChanged: (DateTime d) => setState(() => _due = d),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        if (_error case final Failure error) ...<Widget>[
+          Text(failureText(l, error), style: AppTextStyles.caption.copyWith(color: AppColors.negative)),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        ValueListenableBuilder<TextEditingValue>(
+          valueListenable: _title,
+          builder: (_, TextEditingValue v, __) => RqButton.primary(
+            label: l.tasksAddAction,
+            loading: _submitting,
+            onPressed: v.text.trim().isEmpty || _submitting ? null : _submit,
+          ),
+        ),
+      ],
+    );
   }
 }
 

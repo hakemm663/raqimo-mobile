@@ -14,7 +14,8 @@ AiBrief briefFromJson(Map<String, dynamic> j) => AiBrief(
       about: _text(j['about']),
       idealCustomer: _text(j['idealCustomer']),
       questions: <LeadQuestion>[
-        for (final Object? q in j['qualifyingQuestions'] is List ? j['qualifyingQuestions'] as List<Object?> : const <Object?>[])
+        for (final Object? q
+            in j['qualifyingQuestions'] is List ? j['qualifyingQuestions'] as List<Object?> : const <Object?>[])
           if (q is Map && _textOrNull(q['key']) != null && _textOrNull(q['question']) != null)
             LeadQuestion(key: _text(q['key']), question: _text(q['question']), required: q['required'] == true),
       ],

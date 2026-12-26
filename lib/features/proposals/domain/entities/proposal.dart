@@ -15,7 +15,8 @@ enum ProposalStatus {
 }
 
 class ProposalLine {
-  const ProposalLine({required this.description, required this.quantity, required this.unitPrice, this.descriptionAr, this.productId});
+  const ProposalLine(
+      {required this.description, required this.quantity, required this.unitPrice, this.descriptionAr, this.productId});
   final String description;
   final double quantity;
   final double unitPrice;
@@ -110,7 +111,8 @@ class ProposalDraft {
 }
 
 /// What waits for the client, and what is won but not invoiced, in one currency.
-({double waiting, int waitingCount, double toInvoice, int toInvoiceCount}) proposalTotals(List<Proposal> all, String currency) {
+({double waiting, int waitingCount, double toInvoice, int toInvoiceCount}) proposalTotals(
+    List<Proposal> all, String currency) {
   double waiting = 0, toInvoice = 0;
   int waitingCount = 0, toInvoiceCount = 0;
   for (final Proposal p in all) {

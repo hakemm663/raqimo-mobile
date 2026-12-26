@@ -28,13 +28,17 @@ class OwnerOwedBlock extends StatelessWidget {
           return switch (state.owed) {
             SectionLoading<OwedData>() => const RqCard(child: SizedBox(height: 120, child: RqSkeletonList(lines: 3))),
             SectionOffline<OwedData>() => RqErrorState.offline(
-                title: l.offlineStateTitle, message: l.offlineStateBody,
-                retryLabel: l.retry, onRetry: () => context.read<OwnerHomeCubit>().load()),
+                title: l.offlineStateTitle,
+                message: l.offlineStateBody,
+                retryLabel: l.retry,
+                onRetry: () => context.read<OwnerHomeCubit>().load()),
             SectionError<OwedData>(:final String message) => RqErrorState(
-                title: l.ownerSectionErrorTitle, message: message,
-                retryLabel: l.retry, onRetry: () => context.read<OwnerHomeCubit>().load()),
-            SectionEmpty<OwedData>() => RqEmptyState(
-                icon: Icons.verified_outlined, title: l.ownerOwedEmpty, message: l.ownerOwedEmptyMsg),
+                title: l.ownerSectionErrorTitle,
+                message: message,
+                retryLabel: l.retry,
+                onRetry: () => context.read<OwnerHomeCubit>().load()),
+            SectionEmpty<OwedData>() =>
+              RqEmptyState(icon: Icons.verified_outlined, title: l.ownerOwedEmpty, message: l.ownerOwedEmptyMsg),
             SectionData<OwedData>(:final OwedData data) => _OwedCard(data: data, currencyCode: currencyCode),
           };
         },
@@ -48,7 +52,11 @@ class OwnerOwedBlock extends StatelessWidget {
 ({bool late, Color color, String Function(AppLocalizations) label}) _bucketMeta(String key) {
   Color darken(double t) => Color.lerp(AppColors.warning, Colors.black, t)!;
   return switch (key) {
-    'not_due' || 'no_due_date' => (late: false, color: AppColors.brandBlue, label: (AppLocalizations l) => l.ownerAgingNotDue),
+    'not_due' || 'no_due_date' => (
+        late: false,
+        color: AppColors.brandBlue,
+        label: (AppLocalizations l) => l.ownerAgingNotDue
+      ),
     '1_30' => (late: true, color: AppColors.warning, label: (AppLocalizations l) => l.ownerAging1_30),
     '31_60' => (late: true, color: darken(0.15), label: (AppLocalizations l) => l.ownerAging31_60),
     '61_90' => (late: true, color: darken(0.30), label: (AppLocalizations l) => l.ownerAging61_90),
@@ -66,7 +74,9 @@ class _OwedCard extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final List<AgingBucket> buckets = data.aging.where((AgingBucket b) => b.total > 0).toList(growable: false);
     final double total = buckets.fold<double>(0, (double s, AgingBucket b) => s + b.total);
-    final double late = buckets.where((AgingBucket b) => _bucketMeta(b.label).late).fold<double>(0, (double s, AgingBucket b) => s + b.total);
+    final double late = buckets
+        .where((AgingBucket b) => _bucketMeta(b.label).late)
+        .fold<double>(0, (double s, AgingBucket b) => s + b.total);
 
     return RqCard(
       child: Column(
@@ -75,9 +85,17 @@ class _OwedCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Expanded(child: _Amount(label: l.ownerOwedTotalLabel, value: formatMoney(total, currencyCode: currencyCode), strong: true)),
+              Expanded(
+                  child: _Amount(
+                      label: l.ownerOwedTotalLabel,
+                      value: formatMoney(total, currencyCode: currencyCode),
+                      strong: true)),
               if (late > 0)
-                Expanded(child: _Amount(label: l.ownerOwedLateLabel, value: formatMoney(late, currencyCode: currencyCode), color: AppColors.warning)),
+                Expanded(
+                    child: _Amount(
+                        label: l.ownerOwedLateLabel,
+                        value: formatMoney(late, currencyCode: currencyCode),
+                        color: AppColors.warning)),
             ],
           ),
           if (total > 0) ...<Widget>[
@@ -107,11 +125,15 @@ class _Amount extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(label, style: t.bodySmall?.copyWith(color: Theme.of(context).hintColor), maxLines: 1, overflow: TextOverflow.ellipsis),
+        Text(label,
+            style: t.bodySmall?.copyWith(color: Theme.of(context).hintColor),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis),
         const SizedBox(height: 2),
         Text(value,
             style: (strong ? t.titleLarge : t.titleMedium)?.copyWith(fontWeight: FontWeight.w800, color: color),
-            maxLines: 1, overflow: TextOverflow.ellipsis),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis),
       ],
     );
   }
@@ -135,7 +157,9 @@ class _AgingBar extends StatelessWidget {
             child: Row(
               children: <Widget>[
                 for (final AgingBucket b in buckets)
-                  Expanded(flex: ((b.total / total) * 1000).round().clamp(1, 1000), child: ColoredBox(color: _bucketMeta(b.label).color)),
+                  Expanded(
+                      flex: ((b.total / total) * 1000).round().clamp(1, 1000),
+                      child: ColoredBox(color: _bucketMeta(b.label).color)),
               ],
             ),
           ),
@@ -149,9 +173,13 @@ class _AgingBar extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Container(width: 8, height: 8, decoration: BoxDecoration(color: _bucketMeta(b.label).color, shape: BoxShape.circle)),
+                  Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(color: _bucketMeta(b.label).color, shape: BoxShape.circle)),
                   const SizedBox(width: AppSpacing.xs),
-                  Text(_bucketMeta(b.label).label(l), style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Theme.of(context).hintColor)),
+                  Text(_bucketMeta(b.label).label(l),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Theme.of(context).hintColor)),
                 ],
               ),
           ],
@@ -174,7 +202,10 @@ class _DebtorRow extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Expanded(
-            child: Text(debtor.name, style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis),
+            child: Text(debtor.name,
+                style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis),
           ),
           const SizedBox(width: AppSpacing.sm),
           Text(

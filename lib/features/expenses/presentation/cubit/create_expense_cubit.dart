@@ -13,7 +13,8 @@ import 'create_expense_state.dart';
 /// an optional receipt: read into a draft the person checks, then stored
 /// privately once the expense is saved.
 class CreateExpenseCubit extends Cubit<CreateExpenseState> {
-  CreateExpenseCubit(this._createExpense, this._scanReceipt, this._attachReceipt, this._updateExpense) : super(const CreateExpenseState());
+  CreateExpenseCubit(this._createExpense, this._scanReceipt, this._attachReceipt, this._updateExpense)
+      : super(const CreateExpenseState());
   final CreateExpense _createExpense;
   final ScanReceipt _scanReceipt;
   final AttachReceipt _attachReceipt;
@@ -71,7 +72,10 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
       final Expense e => await _updateExpense(UpdateExpenseParams(
           id: e.id, description: description, amount: state.amount, spentAt: state.spentAt, category: state.category)),
       null => await _createExpense(CreateExpenseParams(
-          description: description, amount: state.amount, spentAt: state.spentAt ?? DateTime.now(), category: state.category)),
+          description: description,
+          amount: state.amount,
+          spentAt: state.spentAt ?? DateTime.now(),
+          category: state.category)),
     };
     if (isClosed) return;
     final Expense? saved = result.toNullable();

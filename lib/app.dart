@@ -87,10 +87,8 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
         BlocProvider<AuthCubit>.value(value: getIt<AuthCubit>()),
         BlocProvider<ThemeCubit>.value(value: getIt<ThemeCubit>()),
         BlocProvider<LocaleCubit>.value(value: getIt<LocaleCubit>()),
-        BlocProvider<BusinessContextCubit>.value(
-            value: getIt<BusinessContextCubit>()),
-        BlocProvider<NotificationsCubit>.value(
-            value: getIt<NotificationsCubit>()),
+        BlocProvider<BusinessContextCubit>.value(value: getIt<BusinessContextCubit>()),
+        BlocProvider<NotificationsCubit>.value(value: getIt<NotificationsCubit>()),
       ],
       child: BlocListener<AuthCubit, AuthState>(
         listener: (context, authState) {
@@ -108,10 +106,8 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
         },
         child: BlocListener<BusinessContextCubit, BusinessContextState>(
           // The inbox is business-scoped, so it starts with the business.
-          listenWhen: (BusinessContextState prev, BusinessContextState curr) =>
-              curr is BusinessContextLoaded,
-          listener: (BuildContext context, _) =>
-              context.read<NotificationsCubit>().start(),
+          listenWhen: (BusinessContextState prev, BusinessContextState curr) => curr is BusinessContextLoaded,
+          listener: (BuildContext context, _) => context.read<NotificationsCubit>().start(),
           child: Builder(
             builder: (BuildContext context) {
               final ThemeMode themeMode = context.watch<ThemeCubit>().state;
@@ -127,16 +123,13 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
                 // Keep the native status bar visible and its icons legible in
                 // both themes (iOS was hiding it; dark theme needs light icons).
                 builder: (BuildContext context, Widget? child) {
-                  final Brightness themeBrightness =
-                      Theme.of(context).brightness;
+                  final Brightness themeBrightness = Theme.of(context).brightness;
                   return AnnotatedRegion<SystemUiOverlayStyle>(
                     value: SystemUiOverlayStyle(
                       statusBarColor: Colors.transparent,
                       statusBarBrightness: themeBrightness, // iOS
                       statusBarIconBrightness:
-                          themeBrightness == Brightness.dark
-                              ? Brightness.light
-                              : Brightness.dark, // Android
+                          themeBrightness == Brightness.dark ? Brightness.light : Brightness.dark, // Android
                     ),
                     child: BootIntroGate(
                       ready: context.watch<AuthCubit>().state is! AuthInitial,

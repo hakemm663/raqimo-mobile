@@ -36,14 +36,17 @@ class _OwnerDoNextSectionState extends State<OwnerDoNextSection> {
         final Widget body = switch (state) {
           TodayLoading() => const RqCard(child: RqSkeletonList(lines: 3)),
           TodayOffline() => RqErrorState.offline(
-              title: l.offlineStateTitle, message: l.offlineStateBody,
-              retryLabel: l.retry, onRetry: () => context.read<TodayCubit>().load()),
+              title: l.offlineStateTitle,
+              message: l.offlineStateBody,
+              retryLabel: l.retry,
+              onRetry: () => context.read<TodayCubit>().load()),
           TodayError(:final String message) => RqErrorState(
-              title: l.ownerSectionErrorTitle, message: message,
-              retryLabel: l.retry, onRetry: () => context.read<TodayCubit>().load()),
+              title: l.ownerSectionErrorTitle,
+              message: message,
+              retryLabel: l.retry,
+              onRetry: () => context.read<TodayCubit>().load()),
           TodayEmpty() => RqEmptyState(
-              icon: Icons.check_circle_outline_rounded,
-              title: l.ownerTodayCaughtUp, message: l.ownerTodayCaughtUpMsg),
+              icon: Icons.check_circle_outline_rounded, title: l.ownerTodayCaughtUp, message: l.ownerTodayCaughtUpMsg),
           TodayLoaded(:final List<AttentionItem> items) => _card(context, items),
         };
         return OwnerSection(title: l.ownerDoNextTitle, child: body);
@@ -58,7 +61,8 @@ class _OwnerDoNextSectionState extends State<OwnerDoNextSection> {
     final List<AttentionItem> items =
         allItems.where((AttentionItem i) => doNextRoute(i.route) != null).toList(growable: false);
     if (items.isEmpty) {
-      return RqEmptyState(icon: Icons.check_circle_outline_rounded, title: l.ownerTodayCaughtUp, message: l.ownerTodayCaughtUpMsg);
+      return RqEmptyState(
+          icon: Icons.check_circle_outline_rounded, title: l.ownerTodayCaughtUp, message: l.ownerTodayCaughtUpMsg);
     }
     final bool truncated = !_expanded && items.length > _collapsed;
     final List<AttentionItem> shown = truncated ? items.sublist(0, _collapsed) : items;
@@ -137,11 +141,17 @@ class _DoNextRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700), maxLines: 2, overflow: TextOverflow.ellipsis),
+                Text(title,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis),
                 if (body.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 2),
                   // One-line subtitle, so the block stays compact.
-                  Text(body, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).hintColor), maxLines: 1, overflow: TextOverflow.ellipsis),
+                  Text(body,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).hintColor),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis),
                 ],
               ],
             ),

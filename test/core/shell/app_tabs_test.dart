@@ -17,35 +17,14 @@ const Map<WorkRole, Set<String>> _modules = <WorkRole, Set<String>>{
     'team',
     'settings'
   },
-  WorkRole.viewer: <String>{
-    'dashboard',
-    'invoices',
-    'reports',
-    'tasks',
-    'attendance'
-  },
+  WorkRole.viewer: <String>{'dashboard', 'invoices', 'reports', 'tasks', 'attendance'},
   WorkRole.courier: <String>{'deliveries', 'tasks', 'attendance'},
-  WorkRole.cashier: <String>{
-    'customers',
-    'products',
-    'orders',
-    'pos',
-    'attendance'
-  },
-  WorkRole.sales: <String>{
-    'customers',
-    'invoices',
-    'crm',
-    'tasks',
-    'attendance'
-  },
+  WorkRole.cashier: <String>{'customers', 'products', 'orders', 'pos', 'attendance'},
+  WorkRole.sales: <String>{'customers', 'invoices', 'crm', 'tasks', 'attendance'},
 };
 
-WorkspaceAccess _as(WorkRole role, {Set<String>? writable}) => WorkspaceAccess(
-    role: role,
-    businessName: 'Demo',
-    modules: _modules[role]!,
-    writable: writable ?? _modules[role]!);
+WorkspaceAccess _as(WorkRole role, {Set<String>? writable}) =>
+    WorkspaceAccess(role: role, businessName: 'Demo', modules: _modules[role]!, writable: writable ?? _modules[role]!);
 
 void main() {
   test('the owner gets Home, Sales, AI, Work and More', () {
@@ -79,43 +58,33 @@ void main() {
   });
 
   test('a cashier starts on Sell', () {
-    expect(tabsFor(_as(WorkRole.cashier)),
-        <AppTab>[AppTab.sell, AppTab.attendance, AppTab.more]);
+    expect(tabsFor(_as(WorkRole.cashier)), <AppTab>[AppTab.sell, AppTab.attendance, AppTab.more]);
   });
 
   test('a cashier sells even when the business type has no cashier module, as on the web', () {
     const WorkspaceAccess noPos = WorkspaceAccess(
-        role: WorkRole.cashier,
-        businessName: 'Demo',
-        modules: <String>{'attendance'},
-        writable: <String>{});
+        role: WorkRole.cashier, businessName: 'Demo', modules: <String>{'attendance'}, writable: <String>{});
     expect(tabsFor(noPos).first, AppTab.sell);
   });
 
   test('sales get Messages, and five tabs at most', () {
-    expect(tabsFor(_as(WorkRole.sales)),
-        <AppTab>[AppTab.home, AppTab.messages, AppTab.deals, AppTab.tasks, AppTab.more]);
+    expect(
+        tabsFor(_as(WorkRole.sales)), <AppTab>[AppTab.home, AppTab.messages, AppTab.deals, AppTab.tasks, AppTab.more]);
     expect(tabsFor(_as(WorkRole.courier)), isNot(contains(AppTab.messages)));
   });
 
   test('a switched-off module removes its tab', () {
-    const WorkspaceAccess sales = WorkspaceAccess(
-        role: WorkRole.sales,
-        businessName: 'Demo',
-        modules: <String>{'crm'},
-        writable: <String>{});
+    const WorkspaceAccess sales =
+        WorkspaceAccess(role: WorkRole.sales, businessName: 'Demo', modules: <String>{'crm'}, writable: <String>{});
     expect(tabsFor(sales), <AppTab>[AppTab.home, AppTab.messages, AppTab.deals, AppTab.more]);
   });
 
   test('Create lists only what this person may write', () {
-    expect(
-        createActionsFor(
-            _as(WorkRole.cashier, writable: <String>{'customers', 'pos'})),
+    expect(createActionsFor(_as(WorkRole.cashier, writable: <String>{'customers', 'pos'})),
         <CreateAction>[CreateAction.customer]);
   });
 
   test('Create is hidden when there is nothing to create', () {
-    expect(createActionsFor(_as(WorkRole.viewer, writable: <String>{'ai'})),
-        isEmpty);
+    expect(createActionsFor(_as(WorkRole.viewer, writable: <String>{'ai'})), isEmpty);
   });
 }

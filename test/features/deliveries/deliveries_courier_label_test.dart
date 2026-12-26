@@ -28,24 +28,20 @@ class _FakeRepo implements WorkspaceRepository, LocationRepository {
       right(const <Delivery>[]);
 
   @override
-  Future<Either<Failure, List<TeamMember>>> team() async =>
-      right(teamMembers);
+  Future<Either<Failure, List<TeamMember>>> team() async => right(teamMembers);
 
   @override
-  Future<Either<Failure, Delivery>> assignCourier(
-          String id, String? courierUserId) async =>
+  Future<Either<Failure, Delivery>> assignCourier(String id, String? courierUserId) async =>
       right(const Delivery(id: '1', status: 'assigned'));
 
   @override
-  Future<Either<Failure, Unit>> pingLocation(String id, GeoPoint at) async =>
-      right(unit);
+  Future<Either<Failure, Unit>> pingLocation(String id, GeoPoint at) async => right(unit);
 
   @override
   Future<GeoPoint?> current() async => null;
 
   @override
-  dynamic noSuchMethod(Invocation i) =>
-      throw UnimplementedError('${i.memberName}');
+  dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
 // ---------------------------------------------------------------------------

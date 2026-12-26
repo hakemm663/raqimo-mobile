@@ -20,8 +20,7 @@ class CustomerDetailCubit extends Cubit<CustomerDetailState> {
         if (f is NetworkFailure) {
           emit(const CustomerDetailOffline());
         } else {
-          emit(CustomerDetailError(
-              mapFailureToMessage(f, fallback: 'Could not load customer details.')));
+          emit(CustomerDetailError(mapFailureToMessage(f, fallback: 'Could not load customer details.')));
         }
       },
       (statement) => emit(CustomerDetailLoaded(statement)),

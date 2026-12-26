@@ -33,12 +33,14 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
   @override
   Future<Either<Failure, TodayCounters>> today() => _guard(_remote.today);
   @override
-  Future<Either<Failure, List<WorkTask>>> tasks({required bool mine, String due = 'open'}) => _guard(() => _remote.tasks(mine: mine, due: due));
+  Future<Either<Failure, List<WorkTask>>> tasks({required bool mine, String due = 'open'}) =>
+      _guard(() => _remote.tasks(mine: mine, due: due));
   @override
   Future<Either<Failure, WorkTask>> createTask({required String title, DateTime? dueDate, String? assigneeId}) =>
       _guard(() => _remote.createTask(title, dueDate, assigneeId));
   @override
-  Future<Either<Failure, WorkTask>> setTaskStatus(String id, String status) => _guard(() => _remote.setTaskStatus(id, status));
+  Future<Either<Failure, WorkTask>> setTaskStatus(String id, String status) =>
+      _guard(() => _remote.setTaskStatus(id, status));
   @override
   Future<Either<Failure, List<Delivery>>> deliveries({required bool mine, required bool active}) =>
       _guard(() => _remote.deliveries(mine: mine, active: active));
@@ -56,20 +58,23 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
   Future<Either<Failure, List<AttendanceDay>>> myAttendance(DateTime from, DateTime to) =>
       _guard(() => _remote.myAttendance(from, to));
   @override
-  Future<Either<Failure, Unit>> clockIn(GeoPoint? at, {bool? remote}) => _unit(() => _remote.clockIn(at, remote: remote));
+  Future<Either<Failure, Unit>> clockIn(GeoPoint? at, {bool? remote}) =>
+      _unit(() => _remote.clockIn(at, remote: remote));
   @override
   Future<Either<Failure, Unit>> clockOut() => _unit(_remote.clockOut);
   @override
   Future<Either<Failure, List<LeaveRequest>>> leave() => _guard(_remote.leave);
   @override
-  Future<Either<Failure, Unit>> requestLeave({required String kind, required DateTime start, required DateTime end, String? reason}) =>
+  Future<Either<Failure, Unit>> requestLeave(
+          {required String kind, required DateTime start, required DateTime end, String? reason}) =>
       _unit(() => _remote.requestLeave(kind, start, end, reason));
   @override
   Future<Either<Failure, Unit>> decideLeave(String id, bool approve) => _unit(() => _remote.decideLeave(id, approve));
   @override
   Future<Either<Failure, List<TeamMember>>> team() => _guard(_remote.team);
   @override
-  Future<Either<Failure, String>> createEmployee({required String name, required String email, required WorkRole role, String? jobTitle}) =>
+  Future<Either<Failure, String>> createEmployee(
+          {required String name, required String email, required WorkRole role, String? jobTitle}) =>
       _guard(() => _remote.createEmployee(name, email, role, jobTitle));
 
   @override
@@ -82,7 +87,8 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
   Future<Either<Failure, String>> documentUrl(String id) => _guard(() => _remote.documentUrl(id));
 
   @override
-  Future<Either<Failure, HrGoal>> goalProgress(String id, int progress) => _guard(() => _remote.goalProgress(id, progress));
+  Future<Either<Failure, HrGoal>> goalProgress(String id, int progress) =>
+      _guard(() => _remote.goalProgress(id, progress));
 }
 
 /// One-shot device position for geofenced check-in and delivery proof.

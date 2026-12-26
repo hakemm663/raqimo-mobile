@@ -55,9 +55,8 @@ class _View extends StatelessWidget {
         },
         // Saved closes the page: keep the form on screen while it slides away.
         buildWhen: (_, NewDeliveryState s) => s is! NewDeliverySaved,
-        builder: (BuildContext ctx, NewDeliveryState s) => s is NewDeliveryReady
-            ? _Form(state: s, orderId: orderId)
-            : const RqSkeletonPage(),
+        builder: (BuildContext ctx, NewDeliveryState s) =>
+            s is NewDeliveryReady ? _Form(state: s, orderId: orderId) : const RqSkeletonPage(),
       ),
     );
   }
@@ -77,8 +76,7 @@ class _FormState extends State<_Form> {
   final TextEditingController _phone = TextEditingController();
   final TextEditingController _address = TextEditingController();
   final TextEditingController _city = TextEditingController();
-  late String? _orderId =
-      widget.state.orders.any((CommerceOrder o) => o.id == widget.orderId) ? widget.orderId : null;
+  late String? _orderId = widget.state.orders.any((CommerceOrder o) => o.id == widget.orderId) ? widget.orderId : null;
   String? _courierId;
   LatLng? _pin;
 
@@ -180,9 +178,8 @@ class _FormState extends State<_Form> {
             label: l.deliveriesCreate,
             icon: Icons.local_shipping_outlined,
             loading: s.saving,
-            onPressed: s.saving || !_delivery.isComplete
-                ? null
-                : () => context.read<NewDeliveryCubit>().save(_delivery),
+            onPressed:
+                s.saving || !_delivery.isComplete ? null : () => context.read<NewDeliveryCubit>().save(_delivery),
           ),
         ),
       ],

@@ -32,8 +32,7 @@ class NotificationBannerHost extends StatefulWidget {
   State<NotificationBannerHost> createState() => _NotificationBannerHostState();
 }
 
-class _NotificationBannerHostState extends State<NotificationBannerHost>
-    with SingleTickerProviderStateMixin {
+class _NotificationBannerHostState extends State<NotificationBannerHost> with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: RqMotion.banner,
@@ -158,10 +157,8 @@ class _BannerCard extends StatelessWidget {
     final String title = ar ? banner.titleAr : banner.titleEn;
     final String body = humanizeAttentionText(ar ? banner.bodyAr : banner.bodyEn);
     final (IconData icon, Color color) = notificationTypeStyle(banner.type, banner.route);
-    final Color onSurface =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color onSurface = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
     return Semantics(
       liveRegion: true,
@@ -174,8 +171,7 @@ class _BannerCard extends StatelessWidget {
         child: RqGlass(
           radius: BorderRadius.circular(18),
           builder: (BuildContext context, bool blurred) => Material(
-            color: (isDark ? AppColors.darkSurface : AppColors.lightSurface)
-                .withValues(alpha: blurred ? 0.82 : 1),
+            color: (isDark ? AppColors.darkSurface : AppColors.lightSurface).withValues(alpha: blurred ? 0.82 : 1),
             child: InkWell(
               onTap: onTap,
               child: Padding(
@@ -194,10 +190,7 @@ class _BannerCard extends StatelessWidget {
                             title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                   fontWeight: FontWeight.w700,
                                   color: onSurface,
                                 ),
@@ -208,10 +201,7 @@ class _BannerCard extends StatelessWidget {
                               body,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(color: secondary),
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary),
                             ),
                           ],
                         ],

@@ -13,8 +13,8 @@ class ProposalsCubit extends LoadCubit<ProposalsView> {
   final GetProposals _proposals;
 
   @override
-  Future<Either<Failure, ProposalsView>> fetch(WorkspaceAccess? access) async => (await _proposals())
-      .map((List<Proposal> p) => (all: p, canWrite: access?.canWrite('proposals') ?? false));
+  Future<Either<Failure, ProposalsView>> fetch(WorkspaceAccess? access) async =>
+      (await _proposals()).map((List<Proposal> p) => (all: p, canWrite: access?.canWrite('proposals') ?? false));
 }
 
 /// A salesperson writes and sends; the invoice is for those who bill.
@@ -26,10 +26,11 @@ class ProposalCubit extends LoadCubit<ProposalView> {
   final String id;
 
   @override
-  Future<Either<Failure, ProposalView>> fetch(WorkspaceAccess? access) async => (await _proposal(id)).map((Proposal p) => (
-        proposal: p,
-        canWrite: access?.canWrite('proposals') ?? false,
-        canInvoice: access?.canWrite('invoices') ?? false,
-        canDelete: access?.isManager ?? false,
-      ));
+  Future<Either<Failure, ProposalView>> fetch(WorkspaceAccess? access) async =>
+      (await _proposal(id)).map((Proposal p) => (
+            proposal: p,
+            canWrite: access?.canWrite('proposals') ?? false,
+            canInvoice: access?.canWrite('invoices') ?? false,
+            canDelete: access?.isManager ?? false,
+          ));
 }

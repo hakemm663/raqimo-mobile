@@ -42,11 +42,18 @@ final GlobalKey _shot = GlobalKey();
 
 /// One grey pixel.
 final ReceiptFile _photo = ReceiptFile(
-    bytes: base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mOor6//DwAFhAKAjM1mJgAAAABJRU5ErkJggg=='),
+    bytes: base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mOor6//DwAFhAKAjM1mJgAAAABJRU5ErkJggg=='),
     contentType: 'image/png');
 
-Expense _e(String id, double amount, DateTime at, {String category = 'Rent', bool receipt = false}) =>
-    Expense(id: id, description: 'Expense $id', amount: amount, currency: 'EGP', spentAt: at, category: category, hasReceipt: receipt);
+Expense _e(String id, double amount, DateTime at, {String category = 'Rent', bool receipt = false}) => Expense(
+    id: id,
+    description: 'Expense $id',
+    amount: amount,
+    currency: 'EGP',
+    spentAt: at,
+    category: category,
+    hasReceipt: receipt);
 
 class _Repo implements ExpenseRepository {
   List<Expense> all = <Expense>[
@@ -54,21 +61,32 @@ class _Repo implements ExpenseRepository {
     _e('b', 250, DateTime(2026, 12, 20), receipt: true),
     _e('a', 100, DateTime(2026, 12, 2)),
   ];
-  Either<Failure, ReceiptDraft> read = right(ReceiptDraft(amount: 142.5, spentAt: DateTime(2026, 12, 24), category: 'transport', description: 'Fuel station'));
+  Either<Failure, ReceiptDraft> read = right(
+      ReceiptDraft(amount: 142.5, spentAt: DateTime(2026, 12, 24), category: 'transport', description: 'Fuel station'));
   Failure? listFails, attachFails, createFails;
   final List<String> attached = <String>[];
   ({double amount, String? category, String description, DateTime spentAt})? created;
 
   @override
-  Future<Either<Failure, List<Expense>>> getExpenses({String? category, int? limit}) async => listFails == null ? right(all) : left(listFails!);
+  Future<Either<Failure, List<Expense>>> getExpenses({String? category, int? limit}) async =>
+      listFails == null ? right(all) : left(listFails!);
   @override
   Future<Either<Failure, Unit>> deleteExpense(String id) async {
-    all = <Expense>[for (final Expense e in all) if (e.id != id) e];
+    all = <Expense>[
+      for (final Expense e in all)
+        if (e.id != id) e
+    ];
     return right(unit);
   }
 
   @override
-  Future<Either<Failure, Expense>> createExpense({required String description, required double amount, String? currency, required DateTime spentAt, String? category, String? receiptUrl}) async {
+  Future<Either<Failure, Expense>> createExpense(
+      {required String description,
+      required double amount,
+      String? currency,
+      required DateTime spentAt,
+      String? category,
+      String? receiptUrl}) async {
     if (createFails case final Failure f) return left(f);
     created = (amount: amount, category: category, description: description, spentAt: spentAt);
     return right(_e('new', amount, spentAt));
@@ -76,7 +94,13 @@ class _Repo implements ExpenseRepository {
 
   ({String id, double? amount, String? category})? updated;
   @override
-  Future<Either<Failure, Expense>> updateExpense({required String id, String? description, double? amount, DateTime? spentAt, String? category, String? receiptUrl}) async {
+  Future<Either<Failure, Expense>> updateExpense(
+      {required String id,
+      String? description,
+      double? amount,
+      DateTime? spentAt,
+      String? category,
+      String? receiptUrl}) async {
     updated = (id: id, amount: amount, category: category);
     return right(_e(id, amount!, spentAt!));
   }
@@ -99,17 +123,38 @@ class _Workspace implements WorkspaceRepository {
   WorkRole role = WorkRole.owner;
   @override
   Future<Either<Failure, WorkspaceAccess>> access() async => right(WorkspaceAccess(
-      role: role, businessName: 'Sample', modules: const <String>{'expenses'}, writable: <String>{if (role != WorkRole.viewer) 'expenses'}));
+      role: role,
+      businessName: 'Sample',
+      modules: const <String>{'expenses'},
+      writable: <String>{if (role != WorkRole.viewer) 'expenses'}));
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
 class _Fixed implements FixedCostsRepository {
   List<RegularCost> costs = <RegularCost>[
-    RegularCost(id: 'rent', name: 'Warehouse rent', category: 'Rent', amount: 20000, frequency: CostFrequency.monthly,
-        start: DateTime(2026, 9), next: DateTime(2027), remindDays: 3, status: CostStatus.active, recorded: 4),
-    RegularCost(id: 'net', name: 'Internet', category: 'Utilities', amount: 900, frequency: CostFrequency.quarterly,
-        start: DateTime(2027, 2), next: DateTime(2027, 2), remindDays: 0, status: CostStatus.paused, recorded: 0),
+    RegularCost(
+        id: 'rent',
+        name: 'Warehouse rent',
+        category: 'Rent',
+        amount: 20000,
+        frequency: CostFrequency.monthly,
+        start: DateTime(2026, 9),
+        next: DateTime(2027),
+        remindDays: 3,
+        status: CostStatus.active,
+        recorded: 4),
+    RegularCost(
+        id: 'net',
+        name: 'Internet',
+        category: 'Utilities',
+        amount: 900,
+        frequency: CostFrequency.quarterly,
+        start: DateTime(2027, 2),
+        next: DateTime(2027, 2),
+        remindDays: 0,
+        status: CostStatus.paused,
+        recorded: 0),
   ];
   bool paid = false;
   int payrollReads = 0;
@@ -152,7 +197,8 @@ class _Fixed implements FixedCostsRepository {
   }
 
   @override
-  Future<Either<Failure, Unit>> payMonth(DateTime month, {required DateTime paidAt, required List<PayLine> lines}) async {
+  Future<Either<Failure, Unit>> payMonth(DateTime month,
+      {required DateTime paidAt, required List<PayLine> lines}) async {
     this.lines = lines;
     paid = true;
     return right(unit);
@@ -165,7 +211,8 @@ class _Fixed implements FixedCostsRepository {
   }
 }
 
-Future<void> _pump(WidgetTester tester, Widget page, {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
+Future<void> _pump(WidgetTester tester, Widget page,
+    {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
   tester.platformDispatcher.textScaleFactorTestValue = text;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   tester.view
@@ -192,7 +239,8 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final ui.Image image = await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
+    final ui.Image image =
+        await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
     final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
@@ -224,11 +272,13 @@ void main() {
     fixed = _Fixed();
     workspace.role = WorkRole.owner;
     await GetIt.instance.reset();
-    GetIt.instance.registerFactory(() => CreateExpenseCubit(CreateExpense(repo), ScanReceipt(repo), AttachReceipt(repo), UpdateExpense(repo)));
+    GetIt.instance.registerFactory(
+        () => CreateExpenseCubit(CreateExpense(repo), ScanReceipt(repo), AttachReceipt(repo), UpdateExpense(repo)));
   });
   tearDownAll(GetIt.instance.reset);
 
-  ExpensesCubit cubit() => ExpensesCubit(GetExpenses(repo), DeleteExpense(repo), GetReceiptUrl(repo), AttachReceipt(repo), GetWorkspaceAccess(workspace));
+  ExpensesCubit cubit() => ExpensesCubit(
+      GetExpenses(repo), DeleteExpense(repo), GetReceiptUrl(repo), AttachReceipt(repo), GetWorkspaceAccess(workspace));
   Finder t(String s) => find.textContaining(s);
   Future<void> tap(WidgetTester tester, Finder f) async {
     await tester.ensureVisible(f);
@@ -239,13 +289,16 @@ void main() {
   Future<ExpensesCubit> openList(WidgetTester tester, {ThemeMode mode = ThemeMode.dark, String lang = 'en'}) async {
     final ExpensesCubit c = cubit()..load();
     addTearDown(c.close);
-    await _pump(tester, MultiBlocProvider(
-        providers: <BlocProvider<dynamic>>[
+    await _pump(
+        tester,
+        MultiBlocProvider(providers: <BlocProvider<dynamic>>[
           BlocProvider<ExpensesCubit>.value(value: c),
-          BlocProvider<RegularCostsCubit>(create: (_) => RegularCostsCubit(GetRegularCosts(fixed), ChangeRegularCost(fixed))..load()),
+          BlocProvider<RegularCostsCubit>(
+              create: (_) => RegularCostsCubit(GetRegularCosts(fixed), ChangeRegularCost(fixed))..load()),
           BlocProvider<SalariesCubit>(create: (_) => SalariesCubit(GetPayroll(fixed), RecordPayroll(fixed))),
-        ],
-        child: ExpensesView(currency: 'EGP', pick: (_) async => _photo)), mode: mode, lang: lang);
+        ], child: ExpensesView(currency: 'EGP', pick: (_) async => _photo)),
+        mode: mode,
+        lang: lang);
     return c;
   }
 
@@ -286,9 +339,14 @@ void main() {
 
   testWidgets('photograph, check, save', (WidgetTester tester) async {
     bool? result;
-    await _pump(tester, Scaffold(body: Builder(builder: (BuildContext context) => TextButton(
-        onPressed: () async => result = await Navigator.of(context).push<bool>(MaterialPageRoute<bool>(builder: (_) => CreateExpensePage(pick: (_) async => _photo))),
-        child: const Text('go')))));
+    await _pump(
+        tester,
+        Scaffold(
+            body: Builder(
+                builder: (BuildContext context) => TextButton(
+                    onPressed: () async => result = await Navigator.of(context).push<bool>(
+                        MaterialPageRoute<bool>(builder: (_) => CreateExpensePage(pick: (_) async => _photo))),
+                    child: const Text('go')))));
     await tap(tester, find.text('go'));
     await _save(tester, 'expense_new_dark_en');
     await tap(tester, find.text('Photograph the receipt'));
@@ -307,7 +365,8 @@ void main() {
     repo.attachFails = const NetworkFailure();
     await tester.pumpAndSettle();
     await tap(tester, find.text('Save expense').last);
-    expect((repo.created!.amount, repo.created!.category, repo.created!.spentAt), (150, 'Transport', DateTime(2026, 12, 24)));
+    expect((repo.created!.amount, repo.created!.category, repo.created!.spentAt),
+        (150, 'Transport', DateTime(2026, 12, 24)));
     expect(result, isTrue);
     expect(t('the receipt did not upload'), findsOneWidget);
     await tester.pumpAndSettle(const Duration(seconds: 6));
@@ -330,7 +389,8 @@ void main() {
   });
 
   testWidgets('the camera or photos sheet opens', (WidgetTester tester) async {
-    await _pump(tester, Builder(builder: (BuildContext c) => TextButton(onPressed: () => pickReceipt(c), child: const Text('go'))));
+    await _pump(tester,
+        Builder(builder: (BuildContext c) => TextButton(onPressed: () => pickReceipt(c), child: const Text('go'))));
     await tap(tester, find.text('go'));
     expect(find.text('Take a photo'), findsOneWidget);
     expect(find.text('Choose from photos'), findsOneWidget);
@@ -345,20 +405,46 @@ void main() {
   test('reads the costs and payroll the server sends', () {
     final RegularCosts c = regularCostsFromJson(<String, dynamic>{
       'items': <dynamic>[
-        <String, dynamic>{'id': 'a', 'name': 'Rent', 'category': 'Rent', 'amount': '20000.00', 'frequency': 'weekly', 'start_date': '2026-09-01',
-          'next_run_date': '2027-01-01', 'remind_days': 3, 'status': 'paused', 'occurrences': 4},
+        <String, dynamic>{
+          'id': 'a',
+          'name': 'Rent',
+          'category': 'Rent',
+          'amount': '20000.00',
+          'frequency': 'weekly',
+          'start_date': '2026-09-01',
+          'next_run_date': '2027-01-01',
+          'remind_days': 3,
+          'status': 'paused',
+          'occurrences': 4
+        },
       ],
       'monthlyTotal': 0,
     });
-    expect((c.items.single.amount, c.items.single.frequency, c.items.single.status, c.items.single.recorded), (20000, CostFrequency.weekly, CostStatus.paused, 4));
-    final PayrollLine p = payrollLineFromJson(<String, dynamic>{'employeeId': '1', 'fullName': 'Mona', 'jobTitle': null, 'baseSalary': 9000, 'gross': null,
-      'deductions': null, 'net': null, 'paidAt': null, 'payslipId': null});
+    expect((c.items.single.amount, c.items.single.frequency, c.items.single.status, c.items.single.recorded),
+        (20000, CostFrequency.weekly, CostStatus.paused, 4));
+    final PayrollLine p = payrollLineFromJson(<String, dynamic>{
+      'employeeId': '1',
+      'fullName': 'Mona',
+      'jobTitle': null,
+      'baseSalary': 9000,
+      'gross': null,
+      'deductions': null,
+      'net': null,
+      'paidAt': null,
+      'payslipId': null
+    });
     expect((p.amount, p.isPaid), (9000, false));
   });
 
   test('the table for Excel cannot run a formula', () {
     final String csv = expensesCsv(<Expense>[
-      Expense(id: '1', description: '=HYPERLINK("x")', amount: 5, currency: 'EGP', spentAt: DateTime(2026, 12, 2), category: 'Rent'),
+      Expense(
+          id: '1',
+          description: '=HYPERLINK("x")',
+          amount: 5,
+          currency: 'EGP',
+          spentAt: DateTime(2026, 12, 2),
+          category: 'Rent'),
     ]);
     expect(csv.split('\r\n').last, '2026-12-02,"\'=HYPERLINK(""x"")","Rent",5.00,EGP');
   });
@@ -388,7 +474,8 @@ void main() {
     expect(repo.created, isNull);
   });
 
-  testWidgets('regular costs: a started one keeps its dates, a new one is added, a failure keeps the form', (WidgetTester tester) async {
+  testWidgets('regular costs: a started one keeps its dates, a new one is added, a failure keeps the form',
+      (WidgetTester tester) async {
     await openList(tester);
     await tap(tester, find.text('Regular costs'));
     await _save(tester, 'costs_dark_en');
@@ -412,7 +499,8 @@ void main() {
     expect(find.byIcon(Icons.error_outline_rounded), findsOneWidget);
     fixed.fails = null;
     await tap(tester, find.text('Save'));
-    expect((fixed.saved!.id, fixed.saved!.draft.name, fixed.saved!.draft.frequency), (null, 'Electricity', CostFrequency.monthly));
+    expect((fixed.saved!.id, fixed.saved!.draft.name, fixed.saved!.draft.frequency),
+        (null, 'Electricity', CostFrequency.monthly));
     await tap(tester, t('Internet'));
     await tap(tester, find.text('Delete'));
     await tap(tester, find.text('Delete').last);
@@ -435,7 +523,8 @@ void main() {
     await _save(tester, 'pay_light_ar');
     await tap(tester, t('تسجيل الرواتب كمدفوعة'));
     // Sara has no salary: she is left out.
-    expect(fixed.lines, <PayLine>[(employeeId: '1', gross: 9000, deductions: 500), (employeeId: '2', gross: 8000, deductions: 0)]);
+    expect(fixed.lines,
+        <PayLine>[(employeeId: '1', gross: 9000, deductions: 500), (employeeId: '2', gross: 8000, deductions: 0)]);
     await tester.pumpAndSettle(const Duration(seconds: 6));
     await tap(tester, find.text('تراجع عن هذا الشهر'));
     await tap(tester, find.text('تراجع عن هذا الشهر').last);

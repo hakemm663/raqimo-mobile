@@ -14,16 +14,18 @@ class CompanyRepositoryImpl implements CompanyRepository {
   static const String _path = '/crm/companies';
 
   @override
-  Future<Either<Failure, List<Company>>> getAll() => _try(() async =>
-      unwrapList(await _api.getAll(_path)).whereType<Map<String, dynamic>>().map(companyFromJson).toList());
+  Future<Either<Failure, List<Company>>> getAll() => _try(
+      () async => unwrapList(await _api.getAll(_path)).whereType<Map<String, dynamic>>().map(companyFromJson).toList());
 
   @override
   Future<Either<Failure, CompanyAccount>> get(String id) =>
       _try(() async => companyAccountFromJson(unwrapObject(await _api.get('$_path/$id'))));
 
   @override
-  Future<Either<Failure, Company>> save(CompanyDraft draft, {String? id}) => _try(() async => companyFromJson(unwrapObject(
-      id == null ? await _api.post(_path, body: companyToJson(draft)) : await _api.patch('$_path/$id', body: companyToJson(draft)))));
+  Future<Either<Failure, Company>> save(CompanyDraft draft, {String? id}) =>
+      _try(() async => companyFromJson(unwrapObject(id == null
+          ? await _api.post(_path, body: companyToJson(draft))
+          : await _api.patch('$_path/$id', body: companyToJson(draft)))));
 
   @override
   Future<Either<Failure, Unit>> delete(String id) => _try(() async {
@@ -34,7 +36,8 @@ class CompanyRepositoryImpl implements CompanyRepository {
   @override
   Future<Either<Failure, Unit>> addPerson(String personId, Company company) => _try(() async {
         // The name goes along: older screens read it from the person.
-        await _api.patch('/customers/$personId', body: <String, dynamic>{'companyId': company.id, 'company': company.name});
+        await _api
+            .patch('/customers/$personId', body: <String, dynamic>{'companyId': company.id, 'company': company.name});
         return unit;
       });
 

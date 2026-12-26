@@ -9,6 +9,5 @@ class GetMyPayslips implements UseCase<List<Payslip>, String> {
   const GetMyPayslips(this._r);
   final PayslipRepository _r;
   @override
-  Future<Either<Failure, List<Payslip>>> call(String employeeId) =>
-      _r.myPayslips(employeeId);
+  Future<Either<Failure, List<Payslip>>> call(String employeeId) => _r.myPayslips(employeeId);
 }

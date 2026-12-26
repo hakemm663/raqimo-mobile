@@ -29,18 +29,17 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider<WorkspaceCubit>(
-        create: (BuildContext context) => getIt<WorkspaceCubit>()..loadFor(context.read<BusinessContextCubit>().businessId),
+        create: (BuildContext context) =>
+            getIt<WorkspaceCubit>()..loadFor(context.read<BusinessContextCubit>().businessId),
         child: BlocListener<BusinessContextCubit, BusinessContextState>(
-          listenWhen: (_, BusinessContextState now) =>
-              now is BusinessContextLoaded,
+          listenWhen: (_, BusinessContextState now) => now is BusinessContextLoaded,
           listener: (BuildContext context, BusinessContextState now) =>
               context.read<WorkspaceCubit>().loadFor((now as BusinessContextLoaded).businessId),
           child: BlocConsumer<WorkspaceCubit, OsState<WorkspaceSnapshot>>(
             listenWhen: (OsState<WorkspaceSnapshot> was, OsState<WorkspaceSnapshot> now) =>
                 was is! OsLoaded<WorkspaceSnapshot> && now is OsLoaded<WorkspaceSnapshot>,
             listener: (BuildContext context, _) => unawaited(askPushPermissionOnce(context)),
-            builder: (BuildContext context, OsState<WorkspaceSnapshot> state) =>
-                switch (state) {
+            builder: (BuildContext context, OsState<WorkspaceSnapshot> state) => switch (state) {
               OsLoading<WorkspaceSnapshot>() => const ShellSkeleton(),
               OsFailed<WorkspaceSnapshot>() => const _LoadFailed(),
               OsLoaded<WorkspaceSnapshot>(:final WorkspaceSnapshot data) =>
@@ -199,8 +198,7 @@ class _ShellFrameState extends State<ShellFrame> with SingleTickerProviderStateM
     _leaveForeignTab();
   }
 
-  bool get _isForeign => !tabsFor(widget.access)
-      .contains(AppTab.values[widget.shell.currentIndex]);
+  bool get _isForeign => !tabsFor(widget.access).contains(AppTab.values[widget.shell.currentIndex]);
 
   /// Sign-in always lands on /home; a courier's first tab is Deliveries.
   void _leaveForeignTab() {
@@ -250,58 +248,31 @@ class _ShellFrameState extends State<ShellFrame> with SingleTickerProviderStateM
   }
 
   /// Live blur is costly on small Android processors; they get a solid bar.
-  static final bool _canBlur =
-      !Platform.isAndroid || Platform.numberOfProcessors >= 8;
+  static final bool _canBlur = !Platform.isAndroid || Platform.numberOfProcessors >= 8;
 
   static RqNavItem _item(AppTab tab, AppLocalizations l) => switch (tab) {
-        AppTab.home => RqNavItem(
-            icon: Icons.home_outlined,
-            selectedIcon: Icons.home_rounded,
-            label: l.navHome),
-        AppTab.sales => RqNavItem(
-            icon: Icons.receipt_long_outlined,
-            selectedIcon: Icons.receipt_long_rounded,
-            label: l.navSales),
-        AppTab.ai => RqNavItem(
-            icon: Icons.auto_awesome_outlined,
-            selectedIcon: Icons.auto_awesome_rounded,
-            label: l.navAi),
-        AppTab.work => RqNavItem(
-            icon: Icons.work_outline_rounded,
-            selectedIcon: Icons.work_rounded,
-            label: l.navWork),
-        AppTab.sell => RqNavItem(
-            icon: Icons.point_of_sale_outlined,
-            selectedIcon: Icons.point_of_sale_rounded,
-            label: l.navSell),
-        AppTab.messages => RqNavItem(
-            icon: Icons.forum_outlined,
-            selectedIcon: Icons.forum_rounded,
-            label: l.chatTitle),
-        AppTab.deals => RqNavItem(
-            icon: Icons.handshake_outlined,
-            selectedIcon: Icons.handshake_rounded,
-            label: l.crmDeals),
+        AppTab.home => RqNavItem(icon: Icons.home_outlined, selectedIcon: Icons.home_rounded, label: l.navHome),
+        AppTab.sales =>
+          RqNavItem(icon: Icons.receipt_long_outlined, selectedIcon: Icons.receipt_long_rounded, label: l.navSales),
+        AppTab.ai =>
+          RqNavItem(icon: Icons.auto_awesome_outlined, selectedIcon: Icons.auto_awesome_rounded, label: l.navAi),
+        AppTab.work => RqNavItem(icon: Icons.work_outline_rounded, selectedIcon: Icons.work_rounded, label: l.navWork),
+        AppTab.sell =>
+          RqNavItem(icon: Icons.point_of_sale_outlined, selectedIcon: Icons.point_of_sale_rounded, label: l.navSell),
+        AppTab.messages => RqNavItem(icon: Icons.forum_outlined, selectedIcon: Icons.forum_rounded, label: l.chatTitle),
+        AppTab.deals =>
+          RqNavItem(icon: Icons.handshake_outlined, selectedIcon: Icons.handshake_rounded, label: l.crmDeals),
         AppTab.deliveries => RqNavItem(
-            icon: Icons.local_shipping_outlined,
-            selectedIcon: Icons.local_shipping_rounded,
-            label: l.navDeliveries),
+            icon: Icons.local_shipping_outlined, selectedIcon: Icons.local_shipping_rounded, label: l.navDeliveries),
         AppTab.tasks => RqNavItem(
-            icon: Icons.check_circle_outline_rounded,
-            selectedIcon: Icons.check_circle_rounded,
-            label: l.navTasks),
-        AppTab.attendance => RqNavItem(
-            icon: Icons.schedule_rounded,
-            selectedIcon: Icons.watch_later_rounded,
-            label: l.navAttendance),
-        AppTab.more => RqNavItem(
-            icon: Icons.grid_view_outlined,
-            selectedIcon: Icons.grid_view_rounded,
-            label: l.navMore),
+            icon: Icons.check_circle_outline_rounded, selectedIcon: Icons.check_circle_rounded, label: l.navTasks),
+        AppTab.attendance =>
+          RqNavItem(icon: Icons.schedule_rounded, selectedIcon: Icons.watch_later_rounded, label: l.navAttendance),
+        AppTab.more =>
+          RqNavItem(icon: Icons.grid_view_outlined, selectedIcon: Icons.grid_view_rounded, label: l.navMore),
       };
 
-  static Future<void> _openCreate(BuildContext context,
-      List<CreateAction> actions, AppLocalizations l) async {
+  static Future<void> _openCreate(BuildContext context, List<CreateAction> actions, AppLocalizations l) async {
     final CreateAction? picked = await RqSheet.show<CreateAction>(
       context: context,
       title: l.navCreate,

@@ -48,7 +48,8 @@ class KnowledgeHero extends StatelessWidget {
             Semantics(
               checked: has,
               child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
-                Icon(has ? Icons.check_circle_rounded : Icons.circle_outlined, size: 16, color: has ? AppColors.positive : quiet),
+                Icon(has ? Icons.check_circle_rounded : Icons.circle_outlined,
+                    size: 16, color: has ? AppColors.positive : quiet),
                 const SizedBox(width: AppSpacing.xs),
                 Flexible(child: Text(name, style: AppTextStyles.caption.copyWith(color: has ? null : quiet))),
               ]),
@@ -131,7 +132,8 @@ class _KnownItemsState extends State<KnownItems> {
       if (items.isEmpty)
         Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Text(l.kbEmpty, style: AppTextStyles.body.copyWith(color: Theme.of(context).textTheme.bodySmall?.color)),
+          child:
+              Text(l.kbEmpty, style: AppTextStyles.body.copyWith(color: Theme.of(context).textTheme.bodySmall?.color)),
         ),
       for (final KnowledgeItem item in _all ? items : items.take(_first))
         RqListRow(
@@ -176,11 +178,13 @@ class ItemSheet extends StatelessWidget {
       ],
       if (item.source != null) ...<Widget>[
         const SizedBox(height: AppSpacing.md),
-        Text(item.source!, textDirection: TextDirection.ltr, style: quiet, maxLines: 2, overflow: TextOverflow.ellipsis),
+        Text(item.source!,
+            textDirection: TextDirection.ltr, style: quiet, maxLines: 2, overflow: TextOverflow.ellipsis),
       ],
       if (canForget) ...<Widget>[
         const SizedBox(height: AppSpacing.xl),
-        RqButton.secondary(label: l.kbForget, icon: Icons.delete_outline_rounded, onPressed: () => Navigator.of(context).pop(true)),
+        RqButton.secondary(
+            label: l.kbForget, icon: Icons.delete_outline_rounded, onPressed: () => Navigator.of(context).pop(true)),
       ],
     ]);
   }
@@ -226,7 +230,12 @@ class _NoteSheetState extends State<NoteSheet> {
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
       RqField(controller: _title, label: l.kbNoteTitle, hint: l.kbNoteTitleHint, onChanged: (_) => setState(() {})),
       const SizedBox(height: AppSpacing.md),
-      RqField(controller: _text, label: l.kbNoteText, maxLines: 5, errorText: _error, onChanged: (_) => setState(() => _error = null)),
+      RqField(
+          controller: _text,
+          label: l.kbNoteText,
+          maxLines: 5,
+          errorText: _error,
+          onChanged: (_) => setState(() => _error = null)),
       const SizedBox(height: AppSpacing.xl),
       RqButton.primary(label: l.save, loading: _busy, onPressed: _title.text.trim().length < 2 ? null : _save),
     ]);
@@ -257,7 +266,12 @@ class _QuestionSheetState extends State<QuestionSheet> {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final String text = _text.text.trim();
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
-      RqField(controller: _text, label: l.kbQuestion, hint: l.kbQuestionHint, maxLines: 2, onChanged: (_) => setState(() {})),
+      RqField(
+          controller: _text,
+          label: l.kbQuestion,
+          hint: l.kbQuestionHint,
+          maxLines: 2,
+          onChanged: (_) => setState(() {})),
       const SizedBox(height: AppSpacing.xl),
       RqButton.primary(
         label: widget.canRemove ? l.save : l.add,

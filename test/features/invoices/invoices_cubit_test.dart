@@ -16,19 +16,16 @@ import 'package:raqimo/features/invoices/presentation/cubit/invoices_state.dart'
 class FakeInvoiceRepository implements InvoiceRepository {
   Either<Failure, List<InvoiceListItem>>? _listResult;
 
-  void stubGetInvoices(Either<Failure, List<InvoiceListItem>> result) =>
-      _listResult = result;
+  void stubGetInvoices(Either<Failure, List<InvoiceListItem>> result) => _listResult = result;
 
   @override
-  Future<Either<Failure, List<InvoiceListItem>>> getInvoices(
-      {String? status, int? limit}) async =>
+  Future<Either<Failure, List<InvoiceListItem>>> getInvoices({String? status, int? limit}) async =>
       _listResult ?? right(const <InvoiceListItem>[]);
 
   // --- unused overrides ---
 
   @override
-  Future<Either<Failure, Invoice>> getInvoice(String id) =>
-      throw UnimplementedError();
+  Future<Either<Failure, Invoice>> getInvoice(String id) => throw UnimplementedError();
 
   @override
   Future<Either<Failure, Invoice>> createInvoice({
@@ -44,37 +41,28 @@ class FakeInvoiceRepository implements InvoiceRepository {
       throw UnimplementedError();
 
   @override
-  Future<Either<Failure, Unit>> voidInvoice(String id) =>
-      throw UnimplementedError();
+  Future<Either<Failure, Unit>> voidInvoice(String id) => throw UnimplementedError();
 
   @override
-  Future<Either<Failure, String>> shareInvoice(String id) =>
-      throw UnimplementedError();
+  Future<Either<Failure, String>> shareInvoice(String id) => throw UnimplementedError();
 
   @override
-  Future<Either<Failure, String?>> sendInvoice(String id) =>
-      throw UnimplementedError();
+  Future<Either<Failure, String?>> sendInvoice(String id) => throw UnimplementedError();
 
   @override
-  Future<Either<Failure, List<InvoiceEvent>>> getTimeline(String id) =>
-      throw UnimplementedError();
+  Future<Either<Failure, List<InvoiceEvent>>> getTimeline(String id) => throw UnimplementedError();
 
   @override
-  Future<Either<Failure, List<int>>> downloadPdf(String id) =>
-      throw UnimplementedError();
+  Future<Either<Failure, List<int>>> downloadPdf(String id) => throw UnimplementedError();
 
   @override
-  Future<Either<Failure, Unit>> recordShared(String id, String channel) =>
-      throw UnimplementedError();
+  Future<Either<Failure, Unit>> recordShared(String id, String channel) => throw UnimplementedError();
 
   @override
-  Future<Either<Failure, Unit>> remindInvoice(String id,
-          {required String channel}) =>
-      throw UnimplementedError();
+  Future<Either<Failure, Unit>> remindInvoice(String id, {required String channel}) => throw UnimplementedError();
 
   @override
-  Future<Either<Failure, InvoiceQuota>> getQuota() =>
-      throw UnimplementedError();
+  Future<Either<Failure, InvoiceQuota>> getQuota() => throw UnimplementedError();
 }
 
 InvoiceListItem sampleItem(String id) => InvoiceListItem(

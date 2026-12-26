@@ -43,12 +43,10 @@ class BottomBarInset extends InheritedWidget {
   final double height;
 
   static double of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<BottomBarInset>()?.height ??
-      MediaQuery.viewPaddingOf(context).bottom;
+      context.dependOnInheritedWidgetOfExactType<BottomBarInset>()?.height ?? MediaQuery.viewPaddingOf(context).bottom;
 
   /// True for a main tab, false for the same page opened above the bar.
-  static bool isTab(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<BottomBarInset>() != null;
+  static bool isTab(BuildContext context) => context.getInheritedWidgetOfExactType<BottomBarInset>() != null;
 
   @override
   bool updateShouldNotify(BottomBarInset old) => old.height != height;
@@ -56,5 +54,4 @@ class BottomBarInset extends InheritedWidget {
 
 /// Space under the last item of a scrolling page, so that it can always be
 /// scrolled clear of the floating bar or the home indicator.
-double pageBottomPadding(BuildContext context) =>
-    BottomBarInset.of(context) + AppSpacing.xxl;
+double pageBottomPadding(BuildContext context) => BottomBarInset.of(context) + AppSpacing.xxl;

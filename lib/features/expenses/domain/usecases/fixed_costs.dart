@@ -30,6 +30,9 @@ class RecordPayroll {
 
   /// People without a salary are left out.
   Future<Either<Failure, Unit>> pay(DateTime month, {required DateTime paidAt, required List<PayLine> lines}) =>
-      _repo.payMonth(month, paidAt: paidAt, lines: <PayLine>[for (final PayLine l in lines) if (l.gross > 0) l]);
+      _repo.payMonth(month, paidAt: paidAt, lines: <PayLine>[
+        for (final PayLine l in lines)
+          if (l.gross > 0) l
+      ]);
   Future<Either<Failure, Unit>> undo(DateTime month) => _repo.undoMonth(month);
 }

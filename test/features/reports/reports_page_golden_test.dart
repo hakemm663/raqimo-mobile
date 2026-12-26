@@ -48,17 +48,18 @@ const _summary = ReportSummary(
 );
 
 const _before = ReportSummary(
-  revenue: 120000, expenses: 41200, netProfit: 44800, collectionRate: 70, collected: 86000, outstanding: 40000,
+  revenue: 120000,
+  expenses: 41200,
+  netProfit: 44800,
+  collectionRate: 70,
+  collected: 86000,
+  outstanding: 40000,
 );
 
 final _topCustomers = <TopCustomer>[
   const TopCustomer(
-      customerId: 'c1',
-      name: 'Al-Noor Medical Supplies & Equipment Ltd',
-      total: 48000,
-      outstanding: 12000),
-  const TopCustomer(
-      customerId: 'c2', name: 'Ahmed Mohamed Youssef', total: 32000),
+      customerId: 'c1', name: 'Al-Noor Medical Supplies & Equipment Ltd', total: 48000, outstanding: 12000),
+  const TopCustomer(customerId: 'c2', name: 'Ahmed Mohamed Youssef', total: 32000),
   const TopCustomer(customerId: 'c3', name: 'Sara Mahmoud', total: 21500),
 ];
 
@@ -78,17 +79,9 @@ final _topDebtors = <TopDebtor>[
       oldestOverdueDays: 45,
       overdueCount: 2),
   const TopDebtor(
-      customerId: 'c4',
-      name: 'Blue Sky Trading & Commerce',
-      outstanding: 8500,
-      oldestOverdueDays: 15,
-      overdueCount: 1),
+      customerId: 'c4', name: 'Blue Sky Trading & Commerce', outstanding: 8500, oldestOverdueDays: 15, overdueCount: 1),
   const TopDebtor(
-      customerId: 'c5',
-      name: 'Youssef Construction LLC',
-      outstanding: 7000,
-      oldestOverdueDays: 72,
-      overdueCount: 3),
+      customerId: 'c5', name: 'Youssef Construction LLC', outstanding: 7000, oldestOverdueDays: 72, overdueCount: 3),
 ];
 
 const _decisions = DecisionsReport(
@@ -99,10 +92,8 @@ const _decisions = DecisionsReport(
       severity: 'high',
       amount: 19500,
       amountMeans: LocalizedText('you can collect', 'يمكنك تحصيلها'),
-      title:
-          LocalizedText('Collect overdue invoices', 'تحصيل الفواتير المتأخرة'),
-      why: LocalizedText('3 customers over 30 days late',
-          '3 عملاء متأخرون أكثر من 30 يوم'),
+      title: LocalizedText('Collect overdue invoices', 'تحصيل الفواتير المتأخرة'),
+      why: LocalizedText('3 customers over 30 days late', '3 عملاء متأخرون أكثر من 30 يوم'),
       action: LocalizedText('See invoices', 'عرض الفواتير'),
       toSection: 'invoices',
     ),
@@ -140,22 +131,25 @@ class _FakeRepo implements ReportsRepository {
   final bool failDebtors;
 
   @override
-  Future<Either<Failure, ReportSummary>> getSummary(
-          {required DateTime from, required DateTime to}) async =>
+  Future<Either<Failure, ReportSummary>> getSummary({required DateTime from, required DateTime to}) async =>
       right(from.isBefore(ReportsPeriod.month.range().from) ? _before : _summary);
 
   @override
   Future<Either<Failure, List<CashFlowPoint>>> getCashFlow({DateTime? from, DateTime? to}) async =>
       right(<CashFlowPoint>[
         for (final (int back, double moneyIn, double moneyOut) in const <(int, double, double)>[
-          (4, 62000, 40000), (3, 81000, 38500), (2, 54000, 61000), (1, 86000, 41200), (0, 111000, 48300),
+          (4, 62000, 40000),
+          (3, 81000, 38500),
+          (2, 54000, 61000),
+          (1, 86000, 41200),
+          (0, 111000, 48300),
         ])
-          CashFlowPoint(month: DateTime(to!.year, to.month - back), moneyIn: moneyIn, moneyOut: moneyOut, runningBalance: 0),
+          CashFlowPoint(
+              month: DateTime(to!.year, to.month - back), moneyIn: moneyIn, moneyOut: moneyOut, runningBalance: 0),
       ]);
 
   @override
-  Future<Either<Failure, List<TopCustomer>>> getTopCustomers(
-          {DateTime? from, DateTime? to}) async =>
+  Future<Either<Failure, List<TopCustomer>>> getTopCustomers({DateTime? from, DateTime? to}) async =>
       right(_topCustomers);
 
   @override
@@ -164,20 +158,14 @@ class _FakeRepo implements ReportsRepository {
       right(_expenses);
 
   @override
-  Future<Either<Failure, List<TopDebtor>>> getTopDebtors(
-          {int limit = 5}) async =>
-      failDebtors
-          ? left(const NetworkFailure())
-          : right(_topDebtors);
+  Future<Either<Failure, List<TopDebtor>>> getTopDebtors({int limit = 5}) async =>
+      failDebtors ? left(const NetworkFailure()) : right(_topDebtors);
 
   @override
-  Future<Either<Failure, DecisionsReport>> getDecisions(
-          {String period = 'month'}) async =>
-      right(_decisions);
+  Future<Either<Failure, DecisionsReport>> getDecisions({String period = 'month'}) async => right(_decisions);
 
   @override
-  dynamic noSuchMethod(Invocation i) =>
-      throw UnimplementedError('${i.memberName}');
+  dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
 /// Every day of a month or 30 days; every month of a quarter or a year.
@@ -186,8 +174,15 @@ class _FakeHome implements HomeRepository {
   Future<Either<Failure, HomeSummary>> getSummary({String period = 'month', DateTime? from, DateTime? to}) async {
     final bool monthly = period == 'quarter' || period == 'ytd';
     return right(HomeSummary(
-      netProfit: 62700, revenue: 142500, collected: 111000, expenses: 48300, outstanding: 31500, outstandingInvoiceCount: 4,
-      collectedChangePct: 29, expensesChangePct: 17, netProfitChangePct: -8,
+      netProfit: 62700,
+      revenue: 142500,
+      collected: 111000,
+      expenses: 48300,
+      outstanding: 31500,
+      outstandingInvoiceCount: 4,
+      collectedChangePct: 29,
+      expensesChangePct: 17,
+      netProfitChangePct: -8,
       trend: <TrendPoint>[
         for (int i = 0; i < (monthly ? 12 : 25); i++)
           TrendPoint(
@@ -208,7 +203,12 @@ class _FakeCrm implements CrmRepository {
   Future<Either<Failure, SalesOverview>> getOverview() async => right(salesOverviewFromJson(<String, dynamic>{
         'stages': <dynamic>[
           for (final (String s, int n, num v) in const <(String, int, num)>[
-            ('new', 3, 40000), ('qualified', 2, 65000), ('proposal', 4, 120000), ('negotiation', 1, 30000), ('won', 2, 82000), ('lost', 1, 9000),
+            ('new', 3, 40000),
+            ('qualified', 2, 65000),
+            ('proposal', 4, 120000),
+            ('negotiation', 1, 30000),
+            ('won', 2, 82000),
+            ('lost', 1, 9000),
           ])
             <String, dynamic>{'stage': s, 'count': n, 'value': v},
         ],
@@ -229,7 +229,10 @@ class _FakeWorkspace implements WorkspaceRepository {
   final Set<String> modules;
   @override
   Future<Either<Failure, WorkspaceAccess>> access() async => right(WorkspaceAccess(
-      role: WorkRole.owner, businessName: 'Demo', modules: modules, writable: const <String>{'invoices', 'expenses', 'customers'}));
+      role: WorkRole.owner,
+      businessName: 'Demo',
+      modules: modules,
+      writable: const <String>{'invoices', 'expenses', 'customers'}));
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
@@ -260,7 +263,8 @@ Future<void> _pump(
 }) async {
   tester.platformDispatcher.textScaleFactorTestValue = text;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  final ReportExtrasCubit extras = ReportExtrasCubit(GetSalesOverview(_FakeCrm()), GetWorkspaceAccess(_FakeWorkspace(modules)));
+  final ReportExtrasCubit extras =
+      ReportExtrasCubit(GetSalesOverview(_FakeCrm()), GetWorkspaceAccess(_FakeWorkspace(modules)));
   addTearDown(extras.close);
   await extras.load();
   tester.view
@@ -290,11 +294,9 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final RenderRepaintBoundary box =
-        _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary box = _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image image = await box.toImage(pixelRatio: 2);
-    final ByteData? png =
-        await image.toByteData(format: ui.ImageByteFormat.png);
+    final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
     print('Saved: $dir/$name.png');
   });
@@ -305,16 +307,13 @@ Future<void> _loadFonts() async {
   Future<void> load(String family, Iterable<String> files) {
     final FontLoader loader = FontLoader(family);
     for (final String f in files) {
-      loader.addFont(File(f)
-          .readAsBytes()
-          .then((List<int> b) => ByteData.sublistView(b as Uint8List)));
+      loader.addFont(File(f).readAsBytes().then((List<int> b) => ByteData.sublistView(b as Uint8List)));
     }
     return loader.load();
   }
 
   const List<String> w = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
-  await load('Plus Jakarta Sans',
-      w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
+  await load('Plus Jakarta Sans', w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
   await load('Cairo', w.map((String x) => 'assets/fonts/Cairo-$x.ttf'));
   final String? icons = Platform.environment['ICON_FONT'];
   if (icons != null) await load('MaterialIcons', <String>[icons]);
@@ -327,8 +326,7 @@ void main() {
     final ReportsCubit cubit = _makeCubit();
     addTearDown(cubit.close);
     await cubit.load();
-    await _pump(tester,
-        cubit: cubit, mode: ThemeMode.dark, locale: const Locale('en'));
+    await _pump(tester, cubit: cubit, mode: ThemeMode.dark, locale: const Locale('en'));
     await _save(tester, 'reports_dark_en_top');
     expect(find.byType(Scaffold), findsOneWidget);
   });
@@ -337,8 +335,7 @@ void main() {
     final ReportsCubit cubit = _makeCubit();
     addTearDown(cubit.close);
     await cubit.load();
-    await _pump(tester,
-        cubit: cubit, mode: ThemeMode.light, locale: const Locale('ar'));
+    await _pump(tester, cubit: cubit, mode: ThemeMode.light, locale: const Locale('ar'));
     await _save(tester, 'reports_light_ar_top');
     expect(find.byType(Scaffold), findsOneWidget);
   });

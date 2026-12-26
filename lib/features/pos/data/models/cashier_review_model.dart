@@ -5,9 +5,11 @@ double _d(Object? v) => v is num ? v.toDouble() : double.tryParse('${v ?? ''}') 
 /// Joins the counter orders with the payments on their invoices, so takings
 /// are the money really received. The credit of an exchange is recorded as a
 /// payment but is not money, so it is left out.
-CashierReview cashierReviewFromJson({required List<dynamic> orders, required List<dynamic> payments, required List<dynamic> members}) {
+CashierReview cashierReviewFromJson(
+    {required List<dynamic> orders, required List<dynamic> payments, required List<dynamic> members}) {
   final Map<String, String?> names = <String, String?>{
-    for (final Map<dynamic, dynamic> m in members.cast<Map<dynamic, dynamic>>()) m['userId'] as String: m['fullName'] as String?,
+    for (final Map<dynamic, dynamic> m in members.cast<Map<dynamic, dynamic>>())
+      m['userId'] as String: m['fullName'] as String?,
   };
   final Map<String, List<Map<dynamic, dynamic>>> paidBy = <String, List<Map<dynamic, dynamic>>>{};
   for (final Map<dynamic, dynamic> p in payments.cast<Map<dynamic, dynamic>>()) {
@@ -19,7 +21,8 @@ CashierReview cashierReviewFromJson({required List<dynamic> orders, required Lis
 
   final List<CounterSale> sales = <CounterSale>[];
   final Map<String, double> byMethod = <String, double>{};
-  final Map<String?, ({int sales, double taken, double cash})> people = <String?, ({int sales, double taken, double cash})>{};
+  final Map<String?, ({int sales, double taken, double cash})> people =
+      <String?, ({int sales, double taken, double cash})>{};
   for (final Map<dynamic, dynamic> o in orders.cast<Map<dynamic, dynamic>>()) {
     if (o['status'] == 'draft') continue;
     final List<Map<dynamic, dynamic>> pays = paidBy[o['invoice_id']] ?? const <Map<dynamic, dynamic>>[];
@@ -45,7 +48,8 @@ CashierReview cashierReviewFromJson({required List<dynamic> orders, required Lis
       paid: paid,
       value: _d(o['total']),
       items: <({double quantity, String name})>[
-        for (final Map<dynamic, dynamic> i in (o['items'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<dynamic, dynamic>>())
+        for (final Map<dynamic, dynamic> i
+            in (o['items'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<dynamic, dynamic>>())
           (quantity: _d(i['quantity']), name: i['description'] as String? ?? ''),
       ],
     ));
@@ -53,8 +57,9 @@ CashierReview cashierReviewFromJson({required List<dynamic> orders, required Lis
   sales.sort((CounterSale a, CounterSale b) => b.at.compareTo(a.at));
   return CashierReview(
     sales: sales,
-    byMethod: <({String method, double amount})>[for (final MapEntry<String, double> e in byMethod.entries) (method: e.key, amount: e.value)]
-      ..sort((a, b) => b.amount.compareTo(a.amount)),
+    byMethod: <({String method, double amount})>[
+      for (final MapEntry<String, double> e in byMethod.entries) (method: e.key, amount: e.value)
+    ]..sort((a, b) => b.amount.compareTo(a.amount)),
     cashiers: <CashierTotal>[
       for (final MapEntry<String?, ({int sales, double taken, double cash})> e in people.entries)
         CashierTotal(id: e.key, name: names[e.key], sales: e.value.sales, taken: e.value.taken, cash: e.value.cash),

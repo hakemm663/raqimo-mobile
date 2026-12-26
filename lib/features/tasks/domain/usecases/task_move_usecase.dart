@@ -1,8 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/usecases/usecase.dart';
-import '../../../../features/workspace/domain/entities/workspace_entities.dart'
-    show WorkTask;
+import '../../../../features/workspace/domain/entities/workspace_entities.dart' show WorkTask;
 import '../entities/task_move.dart';
 import '../repositories/task_move_repository.dart';
 

@@ -56,11 +56,12 @@ List<AppTab> tabsFor(WorkspaceAccess access) {
         AppTab.tasks,
         AppTab.attendance,
       ],
-    WorkRole.owner ||
-    WorkRole.admin ||
-    WorkRole.accountant ||
-    WorkRole.viewer =>
-      const <AppTab>[AppTab.home, AppTab.sales, AppTab.ai, AppTab.work],
+    WorkRole.owner || WorkRole.admin || WorkRole.accountant || WorkRole.viewer => const <AppTab>[
+        AppTab.home,
+        AppTab.sales,
+        AppTab.ai,
+        AppTab.work
+      ],
   };
   return <AppTab>[
     ...wanted.where((AppTab tab) => _isOn(tab, access)).take(4),

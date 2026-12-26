@@ -45,8 +45,7 @@ class NotificationBanner {
 /// ignored, so a push and the matching Realtime row never show two banners.
 /// Registered as a single instance in `core/di`.
 class NotificationBannerBus {
-  final StreamController<NotificationBanner> _controller =
-      StreamController<NotificationBanner>.broadcast();
+  final StreamController<NotificationBanner> _controller = StreamController<NotificationBanner>.broadcast();
 
   /// Ids already enqueued this session — bounded so it cannot grow without end.
   final Queue<String> _seen = Queue<String>();

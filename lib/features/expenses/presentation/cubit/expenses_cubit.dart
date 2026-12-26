@@ -12,7 +12,8 @@ import '../../domain/usecases/receipts.dart';
 import 'expenses_state.dart';
 
 class ExpensesCubit extends Cubit<ExpensesState> {
-  ExpensesCubit(this._getExpenses, this._deleteExpense, this._getReceiptUrl, this._attachReceipt, this._access) : super(const ExpensesLoading());
+  ExpensesCubit(this._getExpenses, this._deleteExpense, this._getReceiptUrl, this._attachReceipt, this._access)
+      : super(const ExpensesLoading());
   final GetExpenses _getExpenses;
   final DeleteExpense _deleteExpense;
   final GetReceiptUrl _getReceiptUrl;

@@ -59,7 +59,8 @@ class GetFollowUps {
 class AddCrmActivity {
   const AddCrmActivity(this._repo);
   final CrmRepository _repo;
-  Future<Either<Failure, Unit>> call(ActivityLink link, ActivityKind kind, String title, {String? body, DateTime? dueAt}) =>
+  Future<Either<Failure, Unit>> call(ActivityLink link, ActivityKind kind, String title,
+          {String? body, DateTime? dueAt}) =>
       _repo.addActivity(link, kind, title, body: body, dueAt: dueAt);
 }
 
@@ -102,7 +103,8 @@ class SetLeadStatus {
 class QualifyLead {
   const QualifyLead(this._repo);
   final CrmRepository _repo;
-  Future<Either<Failure, String?>> call(String id, {String? company, String? dealTitle, double? dealValue, DateTime? expectedClose}) =>
+  Future<Either<Failure, String?>> call(String id,
+          {String? company, String? dealTitle, double? dealValue, DateTime? expectedClose}) =>
       _repo.qualifyLead(id, company: company, dealTitle: dealTitle, dealValue: dealValue, expectedClose: expectedClose);
 }
 

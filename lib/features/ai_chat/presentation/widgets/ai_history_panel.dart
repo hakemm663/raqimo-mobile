@@ -56,7 +56,8 @@ class _Layer extends StatelessWidget {
               radius: BorderRadius.zero,
               strength: eased.value * 0.5,
               builder: (_, bool blurred) => ColoredBox(
-                  color: Colors.black.withValues(alpha: eased.value * (blurred ? 0.35 : 0.6)), child: const SizedBox.expand()),
+                  color: Colors.black.withValues(alpha: eased.value * (blurred ? 0.35 : 0.6)),
+                  child: const SizedBox.expand()),
             ),
           ),
         ),
@@ -135,8 +136,8 @@ class _PanelState extends State<_Panel> {
     );
     if (delete == null || !mounted) return;
     if (!delete) {
-      final String? title = await RqSheet.show<String>(
-          context: context, title: l.aiHistoryRename, builder: (_) => _Rename(c.title));
+      final String? title =
+          await RqSheet.show<String>(context: context, title: l.aiHistoryRename, builder: (_) => _Rename(c.title));
       if (title != null && title.isNotEmpty && title != c.title && mounted) await _cubit.rename(c.id, title);
       return;
     }
@@ -253,9 +254,11 @@ class _PanelState extends State<_Panel> {
             if (_opening == c.id)
               const SizedBox.square(
                   dimension: 48,
-                  child: Center(child: SizedBox.square(dimension: 18, child: CircularProgressIndicator.adaptive(strokeWidth: 2))))
+                  child: Center(
+                      child: SizedBox.square(dimension: 18, child: CircularProgressIndicator.adaptive(strokeWidth: 2))))
             else
-              IconButton(tooltip: l.aiChatOptions, onPressed: () => _options(c), icon: const Icon(Icons.more_horiz_rounded)),
+              IconButton(
+                  tooltip: l.aiChatOptions, onPressed: () => _options(c), icon: const Icon(Icons.more_horiz_rounded)),
           ]),
         ),
       ),

@@ -168,14 +168,10 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
   /// Maps a picked file to one of the backend's allowed logo types, or '' if
   /// unsupported.
   static String _contentTypeFor(String name, String? mime) {
-    final String ext =
-        name.contains('.') ? name.split('.').last.toLowerCase() : '';
+    final String ext = name.contains('.') ? name.split('.').last.toLowerCase() : '';
     final String m = (mime ?? '').toLowerCase();
     if (ext == 'png' || m == 'image/png') return 'image/png';
-    if (ext == 'jpg' ||
-        ext == 'jpeg' ||
-        m == 'image/jpeg' ||
-        m == 'image/jpg') {
+    if (ext == 'jpg' || ext == 'jpeg' || m == 'image/jpeg' || m == 'image/jpg') {
       return 'image/jpeg';
     }
     if (ext == 'webp' || m == 'image/webp') return 'image/webp';
@@ -244,20 +240,32 @@ class _BusinessProfileViewState extends State<_BusinessProfileView> {
         ),
         gap,
         RqGroup.form(title: l.bpBusinessDetails, children: <Widget>[
-          RqField(controller: _name, label: l.authBusinessName, errorText: _noName ? l.required : null, onChanged: (_) {
-            if (_noName) setState(() => _noName = false);
-          }),
+          RqField(
+              controller: _name,
+              label: l.authBusinessName,
+              errorText: _noName ? l.required : null,
+              onChanged: (_) {
+                if (_noName) setState(() => _noName = false);
+              }),
           RqField(controller: _nameAr, label: l.bpBusinessNameAr, textDirection: TextDirection.rtl),
           RqField(controller: _address, label: l.bpAddress, maxLines: 2),
         ]),
         gap,
         RqGroup.form(title: l.bpTaxRegistration, children: <Widget>[
-          RqField(controller: _taxNumber, label: l.bpTaxNumber, keyboardType: TextInputType.number, textDirection: TextDirection.ltr),
+          RqField(
+              controller: _taxNumber,
+              label: l.bpTaxNumber,
+              keyboardType: TextInputType.number,
+              textDirection: TextDirection.ltr),
           RqField(controller: _commercialRegister, label: l.bpCommercialRegister, textDirection: TextDirection.ltr),
         ]),
         gap,
         RqGroup.form(title: l.bpPaymentDetails, children: <Widget>[
-          RqField(controller: _instapayHandle, label: l.bpInstapayHandle, prefixIcon: Icons.bolt_rounded, textDirection: TextDirection.ltr),
+          RqField(
+              controller: _instapayHandle,
+              label: l.bpInstapayHandle,
+              prefixIcon: Icons.bolt_rounded,
+              textDirection: TextDirection.ltr),
           RqField(
             controller: _walletNumber,
             label: l.bpWalletNumber,
@@ -320,7 +328,8 @@ class _LogoCard extends StatelessWidget {
                       padding: const EdgeInsets.all(AppSpacing.sm),
                       child: url.toLowerCase().endsWith('.svg')
                           ? SvgPicture.network(url, errorBuilder: (_, __, ___) => none)
-                          : Image.network(url, cacheWidth: 384, fit: BoxFit.contain, errorBuilder: (_, __, ___) => none),
+                          : Image.network(url,
+                              cacheWidth: 384, fit: BoxFit.contain, errorBuilder: (_, __, ___) => none),
                     ),
         ),
         const SizedBox(height: AppSpacing.md),

@@ -49,8 +49,7 @@ class SalesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final OsState<WorkspaceSnapshot> wsState =
-        context.watch<WorkspaceCubit>().state;
+    final OsState<WorkspaceSnapshot> wsState = context.watch<WorkspaceCubit>().state;
     if (wsState is! OsLoaded<WorkspaceSnapshot>) {
       return const Scaffold(body: SizedBox.shrink());
     }
@@ -105,9 +104,7 @@ class _SalesScaffold extends StatelessWidget {
           indicatorColor: AppColors.brand,
           dividerColor: isDark ? AppColors.darkBorder : AppColors.lightBorder,
           labelColor: AppColors.brand,
-          unselectedLabelColor: isDark
-              ? AppColors.darkTextSecondary
-              : AppColors.lightTextSecondary,
+          unselectedLabelColor: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
           tabs: <Widget>[for (final SalesTab t in tabs) Tab(text: t.label)],
         ),
       ),
@@ -149,8 +146,7 @@ class _InvoicesTabView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<InvoicesCubit, InvoicesState>(
       builder: (BuildContext ctx, InvoicesState state) => switch (state) {
-        InvoicesLoading() =>
-          const RqSkeletonPage(),
+        InvoicesLoading() => const RqSkeletonPage(),
         InvoicesOffline() => RqErrorState.offline(
             title: AppLocalizations.of(ctx)!.offlineStateTitle,
             message: AppLocalizations.of(ctx)!.offlineStateBody,
@@ -166,12 +162,8 @@ class _InvoicesTabView extends StatelessWidget {
         InvoicesEmpty() => RqEmptyState(
             icon: Icons.receipt_long_outlined,
             title: AppLocalizations.of(ctx)!.noInvoicesYet,
-            actionLabel: access.showsCreate('invoices')
-                ? AppLocalizations.of(ctx)!.createFirstInvoice
-                : null,
-            onAction: access.showsCreate('invoices')
-                ? () => ctx.push('/invoices/new')
-                : null,
+            actionLabel: access.showsCreate('invoices') ? AppLocalizations.of(ctx)!.createFirstInvoice : null,
+            onAction: access.showsCreate('invoices') ? () => ctx.push('/invoices/new') : null,
           ),
         InvoicesLoaded(:final List<InvoiceListItem> invoices) =>
           _InvoicesLoadedBody(invoices: invoices, access: access),
@@ -200,8 +192,7 @@ class _InvoicesLoadedBody extends StatelessWidget {
     return RqRefresh(
       onRefresh: () => context.read<InvoicesCubit>().load(),
       child: ListView(
-        padding:
-            EdgeInsets.fromLTRB(16, 12, 16, pageBottomPadding(context)),
+        padding: EdgeInsets.fromLTRB(16, 12, 16, pageBottomPadding(context)),
         children: <Widget>[
           // ── Summary card ──────────────────────────────────────────────
           _OwedLateCard(
@@ -279,11 +270,9 @@ class _InvoiceSectionState extends State<_InvoiceSection> {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       decoration: BoxDecoration(
-        color:
-            isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
+        color: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
       ),
       child: Column(
         children: <Widget>[
@@ -294,8 +283,7 @@ class _InvoiceSectionState extends State<_InvoiceSection> {
               onTap: () async {
                 await Navigator.of(context, rootNavigator: true).push<void>(
                   MaterialPageRoute<void>(
-                    builder: (_) =>
-                        InvoiceDetailPage(invoiceId: invoices[i].id),
+                    builder: (_) => InvoiceDetailPage(invoiceId: invoices[i].id),
                   ),
                 );
                 widget.onReturn();
@@ -329,17 +317,14 @@ class _OwedLateCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final double lateFraction =
-        totalOwed > 0 ? (totalLate / totalOwed).clamp(0.0, 1.0) : 0.0;
+    final double lateFraction = totalOwed > 0 ? (totalLate / totalOwed).clamp(0.0, 1.0) : 0.0;
 
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color:
-            isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
+        color: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -349,15 +334,11 @@ class _OwedLateCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(l.salesOwedToYou,
-                      style: Theme.of(context).textTheme.bodySmall),
+                  Text(l.salesOwedToYou, style: Theme.of(context).textTheme.bodySmall),
                   const SizedBox(height: 2),
                   Text(
                     formatMoney(totalOwed, currencyCode: currency),
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineSmall
-                        ?.copyWith(fontWeight: FontWeight.w800),
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
                   ),
                 ],
               ),
@@ -366,15 +347,11 @@ class _OwedLateCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: <Widget>[
-                  Text(l.salesLateLabel,
-                      style: Theme.of(context).textTheme.bodySmall),
+                  Text(l.salesLateLabel, style: Theme.of(context).textTheme.bodySmall),
                   const SizedBox(height: 2),
                   Text(
                     formatMoney(totalLate, currencyCode: currency),
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineSmall
-                        ?.copyWith(
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                           fontWeight: FontWeight.w800,
                           color: AppColors.warning,
                         ),
@@ -392,15 +369,12 @@ class _OwedLateCard extends StatelessWidget {
                 if (lateFraction > 0)
                   Flexible(
                     flex: (lateFraction * 100).round(),
-                    child: const ColoredBox(
-                        color: AppColors.warning, child: SizedBox.expand()),
+                    child: const ColoredBox(color: AppColors.warning, child: SizedBox.expand()),
                   ),
                 if (lateFraction < 1)
                   Flexible(
                     flex: ((1 - lateFraction) * 100).round().clamp(1, 100),
-                    child: ColoredBox(
-                        color: AppColors.info.withValues(alpha: 0.6),
-                        child: const SizedBox.expand()),
+                    child: ColoredBox(color: AppColors.info.withValues(alpha: 0.6), child: const SizedBox.expand()),
                   ),
               ]),
             ),
@@ -421,10 +395,7 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       label,
-      style: Theme.of(context)
-          .textTheme
-          .titleMedium
-          ?.copyWith(fontWeight: FontWeight.w600),
+      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
     );
   }
 }

@@ -52,7 +52,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../support/screens.dart';
 
 class _Biz extends Cubit<BusinessContextState> implements BusinessContextCubit {
-  _Biz() : super(const BusinessContextLoaded(businessId: 'b1', businessName: 'Demo Studio', allBusinesses: <BusinessSummary>[]));
+  _Biz()
+      : super(const BusinessContextLoaded(
+            businessId: 'b1', businessName: 'Demo Studio', allBusinesses: <BusinessSummary>[]));
   int refreshed = 0;
   @override
   String? get businessId => 'b1';
@@ -114,7 +116,12 @@ class _Me implements MyProfileRepository {
 class _Profile implements BusinessProfileRepository {
   Map<String, dynamic>? sent;
   static const BusinessProfile now = BusinessProfile(
-      id: 'b1', name: 'Demo Studio', nameAr: 'استوديو تجريبي', ownerName: 'Sara Example', defaultCurrency: 'EGP', defaultVatRate: 14);
+      id: 'b1',
+      name: 'Demo Studio',
+      nameAr: 'استوديو تجريبي',
+      ownerName: 'Sara Example',
+      defaultCurrency: 'EGP',
+      defaultVatRate: 14);
   @override
   Future<Either<Failure, BusinessProfile>> getProfile(String id) async => right(now);
   @override
@@ -145,10 +152,18 @@ class _Brain implements KnowledgeRepository {
   Future<Either<Failure, AiBrief>> getBrief() async => right(brief);
   @override
   Future<Either<Failure, List<KnowledgeItem>>> getItems() async => right(<KnowledgeItem>[
-        const KnowledgeItem(id: '1', title: 'About us', kind: KnowledgeKind.page, excerpt: 'Kitchens since 2015.', source: 'https://demo.example/about'),
-        const KnowledgeItem(id: '2', title: 'Return policy', kind: KnowledgeKind.policy, source: 'https://demo.example/returns'),
-        const KnowledgeItem(id: '3', title: 'Opening hours', kind: KnowledgeKind.manual, excerpt: '10 to 6, closed on Friday'),
-        for (int i = 4; i < 9; i++) KnowledgeItem(id: '$i', title: 'Kitchen $i', kind: KnowledgeKind.product, source: 'https://demo.example/$i'),
+        const KnowledgeItem(
+            id: '1',
+            title: 'About us',
+            kind: KnowledgeKind.page,
+            excerpt: 'Kitchens since 2015.',
+            source: 'https://demo.example/about'),
+        const KnowledgeItem(
+            id: '2', title: 'Return policy', kind: KnowledgeKind.policy, source: 'https://demo.example/returns'),
+        const KnowledgeItem(
+            id: '3', title: 'Opening hours', kind: KnowledgeKind.manual, excerpt: '10 to 6, closed on Friday'),
+        for (int i = 4; i < 9; i++)
+          KnowledgeItem(id: '$i', title: 'Kitchen $i', kind: KnowledgeKind.product, source: 'https://demo.example/$i'),
       ]);
   @override
   Future<Either<Failure, AiBrief>> saveBrief(AiBrief b, {required bool withAutonomy}) async {
@@ -185,9 +200,14 @@ class _Lists implements ChecklistRepository {
       ChecklistStep(title: 'Customer approves', dueDays: 6),
       ChecklistStep(title: 'Go live', dueDays: 14),
     ]),
-    Checklist(id: 'c2', name: 'After payment', trigger: ChecklistTrigger.invoicePaid, active: false, steps: <ChecklistStep>[
-      ChecklistStep(title: 'Send a thank-you message'),
-    ]),
+    Checklist(
+        id: 'c2',
+        name: 'After payment',
+        trigger: ChecklistTrigger.invoicePaid,
+        active: false,
+        steps: <ChecklistStep>[
+          ChecklistStep(title: 'Send a thank-you message'),
+        ]),
   ];
   Checklist? saved;
   final List<String> calls = <String>[];
@@ -232,10 +252,12 @@ late _Auth _auth;
 late _Profile _profile;
 late _Biz _biz;
 
-Future<void> _setUp({WorkRole role = WorkRole.owner, List<String> providers = const <String>['email', 'google']}) async {
+Future<void> _setUp(
+    {WorkRole role = WorkRole.owner, List<String> providers = const <String>['email', 'google']}) async {
   await getIt.reset();
   SharedPreferences.setMockInitialValues(<String, Object>{});
-  PackageInfo.setMockInitialValues(appName: 'Raqimo', packageName: 'x', version: '2.0.0', buildNumber: '1', buildSignature: '');
+  PackageInfo.setMockInitialValues(
+      appName: 'Raqimo', packageName: 'x', version: '2.0.0', buildNumber: '1', buildSignature: '');
   final LocalSettingsStore store = LocalSettingsStore(await SharedPreferences.getInstance());
   _brain = _Brain();
   _lists = _Lists();
@@ -414,7 +436,8 @@ void main() {
       await tester.enterText(find.byType(TextField).at(4), 'Ask for a review');
       await tester.pump();
       await _tap(tester, find.widgetWithText(RqButton, 'Save'));
-      expect(_lists.saved!.steps.map((ChecklistStep s) => s.title), <String>['Send a thank-you message', 'Ask for a review']);
+      expect(_lists.saved!.steps.map((ChecklistStep s) => s.title),
+          <String>['Send a thank-you message', 'Ask for a review']);
       await _quiet(tester);
     });
 
@@ -497,11 +520,11 @@ void main() {
     await _setUp();
     await _open(tester, const AccountPage());
     await _tap(tester, find.byWidgetPredicate((Widget w) => w is RqButton && w.label == 'Delete account'));
-    RqButton button() => tester.widget<RqButton>(find
-        .descendant(of: find.byType(DeleteAccountSheet), matching: find.byType(RqButton))
-        .first);
+    RqButton button() => tester
+        .widget<RqButton>(find.descendant(of: find.byType(DeleteAccountSheet), matching: find.byType(RqButton)).first);
     expect(button().onPressed, isNull);
-    await tester.enterText(find.descendant(of: find.byType(DeleteAccountSheet), matching: find.byType(TextField)), 'delete');
+    await tester.enterText(
+        find.descendant(of: find.byType(DeleteAccountSheet), matching: find.byType(TextField)), 'delete');
     await tester.pump();
     expect(button().onPressed, isNotNull);
   });

@@ -21,9 +21,7 @@ class _FakeCommentRepo implements TaskCommentRepository {
 
   @override
   Future<Either<Failure, List<TaskComment>>> comments(String taskId) async =>
-      commentsFailure != null
-          ? left(commentsFailure!)
-          : right(commentsResult ?? <TaskComment>[]);
+      commentsFailure != null ? left(commentsFailure!) : right(commentsResult ?? <TaskComment>[]);
 
   @override
   Future<Either<Failure, TaskComment>> addComment(
@@ -53,8 +51,7 @@ TaskComment _c(String id) => TaskComment(
 void main() {
   group('TaskCommentCubit.load', () {
     test('emits TaskCommentLoaded on success', () async {
-      final _FakeCommentRepo repo = _FakeCommentRepo()
-        ..commentsResult = <TaskComment>[_c('1'), _c('2')];
+      final _FakeCommentRepo repo = _FakeCommentRepo()..commentsResult = <TaskComment>[_c('1'), _c('2')];
       final TaskCommentCubit cubit = TaskCommentCubit(
           GetTaskComments(repo), AddTaskComment(repo), UpdateTaskComment(repo), DeleteTaskComment(repo));
       await cubit.load('task-1');
@@ -64,8 +61,7 @@ void main() {
     });
 
     test('emits TaskCommentEmpty when list is empty', () async {
-      final _FakeCommentRepo repo = _FakeCommentRepo()
-        ..commentsResult = <TaskComment>[];
+      final _FakeCommentRepo repo = _FakeCommentRepo()..commentsResult = <TaskComment>[];
       final TaskCommentCubit cubit = TaskCommentCubit(
           GetTaskComments(repo), AddTaskComment(repo), UpdateTaskComment(repo), DeleteTaskComment(repo));
       await cubit.load('task-1');
@@ -74,8 +70,7 @@ void main() {
     });
 
     test('emits TaskCommentFailed on error', () async {
-      final _FakeCommentRepo repo = _FakeCommentRepo()
-        ..commentsFailure = const NetworkFailure();
+      final _FakeCommentRepo repo = _FakeCommentRepo()..commentsFailure = const NetworkFailure();
       final TaskCommentCubit cubit = TaskCommentCubit(
           GetTaskComments(repo), AddTaskComment(repo), UpdateTaskComment(repo), DeleteTaskComment(repo));
       await cubit.load('task-1');

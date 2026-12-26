@@ -52,11 +52,8 @@ import 'package:raqimo/l10n/app_localizations.dart';
 // ─────────────────────────── fake repo ──────────────────────────────────────
 
 final DateTime _now = DateTime.now();
-AiConversation _c(String id, String title, int days) => AiConversation(
-    id: id,
-    title: title,
-    createdAt: _now,
-    updatedAt: DateTime(_now.year, _now.month, _now.day - days));
+AiConversation _c(String id, String title, int days) =>
+    AiConversation(id: id, title: title, createdAt: _now, updatedAt: DateTime(_now.year, _now.month, _now.day - days));
 
 class _Prefs implements AiPrefsRepository {
   AiPrefs value = const AiPrefs();
@@ -98,7 +95,11 @@ class _Repo extends _NullRepo {
         messages: <ChatMessage>[
           ChatMessage(id: 'u', role: ChatRole.user, content: 'Old question', createdAt: _t),
           ChatMessage(
-              id: 'a', role: ChatRole.assistant, content: 'Old answer', createdAt: _t, streamStatus: ChatStreamStatus.done),
+              id: 'a',
+              role: ChatRole.assistant,
+              content: 'Old answer',
+              createdAt: _t,
+              streamStatus: ChatStreamStatus.done),
         ],
       ));
   @override
@@ -109,7 +110,10 @@ class _Repo extends _NullRepo {
 
   @override
   Future<Either<Failure, Unit>> deleteConversation(String id) async {
-    chats = <AiConversation>[for (final AiConversation c in chats) if (c.id != id) c];
+    chats = <AiConversation>[
+      for (final AiConversation c in chats)
+        if (c.id != id) c
+    ];
     return right(unit);
   }
 }
@@ -137,22 +141,15 @@ class _NullRepo implements AiChatRepository {
   @override
   Future<Either<Failure, Unit>> reject(String id) async => right(unit);
   @override
-  Future<Either<Failure, List<AiAlert>>> getAlerts() async =>
-      right(const <AiAlert>[]);
+  Future<Either<Failure, List<AiAlert>>> getAlerts() async => right(const <AiAlert>[]);
   @override
-  Future<Either<Failure, List<AiConversation>>> getConversations() async =>
-      right(const <AiConversation>[]);
+  Future<Either<Failure, List<AiConversation>>> getConversations() async => right(const <AiConversation>[]);
   @override
-  Future<Either<Failure, AiConversationDetail>> getConversation(
-          String id) async =>
-      left(const ServerFailure());
+  Future<Either<Failure, AiConversationDetail>> getConversation(String id) async => left(const ServerFailure());
   @override
-  Future<Either<Failure, Unit>> renameConversation(
-          String id, String title) async =>
-      right(unit);
+  Future<Either<Failure, Unit>> renameConversation(String id, String title) async => right(unit);
   @override
-  Future<Either<Failure, Unit>> deleteConversation(String id) async =>
-      right(unit);
+  Future<Either<Failure, Unit>> deleteConversation(String id) async => right(unit);
 }
 
 // ─────────────────────────── seedable cubits ─────────────────────────────────
@@ -197,10 +194,7 @@ ChatLoaded _stateWorking() => ChatLoaded(
                 status: AgentStepStatus.done,
                 summary: 'Found 23 invoices totalling SAR 42,800'),
             AgentStep(
-                id: 's2',
-                kind: AgentStepKind.action,
-                label: 'Calculating totals',
-                status: AgentStepStatus.running),
+                id: 's2', kind: AgentStepKind.action, label: 'Calculating totals', status: AgentStepStatus.running),
           ],
         ),
       ],
@@ -274,8 +268,7 @@ ChatLoaded _stateArabic() => ChatLoaded(
         ChatMessage(
           id: 'a1',
           role: ChatRole.assistant,
-          content:
-              'إيراداتك في ديسمبر 2026 بلغت **42,600 ريال سعودي**، '
+          content: 'إيراداتك في ديسمبر 2026 بلغت **42,600 ريال سعودي**، '
               'وهو ما يمثل زيادة بنسبة 12% مقارنةً بشهر نوفمبر. 🟢\n\n'
               'الفواتير المدفوعة: 38,400 ريال\n'
               'الفواتير المعلقة: 4,200 ريال',
@@ -313,19 +306,14 @@ Future<void> _loadFonts() async {
   Future<void> load(String family, Iterable<String> files) {
     final FontLoader loader = FontLoader(family);
     for (final String f in files) {
-      loader.addFont(
-          File(f).readAsBytes().then((Uint8List b) => ByteData.sublistView(b)));
+      loader.addFont(File(f).readAsBytes().then((Uint8List b) => ByteData.sublistView(b)));
     }
     return loader.load();
   }
 
   const List<String> w = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
-  await load(
-      'Plus Jakarta Sans',
-      w.map((String x) =>
-          '${Directory.current.path}/assets/fonts/PlusJakartaSans-$x.ttf'));
-  await load('Cairo',
-      w.map((String x) => '${Directory.current.path}/assets/fonts/Cairo-$x.ttf'));
+  await load('Plus Jakarta Sans', w.map((String x) => '${Directory.current.path}/assets/fonts/PlusJakartaSans-$x.ttf'));
+  await load('Cairo', w.map((String x) => '${Directory.current.path}/assets/fonts/Cairo-$x.ttf'));
   final String? icons = Platform.environment['ICON_FONT'];
   if (icons != null) await load('MaterialIcons', <String>[icons]);
 }
@@ -334,8 +322,7 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final RenderRepaintBoundary box =
-        _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary box = _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image img = await box.toImage(pixelRatio: 2);
     final ByteData? png = await img.toByteData(format: ui.ImageByteFormat.png);
     Directory(dir).createSync(recursive: true);
@@ -414,20 +401,17 @@ void main() {
   });
   setUp(() => _prefs = _Prefs());
 
-  testWidgets('ai_chat dark EN — stream in progress',
-      (WidgetTester tester) async {
+  testWidgets('ai_chat dark EN — stream in progress', (WidgetTester tester) async {
     await _pumpChat(tester, state: _stateWorking());
     await _save(tester, 'ai_chat_dark_en_working');
   });
 
-  testWidgets('ai_chat dark EN — finished answer with table + proposal card',
-      (WidgetTester tester) async {
+  testWidgets('ai_chat dark EN — finished answer with table + proposal card', (WidgetTester tester) async {
     await _pumpChat(tester, state: _stateFinished());
     await _save(tester, 'ai_chat_dark_en_finished');
   });
 
-  testWidgets('ai_chat light AR — finished Arabic answer',
-      (WidgetTester tester) async {
+  testWidgets('ai_chat light AR — finished Arabic answer', (WidgetTester tester) async {
     await _pumpChat(
       tester,
       state: _stateArabic(),

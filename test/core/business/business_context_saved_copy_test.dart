@@ -12,19 +12,16 @@ import 'package:raqimo/core/settings/local_settings_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeRepo implements BusinessRepository {
-  Future<Either<Failure, List<BusinessSummary>>> Function() onGet =
-      () async => right(<BusinessSummary>[]);
+  Future<Either<Failure, List<BusinessSummary>>> Function() onGet = () async => right(<BusinessSummary>[]);
 
   @override
   Future<Either<Failure, List<BusinessSummary>>> getBusinesses() => onGet();
 
   @override
-  Future<Either<Failure, BusinessSummary>> createBusiness({required String name}) async =>
-      right(_biz('new', name));
+  Future<Either<Failure, BusinessSummary>> createBusiness({required String name}) async => right(_biz('new', name));
 }
 
-BusinessSummary _biz(String id, String name) =>
-    BusinessSummary.fromJson(<String, dynamic>{'id': id, 'name': name});
+BusinessSummary _biz(String id, String name) => BusinessSummary.fromJson(<String, dynamic>{'id': id, 'name': name});
 
 BusinessContextCubit _cubit(SnapshotStore store, LocalSettingsStore settings, _FakeRepo repo) =>
     BusinessContextCubit(GetBusinesses(repo), CreateBusiness(repo), settings, store);

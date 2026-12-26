@@ -107,7 +107,8 @@ class _Use extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final bool dark = Theme.of(context).brightness == Brightness.dark;
-    final TextStyle soft = AppTextStyles.caption.copyWith(color: dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
+    final TextStyle soft =
+        AppTextStyles.caption.copyWith(color: dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
     final double? share = useShare(use);
     final bool tight = share != null && share >= 0.8;
     final String used = formatNumber(use.used);
@@ -221,7 +222,8 @@ class _Review extends StatelessWidget {
       const SizedBox(height: AppSpacing.md),
       Text(l.subReviewBody, style: AppTextStyles.body),
       const SizedBox(height: AppSpacing.lg),
-      RqButton.primary(label: l.subPay(price), icon: Icons.lock_outline_rounded, onPressed: () => Navigator.of(context).pop(true)),
+      RqButton.primary(
+          label: l.subPay(price), icon: Icons.lock_outline_rounded, onPressed: () => Navigator.of(context).pop(true)),
     ]);
   }
 }

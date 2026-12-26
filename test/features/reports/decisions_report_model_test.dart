@@ -47,7 +47,14 @@ void main() {
     final DecisionsReport r = DecisionsReportModel.fromJson(<String, dynamic>{
       'products': <dynamic>[
         <String, dynamic>{'id': 'p1', 'name': 'Chair', 'revenue': 900, 'profit': 0, 'marginPct': 0, 'stock': null},
-        <String, dynamic>{'id': null, 'name': 'website', 'revenue': 30000, 'profit': null, 'marginPct': null, 'stock': null},
+        <String, dynamic>{
+          'id': null,
+          'name': 'website',
+          'revenue': 30000,
+          'profit': null,
+          'marginPct': null,
+          'stock': null
+        },
       ],
     });
     expect((r.products[0].id, r.products[0].profit), ('p1', 0));

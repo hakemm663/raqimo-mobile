@@ -30,14 +30,12 @@ class InvoiceJourneyTracker extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final bool isSent = invoice.status != InvoiceStatus.draft &&
-        invoice.status != InvoiceStatus.voided;
+    final bool isSent = invoice.status != InvoiceStatus.draft && invoice.status != InvoiceStatus.voided;
     final bool isOpened = events.any((InvoiceEvent e) => _openTypes.contains(e.type));
     final bool isPaid = invoice.status == InvoiceStatus.paid;
 
     final Color done = AppColors.positive;
-    final Color pending =
-        isDark ? AppColors.darkTextTertiary : AppColors.lightTextSecondary;
+    final Color pending = isDark ? AppColors.darkTextTertiary : AppColors.lightTextSecondary;
 
     return Row(
       children: <Widget>[
@@ -80,9 +78,7 @@ class _Step extends StatelessWidget {
               width: done ? 0 : 1.5,
             ),
           ),
-          child: done
-              ? Icon(Icons.check_rounded, size: 16, color: color)
-              : const SizedBox.shrink(),
+          child: done ? Icon(Icons.check_rounded, size: 16, color: color) : const SizedBox.shrink(),
         ),
         const SizedBox(height: 4),
         Text(

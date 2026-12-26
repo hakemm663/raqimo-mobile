@@ -199,10 +199,8 @@ void main() {
         'missingCost': <dynamic>[],
       };
       final insights = ProductInsights.fromJson(json);
-      expect(insights.totalSold, 29,
-          reason: 'totalSold = count of distinct products that sold');
-      expect(insights.totalUnits, 6232.0,
-          reason: 'totalUnits = sum of qty from invoices (totals.units)');
+      expect(insights.totalSold, 29, reason: 'totalSold = count of distinct products that sold');
+      expect(insights.totalUnits, 6232.0, reason: 'totalUnits = sum of qty from invoices (totals.units)');
       expect(insights.totalUnits, isNot(insights.totalSold.toDouble()),
           reason: 'these are different numbers with different meanings');
     });

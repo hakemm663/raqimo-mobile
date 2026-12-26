@@ -106,7 +106,8 @@ class _AttendanceDayCardState extends State<AttendanceDayCard> {
 }
 
 TextStyle _soft(BuildContext context) => AppTextStyles.caption.copyWith(
-    color: Theme.of(context).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
+    color:
+        Theme.of(context).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
 
 class _Clock extends StatelessWidget {
   const _Clock({required this.day, required this.now});

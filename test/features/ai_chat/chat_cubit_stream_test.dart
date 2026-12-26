@@ -28,42 +28,65 @@ typedef ConfirmFactory = Future<Either<Failure, Unit>> Function(String);
 
 class FakeRepo implements AiChatRepository {
   @override
-  Stream<AiStreamEvent> askStream({required String question, String? conversationId,
-      List<ChatMessage> history = const [], String locale = 'en'}) async* {}
+  Stream<AiStreamEvent> askStream(
+      {required String question,
+      String? conversationId,
+      List<ChatMessage> history = const [],
+      String locale = 'en'}) async* {}
   @override
-  Future<Either<Failure, AiAskResult>> ask({required String question,
-      String? conversationId, List<ChatMessage> history = const [], String locale = 'en'}) async =>
-      right(AiAskResult(conversationId: '', message: ChatMessage(id: 'x', role: ChatRole.assistant, content: '', createdAt: DateTime.now())));
-  @override Future<Either<Failure, Unit>> confirm(String id) async => right(unit);
-  @override Future<Either<Failure, Unit>> reject(String id) async => right(unit);
-  @override Future<Either<Failure, List<AiAlert>>> getAlerts() async => right(const <AiAlert>[]);
-  @override Future<Either<Failure, List<AiConversation>>> getConversations() async => right(const <AiConversation>[]);
-  @override Future<Either<Failure, AiConversationDetail>> getConversation(String id) async =>
-      right(AiConversationDetail(
+  Future<Either<Failure, AiAskResult>> ask(
+          {required String question,
+          String? conversationId,
+          List<ChatMessage> history = const [],
+          String locale = 'en'}) async =>
+      right(AiAskResult(
+          conversationId: '',
+          message: ChatMessage(id: 'x', role: ChatRole.assistant, content: '', createdAt: DateTime.now())));
+  @override
+  Future<Either<Failure, Unit>> confirm(String id) async => right(unit);
+  @override
+  Future<Either<Failure, Unit>> reject(String id) async => right(unit);
+  @override
+  Future<Either<Failure, List<AiAlert>>> getAlerts() async => right(const <AiAlert>[]);
+  @override
+  Future<Either<Failure, List<AiConversation>>> getConversations() async => right(const <AiConversation>[]);
+  @override
+  Future<Either<Failure, AiConversationDetail>> getConversation(String id) async => right(AiConversationDetail(
         conversation: AiConversation(id: id, title: 'Chat', createdAt: DateTime.now(), updatedAt: DateTime.now()),
         messages: const <ChatMessage>[],
       ));
-  @override Future<Either<Failure, Unit>> renameConversation(String id, String title) async => right(unit);
-  @override Future<Either<Failure, Unit>> deleteConversation(String id) async => right(unit);
+  @override
+  Future<Either<Failure, Unit>> renameConversation(String id, String title) async => right(unit);
+  @override
+  Future<Either<Failure, Unit>> deleteConversation(String id) async => right(unit);
 }
 
 class _FakeStream extends AskAiStream {
-  _FakeStream(StreamFactory f) : _factory = f, super(_FakeRepo2());
+  _FakeStream(StreamFactory f)
+      : _factory = f,
+        super(_FakeRepo2());
   final StreamFactory _factory;
-  @override Stream<AiStreamEvent> call(AskAiStreamParams p) => _factory(p);
+  @override
+  Stream<AiStreamEvent> call(AskAiStreamParams p) => _factory(p);
 }
 
 class _FakeAsk extends AskAi {
-  _FakeAsk(AskFactory f) : _factory = f, super(_FakeRepo2());
+  _FakeAsk(AskFactory f)
+      : _factory = f,
+        super(_FakeRepo2());
   final AskFactory _factory;
-  @override Future<Either<Failure, AiAskResult>> call(AskAiParams p) => _factory(p);
+  @override
+  Future<Either<Failure, AiAskResult>> call(AskAiParams p) => _factory(p);
 }
 
 class _FakeConfirm extends ConfirmProposal {
-  _FakeConfirm(ConfirmFactory f) : _factory = f, super(_FakeRepo2());
+  _FakeConfirm(ConfirmFactory f)
+      : _factory = f,
+        super(_FakeRepo2());
   final ConfirmFactory _factory;
   int callCount = 0;
-  @override Future<Either<Failure, Unit>> call(String id) {
+  @override
+  Future<Either<Failure, Unit>> call(String id) {
     callCount++;
     return _factory(id);
   }
@@ -78,10 +101,14 @@ ChatCubit _makeCubit({
 }) {
   final repo = _FakeRepo2();
   return ChatCubit(
-    _FakeStream(streamFn ?? ((_) async* { yield AiStreamDoneEvent(); })),
-    _FakeAsk(askFn ?? ((_) async => right(AiAskResult(
-          conversationId: '',
-          message: ChatMessage(id: 'fb', role: ChatRole.assistant, content: 'ok', createdAt: DateTime.now()))))),
+    _FakeStream(streamFn ??
+        ((_) async* {
+          yield AiStreamDoneEvent();
+        })),
+    _FakeAsk(askFn ??
+        ((_) async => right(AiAskResult(
+            conversationId: '',
+            message: ChatMessage(id: 'fb', role: ChatRole.assistant, content: 'ok', createdAt: DateTime.now()))))),
     _FakeConfirm(confirmFn ?? ((_) async => right(unit))),
     RejectProposal(repo),
     GetAiAlerts(repo),
@@ -137,7 +164,9 @@ void main() {
     test('stream error before first event falls back to ask()', () async {
       bool askCalled = false;
       final c = _makeCubit(
-        streamFn: (_) async* { throw Exception('network'); },
+        streamFn: (_) async* {
+          throw Exception('network');
+        },
         askFn: (p) async {
           askCalled = true;
           return right(AiAskResult(
@@ -161,7 +190,9 @@ void main() {
       final Completer<Either<Failure, AiAskResult>> late = Completer<Either<Failure, AiAskResult>>();
       final List<String?> conversations = <String?>[];
       final c = _makeCubit(
-        streamFn: (_) async* { throw Exception('network'); },
+        streamFn: (_) async* {
+          throw Exception('network');
+        },
         askFn: (p) {
           conversations.add(p.conversationId);
           return late.future;
@@ -205,7 +236,8 @@ void main() {
     test('plan event sets plan on message', () async {
       final c = _makeCubit(streamFn: (_) async* {
         yield AiStreamPlanEvent(AgentPlan(
-          id: 'pl1', intent: 'close deal',
+          id: 'pl1',
+          intent: 'close deal',
           steps: [AgentPlanStep(n: 1, text: 'Read contacts')],
         ));
         yield AiStreamDoneEvent();
@@ -221,10 +253,15 @@ void main() {
 
     test('step events accumulate on message', () async {
       final c = _makeCubit(streamFn: (_) async* {
-        yield AiStreamStepEvent(const AgentStep(id: 's1', kind: AgentStepKind.read,
-            label: 'Reading', status: AgentStepStatus.running));
-        yield AiStreamStepEvent(const AgentStep(id: 's1', kind: AgentStepKind.read,
-            label: 'Reading', status: AgentStepStatus.done, durationMs: 300, summary: '5 found'));
+        yield AiStreamStepEvent(
+            const AgentStep(id: 's1', kind: AgentStepKind.read, label: 'Reading', status: AgentStepStatus.running));
+        yield AiStreamStepEvent(const AgentStep(
+            id: 's1',
+            kind: AgentStepKind.read,
+            label: 'Reading',
+            status: AgentStepStatus.done,
+            durationMs: 300,
+            summary: '5 found'));
         yield AiStreamDoneEvent();
       });
       await c.send('question');
@@ -247,7 +284,9 @@ void main() {
           yield AiStreamProposalEvent(const AiProposal(id: 'p1', kind: ProposalKind.invoice));
           yield AiStreamDoneEvent();
         }),
-        _FakeAsk((_) async => right(AiAskResult(conversationId: '', message: ChatMessage(id: 'x', role: ChatRole.assistant, content: '', createdAt: DateTime.now())))),
+        _FakeAsk((_) async => right(AiAskResult(
+            conversationId: '',
+            message: ChatMessage(id: 'x', role: ChatRole.assistant, content: '', createdAt: DateTime.now())))),
         fakeConfirm,
         RejectProposal(repo),
         GetAiAlerts(repo),
@@ -313,9 +352,7 @@ void main() {
           askCalled = true;
           return right(AiAskResult(
             conversationId: '',
-            message: ChatMessage(
-                id: 'fb', role: ChatRole.assistant, content: 'Fallback',
-                createdAt: DateTime.now()),
+            message: ChatMessage(id: 'fb', role: ChatRole.assistant, content: 'Fallback', createdAt: DateTime.now()),
           ));
         },
       );
@@ -342,9 +379,7 @@ void main() {
           askCalled = true;
           return right(AiAskResult(
             conversationId: '',
-            message: ChatMessage(
-                id: 'fb', role: ChatRole.assistant, content: 'Fallback',
-                createdAt: DateTime.now()),
+            message: ChatMessage(id: 'fb', role: ChatRole.assistant, content: 'Fallback', createdAt: DateTime.now()),
           ));
         },
       );
@@ -365,8 +400,7 @@ void main() {
   group('proposal saving state (issue 1)', () {
     test('confirmProposal shows saving then confirmed on success', () async {
       final c = _makeCubit(streamFn: (_) async* {
-        yield AiStreamProposalEvent(
-            const AiProposal(id: 'p1', kind: ProposalKind.invoice));
+        yield AiStreamProposalEvent(const AiProposal(id: 'p1', kind: ProposalKind.invoice));
         yield AiStreamDoneEvent();
       });
       await c.send('invoice');
@@ -388,15 +422,12 @@ void main() {
       final repo = _FakeRepo2();
       final c = ChatCubit(
         _FakeStream((_) async* {
-          yield AiStreamProposalEvent(
-              const AiProposal(id: 'p2', kind: ProposalKind.expense));
+          yield AiStreamProposalEvent(const AiProposal(id: 'p2', kind: ProposalKind.expense));
           yield AiStreamDoneEvent();
         }),
         _FakeAsk((_) async => right(AiAskResult(
             conversationId: '',
-            message: ChatMessage(
-                id: 'x', role: ChatRole.assistant, content: '',
-                createdAt: DateTime.now())))),
+            message: ChatMessage(id: 'x', role: ChatRole.assistant, content: '', createdAt: DateTime.now())))),
         _FakeConfirm((_) async => left(const NetworkFailure())),
         RejectProposal(repo),
         GetAiAlerts(repo),

@@ -133,12 +133,9 @@ class RqButton extends StatelessWidget {
       };
 
   EdgeInsetsGeometry get _padding => switch (size) {
-        RqButtonSize.small =>
-          const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-        RqButtonSize.medium =>
-          const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-        RqButtonSize.large =>
-          const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
+        RqButtonSize.small => const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+        RqButtonSize.medium => const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+        RqButtonSize.large => const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
       };
 
   @override
@@ -148,17 +145,14 @@ class RqButton extends StatelessWidget {
     // truly disabled button (onPressed == null) greys out with readable,
     // muted text in both themes — never white on a pale fill.
     final bool disabled = onPressed == null && !loading;
-    final Color disabledFill =
-        isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceAlt;
-    final Color disabledFg =
-        isDark ? AppColors.darkTextTertiary : AppColors.lightTextSecondary;
+    final Color disabledFill = isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceAlt;
+    final Color disabledFg = isDark ? AppColors.darkTextTertiary : AppColors.lightTextSecondary;
 
     final Color fg = disabled
         ? disabledFg
         : switch (variant) {
             RqButtonVariant.primary || RqButtonVariant.danger => Colors.white,
-            RqButtonVariant.secondary =>
-              isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary,
+            RqButtonVariant.secondary => isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary,
             RqButtonVariant.ghost => AppColors.brand,
           };
 
@@ -175,8 +169,7 @@ class RqButton extends StatelessWidget {
             // Darkened gradient so the WHITE label clears 4.5:1 over the whole
             // width (the vivid heroGradient does not: ~2.5:1 on its emerald).
             RqButtonVariant.primary => BoxDecoration(
-                gradient:
-                    const LinearGradient(colors: AppColors.heroCardGradient),
+                gradient: const LinearGradient(colors: AppColors.heroCardGradient),
                 borderRadius: radius,
               ),
             RqButtonVariant.danger => BoxDecoration(

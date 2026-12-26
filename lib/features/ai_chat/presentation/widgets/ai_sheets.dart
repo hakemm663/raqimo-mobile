@@ -14,7 +14,8 @@ String aiModelName(AppLocalizations l, AiModel m) => switch (m) {
     };
 
 class _Choice extends StatelessWidget {
-  const _Choice({required this.icon, required this.title, required this.hint, required this.selected, required this.onTap});
+  const _Choice(
+      {required this.icon, required this.title, required this.hint, required this.selected, required this.onTap});
   final IconData icon;
   final String title;
   final String hint;

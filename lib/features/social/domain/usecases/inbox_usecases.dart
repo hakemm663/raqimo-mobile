@@ -13,7 +13,8 @@ class GetInboxSetup {
 class GetChats {
   const GetChats(this._repo);
   final InboxRepository _repo;
-  Future<Either<Failure, List<Chat>>> call(ChatFilter filter, {ChatPlatform? platform, String? search, int max = 100}) =>
+  Future<Either<Failure, List<Chat>>> call(ChatFilter filter,
+          {ChatPlatform? platform, String? search, int max = 100}) =>
       _repo.getChats(filter, platform: platform, search: search, max: max);
 }
 
@@ -47,7 +48,8 @@ class SendToCustomer {
       _repo.sendPhoto(chatId, photo, caption: caption);
   Future<Either<Failure, Unit>> template(String chatId, ChatTemplate template, List<String> values) =>
       _repo.sendTemplate(chatId, template, <String>[for (final String v in values) v.trim()]);
-  Future<Either<Failure, Unit>> suggestion(String messageId, {String? text}) => _repo.sendSuggestion(messageId, text: text);
+  Future<Either<Failure, Unit>> suggestion(String messageId, {String? text}) =>
+      _repo.sendSuggestion(messageId, text: text);
   Future<Either<Failure, Unit>> reaction(String messageId, String? emoji) => _repo.react(messageId, emoji);
 }
 
@@ -68,7 +70,8 @@ class ManageChat {
   const ManageChat(this._repo);
   final InboxRepository _repo;
   Future<Either<Failure, Unit>> setOpen(String chatId, {required bool open}) => _repo.setOpen(chatId, open: open);
-  Future<Either<Failure, Unit>> pauseAi(String chatId, {required bool paused}) => _repo.setAiPaused(chatId, paused: paused);
+  Future<Either<Failure, Unit>> pauseAi(String chatId, {required bool paused}) =>
+      _repo.setAiPaused(chatId, paused: paused);
   Future<Either<Failure, Unit>> assign(String chatId, String? userId) => _repo.assign(chatId, userId);
 }
 

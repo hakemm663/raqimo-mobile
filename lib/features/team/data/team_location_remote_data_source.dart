@@ -13,16 +13,12 @@ class TeamLocationRemoteDataSource {
 
   static List<dynamic> _list(dynamic d) =>
       d is List ? d : ((d as Map<String, dynamic>)['data'] as List<dynamic>? ?? const <dynamic>[]);
-  static double? _num(dynamic v) =>
-      v is num ? v.toDouble() : (v is String ? double.tryParse(v) : null);
-  static int? _int(dynamic v) =>
-      v is num ? v.toInt() : (v is String ? int.tryParse(v) : null);
-  static DateTime? _date(dynamic v) =>
-      v is String ? DateTime.tryParse(v)?.toLocal() : null;
+  static double? _num(dynamic v) => v is num ? v.toDouble() : (v is String ? double.tryParse(v) : null);
+  static int? _int(dynamic v) => v is num ? v.toInt() : (v is String ? int.tryParse(v) : null);
+  static DateTime? _date(dynamic v) => v is String ? DateTime.tryParse(v)?.toLocal() : null;
 
   Future<TeamOverview> overview() async {
-    final Map<String, dynamic> m =
-        await _c.get('/hr/overview') as Map<String, dynamic>;
+    final Map<String, dynamic> m = await _c.get('/hr/overview') as Map<String, dynamic>;
     return TeamOverview(
       activeEmployees: _int(m['activeEmployees']) ?? 0,
       pendingLeave: _int(m['pendingLeave']) ?? 0,
@@ -43,30 +39,27 @@ class TeamLocationRemoteDataSource {
     );
   }
 
-  Future<List<TeamMemberLocation>> teamLocations() async =>
-      _list(await _c.get('/hr/team-locations'))
-          .map((e) {
-            final Map<String, dynamic> m = e as Map<String, dynamic>;
-            final DateTime? clockIn = _date(m['clockInAt']);
-            return TeamMemberLocation(
-              userId: m['userId'] as String? ?? '',
-              name: m['name'] as String?,
-              role: m['role'] as String?,
-              lat: _num(m['lat']) ?? 0,
-              lng: _num(m['lng']) ?? 0,
-              withinGeofence: m['withinGeofence'] as bool?,
-              clockInAt: clockIn ?? DateTime.now(),
-              clockOutAt: _date(m['clockOutAt']),
-            );
-          })
-          .where((TeamMemberLocation loc) => loc.userId.isNotEmpty)
-          .toList();
+  Future<List<TeamMemberLocation>> teamLocations() async => _list(await _c.get('/hr/team-locations'))
+      .map((e) {
+        final Map<String, dynamic> m = e as Map<String, dynamic>;
+        final DateTime? clockIn = _date(m['clockInAt']);
+        return TeamMemberLocation(
+          userId: m['userId'] as String? ?? '',
+          name: m['name'] as String?,
+          role: m['role'] as String?,
+          lat: _num(m['lat']) ?? 0,
+          lng: _num(m['lng']) ?? 0,
+          withinGeofence: m['withinGeofence'] as bool?,
+          clockInAt: clockIn ?? DateTime.now(),
+          clockOutAt: _date(m['clockOutAt']),
+        );
+      })
+      .where((TeamMemberLocation loc) => loc.userId.isNotEmpty)
+      .toList();
 
   Future<CompanyGeofence?> geofence() async {
-    final Map<String, dynamic> ctx =
-        await _c.get('/workspace/context') as Map<String, dynamic>;
-    final Map<String, dynamic>? g =
-        (ctx['business'] as Map<String, dynamic>?)?['geofence'] as Map<String, dynamic>?;
+    final Map<String, dynamic> ctx = await _c.get('/workspace/context') as Map<String, dynamic>;
+    final Map<String, dynamic>? g = (ctx['business'] as Map<String, dynamic>?)?['geofence'] as Map<String, dynamic>?;
     return _geofenceFrom(g?['lat'], g?['lng'], g?['radiusM']);
   }
 

@@ -18,11 +18,12 @@ class RecordStock {
   Future<Either<Failure, Unit>> received(String productId, double quantity, {String? note}) =>
       _repo.record(StockChange(productId: productId, change: quantity.abs(), reason: StockReason.purchase, note: note));
 
-  Future<Either<Failure, Unit>> returned(String productId, double quantity, {String? note}) =>
-      _repo.record(StockChange(productId: productId, change: quantity.abs(), reason: StockReason.customerReturn, note: note));
+  Future<Either<Failure, Unit>> returned(String productId, double quantity, {String? note}) => _repo.record(
+      StockChange(productId: productId, change: quantity.abs(), reason: StockReason.customerReturn, note: note));
 
   /// The person counted [counted] on the shelf; the server wants the difference.
-  Future<Either<Failure, Unit>> counted(String productId, {required double counted, required double inStock, String? note}) async {
+  Future<Either<Failure, Unit>> counted(String productId,
+      {required double counted, required double inStock, String? note}) async {
     // Three decimals: what the server takes.
     final double change = double.parse((counted - inStock).toStringAsFixed(3));
     if (change == 0) return right(unit);

@@ -62,8 +62,7 @@ class _FakeAiChatRepository implements AiChatRepository {
   }) =>
       Stream<AiStreamEvent>.fromIterable(<AiStreamEvent>[
         AiStreamAnswerDeltaEvent('Review'),
-        AiStreamProposalEvent(
-            const AiProposal(id: 'p1', kind: ProposalKind.payment, summary: 'Payment of 500')),
+        AiStreamProposalEvent(const AiProposal(id: 'p1', kind: ProposalKind.payment, summary: 'Payment of 500')),
         AiStreamDoneEvent(conversationId: 'c1'),
       ]);
 
@@ -71,12 +70,10 @@ class _FakeAiChatRepository implements AiChatRepository {
   Future<Either<Failure, List<AiAlert>>> getAlerts() async => right(const <AiAlert>[]);
 
   @override
-  Future<Either<Failure, List<AiConversation>>> getConversations() async =>
-      right(const <AiConversation>[]);
+  Future<Either<Failure, List<AiConversation>>> getConversations() async => right(const <AiConversation>[]);
 
   @override
-  Future<Either<Failure, AiConversationDetail>> getConversation(String id) async =>
-      left(const ServerFailure());
+  Future<Either<Failure, AiConversationDetail>> getConversation(String id) async => left(const ServerFailure());
 
   @override
   Future<Either<Failure, Unit>> renameConversation(String id, String title) async => right(unit);

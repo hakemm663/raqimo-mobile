@@ -30,8 +30,7 @@ class RqGlass extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
         valueListenable: GlassGuard.solid,
         builder: (BuildContext context, bool solid, _) {
-          final bool blurred =
-              enabled && strength > 0 && !solid && !MediaQuery.highContrastOf(context);
+          final bool blurred = enabled && strength > 0 && !solid && !MediaQuery.highContrastOf(context);
           final Widget child = builder(context, blurred);
           return RepaintBoundary(
             child: ClipRRect(
@@ -67,8 +66,7 @@ abstract final class GlassGuard {
   }
 
   @visibleForTesting
-  static void onTimings(List<ui.FrameTiming> timings) =>
-      record(timings.map((ui.FrameTiming t) => t.rasterDuration));
+  static void onTimings(List<ui.FrameTiming> timings) => record(timings.map((ui.FrameTiming t) => t.rasterDuration));
 
   /// A quarter of the last [_window] frames drawn too slowly turns glass off.
   @visibleForTesting

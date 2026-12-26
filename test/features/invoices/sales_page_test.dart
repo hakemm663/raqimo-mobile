@@ -34,28 +34,20 @@ const Set<String> _modules = <String>{'invoices', 'customers', 'products'};
 class _Fakes implements WorkspaceRepository, NotificationsRepository {
   @override
   Future<Either<Failure, WorkspaceAccess>> access() async =>
-      right(const WorkspaceAccess(
-          role: WorkRole.owner,
-          businessName: 'Demo',
-          modules: _modules,
-          writable: _modules));
+      right(const WorkspaceAccess(role: WorkRole.owner, businessName: 'Demo', modules: _modules, writable: _modules));
 
   @override
-  Future<Either<Failure, TodayCounters>> today() async =>
-      right(const TodayCounters(<String, int>{}));
+  Future<Either<Failure, TodayCounters>> today() async => right(const TodayCounters(<String, int>{}));
 
   @override
-  dynamic noSuchMethod(Invocation i) =>
-      throw UnimplementedError('${i.memberName}');
+  dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
 class _Invoices extends Fake implements InvoiceRepository {
   @override
-  Future<Either<Failure, List<InvoiceListItem>>> getInvoices(
-      {String? status, int? limit}) async {
+  Future<Either<Failure, List<InvoiceListItem>>> getInvoices({String? status, int? limit}) async {
     final DateTime now = DateTime.now();
-    InvoiceListItem item(int n, String? who, InvoiceStatus s, int dueIn) =>
-        InvoiceListItem(
+    InvoiceListItem item(int n, String? who, InvoiceStatus s, int dueIn) => InvoiceListItem(
           id: '$n',
           invoiceNumber: 'INV-2026-000$n',
           customerName: who,
@@ -97,8 +89,7 @@ Future<void> _pump(WidgetTester tester,
   addTearDown(() => setNumberLanguage('en'));
 
   final _Fakes f = _Fakes();
-  final WorkspaceCubit workspace =
-      WorkspaceCubit(GetWorkspaceAccess(f), GetTodayCounters(f));
+  final WorkspaceCubit workspace = WorkspaceCubit(GetWorkspaceAccess(f), GetTodayCounters(f));
   addTearDown(workspace.close);
   await workspace.load();
   await tester.pumpWidget(RepaintBoundary(
@@ -128,8 +119,7 @@ Future<void> _pump(WidgetTester tester,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         builder: (BuildContext context, Widget? child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: TextScaler.linear(text)),
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(text)),
           child: child!,
         ),
         home: const SalesPage(),
@@ -144,11 +134,9 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final RenderRepaintBoundary box =
-        _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary box = _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image image = await box.toImage(pixelRatio: 2);
-    final ByteData? png =
-        await image.toByteData(format: ui.ImageByteFormat.png);
+    final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
 }
@@ -158,20 +146,13 @@ Future<void> _loadFonts() async {
   Future<void> load(String family, Iterable<String> files) {
     final FontLoader loader = FontLoader(family);
     for (final String f in files) {
-      loader.addFont(
-          File(f).readAsBytes().then((Uint8List b) => ByteData.sublistView(b)));
+      loader.addFont(File(f).readAsBytes().then((Uint8List b) => ByteData.sublistView(b)));
     }
     return loader.load();
   }
 
-  const List<String> weights = <String>[
-    'Regular',
-    'Medium',
-    'SemiBold',
-    'Bold'
-  ];
-  await load('Plus Jakarta Sans',
-      weights.map((String w) => 'assets/fonts/PlusJakartaSans-$w.ttf'));
+  const List<String> weights = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
+  await load('Plus Jakarta Sans', weights.map((String w) => 'assets/fonts/PlusJakartaSans-$w.ttf'));
   await load('Cairo', weights.map((String w) => 'assets/fonts/Cairo-$w.ttf'));
   final String? icons = Platform.environment['ICON_FONT'];
   if (icons != null) await load('MaterialIcons', <String>[icons]);
@@ -181,41 +162,30 @@ void main() {
   setUpAll(_loadFonts);
   setUp(() {
     getIt
-      ..registerFactory<InvoicesCubit>(
-          () => InvoicesCubit(GetInvoices(_Invoices())))
+      ..registerFactory<InvoicesCubit>(() => InvoicesCubit(GetInvoices(_Invoices())))
       ..registerSingleton<BusinessContextCubit>(_Business());
   });
   tearDown(getIt.reset);
 
-  testWidgets('the title sits at the top, with no empty space under it',
-      (WidgetTester tester) async {
+  testWidgets('the title sits at the top, with no empty space under it', (WidgetTester tester) async {
     await _pump(tester);
     await _save(tester, 'sales_dark_en');
     final double title = tester.getCenter(find.text('Sales')).dy;
-    final double bell =
-        tester.getCenter(find.byTooltip('Notifications')).dy;
+    final double bell = tester.getCenter(find.byTooltip('Notifications')).dy;
     expect(title, moreOrLessEquals(bell, epsilon: 2));
-    expect(
-        tester.getTopLeft(find.text('Owed to you')).dy -
-            tester.getBottomLeft(find.byType(RqBrandBar)).dy,
+    expect(tester.getTopLeft(find.text('Owed to you')).dy - tester.getBottomLeft(find.byType(RqBrandBar)).dy,
         lessThan(48));
   });
 
-  testWidgets('the list scrolls to its end in one movement',
-      (WidgetTester tester) async {
+  testWidgets('the list scrolls to its end in one movement', (WidgetTester tester) async {
     await _pump(tester);
     await tester.drag(find.text('Owed to you'), const Offset(0, -3000));
     await tester.pumpAndSettle();
     expect(find.textContaining('INV-2026-0009').hitTestable(), findsOneWidget);
   });
 
-  testWidgets('fits a small phone with large text, in Arabic',
-      (WidgetTester tester) async {
-    await _pump(tester,
-        size: const Size(320, 568),
-        text: 1.5,
-        locale: const Locale('ar'),
-        mode: ThemeMode.light);
+  testWidgets('fits a small phone with large text, in Arabic', (WidgetTester tester) async {
+    await _pump(tester, size: const Size(320, 568), text: 1.5, locale: const Locale('ar'), mode: ThemeMode.light);
     expect(tester.takeException(), isNull);
     await _save(tester, 'sales_se_light_ar');
   });
@@ -225,11 +195,8 @@ void main() {
     await _save(tester, 'sales_light_ar');
     expect(find.textContaining('ج.م'), findsWidgets);
     // The line under a row stops before the picture, which is on the right.
-    final Rect line = tester.getRect(find
-        .descendant(
-            of: find.byType(RqRowDivider).first,
-            matching: find.byType(DecoratedBox))
-        .first);
+    final Rect line =
+        tester.getRect(find.descendant(of: find.byType(RqRowDivider).first, matching: find.byType(DecoratedBox)).first);
     final double picture = tester.getTopLeft(find.byType(RqIconTile).first).dx;
     expect(line.right, lessThanOrEqualTo(picture));
   });

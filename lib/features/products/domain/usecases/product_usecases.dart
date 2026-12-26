@@ -19,16 +19,12 @@ class GetProductsParams {
   final int? offset;
 }
 
-class GetProducts
-    implements
-        UseCase<({List<Product> products, int total}), GetProductsParams> {
+class GetProducts implements UseCase<({List<Product> products, int total}), GetProductsParams> {
   const GetProducts(this._repository);
   final ProductRepository _repository;
 
   @override
-  Future<Either<Failure, ({List<Product> products, int total})>> call(
-          GetProductsParams p) =>
-      _repository.getProducts(
+  Future<Either<Failure, ({List<Product> products, int total})>> call(GetProductsParams p) => _repository.getProducts(
         search: p.search,
         activeOnly: p.activeOnly,
         limit: p.limit,
@@ -41,8 +37,7 @@ class GetProduct implements UseCase<Product, String> {
   final ProductRepository _repository;
 
   @override
-  Future<Either<Failure, Product>> call(String id) =>
-      _repository.getProduct(id);
+  Future<Either<Failure, Product>> call(String id) => _repository.getProduct(id);
 }
 
 class GetProductInsights implements UseCase<ProductInsights, NoParams> {
@@ -50,8 +45,7 @@ class GetProductInsights implements UseCase<ProductInsights, NoParams> {
   final ProductRepository _repository;
 
   @override
-  Future<Either<Failure, ProductInsights>> call(NoParams _) =>
-      _repository.getInsights();
+  Future<Either<Failure, ProductInsights>> call(NoParams _) => _repository.getInsights();
 }
 
 class CreateProduct implements UseCase<Product, Product> {
@@ -59,8 +53,7 @@ class CreateProduct implements UseCase<Product, Product> {
   final ProductRepository _repository;
 
   @override
-  Future<Either<Failure, Product>> call(Product product) =>
-      _repository.createProduct(product);
+  Future<Either<Failure, Product>> call(Product product) => _repository.createProduct(product);
 }
 
 class UpdateProductParams {
@@ -69,24 +62,20 @@ class UpdateProductParams {
   final Product product;
 }
 
-class UpdateProduct
-    implements UseCase<Product, UpdateProductParams> {
+class UpdateProduct implements UseCase<Product, UpdateProductParams> {
   const UpdateProduct(this._repository);
   final ProductRepository _repository;
 
   @override
-  Future<Either<Failure, Product>> call(UpdateProductParams p) =>
-      _repository.updateProduct(p.id, p.product);
+  Future<Either<Failure, Product>> call(UpdateProductParams p) => _repository.updateProduct(p.id, p.product);
 }
 
-class DeleteProduct
-    implements UseCase<({bool deleted, bool archived}), String> {
+class DeleteProduct implements UseCase<({bool deleted, bool archived}), String> {
   const DeleteProduct(this._repository);
   final ProductRepository _repository;
 
   @override
-  Future<Either<Failure, ({bool deleted, bool archived})>> call(String id) =>
-      _repository.deleteProduct(id);
+  Future<Either<Failure, ({bool deleted, bool archived})>> call(String id) => _repository.deleteProduct(id);
 }
 
 /// Everything on sale, page after page, so a scan or a search misses nothing.

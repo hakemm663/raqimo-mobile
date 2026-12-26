@@ -15,8 +15,7 @@ void main() {
     });
 
     test('due today is Today, by date not time (midnight-safe)', () {
-      expect(groupOf(_t('a', due: DateTime(2026, 12, 25, 23, 59)),
-          DateTime(2026, 12, 25, 0, 1)), TaskGroup.today);
+      expect(groupOf(_t('a', due: DateTime(2026, 12, 25, 23, 59)), DateTime(2026, 12, 25, 0, 1)), TaskGroup.today);
     });
 
     test('later this week is This week', () {

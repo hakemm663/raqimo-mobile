@@ -39,8 +39,19 @@ final GlobalKey _shot = GlobalKey();
 final DateTime _now = DateTime.now();
 
 Product _p(String id, String name, double? stock, {bool batches = false, String? parent, String? label}) => Product(
-      id: id, name: name, unit: 'piece', unitPrice: 40, isActive: true, timesSold: 0, totalQty: 0, totalRevenue: 0,
-      trackStock: stock != null, stockQty: stock, trackBatches: batches, parentId: parent, variantLabel: label,
+      id: id,
+      name: name,
+      unit: 'piece',
+      unitPrice: 40,
+      isActive: true,
+      timesSold: 0,
+      totalQty: 0,
+      totalRevenue: 0,
+      trackStock: stock != null,
+      stockQty: stock,
+      trackBatches: batches,
+      parentId: parent,
+      variantLabel: label,
     );
 
 final List<Product> _shop = <Product>[
@@ -64,7 +75,8 @@ class _Products implements ProductRepository {
 }
 
 class _Business extends Cubit<BusinessContextState> implements BusinessContextCubit {
-  _Business() : super(const BusinessContextLoaded(businessId: 'b', businessName: 'Sample', allBusinesses: <BusinessSummary>[]));
+  _Business()
+      : super(const BusinessContextLoaded(businessId: 'b', businessName: 'Sample', allBusinesses: <BusinessSummary>[]));
   @override
   String get currencyCode => 'EGP';
   @override
@@ -75,7 +87,10 @@ class _Workspace implements WorkspaceRepository {
   bool write = true;
   @override
   Future<Either<Failure, WorkspaceAccess>> access() async => right(WorkspaceAccess(
-      role: WorkRole.owner, businessName: 'Sample', modules: const <String>{'inventory'}, writable: <String>{if (write) 'inventory'}));
+      role: WorkRole.owner,
+      businessName: 'Sample',
+      modules: const <String>{'inventory'},
+      writable: <String>{if (write) 'inventory'}));
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
@@ -87,10 +102,33 @@ class _Stock implements StockRepository {
   Failure? fails;
 
   @override
-  Future<Either<Failure, List<StockMovement>>> getMovements({String? productId, int offset = 0}) async => right(<StockMovement>[
-        StockMovement(id: '1', productId: 'm', productName: 'Shirt · M', change: -2, reason: StockReason.orderReserve, at: _now, orderId: 'o', byId: 'u'),
-        StockMovement(id: '2', productId: 'tea', productName: 'Mint tea', change: 24, reason: StockReason.purchase, at: _now, note: 'Monday delivery', byId: 'u'),
-        StockMovement(id: '3', productId: 'l', productName: 'Shirt · L', change: -1, reason: StockReason.adjustment, at: _now.subtract(const Duration(days: 2))),
+  Future<Either<Failure, List<StockMovement>>> getMovements({String? productId, int offset = 0}) async =>
+      right(<StockMovement>[
+        StockMovement(
+            id: '1',
+            productId: 'm',
+            productName: 'Shirt · M',
+            change: -2,
+            reason: StockReason.orderReserve,
+            at: _now,
+            orderId: 'o',
+            byId: 'u'),
+        StockMovement(
+            id: '2',
+            productId: 'tea',
+            productName: 'Mint tea',
+            change: 24,
+            reason: StockReason.purchase,
+            at: _now,
+            note: 'Monday delivery',
+            byId: 'u'),
+        StockMovement(
+            id: '3',
+            productId: 'l',
+            productName: 'Shirt · L',
+            change: -1,
+            reason: StockReason.adjustment,
+            at: _now.subtract(const Duration(days: 2))),
       ]);
   @override
   Future<Either<Failure, Unit>> record(StockChange c) async {
@@ -101,8 +139,21 @@ class _Stock implements StockRepository {
 
   @override
   Future<Either<Failure, List<StockBatch>>> getBatches({required int withinDays}) async => right(<StockBatch>[
-        if (gone.isEmpty) StockBatch(id: 'b1', productId: 'milk', productName: 'Fresh milk', left: 3, expires: _now.subtract(const Duration(days: 1)), number: 'A-1'),
-        StockBatch(id: 'b2', productId: 'milk', productName: 'Fresh milk', left: 9, expires: _now.add(const Duration(days: 12)), number: 'A-2'),
+        if (gone.isEmpty)
+          StockBatch(
+              id: 'b1',
+              productId: 'milk',
+              productName: 'Fresh milk',
+              left: 3,
+              expires: _now.subtract(const Duration(days: 1)),
+              number: 'A-1'),
+        StockBatch(
+            id: 'b2',
+            productId: 'milk',
+            productName: 'Fresh milk',
+            left: 9,
+            expires: _now.add(const Duration(days: 12)),
+            number: 'A-2'),
       ]);
   @override
   Future<Either<Failure, Unit>> receiveBatches(List<ReceiveBatchItem> items) async {
@@ -123,8 +174,22 @@ class _Stock implements StockRepository {
 class _News implements NotificationsRepository {
   @override
   Future<Either<Failure, List<AppNotification>>> getNotifications() async => right(<AppNotification>[
-        AppNotification(id: 'n', type: 'shift_difference', titleEn: 'Drawer short by EGP 19.20', titleAr: 'عجز في الدرج 19.20 ج.م', bodyEn: 'Mona closed the shift', bodyAr: 'منى أغلقت الوردية', createdAt: _now),
-        AppNotification(id: 'x', type: 'invoice_viewed', titleEn: 'Invoice opened', titleAr: 'فُتحت الفاتورة', bodyEn: '', bodyAr: '', createdAt: _now),
+        AppNotification(
+            id: 'n',
+            type: 'shift_difference',
+            titleEn: 'Drawer short by EGP 19.20',
+            titleAr: 'عجز في الدرج 19.20 ج.م',
+            bodyEn: 'Mona closed the shift',
+            bodyAr: 'منى أغلقت الوردية',
+            createdAt: _now),
+        AppNotification(
+            id: 'x',
+            type: 'invoice_viewed',
+            titleEn: 'Invoice opened',
+            titleAr: 'فُتحت الفاتورة',
+            bodyEn: '',
+            bodyAr: '',
+            createdAt: _now),
       ]);
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
@@ -133,22 +198,50 @@ class _News implements NotificationsRepository {
 class _Pos implements PosRepository {
   @override
   Future<Either<Failure, CashierReview>> getReview(DateTime from) async => right(CashierReview(
-        byMethod: const <({double amount, String method})>[(method: 'cash', amount: 1820.5), (method: 'card', amount: 640), (method: 'instapay', amount: 210)],
+        byMethod: const <({double amount, String method})>[
+          (method: 'cash', amount: 1820.5),
+          (method: 'card', amount: 640),
+          (method: 'instapay', amount: 210)
+        ],
         cashiers: const <CashierTotal>[
           CashierTotal(id: 'u', name: 'Mona', sales: 9, taken: 1930.5, cash: 1290.5),
           CashierTotal(id: 'k', name: null, sales: 3, taken: 740, cash: 530),
         ],
         sales: <CounterSale>[
-          CounterSale(orderId: 'o1', number: 'ORD-9', at: _now, sellerId: 'u', cancelled: false, paid: 287.28, value: 252, items: const [(quantity: 2, name: 'Mint tea'), (quantity: 1, name: 'Fresh orange')]),
-          CounterSale(orderId: 'o2', number: 'ORD-8', at: _now, sellerId: 'u', cancelled: false, value: 90, customer: 'Sample customer', items: const [(quantity: 1, name: 'Shirt · M')]),
-          CounterSale(orderId: 'o3', number: 'ORD-7', at: _now, sellerId: 'k', cancelled: true, value: 40, items: const [(quantity: 1, name: 'Mint tea')]),
+          CounterSale(
+              orderId: 'o1',
+              number: 'ORD-9',
+              at: _now,
+              sellerId: 'u',
+              cancelled: false,
+              paid: 287.28,
+              value: 252,
+              items: const [(quantity: 2, name: 'Mint tea'), (quantity: 1, name: 'Fresh orange')]),
+          CounterSale(
+              orderId: 'o2',
+              number: 'ORD-8',
+              at: _now,
+              sellerId: 'u',
+              cancelled: false,
+              value: 90,
+              customer: 'Sample customer',
+              items: const [(quantity: 1, name: 'Shirt · M')]),
+          CounterSale(
+              orderId: 'o3',
+              number: 'ORD-7',
+              at: _now,
+              sellerId: 'k',
+              cancelled: true,
+              value: 40,
+              items: const [(quantity: 1, name: 'Mint tea')]),
         ],
       ));
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
-Future<void> _pump(WidgetTester tester, Widget page, {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
+Future<void> _pump(WidgetTester tester, Widget page,
+    {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
   tester.platformDispatcher.textScaleFactorTestValue = text;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   tester.view
@@ -175,7 +268,8 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final ui.Image image = await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
+    final ui.Image image =
+        await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
     final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
@@ -217,7 +311,8 @@ void main() {
   });
   tearDownAll(g.reset);
 
-  StockCubit cubit() => StockCubit(GetCatalog(_Products()), GetStockMovements(stock), GetExpiringBatches(stock), GetStockPeople(stock), GetWorkspaceAccess(workspace));
+  StockCubit cubit() => StockCubit(GetCatalog(_Products()), GetStockMovements(stock), GetExpiringBatches(stock),
+      GetStockPeople(stock), GetWorkspaceAccess(workspace));
   Finder t(String s) => find.textContaining(s);
   Future<void> tap(WidgetTester tester, Finder f) async {
     await tester.ensureVisible(f);
@@ -233,12 +328,23 @@ void main() {
 
   test('reads the fields the server sends', () {
     final StockMovement m = stockMovementFromJson(<String, dynamic>{
-      'id': '1', 'product_id': 'p', 'qty_change': '-2.5', 'reason': 'order_reserve', 'order_id': 'o', 'note': null, 'created_by': 'u',
-      'created_at': '2026-12-25T10:00:00Z', 'product': <String, dynamic>{'id': 'p', 'name': 'Mint tea', 'sku': null},
+      'id': '1',
+      'product_id': 'p',
+      'qty_change': '-2.5',
+      'reason': 'order_reserve',
+      'order_id': 'o',
+      'note': null,
+      'created_by': 'u',
+      'created_at': '2026-12-25T10:00:00Z',
+      'product': <String, dynamic>{'id': 'p', 'name': 'Mint tea', 'sku': null},
     });
     expect((m.change, m.reason, m.productName, m.orderId), (-2.5, StockReason.orderReserve, 'Mint tea', 'o'));
     final StockBatch b = stockBatchFromJson(<String, dynamic>{
-      'id': 'b', 'product_id': 'p', 'batch_no': 'A', 'expiry_date': '2026-12-25', 'qty_left': 3,
+      'id': 'b',
+      'product_id': 'p',
+      'batch_no': 'A',
+      'expiry_date': '2026-12-25',
+      'qty_left': 3,
       'product': <String, dynamic>{'name': 'Shirt', 'variant_label': 'M'},
     });
     expect((b.left, b.productName), (3, 'Shirt · M'));
@@ -279,7 +385,8 @@ void main() {
     await _save(tester, 'stock_record_dark_en');
     stock.fails = null;
     await tap(tester, find.text('Save'));
-    expect((stock.recorded.single.productId, stock.recorded.single.change, stock.recorded.single.reason), ('tea', 24, StockReason.purchase));
+    expect((stock.recorded.single.productId, stock.recorded.single.change, stock.recorded.single.reason),
+        ('tea', 24, StockReason.purchase));
     expect(find.text('Stock updated'), findsOneWidget);
     await tester.pumpAndSettle(const Duration(seconds: 5));
   });
@@ -313,7 +420,11 @@ void main() {
     await tap(tester, find.text('شطب').last);
     expect(stock.gone, <String>['b1']);
     await tester.pumpAndSettle(const Duration(seconds: 5));
-    await tap(tester, find.byType(IconButton).evaluate().isEmpty ? find.byIcon(Icons.add_rounded) : find.byIcon(Icons.add_rounded).first);
+    await tap(
+        tester,
+        find.byType(IconButton).evaluate().isEmpty
+            ? find.byIcon(Icons.add_rounded)
+            : find.byIcon(Icons.add_rounded).first);
     await tap(tester, find.byIcon(Icons.inventory_2_outlined).last);
     await tap(tester, t('Fresh milk').last);
     await tester.enterText(find.byType(EditableText).hitTestable().first, '6');

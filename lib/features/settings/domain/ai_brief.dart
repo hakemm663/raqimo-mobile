@@ -15,8 +15,7 @@ class LeadQuestion extends Equatable {
   /// it becomes `q_custom`, `q_custom_2` …
   factory LeadQuestion.create(String question, Iterable<LeadQuestion> others) {
     final Set<String> taken = <String>{for (final LeadQuestion q in others) q.key};
-    final String slug =
-        question.toLowerCase().replaceAll(RegExp('[^a-z0-9]+'), '_').replaceAll(RegExp(r'^_+|_+$'), '');
+    final String slug = question.toLowerCase().replaceAll(RegExp('[^a-z0-9]+'), '_').replaceAll(RegExp(r'^_+|_+$'), '');
     final String base = 'q_${slug.isEmpty ? 'custom' : slug}';
     String fit(String end) => (base.length > 40 - end.length ? base.substring(0, 40 - end.length) : base) + end;
     String key = fit('');

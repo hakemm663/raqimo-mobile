@@ -40,43 +40,39 @@ class _BusinessGatePageState extends State<BusinessGatePage> {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return BlocBuilder<BusinessContextCubit, BusinessContextState>(
-      builder: (BuildContext context, BusinessContextState state) => state is! BusinessContextError &&
-              state is! BusinessContextEmpty
-          ? ShellSkeleton(label: l.gateLoading)
-          : Scaffold(
-      body: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: switch (state) {
-                    BusinessContextError(:final Failure failure) =>
-                      _GateMessage(
-                        icon: failure is NetworkFailure
-                            ? Icons.cloud_off_rounded
-                            : Icons.error_outline_rounded,
-                        title: l.gateErrorTitle,
-                        body: failure is NetworkFailure
-                            ? l.gateOfflineBody
-                            : l.gateErrorBody,
-                        action: RaqimoButton.filled(
-                            onPressed: _load, label: l.retry),
+      builder: (BuildContext context, BusinessContextState state) =>
+          state is! BusinessContextError && state is! BusinessContextEmpty
+              ? ShellSkeleton(label: l.gateLoading)
+              : Scaffold(
+                  body: SafeArea(
+                    child: Center(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.all(24),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 420),
+                          child: switch (state) {
+                            BusinessContextError(:final Failure failure) => _GateMessage(
+                                icon: failure is NetworkFailure ? Icons.cloud_off_rounded : Icons.error_outline_rounded,
+                                title: l.gateErrorTitle,
+                                body: failure is NetworkFailure ? l.gateOfflineBody : l.gateErrorBody,
+                                action: RaqimoButton.filled(onPressed: _load, label: l.retry),
+                              ),
+                            BusinessContextEmpty() => _GateMessage(
+                                icon: Icons.storefront_rounded,
+                                title: l.gateEmptyTitle,
+                                body: l.gateEmptyBody,
+                                action: const _CreateBusinessForm(),
+                              ),
+                            BusinessContextInitial() ||
+                            BusinessContextLoading() ||
+                            BusinessContextLoaded() =>
+                              const SizedBox.shrink(),
+                          },
+                        ),
                       ),
-                    BusinessContextEmpty() => _GateMessage(
-                        icon: Icons.storefront_rounded,
-                        title: l.gateEmptyTitle,
-                        body: l.gateEmptyBody,
-                        action: const _CreateBusinessForm(),
-                      ),
-                    BusinessContextInitial() || BusinessContextLoading() || BusinessContextLoaded() =>
-                      const SizedBox.shrink(),
-                  },
-              ),
-            ),
-          ),
-        ),
-      ),
+                    ),
+                  ),
+                ),
     );
   }
 }
@@ -142,14 +138,11 @@ class _CreateBusinessFormState extends State<_CreateBusinessForm> {
       _sending = true;
       _error = null;
     });
-    final Failure? failure =
-        await context.read<BusinessContextCubit>().createFirst(_name.text);
+    final Failure? failure = await context.read<BusinessContextCubit>().createFirst(_name.text);
     if (!mounted) return;
     setState(() {
       _sending = false;
-      _error = failure == null
-          ? null
-          : mapFailureToMessage(failure, fallback: fallback);
+      _error = failure == null ? null : mapFailureToMessage(failure, fallback: fallback);
     });
   }
 

@@ -35,7 +35,8 @@ class PosShiftModel extends PosShift {
       cashSales: _d(j['cashSales']),
       otherSales: _d(j['otherSales']),
       byMethod: <String, double>{
-        for (final MapEntry<dynamic, dynamic> e in (j['byMethod'] as Map<dynamic, dynamic>? ?? const <dynamic, dynamic>{}).entries)
+        for (final MapEntry<dynamic, dynamic> e
+            in (j['byMethod'] as Map<dynamic, dynamic>? ?? const <dynamic, dynamic>{}).entries)
           e.key as String: _d(e.value),
       },
       cashRefunds: _d(j['cashRefunds']),

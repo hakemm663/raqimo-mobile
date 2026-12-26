@@ -9,6 +9,5 @@ class UpdateFiscalSettings implements UseCase<FiscalSettings, FiscalSettings> {
   final ReportsRepository _repository;
 
   @override
-  Future<Either<Failure, FiscalSettings>> call(FiscalSettings settings) =>
-      _repository.updateFiscalSettings(settings);
+  Future<Either<Failure, FiscalSettings>> call(FiscalSettings settings) => _repository.updateFiscalSettings(settings);
 }

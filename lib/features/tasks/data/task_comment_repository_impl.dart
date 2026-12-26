@@ -21,8 +21,7 @@ class TaskCommentRepositoryImpl implements TaskCommentRepository {
   }
 
   @override
-  Future<Either<Failure, List<TaskComment>>> comments(String taskId) =>
-      _guard(() => _remote.comments(taskId));
+  Future<Either<Failure, List<TaskComment>>> comments(String taskId) => _guard(() => _remote.comments(taskId));
 
   @override
   Future<Either<Failure, TaskComment>> addComment(
@@ -31,8 +30,7 @@ class TaskCommentRepositoryImpl implements TaskCommentRepository {
     String? parentCommentId,
     List<String> mentions = const <String>[],
   }) =>
-      _guard(() => _remote.addComment(taskId,
-          body: body, parentCommentId: parentCommentId, mentions: mentions));
+      _guard(() => _remote.addComment(taskId, body: body, parentCommentId: parentCommentId, mentions: mentions));
 
   @override
   Future<Either<Failure, TaskComment>> updateComment(String commentId, {required String body}) =>

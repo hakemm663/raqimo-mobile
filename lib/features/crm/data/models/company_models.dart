@@ -4,7 +4,8 @@ import 'crm_models.dart';
 
 double _num(dynamic v) => v is num ? v.toDouble() : double.tryParse('$v') ?? 0;
 String? _text(dynamic v) => v is String && v.trim().isNotEmpty ? v : null;
-Iterable<Map<String, dynamic>> _rows(dynamic v) => v is List ? v.whereType<Map<String, dynamic>>() : const <Map<String, dynamic>>[];
+Iterable<Map<String, dynamic>> _rows(dynamic v) =>
+    v is List ? v.whereType<Map<String, dynamic>>() : const <Map<String, dynamic>>[];
 
 Company companyFromJson(Map<String, dynamic> j) => Company(
       id: j['id'] as String,

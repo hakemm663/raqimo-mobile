@@ -126,7 +126,10 @@ class _ViewState extends State<_View> {
     final bool late = d.isLate(DateTime.now());
     // The next step has its own card.
     final CrmActivity? next = d.stage.isOpen ? nextStep(v.history) : null;
-    final List<CrmActivity> history = <CrmActivity>[for (final CrmActivity a in v.history) if (a.id != next?.id) a];
+    final List<CrmActivity> history = <CrmActivity>[
+      for (final CrmActivity a in v.history)
+        if (a.id != next?.id) a
+    ];
     return <Widget>[
       pageBox(RqCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
@@ -146,7 +149,8 @@ class _ViewState extends State<_View> {
           ),
         ]),
       )),
-      if (d.stage == DealStage.won) pageBox(_Bill(d, canInvoice: v.canInvoice, busy: _busy, onInvoice: () => _invoice(d))),
+      if (d.stage == DealStage.won)
+        pageBox(_Bill(d, canInvoice: v.canInvoice, busy: _busy, onInvoice: () => _invoice(d))),
       if (d.stage.isOpen) ...<Widget>[
         pageBox(top: AppSpacing.lg, CrmTitle(l.crmNextStep)),
         pageBox(
@@ -226,7 +230,13 @@ class _Bill extends StatelessWidget {
     final String? invoice = deal.invoiceId;
     return RqCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
-        Text(invoice != null ? l.crmWonBilled : canInvoice ? l.crmWonBill : l.crmWonAsk, style: AppTextStyles.body),
+        Text(
+            invoice != null
+                ? l.crmWonBilled
+                : canInvoice
+                    ? l.crmWonBill
+                    : l.crmWonAsk,
+            style: AppTextStyles.body),
         if (invoice != null || canInvoice) const SizedBox(height: AppSpacing.md),
         if (invoice != null)
           RqButton.secondary(label: l.crmOpenInvoice, onPressed: () => context.push('/invoice/$invoice'))

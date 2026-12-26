@@ -19,7 +19,8 @@ CommerceOrder orderFromJson(Map<String, dynamic> j) {
     currency: j['currency_code'] as String? ?? 'EGP',
     notes: j['notes'] as String?,
     items: <OrderItem>[
-      for (final Map<dynamic, dynamic> i in (j['items'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<dynamic, dynamic>>())
+      for (final Map<dynamic, dynamic> i
+          in (j['items'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<dynamic, dynamic>>())
         OrderItem(
           productId: i['product_id'] as String?,
           description: i['description'] as String? ?? '',

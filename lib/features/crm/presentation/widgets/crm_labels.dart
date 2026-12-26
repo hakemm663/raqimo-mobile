@@ -72,7 +72,8 @@ String sourceLabel(AppLocalizations l, String s) => switch (s) {
 /// "Today", "in 3 days", "2 days ago"; a date once it is more than a month off.
 String relativeDay(AppLocalizations l, DateTime at) {
   final DateTime now = DateTime.now();
-  final int days = DateTime.utc(at.year, at.month, at.day).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
+  final int days =
+      DateTime.utc(at.year, at.month, at.day).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
   return switch (days) {
     0 => l.today,
     1 => l.crmTomorrow,

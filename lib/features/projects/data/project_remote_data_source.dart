@@ -9,8 +9,7 @@ class ProjectRemoteDataSource {
 
   static List<dynamic> _list(dynamic d) =>
       d is List ? d : ((d as Map<String, dynamic>)['data'] as List<dynamic>? ?? const <dynamic>[]);
-  static DateTime? _date(dynamic v) =>
-      v is String && v.isNotEmpty ? DateTime.tryParse(v)?.toLocal() : null;
+  static DateTime? _date(dynamic v) => v is String && v.isNotEmpty ? DateTime.tryParse(v)?.toLocal() : null;
 
   WorkProject _project(Map<String, dynamic> p) => WorkProject(
         id: p['id'] as String,
@@ -24,17 +23,13 @@ class ProjectRemoteDataSource {
       );
 
   Future<List<WorkProject>> projects({String? status}) async => _list(
-        await _c.get('/work/projects',
-            query: <String, String?>{if (status != null) 'status': status, 'limit': '100'}),
+        await _c.get('/work/projects', query: <String, String?>{if (status != null) 'status': status, 'limit': '100'}),
       ).map((e) => _project(e as Map<String, dynamic>)).toList();
 
   Future<WorkProjectDetail> projectDetail(String id) async {
-    final Map<String, dynamic> p =
-        await _c.get('/work/projects/$id') as Map<String, dynamic>;
-    final List<dynamic> rawMembers =
-        (p['members'] as List<dynamic>?) ?? const <dynamic>[];
-    final List<dynamic> rawMilestones =
-        _list(await _c.get('/work/projects/$id/milestones'));
+    final Map<String, dynamic> p = await _c.get('/work/projects/$id') as Map<String, dynamic>;
+    final List<dynamic> rawMembers = (p['members'] as List<dynamic>?) ?? const <dynamic>[];
+    final List<dynamic> rawMilestones = _list(await _c.get('/work/projects/$id/milestones'));
     return WorkProjectDetail(
       id: p['id'] as String,
       name: p['name'] as String? ?? '',
@@ -75,18 +70,16 @@ class ProjectRemoteDataSource {
         if (mine) 'mine': 'true',
       }))
           .map((e) {
-            final Map<String, dynamic> c = e as Map<String, dynamic>;
-            return CalendarEntry(
-              id: c['id'] as String,
-              title: c['title'] as String? ?? '',
-              type: c['type'] as String? ?? 'task',
-              start: DateTime.parse(c['start'] as String).toLocal(),
-              end: _date(c['end']),
-              status: c['status'] as String? ?? 'open',
-              projectName:
-                  (c['project'] as Map<String, dynamic>?)?['name'] as String?,
-              assigneeId: c['assigneeUserId'] as String?,
-            );
-          })
-          .toList();
+        final Map<String, dynamic> c = e as Map<String, dynamic>;
+        return CalendarEntry(
+          id: c['id'] as String,
+          title: c['title'] as String? ?? '',
+          type: c['type'] as String? ?? 'task',
+          start: DateTime.parse(c['start'] as String).toLocal(),
+          end: _date(c['end']),
+          status: c['status'] as String? ?? 'open',
+          projectName: (c['project'] as Map<String, dynamic>?)?['name'] as String?,
+          assigneeId: c['assigneeUserId'] as String?,
+        );
+      }).toList();
 }

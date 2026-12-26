@@ -62,13 +62,11 @@ class _TaskCommentsSectionState extends State<TaskCommentsSection> {
               ),
             TaskCommentFailed(:final Failure failure) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                child: Text(failureText(l, failure),
-                    style: AppTextStyles.caption.copyWith(color: AppColors.negative)),
+                child: Text(failureText(l, failure), style: AppTextStyles.caption.copyWith(color: AppColors.negative)),
               ),
             TaskCommentEmpty() => Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                child: Text(l.taskNoComments,
-                    style: AppTextStyles.caption.copyWith(color: _secondary(ctx))),
+                child: Text(l.taskNoComments, style: AppTextStyles.caption.copyWith(color: _secondary(ctx))),
               ),
             TaskCommentLoaded(:final List<TaskComment> comments) => Column(
                 children: <Widget>[
@@ -84,7 +82,8 @@ class _TaskCommentsSectionState extends State<TaskCommentsSection> {
         const SizedBox(height: AppSpacing.sm),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: <Widget>[
           Expanded(
-            child: RqField(controller: _input, hint: l.taskWriteComment, maxLines: 3, textInputAction: TextInputAction.newline),
+            child: RqField(
+                controller: _input, hint: l.taskWriteComment, maxLines: 3, textInputAction: TextInputAction.newline),
           ),
           const SizedBox(width: AppSpacing.sm),
           IconButton.filled(
@@ -102,9 +101,8 @@ class _TaskCommentsSectionState extends State<TaskCommentsSection> {
     if (ok) _input.clear();
   }
 
-  Color _secondary(BuildContext ctx) => Theme.of(ctx).brightness == Brightness.dark
-      ? AppColors.darkTextSecondary
-      : AppColors.lightTextSecondary;
+  Color _secondary(BuildContext ctx) =>
+      Theme.of(ctx).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 }
 
 class _CommentTile extends StatelessWidget {
@@ -115,9 +113,8 @@ class _CommentTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final Color secondary = Theme.of(context).brightness == Brightness.dark
-        ? AppColors.darkTextSecondary
-        : AppColors.lightTextSecondary;
+    final Color secondary =
+        Theme.of(context).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
     // The server gives only the author's id.
     final String author = comment.authorName ?? (mine ? l.taskCommentYou : l.taskCommentTeammate);
     return Padding(
@@ -188,8 +185,8 @@ class _LinkButton extends StatelessWidget {
             widthFactor: 1,
             alignment: AlignmentDirectional.centerStart,
             child: Text(label,
-                style: AppTextStyles.caption.copyWith(
-                    color: danger ? AppColors.negative : AppColors.info, fontWeight: FontWeight.w700)),
+                style: AppTextStyles.caption
+                    .copyWith(color: danger ? AppColors.negative : AppColors.info, fontWeight: FontWeight.w700)),
           ),
         ),
       );
@@ -223,9 +220,8 @@ class _EditCommentFormState extends State<_EditCommentForm> {
             valueListenable: _body,
             builder: (_, TextEditingValue v, __) => RqButton.primary(
               label: AppLocalizations.of(context)!.taskSave,
-              onPressed: v.text.trim().isEmpty
-                  ? null
-                  : () => Navigator.of(context, rootNavigator: true).pop(v.text.trim()),
+              onPressed:
+                  v.text.trim().isEmpty ? null : () => Navigator.of(context, rootNavigator: true).pop(v.text.trim()),
             ),
           ),
         ],

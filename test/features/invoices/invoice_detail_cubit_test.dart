@@ -35,11 +35,9 @@ class FakeInvoiceRepository implements InvoiceRepository {
   void stubTimeline(Either<Failure, List<InvoiceEvent>> r) => _timelineResult = r;
 
   @override
-  Future<Either<Failure, Invoice>> getInvoice(String id) async =>
-      _invoiceResult ?? left(const UnknownFailure());
+  Future<Either<Failure, Invoice>> getInvoice(String id) async => _invoiceResult ?? left(const UnknownFailure());
   @override
-  Future<Either<Failure, String?>> sendInvoice(String id) async =>
-      _sendResult ?? right(null);
+  Future<Either<Failure, String?>> sendInvoice(String id) async => _sendResult ?? right(null);
   @override
   Future<Either<Failure, Unit>> remindInvoice(String id, {required String channel}) async =>
       _remindResult ?? right(unit);
@@ -47,19 +45,46 @@ class FakeInvoiceRepository implements InvoiceRepository {
   Future<Either<Failure, List<InvoiceEvent>>> getTimeline(String id) async =>
       _timelineResult ?? right(const <InvoiceEvent>[]);
 
-  @override Future<Either<Failure, List<InvoiceListItem>>> getInvoices({String? status, int? limit}) => throw UnimplementedError();
-  @override Future<Either<Failure, Invoice>> createInvoice({String? customerId, required String currency, required double discountAmount, required double vatRate, required List<InvoiceLineItem> items, String? notes, DateTime? dueDate, DateTime? issueDate}) => throw UnimplementedError();
-  @override Future<Either<Failure, Unit>> voidInvoice(String id) => throw UnimplementedError();
-  @override Future<Either<Failure, String>> shareInvoice(String id) => throw UnimplementedError();
-  @override Future<Either<Failure, List<int>>> downloadPdf(String id) => throw UnimplementedError();
-  @override Future<Either<Failure, Unit>> recordShared(String id, String channel) => throw UnimplementedError();
-  @override Future<Either<Failure, InvoiceQuota>> getQuota() => throw UnimplementedError();
+  @override
+  Future<Either<Failure, List<InvoiceListItem>>> getInvoices({String? status, int? limit}) =>
+      throw UnimplementedError();
+  @override
+  Future<Either<Failure, Invoice>> createInvoice(
+          {String? customerId,
+          required String currency,
+          required double discountAmount,
+          required double vatRate,
+          required List<InvoiceLineItem> items,
+          String? notes,
+          DateTime? dueDate,
+          DateTime? issueDate}) =>
+      throw UnimplementedError();
+  @override
+  Future<Either<Failure, Unit>> voidInvoice(String id) => throw UnimplementedError();
+  @override
+  Future<Either<Failure, String>> shareInvoice(String id) => throw UnimplementedError();
+  @override
+  Future<Either<Failure, List<int>>> downloadPdf(String id) => throw UnimplementedError();
+  @override
+  Future<Either<Failure, Unit>> recordShared(String id, String channel) => throw UnimplementedError();
+  @override
+  Future<Either<Failure, InvoiceQuota>> getQuota() => throw UnimplementedError();
 }
 
 class FakePaymentRepository implements PaymentRepository {
-  @override Future<Either<Failure, List<Payment>>> getPayments({String? invoiceId}) async => right(const <Payment>[]);
-  @override Future<Either<Failure, Payment>> recordPayment({String? invoiceId, required double amount, required String currency, String? method, String? reference, DateTime? paidAt}) async => left(const UnknownFailure());
-  @override Future<Either<Failure, Unit>> deletePayment(String id) async => right(unit);
+  @override
+  Future<Either<Failure, List<Payment>>> getPayments({String? invoiceId}) async => right(const <Payment>[]);
+  @override
+  Future<Either<Failure, Payment>> recordPayment(
+          {String? invoiceId,
+          required double amount,
+          required String currency,
+          String? method,
+          String? reference,
+          DateTime? paidAt}) async =>
+      left(const UnknownFailure());
+  @override
+  Future<Either<Failure, Unit>> deletePayment(String id) async => right(unit);
 }
 
 // ---- Helpers ----

@@ -36,11 +36,8 @@ class InvoiceTile extends StatelessWidget {
   // ── helpers ───────────────────────────────────────────────────────────────
 
   String? _initials() {
-    final List<String> words = (invoice.customerName ?? '')
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((String w) => w.isNotEmpty)
-        .toList();
+    final List<String> words =
+        (invoice.customerName ?? '').trim().split(RegExp(r'\s+')).where((String w) => w.isNotEmpty).toList();
     if (words.isEmpty) return null;
     return (words.length > 1
             ? '${words[0].characters.first}${words[1].characters.first}'
@@ -66,19 +63,12 @@ class InvoiceTile extends StatelessWidget {
     final DateTime todayDay = DateTime(today.year, today.month, today.day);
 
     final int? daysLate = isLate && invoice.dueAt != null
-        ? todayDay
-            .difference(DateTime(invoice.dueAt!.year, invoice.dueAt!.month,
-                invoice.dueAt!.day))
-            .inDays
+        ? todayDay.difference(DateTime(invoice.dueAt!.year, invoice.dueAt!.month, invoice.dueAt!.day)).inDays
         : null;
 
-    final int? daysUntilDue =
-        !isLate && invoice.isOpen && invoice.dueAt != null
-            ? DateTime(invoice.dueAt!.year, invoice.dueAt!.month,
-                    invoice.dueAt!.day)
-                .difference(todayDay)
-                .inDays
-            : null;
+    final int? daysUntilDue = !isLate && invoice.isOpen && invoice.dueAt != null
+        ? DateTime(invoice.dueAt!.year, invoice.dueAt!.month, invoice.dueAt!.day).difference(todayDay).inDays
+        : null;
 
     final String statusLabel = switch (invoice.status) {
       InvoiceStatus.sent => l.statusSent,
@@ -94,10 +84,7 @@ class InvoiceTile extends StatelessWidget {
     if (invoice.status == InvoiceStatus.paid && invoice.paidAt != null) {
       rightSecondary = Text(
         '${l.salesPaidOn} ${formatDate(invoice.paidAt!)}',
-        style: Theme.of(context)
-            .textTheme
-            .bodySmall
-            ?.copyWith(color: AppColors.positive),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.positive),
         textAlign: TextAlign.end,
       );
     } else if (daysLate != null) {
@@ -112,36 +99,25 @@ class InvoiceTile extends StatelessWidget {
     } else if (daysUntilDue != null) {
       rightSecondary = Text(
         localDigits(l.salesDueInDays(daysUntilDue)),
-        style: Theme.of(context)
-            .textTheme
-            .bodySmall
-            ?.copyWith(color: AppColors.info),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.info),
         textAlign: TextAlign.end,
       );
     }
 
-    final bool largeText =
-        MediaQuery.textScalerOf(context).scale(10) > 13;
+    final bool largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
 
     final Widget amounts = Column(
-      crossAxisAlignment:
-          largeText ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+      crossAxisAlignment: largeText ? CrossAxisAlignment.start : CrossAxisAlignment.end,
       children: <Widget>[
         Text(
           formatMoney(invoice.total, currencyCode: invoice.currencyCode),
-          style: Theme.of(context)
-              .textTheme
-              .bodyMedium
-              ?.copyWith(fontWeight: FontWeight.w700),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
         if (invoice.status == InvoiceStatus.partial) ...<Widget>[
           const SizedBox(height: 2),
           Text(
             '${formatMoney(invoice.outstanding, currencyCode: invoice.currencyCode)} left',
-            style: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(color: AppColors.warning, fontSize: 11),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.warning, fontSize: 11),
           ),
         ] else if (rightSecondary != null) ...<Widget>[
           const SizedBox(height: 2),
@@ -176,14 +152,8 @@ class InvoiceTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    isolateText(
-                        invoice.customerName?.isNotEmpty == true
-                            ? invoice.customerName!
-                            : l.noCustomer),
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(fontWeight: FontWeight.w600),
+                    isolateText(invoice.customerName?.isNotEmpty == true ? invoice.customerName! : l.noCustomer),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                   ),

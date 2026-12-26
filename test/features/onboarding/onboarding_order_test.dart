@@ -23,7 +23,8 @@ void main() {
       expect(find.text(l.onboardingSlide1Title), findsOneWidget);
       expect(find.text(l.onboardingGetStarted), findsNothing);
       // Space, whatever theme the phone or the person has.
-      expect(tester.widgetList<ColoredBox>(find.byType(ColoredBox)).map((ColoredBox b) => b.color), contains(AppColors.space));
+      expect(tester.widgetList<ColoredBox>(find.byType(ColoredBox)).map((ColoredBox b) => b.color),
+          contains(AppColors.space));
 
       // Swipe the way this language reads.
       final double dx = (lang == 'ar' ? 1 : -1) * size.width * 0.8;

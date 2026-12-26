@@ -46,6 +46,5 @@ abstract interface class ReportsRepository {
 
   Future<Either<Failure, FiscalSettings>> getFiscalSettings();
 
-  Future<Either<Failure, FiscalSettings>> updateFiscalSettings(
-      FiscalSettings settings);
+  Future<Either<Failure, FiscalSettings>> updateFiscalSettings(FiscalSettings settings);
 }

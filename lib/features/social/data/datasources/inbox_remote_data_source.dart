@@ -13,7 +13,8 @@ class InboxRemoteDataSource {
 
   Future<InboxSetup> getSetup() async {
     final Map<String, dynamic> j = unwrapObject(await _client.get('/social/status'));
-    final List<Map<String, dynamic>> channels = (j['channels'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<String, dynamic>>();
+    final List<Map<String, dynamic>> channels =
+        (j['channels'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<String, dynamic>>();
     return (
       connected: channels.any((Map<String, dynamic> c) => c['status'] != 'disconnected'),
       aiReady: j['aiAgent'] == true,
@@ -51,7 +52,8 @@ class InboxRemoteDataSource {
   }
 
   Future<void> markRead(String id) => _client.post('${_chat(id)}/read');
-  Future<void> sendText(String id, String text) => _client.post('${_chat(id)}/messages', body: <String, dynamic>{'text': text});
+  Future<void> sendText(String id, String text) =>
+      _client.post('${_chat(id)}/messages', body: <String, dynamic>{'text': text});
 
   /// Straight to storage with a signed link, then the server sends it on.
   Future<void> sendPhoto(String id, ChatPhoto photo, {String? caption}) async {
@@ -75,11 +77,10 @@ class InboxRemoteDataSource {
     });
   }
 
-  Future<void> sendTemplate(String id, ChatTemplate t, List<String> values) => _client.post('${_chat(id)}/template',
-      body: <String, dynamic>{'name': t.name, 'language': t.language, 'params': values});
+  Future<void> sendTemplate(String id, ChatTemplate t, List<String> values) => _client
+      .post('${_chat(id)}/template', body: <String, dynamic>{'name': t.name, 'language': t.language, 'params': values});
 
-  Future<bool> suggest(String id) async =>
-      unwrapObject(await _client.post('${_chat(id)}/ai-draft'))['handoff'] == true;
+  Future<bool> suggest(String id) async => unwrapObject(await _client.post('${_chat(id)}/ai-draft'))['handoff'] == true;
 
   Future<void> sendSuggestion(String messageId, {String? text}) =>
       _client.post('/social/messages/$messageId/approve', body: <String, dynamic>{if (text != null) 'text': text});
@@ -90,12 +91,14 @@ class InboxRemoteDataSource {
   Future<void> update(String id, Map<String, dynamic> patch) => _client.patch(_chat(id), body: patch);
 
   Future<List<SavedReply>> getSavedReplies() async => <SavedReply>[
-        for (final Map<String, dynamic> r in unwrapList(await _client.get('/social/quick-replies')).cast<Map<String, dynamic>>())
+        for (final Map<String, dynamic> r
+            in unwrapList(await _client.get('/social/quick-replies')).cast<Map<String, dynamic>>())
           (id: r['id'] as String, shortcut: r['shortcut'] as String? ?? '', text: r['body'] as String? ?? ''),
       ];
 
   Future<List<ChatTemplate>> getTemplates(String id) async => <ChatTemplate>[
-        for (final Map<String, dynamic> t in unwrapList(await _client.get('${_chat(id)}/templates')).cast<Map<String, dynamic>>())
+        for (final Map<String, dynamic> t
+            in unwrapList(await _client.get('${_chat(id)}/templates')).cast<Map<String, dynamic>>())
           ChatTemplate(
             name: t['name'] as String,
             language: t['language'] as String,

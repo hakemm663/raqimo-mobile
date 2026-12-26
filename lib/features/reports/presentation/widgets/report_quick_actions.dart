@@ -31,7 +31,10 @@ class ReportQuickActions extends StatelessWidget {
           child: IntrinsicHeight(
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
               Expanded(child: tiles[i]),
-              if (i + 1 < tiles.length) ...<Widget>[const SizedBox(width: AppSpacing.sm), Expanded(child: tiles[i + 1])],
+              if (i + 1 < tiles.length) ...<Widget>[
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(child: tiles[i + 1])
+              ],
             ]),
           ),
         ),

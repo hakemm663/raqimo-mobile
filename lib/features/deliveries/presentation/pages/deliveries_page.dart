@@ -57,27 +57,26 @@ class _View extends StatelessWidget {
         routes: const <String>{'deliveries', 'orders'},
         onNews: () => context.read<DeliveriesCubit>().load(quiet: true),
         child: BlocConsumer<DeliveriesCubit, OsState<List<Delivery>>>(
-        listener: (ctx, s) {
-          if (s is OsLoaded<List<Delivery>> && s.actionError != null) {
-            AppSnackbar.error(ctx, failureText(l, s.actionError!));
-          }
-        },
-        builder: (ctx, s) => switch (s) {
-          OsLoading<List<Delivery>>() => const RqSkeletonPage(),
-          OsFailed<List<Delivery>>(:final Failure failure) => RqErrorState(
-              title: l.empHomeLoadError,
-              offline: failure is NetworkFailure,
-              retryLabel: l.retry,
-              onRetry: () => ctx.read<DeliveriesCubit>().load(),
-            ),
-          OsLoaded<List<Delivery>>(:final List<Delivery> data, :final bool busy) =>
-            mine
+          listener: (ctx, s) {
+            if (s is OsLoaded<List<Delivery>> && s.actionError != null) {
+              AppSnackbar.error(ctx, failureText(l, s.actionError!));
+            }
+          },
+          builder: (ctx, s) => switch (s) {
+            OsLoading<List<Delivery>>() => const RqSkeletonPage(),
+            OsFailed<List<Delivery>>(:final Failure failure) => RqErrorState(
+                title: l.empHomeLoadError,
+                offline: failure is NetworkFailure,
+                retryLabel: l.retry,
+                onRetry: () => ctx.read<DeliveriesCubit>().load(),
+              ),
+            OsLoaded<List<Delivery>>(:final List<Delivery> data, :final bool busy) => mine
                 ? Column(children: <Widget>[
                     const _StateFilter(),
                     Expanded(child: _CourierBody(data: data, busy: busy)),
                   ])
                 : _OwnerBody(data: data, busy: busy),
-        },
+          },
         ),
       ),
     );
@@ -118,15 +117,11 @@ class _OwnerBody extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final DeliveriesCubit cubit = context.read<DeliveriesCubit>();
     // Local filter guards against backend returning the wrong set.
-    final List<Delivery> visible = data
-        .where((d) => cubit.active ? d.isOpen : !d.isOpen)
-        .toList();
+    final List<Delivery> visible = data.where((d) => cubit.active ? d.isOpen : !d.isOpen).toList();
 
     // Build stop coords for the map (active stops only — by list order, not coords).
-    final List<LatLng> mapStops = data
-        .where((d) => d.isOpen && d.destLat != null)
-        .map((d) => LatLng(d.destLat!, d.destLng!))
-        .toList();
+    final List<LatLng> mapStops =
+        data.where((d) => d.isOpen && d.destLat != null).map((d) => LatLng(d.destLat!, d.destLng!)).toList();
     final List<LatLng> couriers = <LatLng>[
       for (final Delivery d in data)
         if (d.onTheWay && d.lastLat != null && d.lastLng != null) LatLng(d.lastLat!, d.lastLng!),
@@ -141,8 +136,7 @@ class _OwnerBody extends StatelessWidget {
             : RqRefresh(
                 onRefresh: () async => cubit.load(quiet: true),
                 child: ListView.separated(
-                  padding: EdgeInsets.fromLTRB(
-                      AppSpacing.lg, AppSpacing.md, AppSpacing.lg, pageBottomPadding(context)),
+                  padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, pageBottomPadding(context)),
                   itemCount: hasMap ? visible.length + 1 : visible.length,
                   separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.md),
                   itemBuilder: (ctx, i) {
@@ -175,18 +169,19 @@ class _OwnerCard extends StatelessWidget {
     final String statusText = needsCourier ? l.deliveriesNoCourier : _statusLabel(d.status, l);
     final RqStatusTone statusTone = needsCourier ? RqStatusTone.warning : _tone(d.status);
 
-    return RqCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+    return RqCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
       // ── Progress + "..." menu ─────────────────────────────────────────────
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
         Expanded(child: _DeliveryProgress(status: d.status)),
         const SizedBox(width: AppSpacing.sm),
-        if (d.isOpen)
-          _ProgressMenu(d: d, busy: busy, cubit: cubit, l: l),
+        if (d.isOpen) _ProgressMenu(d: d, busy: busy, cubit: cubit, l: l),
       ]),
       const SizedBox(height: AppSpacing.sm),
       // ── Recipient + status badge ──────────────────────────────────────────
       Row(children: <Widget>[
-        Expanded(child: Text(
+        Expanded(
+            child: Text(
           '${isolateText(d.recipientName ?? l.deliveriesCustomer)}${d.orderNumber != null ? ' · ${d.orderNumber}' : ''}',
           style: const TextStyle(fontWeight: FontWeight.w700),
           overflow: TextOverflow.ellipsis,
@@ -207,7 +202,8 @@ class _OwnerCard extends StatelessWidget {
         Row(children: <Widget>[
           Icon(Icons.person_pin_outlined, size: 14, color: d.courierId != null ? fgSub : AppColors.warning),
           const SizedBox(width: 4),
-          Expanded(child: Text(
+          Expanded(
+              child: Text(
             d.courierId != null
                 ? context.read<DeliveriesCubit>().courierLabel(d.courierId, l.deliveriesCourierAssigned)
                 : l.deliveriesNoCourier,
@@ -247,21 +243,25 @@ class _OwnerCard extends StatelessWidget {
       if (d.recipientPhone != null || where.isNotEmpty || d.destLat != null)
         Row(children: <Widget>[
           if (d.recipientPhone != null)
-            Expanded(child: RqButton.secondary(
-                label: l.deliveriesCall, icon: Icons.call_outlined,
-                size: RqButtonSize.small,
-                onPressed: () => launchUrl(Uri(scheme: 'tel', path: d.recipientPhone)))),
-          if (d.recipientPhone != null && (where.isNotEmpty || d.destLat != null))
-            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+                child: RqButton.secondary(
+                    label: l.deliveriesCall,
+                    icon: Icons.call_outlined,
+                    size: RqButtonSize.small,
+                    onPressed: () => launchUrl(Uri(scheme: 'tel', path: d.recipientPhone)))),
+          if (d.recipientPhone != null && (where.isNotEmpty || d.destLat != null)) const SizedBox(width: AppSpacing.sm),
           if (d.destLat != null || where.isNotEmpty)
-            Expanded(child: RqButton.secondary(
-                label: l.deliveriesDirections, icon: Icons.directions_outlined,
-                size: RqButtonSize.small,
-                onPressed: () => launchUrl(
-                    d.destLat != null
-                        ? Uri.parse('https://www.google.com/maps/dir/?api=1&destination=${d.destLat},${d.destLng}')
-                        : Uri.parse('https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(where)}'),
-                    mode: LaunchMode.externalApplication))),
+            Expanded(
+                child: RqButton.secondary(
+                    label: l.deliveriesDirections,
+                    icon: Icons.directions_outlined,
+                    size: RqButtonSize.small,
+                    onPressed: () => launchUrl(
+                        d.destLat != null
+                            ? Uri.parse('https://www.google.com/maps/dir/?api=1&destination=${d.destLat},${d.destLng}')
+                            : Uri.parse(
+                                'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(where)}'),
+                        mode: LaunchMode.externalApplication))),
         ]),
       // ── Main owner CTA: Assign / Change courier (full width below) ────────
       if (d.isOpen && cubit.canDispatch) ...<Widget>[
@@ -335,8 +335,7 @@ class _ProgressMenu extends StatelessWidget {
         _ => cubit.progress(d.id, v),
       },
       itemBuilder: (_) => <PopupMenuEntry<String>>[
-        for (final (String value, String label) in items)
-          PopupMenuItem<String>(value: value, child: Text(label)),
+        for (final (String value, String label) in items) PopupMenuItem<String>(value: value, child: Text(label)),
       ],
     );
   }
@@ -366,8 +365,7 @@ class _CourierBody extends StatelessWidget {
 
     final List<LatLng> mapStops = <LatLng>[
       for (final Delivery d in route)
-        if (d.destLat != null && d.destLng != null)
-          LatLng(d.destLat!, d.destLng!),
+        if (d.destLat != null && d.destLng != null) LatLng(d.destLat!, d.destLng!),
     ];
 
     return RqRefresh(
@@ -377,8 +375,7 @@ class _CourierBody extends StatelessWidget {
           if (route.isNotEmpty)
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 0),
+                padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 0),
                 child: Text(
                   localDigits(l.deliveriesLeft(route.length)),
                   style: Theme.of(context).textTheme.bodySmall,
@@ -392,8 +389,7 @@ class _CourierBody extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 0),
                 child: DeliveryMap(
                   stops: mapStops,
-                  firstIsNext:
-                      active?.destLat != null && active?.destLng != null,
+                  firstIsNext: active?.destLat != null && active?.destLng != null,
                   // Show courier's own dot only while actively on the way —
                   // the widget requests permission via Geolocator before enabling.
                   showMyLocation: active != null && active.onTheWay,
@@ -421,15 +417,17 @@ class _CourierBody extends StatelessWidget {
               delegate: SliverChildBuilderDelegate(
                 (ctx, i) {
                   final Delivery d = laterStops[i];
-                  final String where = <String?>[d.address, d.city]
-                      .whereType<String>().where((x) => x.isNotEmpty).join(', ');
+                  final String where =
+                      <String?>[d.address, d.city].whereType<String>().where((x) => x.isNotEmpty).join(', ');
                   final bool dark = Theme.of(ctx).brightness == Brightness.dark;
                   return Padding(
                     padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.sm),
-                    child: RqCard(child: Row(children: <Widget>[
+                    child: RqCard(
+                        child: Row(children: <Widget>[
                       // Stop number badge (1 = active, so later starts at 2)
                       Container(
-                        width: 28, height: 28,
+                        width: 28,
+                        height: 28,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: AppColors.info.withValues(alpha: .12),
@@ -441,7 +439,8 @@ class _CourierBody extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: AppSpacing.sm),
-                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                      Expanded(
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
                         Text(
                           isolateText(d.recipientName ?? l.deliveriesCustomer),
                           style: const TextStyle(fontWeight: FontWeight.w600),
@@ -521,8 +520,8 @@ class _NextStopCard extends StatelessWidget {
     return RqCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
         Text(l.deliveriesNextStop,
-            style: const TextStyle(
-                fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.info, letterSpacing: 0.6)),
+            style:
+                const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.info, letterSpacing: 0.6)),
         const SizedBox(height: 2),
         Text(
           isolateText(d.recipientName ?? l.deliveriesCustomer),
@@ -538,22 +537,25 @@ class _NextStopCard extends StatelessWidget {
         ],
         if (d.onTheWay) ...<Widget>[
           const SizedBox(height: AppSpacing.sm),
-          Text(l.deliveriesLocationNotice,
-              style: const TextStyle(fontSize: 11, color: AppColors.info)),
+          Text(l.deliveriesLocationNotice, style: const TextStyle(fontSize: 11, color: AppColors.info)),
         ],
         const SizedBox(height: AppSpacing.lg),
         // ── Call | Directions (equal row, side by side) ───────────────────
         if (nav != null || d.recipientPhone != null)
           Row(children: <Widget>[
             if (d.recipientPhone != null)
-              Expanded(child: RqButton.secondary(
-                  label: l.deliveriesCall, icon: Icons.call_outlined,
-                  onPressed: () => launchUrl(Uri(scheme: 'tel', path: d.recipientPhone)))),
+              Expanded(
+                  child: RqButton.secondary(
+                      label: l.deliveriesCall,
+                      icon: Icons.call_outlined,
+                      onPressed: () => launchUrl(Uri(scheme: 'tel', path: d.recipientPhone)))),
             if (d.recipientPhone != null && nav != null) const SizedBox(width: AppSpacing.sm),
             if (nav != null)
-              Expanded(child: RqButton.secondary(
-                  label: l.deliveriesDirections, icon: Icons.navigation_outlined,
-                  onPressed: () => launchUrl(nav, mode: LaunchMode.externalApplication))),
+              Expanded(
+                  child: RqButton.secondary(
+                      label: l.deliveriesDirections,
+                      icon: Icons.navigation_outlined,
+                      onPressed: () => launchUrl(nav, mode: LaunchMode.externalApplication))),
           ]),
         const SizedBox(height: AppSpacing.sm),
         // ── Full-width primary CTA ────────────────────────────────────────
@@ -561,13 +563,15 @@ class _NextStopCard extends StatelessWidget {
           label: mainLabel,
           icon: mainIcon,
           loading: busy,
-          onPressed: busy ? null : () async {
-            if (d.status == 'in_transit') {
-              await _closeDelivery(context, cubit, d, ok: true);
-            } else {
-              await cubit.progress(d.id, d.status == 'assigned' ? 'picked_up' : 'in_transit');
-            }
-          },
+          onPressed: busy
+              ? null
+              : () async {
+                  if (d.status == 'in_transit') {
+                    await _closeDelivery(context, cubit, d, ok: true);
+                  } else {
+                    await cubit.progress(d.id, d.status == 'assigned' ? 'picked_up' : 'in_transit');
+                  }
+                },
         ),
         if (d.onTheWay) ...<Widget>[
           const SizedBox(height: AppSpacing.sm),
@@ -593,13 +597,14 @@ class _CompactCard extends StatelessWidget {
     final bool dark = Theme.of(context).brightness == Brightness.dark;
     final Color fgSub = dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
     final String where = <String?>[d.address, d.city].whereType<String>().where((x) => x.isNotEmpty).join(', ');
-    return RqCard(child: Row(children: <Widget>[
-      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+    return RqCard(
+        child: Row(children: <Widget>[
+      Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
         Text(isolateText(d.recipientName ?? l.deliveriesCustomer),
             style: const TextStyle(fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
         if (where.isNotEmpty)
-          Text(isolateText(where),
-              style: TextStyle(fontSize: 12, color: fgSub), overflow: TextOverflow.ellipsis),
+          Text(isolateText(where), style: TextStyle(fontSize: 12, color: fgSub), overflow: TextOverflow.ellipsis),
       ])),
       const SizedBox(width: AppSpacing.sm),
       RqStatusBadge(label: _statusLabel(d.status, l), tone: _tone(d.status)),
@@ -614,12 +619,12 @@ class _DeliveryProgress extends StatelessWidget {
   final String status;
 
   int get _step => switch (status) {
-    'assigned' => 1,
-    'picked_up' => 2,
-    'in_transit' => 3,
-    'delivered' => 4,
-    _ => 0,
-  };
+        'assigned' => 1,
+        'picked_up' => 2,
+        'in_transit' => 3,
+        'delivered' => 4,
+        _ => 0,
+      };
   bool get _failed => status == 'failed' || status == 'cancelled';
 
   @override
@@ -631,12 +636,13 @@ class _DeliveryProgress extends StatelessWidget {
     final Color active = _failed ? AppColors.negative : AppColors.info;
     final int step = _step;
     final List<String> names = <String>[
-      l.deliveriesStepAssigned, l.deliveriesPickedUp, l.deliveriesOnTheWay, l.deliveriesDelivered,
+      l.deliveriesStepAssigned,
+      l.deliveriesPickedUp,
+      l.deliveriesOnTheWay,
+      l.deliveriesDelivered,
     ];
-    final Color muted =
-        dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
-    final Color strong =
-        dark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color muted = dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color strong = dark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
 
     /// Half of the line on either side of a dot; the outer ends stay empty.
     Widget line({required bool visible, required bool reached}) => Expanded(
@@ -697,9 +703,7 @@ String? _arrivalLine(Delivery d, AppLocalizations l) {
   final DateTime now = DateTime.now();
   final DateTime? arrived = d.arrivedAt;
   if (arrived != null) {
-    final bool sameDay = arrived.year == now.year &&
-        arrived.month == now.month &&
-        arrived.day == now.day;
+    final bool sameDay = arrived.year == now.year && arrived.month == now.month && arrived.day == now.day;
     if (sameDay) return l.deliveriesArrived;
   }
   final int? eta = d.freshEta(now);
@@ -790,8 +794,7 @@ class _AssignCourierSheetState extends State<_AssignCourierSheet> {
               ListTile(
                 onTap: () => setState(() => _selected = null),
                 leading: const Icon(Icons.person_remove_outlined, color: AppColors.negative),
-                title: Text(widget.l.deliveriesRemoveCourier,
-                    style: const TextStyle(color: AppColors.negative)),
+                title: Text(widget.l.deliveriesRemoveCourier, style: const TextStyle(color: AppColors.negative)),
                 trailing: _selected == null ? const Icon(Icons.check_circle, color: AppColors.negative) : null,
               ),
             ],
@@ -799,18 +802,18 @@ class _AssignCourierSheetState extends State<_AssignCourierSheet> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               child: Row(children: <Widget>[
-                Expanded(child: RqButton.ghost(
-                    label: widget.l.deliveriesBack,
-                    onPressed: () => Navigator.pop(context))),
+                Expanded(
+                    child: RqButton.ghost(label: widget.l.deliveriesBack, onPressed: () => Navigator.pop(context))),
                 const SizedBox(width: AppSpacing.sm),
-                Expanded(child: RqButton.primary(
-                    label: widget.l.deliveriesAssignCourier,
-                    onPressed: (_selected == widget.currentCourierId)
-                        ? null
-                        : () async {
-                            Navigator.pop(context);
-                            await widget.cubit.assignCourier(widget.deliveryId, _selected);
-                          })),
+                Expanded(
+                    child: RqButton.primary(
+                        label: widget.l.deliveriesAssignCourier,
+                        onPressed: (_selected == widget.currentCourierId)
+                            ? null
+                            : () async {
+                                Navigator.pop(context);
+                                await widget.cubit.assignCourier(widget.deliveryId, _selected);
+                              })),
               ]),
             ),
           ]);
@@ -821,17 +824,17 @@ class _AssignCourierSheetState extends State<_AssignCourierSheet> {
 // ── Shared helpers ────────────────────────────────────────────────────────────
 
 RqStatusTone _tone(String status) => switch (status) {
-  'delivered' || 'approved' => RqStatusTone.positive,
-  'failed' || 'cancelled' => RqStatusTone.danger,
-  'pending' || 'assigned' || 'in_transit' || 'picked_up' => RqStatusTone.info,
-  _ => RqStatusTone.neutral,
-};
+      'delivered' || 'approved' => RqStatusTone.positive,
+      'failed' || 'cancelled' => RqStatusTone.danger,
+      'pending' || 'assigned' || 'in_transit' || 'picked_up' => RqStatusTone.info,
+      _ => RqStatusTone.neutral,
+    };
 
 String _statusLabel(String status, AppLocalizations l) => switch (status) {
-  'assigned' => l.deliveriesStepAssigned,
-  'picked_up' => l.deliveriesPickedUp,
-  'in_transit' => l.deliveriesOnTheWay,
-  'delivered' => l.deliveriesDelivered,
-  'failed' => l.deliveriesCannotDeliver,
-  _ => status.replaceAll('_', ' '),
-};
+      'assigned' => l.deliveriesStepAssigned,
+      'picked_up' => l.deliveriesPickedUp,
+      'in_transit' => l.deliveriesOnTheWay,
+      'delivered' => l.deliveriesDelivered,
+      'failed' => l.deliveriesCannotDeliver,
+      _ => status.replaceAll('_', ' '),
+    };

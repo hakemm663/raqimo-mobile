@@ -55,8 +55,7 @@ class InvoiceDetailBody extends StatelessWidget {
               itemBuilder: (_) => <PopupMenuEntry<String>>[
                 PopupMenuItem<String>(
                   value: 'void',
-                  child: Text(l.voidInvoice,
-                      style: const TextStyle(color: AppColors.negative)),
+                  child: Text(l.voidInvoice, style: const TextStyle(color: AppColors.negative)),
                 ),
               ],
               child: const RqIconChipFace(child: Icon(Icons.more_vert_rounded)),
@@ -64,8 +63,7 @@ class InvoiceDetailBody extends StatelessWidget {
         ],
       ),
       body: RqRefresh(
-        onRefresh: () =>
-            context.read<InvoiceDetailCubit>().load(invoice.id, quiet: true),
+        onRefresh: () => context.read<InvoiceDetailCubit>().load(invoice.id, quiet: true),
         child: ListView(
           padding: EdgeInsets.fromLTRB(16, 16, 16, pageBottomPadding(context)),
           children: <Widget>[
@@ -75,8 +73,7 @@ class InvoiceDetailBody extends StatelessWidget {
 
             // ── 3-step journey (not shown for draft) ────────────────────────
             if (!invoice.isDraft && invoice.status != InvoiceStatus.voided) ...<Widget>[
-              InvoiceJourneyTracker(
-                  invoice: invoice, events: state.events),
+              InvoiceJourneyTracker(invoice: invoice, events: state.events),
               const SizedBox(height: 20),
             ],
 
@@ -110,8 +107,7 @@ class InvoiceDetailBody extends StatelessWidget {
             const SizedBox(height: 8),
             _SectionLabel(l.items),
             const SizedBox(height: 8),
-            InvoiceItemsContent(
-                items: invoice.items, currency: invoice.currency),
+            InvoiceItemsContent(items: invoice.items, currency: invoice.currency),
 
             // ── Totals ───────────────────────────────────────────────────────
             const SizedBox(height: 16),
@@ -134,8 +130,7 @@ class InvoiceDetailBody extends StatelessWidget {
               const SizedBox(height: 20),
               _SectionLabel(l.notes),
               const SizedBox(height: 8),
-              Text(invoice.notes!,
-                  style: Theme.of(context).textTheme.bodyMedium),
+              Text(invoice.notes!, style: Theme.of(context).textTheme.bodyMedium),
             ],
 
             // ── Share link (shown after user shares) ────────────────────────
@@ -149,9 +144,7 @@ class InvoiceDetailBody extends StatelessWidget {
               const SizedBox(height: 20),
               _SectionLabel(l.activity),
               const SizedBox(height: 8),
-              for (final InvoiceDisplayEvent e
-                  in collapseInvoiceEvents(state.events))
-                InvoiceEventRow(display: e),
+              for (final InvoiceDisplayEvent e in collapseInvoiceEvents(state.events)) InvoiceEventRow(display: e),
             ],
           ],
         ),
@@ -168,13 +161,11 @@ class _CustomerAmountHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final bool hasOutstanding =
-        invoice.outstanding > 0 && invoice.status != InvoiceStatus.voided;
+    final bool hasOutstanding = invoice.outstanding > 0 && invoice.status != InvoiceStatus.voided;
     final DateTime today = DateTime.now();
     final bool isLate = invoice.isLateOn(today);
     final String locale = Localizations.localeOf(context).languageCode;
-    final String displayName = locale == 'ar' &&
-            (invoice.customer?.nameAr?.isNotEmpty ?? false)
+    final String displayName = locale == 'ar' && (invoice.customer?.nameAr?.isNotEmpty ?? false)
         ? invoice.customer!.nameAr!
         : (invoice.customer?.name ?? l.noCustomer);
 
@@ -182,9 +173,8 @@ class _CustomerAmountHeader extends StatelessWidget {
     int? daysLate;
     if (isLate && invoice.dueDate != null) {
       final DateTime due = invoice.dueDate!;
-      final int d = DateTime(today.year, today.month, today.day)
-          .difference(DateTime(due.year, due.month, due.day))
-          .inDays;
+      final int d =
+          DateTime(today.year, today.month, today.day).difference(DateTime(due.year, due.month, due.day)).inDays;
       if (d > 0) daysLate = d;
     }
 
@@ -198,16 +188,12 @@ class _CustomerAmountHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(displayName,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis),
               const SizedBox(height: 2),
               // Issue date
-              Text(formatDate(invoice.issueDate),
-                  style: secondary, maxLines: 1, overflow: TextOverflow.ellipsis),
+              Text(formatDate(invoice.issueDate), style: secondary, maxLines: 1, overflow: TextOverflow.ellipsis),
               // Due date — own line in secondary grey
               if (invoice.dueDate != null) ...<Widget>[
                 const SizedBox(height: 1),
@@ -221,9 +207,7 @@ class _CustomerAmountHeader extends StatelessWidget {
               // "X days late" — own line in amber, only when overdue
               if (daysLate != null) ...<Widget>[
                 const SizedBox(height: 1),
-                Text(l.daysLate(daysLate),
-                    style: secondary?.copyWith(color: AppColors.warning),
-                    maxLines: 1),
+                Text(l.daysLate(daysLate), style: secondary?.copyWith(color: AppColors.warning), maxLines: 1),
               ],
             ],
           ),
@@ -234,10 +218,8 @@ class _CustomerAmountHeader extends StatelessWidget {
           children: <Widget>[
             Text(
               hasOutstanding
-                  ? formatMoney(invoice.outstanding,
-                      currencyCode: invoice.currency)
-                  : formatMoney(invoice.total,
-                      currencyCode: invoice.currency),
+                  ? formatMoney(invoice.outstanding, currencyCode: invoice.currency)
+                  : formatMoney(invoice.total, currencyCode: invoice.currency),
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                     color: isLate ? AppColors.warning : null,

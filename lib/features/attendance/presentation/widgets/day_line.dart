@@ -38,7 +38,8 @@ class _DayLinePainter extends CustomPainter {
     canvas.drawRect(all, Paint()..color = AppColors.brandBlue.withValues(alpha: .15));
     if (total == 0) return;
     final Paint work = Paint()
-      ..shader = const LinearGradient(colors: <Color>[AppColors.brandBlue, AppColors.brandTeal, AppColors.positive]).createShader(all);
+      ..shader = const LinearGradient(colors: <Color>[AppColors.brandBlue, AppColors.brandTeal, AppColors.positive])
+          .createShader(all);
     final Paint stripe = Paint()
       ..color = Colors.black.withValues(alpha: .22)
       ..strokeWidth = 3;

@@ -33,15 +33,8 @@ class InvoiceListItem {
   bool get isOpen =>
       outstanding > 0 &&
       switch (status) {
-        InvoiceStatus.sent ||
-        InvoiceStatus.partial ||
-        InvoiceStatus.overdue =>
-          true,
-        InvoiceStatus.draft ||
-        InvoiceStatus.paid ||
-        InvoiceStatus.cancelled ||
-        InvoiceStatus.voided =>
-          false,
+        InvoiceStatus.sent || InvoiceStatus.partial || InvoiceStatus.overdue => true,
+        InvoiceStatus.draft || InvoiceStatus.paid || InvoiceStatus.cancelled || InvoiceStatus.voided => false,
       };
 
   /// Open and past its due day. The stored status can still say "sent", so
@@ -49,7 +42,6 @@ class InvoiceListItem {
   bool isLateOn(DateTime day) {
     final DateTime? due = dueAt;
     if (!isOpen || due == null) return false;
-    return DateTime(due.year, due.month, due.day)
-        .isBefore(DateTime(day.year, day.month, day.day));
+    return DateTime(due.year, due.month, due.day).isBefore(DateTime(day.year, day.month, day.day));
   }
 }

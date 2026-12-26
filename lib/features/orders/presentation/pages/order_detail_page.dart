@@ -95,7 +95,8 @@ class _View extends StatelessWidget {
     if (next == null) {
       return s.order.needsInvoice
           ? RqActionBar(
-              primary: RqButton.primary(label: l.ordersInvoice, icon: Icons.receipt_long_outlined, loading: s.busy, onPressed: onInvoice))
+              primary: RqButton.primary(
+                  label: l.ordersInvoice, icon: Icons.receipt_long_outlined, loading: s.busy, onPressed: onInvoice))
           : null;
     }
     return RqActionBar(
@@ -148,7 +149,9 @@ class _Body extends StatelessWidget {
     final CommerceOrder o = state.order;
     final OrderRights rights = state.rights;
     final TextStyle soft = AppTextStyles.caption.copyWith(
-        color: Theme.of(context).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
+        color: Theme.of(context).brightness == Brightness.dark
+            ? AppColors.darkTextSecondary
+            : AppColors.lightTextSecondary);
     final (String channel, IconData channelIcon) = orderChannel(l, o.channel);
     const EdgeInsets rows = EdgeInsets.symmetric(vertical: AppSpacing.sm);
     const SizedBox gap = SizedBox(height: AppSpacing.md);
@@ -219,7 +222,8 @@ class _Body extends StatelessWidget {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
                       Text(isolateText(i.description), style: AppTextStyles.body),
-                      Text('${formatNumber(i.quantity)} × ${formatMoney(i.unitPrice, currencyCode: o.currency)}', style: soft),
+                      Text('${formatNumber(i.quantity)} × ${formatMoney(i.unitPrice, currencyCode: o.currency)}',
+                          style: soft),
                     ]),
                   ),
                   const SizedBox(width: AppSpacing.sm),

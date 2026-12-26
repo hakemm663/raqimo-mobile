@@ -43,35 +43,36 @@ class PasswordRulesChecklist extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         // Two-column rule list.
-        LayoutBuilder(builder: (BuildContext context, BoxConstraints box) => Wrap(
-          spacing: 16,
-          runSpacing: 8,
-          children: PasswordRules.all.map((PasswordRule rule) {
-            final bool ok = rule.test(password);
-            return SizedBox(
-              width: (box.maxWidth - 16) / 2,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  Icon(
-                    ok ? Icons.check_circle : Icons.circle_outlined,
-                    size: 16,
-                    color: ok ? AppColors.positive : mutedColor.withValues(alpha: 0.6),
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      _text(AppLocalizations.of(context)!, rule),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: ok ? AppColors.positive : mutedColor,
+        LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints box) => Wrap(
+                  spacing: 16,
+                  runSpacing: 8,
+                  children: PasswordRules.all.map((PasswordRule rule) {
+                    final bool ok = rule.test(password);
+                    return SizedBox(
+                      width: (box.maxWidth - 16) / 2,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: <Widget>[
+                          Icon(
+                            ok ? Icons.check_circle : Icons.circle_outlined,
+                            size: 16,
+                            color: ok ? AppColors.positive : mutedColor.withValues(alpha: 0.6),
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              _text(AppLocalizations.of(context)!, rule),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: ok ? AppColors.positive : mutedColor,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }).toList(),
-        )),
+                    );
+                  }).toList(),
+                )),
       ],
     );
   }

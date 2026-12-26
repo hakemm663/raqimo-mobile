@@ -11,8 +11,7 @@ import 'presentation/cubit/decisions_cubit.dart';
 /// in injection.dart (reports block) and must NOT be duplicated here.
 void registerReportsExtras(GetIt getIt) {
   getIt
-    ..registerLazySingleton<GetCashFlow>(
-        () => GetCashFlow(getIt<ReportsRepository>()))
+    ..registerLazySingleton<GetCashFlow>(() => GetCashFlow(getIt<ReportsRepository>()))
     ..registerFactory<DecisionsCubit>(() => DecisionsCubit(getIt<GetDecisions>()))
     ..registerFactory<CashFlowCubit>(() => CashFlowCubit(getIt<GetCashFlow>()));
 }

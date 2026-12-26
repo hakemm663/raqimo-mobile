@@ -36,10 +36,8 @@ class RqTimeline extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color line = isDark ? AppColors.darkBorder : AppColors.lightBorder;
-    final Color primary =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color primary = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
     Color dotColor(RqTimelineState s) => switch (s) {
           RqTimelineState.done => AppColors.positive,
@@ -86,23 +84,20 @@ class RqTimeline extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 entries[i].title,
-                                style: AppTextStyles.bodyStrong
-                                    .copyWith(color: primary),
+                                style: AppTextStyles.bodyStrong.copyWith(color: primary),
                               ),
                             ),
                             if (entries[i].meta != null)
                               Text(
                                 entries[i].meta!,
-                                style: AppTextStyles.caption
-                                    .copyWith(color: secondary),
+                                style: AppTextStyles.caption.copyWith(color: secondary),
                               ),
                           ],
                         ),
                         if (entries[i].subtitle != null)
                           Text(
                             entries[i].subtitle!,
-                            style: AppTextStyles.caption
-                                .copyWith(color: secondary),
+                            style: AppTextStyles.caption.copyWith(color: secondary),
                           ),
                       ],
                     ),

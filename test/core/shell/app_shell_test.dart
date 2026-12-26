@@ -28,8 +28,8 @@ const Set<String> _all = <String>{
   'dashboard', 'invoices', 'expenses', 'customers', 'products', 'deliveries',
   'tasks', 'attendance', 'team', 'reports', 'ai', 'settings', //
 };
-const WorkspaceAccess _owner = WorkspaceAccess(
-    role: WorkRole.owner, businessName: 'Demo', modules: _all, writable: _all);
+const WorkspaceAccess _owner =
+    WorkspaceAccess(role: WorkRole.owner, businessName: 'Demo', modules: _all, writable: _all);
 const WorkspaceAccess _courier = WorkspaceAccess(
     role: WorkRole.courier,
     businessName: 'Demo',
@@ -44,8 +44,7 @@ class _Fakes implements WorkspaceRepository, NotificationsRepository {
   Future<Either<Failure, WorkspaceAccess>> access() async => right(_who);
 
   @override
-  Future<Either<Failure, TodayCounters>> today() async =>
-      right(const TodayCounters(<String, int>{
+  Future<Either<Failure, TodayCounters>> today() async => right(const TodayCounters(<String, int>{
         'activeDeliveries': 1,
         'myOpenTasks': 3,
         'pendingLeave': 1,
@@ -53,8 +52,7 @@ class _Fakes implements WorkspaceRepository, NotificationsRepository {
       }));
 
   @override
-  dynamic noSuchMethod(Invocation i) =>
-      throw UnimplementedError('${i.memberName}');
+  dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
 final GlobalKey _shot = GlobalKey();
@@ -74,25 +72,18 @@ Future<GoRouter> _pump(
     ..devicePixelRatio = 2
     ..physicalSize = size * 2
     ..padding = FakeViewPadding(top: notch ? 118 : 40, bottom: notch ? 68 : 0)
-    ..viewPadding =
-        FakeViewPadding(top: notch ? 118 : 40, bottom: notch ? 68 : 0);
+    ..viewPadding = FakeViewPadding(top: notch ? 118 : 40, bottom: notch ? 68 : 0);
   addTearDown(tester.view.reset);
 
   final GoRouter router = GoRouter(
     initialLocation: at,
     routes: <RouteBase>[
-      GoRoute(
-          path: '/ai-chat',
-          builder: (_, __) => const Scaffold(body: Text('the chat'))),
-      GoRoute(
-          path: '/invoices/new',
-          builder: (_, __) => const Scaffold(body: Text('new invoice form'))),
+      GoRoute(path: '/ai-chat', builder: (_, __) => const Scaffold(body: Text('the chat'))),
+      GoRoute(path: '/invoices/new', builder: (_, __) => const Scaffold(body: Text('new invoice form'))),
       StatefulShellRoute.indexedStack(
-        builder: (_, __, StatefulNavigationShell shell) =>
-            ShellFrame(shell: shell, access: who),
+        builder: (_, __, StatefulNavigationShell shell) => ShellFrame(shell: shell, access: who),
         branches: <StatefulShellBranch>[
-          for (final AppTab tab
-              in AppTab.values)
+          for (final AppTab tab in AppTab.values)
             StatefulShellBranch(routes: <RouteBase>[
               GoRoute(
                 path: tab.path,
@@ -104,12 +95,10 @@ Future<GoRouter> _pump(
                           builder: (BuildContext context) => RqRefresh(
                               onRefresh: () async => _refreshed.add(tab.name),
                               child: ListView(
-                                padding: EdgeInsets.only(
-                                    bottom: pageBottomPadding(context)),
+                                padding: EdgeInsets.only(bottom: pageBottomPadding(context)),
                                 children: <Widget>[
                                   Text('first line of ${tab.name}'),
-                                  for (int i = 0; i < 40; i++)
-                                    SizedBox(height: 40, child: Text('$i')),
+                                  for (int i = 0; i < 40; i++) SizedBox(height: 40, child: Text('$i')),
                                   Text('last line of ${tab.name}'),
                                 ],
                               )))),
@@ -123,8 +112,7 @@ Future<GoRouter> _pump(
   addTearDown(router.dispose);
 
   final _Fakes f = _Fakes(who);
-  final WorkspaceCubit workspace =
-      WorkspaceCubit(GetWorkspaceAccess(f), GetTodayCounters(f));
+  final WorkspaceCubit workspace = WorkspaceCubit(GetWorkspaceAccess(f), GetTodayCounters(f));
   final NotificationsCubit inbox = NotificationsCubit(
       GetNotifications(f),
       MarkNotificationRead(f),
@@ -156,8 +144,7 @@ Future<GoRouter> _pump(
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         builder: (BuildContext context, Widget? child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: TextScaler.linear(text)),
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(text)),
           child: child!,
         ),
         routerConfig: router,
@@ -173,11 +160,9 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final RenderRepaintBoundary box =
-        _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary box = _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image image = await box.toImage(pixelRatio: 2);
-    final ByteData? png =
-        await image.toByteData(format: ui.ImageByteFormat.png);
+    final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
 }
@@ -187,20 +172,13 @@ Future<void> _loadFonts() async {
   Future<void> load(String family, Iterable<String> files) {
     final FontLoader loader = FontLoader(family);
     for (final String f in files) {
-      loader.addFont(
-          File(f).readAsBytes().then((Uint8List b) => ByteData.sublistView(b)));
+      loader.addFont(File(f).readAsBytes().then((Uint8List b) => ByteData.sublistView(b)));
     }
     return loader.load();
   }
 
-  const List<String> weights = <String>[
-    'Regular',
-    'Medium',
-    'SemiBold',
-    'Bold'
-  ];
-  await load('Plus Jakarta Sans',
-      weights.map((String w) => 'assets/fonts/PlusJakartaSans-$w.ttf'));
+  const List<String> weights = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
+  await load('Plus Jakarta Sans', weights.map((String w) => 'assets/fonts/PlusJakartaSans-$w.ttf'));
   await load('Cairo', weights.map((String w) => 'assets/fonts/Cairo-$w.ttf'));
   final String? icons = Platform.environment['ICON_FONT'];
   if (icons != null) await load('MaterialIcons', <String>[icons]);
@@ -209,18 +187,11 @@ Future<void> _loadFonts() async {
 void main() {
   setUpAll(_loadFonts);
 
-  for (final (String name, Size size, double text, Locale locale)
-      in <(String, Size, double, Locale)>[
+  for (final (String name, Size size, double text, Locale locale) in <(String, Size, double, Locale)>[
     ('a normal phone', const Size(402, 874), 1, const Locale('en')),
-    (
-      '320 px, large text, Arabic',
-      const Size(320, 568),
-      1.5,
-      const Locale('ar')
-    ),
+    ('320 px, large text, Arabic', const Size(320, 568), 1.5, const Locale('ar')),
   ]) {
-    testWidgets('the last item scrolls clear of the full bar: $name',
-        (WidgetTester tester) async {
+    testWidgets('the last item scrolls clear of the full bar: $name', (WidgetTester tester) async {
       await _pump(tester, size: size, text: text, locale: locale);
       await tester.drag(find.byType(ListView), const Offset(0, -5000));
       await tester.pumpAndSettle();
@@ -233,8 +204,7 @@ void main() {
     });
   }
 
-  testWidgets('the bar shrinks on the way down and grows back at the top',
-      (WidgetTester tester) async {
+  testWidgets('the bar shrinks on the way down and grows back at the top', (WidgetTester tester) async {
     bool compact() => tester.widget<RqNavBar>(find.byType(RqNavBar)).compact;
     await _pump(tester);
     expect(compact(), isFalse);
@@ -274,8 +244,7 @@ void main() {
     expect(find.text('first line of ai'), findsOneWidget);
   });
 
-  testWidgets('the open tab again: one tap to the top, two taps refresh only that page',
-      (WidgetTester tester) async {
+  testWidgets('the open tab again: one tap to the top, two taps refresh only that page', (WidgetTester tester) async {
     _refreshed.clear();
     await _pump(tester);
     await tester.tap(find.bySemanticsLabel('Sales'));
@@ -294,24 +263,21 @@ void main() {
     expect(_refreshed, <String>['sales']);
   });
 
-  testWidgets('a courier lands on Deliveries, not the owner Home',
-      (WidgetTester tester) async {
+  testWidgets('a courier lands on Deliveries, not the owner Home', (WidgetTester tester) async {
     await _pump(tester, who: _courier);
     expect(find.text('first line of deliveries'), findsOneWidget);
     expect(find.text('first line of home'), findsNothing);
     expect(find.bySemanticsLabel('Sales'), findsNothing);
   });
 
-  testWidgets('Create opens a sheet over the bar and the form covers it',
-      (WidgetTester tester) async {
+  testWidgets('Create opens a sheet over the bar and the form covers it', (WidgetTester tester) async {
     await _pump(tester, at: '/sales');
     await _save(tester, 'shell_sales_dark');
     await tester.tap(find.bySemanticsLabel('Create').first);
     await tester.pumpAndSettle();
     await _save(tester, 'shell_create_dark');
     expect(find.byType(RqNavBar).hitTestable(), findsNothing);
-    expect(
-        Material.maybeOf(tester.element(find.text('New invoice'))), isNotNull);
+    expect(Material.maybeOf(tester.element(find.text('New invoice'))), isNotNull);
 
     await tester.tap(find.text('New invoice'));
     await tester.pumpAndSettle();
@@ -319,22 +285,17 @@ void main() {
     expect(find.byType(RqNavBar).hitTestable(), findsNothing);
   });
 
-  testWidgets('an employee finds customers under More, the owner does not',
-      (WidgetTester tester) async {
+  testWidgets('an employee finds customers under More, the owner does not', (WidgetTester tester) async {
     await _pump(tester,
         at: '/more',
         who: const WorkspaceAccess(
-            role: WorkRole.sales,
-            businessName: 'Demo',
-            modules: <String>{'customers', 'tasks'},
-            writable: <String>{}));
+            role: WorkRole.sales, businessName: 'Demo', modules: <String>{'customers', 'tasks'}, writable: <String>{}));
     expect(find.text('Customers'), findsOneWidget);
     await _pump(tester, at: '/more');
     expect(find.text('Customers'), findsNothing);
   });
 
-  testWidgets('a shop without the cashier module still finds Cashiers and Stock',
-      (WidgetTester tester) async {
+  testWidgets('a shop without the cashier module still finds Cashiers and Stock', (WidgetTester tester) async {
     await _pump(tester,
         at: '/work',
         who: const WorkspaceAccess(
@@ -357,7 +318,10 @@ void main() {
       expect(find.text(s), findsOneWidget);
     }
     const WorkspaceAccess sales = WorkspaceAccess(
-        role: WorkRole.sales, businessName: 'Demo', modules: <String>{'crm', 'tasks', 'attendance'}, writable: <String>{'crm'});
+        role: WorkRole.sales,
+        businessName: 'Demo',
+        modules: <String>{'crm', 'tasks', 'attendance'},
+        writable: <String>{'crm'});
     await _pump(tester, at: '/more', who: sales);
     for (final String s in <String>['Messages', 'Deals', 'Leads', 'Follow-ups']) {
       expect(find.bySemanticsLabel(RegExp(s)), findsWidgets); // in the bar or in the list
@@ -366,7 +330,8 @@ void main() {
     expect(find.text('Attendance & leave'), findsOneWidget);
   });
 
-  testWidgets('proposals are under Work for the owner and in More for sales, only with the module', (WidgetTester tester) async {
+  testWidgets('proposals are under Work for the owner and in More for sales, only with the module',
+      (WidgetTester tester) async {
     WorkspaceAccess who(WorkRole role, Set<String> modules) =>
         WorkspaceAccess(role: role, businessName: 'Demo', modules: modules, writable: const <String>{'proposals'});
     await _pump(tester, at: '/work', who: who(WorkRole.owner, <String>{'proposals', 'tasks'}));
@@ -385,14 +350,12 @@ void main() {
   });
 
   testWidgets('Arabic, light', (WidgetTester tester) async {
-    await _pump(tester,
-        at: '/work', locale: const Locale('ar'), mode: ThemeMode.light);
+    await _pump(tester, at: '/work', locale: const Locale('ar'), mode: ThemeMode.light);
     await _save(tester, 'shell_work_ar_light');
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('iPhone SE with large text has no overflow',
-      (WidgetTester tester) async {
+  testWidgets('iPhone SE with large text has no overflow', (WidgetTester tester) async {
     for (final String tab in <String>['/sales', '/work', '/more']) {
       await _pump(tester, at: tab, size: const Size(320, 568), text: 1.5);
       expect(tester.takeException(), isNull, reason: tab);

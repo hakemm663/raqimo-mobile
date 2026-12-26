@@ -89,7 +89,13 @@ class _RecordStockState extends State<_RecordStock> {
     final String? note = _text(_note);
     final Either<Failure, Unit> r = switch (_reason) {
       _ when _asBatch => await getIt<ReceiveBatches>()(<ReceiveBatchItem>[
-          ReceiveBatchItem(productId: p.id, quantity: qty, expires: _expires!, number: _text(_batch), cost: numberOf(_cost), note: note),
+          ReceiveBatchItem(
+              productId: p.id,
+              quantity: qty,
+              expires: _expires!,
+              number: _text(_batch),
+              cost: numberOf(_cost),
+              note: note),
         ]),
       StockReason.adjustment => await record.counted(p.id, counted: qty, inStock: p.stockQty ?? 0, note: note),
       StockReason.customerReturn => await record.returned(p.id, qty, note: note),

@@ -18,8 +18,7 @@ class WorkTaskRemoteDataSource {
 
   static List<dynamic> _list(dynamic d) =>
       d is List ? d : ((d as Map<String, dynamic>)['data'] as List<dynamic>? ?? const <dynamic>[]);
-  static DateTime? _date(dynamic v) =>
-      v is String && v.isNotEmpty ? DateTime.tryParse(v)?.toLocal() : null;
+  static DateTime? _date(dynamic v) => v is String && v.isNotEmpty ? DateTime.tryParse(v)?.toLocal() : null;
   static String _ymd(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
@@ -39,43 +38,39 @@ class WorkTaskRemoteDataSource {
         status: t['status'] as String? ?? 'todo',
       );
 
-  List<TaskLink> _links(dynamic v) => (v as List<dynamic>? ?? const <dynamic>[])
-      .map((dynamic e) => _link(e as Map<String, dynamic>))
-      .toList();
+  List<TaskLink> _links(dynamic v) =>
+      (v as List<dynamic>? ?? const <dynamic>[]).map((dynamic e) => _link(e as Map<String, dynamic>)).toList();
 
   TaskDetail _detail(Map<String, dynamic> t) => TaskDetail(
         id: t['id'] as String,
         title: t['title'] as String? ?? '',
         status: t['status'] as String? ?? 'todo',
         priority: t['priority'] as String? ?? 'medium',
-        description: (t['description'] as String?)?.trim().isNotEmpty ?? false
-            ? (t['description'] as String).trim()
-            : null,
+        description:
+            (t['description'] as String?)?.trim().isNotEmpty ?? false ? (t['description'] as String).trim() : null,
         dueDate: _date(t['due_date']),
         startDate: _date(t['start_date']),
         projectId: t['project_id'] as String?,
         projectName: (t['project'] as Map<String, dynamic>?)?['name'] as String?,
         assigneeId: t['assignee_user_id'] as String?,
         estimateMinutes: (t['estimate_minutes'] as num?)?.toInt(),
-        tags: (t['tags'] as List<dynamic>? ?? const <dynamic>[])
-            .map((dynamic e) => e as String)
-            .toList(),
+        tags: (t['tags'] as List<dynamic>? ?? const <dynamic>[]).map((dynamic e) => e as String).toList(),
         subtasks: _links(t['subtasks']),
         blockedBy: _links(t['blocked_by']),
         blocking: _links(t['blocking']),
         related: _links(t['related']),
       );
 
-  Future<List<WorkTask>> tasks({required bool mine}) async =>
-      (await _c.getAll('/work/tasks', query: <String, String?>{
+  Future<List<WorkTask>> tasks({required bool mine}) async => (await _c.getAll('/work/tasks', query: <String, String?>{
         'assignee': mine ? 'me' : null,
         'due': 'all',
         'parentTaskId': 'top',
-      })).map((dynamic e) => _row(e as Map<String, dynamic>)).toList();
+      }))
+          .map((dynamic e) => _row(e as Map<String, dynamic>))
+          .toList();
 
   Future<List<TaskProject>> projects() async =>
-      _list(await _c.get('/work/projects', query: const <String, String?>{'limit': '100'}))
-          .map((dynamic e) {
+      _list(await _c.get('/work/projects', query: const <String, String?>{'limit': '100'})).map((dynamic e) {
         final Map<String, dynamic> p = e as Map<String, dynamic>;
         return TaskProject(id: p['id'] as String, name: p['name'] as String? ?? '');
       }).toList();
@@ -100,8 +95,7 @@ class WorkTaskRemoteDataSource {
     );
   }
 
-  Future<TaskDetail> task(String id) async =>
-      _detail(await _c.get('/work/tasks/$id') as Map<String, dynamic>);
+  Future<TaskDetail> task(String id) async => _detail(await _c.get('/work/tasks/$id') as Map<String, dynamic>);
 
   Future<TaskDetail> create({
     required String title,

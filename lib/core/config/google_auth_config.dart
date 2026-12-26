@@ -20,14 +20,12 @@ abstract final class GoogleAuthConfig {
   /// Web OAuth client ID (the one set on Supabase's Google provider).
   static const String serverClientId = String.fromEnvironment(
     'GOOGLE_SERVER_CLIENT_ID',
-    defaultValue:
-        '328141579622-khfnhg8ndffin6q5c2clkamqo3rlnkc0.apps.googleusercontent.com',
+    defaultValue: '328141579622-khfnhg8ndffin6q5c2clkamqo3rlnkc0.apps.googleusercontent.com',
   );
 
   /// iOS OAuth client ID (also needs its reversed scheme in Info.plist).
   static const String iosClientId = String.fromEnvironment(
     'GOOGLE_IOS_CLIENT_ID',
-    defaultValue:
-        '328141579622-t5q8egfsgmbm2icgqvb8hbt4polu7p1u.apps.googleusercontent.com',
+    defaultValue: '328141579622-t5q8egfsgmbm2icgqvb8hbt4polu7p1u.apps.googleusercontent.com',
   );
 }

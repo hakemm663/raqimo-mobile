@@ -30,6 +30,5 @@ class SignInWithApple implements UseCase<Unit, NoParams> {
   const SignInWithApple(this._repository);
 
   @override
-  Future<Either<Failure, Unit>> call(NoParams params) =>
-      _repository.signInWithApple();
+  Future<Either<Failure, Unit>> call(NoParams params) => _repository.signInWithApple();
 }

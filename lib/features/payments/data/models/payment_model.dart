@@ -18,7 +18,6 @@ class PaymentModel extends Payment {
         currency: json['currency'] as String? ?? 'EGP',
         method: json['method'] as String?,
         reference: json['reference'] as String?,
-        paidAt: DateTime.parse(
-            json['paid_at'] as String? ?? DateTime.now().toIso8601String()),
+        paidAt: DateTime.parse(json['paid_at'] as String? ?? DateTime.now().toIso8601String()),
       );
 }

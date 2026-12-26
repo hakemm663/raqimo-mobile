@@ -38,8 +38,7 @@ class PosRepositoryImpl implements PosRepository {
   }
 
   @override
-  Future<Either<Failure, PosShift>> closeShift(double countedCash,
-      {String? notes}) async {
+  Future<Either<Failure, PosShift>> closeShift(double countedCash, {String? notes}) async {
     try {
       return right(await _remote.closeShift(countedCash, notes: notes));
     } on BackendApiException catch (e) {
@@ -116,9 +115,7 @@ class PosRepositoryImpl implements PosRepository {
       }
       return left(failureFromApi(e));
     } on FormatException catch (e) {
-      return left(ServerFailure(
-          debugMessage: e.toString(),
-          userMessage: 'Unexpected response from server.'));
+      return left(ServerFailure(debugMessage: e.toString(), userMessage: 'Unexpected response from server.'));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
@@ -126,8 +123,7 @@ class PosRepositoryImpl implements PosRepository {
 
   /// Builds a minimal PosSale from the receipt map (GET /orders/{id}/receipt).
   /// pos_receipt returns: {orderNumber, currency, total (required), ...}.
-  PosSale _saleFromReceipt(
-      String orderId, Map<String, dynamic> r, PosSaleParams params) {
+  PosSale _saleFromReceipt(String orderId, Map<String, dynamic> r, PosSaleParams params) {
     final rawTotal = r['total'];
     if (rawTotal == null) {
       throw const FormatException('pos_receipt missing total');
@@ -144,15 +140,11 @@ class PosRepositoryImpl implements PosRepository {
     final rawItems = r['items'] as List<dynamic>? ?? [];
     return PosSaleModel(
       id: orderId,
-      items: rawItems
-          .map((e) => _receiptItemToSaleItem(e as Map<String, dynamic>))
-          .toList(),
+      items: rawItems.map((e) => _receiptItemToSaleItem(e as Map<String, dynamic>)).toList(),
       total: totalDouble,
       currency: r['currency'] as String? ?? 'EGP',
       receipt: receipt,
-      createdAt: r['issuedAt'] != null
-          ? DateTime.parse(r['issuedAt'] as String)
-          : DateTime.now(),
+      createdAt: r['issuedAt'] != null ? DateTime.parse(r['issuedAt'] as String) : DateTime.now(),
     );
   }
 
@@ -166,7 +158,6 @@ class PosRepositoryImpl implements PosRepository {
       quantity: (e['quantity'] as num).toInt(),
       unitPrice: (rawUnit as num).toDouble(),
       lineTotal: (rawLine as num).toDouble(),
-
     );
   }
 
@@ -182,32 +173,26 @@ class PosRepositoryImpl implements PosRepository {
   }
 
   @override
-  Future<Either<Failure, PosReturn>> recordReturn(
-      PosReturnParams params) async {
+  Future<Either<Failure, PosReturn>> recordReturn(PosReturnParams params) async {
     try {
       return right(await _remote.recordReturn(params));
     } on BackendApiException catch (e) {
       return left(failureFromApi(e));
     } on FormatException catch (e) {
-      return left(ServerFailure(
-          debugMessage: e.toString(),
-          userMessage: 'Unexpected response from server.'));
+      return left(ServerFailure(debugMessage: e.toString(), userMessage: 'Unexpected response from server.'));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }
   }
 
   @override
-  Future<Either<Failure, PosExchange>> recordExchange(
-      PosExchangeParams params) async {
+  Future<Either<Failure, PosExchange>> recordExchange(PosExchangeParams params) async {
     try {
       return right(await _remote.recordExchange(params));
     } on BackendApiException catch (e) {
       return left(failureFromApi(e));
     } on FormatException catch (e) {
-      return left(ServerFailure(
-          debugMessage: e.toString(),
-          userMessage: 'Unexpected response from server.'));
+      return left(ServerFailure(debugMessage: e.toString(), userMessage: 'Unexpected response from server.'));
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));
     }

@@ -53,8 +53,7 @@ class InvoiceEventRow extends StatelessWidget {
     final bool ar = Localizations.localeOf(context).languageCode == 'ar';
 
     return switch (display) {
-      InvoiceCollapsedViews(:final int count, :final DateTime lastAt) =>
-        _row(
+      InvoiceCollapsedViews(:final int count, :final DateTime lastAt) => _row(
           context: context,
           icon: Icons.visibility_outlined,
           color: Colors.teal,
@@ -67,9 +66,7 @@ class InvoiceEventRow extends StatelessWidget {
           context: context,
           icon: _icon(event.type),
           color: _color(event.type),
-          label: ar
-              ? _labelAr(event.type, event.channel)
-              : _labelEn(event.type, event.channel),
+          label: ar ? _labelAr(event.type, event.channel) : _labelEn(event.type, event.channel),
           when: formatDateTime(event.createdAt),
         ),
     };

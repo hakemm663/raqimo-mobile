@@ -5,8 +5,7 @@ import '../../../../core/error/failures.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../../../workspace/domain/entities/workspace_entities.dart' show WorkspaceAccess;
 import '../../../workspace/domain/usecases/workspace_usecases.dart' show GetWorkspaceAccess;
-import '../../../workspace/presentation/cubit/workspace_cubits.dart'
-    show OsState, OsLoading, OsLoaded, OsFailed;
+import '../../../workspace/presentation/cubit/workspace_cubits.dart' show OsState, OsLoading, OsLoaded, OsFailed;
 import '../../domain/entities/task.dart';
 import '../../domain/usecases/work_task_usecases.dart';
 
@@ -53,7 +52,9 @@ class TaskDetailCubit extends Cubit<OsState<TaskDetailData>> {
         await (
       _get(_taskId),
       _attachments(_taskId),
-      access.isManager ? _workload(const NoParams()) : Future<Either<Failure, Workload>>.value(left(const CacheFailure())),
+      access.isManager
+          ? _workload(const NoParams())
+          : Future<Either<Failure, Workload>>.value(left(const CacheFailure())),
     ).wait;
     return t.map((TaskDetail task) => (
           task: task,
@@ -76,7 +77,9 @@ class TaskDetailCubit extends Cubit<OsState<TaskDetailData>> {
     if (isClosed || run != _run) return;
     final OsState<TaskDetailData> now = state;
     emit(r.fold(
-      (Failure f) => now is OsLoaded<TaskDetailData> ? OsLoaded<TaskDetailData>(now.data, actionError: quiet ? null : f) : OsFailed<TaskDetailData>(f),
+      (Failure f) => now is OsLoaded<TaskDetailData>
+          ? OsLoaded<TaskDetailData>(now.data, actionError: quiet ? null : f)
+          : OsFailed<TaskDetailData>(f),
       (TaskDetailData d) => OsLoaded<TaskDetailData>(d),
     ));
   }

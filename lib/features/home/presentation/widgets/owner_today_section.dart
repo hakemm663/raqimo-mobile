@@ -105,7 +105,11 @@ class _TileGrid extends StatelessWidget {
         final List<Widget> cells = <Widget>[
           _SalesTodayTile(section: state.today),
           for (final _Tile t in tiles)
-            RqStatCard(label: t.label, value: t.value, icon: t.icon, iconColor: t.color,
+            RqStatCard(
+                label: t.label,
+                value: t.value,
+                icon: t.icon,
+                iconColor: t.color,
                 onTap: t.path == null ? null : () => context.push(t.path!)),
         ];
         // Two equal columns; IntrinsicHeight keeps the row's tiles equal height.

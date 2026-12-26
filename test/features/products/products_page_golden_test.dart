@@ -161,13 +161,11 @@ final ProductInsights _fakeInsights = ProductInsights(
   totalUnits: 889.0,
   totalRevenue: 117350,
   bestSellers: <ProductInsightItem>[
-    ProductInsightItem(
-        product: _fakeProducts[0], unitMargin: 4000, marginPct: 66.7),
+    ProductInsightItem(product: _fakeProducts[0], unitMargin: 4000, marginPct: 66.7),
     ProductInsightItem(product: _fakeProducts[1]),
   ],
   marginLeaders: <ProductInsightItem>[
-    ProductInsightItem(
-        product: _fakeProducts[0], unitMargin: 4000, marginPct: 66.7),
+    ProductInsightItem(product: _fakeProducts[0], unitMargin: 4000, marginPct: 66.7),
   ],
   slowMovers: const <ProductInsightItem>[],
   missingCost: <ProductInsightItem>[
@@ -193,25 +191,19 @@ class _FakeRepo implements ProductRepository {
   }
 
   @override
-  Future<Either<Failure, ProductInsights>> getInsights() async =>
-      right(_fakeInsights);
+  Future<Either<Failure, ProductInsights>> getInsights() async => right(_fakeInsights);
 
   @override
-  Future<Either<Failure, Product>> getProduct(String id) async =>
-      right(_fakeProducts.first);
+  Future<Either<Failure, Product>> getProduct(String id) async => right(_fakeProducts.first);
 
   @override
-  Future<Either<Failure, Product>> createProduct(Product product) async =>
-      right(product);
+  Future<Either<Failure, Product>> createProduct(Product product) async => right(product);
 
   @override
-  Future<Either<Failure, Product>> updateProduct(
-          String id, Product product) async =>
-      right(product);
+  Future<Either<Failure, Product>> updateProduct(String id, Product product) async => right(product);
 
   @override
-  Future<Either<Failure, ({bool archived, bool deleted})>> deleteProduct(
-      String id) async =>
+  Future<Either<Failure, ({bool archived, bool deleted})>> deleteProduct(String id) async =>
       right((deleted: true, archived: false));
 }
 
@@ -235,15 +227,13 @@ Future<void> _loadFonts() async {
   Future<void> load(String family, Iterable<String> files) {
     final FontLoader loader = FontLoader(family);
     for (final String f in files) {
-      loader.addFont(
-          File(f).readAsBytes().then((Uint8List b) => ByteData.sublistView(b)));
+      loader.addFont(File(f).readAsBytes().then((Uint8List b) => ByteData.sublistView(b)));
     }
     return loader.load();
   }
 
   const List<String> w = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
-  await load('Plus Jakarta Sans',
-      w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
+  await load('Plus Jakarta Sans', w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
   await load('Cairo', w.map((String x) => 'assets/fonts/Cairo-$x.ttf'));
   final String? icons = Platform.environment['ICON_FONT'];
   if (icons != null) await load('MaterialIcons', <String>[icons]);
@@ -253,11 +243,9 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final RenderRepaintBoundary box =
-        _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary box = _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image img = await box.toImage(pixelRatio: 2);
-    final ByteData? png =
-        await img.toByteData(format: ui.ImageByteFormat.png);
+    final ByteData? png = await img.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
 }

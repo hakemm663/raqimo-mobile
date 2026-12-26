@@ -9,6 +9,5 @@ class GetInvoice implements UseCase<Invoice, String> {
   final InvoiceRepository _repository;
 
   @override
-  Future<Either<Failure, Invoice>> call(String id) =>
-      _repository.getInvoice(id);
+  Future<Either<Failure, Invoice>> call(String id) => _repository.getInvoice(id);
 }

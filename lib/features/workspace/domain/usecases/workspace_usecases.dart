@@ -49,7 +49,8 @@ class GetDeliveries implements UseCase<List<Delivery>, ({bool mine, bool active}
   const GetDeliveries(this._r);
   final WorkspaceRepository _r;
   @override
-  Future<Either<Failure, List<Delivery>>> call(({bool mine, bool active}) p) => _r.deliveries(mine: p.mine, active: p.active);
+  Future<Either<Failure, List<Delivery>>> call(({bool mine, bool active}) p) =>
+      _r.deliveries(mine: p.mine, active: p.active);
 }
 
 class UpdateDeliveryProgress implements UseCase<Delivery, ({String id, String status, String? note, GeoPoint? at})> {

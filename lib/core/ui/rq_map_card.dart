@@ -26,8 +26,7 @@ class RqMapCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
-    final Color surface =
-        isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceAlt;
+    final Color surface = isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceAlt;
     final BorderRadius radius = BorderRadius.circular(AppRadius.card);
 
     return GestureDetector(

@@ -30,7 +30,8 @@ class PersonCard extends StatelessWidget {
             Text(isolateText(title), style: AppTextStyles.title, maxLines: 2, overflow: TextOverflow.ellipsis),
             if (title != email && email.isNotEmpty) ...<Widget>[
               const SizedBox(height: 2),
-              Text(isolateText(email), style: Theme.of(context).textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+              Text(isolateText(email),
+                  style: Theme.of(context).textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
             ],
             if (role != null) ...<Widget>[
               const SizedBox(height: AppSpacing.sm),
@@ -38,8 +39,7 @@ class PersonCard extends StatelessWidget {
             ],
           ]),
         ),
-        if (onTap != null)
-          Icon(Icons.chevron_right_rounded, color: Theme.of(context).textTheme.bodySmall?.color),
+        if (onTap != null) Icon(Icons.chevron_right_rounded, color: Theme.of(context).textTheme.bodySmall?.color),
       ]),
     );
   }
@@ -63,9 +63,14 @@ class PersonAvatar extends StatelessWidget {
         width: size,
         height: size,
         padding: const EdgeInsets.all(2),
-        decoration: const BoxDecoration(shape: BoxShape.circle, gradient: SweepGradient(colors: <Color>[
-          AppColors.brandBlue, AppColors.brandTeal, AppColors.positive, AppColors.brandBlue,
-        ])),
+        decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: SweepGradient(colors: <Color>[
+              AppColors.brandBlue,
+              AppColors.brandTeal,
+              AppColors.positive,
+              AppColors.brandBlue,
+            ])),
         child: Container(
           padding: const EdgeInsets.all(2),
           clipBehavior: Clip.antiAlias,
@@ -75,7 +80,11 @@ class PersonAvatar extends StatelessWidget {
                 ? face
                 : ClipOval(
                     child: Image.network(photoUrl!,
-                        width: inner, height: inner, cacheWidth: 192, fit: BoxFit.cover, errorBuilder: (_, __, ___) => face),
+                        width: inner,
+                        height: inner,
+                        cacheWidth: 192,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => face),
                   ),
           ),
         ),

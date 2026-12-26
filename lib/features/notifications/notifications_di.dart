@@ -9,7 +9,6 @@ import 'presentation/cubit/today_cubit.dart';
 /// notifications block (NotificationsRepository must already be registered).
 void registerNotificationsExtras(GetIt getIt) {
   getIt
-    ..registerLazySingleton<GetAttention>(
-        () => GetAttention(getIt<NotificationsRepository>()))
+    ..registerLazySingleton<GetAttention>(() => GetAttention(getIt<NotificationsRepository>()))
     ..registerFactory<TodayCubit>(() => TodayCubit(getIt<GetAttention>()));
 }

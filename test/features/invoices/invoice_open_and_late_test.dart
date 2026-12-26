@@ -6,18 +6,16 @@ import 'package:raqimo/features/invoices/domain/entities/invoice_status.dart';
 
 // ── InvoiceListItem helpers ───────────────────────────────────────────────────
 
-InvoiceListItem _item(InvoiceStatus status,
-        {double paid = 0, DateTime? due}) =>
-    InvoiceListItem(
-        id: '1',
-        invoiceNumber: 'INV-2026-0001',
-        customerName: 'Demo',
-        total: 100,
-        amountPaid: paid,
-        currencyCode: 'EGP',
-        status: status,
-        issuedAt: DateTime(2026, 12),
-        dueAt: due);
+InvoiceListItem _item(InvoiceStatus status, {double paid = 0, DateTime? due}) => InvoiceListItem(
+    id: '1',
+    invoiceNumber: 'INV-2026-0001',
+    customerName: 'Demo',
+    total: 100,
+    amountPaid: paid,
+    currencyCode: 'EGP',
+    status: status,
+    issuedAt: DateTime(2026, 12),
+    dueAt: due);
 
 // ── Invoice helpers ───────────────────────────────────────────────────────────
 
@@ -53,8 +51,7 @@ void main() {
   });
 
   test('InvoiceListItem: sent + past due = late', () {
-    final InvoiceListItem i =
-        _item(InvoiceStatus.sent, due: DateTime(2026, 12, 16));
+    final InvoiceListItem i = _item(InvoiceStatus.sent, due: DateTime(2026, 12, 16));
     expect(i.isLateOn(DateTime(2026, 12, 16, 23)), isFalse);
     expect(i.isLateOn(DateTime(2026, 12, 17)), isTrue);
   });
@@ -70,9 +67,7 @@ void main() {
     });
 
     test('partly paid (partial) + past due date = late', () {
-      expect(
-          _inv(InvoiceStatus.partial, paid: 40, due: due).isLateOn(dayAfter),
-          isTrue);
+      expect(_inv(InvoiceStatus.partial, paid: 40, due: due).isLateOn(dayAfter), isTrue);
     });
 
     test('due today (same calendar day) = not late', () {
@@ -80,9 +75,7 @@ void main() {
     });
 
     test('paid = not late even if past due date', () {
-      expect(
-          _inv(InvoiceStatus.paid, paid: 100, due: due).isLateOn(dayAfter),
-          isFalse);
+      expect(_inv(InvoiceStatus.paid, paid: 100, due: due).isLateOn(dayAfter), isFalse);
     });
 
     test('overdue status + past due date = late', () {
@@ -95,15 +88,14 @@ void main() {
   // A draft invoice must NOT inflate this total.
   group('Outstanding total excludes drafts', () {
     final List<InvoiceListItem> mixed = <InvoiceListItem>[
-      _item(InvoiceStatus.sent),   // outstanding = 100, isOpen = true
-      _item(InvoiceStatus.draft),  // outstanding = 100, isOpen = false → exclude
+      _item(InvoiceStatus.sent), // outstanding = 100, isOpen = true
+      _item(InvoiceStatus.draft), // outstanding = 100, isOpen = false → exclude
       _item(InvoiceStatus.partial, paid: 40), // outstanding = 60, isOpen = true
-      _item(InvoiceStatus.paid, paid: 100),   // outstanding = 0, isOpen = false
+      _item(InvoiceStatus.paid, paid: 100), // outstanding = 0, isOpen = false
       _item(InvoiceStatus.voided), // outstanding = 100, isOpen = false → exclude
     ];
 
-    final List<InvoiceListItem> open =
-        mixed.where((InvoiceListItem i) => i.isOpen).toList();
+    final List<InvoiceListItem> open = mixed.where((InvoiceListItem i) => i.isOpen).toList();
 
     test('open list has only sent and partial', () {
       expect(open.length, 2);
@@ -113,21 +105,17 @@ void main() {
 
     test('outstanding sum equals open invoices only, not drafts', () {
       // The fix: outstanding = open.fold(...) not all-active.fold(...)
-      final double outstandingFromOpen =
-          open.fold<double>(0, (double s, InvoiceListItem i) => s + i.outstanding);
+      final double outstandingFromOpen = open.fold<double>(0, (double s, InvoiceListItem i) => s + i.outstanding);
       // sent=100 + partial=60 = 160 (draft's 100 must NOT be included)
-      expect(outstandingFromOpen, 160.0,
-          reason: 'draft invoice must not inflate the outstanding total');
+      expect(outstandingFromOpen, 160.0, reason: 'draft invoice must not inflate the outstanding total');
 
       // Demonstrate what the OLD (broken) code produced:
       final List<InvoiceListItem> active =
           mixed.where((InvoiceListItem i) => i.status != InvoiceStatus.voided).toList();
-      final double wrongTotal =
-          active.fold<double>(0, (double s, InvoiceListItem i) => s + i.outstanding);
+      final double wrongTotal = active.fold<double>(0, (double s, InvoiceListItem i) => s + i.outstanding);
       // sent=100 + draft=100 + partial=60 + paid=0 = 260 — wrong!
       expect(wrongTotal, 260.0, reason: 'old broken total included drafts');
-      expect(outstandingFromOpen, isNot(wrongTotal),
-          reason: 'the fix must differ from the broken value');
+      expect(outstandingFromOpen, isNot(wrongTotal), reason: 'the fix must differ from the broken value');
     });
   });
 }

@@ -43,8 +43,7 @@ class RqSelect<T> extends StatefulWidget {
 }
 
 class _RqSelectState<T> extends State<RqSelect<T>> {
-  late final TextEditingController _controller =
-      TextEditingController(text: _labelFor(widget.value));
+  late final TextEditingController _controller = TextEditingController(text: _labelFor(widget.value));
 
   String _labelFor(T? value) {
     for (final RqSelectOption<T> o in widget.options) {
@@ -79,9 +78,7 @@ class _RqSelectState<T> extends State<RqSelect<T>> {
             RqListRow(
               title: o.label,
               showChevron: false,
-              trailing: o.value == widget.value
-                  ? const Icon(Icons.check_rounded, color: AppColors.brand)
-                  : null,
+              trailing: o.value == widget.value ? const Icon(Icons.check_rounded, color: AppColors.brand) : null,
               onTap: () => Navigator.of(ctx).pop(o.value),
             ),
         ],

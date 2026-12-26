@@ -13,8 +13,7 @@ import '../theme/app_text_styles.dart';
 /// wrapped in a bottom [SafeArea] and padded for the keyboard inset.
 abstract final class RqSheet {
   /// For sheets whose content is full-width rows.
-  static const EdgeInsets listPadding =
-      EdgeInsets.symmetric(vertical: AppSpacing.lg);
+  static const EdgeInsets listPadding = EdgeInsets.symmetric(vertical: AppSpacing.lg);
 
   static Future<T?> show<T>({
     required BuildContext context,
@@ -25,10 +24,9 @@ abstract final class RqSheet {
     EdgeInsetsGeometry? contentPadding,
   }) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color surface =
-        isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final bool cupertino = Theme.of(context).platform == TargetPlatform.iOS ||
-        Theme.of(context).platform == TargetPlatform.macOS;
+    final Color surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
+    final bool cupertino =
+        Theme.of(context).platform == TargetPlatform.iOS || Theme.of(context).platform == TargetPlatform.macOS;
 
     Widget wrap(BuildContext ctx) => _RqSheetContainer(
           title: title,
@@ -77,8 +75,7 @@ class _RqSheetContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
     // A Cupertino popup has no Material above it: without one, text gets the
     // yellow debug underline and rows have no ink.
     return Material(
@@ -125,9 +122,7 @@ class _RqSheetContainer extends StatelessWidget {
                     child: Text(
                       title!,
                       style: AppTextStyles.title.copyWith(
-                        color: isDark
-                            ? AppColors.darkTextPrimary
-                            : AppColors.lightTextPrimary,
+                        color: isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary,
                       ),
                     ),
                   ),

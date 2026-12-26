@@ -28,7 +28,8 @@ class ReturnsFound extends ReturnsState {
   final Failure? failure;
 
   List<({String orderItemId, int quantity})> get lines => <({String orderItemId, int quantity})>[
-        for (final MapEntry<String, int> e in take.entries) if (e.value > 0) (orderItemId: e.key, quantity: e.value),
+        for (final MapEntry<String, int> e in take.entries)
+          if (e.value > 0) (orderItemId: e.key, quantity: e.value),
       ];
   double get value => sale.valueOf(take);
 }

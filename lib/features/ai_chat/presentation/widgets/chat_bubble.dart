@@ -77,8 +77,7 @@ class _UserBubble extends StatelessWidget {
             AppColors.brandBlue.withValues(alpha: 0.85),
             AppColors.brandTeal.withValues(alpha: 0.80),
           ]),
-          border: Border.all(
-              color: const Color(0xFF7DD3FC).withValues(alpha: 0.25)),
+          border: Border.all(color: const Color(0xFF7DD3FC).withValues(alpha: 0.25)),
           borderRadius: const BorderRadiusDirectional.only(
             topStart: Radius.circular(18),
             topEnd: Radius.circular(18),
@@ -118,8 +117,7 @@ class _AssistantBubble extends StatelessWidget {
   bool get _isAborted => message.streamStatus == ChatStreamStatus.aborted;
   bool get _isError => message.streamStatus == ChatStreamStatus.error;
   bool get _isStreaming =>
-      message.streamStatus == ChatStreamStatus.streaming ||
-      message.streamStatus == ChatStreamStatus.pending;
+      message.streamStatus == ChatStreamStatus.streaming || message.streamStatus == ChatStreamStatus.pending;
 
   @override
   Widget build(BuildContext context) {
@@ -147,33 +145,24 @@ class _AssistantBubble extends StatelessWidget {
                   ),
 
                 // ── 2. Plan card ──────────────────────────────────────────
-                if (message.plan != null)
-                  PlanCard(plan: message.plan!, steps: message.steps),
+                if (message.plan != null) PlanCard(plan: message.plan!, steps: message.steps),
 
                 // ── 3. Answer ─────────────────────────────────────────────
-                if (message.content.isNotEmpty)
-                  _AnswerBody(text: message.content),
+                if (message.content.isNotEmpty) _AnswerBody(text: message.content),
 
                 // ── Aborted / error notices ───────────────────────────────
-                if (_isAborted)
-                  _NoticeText(l.aiAnswerAborted),
-                if (_isError && message.content.isEmpty)
-                  _NoticeText(l.aiAnswerError, isError: true),
+                if (_isAborted) _NoticeText(l.aiAnswerAborted),
+                if (_isError && message.content.isEmpty) _NoticeText(l.aiAnswerError, isError: true),
 
                 // ── 4. Action cards ───────────────────────────────────────
                 ...message.proposals.map((AiProposal p) => _ProposalCard(
                       proposal: p,
-                      onConfirm: onConfirmProposal == null
-                          ? null
-                          : () => onConfirmProposal!(p.id),
-                      onReject: onRejectProposal == null
-                          ? null
-                          : () => onRejectProposal!(p.id),
+                      onConfirm: onConfirmProposal == null ? null : () => onConfirmProposal!(p.id),
+                      onReject: onRejectProposal == null ? null : () => onRejectProposal!(p.id),
                     )),
 
                 // ── 5. Sources ────────────────────────────────────────────
-                if (_isDone && message.citations.isNotEmpty)
-                  SourceChips(citations: message.citations),
+                if (_isDone && message.citations.isNotEmpty) SourceChips(citations: message.citations),
 
                 // ── 6. Suggestions ────────────────────────────────────────
                 if (_isDone && message.suggestions.isNotEmpty)
@@ -282,8 +271,7 @@ class _ProposalCard extends StatelessWidget {
     }
 
     // Already acted on — show a one-line summary.
-    if (proposal.outcome == ProposalOutcome.confirmed ||
-        proposal.outcome == ProposalOutcome.rejected) {
+    if (proposal.outcome == ProposalOutcome.confirmed || proposal.outcome == ProposalOutcome.rejected) {
       final bool confirmed = proposal.outcome == ProposalOutcome.confirmed;
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
@@ -297,9 +285,7 @@ class _ProposalCard extends StatelessWidget {
           Text(
             confirmed ? l.aiProposalSaved : l.aiProposalCancelled,
             style: theme.textTheme.bodySmall?.copyWith(
-              color: confirmed
-                  ? AppColors.brandTeal
-                  : theme.colorScheme.onSurfaceVariant,
+              color: confirmed ? AppColors.brandTeal : theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ]),
@@ -318,8 +304,7 @@ class _ProposalCard extends StatelessWidget {
     };
 
     return Container(
-      constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.82),
+      constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.82),
       margin: const EdgeInsets.only(top: 8, bottom: 4),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -337,29 +322,22 @@ class _ProposalCard extends StatelessWidget {
             Icon(icon, size: 18, color: AppColors.brand),
             const SizedBox(width: 6),
             Expanded(
-              child: Text(title,
-                  style: theme.textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w700)),
+              child: Text(title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
             ),
             const SizedBox(width: 6),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               decoration: BoxDecoration(
-                  color: AppColors.warning.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(20)),
+                  color: AppColors.warning.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(20)),
               child: Text(l.aiReview,
-                  style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.warning)),
+                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.warning)),
             ),
           ]),
           const SizedBox(height: 10),
           if (proposal.summary != null)
             Text(
               proposal.summary!,
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
           // Show key fields from the proposal payload.
           if (proposal.fields != null && proposal.fields!.isNotEmpty) ...<Widget>[
@@ -400,8 +378,7 @@ class _ProposalCard extends StatelessWidget {
               ),
               child: Text(
                 proposal.failureReason!,
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(color: AppColors.negative),
+                style: theme.textTheme.bodySmall?.copyWith(color: AppColors.negative),
               ),
             ),
           ],
@@ -414,28 +391,18 @@ class _ProposalCard extends StatelessWidget {
                 color: AppColors.warning.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    ...proposal.problems.map((String p) => Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 2),
-                          child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                const Icon(Icons.warning_amber_rounded,
-                                    size: 15, color: AppColors.warning),
-                                const SizedBox(width: 6),
-                                Expanded(
-                                    child: Text(p,
-                                        style:
-                                            theme.textTheme.bodySmall)),
-                              ]),
-                        )),
-                    const SizedBox(height: 4),
-                    Text(l.aiMissingDetails,
-                        style: theme.textTheme.bodySmall
-                            ?.copyWith(fontStyle: FontStyle.italic)),
-                  ]),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                ...proposal.problems.map((String p) => Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                        const Icon(Icons.warning_amber_rounded, size: 15, color: AppColors.warning),
+                        const SizedBox(width: 6),
+                        Expanded(child: Text(p, style: theme.textTheme.bodySmall)),
+                      ]),
+                    )),
+                const SizedBox(height: 4),
+                Text(l.aiMissingDetails, style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic)),
+              ]),
             ),
           ],
           const SizedBox(height: 12),
@@ -443,8 +410,7 @@ class _ProposalCard extends StatelessWidget {
             Expanded(
               child: OutlinedButton(
                 onPressed: proposal.canAct ? onReject : null,
-                style: OutlinedButton.styleFrom(
-                    foregroundColor: theme.colorScheme.onSurfaceVariant),
+                style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.onSurfaceVariant),
                 child: Text(l.cancel),
               ),
             ),

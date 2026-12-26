@@ -58,7 +58,12 @@ Future<String?> showSavedReplies(BuildContext context) => RqSheet.show<String>(
             ? _Nothing(AppLocalizations.of(ctx)!.chatSavedEmpty)
             : _rows<String>(ctx, <_Row<String>>[
                 for (final SavedReply r in replies)
-                  (value: r.text, icon: Icons.bookmark_border_rounded, title: isolateText(r.shortcut), subtitle: isolateText(r.text)),
+                  (
+                    value: r.text,
+                    icon: Icons.bookmark_border_rounded,
+                    title: isolateText(r.shortcut),
+                    subtitle: isolateText(r.text)
+                  ),
               ]),
       ),
     );
@@ -117,14 +122,17 @@ enum ChatOption { done, reopen, ai, assign, customer }
 
 Future<ChatOption?> showChatOptions(BuildContext context, Chat c, {required bool canAnswer}) {
   final AppLocalizations l = AppLocalizations.of(context)!;
-  final String? until = c.windowOpen && c.windowClosesAt != null ? l.chatWindowEnds(formatDateTime(c.windowClosesAt!)) : null;
+  final String? until =
+      c.windowOpen && c.windowClosesAt != null ? l.chatWindowEnds(formatDateTime(c.windowClosesAt!)) : null;
   return RqSheet.show<ChatOption>(
     context: context,
     title: l.chatOptions,
     contentPadding: RqSheet.listPadding,
-    builder: (BuildContext ctx) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+    builder: (BuildContext ctx) =>
+        Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
       if (until != null) _Nothing(until),
-      if (c.handoffReason case final String why when c.needsPerson) _Nothing('${l.chatNeedsPerson}: ${isolateText(why)}'),
+      if (c.handoffReason case final String why when c.needsPerson)
+        _Nothing('${l.chatNeedsPerson}: ${isolateText(why)}'),
       if (canAnswer) ...<Widget>[
         RqListRow(
           leading: const RqIconTile(icon: Icons.person_outline_rounded, color: AppColors.brandTeal),
@@ -196,7 +204,10 @@ class _PhotoToSendState extends State<_PhotoToSend> {
       const SizedBox(height: AppSpacing.lg),
       RqField(label: l.chatCaption, controller: _caption),
       const SizedBox(height: AppSpacing.lg),
-      RqButton.primary(label: l.chatSend, icon: Icons.send_rounded, onPressed: () => Navigator.of(context).pop(_caption.text.trim())),
+      RqButton.primary(
+          label: l.chatSend,
+          icon: Icons.send_rounded,
+          onPressed: () => Navigator.of(context).pop(_caption.text.trim())),
     ]);
   }
 }
@@ -273,7 +284,8 @@ class _TemplatesState extends State<_Templates> {
             child: RqCard(
               onTap: () => _choose(x),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
-                Text('${x.name.replaceAll('_', ' ')} · ${x.language}', style: AppTextStyles.caption, textDirection: TextDirection.ltr),
+                Text('${x.name.replaceAll('_', ' ')} · ${x.language}',
+                    style: AppTextStyles.caption, textDirection: TextDirection.ltr),
                 OwnWayText(x.body, style: AppTextStyles.body),
               ]),
             ),
@@ -336,7 +348,9 @@ class _NameState extends State<_Name> {
                     : s.data?.isRight() ?? false
                         ? AppLocalizations.of(context)!.chatFormerMember
                         : '',
-                style: AppTextStyles.caption, maxLines: 1, overflow: TextOverflow.ellipsis),
+                style: AppTextStyles.caption,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis),
           );
         },
       );

@@ -93,11 +93,12 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
                   suffix: IconButton(
                     icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                     onPressed: () => setState(() => _obscure = !_obscure),
-                    tooltip: _obscure ? AppLocalizations.of(context)!.authShowPassword : AppLocalizations.of(context)!.authHidePassword,
+                    tooltip: _obscure
+                        ? AppLocalizations.of(context)!.authShowPassword
+                        : AppLocalizations.of(context)!.authHidePassword,
                   ),
-                  validator: (String? v) => PasswordRules.isValid(v ?? '')
-                      ? null
-                      : "Password doesn't meet the requirements",
+                  validator: (String? v) =>
+                      PasswordRules.isValid(v ?? '') ? null : "Password doesn't meet the requirements",
                 ),
                 const SizedBox(height: 12),
                 PasswordRulesChecklist(password: _password.text),
@@ -112,7 +113,9 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
                   suffix: IconButton(
                     icon: Icon(_obscureConfirm ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                     onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
-                    tooltip: _obscureConfirm ? AppLocalizations.of(context)!.authShowPassword : AppLocalizations.of(context)!.authHidePassword,
+                    tooltip: _obscureConfirm
+                        ? AppLocalizations.of(context)!.authShowPassword
+                        : AppLocalizations.of(context)!.authHidePassword,
                   ),
                   validator: (String? v) =>
                       (v != _password.text) ? AppLocalizations.of(context)!.authPasswordsMismatch : null,

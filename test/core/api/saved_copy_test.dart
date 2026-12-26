@@ -17,15 +17,17 @@ void main() {
   });
   tearDown(() => tmp.deleteSync(recursive: true));
 
-  WorkspaceRepositoryImpl saved() => WorkspaceRepositoryImpl(
-      WorkspaceRemoteDataSource(SavedCopyClient(businessIdProvider: () => 'a', store: store)));
+  WorkspaceRepositoryImpl saved() =>
+      WorkspaceRepositoryImpl(WorkspaceRemoteDataSource(SavedCopyClient(businessIdProvider: () => 'a', store: store)));
 
   test('a saved answer is mapped like a live one; no copy is a failure', () async {
     expect((await saved().tasks(mine: true)).isLeft(), isTrue);
     await store.write(
       BackendApiClient.savedKey('/work/tasks', <String, String?>{'assignee': 'me', 'due': 'open', 'limit': '100'}),
       <String, dynamic>{
-        'data': <dynamic>[<String, dynamic>{'id': 't1', 'title': 'Call'}],
+        'data': <dynamic>[
+          <String, dynamic>{'id': 't1', 'title': 'Call'}
+        ],
       },
     );
     expect((await saved().tasks(mine: true)).toNullable()?.single.title, 'Call');

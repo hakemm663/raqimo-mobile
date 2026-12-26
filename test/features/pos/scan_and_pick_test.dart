@@ -24,9 +24,21 @@ import 'package:raqimo/l10n/app_localizations.dart';
 
 final GlobalKey _shot = GlobalKey();
 
-Product _p(String id, String name, double price, {String? parent, String? label, String? sku, double? stock}) => Product(
-      id: id, name: name, unit: 'piece', unitPrice: price, isActive: true, timesSold: 0, totalQty: 0, totalRevenue: 0,
-      parentId: parent, variantLabel: label, sku: sku, trackStock: stock != null, stockQty: stock,
+Product _p(String id, String name, double price, {String? parent, String? label, String? sku, double? stock}) =>
+    Product(
+      id: id,
+      name: name,
+      unit: 'piece',
+      unitPrice: price,
+      isActive: true,
+      timesSold: 0,
+      totalQty: 0,
+      totalRevenue: 0,
+      parentId: parent,
+      variantLabel: label,
+      sku: sku,
+      trackStock: stock != null,
+      stockQty: stock,
     );
 
 final List<Product> _shop = <Product>[
@@ -48,7 +60,9 @@ class _Products implements ProductRepository {
 }
 
 class _Business extends Cubit<BusinessContextState> implements BusinessContextCubit {
-  _Business() : super(const BusinessContextLoaded(businessId: 'b', businessName: 'Sample Store', allBusinesses: <BusinessSummary>[]));
+  _Business()
+      : super(const BusinessContextLoaded(
+            businessId: 'b', businessName: 'Sample Store', allBusinesses: <BusinessSummary>[]));
   @override
   String get currencyCode => 'EGP';
   @override
@@ -60,7 +74,9 @@ class _Client extends BackendApiClient {
   static String _none() => '';
   @override
   Future<dynamic> get(String path, {Map<String, String?>? query}) async => <String, dynamic>{
-        'data': <dynamic>[<String, dynamic>{'id': 'a', 'name': 'Tea', 'unit_price': 4, 'is_active': true, 'sku': 'T1'}],
+        'data': <dynamic>[
+          <String, dynamic>{'id': 'a', 'name': 'Tea', 'unit_price': 4, 'is_active': true, 'sku': 'T1'}
+        ],
         'pagination': <String, dynamic>{'total': 240, 'limit': 100, 'offset': 0},
       };
 }
@@ -90,11 +106,9 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final RenderRepaintBoundary box =
-        _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary box = _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image image = await box.toImage(pixelRatio: 2);
-    final ByteData? png =
-        await image.toByteData(format: ui.ImageByteFormat.png);
+    final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
     print('Saved: $dir/$name.png');
   });
@@ -105,21 +119,17 @@ Future<void> _loadFonts() async {
   Future<void> load(String family, Iterable<String> files) {
     final FontLoader loader = FontLoader(family);
     for (final String f in files) {
-      loader.addFont(File(f)
-          .readAsBytes()
-          .then((List<int> b) => ByteData.sublistView(b as Uint8List)));
+      loader.addFont(File(f).readAsBytes().then((List<int> b) => ByteData.sublistView(b as Uint8List)));
     }
     return loader.load();
   }
 
   const List<String> w = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
-  await load('Plus Jakarta Sans',
-      w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
+  await load('Plus Jakarta Sans', w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
   await load('Cairo', w.map((String x) => 'assets/fonts/Cairo-$x.ttf'));
   final String? icons = Platform.environment['ICON_FONT'];
   if (icons != null) await load('MaterialIcons', <String>[icons]);
 }
-
 
 void main() {
   setUpAll(() async {
@@ -145,11 +155,17 @@ void main() {
     expect(c.search('14 kg').map((Product p) => p.id), <String>['lemon']);
   });
 
-  Future<Product? Function()> openPicker(WidgetTester tester, {ThemeMode mode = ThemeMode.dark, String lang = 'en'}) async {
+  Future<Product? Function()> openPicker(WidgetTester tester,
+      {ThemeMode mode = ThemeMode.dark, String lang = 'en'}) async {
     Product? picked;
-    await _pump(tester, Builder(
-      builder: (BuildContext c) => TextButton(onPressed: () async => picked = await pickProduct(c, forOrder: true), child: const Text('open')),
-    ), mode: mode, lang: lang);
+    await _pump(
+        tester,
+        Builder(
+          builder: (BuildContext c) => TextButton(
+              onPressed: () async => picked = await pickProduct(c, forOrder: true), child: const Text('open')),
+        ),
+        mode: mode,
+        lang: lang);
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     return () => picked;
@@ -182,16 +198,18 @@ void main() {
   testWidgets('one look at a barcode counts once', (WidgetTester tester) async {
     late ValueChanged<String> see;
     final List<String> read = <String>[];
-    await _pump(tester, BarcodeScannerPage(
-      camera: (ValueChanged<String> onCode) {
-        see = onCode;
-        return const ColoredBox(color: Colors.black);
-      },
-      onCode: (String c) async {
-        read.add(c);
-        return (ok: c != 'x', message: c == 'x' ? 'No product has the code x' : 'Mint tea · 1 in the cart');
-      },
-    ));
+    await _pump(
+        tester,
+        BarcodeScannerPage(
+          camera: (ValueChanged<String> onCode) {
+            see = onCode;
+            return const ColoredBox(color: Colors.black);
+          },
+          onCode: (String c) async {
+            read.add(c);
+            return (ok: c != 'x', message: c == 'x' ? 'No product has the code x' : 'Mint tea · 1 in the cart');
+          },
+        ));
     see('a');
     await tester.pump();
     see('a');

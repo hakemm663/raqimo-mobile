@@ -15,8 +15,7 @@ class GetTeamLocations implements UseCase<List<TeamMemberLocation>, NoParams> {
   const GetTeamLocations(this._r);
   final TeamLocationRepository _r;
   @override
-  Future<Either<Failure, List<TeamMemberLocation>>> call(NoParams _) =>
-      _r.teamLocations();
+  Future<Either<Failure, List<TeamMemberLocation>>> call(NoParams _) => _r.teamLocations();
 }
 
 class GetCompanyGeofence implements UseCase<CompanyGeofence?, NoParams> {
@@ -43,6 +42,5 @@ class InviteEmployee implements UseCase<Unit, String> {
   const InviteEmployee(this._r);
   final TeamLocationRepository _r;
   @override
-  Future<Either<Failure, Unit>> call(String employeeId) =>
-      _r.inviteEmployee(employeeId);
+  Future<Either<Failure, Unit>> call(String employeeId) => _r.inviteEmployee(employeeId);
 }

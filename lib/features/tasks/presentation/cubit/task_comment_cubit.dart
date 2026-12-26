@@ -37,8 +37,7 @@ final class TaskCommentFailed extends TaskCommentState {
 // ---------------------------------------------------------------------------
 
 class TaskCommentCubit extends Cubit<TaskCommentState> {
-  TaskCommentCubit(this._get, this._add, this._edit, this._delete)
-      : super(const TaskCommentLoading());
+  TaskCommentCubit(this._get, this._add, this._edit, this._delete) : super(const TaskCommentLoading());
   final GetTaskComments _get;
   final AddTaskComment _add;
   final UpdateTaskComment _edit;
@@ -83,8 +82,7 @@ class TaskCommentCubit extends Cubit<TaskCommentState> {
       return false;
     }, (comment) {
       final TaskCommentState now = state;
-      final List<TaskComment> current =
-          now is TaskCommentLoaded ? now.comments : const <TaskComment>[];
+      final List<TaskComment> current = now is TaskCommentLoaded ? now.comments : const <TaskComment>[];
       emit(TaskCommentLoaded(<TaskComment>[...current, comment]));
       return true;
     });
@@ -127,11 +125,8 @@ class TaskCommentCubit extends Cubit<TaskCommentState> {
     }, (_) {
       final TaskCommentState now = state;
       if (now is TaskCommentLoaded) {
-        final List<TaskComment> updated =
-            now.comments.where((c) => c.id != commentId).toList();
-        emit(updated.isEmpty
-            ? const TaskCommentEmpty()
-            : TaskCommentLoaded(updated));
+        final List<TaskComment> updated = now.comments.where((c) => c.id != commentId).toList();
+        emit(updated.isEmpty ? const TaskCommentEmpty() : TaskCommentLoaded(updated));
       }
       return true;
     });

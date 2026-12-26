@@ -165,7 +165,8 @@ class _ShiftSheetState extends State<ShiftSheet> {
       RqField(controller: _notes, label: l.posNotes, hint: l.tillNotesHint),
       const SizedBox(height: AppSpacing.lg),
       if (_failure case final Failure f) RqInlineError(failureText(l, f)),
-      RqButton.primary(label: l.posCloseShift, size: RqButtonSize.large, loading: _busy, onPressed: counted == null ? null : _close),
+      RqButton.primary(
+          label: l.posCloseShift, size: RqButtonSize.large, loading: _busy, onPressed: counted == null ? null : _close),
     ]);
   }
 }

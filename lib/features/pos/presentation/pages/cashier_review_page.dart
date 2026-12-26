@@ -85,7 +85,10 @@ class _View extends StatelessWidget {
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: RqErrorState(
-                          title: l.counterLoadError, message: failureText(l, failure), retryLabel: l.retry, onRetry: cubit.load),
+                          title: l.counterLoadError,
+                          message: failureText(l, failure),
+                          retryLabel: l.retry,
+                          onRetry: cubit.load),
                     ),
                   ],
                 CashierReviewLoaded(:final CashierReview review, :final List<AppNotification> alerts) =>
@@ -106,7 +109,8 @@ class _View extends StatelessWidget {
 
   String _money(double v) => formatMoney(v, currencyCode: currency);
 
-  List<Widget> _loaded(BuildContext context, AppLocalizations l, CashierReview r, List<AppNotification> alerts, ReviewPeriod period) {
+  List<Widget> _loaded(
+      BuildContext context, AppLocalizations l, CashierReview r, List<AppNotification> alerts, ReviewPeriod period) {
     final bool arabic = Localizations.localeOf(context).languageCode == 'ar';
     Widget title(String t) => _box(Semantics(header: true, child: Text(t, style: AppTextStyles.title)));
     return <Widget>[
@@ -140,7 +144,9 @@ class _View extends StatelessWidget {
       ],
       if (r.cashiers.isNotEmpty) ...<Widget>[
         title(l.counterByCashier),
-        _box(_Rows(<Widget>[for (final CashierTotal c in r.cashiers) _CashierRow(c, best: r.cashiers.first.taken, money: _money)])),
+        _box(_Rows(<Widget>[
+          for (final CashierTotal c in r.cashiers) _CashierRow(c, best: r.cashiers.first.taken, money: _money)
+        ])),
       ],
       if (r.sales.isEmpty)
         SliverFillRemaining(
@@ -233,7 +239,8 @@ class _SaleRow extends StatelessWidget {
       leading: RqIconTile(icon: icon, color: color),
       title: s.items.isEmpty
           ? isolateText(s.number)
-          : isolateText(s.items.map((i) => i.quantity == 1 ? i.name : '${formatNumber(i.quantity)} × ${i.name}').join(', ')),
+          : isolateText(
+              s.items.map((i) => i.quantity == 1 ? i.name : '${formatNumber(i.quantity)} × ${i.name}').join(', ')),
       subtitle: <String>[
         if (withDate) formatDateTime(s.at) else formatTime(s.at),
         if (by != null) l.stockBy(isolateText(by!)),

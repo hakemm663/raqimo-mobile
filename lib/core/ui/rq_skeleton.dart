@@ -37,8 +37,7 @@ class RqSkeleton extends StatefulWidget {
   State<RqSkeleton> createState() => _RqSkeletonState();
 }
 
-class _RqSkeletonState extends State<RqSkeleton>
-    with SingleTickerProviderStateMixin {
+class _RqSkeletonState extends State<RqSkeleton> with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1200),
@@ -66,12 +65,9 @@ class _RqSkeletonState extends State<RqSkeleton>
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     // In light mode the inset fill (#F1F5F9) is nearly the page colour, so the
     // skeleton would vanish — use a visibly darker ink tint instead.
-    final Color base = isDark
-        ? AppColors.darkSurfaceElevated
-        : const Color(0xFF0B1220).withValues(alpha: 0.13);
-    final Color highlight = isDark
-        ? Colors.white.withValues(alpha: 0.06)
-        : const Color(0xFF0B1220).withValues(alpha: 0.04);
+    final Color base = isDark ? AppColors.darkSurfaceElevated : const Color(0xFF0B1220).withValues(alpha: 0.13);
+    final Color highlight =
+        isDark ? Colors.white.withValues(alpha: 0.06) : const Color(0xFF0B1220).withValues(alpha: 0.04);
     final bool circle = widget.shape == BoxShape.circle;
 
     return ExcludeSemantics(
@@ -85,8 +81,7 @@ class _RqSkeletonState extends State<RqSkeleton>
             decoration: BoxDecoration(
               color: base,
               shape: widget.shape,
-              borderRadius:
-                  circle ? null : BorderRadius.circular(widget.radius),
+              borderRadius: circle ? null : BorderRadius.circular(widget.radius),
               gradient: _controller.isAnimating
                   ? LinearGradient(
                       begin: Alignment(-1 - 2 * (1 - t), 0),

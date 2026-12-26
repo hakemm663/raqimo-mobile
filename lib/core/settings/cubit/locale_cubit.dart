@@ -17,8 +17,7 @@ class LocaleCubit extends Cubit<Locale> {
     final String? saved = store.locale;
     if (saved != null) return Locale(saved);
     // First run — mirror the device locale (supports 'ar' and 'en' only).
-    final String deviceLang =
-        PlatformDispatcher.instance.locale.languageCode;
+    final String deviceLang = PlatformDispatcher.instance.locale.languageCode;
     return Locale(deviceLang == 'ar' ? 'ar' : 'en');
   }
 

@@ -22,8 +22,7 @@ class WorkTaskRepositoryImpl implements WorkTaskRepository {
   }
 
   @override
-  Future<Either<Failure, List<WorkTask>>> tasks({required bool mine}) =>
-      _guard(() => _remote.tasks(mine: mine));
+  Future<Either<Failure, List<WorkTask>>> tasks({required bool mine}) => _guard(() => _remote.tasks(mine: mine));
 
   @override
   Future<Either<Failure, List<TaskProject>>> projects() => _guard(_remote.projects);
@@ -81,10 +80,8 @@ class WorkTaskRepositoryImpl implements WorkTaskRepository {
       });
 
   @override
-  Future<Either<Failure, List<TaskAttachment>>> attachments(String taskId) =>
-      _guard(() => _remote.attachments(taskId));
+  Future<Either<Failure, List<TaskAttachment>>> attachments(String taskId) => _guard(() => _remote.attachments(taskId));
 
   @override
-  Future<Either<Failure, String>> attachmentUrl(String id) =>
-      _guard(() => _remote.attachmentUrl(id));
+  Future<Either<Failure, String>> attachmentUrl(String id) => _guard(() => _remote.attachmentUrl(id));
 }

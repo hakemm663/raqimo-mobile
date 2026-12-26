@@ -69,7 +69,8 @@ class _ViewState extends State<_View> {
   }
 
   Future<void> _log(Contact c) async {
-    final bool ok = await showLogContact(context, (customerId: c.id, dealId: null, companyId: c.companyId), about: c.name);
+    final bool ok =
+        await showLogContact(context, (customerId: c.id, dealId: null, companyId: c.companyId), about: c.name);
     if (ok && mounted) await _cubit.load(quiet: true);
   }
 
@@ -109,7 +110,10 @@ class _ViewState extends State<_View> {
     final int cold = v.leads.where((Contact c) => c.isCold(now)).length;
     final String q = _search.text.trim().toLowerCase();
     bool fits(Contact c, LeadStatus? s) => s == null ? c.leadStatus != LeadStatus.unqualified : c.leadStatus == s;
-    final List<Contact> shown = <Contact>[for (final Contact c in v.leads) if (fits(c, _status) && (q.isEmpty || c.matches(q))) c];
+    final List<Contact> shown = <Contact>[
+      for (final Contact c in v.leads)
+        if (fits(c, _status) && (q.isEmpty || c.matches(q))) c
+    ];
     return <Widget>[
       if (cold > 0)
         pageBox(RqCard(
@@ -176,7 +180,8 @@ class _LeadCard extends StatelessWidget {
     final String about = <String>[
       leadStatusLabel(l, c.leadStatus),
       if (c.source case final String s) sourceLabel(l, s),
-      if (c.estimatedValue case final double v) formatMoney(v, currencyCode: getIt<BusinessContextCubit>().currencyCode),
+      if (c.estimatedValue case final double v)
+        formatMoney(v, currencyCode: getIt<BusinessContextCubit>().currencyCode),
     ].join(' · ');
     return RqCard(
       onTap: onTap,

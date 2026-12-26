@@ -48,15 +48,14 @@ class HistoryCubit extends Cubit<HistoryState> {
     final HistoryState cur = state;
     if (cur is HistoryLoaded) {
       final List<AiConversation> updated = cur.conversations
-          .map((AiConversation c) =>
-              c.id == id
-                  ? AiConversation(
-                      id: c.id,
-                      title: title,
-                      createdAt: c.createdAt,
-                      updatedAt: DateTime.now(),
-                    )
-                  : c)
+          .map((AiConversation c) => c.id == id
+              ? AiConversation(
+                  id: c.id,
+                  title: title,
+                  createdAt: c.createdAt,
+                  updatedAt: DateTime.now(),
+                )
+              : c)
           .toList(growable: false);
       emit(cur.copyWith(conversations: updated));
     }
@@ -69,8 +68,7 @@ class HistoryCubit extends Cubit<HistoryState> {
     final HistoryState cur = state;
     if (cur is HistoryLoaded) {
       emit(cur.copyWith(
-        conversations:
-            cur.conversations.where((AiConversation c) => c.id != id).toList(),
+        conversations: cur.conversations.where((AiConversation c) => c.id != id).toList(),
       ));
     }
     return true;

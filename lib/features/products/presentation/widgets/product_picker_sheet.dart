@@ -67,7 +67,8 @@ class _PickerState extends State<_Picker> {
     final List<Product> variants = catalog.variantsOf(p);
     final Product? chosen = variants.isEmpty
         ? p
-        : await chooseVariant(context, style: p, variants: variants, currency: widget.currency, stockMatters: widget.forOrder);
+        : await chooseVariant(context,
+            style: p, variants: variants, currency: widget.currency, stockMatters: widget.forOrder);
     if (chosen != null && mounted) Navigator.of(context).pop(chosen);
   }
 
@@ -77,7 +78,8 @@ class _PickerState extends State<_Picker> {
     final Size screen = MediaQuery.sizeOf(context);
     // The sheet scrolls its content, so the list needs a height of its own.
     // It gives way to the keyboard.
-    final double height = math.max(220, math.min(screen.height * 0.6, screen.height * 0.85 - MediaQuery.viewInsetsOf(context).bottom - 80));
+    final double height = math.max(
+        220, math.min(screen.height * 0.6, screen.height * 0.85 - MediaQuery.viewInsetsOf(context).bottom - 80));
     return SizedBox(
       height: height,
       child: Column(children: <Widget>[
@@ -108,7 +110,8 @@ class _PickerState extends State<_Picker> {
   Widget _list(AppLocalizations l, Catalog catalog) {
     final List<Product> found = catalog.search(_search.text);
     if (found.isEmpty) {
-      return Center(child: Text(_search.text.trim().isEmpty ? l.noActiveProducts : l.noResultsForQuery(_search.text.trim())));
+      return Center(
+          child: Text(_search.text.trim().isEmpty ? l.noActiveProducts : l.noResultsForQuery(_search.text.trim())));
     }
     return ListView.builder(
       padding: EdgeInsets.zero,

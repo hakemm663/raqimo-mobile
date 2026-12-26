@@ -29,18 +29,31 @@ import 'package:raqimo/l10n/app_localizations.dart';
 final GlobalKey _shot = GlobalKey();
 
 /// GET /billing/access, as the server answers.
-Map<String, dynamic> _access(String plan, {bool active = true, bool trial = false, bool stopped = false, int? invoices, int? team = 20}) =>
+Map<String, dynamic> _access(String plan,
+        {bool active = true, bool trial = false, bool stopped = false, int? invoices, int? team = 20}) =>
     <String, dynamic>{
-      'plan': active ? plan : 'expired', 'displayPlan': plan, 'status': active ? (trial ? 'trialing' : 'active') : 'expired',
-      'isTrial': trial, 'isActive': active, 'isPaused': !active, 'trialEndsAt': null, 'trialDaysLeft': trial ? 3 : null,
-      'periodEnd': '2027-01-14T10:00:00+00:00', 'cancelAtPeriodEnd': stopped,
+      'plan': active ? plan : 'expired',
+      'displayPlan': plan,
+      'status': active ? (trial ? 'trialing' : 'active') : 'expired',
+      'isTrial': trial,
+      'isActive': active,
+      'isPaused': !active,
+      'trialEndsAt': null,
+      'trialDaysLeft': trial ? 3 : null,
+      'periodEnd': '2027-01-14T10:00:00+00:00',
+      'cancelAtPeriodEnd': stopped,
       'card': active && !trial ? <String, dynamic>{'last4': '2346', 'brand': 'Visa'} : null,
       'limitations': <String, dynamic>{'invoiceLimit': invoices, 'teamMembersLimit': team},
     };
 
 Plan _plan(String id, String en, String ar, num price) => planFromJson(<String, dynamic>{
-      'id': id, 'nameEn': en, 'nameAr': ar, 'priceEgp': price, 'cardPaymentsAvailable': true,
-      'featuresEn': <dynamic>['50 invoices a month', 'Core reports'], 'featuresAr': <dynamic>['50 فاتورة شهريًا', 'التقارير الأساسية'],
+      'id': id,
+      'nameEn': en,
+      'nameAr': ar,
+      'priceEgp': price,
+      'cardPaymentsAvailable': true,
+      'featuresEn': <dynamic>['50 invoices a month', 'Core reports'],
+      'featuresAr': <dynamic>['50 فاتورة شهريًا', 'التقارير الأساسية'],
     });
 
 class _Billing implements BillingRepository {
@@ -50,25 +63,34 @@ class _Billing implements BillingRepository {
   final List<String> calls = <String>[];
 
   @override
-  Future<Either<Failure, List<Plan>>> getPlans() async =>
-      right(<Plan>[_plan('starter', 'Starter', 'المبتدئ', 799), _plan('pro', 'Pro', 'برو', 1199), _plan('business', 'Business', 'أعمال', 2999)]);
+  Future<Either<Failure, List<Plan>>> getPlans() async => right(<Plan>[
+        _plan('starter', 'Starter', 'المبتدئ', 799),
+        _plan('pro', 'Pro', 'برو', 1199),
+        _plan('business', 'Business', 'أعمال', 2999)
+      ]);
   @override
-  Future<Either<Failure, Subscription>> getSubscription() async => fails == null ? right(subscriptionFromJson(access)) : left(fails!);
+  Future<Either<Failure, Subscription>> getSubscription() async =>
+      fails == null ? right(subscriptionFromJson(access)) : left(fails!);
   @override
   Future<Either<Failure, PlanUse>> getAiUse() async {
     calls.add('ai');
     return aiFails == null
-        ? right(aiUseFromJson(<String, dynamic>{'allowance': <String, dynamic>{'limit': 300, 'usedToday': 270, 'remainingToday': 30}}))
+        ? right(aiUseFromJson(<String, dynamic>{
+            'allowance': <String, dynamic>{'limit': 300, 'usedToday': 270, 'remainingToday': 30}
+          }))
         : left(aiFails!);
   }
 
   @override
   Future<Either<Failure, int>> getWhatsAppMessages() async => right(whatsAppMessagesFromJson(<String, dynamic>{
-        'summary': <String, dynamic>{'totalUsd': 1.2, 'rows': <dynamic>[
-          <String, dynamic>{'source': 'whatsapp', 'kind': 'template', 'count': 40},
-          <String, dynamic>{'source': 'whatsapp', 'kind': 'service', 'count': '14'},
-          <String, dynamic>{'source': 'ai', 'kind': 'tokens', 'count': 900},
-        ]},
+        'summary': <String, dynamic>{
+          'totalUsd': 1.2,
+          'rows': <dynamic>[
+            <String, dynamic>{'source': 'whatsapp', 'kind': 'template', 'count': 40},
+            <String, dynamic>{'source': 'whatsapp', 'kind': 'service', 'count': '14'},
+            <String, dynamic>{'source': 'ai', 'kind': 'tokens', 'count': 900},
+          ]
+        },
       }));
   @override
   Future<Either<Failure, Checkout>> checkout(String planId) async {
@@ -110,7 +132,8 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final ui.Image image = await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
+    final ui.Image image =
+        await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
     final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
@@ -142,8 +165,13 @@ void main() {
   });
   tearDown(GetIt.I.reset);
 
-  SubscriptionCubit make({bool canBuy = true}) => SubscriptionCubit(GetPlans(repo), GetSubscription(repo),
-      GetPlanUsage(repo, GetInvoiceQuota(invoices), GetTeam(_Team())), StartCheckout(repo), GetCheckoutStatus(repo), CancelSubscription(repo),
+  SubscriptionCubit make({bool canBuy = true}) => SubscriptionCubit(
+      GetPlans(repo),
+      GetSubscription(repo),
+      GetPlanUsage(repo, GetInvoiceQuota(invoices), GetTeam(_Team())),
+      StartCheckout(repo),
+      GetCheckoutStatus(repo),
+      CancelSubscription(repo),
       canBuy: canBuy);
 
   Future<SubscriptionCubit> pump(WidgetTester tester,

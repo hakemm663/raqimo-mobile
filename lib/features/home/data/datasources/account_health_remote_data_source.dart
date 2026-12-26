@@ -9,8 +9,7 @@ abstract interface class AccountHealthRemoteDataSource {
   Future<AccountReadinessModel> getAccountHealth();
 }
 
-class AccountHealthRemoteDataSourceImpl
-    implements AccountHealthRemoteDataSource {
+class AccountHealthRemoteDataSourceImpl implements AccountHealthRemoteDataSource {
   const AccountHealthRemoteDataSourceImpl(this._client);
   final BackendApiClient _client;
 

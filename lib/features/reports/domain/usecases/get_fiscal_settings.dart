@@ -9,6 +9,5 @@ class GetFiscalSettings implements UseCase<FiscalSettings, NoParams> {
   final ReportsRepository _repository;
 
   @override
-  Future<Either<Failure, FiscalSettings>> call(NoParams _) =>
-      _repository.getFiscalSettings();
+  Future<Either<Failure, FiscalSettings>> call(NoParams _) => _repository.getFiscalSettings();
 }

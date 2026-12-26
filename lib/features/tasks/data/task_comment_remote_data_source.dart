@@ -18,9 +18,7 @@ class TaskCommentRemoteDataSource {
       );
 
   Future<List<TaskComment>> comments(String taskId) async =>
-      (await _c.getAll('/work/tasks/$taskId/comments'))
-          .map((e) => _comment(e as Map<String, dynamic>))
-          .toList();
+      (await _c.getAll('/work/tasks/$taskId/comments')).map((e) => _comment(e as Map<String, dynamic>)).toList();
 
   Future<TaskComment> addComment(
     String taskId, {
@@ -34,10 +32,8 @@ class TaskCommentRemoteDataSource {
         if (mentions.isNotEmpty) 'mentions': mentions,
       }) as Map<String, dynamic>);
 
-  Future<TaskComment> updateComment(String commentId, {required String body}) async =>
-      _comment(await _c.patch('/work/comments/$commentId',
-          body: <String, dynamic>{'body': body}) as Map<String, dynamic>);
+  Future<TaskComment> updateComment(String commentId, {required String body}) async => _comment(
+      await _c.patch('/work/comments/$commentId', body: <String, dynamic>{'body': body}) as Map<String, dynamic>);
 
-  Future<void> deleteComment(String commentId) =>
-      _c.delete('/work/comments/$commentId');
+  Future<void> deleteComment(String commentId) => _c.delete('/work/comments/$commentId');
 }

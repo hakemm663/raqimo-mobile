@@ -372,7 +372,8 @@ class _Title extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2),
-            style: AppTextStyles.bodyStrong.copyWith(color: isDark ? AppColors.lightTextPrimary : Colors.white, fontSize: 14),
+            style: AppTextStyles.bodyStrong
+                .copyWith(color: isDark ? AppColors.lightTextPrimary : Colors.white, fontSize: 14),
           ),
         ),
       );

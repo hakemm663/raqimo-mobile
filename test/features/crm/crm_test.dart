@@ -30,23 +30,58 @@ DateTime _in(int days, [int hour = 12]) => DateTime(_now.year, _now.month, _now.
 
 GoRouter _router(String at) => GoRouter(initialLocation: at, routes: <RouteBase>[
       ...sellRoutes,
-      GoRoute(path: '/invoice/:id', builder: (_, GoRouterState s) => Scaffold(body: Text('invoice ${s.pathParameters['id']}'))),
+      GoRoute(
+          path: '/invoice/:id',
+          builder: (_, GoRouterState s) => Scaffold(body: Text('invoice ${s.pathParameters['id']}'))),
     ]);
 
 Deal _d(String id, String title, double value, DealStage stage,
         {DateTime? close, String currency = 'EGP', String? invoice, DateTime? won}) =>
     Deal(
-      id: id, title: title, value: value, currency: currency, stage: stage, probability: stage.chance, expectedClose: close,
-      invoiceId: invoice, wonAt: won, customerId: 'c1', customerName: 'Mona Adel', customerPhone: '01000000000', companyName: 'Sample Foods', ownerId: 'u',
+      id: id,
+      title: title,
+      value: value,
+      currency: currency,
+      stage: stage,
+      probability: stage.chance,
+      expectedClose: close,
+      invoiceId: invoice,
+      wonAt: won,
+      customerId: 'c1',
+      customerName: 'Mona Adel',
+      customerPhone: '01000000000',
+      companyName: 'Sample Foods',
+      ownerId: 'u',
     );
 
-CrmActivity _a(String id, String title, {DateTime? due, DateTime? done, String? deal, ActivityKind kind = ActivityKind.call}) => CrmActivity(
-      id: id, kind: kind, title: title, createdAt: _now, dueAt: due, doneAt: done, customerId: 'c1', customerName: 'Mona Adel',
-      dealId: deal, dealTitle: deal == null ? null : 'Website', assigneeId: 'u');
+CrmActivity _a(String id, String title,
+        {DateTime? due, DateTime? done, String? deal, ActivityKind kind = ActivityKind.call}) =>
+    CrmActivity(
+        id: id,
+        kind: kind,
+        title: title,
+        createdAt: _now,
+        dueAt: due,
+        doneAt: done,
+        customerId: 'c1',
+        customerName: 'Mona Adel',
+        dealId: deal,
+        dealTitle: deal == null ? null : 'Website',
+        assigneeId: 'u');
 
-Contact _c(String id, String name, LeadStatus s, {Lifecycle life = Lifecycle.lead, DateTime? last, int age = 1, String? source}) => Contact(
-      id: id, name: name, lifecycle: life, leadStatus: s, createdAt: _in(-age), lastContactedAt: last, phone: '01000000000',
-      source: source, estimatedValue: 5000, company: 'Sample Foods');
+Contact _c(String id, String name, LeadStatus s,
+        {Lifecycle life = Lifecycle.lead, DateTime? last, int age = 1, String? source}) =>
+    Contact(
+        id: id,
+        name: name,
+        lifecycle: life,
+        leadStatus: s,
+        createdAt: _in(-age),
+        lastContactedAt: last,
+        phone: '01000000000',
+        source: source,
+        estimatedValue: 5000,
+        company: 'Sample Foods');
 
 class _Crm implements CrmRepository {
   List<Deal> deals = <Deal>[
@@ -103,14 +138,16 @@ class _Crm implements CrmRepository {
   }
 
   @override
-  Future<Either<Failure, List<CrmActivity>>> getHistory({String? dealId, String? customerId}) async => right(<CrmActivity>[
+  Future<Either<Failure, List<CrmActivity>>> getHistory({String? dealId, String? customerId}) async =>
+      right(<CrmActivity>[
         if (dealId != 'new') _a('f1', 'Call about the offer', due: _in(1)),
         _a('h', 'Meeting', done: _in(-3), kind: ActivityKind.meeting),
       ]);
   @override
   Future<Either<Failure, List<CrmActivity>>> getFollowUps({bool mine = false}) async => right(open);
   @override
-  Future<Either<Failure, Unit>> addActivity(ActivityLink link, ActivityKind kind, String title, {String? body, DateTime? dueAt}) async {
+  Future<Either<Failure, Unit>> addActivity(ActivityLink link, ActivityKind kind, String title,
+      {String? body, DateTime? dueAt}) async {
     if (dueAt != null && fails != null) return left(fails!);
     calls.add('add ${link.customerId} ${kind.api} ${dueAt == null ? 'done' : 'due'}');
     return right(unit);
@@ -152,7 +189,8 @@ class _Crm implements CrmRepository {
   }
 
   @override
-  Future<Either<Failure, String?>> qualifyLead(String id, {String? company, String? dealTitle, double? dealValue, DateTime? expectedClose}) async {
+  Future<Either<Failure, String?>> qualifyLead(String id,
+      {String? company, String? dealTitle, double? dealValue, DateTime? expectedClose}) async {
     calls.add('qualify $id $dealTitle $dealValue');
     return right(dealTitle == null ? null : 'web');
   }
@@ -165,7 +203,8 @@ class _Crm implements CrmRepository {
 }
 
 class _Business extends Cubit<BusinessContextState> implements BusinessContextCubit {
-  _Business() : super(const BusinessContextLoaded(businessId: 'b', businessName: 'Sample', allBusinesses: <BusinessSummary>[]));
+  _Business()
+      : super(const BusinessContextLoaded(businessId: 'b', businessName: 'Sample', allBusinesses: <BusinessSummary>[]));
   @override
   String get currencyCode => 'EGP';
   @override
@@ -175,13 +214,14 @@ class _Business extends Cubit<BusinessContextState> implements BusinessContextCu
 class _Workspace implements WorkspaceRepository {
   Set<String> write = <String>{'crm', 'invoices'};
   @override
-  Future<Either<Failure, WorkspaceAccess>> access() async =>
-      right(WorkspaceAccess(role: WorkRole.owner, businessName: 'Sample', modules: const <String>{'crm'}, writable: write));
+  Future<Either<Failure, WorkspaceAccess>> access() async => right(
+      WorkspaceAccess(role: WorkRole.owner, businessName: 'Sample', modules: const <String>{'crm'}, writable: write));
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
-Future<void> _pump(WidgetTester tester, String at, {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
+Future<void> _pump(WidgetTester tester, String at,
+    {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
   tester.platformDispatcher.textScaleFactorTestValue = text;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   tester.view
@@ -208,7 +248,8 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final ui.Image image = await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
+    final ui.Image image =
+        await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
     final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
@@ -257,7 +298,8 @@ void main() {
 
   Future<void> type(WidgetTester tester, String label, String text) async {
     final Finder f = find.descendant(
-        of: find.byWidgetPredicate((Widget w) => (w is RqField && w.label == label) || (w is RqMoneyField && w.label == label)),
+        of: find.byWidgetPredicate(
+            (Widget w) => (w is RqField && w.label == label) || (w is RqMoneyField && w.label == label)),
         matching: find.byType(EditableText));
     await tester.ensureVisible(f.first);
     await tester.enterText(f.first, text);
@@ -268,14 +310,29 @@ void main() {
 
   test('reads what the server sends', () {
     final Deal d = dealFromJson(<String, dynamic>{
-      'id': 'd', 'title': 'Website', 'value': '1500.50', 'currency_code': 'EGP', 'stage': 'negotiation', 'probability': 75,
-      'expected_close': '2026-12-31', 'customer_id': 'c', 'invoice_id': null,
-      'customer': <String, dynamic>{'id': 'c', 'name': 'Mona', 'phone': ''}, 'company': null,
+      'id': 'd',
+      'title': 'Website',
+      'value': '1500.50',
+      'currency_code': 'EGP',
+      'stage': 'negotiation',
+      'probability': 75,
+      'expected_close': '2026-12-31',
+      'customer_id': 'c',
+      'invoice_id': null,
+      'customer': <String, dynamic>{'id': 'c', 'name': 'Mona', 'phone': ''},
+      'company': null,
     });
-    expect((d.value, d.stage, d.expectedClose, d.customerName, d.customerPhone), (1500.5, DealStage.negotiation, DateTime(2026, 12, 31), 'Mona', null));
+    expect((d.value, d.stage, d.expectedClose, d.customerName, d.customerPhone),
+        (1500.5, DealStage.negotiation, DateTime(2026, 12, 31), 'Mona', null));
     final Contact c = contactFromJson(<String, dynamic>{
-      'id': 'c', 'name': 'Mona', 'lifecycle_stage': 'lead', 'lead_status': null, 'created_at': '2026-12-25T10:00:00Z',
-      'company': 'Typed', 'company_ref': <String, dynamic>{'id': 'x', 'name': 'Linked'}, 'estimated_value': null,
+      'id': 'c',
+      'name': 'Mona',
+      'lifecycle_stage': 'lead',
+      'lead_status': null,
+      'created_at': '2026-12-25T10:00:00Z',
+      'company': 'Typed',
+      'company_ref': <String, dynamic>{'id': 'x', 'name': 'Linked'},
+      'estimated_value': null,
     });
     expect((c.leadStatus, c.company, c.estimatedValue), (LeadStatus.fresh, 'Linked', null));
   });
@@ -286,8 +343,15 @@ void main() {
     // Clearing a field while editing: an empty email is refused, null is not.
     final Map<String, dynamic> edit = leadToJson(const LeadDraft(name: 'M', phone: '010'), isNew: false);
     expect((edit['email'], edit['company'], edit.containsKey('lifecycleStage')), (null, '', false));
-    expect(dealToJson(DealDraft(title: 'T', customerId: 'c', value: 5, expectedClose: DateTime(2027, 1, 3)), isNew: true),
-        <String, dynamic>{'title': 'T', 'customerId': 'c', 'companyId': null, 'value': 5.0, 'expectedClose': '2027-01-03'});
+    expect(
+        dealToJson(DealDraft(title: 'T', customerId: 'c', value: 5, expectedClose: DateTime(2027, 1, 3)), isNew: true),
+        <String, dynamic>{
+          'title': 'T',
+          'customerId': 'c',
+          'companyId': null,
+          'value': 5.0,
+          'expectedClose': '2027-01-03'
+        });
   });
 
   test('the pipeline adds one currency, and late means the day has passed', () {
@@ -338,7 +402,8 @@ void main() {
     await _pump(tester, '/deals');
     await tap(tester, find.byTooltip('New deal'));
     await tap(tester, find.text('Who are you selling to?'));
-    await tester.enterText(find.descendant(of: find.byType(RqSearchField).last, matching: find.byType(EditableText)), 'karim');
+    await tester.enterText(
+        find.descendant(of: find.byType(RqSearchField).last, matching: find.byType(EditableText)), 'karim');
     await tester.pumpAndSettle();
     expect(find.descendant(of: find.byType(RqListRow), matching: t('Mona')), findsNothing);
     await tap(tester, t('Karim Samir').last);
@@ -394,7 +459,8 @@ void main() {
     expect(crm.calls, <String>['lead new Hany 01000000001']);
   });
 
-  testWidgets('follow-ups: tick, a refused tick comes back, change the time, open the deal', (WidgetTester tester) async {
+  testWidgets('follow-ups: tick, a refused tick comes back, change the time, open the deal',
+      (WidgetTester tester) async {
     await _pump(tester, '/follow-ups');
     await _save(tester, 'crm_followups_dark_en');
     expect(find.text('2 left'), findsOneWidget);

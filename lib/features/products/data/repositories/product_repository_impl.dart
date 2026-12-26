@@ -25,24 +25,20 @@ class ProductRepositoryImpl implements ProductRepository {
           ));
 
   @override
-  Future<Either<Failure, Product>> getProduct(String id) =>
-      _guard(() => _remote.getProduct(id));
+  Future<Either<Failure, Product>> getProduct(String id) => _guard(() => _remote.getProduct(id));
 
   @override
-  Future<Either<Failure, ProductInsights>> getInsights() =>
-      _guard(() => _remote.getInsights());
+  Future<Either<Failure, ProductInsights>> getInsights() => _guard(() => _remote.getInsights());
 
   @override
-  Future<Either<Failure, Product>> createProduct(Product product) =>
-      _guard(() => _remote.createProduct(product));
+  Future<Either<Failure, Product>> createProduct(Product product) => _guard(() => _remote.createProduct(product));
 
   @override
   Future<Either<Failure, Product>> updateProduct(String id, Product product) =>
       _guard(() => _remote.updateProduct(id, product));
 
   @override
-  Future<Either<Failure, ({bool deleted, bool archived})>> deleteProduct(
-      String id) =>
+  Future<Either<Failure, ({bool deleted, bool archived})>> deleteProduct(String id) =>
       _guard(() => _remote.deleteProduct(id));
 
   Future<Either<Failure, T>> _guard<T>(Future<T> Function() run) async {

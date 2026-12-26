@@ -105,7 +105,8 @@ class _ChecklistsViewState extends State<_ChecklistsView> {
               )),
             if (v.canEdit)
               pageBox(
-                RqButton.secondary(label: l.clSuggested, icon: Icons.auto_awesome_outlined, loading: _suggesting, onPressed: _suggest),
+                RqButton.secondary(
+                    label: l.clSuggested, icon: Icons.auto_awesome_outlined, loading: _suggesting, onPressed: _suggest),
                 top: AppSpacing.xl,
               ),
           ],
@@ -181,5 +182,8 @@ class _ListCard extends StatelessWidget {
   }
 }
 
-String whoText(AppLocalizations l, ChecklistStep s) =>
-    s.role != null ? roleLabel(l, s.role!) : s.jobTitle == null ? l.clAnyone : isolateText(s.jobTitle!);
+String whoText(AppLocalizations l, ChecklistStep s) => s.role != null
+    ? roleLabel(l, s.role!)
+    : s.jobTitle == null
+        ? l.clAnyone
+        : isolateText(s.jobTitle!);

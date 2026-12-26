@@ -63,10 +63,7 @@ class Invoice {
   /// True when the invoice still has money owed (sent, partly paid, or already
   /// marked overdue by the backend cron).
   bool get isOpen => switch (status) {
-        InvoiceStatus.sent ||
-        InvoiceStatus.partial ||
-        InvoiceStatus.overdue =>
-          true,
+        InvoiceStatus.sent || InvoiceStatus.partial || InvoiceStatus.overdue => true,
         _ => false,
       };
 
@@ -75,7 +72,6 @@ class Invoice {
   bool isLateOn(DateTime day) {
     final DateTime? due = dueDate;
     if (!isOpen || due == null) return false;
-    return DateTime(due.year, due.month, due.day)
-        .isBefore(DateTime(day.year, day.month, day.day));
+    return DateTime(due.year, due.month, due.day).isBefore(DateTime(day.year, day.month, day.day));
   }
 }

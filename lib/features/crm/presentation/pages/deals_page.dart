@@ -123,7 +123,8 @@ class _ViewState extends State<_View> {
       for (final Deal d in v.deals)
         if ((_stage == null ? d.stage.isOpen : d.stage == _stage) &&
             (q.isEmpty ||
-                <String?>[d.title, d.customerName, d.companyName].any((String? s) => s?.toLowerCase().contains(q) ?? false)))
+                <String?>[d.title, d.customerName, d.companyName]
+                    .any((String? s) => s?.toLowerCase().contains(q) ?? false)))
           d,
     ];
     final int open = DealStage.open.fold(0, (int n, DealStage s) => n + (p.counts[s] ?? 0));
@@ -137,12 +138,16 @@ class _ViewState extends State<_View> {
         ],
       )),
       if (p.otherCurrencies > 0)
-        pageBox(top: AppSpacing.sm, Text(localDigits(l.crmOtherCurrencies(p.otherCurrencies)), style: AppTextStyles.caption)),
+        pageBox(
+            top: AppSpacing.sm,
+            Text(localDigits(l.crmOtherCurrencies(p.otherCurrencies)), style: AppTextStyles.caption)),
       if (p.late > 0)
         pageBox(Row(children: <Widget>[
           const Icon(Icons.schedule_rounded, size: 20, color: AppColors.warning),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(child: Text(localDigits(l.crmLateDeals(p.late)), style: AppTextStyles.body.copyWith(color: AppColors.warning))),
+          Expanded(
+              child: Text(localDigits(l.crmLateDeals(p.late)),
+                  style: AppTextStyles.body.copyWith(color: AppColors.warning))),
         ])),
       pageBox(who),
       pageBox(RqSearchField(
@@ -156,7 +161,10 @@ class _ViewState extends State<_View> {
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 0),
           child: Row(children: <Widget>[
-            RqChip(label: '${l.crmOpenAll} · ${formatNumber(open)}', selected: _stage == null, onTap: () => setState(() => _stage = null)),
+            RqChip(
+                label: '${l.crmOpenAll} · ${formatNumber(open)}',
+                selected: _stage == null,
+                onTap: () => setState(() => _stage = null)),
             for (final DealStage s in DealStage.values) ...<Widget>[
               const SizedBox(width: AppSpacing.sm),
               RqChip(
@@ -219,7 +227,8 @@ class _DealCard extends StatelessWidget {
           children: <Widget>[
             Text(formatMoney(d.value, currencyCode: d.currency), style: AppTextStyles.title),
             if (d.stage.isOpen && d.expectedClose != null)
-              Text(relativeDay(l, d.expectedClose!), style: AppTextStyles.caption.copyWith(color: late ? AppColors.warning : null))
+              Text(relativeDay(l, d.expectedClose!),
+                  style: AppTextStyles.caption.copyWith(color: late ? AppColors.warning : null))
             else if (d.stage == DealStage.won && d.invoiceId == null)
               Text(l.crmNotInvoiced, style: AppTextStyles.caption.copyWith(color: AppColors.warning)),
           ],
@@ -228,7 +237,8 @@ class _DealCard extends StatelessWidget {
         StageLine(d.stage),
         const SizedBox(height: AppSpacing.sm),
         Row(children: <Widget>[
-          Expanded(child: Text(stageLabel(l, d.stage), style: AppTextStyles.caption.copyWith(color: stageColor(d.stage)))),
+          Expanded(
+              child: Text(stageLabel(l, d.stage), style: AppTextStyles.caption.copyWith(color: stageColor(d.stage)))),
           if (next != null && (onMove != null || moving))
             Flexible(
               flex: 2,

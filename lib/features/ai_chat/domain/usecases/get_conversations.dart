@@ -7,6 +7,5 @@ class GetConversations {
   final AiChatRepository _repository;
   const GetConversations(this._repository);
 
-  Future<Either<Failure, List<AiConversation>>> call() =>
-      _repository.getConversations();
+  Future<Either<Failure, List<AiConversation>>> call() => _repository.getConversations();
 }

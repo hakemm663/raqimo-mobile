@@ -49,7 +49,9 @@ CommerceOrder _order(OrderStatus status, {String id = 'o', String? invoice}) => 
 
 class _Repo implements OrdersRepository {
   List<CommerceOrder> orders = <CommerceOrder>[
-    _order(OrderStatus.ready, id: '1'), _order(OrderStatus.fulfilling, id: '2'), _order(OrderStatus.confirmed, id: '3'),
+    _order(OrderStatus.ready, id: '1'),
+    _order(OrderStatus.fulfilling, id: '2'),
+    _order(OrderStatus.confirmed, id: '3'),
   ];
   bool offline = false;
   final List<OrderStatus> moves = <OrderStatus>[];
@@ -60,7 +62,8 @@ class _Repo implements OrdersRepository {
   Future<Either<Failure, OrderBatch>> getOrders(OrdersView view, {int offset = 0}) async =>
       offline ? left(const NetworkFailure()) : right((orders: orders, hasMore: false));
   @override
-  Future<Either<Failure, OrderBatch>> searchOrders(String text) async => right((orders: <CommerceOrder>[], hasMore: false));
+  Future<Either<Failure, OrderBatch>> searchOrders(String text) async =>
+      right((orders: <CommerceOrder>[], hasMore: false));
   @override
   Future<Either<Failure, CommerceOrder>> getOrder(String id) async => right(orders.first);
   @override
@@ -68,12 +71,14 @@ class _Repo implements OrdersRepository {
     created.add(params);
     return left(const ServerFailure(userMessage: 'Not enough stock'));
   }
+
   @override
   Future<Either<Failure, CommerceOrder>> changeStatus(String orderId, OrderStatus status) async {
     if (offline) return left(const NetworkFailure());
     moves.add(status);
     return right(_order(status, id: orderId));
   }
+
   @override
   Future<Either<Failure, CommerceOrder>> checkout(CheckoutParams params) async {
     bills.add(params);
@@ -86,21 +91,25 @@ class _Workspace implements WorkspaceRepository {
   final Set<String> writable;
   @override
   Future<Either<Failure, WorkspaceAccess>> access() async => right(WorkspaceAccess(
-        role: WorkRole.staff, businessName: 'Sample Store', displayName: 'Sample Person',
-        modules: const <String>{'orders'}, writable: writable));
+      role: WorkRole.staff,
+      businessName: 'Sample Store',
+      displayName: 'Sample Person',
+      modules: const <String>{'orders'},
+      writable: writable));
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
 class _Customers implements CustomerRepository {
   @override
-  Future<Either<Failure, List<Customer>>> getCustomers({String? search}) async => right(const <Customer>[Customer(id: 'c', name: 'Sample customer')]);
+  Future<Either<Failure, List<Customer>>> getCustomers({String? search}) async =>
+      right(const <Customer>[Customer(id: 'c', name: 'Sample customer')]);
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
-OrdersCubit _list(_Repo r, {Set<String> writable = const <String>{'orders', 'deliveries'}}) => OrdersCubit(
-    GetOrders(r), SearchOrders(r), GetWorkspaceAccess(_Workspace(writable)), ChangeOrderStatus(r));
+OrdersCubit _list(_Repo r, {Set<String> writable = const <String>{'orders', 'deliveries'}}) =>
+    OrdersCubit(GetOrders(r), SearchOrders(r), GetWorkspaceAccess(_Workspace(writable)), ChangeOrderStatus(r));
 OrderDetailCubit _detail(_Repo r) => OrderDetailCubit(GetOrder(r),
     GetWorkspaceAccess(_Workspace(const <String>{'orders', 'deliveries'})), ChangeOrderStatus(r), CheckoutOrder(r));
 
@@ -133,11 +142,9 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final RenderRepaintBoundary box =
-        _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary box = _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image image = await box.toImage(pixelRatio: 2);
-    final ByteData? png =
-        await image.toByteData(format: ui.ImageByteFormat.png);
+    final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
     print('Saved: $dir/$name.png');
   });
@@ -148,16 +155,13 @@ Future<void> _loadFonts() async {
   Future<void> load(String family, Iterable<String> files) {
     final FontLoader loader = FontLoader(family);
     for (final String f in files) {
-      loader.addFont(File(f)
-          .readAsBytes()
-          .then((List<int> b) => ByteData.sublistView(b as Uint8List)));
+      loader.addFont(File(f).readAsBytes().then((List<int> b) => ByteData.sublistView(b as Uint8List)));
     }
     return loader.load();
   }
 
   const List<String> w = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
-  await load('Plus Jakarta Sans',
-      w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
+  await load('Plus Jakarta Sans', w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
   await load('Cairo', w.map((String x) => 'assets/fonts/Cairo-$x.ttf'));
   final String? icons = Platform.environment['ICON_FONT'];
   if (icons != null) await load('MaterialIcons', <String>[icons]);
@@ -243,10 +247,14 @@ void main() {
   testWidgets('new order: a refusal from the server keeps the form', (WidgetTester tester) async {
     final _Repo r = _Repo();
     final NewOrderCubit c = NewOrderCubit(GetCustomers(_Customers()), CreateOrder(r))..load();
-    await _pump(tester, NewOrderPage.buildForTest(c, lines: const <NewOrderLine>[
-      NewOrderLine(productId: 'p', name: 'Coffee beans', unitPrice: 210, quantity: 2, max: 9),
-      NewOrderLine(productId: 'q', name: 'Paper filters', unitPrice: 50),
-    ]), mode: ThemeMode.light, lang: 'ar');
+    await _pump(
+        tester,
+        NewOrderPage.buildForTest(c, lines: const <NewOrderLine>[
+          NewOrderLine(productId: 'p', name: 'Coffee beans', unitPrice: 210, quantity: 2, max: 9),
+          NewOrderLine(productId: 'q', name: 'Paper filters', unitPrice: 50),
+        ]),
+        mode: ThemeMode.light,
+        lang: 'ar');
     await _save(tester, 'new_order_light_ar');
     await tester.tap(find.textContaining('إنشاء الطلب'));
     await tester.pump();

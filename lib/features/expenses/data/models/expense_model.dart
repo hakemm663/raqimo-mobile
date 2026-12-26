@@ -18,8 +18,7 @@ class ExpenseModel extends Expense {
         description: json['description'] as String? ?? '',
         amount: (json['amount'] as num).toDouble(),
         currency: json['currency'] as String? ?? 'EGP',
-        spentAt: DateTime.parse(
-            json['spent_at'] as String? ?? DateTime.now().toIso8601String()),
+        spentAt: DateTime.parse(json['spent_at'] as String? ?? DateTime.now().toIso8601String()),
         category: json['category'] as String?,
         receiptUrl: json['receipt_url'] as String?,
         hasReceipt: (json['receipt_path'] as String?)?.isNotEmpty ?? false,

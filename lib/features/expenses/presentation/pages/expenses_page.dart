@@ -102,7 +102,8 @@ class _ExpensesViewState extends State<ExpensesView> {
     final SalariesCubit salaries = context.read<SalariesCubit>();
     final ExpensesCubit cubit = context.read<ExpensesCubit>();
     await Navigator.of(context, rootNavigator: true).push<void>(MaterialPageRoute<void>(
-      builder: (_) => BlocProvider<SalariesCubit>.value(value: salaries, child: SalariesPage(currency: widget.currency)),
+      builder: (_) =>
+          BlocProvider<SalariesCubit>.value(value: salaries, child: SalariesPage(currency: widget.currency)),
     ));
     if (salaries.changed && !cubit.isClosed) {
       salaries.changed = false;
@@ -187,9 +188,13 @@ class _ExpensesViewState extends State<ExpensesView> {
               ? const SizedBox.shrink()
               : Row(mainAxisSize: MainAxisSize.min, spacing: AppSpacing.sm, children: <Widget>[
                   if (s.shown.isNotEmpty)
-                    RqIconChip(tooltip: l.expenseExport, onTap: () => _export(s.shown), child: const Icon(Icons.ios_share_rounded)),
+                    RqIconChip(
+                        tooltip: l.expenseExport,
+                        onTap: () => _export(s.shown),
+                        child: const Icon(Icons.ios_share_rounded)),
                   if (s.canWrite)
-                    RqIconChip(tooltip: l.recordExpense, onTap: () => _create(context), child: const Icon(Icons.add_rounded)),
+                    RqIconChip(
+                        tooltip: l.recordExpense, onTap: () => _create(context), child: const Icon(Icons.add_rounded)),
                 ]),
         ),
       ]),
@@ -216,7 +221,10 @@ class _ExpensesViewState extends State<ExpensesView> {
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: RqErrorState(
-                          title: l.loadExpensesError, message: failureText(l, failure), retryLabel: l.retry, onRetry: cubit.load),
+                          title: l.loadExpensesError,
+                          message: failureText(l, failure),
+                          retryLabel: l.retry,
+                          onRetry: cubit.load),
                     ),
                   ],
                 ExpensesLoaded(expenses: []) => <Widget>[
@@ -306,7 +314,8 @@ class _ExpensesViewState extends State<ExpensesView> {
                   child: Row(children: <Widget>[
                     Expanded(
                       child: Semantics(
-                          header: true, child: Text(l.expenseMonthTotal(formatMonth(e.spentAt)), style: AppTextStyles.bodyStrong)),
+                          header: true,
+                          child: Text(l.expenseMonthTotal(formatMonth(e.spentAt)), style: AppTextStyles.bodyStrong)),
                     ),
                     Text(formatMoney(s.totalOf(e.spentAt), currencyCode: e.currency), style: AppTextStyles.title),
                   ]),

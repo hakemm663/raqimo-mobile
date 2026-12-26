@@ -25,9 +25,7 @@ class HistoryLoaded extends HistoryState {
   List<AiConversation> get filtered {
     if (query.trim().isEmpty) return conversations;
     final String q = query.toLowerCase();
-    return conversations
-        .where((AiConversation c) => c.title.toLowerCase().contains(q))
-        .toList(growable: false);
+    return conversations.where((AiConversation c) => c.title.toLowerCase().contains(q)).toList(growable: false);
   }
 
   /// Newest first, under the headings of the panel. Empty ones are left out.
@@ -37,7 +35,8 @@ class HistoryLoaded extends HistoryState {
     final Map<HistoryAge, List<AiConversation>> out = <HistoryAge, List<AiConversation>>{};
     for (final AiConversation c in sorted) {
       final DateTime at = c.updatedAt.toLocal();
-      final int days = DateTime.utc(now.year, now.month, now.day).difference(DateTime.utc(at.year, at.month, at.day)).inDays;
+      final int days =
+          DateTime.utc(now.year, now.month, now.day).difference(DateTime.utc(at.year, at.month, at.day)).inDays;
       final HistoryAge age = days <= 0
           ? HistoryAge.today
           : days == 1
@@ -52,8 +51,7 @@ class HistoryLoaded extends HistoryState {
     return out;
   }
 
-  HistoryLoaded copyWith({List<AiConversation>? conversations, String? query}) =>
-      HistoryLoaded(
+  HistoryLoaded copyWith({List<AiConversation>? conversations, String? query}) => HistoryLoaded(
         conversations ?? this.conversations,
         query: query ?? this.query,
       );

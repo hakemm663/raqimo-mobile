@@ -45,9 +45,13 @@ class MonthByMonthCard extends StatelessWidget {
               format: money,
               series: <RqChartSeries>[
                 RqChartSeries(
-                    label: l.reportsReceivedLabel, color: AppColors.moneyIn, values: <double>[for (final CashFlowPoint m in months) m.moneyIn]),
+                    label: l.reportsReceivedLabel,
+                    color: AppColors.moneyIn,
+                    values: <double>[for (final CashFlowPoint m in months) m.moneyIn]),
                 RqChartSeries(
-                    label: l.reportsCostsLabel, color: AppColors.moneyOut, values: <double>[for (final CashFlowPoint m in months) m.moneyOut]),
+                    label: l.reportsCostsLabel,
+                    color: AppColors.moneyOut,
+                    values: <double>[for (final CashFlowPoint m in months) m.moneyOut]),
               ],
             ),
     );

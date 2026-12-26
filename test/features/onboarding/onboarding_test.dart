@@ -34,12 +34,20 @@ Map<String, dynamic> _json({bool full = false}) => <String, dynamic>{
       'nextAction': full ? null : 'first_invoice',
       'steps': <dynamic>[
         <String, dynamic>{
-          'key': 'add_logo', 'labelEn': 'Add your logo', 'labelAr': 'أضف شعارك',
-          'required': false, 'module': null, 'status': 'completed',
+          'key': 'add_logo',
+          'labelEn': 'Add your logo',
+          'labelAr': 'أضف شعارك',
+          'required': false,
+          'module': null,
+          'status': 'completed',
         },
         <String, dynamic>{
-          'key': 'first_invoice', 'labelEn': 'Create your first invoice', 'labelAr': 'أنشئ أول فاتورة',
-          'required': true, 'module': 'invoices', 'status': full ? 'completed' : 'pending',
+          'key': 'first_invoice',
+          'labelEn': 'Create your first invoice',
+          'labelAr': 'أنشئ أول فاتورة',
+          'required': true,
+          'module': 'invoices',
+          'status': full ? 'completed' : 'pending',
         },
       ],
     };
@@ -60,14 +68,16 @@ void main() {
 
   test('cubit: in-progress -> OnboardingLoaded', () async {
     final OnboardingSteps s = await OnboardingRemoteDataSourceImpl(_FakeClient(_json())).getSteps();
-    final OnboardingCubit c = OnboardingCubit(GetOnboardingSteps(_FakeRepo(right(s))), SkipOnboardingStep(_FakeRepo(right(s))));
+    final OnboardingCubit c =
+        OnboardingCubit(GetOnboardingSteps(_FakeRepo(right(s))), SkipOnboardingStep(_FakeRepo(right(s))));
     await c.load();
     expect(c.state, isA<OnboardingLoaded>());
   });
 
   test('cubit: fully onboarded -> OnboardingDone', () async {
     final OnboardingSteps s = await OnboardingRemoteDataSourceImpl(_FakeClient(_json(full: true))).getSteps();
-    final OnboardingCubit c = OnboardingCubit(GetOnboardingSteps(_FakeRepo(right(s))), SkipOnboardingStep(_FakeRepo(right(s))));
+    final OnboardingCubit c =
+        OnboardingCubit(GetOnboardingSteps(_FakeRepo(right(s))), SkipOnboardingStep(_FakeRepo(right(s))));
     await c.load();
     expect(c.state, isA<OnboardingDone>());
   });

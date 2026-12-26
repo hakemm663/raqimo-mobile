@@ -25,8 +25,7 @@ class ProjectRepositoryImpl implements ProjectRepository {
       _guard(() => _remote.projects(status: status));
 
   @override
-  Future<Either<Failure, WorkProjectDetail>> projectDetail(String id) =>
-      _guard(() => _remote.projectDetail(id));
+  Future<Either<Failure, WorkProjectDetail>> projectDetail(String id) => _guard(() => _remote.projectDetail(id));
 
   @override
   Future<Either<Failure, List<CalendarEntry>>> calendar({

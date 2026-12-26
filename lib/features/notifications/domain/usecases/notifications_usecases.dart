@@ -54,8 +54,7 @@ class RequestPushPermission implements UseCase<bool, NoParams> {
   final NotificationsRepository _repository;
 
   @override
-  Future<Either<Failure, bool>> call(NoParams _) =>
-      _repository.requestPermission();
+  Future<Either<Failure, bool>> call(NoParams _) => _repository.requestPermission();
 }
 
 class UnregisterPushDevice implements UseCase<Unit, NoParams> {
@@ -89,8 +88,7 @@ class SetLiveNotifications implements UseCase<Unit, bool> {
   final NotificationsRepository _repository;
 
   @override
-  Future<Either<Failure, Unit>> call(bool active) =>
-      _repository.setLiveActive(active);
+  Future<Either<Failure, Unit>> call(bool active) => _repository.setLiveActive(active);
 }
 
 /// Whether the phone already lets Raqimo show notifications.

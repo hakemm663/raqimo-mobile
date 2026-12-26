@@ -10,6 +10,5 @@ class GetAiAlerts implements UseCase<List<AiAlert>, NoParams> {
   final AiChatRepository _repository;
 
   @override
-  Future<Either<Failure, List<AiAlert>>> call(NoParams params) =>
-      _repository.getAlerts();
+  Future<Either<Failure, List<AiAlert>>> call(NoParams params) => _repository.getAlerts();
 }

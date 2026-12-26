@@ -33,8 +33,9 @@ class KnowledgeRepositoryImpl implements KnowledgeRepository {
       _try(() async => briefFromJson(unwrapObject(await _api.get('/businesses/profile'))));
 
   @override
-  Future<Either<Failure, AiBrief>> saveBrief(AiBrief brief, {required bool withAutonomy}) => _try(() async =>
-      briefFromJson(unwrapObject(await _api.put('/businesses/profile', body: briefToJson(brief, withAutonomy: withAutonomy)))));
+  Future<Either<Failure, AiBrief>> saveBrief(AiBrief brief, {required bool withAutonomy}) =>
+      _try(() async => briefFromJson(
+          unwrapObject(await _api.put('/businesses/profile', body: briefToJson(brief, withAutonomy: withAutonomy)))));
 
   @override
   Future<Either<Failure, Unit>> learn(String website) async {
@@ -50,14 +51,15 @@ class KnowledgeRepositoryImpl implements KnowledgeRepository {
   }
 
   @override
-  Future<Either<Failure, List<KnowledgeItem>>> getItems() => _try(() async =>
-      unwrapList(await _api.get('/businesses/knowledge', query: <String, String?>{'limit': '100'}))
+  Future<Either<Failure, List<KnowledgeItem>>> getItems() =>
+      _try(() async => unwrapList(await _api.get('/businesses/knowledge', query: <String, String?>{'limit': '100'}))
           .whereType<Map<String, dynamic>>()
-          .map(knowledgeFromJson).toList());
+          .map(knowledgeFromJson)
+          .toList());
 
   @override
-  Future<Either<Failure, Unit>> addNote({required String title, required String text}) =>
-      _do(() => _api.post('/businesses/knowledge', body: <String, dynamic>{'title': title, 'content': text, 'kind': 'manual'}));
+  Future<Either<Failure, Unit>> addNote({required String title, required String text}) => _do(() =>
+      _api.post('/businesses/knowledge', body: <String, dynamic>{'title': title, 'content': text, 'kind': 'manual'}));
 
   @override
   Future<Either<Failure, Unit>> removeItem(String id) => _do(() => _api.delete('/businesses/knowledge/$id'));
@@ -70,8 +72,8 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   static const String _path = '/work/task-templates';
 
   @override
-  Future<Either<Failure, List<Checklist>>> getAll() =>
-      _try(() async => unwrapList(await _api.get(_path)).whereType<Map<String, dynamic>>().map(checklistFromJson).toList());
+  Future<Either<Failure, List<Checklist>>> getAll() => _try(
+      () async => unwrapList(await _api.get(_path)).whereType<Map<String, dynamic>>().map(checklistFromJson).toList());
 
   @override
   Future<Either<Failure, Unit>> save(Checklist list) => _do(() => list.id == null

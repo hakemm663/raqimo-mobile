@@ -31,8 +31,7 @@ class InvoiceInfoCard extends StatelessWidget {
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
         Text(title,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: Theme.of(context).colorScheme.primary)),
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Theme.of(context).colorScheme.primary)),
         const SizedBox(height: 10),
         child,
       ]),
@@ -52,8 +51,7 @@ class InvoiceLabelValue extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
       Text(label, style: Theme.of(context).textTheme.bodySmall),
       const SizedBox(height: 2),
-      Text(value,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: valueColor)),
+      Text(value, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: valueColor)),
     ]);
   }
 }
@@ -71,10 +69,7 @@ class InvoiceStatusRow extends StatelessWidget {
       Expanded(
         child: Text(
           formatMoney(invoice.total, currencyCode: invoice.currency),
-          style: Theme.of(context)
-              .textTheme
-              .headlineSmall
-              ?.copyWith(fontWeight: FontWeight.w700),
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           textAlign: TextAlign.end,
           overflow: TextOverflow.ellipsis,
         ),
@@ -165,21 +160,15 @@ class InvoiceTotalsCard extends StatelessWidget {
         if (invoice.discountAmount > 0)
           _TotalsRow(l.discount, invoice.discountAmount, invoice.currency,
               // \u2066…\u2069 = LTR isolate: keeps "-EGP 500" left-to-right in AR
-              amountOverride:
-                  '\u2066-${formatMoney(invoice.discountAmount, currencyCode: invoice.currency)}\u2069'),
+              amountOverride: '\u2066-${formatMoney(invoice.discountAmount, currencyCode: invoice.currency)}\u2069'),
         if (invoice.vatRate > 0)
-          _TotalsRow(
-              l.vatWithRate(formatNumber(invoice.vatRate.round())),
-              invoice.vatAmount,
-              invoice.currency),
+          _TotalsRow(l.vatWithRate(formatNumber(invoice.vatRate.round())), invoice.vatAmount, invoice.currency),
         const Divider(height: 20),
         _TotalsRow(l.total, invoice.total, invoice.currency, bold: true),
         if (invoice.amountPaid > 0) ...<Widget>[
-          _TotalsRow(l.paid, invoice.amountPaid, invoice.currency,
-              color: AppColors.positive),
+          _TotalsRow(l.paid, invoice.amountPaid, invoice.currency, color: AppColors.positive),
           _TotalsRow(l.stillOwed, invoice.outstanding, invoice.currency,
-              color: invoice.isLateOn(DateTime.now()) ? AppColors.warning : null,
-              bold: true),
+              color: invoice.isLateOn(DateTime.now()) ? AppColors.warning : null, bold: true),
         ],
       ]),
     );
@@ -187,13 +176,13 @@ class InvoiceTotalsCard extends StatelessWidget {
 }
 
 class _TotalsRow extends StatelessWidget {
-  const _TotalsRow(this.label, this.amount, this.currency,
-      {this.color, this.bold = false, this.amountOverride});
+  const _TotalsRow(this.label, this.amount, this.currency, {this.color, this.bold = false, this.amountOverride});
   final String label;
   final double amount;
   final String currency;
   final Color? color;
   final bool bold;
+
   /// Pre-formatted string that replaces the auto-formatted amount (e.g. for
   /// negative values that need a leading minus before the currency code).
   final String? amountOverride;
@@ -204,15 +193,13 @@ class _TotalsRow extends StatelessWidget {
           fontWeight: bold ? FontWeight.w600 : null,
           color: color,
         );
-    final String display =
-        amountOverride ?? formatMoney(amount, currencyCode: currency);
+    final String display = amountOverride ?? formatMoney(amount, currencyCode: currency);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          Flexible(
-              child: Text(label, style: style, overflow: TextOverflow.ellipsis)),
+          Flexible(child: Text(label, style: style, overflow: TextOverflow.ellipsis)),
           const SizedBox(width: 16),
           Text(display, style: style),
         ],
@@ -235,50 +222,41 @@ class InvoiceLoadingChip extends StatelessWidget {
 
 /// Customer name / company / phone inside an info card.
 class InvoiceCustomerContent extends StatelessWidget {
-  const InvoiceCustomerContent(
-      {required this.customer, required this.locale, super.key});
+  const InvoiceCustomerContent({required this.customer, required this.locale, super.key});
   final InvoiceCustomer customer;
   final String locale;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            locale == 'ar' && (customer.nameAr?.isNotEmpty ?? false)
-                ? customer.nameAr!
-                : customer.name,
-            style: Theme.of(context).textTheme.titleMedium,
-            overflow: TextOverflow.ellipsis,
-            maxLines: 2,
-          ),
-          if (customer.company != null) ...<Widget>[
-            const SizedBox(height: 2),
-            Text(customer.company!,
-                style: Theme.of(context).textTheme.bodySmall,
-                overflow: TextOverflow.ellipsis),
-          ],
-          if (customer.phone != null) ...<Widget>[
-            const SizedBox(height: 2),
-            Text(customer.phone!,
-                textDirection: TextDirection.ltr,
-                style: Theme.of(context).textTheme.bodySmall,
-                overflow: TextOverflow.ellipsis),
-          ],
-        ]);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+      Text(
+        locale == 'ar' && (customer.nameAr?.isNotEmpty ?? false) ? customer.nameAr! : customer.name,
+        style: Theme.of(context).textTheme.titleMedium,
+        overflow: TextOverflow.ellipsis,
+        maxLines: 2,
+      ),
+      if (customer.company != null) ...<Widget>[
+        const SizedBox(height: 2),
+        Text(customer.company!, style: Theme.of(context).textTheme.bodySmall, overflow: TextOverflow.ellipsis),
+      ],
+      if (customer.phone != null) ...<Widget>[
+        const SizedBox(height: 2),
+        Text(customer.phone!,
+            textDirection: TextDirection.ltr,
+            style: Theme.of(context).textTheme.bodySmall,
+            overflow: TextOverflow.ellipsis),
+      ],
+    ]);
   }
 }
 
 /// Invoice line items list inside an info card.
 class InvoiceItemsContent extends StatelessWidget {
-  const InvoiceItemsContent(
-      {required this.items, required this.currency, super.key});
+  const InvoiceItemsContent({required this.items, required this.currency, super.key});
   final List<InvoiceItem> items;
   final String currency;
 
-  static String _qty(double q) =>
-      q == q.truncateToDouble() ? q.toInt().toString() : q.toString();
+  static String _qty(double q) => q == q.truncateToDouble() ? q.toInt().toString() : q.toString();
 
   @override
   Widget build(BuildContext context) {
@@ -286,17 +264,14 @@ class InvoiceItemsContent extends StatelessWidget {
       for (final InvoiceItem item in items) ...<Widget>[
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
           Expanded(
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(item.description,
-                      overflow: TextOverflow.ellipsis, maxLines: 3),
-                  Text(
-                    '${_qty(item.quantity)} × ${formatMoney(item.unitPrice, currencyCode: currency)}',
-                    style: Theme.of(context).textTheme.bodySmall,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ]),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+              Text(item.description, overflow: TextOverflow.ellipsis, maxLines: 3),
+              Text(
+                '${_qty(item.quantity)} × ${formatMoney(item.unitPrice, currencyCode: currency)}',
+                style: Theme.of(context).textTheme.bodySmall,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ]),
           ),
           const SizedBox(width: 8),
           Flexible(
@@ -333,13 +308,11 @@ class InvoicePaymentsContent extends StatelessWidget {
         ListTile(
           contentPadding: EdgeInsets.zero,
           dense: true,
-          leading:
-              const Icon(Icons.payments_outlined, color: AppColors.positive),
+          leading: const Icon(Icons.payments_outlined, color: AppColors.positive),
           title: Text(formatMoney(p.amount, currencyCode: p.currency)),
           subtitle: Text([
             formatDate(p.paidAt),
-            if (PaymentMethod.fromWire(p.method) case final PaymentMethod m)
-              locale == 'ar' ? m.labelAr : m.label,
+            if (PaymentMethod.fromWire(p.method) case final PaymentMethod m) locale == 'ar' ? m.labelAr : m.label,
             if (p.reference != null && p.reference!.isNotEmpty) p.reference!,
           ].join(' · ')),
           trailing: IconButton(

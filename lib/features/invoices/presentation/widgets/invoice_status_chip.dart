@@ -14,10 +14,7 @@ class InvoiceStatusChip extends StatelessWidget {
         InvoiceStatus.overdue => AppColors.negative,
         InvoiceStatus.partial => AppColors.warning,
         InvoiceStatus.sent => AppColors.info,
-        InvoiceStatus.draft ||
-        InvoiceStatus.cancelled ||
-        InvoiceStatus.voided =>
-          AppColors.darkTextSecondary,
+        InvoiceStatus.draft || InvoiceStatus.cancelled || InvoiceStatus.voided => AppColors.darkTextSecondary,
       };
 
   String _label(AppLocalizations l) => switch (status) {

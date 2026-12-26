@@ -8,6 +8,5 @@ class VoidInvoice implements UseCase<Unit, String> {
   final InvoiceRepository _repository;
 
   @override
-  Future<Either<Failure, Unit>> call(String id) =>
-      _repository.voidInvoice(id);
+  Future<Either<Failure, Unit>> call(String id) => _repository.voidInvoice(id);
 }

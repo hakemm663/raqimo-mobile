@@ -188,22 +188,24 @@ class DeliveriesCubit extends _OsCubit<List<Delivery>> {
       ) = await (
         _get((mine: mine, active: active)),
         // The board refreshes every few seconds; the team does not.
-        _teamNames.isEmpty ? _getTeam(const NoParams()) : Future<Either<Failure, List<TeamMember>>>.value(left(const UnknownFailure())),
-        _canDispatch == null && _access != null ? _access(const NoParams()) : Future<Either<Failure, WorkspaceAccess>?>.value(),
+        _teamNames.isEmpty
+            ? _getTeam(const NoParams())
+            : Future<Either<Failure, List<TeamMember>>>.value(left(const UnknownFailure())),
+        _canDispatch == null && _access != null
+            ? _access(const NoParams())
+            : Future<Either<Failure, WorkspaceAccess>?>.value(),
       ).wait;
       a?.map((WorkspaceAccess x) => _canDispatch = x.canWrite('deliveries') && x.role != WorkRole.courier);
       // Team failure is non-fatal: deliveries still show, names fall back.
       t.fold((_) {}, (members) {
         _teamNames = <String, String>{
-          for (final TeamMember m in members)
-            m.userId: m.name ?? m.email ?? '',
+          for (final TeamMember m in members) m.userId: m.name ?? m.email ?? '',
         };
       });
       r.map(_syncTracking);
       return r;
     }
-    final Either<Failure, List<Delivery>> r =
-        await _get((mine: mine, active: active));
+    final Either<Failure, List<Delivery>> r = await _get((mine: mine, active: active));
     r.map(_syncTracking);
     return r;
   }
@@ -263,8 +265,8 @@ class DeliveriesCubit extends _OsCubit<List<Delivery>> {
 typedef AttendanceData = ({AttendanceToday today, List<LeaveRequest> leave, List<AttendanceDay>? week});
 
 class AttendanceCubit extends _OsCubit<AttendanceData> {
-  AttendanceCubit(this._today, this._leave, this._in, this._out, this._request, this._decide, this._position, this._cancel,
-      this._startBreak, this._endBreak, this._week);
+  AttendanceCubit(this._today, this._leave, this._in, this._out, this._request, this._decide, this._position,
+      this._cancel, this._startBreak, this._endBreak, this._week);
   final StartBreak _startBreak;
   final EndBreak _endBreak;
   final GetMyWeek _week;
@@ -279,10 +281,13 @@ class AttendanceCubit extends _OsCubit<AttendanceData> {
 
   @override
   Future<Either<Failure, AttendanceData>> fetch() async {
-    final (Either<Failure, AttendanceToday> t, Either<Failure, List<LeaveRequest>> l, Either<Failure, List<AttendanceDay>> w) =
-        await (_today(const NoParams()), _leave(const NoParams()), _week(DateTime.now())).wait;
-    return t.flatMap((AttendanceToday today) => l.map((List<LeaveRequest> leave) =>
-        (today: today, leave: leave, week: w.toNullable())));
+    final (
+      Either<Failure, AttendanceToday> t,
+      Either<Failure, List<LeaveRequest>> l,
+      Either<Failure, List<AttendanceDay>> w
+    ) = await (_today(const NoParams()), _leave(const NoParams()), _week(DateTime.now())).wait;
+    return t.flatMap((AttendanceToday today) =>
+        l.map((List<LeaveRequest> leave) => (today: today, leave: leave, week: w.toNullable())));
   }
 
   /// Both wait for the server's fresh day, so the screen always shows the break it knows.

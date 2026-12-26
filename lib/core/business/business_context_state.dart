@@ -24,8 +24,7 @@ class BusinessContextLoaded extends BusinessContextState {
   final String businessName;
   final List<BusinessSummary> allBusinesses;
 
-  BusinessContextLoaded copyWith({String? businessId, String? businessName}) =>
-      BusinessContextLoaded(
+  BusinessContextLoaded copyWith({String? businessId, String? businessName}) => BusinessContextLoaded(
         businessId: businessId ?? this.businessId,
         businessName: businessName ?? this.businessName,
         allBusinesses: allBusinesses,

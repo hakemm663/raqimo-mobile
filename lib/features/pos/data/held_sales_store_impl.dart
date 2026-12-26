@@ -13,7 +13,9 @@ class HeldSalesStoreImpl implements HeldSalesStore {
     final Object? raw = await _store.read(_key);
     if (raw is! List) return const <HeldSale>[];
     try {
-      return <HeldSale>[for (final dynamic h in raw) HeldSale.fromJson((h as Map<dynamic, dynamic>).cast<String, dynamic>())];
+      return <HeldSale>[
+        for (final dynamic h in raw) HeldSale.fromJson((h as Map<dynamic, dynamic>).cast<String, dynamic>())
+      ];
     } catch (_) {
       return const <HeldSale>[]; // written by an older version
     }

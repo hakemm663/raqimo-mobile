@@ -74,10 +74,8 @@ class ReportsCubit extends Cubit<ReportsState> {
 
     final summaryRes = results[0] as Either<Failure, ReportSummary>;
     if (summaryRes.isLeft()) {
-      final Failure f =
-          summaryRes.getLeft().getOrElse(() => const UnknownFailure());
-      emit(ReportsError(
-          mapFailureToMessage(f, fallback: 'Could not load reports.'), period));
+      final Failure f = summaryRes.getLeft().getOrElse(() => const UnknownFailure());
+      emit(ReportsError(mapFailureToMessage(f, fallback: 'Could not load reports.'), period));
       return;
     }
 
@@ -102,9 +100,7 @@ class ReportsCubit extends Cubit<ReportsState> {
       topCustomersResult: cardListOf<TopCustomer>(results[2]),
       expensesResult: cardListOf<ExpenseByCategory>(results[3]),
       topDebtorsResult: cardListOf<TopDebtor>(results[4]),
-      decisionsResult: decisionsRes.fold(
-          (_) => const CardErr<DecisionsReport>(),
-          (d) => CardOk<DecisionsReport>(d)),
+      decisionsResult: decisionsRes.fold((_) => const CardErr<DecisionsReport>(), (d) => CardOk<DecisionsReport>(d)),
       currencyCode: _currencyProvider(),
     ));
   }

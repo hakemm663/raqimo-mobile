@@ -55,7 +55,8 @@ class CrmRepositoryImpl implements CrmRepository {
       _try(() => _remote.getActivities(state: 'open', mine: mine));
 
   @override
-  Future<Either<Failure, Unit>> addActivity(ActivityLink link, ActivityKind kind, String title, {String? body, DateTime? dueAt}) =>
+  Future<Either<Failure, Unit>> addActivity(ActivityLink link, ActivityKind kind, String title,
+          {String? body, DateTime? dueAt}) =>
       _do(() => _remote.addActivity(link, kind, title, body: body, dueAt: dueAt));
 
   @override
@@ -67,20 +68,25 @@ class CrmRepositoryImpl implements CrmRepository {
       _do(() => _remote.updateActivity(activityId, dueAt: dueAt));
 
   @override
-  Future<Either<Failure, List<Contact>>> getContacts({Lifecycle? lifecycle}) => _try(() => _remote.getContacts(lifecycle: lifecycle));
+  Future<Either<Failure, List<Contact>>> getContacts({Lifecycle? lifecycle}) =>
+      _try(() => _remote.getContacts(lifecycle: lifecycle));
 
   @override
   Future<Either<Failure, Contact>> getContact(String id) => _try(() => _remote.getContact(id));
 
   @override
-  Future<Either<Failure, Contact>> saveLead(LeadDraft draft, {String? id}) => _try(() => _remote.saveLead(draft, id: id));
+  Future<Either<Failure, Contact>> saveLead(LeadDraft draft, {String? id}) =>
+      _try(() => _remote.saveLead(draft, id: id));
 
   @override
-  Future<Either<Failure, Unit>> setLeadStatus(String id, LeadStatus status) => _do(() => _remote.setLeadStatus(id, status));
+  Future<Either<Failure, Unit>> setLeadStatus(String id, LeadStatus status) =>
+      _do(() => _remote.setLeadStatus(id, status));
 
   @override
-  Future<Either<Failure, String?>> qualifyLead(String id, {String? company, String? dealTitle, double? dealValue, DateTime? expectedClose}) =>
-      _try(() => _remote.qualifyLead(id, company: company, dealTitle: dealTitle, dealValue: dealValue, expectedClose: expectedClose));
+  Future<Either<Failure, String?>> qualifyLead(String id,
+          {String? company, String? dealTitle, double? dealValue, DateTime? expectedClose}) =>
+      _try(() => _remote.qualifyLead(id,
+          company: company, dealTitle: dealTitle, dealValue: dealValue, expectedClose: expectedClose));
 
   @override
   Future<Either<Failure, Map<String, String>>> getPeople() => _try(_remote.getPeople);

@@ -51,8 +51,7 @@ void main() {
     });
 
     test('emits PayslipFailed on network error', () async {
-      final _FakePayslipRepo repo = _FakePayslipRepo()
-        ..listFailure = const NetworkFailure();
+      final _FakePayslipRepo repo = _FakePayslipRepo()..listFailure = const NetworkFailure();
       final PayslipCubit cubit = PayslipCubit(GetMyPayslips(repo));
       await cubit.load('emp-1');
       expect(cubit.state, isA<PayslipFailed>());
@@ -67,8 +66,7 @@ void main() {
     test('passes employeeId to repo (GET /hr/employees/{id}/payslips)', () async {
       String? capturedId;
       // ignore: prefer_function_declarations_over_variables
-      final _FakePayslipRepo repo = _FakePayslipRepo()
-        ..listResult = <Payslip>[];
+      final _FakePayslipRepo repo = _FakePayslipRepo()..listResult = <Payslip>[];
       // Wrap to capture
       final _CapturingRepo capturing = _CapturingRepo(repo, (id) => capturedId = id);
       final PayslipCubit cubit = PayslipCubit(GetMyPayslips(capturing));

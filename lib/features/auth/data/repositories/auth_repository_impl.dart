@@ -20,7 +20,8 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, AppUser>> signInWithEmail({
     required String email,
     required String password,
-  }) => _guard(() => _remote.signInWithEmail(email: email, password: password));
+  }) =>
+      _guard(() => _remote.signInWithEmail(email: email, password: password));
 
   @override
   Future<Either<Failure, AppUser>> signUpWithEmail({
@@ -28,7 +29,8 @@ class AuthRepositoryImpl implements AuthRepository {
     required String password,
     required String displayName,
     required String businessName,
-  }) => _guard(
+  }) =>
+      _guard(
         () => _remote.signUpWithEmail(
           email: email,
           password: password,
@@ -95,9 +97,8 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, Unit>> unlinkGoogle() => _guardUnit(_remote.unlinkGoogle);
 
   /// No answer from the server is about the connection, not about the account.
-  static Failure authFailure(AuthException e) => e is AuthRetryableFetchException
-      ? NetworkFailure(debugMessage: e.message)
-      : AuthFailure(debugMessage: e.message);
+  static Failure authFailure(AuthException e) =>
+      e is AuthRetryableFetchException ? NetworkFailure(debugMessage: e.message) : AuthFailure(debugMessage: e.message);
 
   @override
   Future<Either<Failure, Unit>> signOut() => _guardUnit(_remote.signOut);

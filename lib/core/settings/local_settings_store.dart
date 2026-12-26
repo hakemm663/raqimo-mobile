@@ -18,9 +18,8 @@ class LocalSettingsStore {
 
   /// Last business the user worked in; forgotten on sign-out.
   String? get activeBusinessId => _prefs.getString(_activeBusinessKey);
-  Future<void> setActiveBusinessId(String? id) => id == null
-      ? _prefs.remove(_activeBusinessKey)
-      : _prefs.setString(_activeBusinessKey, id);
+  Future<void> setActiveBusinessId(String? id) =>
+      id == null ? _prefs.remove(_activeBusinessKey) : _prefs.setString(_activeBusinessKey, id);
 
   // -- Notification settings --
   static const String _notifMasterKey = 'settings.notif.master';
@@ -51,19 +50,15 @@ class LocalSettingsStore {
   /// Master push toggle. Defaults to true (opt-in). When false, the FCM token
   /// is unregistered from the backend and all per-type toggles are ignored.
   bool get notificationsEnabled => _prefs.getBool(_notifMasterKey) ?? true;
-  Future<void> setNotificationsEnabled(bool value) =>
-      _prefs.setBool(_notifMasterKey, value);
+  Future<void> setNotificationsEnabled(bool value) => _prefs.setBool(_notifMasterKey, value);
 
   /// Per-type toggle keyed by the backend notification type string.
   /// Defaults to true (all types on) — matches the backend behaviour.
-  bool getNotificationTypeEnabled(String type) =>
-      _prefs.getBool('$_notifPrefix$type') ?? true;
-  Future<void> setNotificationTypeEnabled(String type, bool value) =>
-      _prefs.setBool('$_notifPrefix$type', value);
+  bool getNotificationTypeEnabled(String type) => _prefs.getBool('$_notifPrefix$type') ?? true;
+  Future<void> setNotificationTypeEnabled(String type, bool value) => _prefs.setBool('$_notifPrefix$type', value);
 
   /// Whether we have already shown the one-time "turn on alerts" sheet after
   /// sign-in. Keeps us from asking for OS permission on every launch.
   bool get pushPermissionAsked => _prefs.getBool(_pushAskedKey) ?? false;
-  Future<void> setPushPermissionAsked(bool value) =>
-      _prefs.setBool(_pushAskedKey, value);
+  Future<void> setPushPermissionAsked(bool value) => _prefs.setBool(_pushAskedKey, value);
 }

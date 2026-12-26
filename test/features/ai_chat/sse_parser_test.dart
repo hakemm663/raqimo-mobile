@@ -30,8 +30,7 @@ void main() {
     });
 
     test('defaults event name to message', () {
-      final List<SseEvent> events =
-          _collect(<String>['data: hello\n\n']);
+      final List<SseEvent> events = _collect(<String>['data: hello\n\n']);
       expect(events[0].event, 'message');
     });
 
@@ -61,8 +60,7 @@ void main() {
     });
 
     test('handles CR-only line endings', () {
-      final List<SseEvent> events =
-          _collect(<String>['event: run\rdata: {}\r\r']);
+      final List<SseEvent> events = _collect(<String>['event: run\rdata: {}\r\r']);
       expect(events.length, 1);
       expect(events[0].event, 'run');
     });
@@ -84,8 +82,7 @@ void main() {
     });
 
     test('drops event with no data', () {
-      final List<SseEvent> events =
-          _collect(<String>['event: empty\n\n']);
+      final List<SseEvent> events = _collect(<String>['event: empty\n\n']);
       expect(events, isEmpty);
     });
 
@@ -97,14 +94,12 @@ void main() {
     });
 
     test('strips one leading space from data value', () {
-      final List<SseEvent> events =
-          _collect(<String>['data: hello\n\n']);
+      final List<SseEvent> events = _collect(<String>['data: hello\n\n']);
       expect(events[0].data, 'hello');
     });
 
     test('strips BOM on first chunk', () {
-      final List<SseEvent> events =
-          _collect(<String>['\uFEFFdata: ok\n\n']);
+      final List<SseEvent> events = _collect(<String>['\uFEFFdata: ok\n\n']);
       expect(events[0].data, 'ok');
     });
 

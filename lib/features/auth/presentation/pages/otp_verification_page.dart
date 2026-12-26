@@ -33,11 +33,9 @@ class OtpVerificationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
-        BlocProvider<OtpVerificationCubit>(
-            create: (_) => getIt<OtpVerificationCubit>()),
+        BlocProvider<OtpVerificationCubit>(create: (_) => getIt<OtpVerificationCubit>()),
         // A separate cubit purely to drive "resend" from this screen.
-        BlocProvider<ForgotPasswordCubit>(
-            create: (_) => getIt<ForgotPasswordCubit>()),
+        BlocProvider<ForgotPasswordCubit>(create: (_) => getIt<ForgotPasswordCubit>()),
       ],
       child: _OtpView(email: email),
     );
@@ -95,9 +93,7 @@ class _OtpViewState extends State<_OtpView> {
     // Mark recovery in progress BEFORE verifying: a successful verifyOTP
     // establishes a session, and the router must not bounce us to /home.
     context.read<AuthCubit>().inPasswordRecovery = true;
-    context
-        .read<OtpVerificationCubit>()
-        .verify(email: widget.email, token: _code);
+    context.read<OtpVerificationCubit>().verify(email: widget.email, token: _code);
   }
 
   @override
@@ -126,8 +122,7 @@ class _OtpViewState extends State<_OtpView> {
           listener: (BuildContext context, FormSubmissionState state) {
             if (state is FormSuccess) {
               _startCooldown();
-              AppSnackbar.info(
-                  context, AppLocalizations.of(context)!.authNewCodeSent);
+              AppSnackbar.info(context, AppLocalizations.of(context)!.authNewCodeSent);
             } else if (state is FormFailure) {
               AppSnackbar.error(context, state.message);
             }
@@ -136,8 +131,7 @@ class _OtpViewState extends State<_OtpView> {
       ],
       child: AuthShell(
         title: AppLocalizations.of(context)!.authEnterCode,
-        subtitle: AppLocalizations.of(context)!
-            .authCodeSentTo(kOtpLength, widget.email),
+        subtitle: AppLocalizations.of(context)!.authCodeSentTo(kOtpLength, widget.email),
         onBack: () {
           context.read<AuthCubit>().inPasswordRecovery = false;
           context.pop();
@@ -174,13 +168,10 @@ class _OtpViewState extends State<_OtpView> {
           const SizedBox(height: 16),
           Center(
             child: canResend
-                ? TextButton(
-                    onPressed: _resend,
-                    child: Text(AppLocalizations.of(context)!.authResendCode))
+                ? TextButton(onPressed: _resend, child: Text(AppLocalizations.of(context)!.authResendCode))
                 : Text(
                     'Resend code in ${_secondsLeft}s',
-                    style: AppTextStyles.body
-                        .copyWith(color: Theme.of(context).hintColor),
+                    style: AppTextStyles.body.copyWith(color: Theme.of(context).hintColor),
                   ),
           ),
         ],
@@ -206,8 +197,7 @@ class _SuccessBanner extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          const Icon(Icons.check_circle_outline,
-              color: AppColors.positive, size: 20),
+          const Icon(Icons.check_circle_outline, color: AppColors.positive, size: 20),
           const SizedBox(width: 10),
           Expanded(
             child: Text(

@@ -29,14 +29,18 @@ class AttendanceDayDetails extends StatelessWidget {
         const SizedBox(height: AppSpacing.lg),
       ],
       if (day.breaks.isNotEmpty) ...<Widget>[
-        _Section(title: l.attendanceBreaksTitle, icon: Icons.coffee_outlined, color: AppColors.warning, children: <Widget>[
-          for (final AttendanceBreak b in day.breaks)
-            _Line(
-              label: breakText(l, b.kind),
-              value: '${formatTime(b.start)} – ${b.end == null ? l.attNow : formatTime(b.end!)}',
-              icon: breakIcon(b.kind),
-            ),
-        ]),
+        _Section(
+            title: l.attendanceBreaksTitle,
+            icon: Icons.coffee_outlined,
+            color: AppColors.warning,
+            children: <Widget>[
+              for (final AttendanceBreak b in day.breaks)
+                _Line(
+                  label: breakText(l, b.kind),
+                  value: '${formatTime(b.start)} – ${b.end == null ? l.attNow : formatTime(b.end!)}',
+                  icon: breakIcon(b.kind),
+                ),
+            ]),
         const SizedBox(height: AppSpacing.lg),
       ],
       if (day.tasks.isNotEmpty) ...<Widget>[
@@ -69,11 +73,18 @@ class _Totals extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final int? active = day.activeMinutes;
-    final Widget worked = RqStatCard(label: l.attWorked, value: durationText(l, day.workedAt(now)), icon: Icons.schedule_rounded);
+    final Widget worked =
+        RqStatCard(label: l.attWorked, value: durationText(l, day.workedAt(now)), icon: Icons.schedule_rounded);
     final Widget off = RqStatCard(
-        label: l.attTimeOff, value: durationText(l, day.breaksAt(now)), icon: Icons.coffee_outlined, iconColor: AppColors.warning);
+        label: l.attTimeOff,
+        value: durationText(l, day.breaksAt(now)),
+        icon: Icons.coffee_outlined,
+        iconColor: AppColors.warning);
     final Widget done = RqStatCard(
-        label: l.attTasksDone, value: formatNumber(day.tasksDone), icon: Icons.task_alt_rounded, iconColor: AppColors.positive);
+        label: l.attTasksDone,
+        value: formatNumber(day.tasksDone),
+        icon: Icons.task_alt_rounded,
+        iconColor: AppColors.positive);
     return Column(children: <Widget>[
       _pair(worked, off),
       const SizedBox(height: AppSpacing.sm),

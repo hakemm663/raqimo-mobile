@@ -28,5 +28,13 @@ class Expense {
 
 /// The same names the web offers, so reports add up in one place.
 const List<String> kExpenseCategories = <String>[
-  'Rent', 'Salaries', 'Utilities', 'Supplies', 'Software', 'Marketing', 'Transport', 'Maintenance', 'Other',
+  'Rent',
+  'Salaries',
+  'Utilities',
+  'Supplies',
+  'Software',
+  'Marketing',
+  'Transport',
+  'Maintenance',
+  'Other',
 ];

@@ -8,10 +8,8 @@ import 'presentation/cubit/project_cubits.dart';
 /// Call once from your DI setup (lead adds the call to injection.dart).
 void registerProjects(GetIt getIt) {
   getIt
-    ..registerLazySingleton<ProjectRemoteDataSource>(
-        () => ProjectRemoteDataSource(getIt()))
-    ..registerLazySingleton<ProjectRepository>(
-        () => ProjectRepositoryImpl(getIt()))
+    ..registerLazySingleton<ProjectRemoteDataSource>(() => ProjectRemoteDataSource(getIt()))
+    ..registerLazySingleton<ProjectRepository>(() => ProjectRepositoryImpl(getIt()))
     ..registerLazySingleton<GetProjects>(() => GetProjects(getIt()))
     ..registerLazySingleton<GetProjectDetail>(() => GetProjectDetail(getIt()))
     ..registerLazySingleton<GetWorkCalendar>(() => GetWorkCalendar(getIt()))

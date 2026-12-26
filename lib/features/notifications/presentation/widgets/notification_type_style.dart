@@ -11,15 +11,9 @@ import '../../../../core/theme/app_colors.dart';
       'payment_received' => (Icons.payments_outlined, AppColors.positive),
       'invoice_viewed' => (Icons.visibility_outlined, AppColors.brandTeal),
       'invoice_created' => (Icons.receipt_long_outlined, AppColors.brand),
-      'overdue_alert' || 'overdue_digest' => (
-          Icons.warning_amber_rounded,
-          AppColors.warning
-        ),
+      'overdue_alert' || 'overdue_digest' => (Icons.warning_amber_rounded, AppColors.warning),
       'installment_due' => (Icons.event_outlined, AppColors.brand),
-      'subscription_activated' => (
-          Icons.workspace_premium_outlined,
-          AppColors.brand
-        ),
+      'subscription_activated' => (Icons.workspace_premium_outlined, AppColors.brand),
       'account_health' => (Icons.monitor_heart_outlined, AppColors.brandTeal),
       'payment_link_paid' => (Icons.payments_outlined, AppColors.positive),
       'delivery_failed' => (Icons.local_shipping_outlined, AppColors.warning),

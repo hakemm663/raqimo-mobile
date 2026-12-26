@@ -21,13 +21,11 @@ class GetDeliveryDetail implements UseCase<DeliveryDetail, String> {
   Future<Either<Failure, DeliveryDetail>> call(String id) => _r.detail(id);
 }
 
-class AssignDelivery
-    implements UseCase<DeliveryDetail, ({String id, String? courierUserId})> {
+class AssignDelivery implements UseCase<DeliveryDetail, ({String id, String? courierUserId})> {
   const AssignDelivery(this._r);
   final DeliveryDetailRepository _r;
   @override
-  Future<Either<Failure, DeliveryDetail>> call(
-      ({String id, String? courierUserId}) p) =>
+  Future<Either<Failure, DeliveryDetail>> call(({String id, String? courierUserId}) p) =>
       _r.assign(p.id, p.courierUserId);
 }
 
@@ -53,8 +51,7 @@ class ProgressDelivery
         String? failureReason,
         GeoPoint? at,
       }) p) {
-    if (p.status == DeliveryProgressStatus.failed &&
-        (p.failureReason?.trim().isEmpty ?? true)) {
+    if (p.status == DeliveryProgressStatus.failed && (p.failureReason?.trim().isEmpty ?? true)) {
       return Future.value(left(const ValidationFailure('failureReason')));
     }
     return _r.progress(

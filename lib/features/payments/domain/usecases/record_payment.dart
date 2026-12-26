@@ -25,8 +25,7 @@ class RecordPayment {
   const RecordPayment(this._repository);
   final PaymentRepository _repository;
 
-  Future<Either<Failure, Payment>> call(RecordPaymentParams params) =>
-      _repository.recordPayment(
+  Future<Either<Failure, Payment>> call(RecordPaymentParams params) => _repository.recordPayment(
         invoiceId: params.invoiceId,
         amount: params.amount,
         currency: params.currency,

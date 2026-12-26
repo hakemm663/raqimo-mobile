@@ -44,8 +44,8 @@ final RegExp _money = RegExp(r'(\d{1,3}(?:,\d{3})*|\d+)\.(\d{2})\s+([A-Z]{3})\b'
 /// The code-first form the backend also emits. The code is matched against an
 /// allowlist of currencies Raqimo uses, so ordinary 3-letter words such as
 /// "VAT" or "HR N" are never mistaken for money.
-final RegExp _moneyCodeFirst = RegExp(
-    r'\b(EGP|USD|EUR|GBP|SAR|AED|KWD|QAR|BHD|OMR|JOD)\s+(\d{1,3}(?:,\d{3})*|\d+)(?:\.(\d{1,2}))?\b');
+final RegExp _moneyCodeFirst =
+    RegExp(r'\b(EGP|USD|EUR|GBP|SAR|AED|KWD|QAR|BHD|OMR|JOD)\s+(\d{1,3}(?:,\d{3})*|\d+)(?:\.(\d{1,2}))?\b');
 
 /// A bare ISO date "YYYY-MM-DD", not part of a longer dash-joined code.
 final RegExp _isoDate = RegExp(r'(?<![\d-])(\d{4})-(\d{2})-(\d{2})(?![\d-])');

@@ -11,14 +11,9 @@ import 'presentation/cubit/onboarding_cubit.dart';
 /// BackendApiClient already registered there.
 void registerOnboarding(GetIt getIt) {
   getIt
-    ..registerLazySingleton<OnboardingRemoteDataSource>(
-        () => OnboardingRemoteDataSourceImpl(getIt()))
-    ..registerLazySingleton<OnboardingRepository>(
-        () => OnboardingRepositoryImpl(getIt<OnboardingRemoteDataSource>()))
-    ..registerLazySingleton<GetOnboardingSteps>(
-        () => GetOnboardingSteps(getIt<OnboardingRepository>()))
-    ..registerLazySingleton<SkipOnboardingStep>(
-        () => SkipOnboardingStep(getIt<OnboardingRepository>()))
-    ..registerFactory<OnboardingCubit>(
-        () => OnboardingCubit(getIt<GetOnboardingSteps>(), getIt<SkipOnboardingStep>()));
+    ..registerLazySingleton<OnboardingRemoteDataSource>(() => OnboardingRemoteDataSourceImpl(getIt()))
+    ..registerLazySingleton<OnboardingRepository>(() => OnboardingRepositoryImpl(getIt<OnboardingRemoteDataSource>()))
+    ..registerLazySingleton<GetOnboardingSteps>(() => GetOnboardingSteps(getIt<OnboardingRepository>()))
+    ..registerLazySingleton<SkipOnboardingStep>(() => SkipOnboardingStep(getIt<OnboardingRepository>()))
+    ..registerFactory<OnboardingCubit>(() => OnboardingCubit(getIt<GetOnboardingSteps>(), getIt<SkipOnboardingStep>()));
 }

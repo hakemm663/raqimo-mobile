@@ -195,8 +195,7 @@ void main() {
     ];
 
     for (final (String name, Widget widget) in samples) {
-      testWidgets('$name renders RTL at 2x text scale without overflow',
-          (WidgetTester tester) async {
+      testWidgets('$name renders RTL at 2x text scale without overflow', (WidgetTester tester) async {
         await _pump(
           tester,
           SizedBox(width: 320, child: widget),

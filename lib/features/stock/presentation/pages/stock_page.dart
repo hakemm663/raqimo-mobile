@@ -74,7 +74,8 @@ class _ViewState extends State<_View> {
     if (!yes) return;
     final Either<Failure, Unit> r = await getIt<WriteOffBatch>()(b.id);
     if (!mounted) return;
-    r.fold((Failure f) => AppSnackbar.error(context, failureText(l, f)), (_) => AppSnackbar.success(context, l.stockSaved));
+    r.fold((Failure f) => AppSnackbar.error(context, failureText(l, f)),
+        (_) => AppSnackbar.success(context, l.stockSaved));
     if (r.isRight() && !cubit.isClosed) await cubit.load(quiet: true);
   }
 
@@ -112,7 +113,10 @@ class _ViewState extends State<_View> {
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: RqErrorState(
-                          title: l.stockLoadError, message: failureText(l, failure), retryLabel: l.retry, onRetry: cubit.load),
+                          title: l.stockLoadError,
+                          message: failureText(l, failure),
+                          retryLabel: l.retry,
+                          onRetry: cubit.load),
                     ),
                   ],
                 StockLoaded() => _loaded(l, cubit, s),
@@ -142,7 +146,8 @@ class _ViewState extends State<_View> {
         ])),
       ],
       if (s.low.isNotEmpty) ...<Widget>[
-        box(_Title(l.stockReorder, more: s.low.length > _short && !_allLow ? () => setState(() => _allLow = true) : null)),
+        box(_Title(l.stockReorder,
+            more: s.low.length > _short && !_allLow ? () => setState(() => _allLow = true) : null)),
         box(_Rows(<Widget>[
           for (final Product p in low)
             RqListRow(
@@ -214,7 +219,8 @@ class _Shelf extends StatelessWidget {
           child: Row(children: <Widget>[
             for (final (int n, _, Color c) in parts)
               if (n > 0)
-                Expanded(flex: n, child: Container(height: 12, margin: const EdgeInsetsDirectional.only(end: 2), color: c)),
+                Expanded(
+                    flex: n, child: Container(height: 12, margin: const EdgeInsetsDirectional.only(end: 2), color: c)),
           ]),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -273,7 +279,11 @@ class _Title extends StatelessWidget {
   Widget build(BuildContext context) => Row(children: <Widget>[
         Expanded(child: Semantics(header: true, child: Text(text, style: AppTextStyles.title))),
         if (more != null)
-          RqButton.ghost(label: AppLocalizations.of(context)!.reportsSeeAll, size: RqButtonSize.small, expand: false, onPressed: more),
+          RqButton.ghost(
+              label: AppLocalizations.of(context)!.reportsSeeAll,
+              size: RqButtonSize.small,
+              expand: false,
+              onPressed: more),
       ]);
 }
 

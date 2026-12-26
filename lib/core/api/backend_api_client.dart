@@ -36,8 +36,10 @@ class BackendApiClient {
     '/deliveries',
   };
 
-  static String savedKey(String path, Map<String, String?>? query) =>
-      'get$path?${<String>[for (final MapEntry<String, String?> e in (query ?? const <String, String?>{}).entries) if (e.value != null) '${e.key}=${e.value}'].join('&')}';
+  static String savedKey(String path, Map<String, String?>? query) => 'get$path?${<String>[
+        for (final MapEntry<String, String?> e in (query ?? const <String, String?>{}).entries)
+          if (e.value != null) '${e.key}=${e.value}'
+      ].join('&')}';
 
   /// Returns the active business id, or an empty string before one is resolved
   /// (e.g. during bootstrap / non-business-scoped calls like `/me`).
@@ -54,8 +56,7 @@ class BackendApiClient {
   /// business-scope guard. Everything else needs `x-business-id`.
   static const List<String> _unscoped = <String>['/me', '/businesses', '/billing/plans'];
 
-  static bool requiresBusiness(String path) =>
-      !_unscoped.any((String p) => path == p || path.startsWith('$p/'));
+  static bool requiresBusiness(String path) => !_unscoped.any((String p) => path == p || path.startsWith('$p/'));
 
   SupabaseClient get _sb => Supabase.instance.client;
 
@@ -89,17 +90,12 @@ class BackendApiClient {
       try {
         streamed = await client.send(req).timeout(_timeout);
       } on TimeoutException {
-        throw const BackendApiException(
-            0, 'The request timed out. Check your connection and try again.',
+        throw const BackendApiException(0, 'The request timed out. Check your connection and try again.',
             isNetwork: true);
       } on SocketException {
-        throw const BackendApiException(
-            0, "You're offline. Check your connection and try again.",
-            isNetwork: true);
+        throw const BackendApiException(0, "You're offline. Check your connection and try again.", isNetwork: true);
       } on http.ClientException {
-        throw const BackendApiException(
-            0, "Couldn't reach the server. Please try again.",
-            isNetwork: true);
+        throw const BackendApiException(0, "Couldn't reach the server. Please try again.", isNetwork: true);
       }
 
       if (streamed.statusCode == 401) {
@@ -113,9 +109,10 @@ class BackendApiClient {
         }
         if (streamed.statusCode == 401) {
           await streamed.stream.drain<void>();
-          try { await _sb.auth.signOut(); } catch (_) {}
-          throw const BackendApiException(
-              401, 'Your session has expired. Please sign in again.');
+          try {
+            await _sb.auth.signOut();
+          } catch (_) {}
+          throw const BackendApiException(401, 'Your session has expired. Please sign in again.');
         }
       }
 
@@ -125,8 +122,7 @@ class BackendApiClient {
         return;
       }
 
-      await for (final String chunk
-          in streamed.stream.transform(const Utf8Decoder(allowMalformed: true))) {
+      await for (final String chunk in streamed.stream.transform(const Utf8Decoder(allowMalformed: true))) {
         yield chunk;
       }
     } finally {
@@ -166,7 +162,9 @@ class BackendApiClient {
     int offset = 0;
     while (true) {
       final dynamic page = await get(path, query: <String, String?>{...?query, 'limit': '100', 'offset': '$offset'});
-      final List<dynamic> rows = page is List ? page : (page is Map && page['data'] is List ? page['data'] as List<dynamic> : const <dynamic>[]);
+      final List<dynamic> rows = page is List
+          ? page
+          : (page is Map && page['data'] is List ? page['data'] as List<dynamic> : const <dynamic>[]);
       out.addAll(rows);
       final dynamic pagination = page is Map ? page['pagination'] : null;
       final int total = pagination is Map ? ((pagination['total'] as num?)?.toInt() ?? out.length) : out.length;

@@ -20,8 +20,7 @@ class _FakeProfileRepo implements BusinessProfileRepository {
   Map<String, dynamic>? lastPayload;
 
   @override
-  Future<Either<Failure, BusinessProfile>> getProfile(String businessId) async =>
-      getResult!;
+  Future<Either<Failure, BusinessProfile>> getProfile(String businessId) async => getResult!;
 
   @override
   Future<Either<Failure, BusinessProfile>> updateProfile(
@@ -42,8 +41,7 @@ class _FakeProfileRepo implements BusinessProfileRepository {
       right('https://logo.example/new.png');
 
   @override
-  Future<Either<Failure, Unit>> deleteLogo(String businessId) async =>
-      right(unit);
+  Future<Either<Failure, Unit>> deleteLogo(String businessId) async => right(unit);
 }
 
 class _FakeAuthRepo implements AuthRepository {
@@ -58,8 +56,7 @@ class _FakeAuthRepo implements AuthRepository {
   }
 
   @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      throw UnimplementedError(invocation.memberName.toString());
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError(invocation.memberName.toString());
 }
 
 const BusinessProfile _profile = BusinessProfile(
@@ -72,8 +69,7 @@ const BusinessProfile _profile = BusinessProfile(
   defaultCurrency: 'EGP',
 );
 
-AccountCubit _cubit(_FakeProfileRepo profileRepo, _FakeAuthRepo authRepo) =>
-    AccountCubit(
+AccountCubit _cubit(_FakeProfileRepo profileRepo, _FakeAuthRepo authRepo) => AccountCubit(
       GetBusinessProfile(profileRepo),
       UpdateBusinessProfile(profileRepo),
       DeleteAccount(authRepo),
@@ -81,8 +77,7 @@ AccountCubit _cubit(_FakeProfileRepo profileRepo, _FakeAuthRepo authRepo) =>
 
 void main() {
   group('AccountCubit.save', () {
-    test('merges owner/phone onto the loaded record, preserving other fields',
-        () async {
+    test('merges owner/phone onto the loaded record, preserving other fields', () async {
       final profileRepo = _FakeProfileRepo(
         getResult: right(_profile),
         updateResult: right(_profile),

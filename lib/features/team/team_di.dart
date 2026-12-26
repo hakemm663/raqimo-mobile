@@ -17,10 +17,8 @@ import 'presentation/cubit/workplace_cubit.dart';
 /// Call this once from your DI setup.
 void registerTeam(GetIt getIt) {
   getIt
-    ..registerLazySingleton<TeamLocationRemoteDataSource>(
-        () => TeamLocationRemoteDataSource(getIt()))
-    ..registerLazySingleton<TeamLocationRepository>(
-        () => TeamLocationRepositoryImpl(getIt()))
+    ..registerLazySingleton<TeamLocationRemoteDataSource>(() => TeamLocationRemoteDataSource(getIt()))
+    ..registerLazySingleton<TeamLocationRepository>(() => TeamLocationRepositoryImpl(getIt()))
     ..registerLazySingleton<GetTeamOverview>(() => GetTeamOverview(getIt()))
     ..registerLazySingleton<GetTeamLocations>(() => GetTeamLocations(getIt()))
     ..registerLazySingleton<GetCompanyGeofence>(() => GetCompanyGeofence(getIt()))
@@ -32,9 +30,21 @@ void registerTeam(GetIt getIt) {
     ..registerFactory<TeamLocationCubit>(() => TeamLocationCubit(getIt()))
     ..registerFactory<InviteCubit>(() => InviteCubit(getIt()))
     ..registerFactory<TeamBoardCubit>(() => TeamBoardCubit(
-          getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(), getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
         ))
     ..registerFactory<WorkplaceCubit>(() => WorkplaceCubit(
-          getIt(), getIt(), getIt(), getIt(), getIt(), getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
         ));
 }

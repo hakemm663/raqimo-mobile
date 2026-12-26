@@ -34,7 +34,8 @@ class _KnowledgeView extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return BlocBuilder<KnowledgeCubit, LoadState<KnowledgeView>>(
       builder: (BuildContext context, LoadState<KnowledgeView> state) => switch (state) {
-        LoadBusy<KnowledgeView>() => Scaffold(appBar: RqAppBar(title: l.settingsKnowledge), body: const RqSkeletonPage(hero: true)),
+        LoadBusy<KnowledgeView>() =>
+          Scaffold(appBar: RqAppBar(title: l.settingsKnowledge), body: const RqSkeletonPage(hero: true)),
         LoadFailed<KnowledgeView>(:final Failure failure) => Scaffold(
             appBar: RqAppBar(title: l.settingsKnowledge),
             body: RqErrorState(
@@ -157,7 +158,8 @@ class _FormState extends State<_Form> {
   Future<void> _addNote() async {
     final KnowledgeCubit cubit = context.read<KnowledgeCubit>();
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final bool? added = await RqSheet.show<bool>(context: context, title: l.kbAddNote, builder: (_) => NoteSheet(onSave: cubit.addNote));
+    final bool? added = await RqSheet.show<bool>(
+        context: context, title: l.kbAddNote, builder: (_) => NoteSheet(onSave: cubit.addNote));
     if (added == true && mounted) _say(l.settingsSaved);
   }
 
@@ -291,7 +293,8 @@ class _FormState extends State<_Form> {
                       trailing: edit
                           ? ReorderableDragStartListener(
                               index: i,
-                              child: SizedBox.square(dimension: 48, child: Icon(Icons.drag_handle_rounded, color: quiet)),
+                              child:
+                                  SizedBox.square(dimension: 48, child: Icon(Icons.drag_handle_rounded, color: quiet)),
                             )
                           : null,
                       onTap: edit ? () => _question(_questions[i]) : null,
@@ -307,13 +310,15 @@ class _FormState extends State<_Form> {
                 ),
             ]),
             gap,
-            AutonomyPicker(value: _autonomy, onChanged: v.isOwner ? (AiAutonomy a) => setState(() => _autonomy = a) : null),
+            AutonomyPicker(
+                value: _autonomy, onChanged: v.isOwner ? (AiAutonomy a) => setState(() => _autonomy = a) : null),
           ],
         ),
       ),
       bottomNavigationBar: edit
           ? RqActionBar(
-              primary: RqButton.primary(label: l.saveChanges, loading: _saving, onPressed: _changed && !_starting ? _save : null),
+              primary: RqButton.primary(
+                  label: l.saveChanges, loading: _saving, onPressed: _changed && !_starting ? _save : null),
             )
           : null,
     );

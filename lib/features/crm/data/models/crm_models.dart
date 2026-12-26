@@ -10,8 +10,7 @@ DateTime? _day(dynamic v) => v is String && v.length >= 10 ? DateTime.tryParse(v
 String? _text(dynamic v) => v is String && v.trim().isNotEmpty ? v : null;
 Map<String, dynamic> _map(dynamic v) => v is Map<String, dynamic> ? v : const <String, dynamic>{};
 
-String dayToApi(DateTime d) =>
-    '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+String dayToApi(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
 Deal dealFromJson(Map<String, dynamic> j) {
   final DealStage stage = DealStage.of(j['stage'] as String?);
@@ -44,7 +43,8 @@ Map<String, dynamic> dealToJson(DealDraft d, {required bool isNew}) => <String, 
       'companyId': d.companyId,
       'value': d.value,
       // An edit can clear the day; a new deal just leaves it out.
-      if (d.expectedClose != null || !isNew) 'expectedClose': d.expectedClose == null ? null : dayToApi(d.expectedClose!),
+      if (d.expectedClose != null || !isNew)
+        'expectedClose': d.expectedClose == null ? null : dayToApi(d.expectedClose!),
       if (d.probability != null) 'probability': d.probability,
     };
 
@@ -98,15 +98,24 @@ Map<String, dynamic> leadToJson(LeadDraft d, {required bool isNew}) => <String, 
     };
 
 SalesOverview salesOverviewFromJson(Map<String, dynamic> j) {
-  Iterable<Map<String, dynamic>> rows(String key) => (j[key] as List<dynamic>? ?? const <dynamic>[]).cast<Map<String, dynamic>>();
+  Iterable<Map<String, dynamic>> rows(String key) =>
+      (j[key] as List<dynamic>? ?? const <dynamic>[]).cast<Map<String, dynamic>>();
   return SalesOverview(
     stages: <({DealStage stage, int count, double value})>[
       for (final Map<String, dynamic> r in rows('stages'))
-        (stage: DealStage.of(r['stage'] as String?), count: _num(r['count'])?.round() ?? 0, value: _num(r['value']) ?? 0),
+        (
+          stage: DealStage.of(r['stage'] as String?),
+          count: _num(r['count'])?.round() ?? 0,
+          value: _num(r['value']) ?? 0
+        ),
     ],
     sources: <({String source, int people, double wonValue})>[
       for (final Map<String, dynamic> r in rows('sources'))
-        (source: r['source'] as String? ?? 'other', people: _num(r['leads'])?.round() ?? 0, wonValue: _num(r['wonValue']) ?? 0),
+        (
+          source: r['source'] as String? ?? 'other',
+          people: _num(r['leads'])?.round() ?? 0,
+          wonValue: _num(r['wonValue']) ?? 0
+        ),
     ]..sort((a, b) => b.people.compareTo(a.people)),
     closingThisMonth: _num(_map(j['pipeline'])['closingThisMonth'])?.round() ?? 0,
   );

@@ -14,8 +14,7 @@ typedef LiveRefreshEvent = ({String route, List<String> ids});
 ///
 /// Registered as a single instance in `core/di`.
 class LiveBus {
-  final StreamController<LiveRefreshEvent> _controller =
-      StreamController<LiveRefreshEvent>.broadcast();
+  final StreamController<LiveRefreshEvent> _controller = StreamController<LiveRefreshEvent>.broadcast();
 
   Stream<LiveRefreshEvent> get stream => _controller.stream;
 

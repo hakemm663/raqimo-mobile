@@ -15,9 +15,7 @@ class AccountHealthRepositoryImpl implements AccountHealthRepository {
       return right(await _remote.getAccountHealth());
     } on BackendApiException catch (e) {
       return left(
-        e.isNetwork
-            ? NetworkFailure(debugMessage: e.message)
-            : ServerFailure(debugMessage: e.message),
+        e.isNetwork ? NetworkFailure(debugMessage: e.message) : ServerFailure(debugMessage: e.message),
       );
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));

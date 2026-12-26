@@ -219,7 +219,11 @@ class _DeleteAccountSheetState extends State<DeleteAccountSheet> {
       children: <Widget>[
         Text(l.deleteAccountBody, style: AppTextStyles.body),
         const SizedBox(height: AppSpacing.lg),
-        RqField(controller: _typed, label: l.deleteTypeWord, textDirection: TextDirection.ltr, onChanged: (_) => setState(() {})),
+        RqField(
+            controller: _typed,
+            label: l.deleteTypeWord,
+            textDirection: TextDirection.ltr,
+            onChanged: (_) => setState(() {})),
         const SizedBox(height: AppSpacing.lg),
         RqButton.danger(label: l.deleteAccountAction, onPressed: sure ? () => Navigator.of(context).pop(true) : null),
         const SizedBox(height: AppSpacing.sm),

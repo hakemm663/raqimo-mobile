@@ -18,10 +18,8 @@ class OwnerGreeting extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final String? fullName = context.select((WorkspaceCubit c) =>
-        switch (c.state) {
-          OsLoaded<WorkspaceSnapshot>(:final WorkspaceSnapshot data) =>
-            data.access.displayName,
+    final String? fullName = context.select((WorkspaceCubit c) => switch (c.state) {
+          OsLoaded<WorkspaceSnapshot>(:final WorkspaceSnapshot data) => data.access.displayName,
           _ => null,
         });
     final String name = (fullName ?? '').trim().split(' ').first;
@@ -37,8 +35,7 @@ class OwnerGreeting extends StatelessWidget {
     final String comma = l.localeName == 'ar' ? '،' : ',';
     final String date = formatDate(now);
     final String subtitle = switch (business.state) {
-      BusinessContextLoaded(:final String businessName)
-          when businessName.isNotEmpty =>
+      BusinessContextLoaded(:final String businessName) when businessName.isNotEmpty =>
         '${isolateText(businessName)} · $date',
       _ => date,
     };
@@ -61,9 +58,7 @@ class OwnerGreeting extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.body.copyWith(
-                  color: isDark
-                      ? AppColors.darkTextSecondary
-                      : AppColors.lightTextSecondary,
+                  color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
                 ),
               ),
             ],
@@ -76,9 +71,7 @@ class OwnerGreeting extends StatelessWidget {
             height: 44,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppRadius.md),
-              color: isDark
-                  ? AppColors.darkSurface
-                  : AppColors.lightSurface,
+              color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
             ),
             clipBehavior: Clip.antiAlias,
             child: Padding(

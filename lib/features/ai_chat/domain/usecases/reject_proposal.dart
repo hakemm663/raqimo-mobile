@@ -8,6 +8,5 @@ class RejectProposal implements UseCase<Unit, String> {
   const RejectProposal(this._repository);
 
   @override
-  Future<Either<Failure, Unit>> call(String proposalId) =>
-      _repository.reject(proposalId);
+  Future<Either<Failure, Unit>> call(String proposalId) => _repository.reject(proposalId);
 }

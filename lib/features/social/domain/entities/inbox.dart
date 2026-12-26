@@ -91,10 +91,26 @@ class Chat {
   final String? phone;
 
   Chat withPhoto(String? url) => Chat(
-        id: id, platform: platform, name: name, isOpen: isOpen, windowOpen: windowOpen, unread: unread, preview: preview,
-        lastAt: lastAt, waitingMinutes: waitingMinutes, windowClosesAt: windowClosesAt, personUntil: personUntil,
-        assigneeId: assigneeId, aiPaused: aiPaused, aiOn: aiOn, needsPerson: needsPerson, handoffReason: handoffReason,
-        customerId: customerId, channelName: channelName, phone: phone, photoUrl: url ?? photoUrl,
+        id: id,
+        platform: platform,
+        name: name,
+        isOpen: isOpen,
+        windowOpen: windowOpen,
+        unread: unread,
+        preview: preview,
+        lastAt: lastAt,
+        waitingMinutes: waitingMinutes,
+        windowClosesAt: windowClosesAt,
+        personUntil: personUntil,
+        assigneeId: assigneeId,
+        aiPaused: aiPaused,
+        aiOn: aiOn,
+        needsPerson: needsPerson,
+        handoffReason: handoffReason,
+        customerId: customerId,
+        channelName: channelName,
+        phone: phone,
+        photoUrl: url ?? photoUrl,
       );
 
   ReplyRule rule(DateTime now) => windowOpen

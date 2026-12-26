@@ -81,8 +81,7 @@ class OwnerHomeState {
 /// GET /reports/home (period or a one-day range) or /reports/receivables-aging
 /// and /reports/top-debtors. Nothing is computed in Dart.
 class OwnerHomeCubit extends Cubit<OwnerHomeState> {
-  OwnerHomeCubit(this._getSummary, this._getCached, this._getAging, this._getDebtors)
-      : super(OwnerHomeState.initial());
+  OwnerHomeCubit(this._getSummary, this._getCached, this._getAging, this._getDebtors) : super(OwnerHomeState.initial());
 
   final GetHomeSummary _getSummary;
   final GetCachedHomeSummary _getCached;
@@ -134,7 +133,8 @@ class OwnerHomeCubit extends Cubit<OwnerHomeState> {
     final DateTime d = DateTime(now.year, now.month, now.day);
     final result = await _getSummary(HomeSummaryParams(from: d, to: d));
     if (isClosed) return;
-    final HomeSection<HomeSummary> next = result.fold((Failure f) => _fail<HomeSummary>(f), (HomeSummary s) => SectionData<HomeSummary>(s));
+    final HomeSection<HomeSummary> next =
+        result.fold((Failure f) => _fail<HomeSummary>(f), (HomeSummary s) => SectionData<HomeSummary>(s));
     emit(state.copyWith(today: _keep<HomeSummary>(state.today, next)));
   }
 
@@ -148,7 +148,8 @@ class OwnerHomeCubit extends Cubit<OwnerHomeState> {
   Future<void> _loadMoney(MoneyPeriod period) async {
     final result = await _getSummary(HomeSummaryParams(period: period.api));
     if (isClosed) return;
-    final HomeSection<HomeSummary> next = result.fold((Failure f) => _fail<HomeSummary>(f), (HomeSummary s) => SectionData<HomeSummary>(s));
+    final HomeSection<HomeSummary> next =
+        result.fold((Failure f) => _fail<HomeSummary>(f), (HomeSummary s) => SectionData<HomeSummary>(s));
     emit(state.copyWith(money: _keep<HomeSummary>(state.money, next)));
   }
 

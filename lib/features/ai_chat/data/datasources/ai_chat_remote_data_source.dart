@@ -39,7 +39,8 @@ class AiChatRemoteDataSourceImpl implements AiChatRemoteDataSource {
   final AiPrefsRepository _prefs;
 
   /// The same body for both ways to ask.
-  Map<String, dynamic> _body(String question, String? conversationId, List<Map<String, String>> history, String locale) {
+  Map<String, dynamic> _body(
+      String question, String? conversationId, List<Map<String, String>> history, String locale) {
     final AiPrefs p = _prefs.read();
     return <String, dynamic>{
       'question': question,
@@ -114,8 +115,7 @@ class AiChatRemoteDataSourceImpl implements AiChatRemoteDataSource {
   @override
   Future<List<Map<String, dynamic>>> getAlerts() async {
     final dynamic data = await _client.get('/ai/alerts');
-    final List<dynamic> list =
-        (data as Map<String, dynamic>)['alerts'] as List<dynamic>? ?? [];
+    final List<dynamic> list = (data as Map<String, dynamic>)['alerts'] as List<dynamic>? ?? [];
     return list.map((dynamic e) => e as Map<String, dynamic>).toList();
   }
 

@@ -25,6 +25,5 @@ abstract interface class ProductRepository {
   Future<Either<Failure, Product>> updateProduct(String id, Product product);
 
   /// Archives (if sold) or deletes (if unused) the product.
-  Future<Either<Failure, ({bool deleted, bool archived})>> deleteProduct(
-      String id);
+  Future<Either<Failure, ({bool deleted, bool archived})>> deleteProduct(String id);
 }

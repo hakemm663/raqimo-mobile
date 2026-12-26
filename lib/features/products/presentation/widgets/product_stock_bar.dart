@@ -21,19 +21,13 @@ class ProductStockBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color track = isDark
-        ? Colors.white.withValues(alpha: 0.08)
-        : Colors.black.withValues(alpha: 0.08);
+    final Color track = isDark ? Colors.white.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.08);
 
     // Out of stock is amber/neutral (not red — red is only for deleting/errors).
-    final Color fill = isOut || qty <= threshold
-        ? AppColors.warning
-        : AppColors.brandTeal;
+    final Color fill = isOut || qty <= threshold ? AppColors.warning : AppColors.brandTeal;
 
     // Show up to 2× the threshold as "full"; anything beyond clips at 100 %.
-    final double fraction = threshold > 0
-        ? (qty / (threshold * 2.0)).clamp(0.0, 1.0)
-        : (qty > 0 ? 1.0 : 0.0);
+    final double fraction = threshold > 0 ? (qty / (threshold * 2.0)).clamp(0.0, 1.0) : (qty > 0 ? 1.0 : 0.0);
 
     return LayoutBuilder(
       builder: (_, BoxConstraints c) {
@@ -58,4 +52,3 @@ class ProductStockBar extends StatelessWidget {
     );
   }
 }
-

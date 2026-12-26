@@ -45,8 +45,7 @@ Future<void> _settle(WidgetTester t, [int ms = 1500]) async {
 }
 
 void main() {
-  final IntegrationTestWidgetsFlutterBinding binding =
-      IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final IntegrationTestWidgetsFlutterBinding binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('screen audit', (WidgetTester t) async {
     expect(_email.isNotEmpty && _password.isNotEmpty, isTrue,
@@ -64,8 +63,7 @@ void main() {
       await _settle(t, 6000);
     }
 
-    final List<(String, ThemeMode, Locale)> combos =
-        <(String, ThemeMode, Locale)>[
+    final List<(String, ThemeMode, Locale)> combos = <(String, ThemeMode, Locale)>[
       ('dark-en', ThemeMode.dark, const Locale('en')),
       ('light-en', ThemeMode.light, const Locale('en')),
       ('dark-ar', ThemeMode.dark, const Locale('ar')),

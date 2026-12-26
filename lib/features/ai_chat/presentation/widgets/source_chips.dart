@@ -23,9 +23,7 @@ class SourceChips extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         const SizedBox(height: 8),
-        Text(l.aiSourcesLabel,
-            style: theme.textTheme.labelSmall
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        Text(l.aiSourcesLabel, style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         const SizedBox(height: 4),
         Wrap(
           spacing: 6,
@@ -73,8 +71,7 @@ class _SourceChip extends StatelessWidget {
                 color: AppColors.brandTeal.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: AppColors.brandTeal
-                      .withValues(alpha: tappable ? 0.35 : 0.2),
+                  color: AppColors.brandTeal.withValues(alpha: tappable ? 0.35 : 0.2),
                 ),
               ),
               child: Row(
@@ -83,17 +80,14 @@ class _SourceChip extends StatelessWidget {
                   Icon(
                     Icons.link_outlined,
                     size: 13,
-                    color: AppColors.brandTeal
-                        .withValues(alpha: tappable ? 1 : 0.5),
+                    color: AppColors.brandTeal.withValues(alpha: tappable ? 1 : 0.5),
                   ),
                   const SizedBox(width: 4),
                   Text(
                     citation.title,
                     style: TextStyle(
                       fontSize: 13,
-                      color: tappable
-                          ? AppColors.brandTeal
-                          : Theme.of(context).colorScheme.onSurfaceVariant,
+                      color: tappable ? AppColors.brandTeal : Theme.of(context).colorScheme.onSurfaceVariant,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -129,9 +123,7 @@ class SuggestionChipsBar extends StatelessWidget {
         Wrap(
           spacing: 6,
           runSpacing: 6,
-          children: suggestions
-              .map((String s) => _SuggestionChip(label: s, onTap: onTap))
-              .toList(growable: false),
+          children: suggestions.map((String s) => _SuggestionChip(label: s, onTap: onTap)).toList(growable: false),
         ),
       ],
     );
@@ -158,8 +150,7 @@ class _SuggestionChip extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
             child: Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
                 color: theme.colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(20),
@@ -171,12 +162,12 @@ class _SuggestionChip extends StatelessWidget {
                 widthFactor: 1,
                 heightFactor: 1,
                 child: Text(
-                label,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 13,
+                  label,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 13,
+                  ),
                 ),
-              ),
               ),
             ),
           ),

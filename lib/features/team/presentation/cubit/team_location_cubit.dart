@@ -69,8 +69,7 @@ class TeamLocationCubit extends Cubit<TeamLocationState> {
 
   Future<void> load({bool quiet = false}) async {
     if (!quiet || state is! TeamLocationLoaded) emit(const TeamLocationLoading());
-    final Either<Failure, List<TeamMemberLocation>> r =
-        await _get(const NoParams());
+    final Either<Failure, List<TeamMemberLocation>> r = await _get(const NoParams());
     if (isClosed) return;
     emit(r.fold(
       TeamLocationFailed.new,
@@ -92,8 +91,7 @@ class TeamLocationCubit extends Cubit<TeamLocationState> {
   Future<void> _refresh() async {
     final TeamLocationState s = state;
     if (s is TeamLocationLoaded) emit(TeamLocationLoaded(s.locations, refreshing: true));
-    final Either<Failure, List<TeamMemberLocation>> r =
-        await _get(const NoParams());
+    final Either<Failure, List<TeamMemberLocation>> r = await _get(const NoParams());
     if (isClosed) return;
     emit(r.fold(
       (f) => s, // keep last good data on a background refresh error

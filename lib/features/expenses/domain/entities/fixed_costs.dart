@@ -51,7 +51,12 @@ class RegularCosts {
 /// What the form sends. [frequency] and [start] only before the first payment.
 class RegularCostDraft {
   const RegularCostDraft({
-    required this.name, required this.category, required this.amount, required this.remindDays, this.frequency, this.start,
+    required this.name,
+    required this.category,
+    required this.amount,
+    required this.remindDays,
+    this.frequency,
+    this.start,
   });
   final String name;
   final String category;
@@ -63,7 +68,15 @@ class RegularCostDraft {
 
 /// One person in a month's salaries.
 class PayrollLine {
-  const PayrollLine({required this.employeeId, required this.name, this.job, this.salary, this.gross, this.deductions = 0, this.net, this.paidAt});
+  const PayrollLine(
+      {required this.employeeId,
+      required this.name,
+      this.job,
+      this.salary,
+      this.gross,
+      this.deductions = 0,
+      this.net,
+      this.paidAt});
   final String employeeId;
   final String name;
   final String? job;
@@ -85,8 +98,14 @@ class MonthPayroll {
   const MonthPayroll(this.people);
   final List<PayrollLine> people;
 
-  List<PayrollLine> get paid => <PayrollLine>[for (final PayrollLine p in people) if (p.isPaid) p];
-  List<PayrollLine> get due => <PayrollLine>[for (final PayrollLine p in people) if (!p.isPaid) p];
+  List<PayrollLine> get paid => <PayrollLine>[
+        for (final PayrollLine p in people)
+          if (p.isPaid) p
+      ];
+  List<PayrollLine> get due => <PayrollLine>[
+        for (final PayrollLine p in people)
+          if (!p.isPaid) p
+      ];
   double get paidTotal => _sum(paid);
   double get dueTotal => _sum(due);
   int get withoutSalary => due.where((PayrollLine p) => p.salary == null && p.gross == null).length;

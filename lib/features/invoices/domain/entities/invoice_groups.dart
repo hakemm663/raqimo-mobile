@@ -56,35 +56,24 @@ InvoiceGroups groupInvoices(
   final DateTime todayDay = DateTime(today.year, today.month, today.day);
 
   // Active = non-voided.
-  final List<InvoiceListItem> active = invoices
-      .where((InvoiceListItem i) => i.status != InvoiceStatus.voided)
-      .toList();
+  final List<InvoiceListItem> active = invoices.where((InvoiceListItem i) => i.status != InvoiceStatus.voided).toList();
 
   // ── Section 1: Needs action ───────────────────────────────────────────────
 
   // Late: isOpen AND past due date (calendar day).
-  final List<InvoiceListItem> late = active
-      .where((InvoiceListItem i) => i.isLateOn(today))
-      .toList()
-    ..sort((InvoiceListItem a, InvoiceListItem b) =>
-        (a.dueAt ?? today).compareTo(b.dueAt ?? today));
+  final List<InvoiceListItem> late = active.where((InvoiceListItem i) => i.isLateOn(today)).toList()
+    ..sort((InvoiceListItem a, InvoiceListItem b) => (a.dueAt ?? today).compareTo(b.dueAt ?? today));
 
   // Due within 7 calendar days: open, not late, dueAt ≤ today + 7d.
-  final List<InvoiceListItem> dueSoon = active
-      .where((InvoiceListItem i) {
-        if (!i.isOpen || i.isLateOn(today) || i.dueAt == null) return false;
-        final DateTime dueDay =
-            DateTime(i.dueAt!.year, i.dueAt!.month, i.dueAt!.day);
-        return dueDay.difference(todayDay).inDays <= 7;
-      })
-      .toList()
-    ..sort((InvoiceListItem a, InvoiceListItem b) =>
-        a.dueAt!.compareTo(b.dueAt!));
+  final List<InvoiceListItem> dueSoon = active.where((InvoiceListItem i) {
+    if (!i.isOpen || i.isLateOn(today) || i.dueAt == null) return false;
+    final DateTime dueDay = DateTime(i.dueAt!.year, i.dueAt!.month, i.dueAt!.day);
+    return dueDay.difference(todayDay).inDays <= 7;
+  }).toList()
+    ..sort((InvoiceListItem a, InvoiceListItem b) => a.dueAt!.compareTo(b.dueAt!));
 
   // Drafts: awaiting sending.
-  final List<InvoiceListItem> drafts = active
-      .where((InvoiceListItem i) => i.status == InvoiceStatus.draft)
-      .toList();
+  final List<InvoiceListItem> drafts = active.where((InvoiceListItem i) => i.status == InvoiceStatus.draft).toList();
 
   // needsAction is the union; each group is disjoint by definition.
   final List<InvoiceListItem> needsAction = <InvoiceListItem>[
@@ -96,17 +85,13 @@ InvoiceGroups groupInvoices(
   // ── Section 2: Waiting for payment ───────────────────────────────────────
 
   // Open, not late, and due date > 7 days away (or no due date).
-  final List<InvoiceListItem> waitingForPayment = active
-      .where((InvoiceListItem i) {
-        if (!i.isOpen || i.isLateOn(today)) return false;
-        if (i.dueAt == null) return true; // no due date → waiting
-        final DateTime dueDay =
-            DateTime(i.dueAt!.year, i.dueAt!.month, i.dueAt!.day);
-        return dueDay.difference(todayDay).inDays > 7;
-      })
-      .toList()
-    ..sort((InvoiceListItem a, InvoiceListItem b) =>
-        (a.dueAt ?? today).compareTo(b.dueAt ?? today));
+  final List<InvoiceListItem> waitingForPayment = active.where((InvoiceListItem i) {
+    if (!i.isOpen || i.isLateOn(today)) return false;
+    if (i.dueAt == null) return true; // no due date → waiting
+    final DateTime dueDay = DateTime(i.dueAt!.year, i.dueAt!.month, i.dueAt!.day);
+    return dueDay.difference(todayDay).inDays > 7;
+  }).toList()
+    ..sort((InvoiceListItem a, InvoiceListItem b) => (a.dueAt ?? today).compareTo(b.dueAt ?? today));
 
   // ── Section 3: Paid / finalised ──────────────────────────────────────────
 
@@ -115,22 +100,17 @@ InvoiceGroups groupInvoices(
     for (final InvoiceListItem i in needsAction) i.id,
     for (final InvoiceListItem i in waitingForPayment) i.id,
   };
-  final List<InvoiceListItem> paid = active
-      .where((InvoiceListItem i) => !covered.contains(i.id))
-      .toList()
-    ..sort((InvoiceListItem a, InvoiceListItem b) =>
-        (b.paidAt ?? b.issuedAt).compareTo(a.paidAt ?? a.issuedAt));
+  final List<InvoiceListItem> paid = active.where((InvoiceListItem i) => !covered.contains(i.id)).toList()
+    ..sort((InvoiceListItem a, InvoiceListItem b) => (b.paidAt ?? b.issuedAt).compareTo(a.paidAt ?? a.issuedAt));
 
   // ── Totals (business currency only) ──────────────────────────────────────
 
   final double totalOwed = active
-      .where((InvoiceListItem i) =>
-          i.isOpen && i.currencyCode == businessCurrency)
+      .where((InvoiceListItem i) => i.isOpen && i.currencyCode == businessCurrency)
       .fold<double>(0, (double s, InvoiceListItem i) => s + i.outstanding);
 
   final double totalLate = active
-      .where((InvoiceListItem i) =>
-          i.isLateOn(today) && i.currencyCode == businessCurrency)
+      .where((InvoiceListItem i) => i.isLateOn(today) && i.currencyCode == businessCurrency)
       .fold<double>(0, (double s, InvoiceListItem i) => s + i.outstanding);
 
   return InvoiceGroups(

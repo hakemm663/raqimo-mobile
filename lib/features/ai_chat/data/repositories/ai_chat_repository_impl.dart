@@ -111,10 +111,7 @@ class AiChatRepositoryImpl implements AiChatRepository {
   Future<Either<Failure, List<AiConversation>>> getConversations() async {
     try {
       final List<dynamic> raw = await _remote.getConversations();
-      return right(raw
-          .whereType<Map<String, dynamic>>()
-          .map(AiConversationModel.fromJson)
-          .toList(growable: false));
+      return right(raw.whereType<Map<String, dynamic>>().map(AiConversationModel.fromJson).toList(growable: false));
     } on BackendApiException catch (e) {
       return left(failureFromApi(e));
     } catch (e) {
@@ -140,12 +137,9 @@ class AiChatRepositoryImpl implements AiChatRepository {
       final Map<String, dynamic> raw = await _remote.getConversation(id);
       // One chat comes with `conversationId`; the list calls the same thing `id`.
       final AiConversation conv = AiConversationModel.fromJson(<String, dynamic>{...raw, 'id': id});
-      final List<dynamic> msgs =
-          (raw['messages'] as List<dynamic>?) ?? const <dynamic>[];
-      final List<ChatMessage> messages = msgs
-          .whereType<Map<String, dynamic>>()
-          .map(_messageFromJson)
-          .toList(growable: false);
+      final List<dynamic> msgs = (raw['messages'] as List<dynamic>?) ?? const <dynamic>[];
+      final List<ChatMessage> messages =
+          msgs.whereType<Map<String, dynamic>>().map(_messageFromJson).toList(growable: false);
       return right(AiConversationDetail(conversation: conv, messages: messages));
     } on BackendApiException catch (e) {
       return left(failureFromApi(e));
@@ -169,8 +163,7 @@ class AiChatRepositoryImpl implements AiChatRepository {
   static ChatMessage _messageFromJson(Map<String, dynamic> m) {
     final String role = (m['role'] as String?) ?? 'assistant';
     final String content = (m['content'] as String?) ?? '';
-    final String id = (m['id'] as String?) ??
-        '${role[0]}-${DateTime.now().microsecondsSinceEpoch}';
+    final String id = (m['id'] as String?) ?? '${role[0]}-${DateTime.now().microsecondsSinceEpoch}';
     return ChatMessage(
       id: id,
       role: role == 'user' ? ChatRole.user : ChatRole.assistant,

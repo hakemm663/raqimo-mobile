@@ -28,8 +28,8 @@ import 'domain/entities/crm.dart';
 final List<RouteBase> sellRoutes = <RouteBase>[
   GoRoute(
     path: CashierPage.routeName,
-    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
-        context: context, state: state, child: const CashierPage()),
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: const CashierPage()),
   ),
   GoRoute(
     path: CashierReviewPage.routeName,
@@ -121,7 +121,7 @@ final List<RouteBase> sellRoutes = <RouteBase>[
   ),
   GoRoute(
     path: '/orders/:id',
-    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
-        context: context, state: state, child: OrderDetailPage(orderId: state.pathParameters['id']!)),
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: OrderDetailPage(orderId: state.pathParameters['id']!)),
   ),
 ];

@@ -3,8 +3,7 @@ import 'package:raqimo/features/deliveries/domain/courier_route.dart';
 import 'package:raqimo/features/workspace/domain/entities/workspace_entities.dart';
 
 void main() {
-  List<String> ids(List<Delivery> l) =>
-      l.map((Delivery d) => d.id).toList();
+  List<String> ids(List<Delivery> l) => l.map((Delivery d) => d.id).toList();
 
   test('the stop being driven to comes first, whatever changed last', () {
     expect(

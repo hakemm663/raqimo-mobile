@@ -22,8 +22,7 @@ class AttendanceActionRepositoryImpl implements AttendanceActionRepository {
   }
 
   @override
-  Future<Either<Failure, Unit>> startBreak(BreakKind kind) =>
-      _unit(() => _remote.startBreak(kind));
+  Future<Either<Failure, Unit>> startBreak(BreakKind kind) => _unit(() => _remote.startBreak(kind));
 
   @override
   Future<Either<Failure, Unit>> endBreak() => _unit(_remote.endBreak);
@@ -32,6 +31,5 @@ class AttendanceActionRepositoryImpl implements AttendanceActionRepository {
   Future<Either<Failure, Unit>> ping() => _unit(_remote.ping);
 
   @override
-  Future<Either<Failure, Unit>> logAway(BreakKind kind) =>
-      _unit(() => _remote.logAway(kind));
+  Future<Either<Failure, Unit>> logAway(BreakKind kind) => _unit(() => _remote.logAway(kind));
 }

@@ -13,8 +13,7 @@ import 'package:raqimo/core/settings/local_settings_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeRepo implements BusinessRepository {
-  Future<Either<Failure, List<BusinessSummary>>> Function() onGet =
-      () async => right(<BusinessSummary>[]);
+  Future<Either<Failure, List<BusinessSummary>>> Function() onGet = () async => right(<BusinessSummary>[]);
   int gets = 0;
   final List<String> created = <String>[];
 
@@ -25,15 +24,13 @@ class _FakeRepo implements BusinessRepository {
   }
 
   @override
-  Future<Either<Failure, BusinessSummary>> createBusiness(
-      {required String name}) async {
+  Future<Either<Failure, BusinessSummary>> createBusiness({required String name}) async {
     created.add(name);
     return right(_biz('new', name));
   }
 }
 
-BusinessSummary _biz(String id, String name) =>
-    BusinessSummary.fromJson(<String, dynamic>{'id': id, 'name': name});
+BusinessSummary _biz(String id, String name) => BusinessSummary.fromJson(<String, dynamic>{'id': id, 'name': name});
 
 void main() {
   late _FakeRepo repo;
@@ -46,18 +43,14 @@ void main() {
     store = LocalSettingsStore(await SharedPreferences.getInstance());
     repo = _FakeRepo();
     tmp = await Directory.systemTemp.createTemp('biz_ctx_cache');
-    cubit = BusinessContextCubit(GetBusinesses(repo), CreateBusiness(repo), store,
-        SnapshotStore(baseOverride: tmp));
+    cubit = BusinessContextCubit(GetBusinesses(repo), CreateBusiness(repo), store, SnapshotStore(baseOverride: tmp));
   });
   tearDown(() async {
     await cubit.close();
     if (await tmp.exists()) await tmp.delete(recursive: true);
   });
 
-  final List<BusinessSummary> two = <BusinessSummary>[
-    _biz('a', 'A'),
-    _biz('b', 'B')
-  ];
+  final List<BusinessSummary> two = <BusinessSummary>[_biz('a', 'A'), _biz('b', 'B')];
 
   test('opens the last chosen business', () async {
     await store.setActiveBusinessId('b');
@@ -103,8 +96,7 @@ void main() {
   });
 
   test('a response that lands after sign-out is ignored', () async {
-    final Completer<Either<Failure, List<BusinessSummary>>> slow =
-        Completer<Either<Failure, List<BusinessSummary>>>();
+    final Completer<Either<Failure, List<BusinessSummary>>> slow = Completer<Either<Failure, List<BusinessSummary>>>();
     repo.onGet = () => slow.future;
     final Future<void> loading = cubit.load(userId: 'u1');
     await cubit.reset();

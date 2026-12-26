@@ -17,8 +17,7 @@ class EmployeeRemoteDataSource {
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   /// GET /hr/employees/:id
-  Future<Employee> employee(String id) async =>
-      employeeFrom(await _c.get('/hr/employees/$id') as Map<String, dynamic>);
+  Future<Employee> employee(String id) async => employeeFrom(await _c.get('/hr/employees/$id') as Map<String, dynamic>);
 
   /// PATCH /hr/employees/:id → the fresh record.
   Future<Employee> update(String id, EmployeeFields fields) async =>
@@ -35,7 +34,10 @@ class EmployeeRemoteDataSource {
   /// GET /hr/attendance?userId&from&to — the person's recent days (newest first).
   Future<List<EmployeeDay>> attendance(String userId, DateTime from, DateTime to) async => _list(
         await _c.get('/hr/attendance', query: <String, String?>{
-          'userId': userId, 'from': _day(from), 'to': _day(to), 'limit': '60',
+          'userId': userId,
+          'from': _day(from),
+          'to': _day(to),
+          'limit': '60',
         }),
       ).map((dynamic e) => employeeDayFrom(e as Map<String, dynamic>)).toList();
 
@@ -66,10 +68,12 @@ class EmployeeRemoteDataSource {
       }).toList();
 
   /// GET /work/tasks?assigneeUserId=:userId&due=open — this person's open tasks.
-  Future<List<WorkTask>> tasks(String userId) async =>
-      _list(await _c.get('/work/tasks', query: <String, String?>{
-        'assigneeUserId': userId, 'due': 'open', 'limit': '100',
-      })).map((dynamic e) {
+  Future<List<WorkTask>> tasks(String userId) async => _list(await _c.get('/work/tasks', query: <String, String?>{
+        'assigneeUserId': userId,
+        'due': 'open',
+        'limit': '100',
+      }))
+          .map((dynamic e) {
         final Map<String, dynamic> t = e as Map<String, dynamic>;
         return WorkTask(
           id: t['id'] as String,

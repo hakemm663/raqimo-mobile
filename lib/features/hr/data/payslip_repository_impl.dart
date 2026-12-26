@@ -21,6 +21,5 @@ class PayslipRepositoryImpl implements PayslipRepository {
   }
 
   @override
-  Future<Either<Failure, List<Payslip>>> myPayslips(String employeeId) =>
-      _guard(() => _remote.myPayslips(employeeId));
+  Future<Either<Failure, List<Payslip>>> myPayslips(String employeeId) => _guard(() => _remote.myPayslips(employeeId));
 }

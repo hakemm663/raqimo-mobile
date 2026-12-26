@@ -27,27 +27,20 @@ import 'presentation/cubit/tasks_list_cubit.dart';
 void registerTasks(GetIt getIt) {
   getIt
     // comments
-    ..registerLazySingleton<TaskCommentRemoteDataSource>(
-        () => TaskCommentRemoteDataSource(getIt()))
-    ..registerLazySingleton<TaskCommentRepository>(
-        () => TaskCommentRepositoryImpl(getIt()))
+    ..registerLazySingleton<TaskCommentRemoteDataSource>(() => TaskCommentRemoteDataSource(getIt()))
+    ..registerLazySingleton<TaskCommentRepository>(() => TaskCommentRepositoryImpl(getIt()))
     ..registerLazySingleton<GetTaskComments>(() => GetTaskComments(getIt()))
     ..registerLazySingleton<AddTaskComment>(() => AddTaskComment(getIt()))
     ..registerLazySingleton<UpdateTaskComment>(() => UpdateTaskComment(getIt()))
     ..registerLazySingleton<DeleteTaskComment>(() => DeleteTaskComment(getIt()))
-    ..registerFactory<TaskCommentCubit>(
-        () => TaskCommentCubit(getIt(), getIt(), getIt(), getIt()))
+    ..registerFactory<TaskCommentCubit>(() => TaskCommentCubit(getIt(), getIt(), getIt(), getIt()))
     // move (Kanban reorder)
-    ..registerLazySingleton<TaskMoveRemoteDataSource>(
-        () => TaskMoveRemoteDataSource(getIt()))
-    ..registerLazySingleton<TaskMoveRepository>(
-        () => TaskMoveRepositoryImpl(getIt()))
+    ..registerLazySingleton<TaskMoveRemoteDataSource>(() => TaskMoveRemoteDataSource(getIt()))
+    ..registerLazySingleton<TaskMoveRepository>(() => TaskMoveRepositoryImpl(getIt()))
     ..registerLazySingleton<MoveTask>(() => MoveTask(getIt()))
     // tasks: list, detail, projects, workload, attachments
-    ..registerLazySingleton<WorkTaskRemoteDataSource>(
-        () => WorkTaskRemoteDataSource(getIt()))
-    ..registerLazySingleton<WorkTaskRepository>(
-        () => WorkTaskRepositoryImpl(getIt()))
+    ..registerLazySingleton<WorkTaskRemoteDataSource>(() => WorkTaskRemoteDataSource(getIt()))
+    ..registerLazySingleton<WorkTaskRepository>(() => WorkTaskRepositoryImpl(getIt()))
     ..registerLazySingleton<GetWorkTasks>(() => GetWorkTasks(getIt()))
     ..registerLazySingleton<GetTaskProjects>(() => GetTaskProjects(getIt()))
     ..registerLazySingleton<GetWorkload>(() => GetWorkload(getIt()))
@@ -64,10 +57,8 @@ void registerTasks(GetIt getIt) {
           getIt(),
           getIt(),
           getIt(),
-          savedAccess: GetWorkspaceAccess(
-              WorkspaceRepositoryImpl(WorkspaceRemoteDataSource(getIt<SavedCopyClient>()))),
-          savedTasks: GetWorkTasks(
-              WorkTaskRepositoryImpl(WorkTaskRemoteDataSource(getIt<SavedCopyClient>()))),
+          savedAccess: GetWorkspaceAccess(WorkspaceRepositoryImpl(WorkspaceRemoteDataSource(getIt<SavedCopyClient>()))),
+          savedTasks: GetWorkTasks(WorkTaskRepositoryImpl(WorkTaskRemoteDataSource(getIt<SavedCopyClient>()))),
         ))
     ..registerFactory<TaskDetailCubit>(() => TaskDetailCubit(
           getIt<GetWorkspaceAccess>(),

@@ -64,7 +64,8 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(ownerHomeApp(cfg: const FakeHomeData(offline: true), brightness: Brightness.light, locale: en));
+    await tester
+        .pumpWidget(ownerHomeApp(cfg: const FakeHomeData(offline: true), brightness: Brightness.light, locale: en));
     await tester.pumpAndSettle();
 
     // Money, Do next and Owed each show the distinct offline state with Retry.

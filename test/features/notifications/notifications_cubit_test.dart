@@ -29,8 +29,23 @@ class _FakeWsRepo implements WorkspaceRepository {
 class _FakeRepo implements NotificationsRepository {
   final List<String> calls = <String>[];
   List<AppNotification> items = <AppNotification>[
-    AppNotification(id: 'a', type: 'invoice_viewed', titleEn: 'Opened', titleAr: 'فُتحت', bodyEn: '', bodyAr: '', createdAt: DateTime(2026)),
-    AppNotification(id: 'b', type: 'payment_received', titleEn: 'Paid', titleAr: 'دُفعت', bodyEn: '', bodyAr: '', createdAt: DateTime(2026), readAt: DateTime(2026)),
+    AppNotification(
+        id: 'a',
+        type: 'invoice_viewed',
+        titleEn: 'Opened',
+        titleAr: 'فُتحت',
+        bodyEn: '',
+        bodyAr: '',
+        createdAt: DateTime(2026)),
+    AppNotification(
+        id: 'b',
+        type: 'payment_received',
+        titleEn: 'Paid',
+        titleAr: 'دُفعت',
+        bodyEn: '',
+        bodyAr: '',
+        createdAt: DateTime(2026),
+        readAt: DateTime(2026)),
   ];
 
   @override
@@ -42,21 +57,25 @@ class _FakeRepo implements NotificationsRepository {
     calls.add('read:$id');
     return right(unit);
   }
+
   @override
   Future<Either<Failure, Unit>> markAllRead() async {
     calls.add('readAll');
     return right(unit);
   }
+
   @override
   Future<Either<Failure, Unit>> registerDevice() async {
     calls.add('register');
     return right(unit);
   }
+
   @override
   Future<Either<Failure, bool>> requestPermission() async {
     calls.add('requestPermission');
     return right(true);
   }
+
   @override
   Future<Either<Failure, Unit>> unregisterDevice() async => right(unit);
   @override
@@ -68,6 +87,7 @@ class _FakeRepo implements NotificationsRepository {
     calls.add('live:$active');
     return right(unit);
   }
+
   @override
   Future<bool> isOsPermissionGranted() async => true;
 }

@@ -58,8 +58,7 @@ class HomeSummaryModel extends HomeSummary {
     // or still serves the deprecated net_profit/revenue names.
     final dynamic rawNetCash = json['net_cash'] ?? json['net_profit'];
     final dynamic rawInvoiced = json['invoiced'] ?? json['revenue'];
-    final dynamic rawNetCashChangePct =
-        json['net_cash_change_pct'] ?? json['net_profit_change_pct'];
+    final dynamic rawNetCashChangePct = json['net_cash_change_pct'] ?? json['net_profit_change_pct'];
 
     return HomeSummaryModel(
       netProfit: num0(rawNetCash),
@@ -67,16 +66,14 @@ class HomeSummaryModel extends HomeSummary {
       collected: num0(json['collected']),
       expenses: num0(json['expenses']),
       outstanding: num0(json['outstanding']),
-      outstandingInvoiceCount:
-          (json['outstanding_invoice_count'] as num?)?.toInt() ?? 0,
+      outstandingInvoiceCount: (json['outstanding_invoice_count'] as num?)?.toInt() ?? 0,
       // Null when the backend sends no rate (no invoices issued in-period) →
       // presentation renders "—", never "0%" (METRICS.md §6-pre, CLIENT-1).
       collectionRate: numOrNull(json['collection_rate']),
       // Null when there is no prior basis → the hero hides its change chip.
       // A present value (incl. a real 0 → "No change") is shown (METRICS.md §6).
       netProfitChangePct: numOrNull(rawNetCashChangePct),
-      revenueChangePct:
-          nz(json['invoiced_change_pct'] ?? json['revenue_change_pct']),
+      revenueChangePct: nz(json['invoiced_change_pct'] ?? json['revenue_change_pct']),
       collectedChangePct: nz(json['collected_change_pct']),
       expensesChangePct: nz(json['expenses_change_pct']),
       currencyCode: json['currency_code'] as String? ?? 'EGP',
@@ -113,7 +110,8 @@ class HomeSummaryModel extends HomeSummary {
         'trend': <Map<String, dynamic>>[
           for (final TrendPoint p in trend)
             <String, dynamic>{
-              'date': '${p.date.year}-${p.date.month.toString().padLeft(2, '0')}-${p.date.day.toString().padLeft(2, '0')}',
+              'date':
+                  '${p.date.year}-${p.date.month.toString().padLeft(2, '0')}-${p.date.day.toString().padLeft(2, '0')}',
               'income': p.income,
               'expenses': p.expenses,
             },

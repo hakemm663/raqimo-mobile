@@ -23,7 +23,14 @@ class DealsCubit extends LoadCubit<DealsView> {
   }
 }
 
-typedef DealView = ({Deal deal, List<CrmActivity> history, Map<String, String> people, bool canWrite, bool canInvoice, bool canPropose});
+typedef DealView = ({
+  Deal deal,
+  List<CrmActivity> history,
+  Map<String, String> people,
+  bool canWrite,
+  bool canInvoice,
+  bool canPropose
+});
 
 class DealCubit extends LoadCubit<DealView> {
   DealCubit(this._deal, this._history, this._people, super._access, this.id);
@@ -58,8 +65,9 @@ class LeadsCubit extends LoadCubit<LeadsView> {
   final GetContacts _contacts;
 
   @override
-  Future<Either<Failure, LeadsView>> fetch(WorkspaceAccess? access) async => (await _contacts(lifecycle: Lifecycle.lead))
-      .map((List<Contact> c) => (leads: c, canWrite: access?.canWrite('crm') ?? false));
+  Future<Either<Failure, LeadsView>> fetch(WorkspaceAccess? access) async =>
+      (await _contacts(lifecycle: Lifecycle.lead))
+          .map((List<Contact> c) => (leads: c, canWrite: access?.canWrite('crm') ?? false));
 }
 
 typedef ContactView = ({Contact contact, List<CrmActivity> history, Map<String, String> people, bool canWrite});

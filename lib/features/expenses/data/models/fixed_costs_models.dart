@@ -4,7 +4,8 @@ double? _d(Object? v) => v is num ? v.toDouble() : double.tryParse('${v ?? ''}')
 
 RegularCosts regularCostsFromJson(Map<String, dynamic> j) => RegularCosts(
       <RegularCost>[
-        for (final dynamic r in j['items'] as List<dynamic>? ?? const <dynamic>[]) _cost((r as Map<dynamic, dynamic>).cast<String, dynamic>()),
+        for (final dynamic r in j['items'] as List<dynamic>? ?? const <dynamic>[])
+          _cost((r as Map<dynamic, dynamic>).cast<String, dynamic>()),
       ],
       _d(j['monthlyTotal']) ?? 0,
     );

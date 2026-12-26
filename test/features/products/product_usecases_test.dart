@@ -38,19 +38,16 @@ class _OkRepo implements ProductRepository {
   Future<Either<Failure, Product>> getProduct(String id) async => right(_stub);
 
   @override
-  Future<Either<Failure, ProductInsights>> getInsights() async =>
-      right(_stubInsights);
+  Future<Either<Failure, ProductInsights>> getInsights() async => right(_stubInsights);
 
   @override
   Future<Either<Failure, Product>> createProduct(Product p) async => right(p);
 
   @override
-  Future<Either<Failure, Product>> updateProduct(String id, Product p) async =>
-      right(p);
+  Future<Either<Failure, Product>> updateProduct(String id, Product p) async => right(p);
 
   @override
-  Future<Either<Failure, ({bool archived, bool deleted})>> deleteProduct(
-      String id) async =>
+  Future<Either<Failure, ({bool archived, bool deleted})>> deleteProduct(String id) async =>
       right((deleted: true, archived: false));
 }
 
@@ -76,13 +73,10 @@ class _ErrRepo implements ProductRepository {
   Future<Either<Failure, Product>> createProduct(Product p) async => left(fail);
 
   @override
-  Future<Either<Failure, Product>> updateProduct(String id, Product p) async =>
-      left(fail);
+  Future<Either<Failure, Product>> updateProduct(String id, Product p) async => left(fail);
 
   @override
-  Future<Either<Failure, ({bool archived, bool deleted})>> deleteProduct(
-      String id) async =>
-      left(fail);
+  Future<Either<Failure, ({bool archived, bool deleted})>> deleteProduct(String id) async => left(fail);
 }
 
 void main() {

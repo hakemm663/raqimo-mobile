@@ -13,7 +13,8 @@ enum RqChartKind { area, bar, line }
 
 /// One set of values, one per point of the chart.
 class RqChartSeries {
-  const RqChartSeries({required this.label, required this.values, this.kind = RqChartKind.bar, this.color, this.colors});
+  const RqChartSeries(
+      {required this.label, required this.values, this.kind = RqChartKind.bar, this.color, this.colors});
   final String label;
   final List<double> values;
   final RqChartKind kind;
@@ -231,7 +232,8 @@ class RqLegend extends StatelessWidget {
 
 /// Where everything goes: the axis numbers, the points and the bars.
 class _Plot {
-  _Plot._(this.area, this.low, this.high, this.ticks, this.labels, this.count, {required this.rtl, required this.banded});
+  _Plot._(this.area, this.low, this.high, this.ticks, this.labels, this.count,
+      {required this.rtl, required this.banded});
 
   factory _Plot.of(RqChart c, Size size, TextStyle style, TextScaler scaler, {required bool rtl}) {
     double low = 0, high = 0;
@@ -248,7 +250,10 @@ class _Plot {
     final bool banded = c.series.any((RqChartSeries s) => s.kind == RqChartKind.bar);
     TextPainter text(String t, {int lines = 1}) => TextPainter(
         textAlign: TextAlign.center,
-        text: TextSpan(text: t, style: style), textDirection: rtl ? TextDirection.rtl : TextDirection.ltr, textScaler: scaler, maxLines: lines)
+        text: TextSpan(text: t, style: style),
+        textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+        textScaler: scaler,
+        maxLines: lines)
       ..layout();
     final List<(double, TextPainter)> ticks = <(double, TextPainter)>[
       for (int i = 0; i <= ((high - low) / step).round(); i++) (low + i * step, text(formatCompact(low + i * step))),
@@ -256,12 +261,17 @@ class _Plot {
     final double side = ticks.fold(0.0, (double w, (double, TextPainter) t) => math.max(w, t.$2.width)) + AppSpacing.sm;
     final List<TextPainter> labels = <TextPainter>[
       // Two words go on two lines under a bar.
-      for (final String t in c.labels) banded && c.labels.length <= 6 ? text(t.replaceFirst(' ', '\n'), lines: 2) : text(t),
+      for (final String t in c.labels)
+        banded && c.labels.length <= 6 ? text(t.replaceFirst(' ', '\n'), lines: 2) : text(t),
     ];
     final double under = labels.fold(0.0, (double h, TextPainter t) => math.max(h, t.height)) + AppSpacing.sm;
     return _Plot._(
       Rect.fromLTRB(rtl ? 4 : side, ticks.first.$2.height / 2, size.width - (rtl ? side : 4), size.height - under),
-      low, high, ticks, labels, c.labels.length,
+      low,
+      high,
+      ticks,
+      labels,
+      c.labels.length,
       rtl: rtl,
       banded: banded,
     );
@@ -301,8 +311,14 @@ class _Plot {
 
 class _ChartPainter extends CustomPainter {
   _ChartPainter({
-    required this.chart, required this.plot, required this.grow, required this.cursor,
-    required this.picked, required this.ink, required this.surface, required this.grid,
+    required this.chart,
+    required this.plot,
+    required this.grow,
+    required this.cursor,
+    required this.picked,
+    required this.ink,
+    required this.surface,
+    required this.grid,
   }) : super(repaint: grow);
 
   final RqChart chart;
@@ -329,14 +345,19 @@ class _ChartPainter extends CustomPainter {
       final double x = plot.x(c);
       if (plot.banded) {
         canvas.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, a.center.dy), width: math.min(plot.band, 72), height: a.height), AppRadius.smR),
+          RRect.fromRectAndRadius(
+              Rect.fromCenter(center: Offset(x, a.center.dy), width: math.min(plot.band, 72), height: a.height),
+              AppRadius.smR),
           Paint()..color = ink.withValues(alpha: 0.06),
         );
       } else {
         canvas.drawLine(Offset(x, a.top), Offset(x, a.bottom), Paint()..color = ink.withValues(alpha: 0.35));
       }
     }
-    final List<RqChartSeries> bars = <RqChartSeries>[for (final RqChartSeries s in chart.series) if (s.kind == RqChartKind.bar) s];
+    final List<RqChartSeries> bars = <RqChartSeries>[
+      for (final RqChartSeries s in chart.series)
+        if (s.kind == RqChartKind.bar) s
+    ];
     for (int b = 0; b < bars.length; b++) {
       _bars(canvas, bars[b], b, bars.length);
     }
@@ -398,8 +419,10 @@ class _ChartPainter extends CustomPainter {
       canvas.drawRRect(
         RRect.fromRectAndCorners(
           Rect.fromLTRB(left, math.min(y, zero), left + w, math.max(y, zero)),
-          topLeft: Radius.circular(v > 0 ? math.min(5, w / 2) : 0), topRight: Radius.circular(v > 0 ? math.min(5, w / 2) : 0),
-          bottomLeft: Radius.circular(v < 0 ? math.min(5, w / 2) : 0), bottomRight: Radius.circular(v < 0 ? math.min(5, w / 2) : 0),
+          topLeft: Radius.circular(v > 0 ? math.min(5, w / 2) : 0),
+          topRight: Radius.circular(v > 0 ? math.min(5, w / 2) : 0),
+          bottomLeft: Radius.circular(v < 0 ? math.min(5, w / 2) : 0),
+          bottomRight: Radius.circular(v < 0 ? math.min(5, w / 2) : 0),
         ),
         Paint()..color = c.withValues(alpha: picked == null || picked == i ? 1 : 0.4),
       );
@@ -426,7 +449,8 @@ class _ChartPainter extends CustomPainter {
           fill,
           Paint()
             ..shader = LinearGradient(
-              begin: Alignment.topCenter, end: Alignment.bottomCenter,
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
               colors: <Color>[c.withValues(alpha: 0.32), c.withValues(alpha: 0.02)],
             ).createShader(plot.area))
       ..drawPath(line, _stroke(c));
@@ -459,7 +483,11 @@ class _ChartPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ChartPainter old) =>
-      old.chart != chart || old.cursor != cursor || old.picked != picked || old.ink != ink || old.plot.area != plot.area;
+      old.chart != chart ||
+      old.cursor != cursor ||
+      old.picked != picked ||
+      old.ink != ink ||
+      old.plot.area != plot.area;
 }
 
 /// Beside the touched point, on the side with room, never outside the chart.
@@ -494,7 +522,8 @@ class _Readout extends StatelessWidget {
     final bool dark = Theme.of(context).brightness == Brightness.dark;
     final TextStyle soft = AppTextStyles.caption
         .copyWith(fontSize: 12, color: dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
-    final TextStyle strong = soft.copyWith(fontWeight: FontWeight.w700, color: dark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary);
+    final TextStyle strong = soft.copyWith(
+        fontWeight: FontWeight.w700, color: dark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary);
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
       child: DecoratedBox(
@@ -502,26 +531,33 @@ class _Readout extends StatelessWidget {
           color: dark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
           borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(color: dark ? AppColors.darkBorder : AppColors.lightBorder),
-          boxShadow: <BoxShadow>[BoxShadow(color: Colors.black.withValues(alpha: dark ? 0.5 : 0.12), blurRadius: 16, offset: const Offset(0, 6))],
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+                color: Colors.black.withValues(alpha: dark ? 0.5 : 0.12), blurRadius: 16, offset: const Offset(0, 6))
+          ],
         ),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
           child: IntrinsicWidth(
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
-              Text(title, style: strong),
-              for (final (Color c, String label, String value) in rows)
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.xs),
-                  child: Row(children: <Widget>[
-                    Container(width: 8, height: 8, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(child: Text(label, style: soft)),
-                    const SizedBox(width: AppSpacing.md),
-                    Text(value, style: strong),
-                  ]),
-                ),
-              if (note case final String t) Padding(padding: const EdgeInsets.only(top: AppSpacing.xs), child: Text(t, style: soft)),
-            ]),
+            child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Text(title, style: strong),
+                  for (final (Color c, String label, String value) in rows)
+                    Padding(
+                      padding: const EdgeInsets.only(top: AppSpacing.xs),
+                      child: Row(children: <Widget>[
+                        Container(width: 8, height: 8, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(child: Text(label, style: soft)),
+                        const SizedBox(width: AppSpacing.md),
+                        Text(value, style: strong),
+                      ]),
+                    ),
+                  if (note case final String t)
+                    Padding(padding: const EdgeInsets.only(top: AppSpacing.xs), child: Text(t, style: soft)),
+                ]),
           ),
         ),
       ),

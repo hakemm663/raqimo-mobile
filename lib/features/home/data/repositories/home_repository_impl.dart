@@ -34,9 +34,7 @@ class HomeRepositoryImpl implements HomeRepository {
       return right(model);
     } on BackendApiException catch (e) {
       return left(
-        e.isNetwork
-            ? NetworkFailure(debugMessage: e.message)
-            : ServerFailure(debugMessage: e.message),
+        e.isNetwork ? NetworkFailure(debugMessage: e.message) : ServerFailure(debugMessage: e.message),
       );
     } catch (e) {
       return left(UnknownFailure(debugMessage: e.toString()));

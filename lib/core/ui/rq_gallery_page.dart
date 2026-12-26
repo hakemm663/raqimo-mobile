@@ -23,8 +23,7 @@ class _RqGalleryPageState extends State<RqGalleryPage> {
   int _tab = 0;
   int _nav = 0;
   int? _select = 1;
-  final TextEditingController _moneyController =
-      TextEditingController(text: '1,250');
+  final TextEditingController _moneyController = TextEditingController(text: '1,250');
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -132,18 +131,15 @@ class _RqGalleryPageState extends State<RqGalleryPage> {
                     onPressed: () => RqSheet.show<void>(
                       context: context,
                       title: _t('Example sheet', 'لوحة تجريبية'),
-                      builder: (_) =>
-                          Text(_t('Native per platform.', 'أصلية لكل نظام.')),
+                      builder: (_) => Text(_t('Native per platform.', 'أصلية لكل نظام.')),
                     ),
                   ),
                 ]),
-                _section(_t('Skeleton', 'هيكل تحميل'),
-                    const <Widget>[RqSkeletonList(lines: 3)]),
+                _section(_t('Skeleton', 'هيكل تحميل'), const <Widget>[RqSkeletonList(lines: 3)]),
                 _section(_t('EmptyState', 'حالة فارغة'), <Widget>[
                   RqEmptyState(
                     title: _t('No invoices yet', 'لا توجد فواتير بعد'),
-                    message: _t('Create your first invoice to get started.',
-                        'أنشئ أول فاتورة لك للبدء.'),
+                    message: _t('Create your first invoice to get started.', 'أنشئ أول فاتورة لك للبدء.'),
                     actionLabel: _t('New invoice', 'فاتورة جديدة'),
                     onAction: () {},
                   ),
@@ -158,8 +154,7 @@ class _RqGalleryPageState extends State<RqGalleryPage> {
                   const SizedBox(height: AppSpacing.lg),
                   RqErrorState.offline(
                     title: _t('You are offline', 'أنت غير متصل'),
-                    message: _t('Check your connection and try again.',
-                        'تحقق من اتصالك وحاول مجددًا.'),
+                    message: _t('Check your connection and try again.', 'تحقق من اتصالك وحاول مجددًا.'),
                     retryLabel: _t('Retry', 'إعادة'),
                     onRetry: () {},
                   ),

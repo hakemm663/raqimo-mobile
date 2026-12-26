@@ -11,13 +11,7 @@ import '../entities/sale_receipt.dart';
 /// so the cubit can hold the orderId across a timeout and retry checkout only.
 class PosSaleParams {
   /// Items — each must have description + quantity + unitPrice (CreateOrderDto).
-  final List<
-      ({
-        String description,
-        int quantity,
-        double unitPrice,
-        String? productId
-      })> items;
+  final List<({String description, int quantity, double unitPrice, String? productId})> items;
   final String paymentMethod; // cash | card | instapay | mobile_wallet | bank_transfer | other
   final double? discount;
   final String? customerId;

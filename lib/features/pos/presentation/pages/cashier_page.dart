@@ -44,7 +44,8 @@ class CashierPage extends StatelessWidget {
   static const String routeName = '/pos/cashier';
 
   @visibleForTesting
-  static Widget buildForTest({required PosShiftCubit shift, required PosSaleCubit sale, required CartCubit cart}) => MultiBlocProvider(
+  static Widget buildForTest({required PosShiftCubit shift, required PosSaleCubit sale, required CartCubit cart}) =>
+      MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
           BlocProvider<PosShiftCubit>.value(value: shift),
           BlocProvider<PosSaleCubit>.value(value: sale),
@@ -79,7 +80,9 @@ class _View extends StatelessWidget {
         bottom: false,
         child: BlocBuilder<PosShiftCubit, PosShiftState>(
           builder: (BuildContext context, PosShiftState state) => switch (state) {
-            PosShiftLoading() => const Padding(padding: AppSpacing.page, child: Align(alignment: Alignment.topCenter, child: RqSkeleton(height: 220, radius: 20))),
+            PosShiftLoading() => const Padding(
+                padding: AppSpacing.page,
+                child: Align(alignment: Alignment.topCenter, child: RqSkeleton(height: 220, radius: 20))),
             PosShiftFailed(:final Failure failure) => RqErrorState(
                 title: l.posShiftLoadError,
                 message: failureText(l, failure),
@@ -87,8 +90,9 @@ class _View extends StatelessWidget {
                 retryLabel: l.retry,
                 onRetry: cubit.load,
               ),
-            PosShiftClosed(:final PosShift? last) =>
-              last == null ? OpenShiftView(currency: currency) : ShiftSummary(shift: last, currency: currency, onNew: cubit.startNew),
+            PosShiftClosed(:final PosShift? last) => last == null
+                ? OpenShiftView(currency: currency)
+                : ShiftSummary(shift: last, currency: currency, onNew: cubit.startNew),
             PosShiftOpen(:final PosShift shift) => _Till(shift: shift, currency: currency),
           },
         ),
@@ -140,8 +144,9 @@ class _TillState extends State<_Till> {
   Future<ScanResult?> _ringUp(BuildContext on, Product product) async {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final List<Product> variants = _catalog?.variantsOf(product) ?? const <Product>[];
-    final Product? item =
-        variants.isEmpty ? product : await chooseVariant(on, style: product, variants: variants, currency: widget.currency);
+    final Product? item = variants.isEmpty
+        ? product
+        : await chooseVariant(on, style: product, variants: variants, currency: widget.currency);
     if (item == null || !mounted) return null;
     final String name = isolateText(item.fullName);
     if (!_cart.add(CartLine.of(item))) return (ok: false, message: l.scanNoMore(name));
@@ -206,7 +211,8 @@ class _TillState extends State<_Till> {
         if (s is! PosSaleSuccess) return;
         _cart.clear();
         _refresh();
-        RqSheet.show<void>(context: ctx, builder: (_) => SaleDoneSheet(done: s, currency: widget.currency, shopName: _shopName));
+        RqSheet.show<void>(
+            context: ctx, builder: (_) => SaleDoneSheet(done: s, currency: widget.currency, shopName: _shopName));
       },
       builder: (BuildContext ctx, PosSaleState sale) {
         final PosSaleCubit cubit = ctx.read<PosSaleCubit>();
@@ -251,7 +257,12 @@ class _TillState extends State<_Till> {
           BlocBuilder<CartCubit, CartState>(
             builder: (_, CartState c) => c.cart.isEmpty && c.cart.exchange == null
                 ? const SizedBox.shrink()
-                : _CartBar(cart: c.cart, vat: _vat, currency: widget.currency, busy: sale is PosSaleSending, onOpen: _openSale,
+                : _CartBar(
+                    cart: c.cart,
+                    vat: _vat,
+                    currency: widget.currency,
+                    busy: sale is PosSaleSending,
+                    onOpen: _openSale,
                     onCancelExchange: () => _cart.setExchange(null)),
           ),
         ]);
@@ -262,30 +273,38 @@ class _TillState extends State<_Till> {
   Widget _strip(AppLocalizations l) => Padding(
         padding: const EdgeInsetsDirectional.only(start: AppSpacing.lg, end: AppSpacing.xs),
         // Two lines when the text is large.
-        child: SizedBox(width: double.infinity, child: Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: <Widget>[
-            Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
-              Container(width: 8, height: 8, decoration: const BoxDecoration(color: AppColors.positive, shape: BoxShape.circle)),
-              const SizedBox(width: AppSpacing.sm),
-              Flexible(child: Text(l.posShiftOpenedAtTime(formatTime(widget.shift.openedAt)), style: AppTextStyles.caption)),
-            ]),
-            Wrap(children: <Widget>[
-              RqButton.ghost(label: l.tillReturns, size: RqButtonSize.small, expand: false, onPressed: _returns),
-              RqButton.ghost(
-                label: l.tillShiftDrawer,
-                size: RqButtonSize.small,
-                expand: false,
-                onPressed: () => RqSheet.show<void>(
-                  context: context,
-                  title: l.tillShiftDrawer,
-                  builder: (_) => ShiftSheet(shift: widget.shift, cubit: context.read<PosShiftCubit>(), currency: widget.currency),
-                ),
-              ),
-            ]),
-          ],
-        )),
+        child: SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: <Widget>[
+                Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
+                  Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(color: AppColors.positive, shape: BoxShape.circle)),
+                  const SizedBox(width: AppSpacing.sm),
+                  Flexible(
+                      child: Text(l.posShiftOpenedAtTime(formatTime(widget.shift.openedAt)),
+                          style: AppTextStyles.caption)),
+                ]),
+                Wrap(children: <Widget>[
+                  RqButton.ghost(label: l.tillReturns, size: RqButtonSize.small, expand: false, onPressed: _returns),
+                  RqButton.ghost(
+                    label: l.tillShiftDrawer,
+                    size: RqButtonSize.small,
+                    expand: false,
+                    onPressed: () => RqSheet.show<void>(
+                      context: context,
+                      title: l.tillShiftDrawer,
+                      builder: (_) => ShiftSheet(
+                          shift: widget.shift, cubit: context.read<PosShiftCubit>(), currency: widget.currency),
+                    ),
+                  ),
+                ]),
+              ],
+            )),
       );
 
   /// Held sales first, then the shop's own groups.
@@ -295,28 +314,32 @@ class _TillState extends State<_Till> {
           final List<String> groups = _catalog?.collections ?? const <String>[];
           if (held == 0 && groups.isEmpty) return const SizedBox.shrink();
           return Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.sm),
-              child: Row(spacing: AppSpacing.sm, children: <Widget>[
-              if (held > 0)
-                RqChip(
-                  label: l.tillHeldCount(formatNumber(held)),
-                  icon: Icons.pause_rounded,
-                  onTap: () => showHeldSales(context, currency: widget.currency, vat: _vat),
-                ),
-              if (groups.isNotEmpty)
-                for (final String? g in <String?>[null, ...groups])
-                  RqChip(label: g ?? l.tillAllProducts, selected: _collection == g, onTap: () => setState(() => _collection = g)),
-            ]),
-          ));
+              alignment: AlignmentDirectional.centerStart,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.sm),
+                child: Row(spacing: AppSpacing.sm, children: <Widget>[
+                  if (held > 0)
+                    RqChip(
+                      label: l.tillHeldCount(formatNumber(held)),
+                      icon: Icons.pause_rounded,
+                      onTap: () => showHeldSales(context, currency: widget.currency, vat: _vat),
+                    ),
+                  if (groups.isNotEmpty)
+                    for (final String? g in <String?>[null, ...groups])
+                      RqChip(
+                          label: g ?? l.tillAllProducts,
+                          selected: _collection == g,
+                          onTap: () => setState(() => _collection = g)),
+                ]),
+              ));
         },
       );
 
   Widget _products(AppLocalizations l) {
     if (_failure case final Failure f) {
-      return RqErrorState(title: l.loadProductsError, message: failureText(l, f), retryLabel: l.retry, onRetry: _loadCatalog);
+      return RqErrorState(
+          title: l.loadProductsError, message: failureText(l, f), retryLabel: l.retry, onRetry: _loadCatalog);
     }
     final Catalog? catalog = _catalog;
     if (catalog == null) return _ProductGridSkeleton();
@@ -383,7 +406,13 @@ class _TillState extends State<_Till> {
 
 /// What the sale comes to, always in reach. Tap to finish it.
 class _CartBar extends StatelessWidget {
-  const _CartBar({required this.cart, required this.vat, required this.currency, required this.busy, required this.onOpen, required this.onCancelExchange});
+  const _CartBar(
+      {required this.cart,
+      required this.vat,
+      required this.currency,
+      required this.busy,
+      required this.onOpen,
+      required this.onCancelExchange});
   final Cart cart;
   final double vat;
   final String currency;
@@ -400,13 +429,15 @@ class _CartBar extends StatelessWidget {
         const Icon(Icons.swap_horiz_rounded, color: AppColors.brandTeal),
         const SizedBox(width: AppSpacing.md),
         Expanded(
-          child: Text('${l.tillExchangeCredit} · ${formatMoney(cart.exchange!.credit, currencyCode: currency)}', style: AppTextStyles.bodyStrong),
+          child: Text('${l.tillExchangeCredit} · ${formatMoney(cart.exchange!.credit, currencyCode: currency)}',
+              style: AppTextStyles.bodyStrong),
         ),
         RqIconChip(tooltip: l.tillCancelExchange, onTap: onCancelExchange, child: const Icon(Icons.close_rounded)),
       ]);
     } else {
       child = RqButton.primary(
-        label: '${l.tillCurrentSale} (${formatNumber(cart.count)}) · ${formatMoney(cart.due(vat), currencyCode: currency)}',
+        label:
+            '${l.tillCurrentSale} (${formatNumber(cart.count)}) · ${formatMoney(cart.due(vat), currencyCode: currency)}',
         icon: Icons.shopping_cart_outlined,
         size: RqButtonSize.large,
         loading: busy,
@@ -416,7 +447,8 @@ class _CartBar extends StatelessWidget {
     return Padding(
       key: const Key('cartBar'),
       // Sits above the floating bottom bar, or the home indicator.
-      padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, BottomBarInset.of(context) + AppSpacing.sm),
+      padding:
+          EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, BottomBarInset.of(context) + AppSpacing.sm),
       child: child,
     );
   }
@@ -426,8 +458,7 @@ class _ProductGridSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
-      padding: const EdgeInsets.fromLTRB(
-          AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         crossAxisSpacing: AppSpacing.sm,
@@ -472,9 +503,7 @@ class _PaymentCheckingView extends StatelessWidget {
               }
               return Column(
                 children: [
-                  Icon(Icons.hourglass_top_rounded,
-                      size: 64,
-                      color: AppColors.brandStart),
+                  Icon(Icons.hourglass_top_rounded, size: 64, color: AppColors.brandStart),
                   const SizedBox(height: AppSpacing.xl),
                   Text(
                     l.posPaymentUnconfirmed,
@@ -485,9 +514,7 @@ class _PaymentCheckingView extends StatelessWidget {
                   Text(
                     l.posPaymentUnconfirmedMessage,
                     style: AppTextStyles.body.copyWith(
-                      color: isDark
-                          ? AppColors.darkTextSecondary
-                          : AppColors.lightTextSecondary,
+                      color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -526,10 +553,7 @@ class _OrderUnknownView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.help_outline_rounded,
-              size: 64,
-              color: isDark
-                  ? AppColors.darkTextSecondary
-                  : AppColors.lightTextSecondary),
+              size: 64, color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary),
           const SizedBox(height: AppSpacing.xl),
           Text(
             l.posOrderUnknown,
@@ -540,9 +564,7 @@ class _OrderUnknownView extends StatelessWidget {
           Text(
             l.posOrderUnknownMessage,
             style: AppTextStyles.body.copyWith(
-              color: isDark
-                  ? AppColors.darkTextSecondary
-                  : AppColors.lightTextSecondary,
+              color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
             ),
             textAlign: TextAlign.center,
           ),
@@ -609,8 +631,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
               child: RqField(
                 controller: _priceCtrl,
                 hint: l.posUnitPrice,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 inputFormatters: moneyInput,
               ),
             ),
@@ -621,9 +642,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                 controller: _qtyCtrl,
                 hint: l.posQty,
                 keyboardType: TextInputType.number,
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly
-                ],
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               ),
             ),
           ],

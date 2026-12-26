@@ -9,6 +9,5 @@ class DeleteBusinessLogo implements UseCase<Unit, String> {
   final BusinessProfileRepository _repository;
 
   @override
-  Future<Either<Failure, Unit>> call(String businessId) =>
-      _repository.deleteLogo(businessId);
+  Future<Either<Failure, Unit>> call(String businessId) => _repository.deleteLogo(businessId);
 }

@@ -149,7 +149,8 @@ class _ViewState extends State<_View> {
 
   Future<void> _history() async {
     _focus.unfocus();
-    final AiHistoryChoice? choice = await showAiHistory(context, currentId: _cubit.conversationId, onDeleted: (String id) {
+    final AiHistoryChoice? choice =
+        await showAiHistory(context, currentId: _cubit.conversationId, onDeleted: (String id) {
       if (mounted && id == _cubit.conversationId) _newChat();
     });
     if (choice == null || !mounted) return;
@@ -161,10 +162,12 @@ class _ViewState extends State<_View> {
     if (s is! ChatLoaded) return;
     final AppLocalizations l = AppLocalizations.of(context)!;
     if (s.actionNotice case final ChatActionNotice notice) {
-      AppSnackbar.success(context, switch (notice) {
-        ChatActionNotice.done => l.aiActionDone,
-        ChatActionNotice.cancelled => l.aiActionCancelled,
-      });
+      AppSnackbar.success(
+          context,
+          switch (notice) {
+            ChatActionNotice.done => l.aiActionDone,
+            ChatActionNotice.cancelled => l.aiActionCancelled,
+          });
       _cubit.dismissNotice();
     }
     if (s.sendError case final String error) {
@@ -195,50 +198,53 @@ class _ViewState extends State<_View> {
         _toEnd();
       },
       child: Scaffold(
-      appBar: RqAppBar(title: l.aiChatTitle, actions: <Widget>[
-        RqIconChip(tooltip: l.aiHistoryTitle, onTap: _history, child: const Icon(Icons.history_rounded)),
-        BlocSelector<ChatCubit, ChatState, bool>(
-          selector: (ChatState s) => s is ChatLoaded && s.messages.isNotEmpty,
-          builder: (_, bool started) => started
-              ? RqIconChip(tooltip: l.aiNewChat, onTap: _newChat, child: const Icon(Icons.add_comment_outlined))
-              : const SizedBox.shrink(),
-        ),
-      ]),
-      body: SafeArea(
-        top: false,
-        child: BlocConsumer<ChatCubit, ChatState>(
-          listener: _onState,
-          builder: (_, ChatState s) => switch (s) {
-            ChatLoading() => const Padding(padding: AppSpacing.page, child: RqSkeletonList()),
-            ChatError() => RqErrorState(title: l.aiAnswerError, retryLabel: l.aiNewChat, onRetry: _newChat),
-            ChatLoaded() => Column(children: <Widget>[
-                Expanded(child: s.messages.isEmpty ? _Welcome(alerts: _cubit.alerts, onTap: _ask) : _thread(l, s.messages)),
-                for (final String q in _waiting)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(start: AppSpacing.xl, end: AppSpacing.sm),
-                    child: Row(children: <Widget>[
-                      Expanded(
-                        child: Text(l.aiWaitingQuestion(q), style: AppTextStyles.caption, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      ),
-                      IconButton(
-                          tooltip: l.remove,
-                          onPressed: () => setState(() => _waiting.remove(q)),
-                          icon: const Icon(Icons.close_rounded, size: 18)),
-                    ]),
+        appBar: RqAppBar(title: l.aiChatTitle, actions: <Widget>[
+          RqIconChip(tooltip: l.aiHistoryTitle, onTap: _history, child: const Icon(Icons.history_rounded)),
+          BlocSelector<ChatCubit, ChatState, bool>(
+            selector: (ChatState s) => s is ChatLoaded && s.messages.isNotEmpty,
+            builder: (_, bool started) => started
+                ? RqIconChip(tooltip: l.aiNewChat, onTap: _newChat, child: const Icon(Icons.add_comment_outlined))
+                : const SizedBox.shrink(),
+          ),
+        ]),
+        body: SafeArea(
+          top: false,
+          child: BlocConsumer<ChatCubit, ChatState>(
+            listener: _onState,
+            builder: (_, ChatState s) => switch (s) {
+              ChatLoading() => const Padding(padding: AppSpacing.page, child: RqSkeletonList()),
+              ChatError() => RqErrorState(title: l.aiAnswerError, retryLabel: l.aiNewChat, onRetry: _newChat),
+              ChatLoaded() => Column(children: <Widget>[
+                  Expanded(
+                      child:
+                          s.messages.isEmpty ? _Welcome(alerts: _cubit.alerts, onTap: _ask) : _thread(l, s.messages)),
+                  for (final String q in _waiting)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: AppSpacing.xl, end: AppSpacing.sm),
+                      child: Row(children: <Widget>[
+                        Expanded(
+                          child: Text(l.aiWaitingQuestion(q),
+                              style: AppTextStyles.caption, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        ),
+                        IconButton(
+                            tooltip: l.remove,
+                            onPressed: () => setState(() => _waiting.remove(q)),
+                            icon: const Icon(Icons.close_rounded, size: 18)),
+                      ]),
+                    ),
+                  AiComposer(
+                    controller: _text,
+                    focus: _focus,
+                    listening: _listening,
+                    running: s.sending,
+                    onMic: _mic,
+                    onSend: _send,
+                    onStop: _cubit.stop,
                   ),
-                AiComposer(
-                  controller: _text,
-                  focus: _focus,
-                  listening: _listening,
-                  running: s.sending,
-                  onMic: _mic,
-                  onSend: _send,
-                  onStop: _cubit.stop,
-                ),
-              ]),
-          },
+                ]),
+            },
+          ),
         ),
-      ),
       ),
     );
   }
@@ -311,7 +317,8 @@ class _Welcome extends StatelessWidget {
                 child: Row(children: <Widget>[
                   Expanded(child: Text(q, style: AppTextStyles.body)),
                   const SizedBox(width: AppSpacing.sm),
-                  const ExcludeSemantics(child: Icon(Icons.arrow_outward_rounded, size: 18, color: AppColors.brandTeal)),
+                  const ExcludeSemantics(
+                      child: Icon(Icons.arrow_outward_rounded, size: 18, color: AppColors.brandTeal)),
                 ]),
               ),
             ),

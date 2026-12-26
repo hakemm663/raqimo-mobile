@@ -77,8 +77,8 @@ class AttendanceToday {
     return null;
   }
 
-  Duration breaksAt(DateTime now) => breaks.fold(
-      Duration.zero, (Duration sum, AttendanceBreak b) => sum + b.lengthAt(clockOut ?? now));
+  Duration breaksAt(DateTime now) =>
+      breaks.fold(Duration.zero, (Duration sum, AttendanceBreak b) => sum + b.lengthAt(clockOut ?? now));
 
   /// Time worked without breaks. Nothing is counted when the end of the day is unknown.
   Duration workedAt(DateTime now) {
@@ -116,9 +116,7 @@ class AttendanceDay {
 /// two records on one day are added together.
 List<AttendanceDay> lastSevenDays(List<AttendanceDay> rows, DateTime today) => <AttendanceDay>[
       for (int back = 6; back >= 0; back--)
-        rows
-            .where((AttendanceDay r) => _sameDay(r.date, DateTime(today.year, today.month, today.day - back)))
-            .fold(
+        rows.where((AttendanceDay r) => _sameDay(r.date, DateTime(today.year, today.month, today.day - back))).fold(
               AttendanceDay(date: DateTime(today.year, today.month, today.day - back), workedMinutes: 0),
               (AttendanceDay sum, AttendanceDay r) => AttendanceDay(
                 date: sum.date,

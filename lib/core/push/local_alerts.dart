@@ -68,7 +68,9 @@ class LocalAlerts {
   static Map<String, String?> decode(String? payload) {
     try {
       final Object? m = payload == null ? null : jsonDecode(payload);
-      return m is Map ? m.map((Object? k, Object? v) => MapEntry<String, String?>('$k', v?.toString())) : const <String, String?>{};
+      return m is Map
+          ? m.map((Object? k, Object? v) => MapEntry<String, String?>('$k', v?.toString()))
+          : const <String, String?>{};
     } on FormatException {
       return const <String, String?>{};
     }

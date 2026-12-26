@@ -92,8 +92,7 @@ class _ProductsBody extends StatelessWidget {
       listener: (BuildContext context, ProductsState state) {
         if (state is ProductsLoaded) {
           if (state.submission is FormFailure) {
-            AppSnackbar.error(
-                context, (state.submission as FormFailure).message);
+            AppSnackbar.error(context, (state.submission as FormFailure).message);
           } else if (state.submission is FormSuccess) {
             AppSnackbar.success(context, l.saveProduct);
           }
@@ -124,8 +123,7 @@ class _ProductsBody extends StatelessWidget {
           ),
         ProductsLoaded() => _ProductsLoaded(
             state: state,
-            currencyCode: currencyCode ??
-                getIt<BusinessContextCubit>().currencyCode,
+            currencyCode: currencyCode ?? getIt<BusinessContextCubit>().currencyCode,
           ),
       },
     );
@@ -218,24 +216,18 @@ class _ProductsLoadedState extends State<_ProductsLoaded> {
       if (q.isEmpty) return true;
       if (p.name.toLowerCase().contains(q)) return true;
       if (p.nameAr?.toLowerCase().contains(q) ?? false) return true;
-      return s.products.any((Product v) =>
-          v.parentId == p.id && v.name.toLowerCase().contains(q));
+      return s.products.any((Product v) => v.parentId == p.id && v.name.toLowerCase().contains(q));
     }).toList();
   }
 
   /// Variants belonging to [parentId].
-  List<Product> _variantsOf(String parentId) => widget.state.products
-      .where((Product p) => p.parentId == parentId)
-      .toList();
+  List<Product> _variantsOf(String parentId) =>
+      widget.state.products.where((Product p) => p.parentId == parentId).toList();
 
-  int get _lowOrOutCount => widget.state.products
-      .where((Product p) =>
-          p.parentId == null && (p.isLowStock || p.isOutOfStock))
-      .length;
+  int get _lowOrOutCount =>
+      widget.state.products.where((Product p) => p.parentId == null && (p.isLowStock || p.isOutOfStock)).length;
 
-  int get _noCostCount => widget.state.products
-      .where((Product p) => p.parentId == null && p.costPrice == null)
-      .length;
+  int get _noCostCount => widget.state.products.where((Product p) => p.parentId == null && p.costPrice == null).length;
 
   @override
   Widget build(BuildContext context) {
@@ -277,22 +269,17 @@ class _ProductsLoadedState extends State<_ProductsLoaded> {
                   ),
                   const SizedBox(width: 8),
                   _Chip(
-                    label: _lowOrOutCount > 0
-                        ? '${l.productsFilterLowStock} · $_lowOrOutCount'
-                        : l.productsFilterLowStock,
+                    label:
+                        _lowOrOutCount > 0 ? '${l.productsFilterLowStock} · $_lowOrOutCount' : l.productsFilterLowStock,
                     selected: _filter == _ProductFilter.lowOrOut,
-                    onTap: () =>
-                        setState(() => _filter = _ProductFilter.lowOrOut),
+                    onTap: () => setState(() => _filter = _ProductFilter.lowOrOut),
                     accent: AppColors.warning,
                   ),
                   const SizedBox(width: 8),
                   _Chip(
-                    label: _noCostCount > 0
-                        ? '${l.productsFilterNoCost} · $_noCostCount'
-                        : l.productsFilterNoCost,
+                    label: _noCostCount > 0 ? '${l.productsFilterNoCost} · $_noCostCount' : l.productsFilterNoCost,
                     selected: _filter == _ProductFilter.noCost,
-                    onTap: () =>
-                        setState(() => _filter = _ProductFilter.noCost),
+                    onTap: () => setState(() => _filter = _ProductFilter.noCost),
                   ),
                 ],
               ),
@@ -306,9 +293,7 @@ class _ProductsLoadedState extends State<_ProductsLoaded> {
                 padding: const EdgeInsets.only(top: 60),
                 child: RqEmptyState(
                   icon: Icons.search_off_rounded,
-                  title: _search.isNotEmpty
-                      ? l.noResultsForQuery(_search)
-                      : l.noProductsYet,
+                  title: _search.isNotEmpty ? l.noResultsForQuery(_search) : l.noProductsYet,
                 ),
               ),
             )
@@ -317,8 +302,7 @@ class _ProductsLoadedState extends State<_ProductsLoaded> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               sliver: SliverList.separated(
                 itemCount: visible.length,
-                separatorBuilder: (_, __) =>
-                    const RqRowDivider(startInset: 56),
+                separatorBuilder: (_, __) => const RqRowDivider(startInset: 56),
                 itemBuilder: (BuildContext context, int i) {
                   final Product p = visible[i];
                   final int variantCount = _variantsOf(p.id).length;
@@ -329,16 +313,13 @@ class _ProductsLoadedState extends State<_ProductsLoaded> {
                     isLast: i == visible.length - 1,
                     variantCount: variantCount,
                     onTap: () => _openDetail(context, p),
-                    onEdit: () =>
-                        _ProductsBody._showProductForm(context, existing: p),
+                    onEdit: () => _ProductsBody._showProductForm(context, existing: p),
                   );
                 },
               ),
             ),
 
-          SliverPadding(
-              padding:
-                  EdgeInsets.only(bottom: pageBottomPadding(context) + 8)),
+          SliverPadding(padding: EdgeInsets.only(bottom: pageBottomPadding(context) + 8)),
         ],
       ),
     );
@@ -380,4 +361,3 @@ class _Chip extends StatelessWidget {
     );
   }
 }
-

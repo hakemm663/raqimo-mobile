@@ -2,8 +2,7 @@
 // (pure Dart — no Flutter imports)
 // GET /deliveries/{id} returns extra timeline fields.
 
-export '../../../../features/workspace/domain/entities/workspace_entities.dart'
-    show Delivery, GeoPoint;
+export '../../../../features/workspace/domain/entities/workspace_entities.dart' show Delivery, GeoPoint;
 
 class DeliveryDetail {
   const DeliveryDetail({
@@ -44,8 +43,7 @@ class DeliveryDetail {
   final num? cashCollected; // null when no cash-on-delivery
 
   bool get onTheWay => status == 'picked_up' || status == 'in_transit';
-  bool get isOpen =>
-      !(status == 'delivered' || status == 'cancelled' || status == 'failed');
+  bool get isOpen => !(status == 'delivered' || status == 'cancelled' || status == 'failed');
 }
 
 /// All statuses accepted by DeliveryProgressDto (openapi.json verified).

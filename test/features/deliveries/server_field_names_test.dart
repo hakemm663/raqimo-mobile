@@ -26,7 +26,12 @@ void main() {
   test('a delivery reads when the courier was last seen and who set the pin', () async {
     final Delivery d = (await WorkspaceRemoteDataSource(_Client(<String, dynamic>{
       'data': <dynamic>[
-        <String, dynamic>{'id': 'd', 'status': 'in_transit', 'last_seen_at': '2026-12-25T06:00:00Z', 'dest_source': 'customer'},
+        <String, dynamic>{
+          'id': 'd',
+          'status': 'in_transit',
+          'last_seen_at': '2026-12-25T06:00:00Z',
+          'dest_source': 'customer'
+        },
       ],
     })).deliveries(mine: false, active: true))
         .single;

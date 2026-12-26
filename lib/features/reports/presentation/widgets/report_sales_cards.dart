@@ -56,7 +56,9 @@ class PipelineCard extends StatelessWidget {
                     color: AppColors.brandBlue,
                     colors: <Color>[
                       for (final s in o.stages)
-                        s.stage == DealStage.negotiation || s.stage == DealStage.proposal ? AppColors.brandTeal : stageColor(s.stage),
+                        s.stage == DealStage.negotiation || s.stage == DealStage.proposal
+                            ? AppColors.brandTeal
+                            : stageColor(s.stage),
                     ],
                   ),
                 ],

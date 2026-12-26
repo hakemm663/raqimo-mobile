@@ -21,8 +21,8 @@ class SalariesPage extends StatelessWidget {
 
   Future<void> _pay(BuildContext context, List<PayrollLine> due) async {
     final SalariesCubit cubit = context.read<SalariesCubit>();
-    final bool? saved = await Navigator.of(context, rootNavigator: true)
-        .push<bool>(MaterialPageRoute<bool>(builder: (_) => PaySalariesPage(cubit: cubit, people: due, currency: currency)));
+    final bool? saved = await Navigator.of(context, rootNavigator: true).push<bool>(
+        MaterialPageRoute<bool>(builder: (_) => PaySalariesPage(cubit: cubit, people: due, currency: currency)));
     if (saved == true && context.mounted) AppSnackbar.success(context, AppLocalizations.of(context)!.salSaved);
   }
 
@@ -64,12 +64,15 @@ class SalariesPage extends StatelessWidget {
                       onTap: () => cubit.show(DateTime(cubit.month.year, cubit.month.month - 1)),
                       child: const Icon(Icons.chevron_left_rounded),
                     ),
-                    Expanded(child: Text(formatMonth(cubit.month), textAlign: TextAlign.center, style: AppTextStyles.title)),
+                    Expanded(
+                        child: Text(formatMonth(cubit.month), textAlign: TextAlign.center, style: AppTextStyles.title)),
                     Visibility.maintain(
                       visible: !cubit.isThisMonth,
                       child: RqIconChip(
                         tooltip: l.salNextMonth,
-                        onTap: cubit.isThisMonth ? null : () => cubit.show(DateTime(cubit.month.year, cubit.month.month + 1)),
+                        onTap: cubit.isThisMonth
+                            ? null
+                            : () => cubit.show(DateTime(cubit.month.year, cubit.month.month + 1)),
                         child: const Icon(Icons.chevron_right_rounded),
                       ),
                     ),
@@ -79,8 +82,11 @@ class SalariesPage extends StatelessWidget {
               switch (s) {
                 FixedState<MonthPayroll>(:final Failure failure?) => SliverFillRemaining(
                     hasScrollBody: false,
-                    child:
-                        RqErrorState(title: l.salLoadError, message: failureText(l, failure), retryLabel: l.retry, onRetry: cubit.load),
+                    child: RqErrorState(
+                        title: l.salLoadError,
+                        message: failureText(l, failure),
+                        retryLabel: l.retry,
+                        onRetry: cubit.load),
                   ),
                 FixedState<MonthPayroll>(data: null) => const SliverPadding(
                     padding: AppSpacing.page, sliver: SliverToBoxAdapter(child: RqSkeleton(height: 260, radius: 20))),
@@ -107,7 +113,8 @@ class SalariesPage extends StatelessWidget {
               const SizedBox(height: AppSpacing.xs),
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(formatMoney(amount, currencyCode: currency), style: AppTextStyles.title.copyWith(color: color)),
+                child: Text(formatMoney(amount, currencyCode: currency),
+                    style: AppTextStyles.title.copyWith(color: color)),
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(l.salPeople(formatNumber(people)), style: AppTextStyles.caption),
@@ -121,7 +128,8 @@ class SalariesPage extends StatelessWidget {
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
             total(l.salPaid, p.paidTotal, paid.length, AppColors.positive),
             const SizedBox(width: AppSpacing.md),
-            total(l.salDue, p.dueTotal, due.length, due.isEmpty ? Theme.of(context).colorScheme.onSurface : AppColors.warning),
+            total(l.salDue, p.dueTotal, due.length,
+                due.isEmpty ? Theme.of(context).colorScheme.onSurface : AppColors.warning),
           ]),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -130,7 +138,8 @@ class SalariesPage extends StatelessWidget {
         if (due.isNotEmpty) RqButton.primary(label: l.salRecord, onPressed: () => _pay(context, due)),
         if (p.withoutSalary > 0) ...<Widget>[
           const SizedBox(height: AppSpacing.sm),
-          Text(l.salNoSalary(formatNumber(p.withoutSalary)), style: AppTextStyles.caption.copyWith(color: AppColors.warning)),
+          Text(l.salNoSalary(formatNumber(p.withoutSalary)),
+              style: AppTextStyles.caption.copyWith(color: AppColors.warning)),
         ],
         const SizedBox(height: AppSpacing.md),
         RqCard(
@@ -140,7 +149,8 @@ class SalariesPage extends StatelessWidget {
               if (i > 0) const RqRowDivider(startInset: 68),
               RqListRow(
                 leading: RqIconTile(
-                    initials: e.name.characters.first.toUpperCase(), color: e.isPaid ? AppColors.positive : AppColors.warning),
+                    initials: e.name.characters.first.toUpperCase(),
+                    color: e.isPaid ? AppColors.positive : AppColors.warning),
                 title: isolateText(e.name),
                 subtitle: <String>[
                   if (e.job?.trim().isNotEmpty ?? false) isolateText(e.job!),
@@ -186,7 +196,8 @@ class _PaySalariesPageState extends State<PaySalariesPage> {
   bool _busy = false;
   Failure? _failure;
 
-  static String _text(double? v) => v == null ? '' : (v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(2));
+  static String _text(double? v) =>
+      v == null ? '' : (v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(2));
 
   @override
   void dispose() {
@@ -198,7 +209,8 @@ class _PaySalariesPageState extends State<PaySalariesPage> {
   }
 
   List<PayLine> get _lines => <PayLine>[
-        for (final r in _rows) (employeeId: r.person.employeeId, gross: numberOf(r.gross) ?? 0, deductions: numberOf(r.deductions) ?? 0),
+        for (final r in _rows)
+          (employeeId: r.person.employeeId, gross: numberOf(r.gross) ?? 0, deductions: numberOf(r.deductions) ?? 0),
       ];
 
   Future<void> _save() async {
@@ -255,14 +267,22 @@ class _PaySalariesPageState extends State<PaySalariesPage> {
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
                     Expanded(
                       child: RqField(
-                          controller: row.gross, label: l.salSalary, hint: '0', keyboardType: keyboard,
-                          inputFormatters: numberInput(), onChanged: (_) => setState(() {})),
+                          controller: row.gross,
+                          label: l.salSalary,
+                          hint: '0',
+                          keyboardType: keyboard,
+                          inputFormatters: numberInput(),
+                          onChanged: (_) => setState(() {})),
                     ),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: RqField(
-                        controller: row.deductions, label: l.salDeductions, hint: '0', keyboardType: keyboard,
-                        inputFormatters: numberInput(), onChanged: (_) => setState(() {}),
+                        controller: row.deductions,
+                        label: l.salDeductions,
+                        hint: '0',
+                        keyboardType: keyboard,
+                        inputFormatters: numberInput(),
+                        onChanged: (_) => setState(() {}),
                         errorText: lines[i - 1].deductions > lines[i - 1].gross ? l.salTooMuch : null,
                       ),
                     ),
@@ -277,14 +297,17 @@ class _PaySalariesPageState extends State<PaySalariesPage> {
           minimum: const EdgeInsets.only(bottom: AppSpacing.lg),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 0),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: <Widget>[
-              if (_failure != null) RqInlineError(failureText(l, _failure!)),
-              RqButton.primary(
-                label: '${l.salRecord} · ${formatMoney(total, currencyCode: widget.currency)}',
-                loading: _busy,
-                onPressed: ok ? _save : null,
-              ),
-            ]),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (_failure != null) RqInlineError(failureText(l, _failure!)),
+                  RqButton.primary(
+                    label: '${l.salRecord} · ${formatMoney(total, currencyCode: widget.currency)}',
+                    loading: _busy,
+                    onPressed: ok ? _save : null,
+                  ),
+                ]),
           ),
         ),
       ]),

@@ -31,8 +31,8 @@ Future<PickedPhoto?> pickPhoto(BuildContext context,
   if (source == null) return null;
   try {
     // A smaller JPEG: still readable, and quick to upload.
-    final XFile? photo =
-        await (picker ?? ImagePicker()).pickImage(source: source, maxWidth: 1600, imageQuality: 80, requestFullMetadata: false);
+    final XFile? photo = await (picker ?? ImagePicker())
+        .pickImage(source: source, maxWidth: 1600, imageQuality: 80, requestFullMetadata: false);
     if (photo == null) return null;
     final List<int> bytes = await photo.readAsBytes();
     if (bytes.length > maxBytes) {

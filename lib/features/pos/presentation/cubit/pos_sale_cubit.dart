@@ -50,7 +50,11 @@ class PosSaleCubit extends Cubit<PosSaleState> {
     Failure? failure;
     if (p.exchange case final ExchangeDraft x) {
       (await _exchange(PosExchangeParams(
-              returnOrderId: x.orderId, lines: x.lines, newOrderId: orderId, method: p.paymentMethod, reason: x.reason)))
+              returnOrderId: x.orderId,
+              lines: x.lines,
+              newOrderId: orderId,
+              method: p.paymentMethod,
+              reason: x.reason)))
           .fold((Failure f) => failure = f, (PosExchange e) => swap = e);
     } else {
       failure = (await _checkout(orderId, p)).getLeft().toNullable();

@@ -32,7 +32,11 @@ class CreateExpenseState {
   final bool? savedWithReceipt;
 
   bool get canSubmit =>
-      description.trim().isNotEmpty && amount > 0 && !saving && savedWithReceipt == null && reading != ReceiptReading.busy;
+      description.trim().isNotEmpty &&
+      amount > 0 &&
+      !saving &&
+      savedWithReceipt == null &&
+      reading != ReceiptReading.busy;
 
   /// [failure] lasts until the next change.
   CreateExpenseState copyWith({

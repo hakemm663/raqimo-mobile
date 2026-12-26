@@ -67,5 +67,4 @@ const List<String> kTaskPriorities = <String>['urgent', 'high', 'medium', 'low',
 const List<String> kTaskStatuses = <String>['todo', 'in_progress', 'review', 'blocked', 'done'];
 
 /// Progress text for a checklist of subtasks.
-String checklistText(AppLocalizations l, ({int done, int total}) c) =>
-    l.taskChecklistProgress(c.done, c.total);
+String checklistText(AppLocalizations l, ({int done, int total}) c) => l.taskChecklistProgress(c.done, c.total);

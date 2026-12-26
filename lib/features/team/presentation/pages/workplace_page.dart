@@ -85,9 +85,8 @@ class _WorkplaceEditorState extends State<_WorkplaceEditor> {
           }
           _seed(s);
           final LatLng? center = _center;
-          final CompanyGeofence? draft = center == null
-              ? null
-              : CompanyGeofence(lat: center.latitude, lng: center.longitude, radiusM: _radius);
+          final CompanyGeofence? draft =
+              center == null ? null : CompanyGeofence(lat: center.latitude, lng: center.longitude, radiusM: _radius);
           return Column(children: <Widget>[
             Expanded(
               child: Stack(children: <Widget>[
@@ -182,7 +181,12 @@ class _WorkplaceEditorState extends State<_WorkplaceEditor> {
 }
 
 class _SearchBox extends StatelessWidget {
-  const _SearchBox({required this.controller, required this.results, required this.onSubmitted, required this.onClear, required this.onPick});
+  const _SearchBox(
+      {required this.controller,
+      required this.results,
+      required this.onSubmitted,
+      required this.onClear,
+      required this.onPick});
   final TextEditingController controller;
   final List<AddressResult> results;
   final ValueChanged<String> onSubmitted;
@@ -216,7 +220,13 @@ class _SearchBox extends StatelessWidget {
 }
 
 class _Controls extends StatelessWidget {
-  const _Controls({required this.radius, required this.busy, required this.onRadius, required this.onUseLocation, required this.onSave, required this.placed});
+  const _Controls(
+      {required this.radius,
+      required this.busy,
+      required this.onRadius,
+      required this.onUseLocation,
+      required this.onSave,
+      required this.placed});
   final int radius;
   final bool busy;
   final ValueChanged<int> onRadius;
@@ -236,7 +246,8 @@ class _Controls extends StatelessWidget {
         border: Border(top: BorderSide(color: dark ? AppColors.darkBorder : AppColors.lightBorder)),
       ),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
-        Text(placed ? l.teamWorkplaceMoveHint : l.teamWorkplacePickFirst, style: AppTextStyles.caption.copyWith(color: soft)),
+        Text(placed ? l.teamWorkplaceMoveHint : l.teamWorkplacePickFirst,
+            style: AppTextStyles.caption.copyWith(color: soft)),
         const SizedBox(height: AppSpacing.sm),
         Row(children: <Widget>[
           Text(l.teamRadius, style: AppTextStyles.bodyStrong),

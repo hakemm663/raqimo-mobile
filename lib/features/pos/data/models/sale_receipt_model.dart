@@ -23,11 +23,13 @@ SaleReceipt saleReceiptFromJson(Map<String, dynamic> j) {
     vat: _d(j['vatAmount']),
     total: _d(j['total']),
     payments: <({String method, double amount})>[
-      for (final Map<dynamic, dynamic> p in (j['payments'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<dynamic, dynamic>>())
+      for (final Map<dynamic, dynamic> p
+          in (j['payments'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<dynamic, dynamic>>())
         (method: p['method'] as String? ?? 'other', amount: _d(p['amount'])),
     ],
     items: <({String name, double quantity, double total})>[
-      for (final Map<dynamic, dynamic> i in (j['items'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<dynamic, dynamic>>())
+      for (final Map<dynamic, dynamic> i
+          in (j['items'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<dynamic, dynamic>>())
         (name: i['description'] as String? ?? '', quantity: _d(i['quantity']), total: _d(i['lineTotal'])),
     ],
   );

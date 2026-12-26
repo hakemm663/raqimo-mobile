@@ -34,10 +34,12 @@ class StockRepositoryImpl implements StockRepository {
   Future<Either<Failure, Unit>> record(StockChange change) => _do(() => _remote.addMovement(change));
 
   @override
-  Future<Either<Failure, List<StockBatch>>> getBatches({required int withinDays}) => _try(() => _remote.getBatches(withinDays: withinDays));
+  Future<Either<Failure, List<StockBatch>>> getBatches({required int withinDays}) =>
+      _try(() => _remote.getBatches(withinDays: withinDays));
 
   @override
-  Future<Either<Failure, Unit>> receiveBatches(List<ReceiveBatchItem> items) => _do(() => _remote.receiveBatches(items));
+  Future<Either<Failure, Unit>> receiveBatches(List<ReceiveBatchItem> items) =>
+      _do(() => _remote.receiveBatches(items));
 
   @override
   Future<Either<Failure, Unit>> writeOffBatch(String batchId) => _do(() => _remote.writeOffBatch(batchId));

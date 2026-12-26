@@ -28,6 +28,7 @@ import 'package:raqimo/features/workspace/domain/usecases/workspace_usecases.dar
 import 'package:raqimo/l10n/app_localizations.dart';
 
 final GlobalKey _shot = GlobalKey();
+
 /// Noon today, so the tests read the same just after midnight.
 final DateTime _now = DateUtils.dateOnly(DateTime.now()).add(const Duration(hours: 12));
 DateTime _ago({int days = 0, int minutes = 0}) => _now.subtract(Duration(days: days, minutes: minutes));
@@ -44,25 +45,54 @@ GoRouter _router(String at) => GoRouter(initialLocation: at, routes: <RouteBase>
 
 /// A one-pixel PNG.
 final List<int> _dot = <int>[
-  0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D, 0x49, 0x48, 0x44, 0x52, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 0x1F, //
-  0x15, 0xC4, 0x89, 0, 0, 0, 0x0D, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0, 1, 0, 0, 5, 0, 1, 0x0D, 0x0A, 0x2D, 0xB4, 0, 0, 0, //
+  0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D, 0x49, 0x48, 0x44, 0x52, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6,
+  0, 0, 0, 0x1F, //
+  0x15, 0xC4, 0x89, 0, 0, 0, 0x0D, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0, 1, 0, 0, 5, 0, 1, 0x0D, 0x0A, 0x2D,
+  0xB4, 0, 0, 0, //
   0, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
 ];
 
 Chat _chat(String id, String? name,
-        {ChatPlatform on = ChatPlatform.whatsapp, bool window = true, DateTime? person, int unread = 0, int? waits,
-        bool open = true, bool needs = false, String? preview, String? who}) =>
+        {ChatPlatform on = ChatPlatform.whatsapp,
+        bool window = true,
+        DateTime? person,
+        int unread = 0,
+        int? waits,
+        bool open = true,
+        bool needs = false,
+        String? preview,
+        String? who}) =>
     Chat(
-      id: id, platform: on, name: name, isOpen: open, windowOpen: window, personUntil: person, unread: unread,
-      waitingMinutes: waits, needsPerson: needs, handoffReason: needs ? 'Asks for a discount' : null, preview: preview,
-      lastAt: _ago(minutes: waits ?? 90), windowClosesAt: window ? _now.add(const Duration(hours: 5)) : null,
-      customerId: 'c1', aiOn: true, assigneeId: who, channelName: 'Sample Shop');
+        id: id,
+        platform: on,
+        name: name,
+        isOpen: open,
+        windowOpen: window,
+        personUntil: person,
+        unread: unread,
+        waitingMinutes: waits,
+        needsPerson: needs,
+        handoffReason: needs ? 'Asks for a discount' : null,
+        preview: preview,
+        lastAt: _ago(minutes: waits ?? 90),
+        windowClosesAt: window ? _now.add(const Duration(hours: 5)) : null,
+        customerId: 'c1',
+        aiOn: true,
+        assigneeId: who,
+        channelName: 'Sample Shop');
 
 ChatMessage _m(String id, ChatAuthor by, String? text,
         {MessageStatus? status, DateTime? at, String kind = 'text', String? theirs, String? error, String? media}) =>
     ChatMessage(
-      id: id, author: by, kind: kind, text: text, at: at ?? _ago(minutes: 30), customerReaction: theirs, error: error, mediaUrl: media,
-      status: status ?? (by == ChatAuthor.customer ? MessageStatus.received : MessageStatus.read));
+        id: id,
+        author: by,
+        kind: kind,
+        text: text,
+        at: at ?? _ago(minutes: 30),
+        customerReaction: theirs,
+        error: error,
+        mediaUrl: media,
+        status: status ?? (by == ChatAuthor.customer ? MessageStatus.received : MessageStatus.read));
 
 class _Inbox implements InboxRepository {
   InboxSetup setup = (connected: true, aiReady: true, broken: const <String>[]);
@@ -70,15 +100,18 @@ class _Inbox implements InboxRepository {
     _chat('mona', 'Mona Adel', unread: 2, waits: 130, needs: true, preview: 'Is the blue one in stock?', who: 'u'),
     _chat('omar', 'عمر سمير', on: ChatPlatform.instagram, waits: 12, preview: 'بكام التوصيل؟'),
     _chat('late', 'Karim Samir', window: false, preview: 'Thank you'),
-    _chat('insta', null, on: ChatPlatform.messenger, window: false, person: _now.add(const Duration(days: 3)), preview: null),
+    _chat('insta', null,
+        on: ChatPlatform.messenger, window: false, person: _now.add(const Duration(days: 3)), preview: null),
   ];
   List<ChatMessage> messages = <ChatMessage>[
     _m('1', ChatAuthor.customer, 'Hello, do you deliver to Maadi?', at: _ago(days: 1, minutes: 60)),
     _m('2', ChatAuthor.team, 'Yes, every day until 9 pm.', at: _ago(days: 1, minutes: 50), theirs: '👍'),
     _m('3', ChatAuthor.customer, 'تمام، اللون الأزرق متوفر؟'),
     _m('4', ChatAuthor.customer, null, kind: 'audio', media: 'https://example.test/a.ogg'),
-    _m('5', ChatAuthor.team, 'Let me check', status: MessageStatus.failed, error: 'Number not on WhatsApp', at: _ago(minutes: 20)),
-    _m('6', ChatAuthor.ai, 'Yes, the blue one is in stock. Shall I keep one for you?', status: MessageStatus.suggestion, at: _ago(minutes: 10)),
+    _m('5', ChatAuthor.team, 'Let me check',
+        status: MessageStatus.failed, error: 'Number not on WhatsApp', at: _ago(minutes: 20)),
+    _m('6', ChatAuthor.ai, 'Yes, the blue one is in stock. Shall I keep one for you?',
+        status: MessageStatus.suggestion, at: _ago(minutes: 10)),
   ];
   final List<String> calls = <String>[];
   Failure? fails;
@@ -93,7 +126,8 @@ class _Inbox implements InboxRepository {
   @override
   Future<Either<Failure, InboxSetup>> getSetup() async => right(setup);
   @override
-  Future<Either<Failure, List<Chat>>> getChats(ChatFilter filter, {ChatPlatform? platform, String? search, required int max}) async {
+  Future<Either<Failure, List<Chat>>> getChats(ChatFilter filter,
+      {ChatPlatform? platform, String? search, required int max}) async {
     if (fails case final Failure f) return left(f);
     calls.add('list ${filter.name} ${platform?.name ?? '-'} $search');
     return right(chats);
@@ -110,16 +144,21 @@ class _Inbox implements InboxRepository {
       right((chat: chats.firstWhere((Chat c) => c.id == id), messages: List<ChatMessage>.of(messages)));
   @override
   Future<Either<Failure, Unit>> markRead(String id) {
-    chats = <Chat>[for (final Chat c in chats) c.id == id ? _chat(id, c.name, waits: c.waitingMinutes, needs: c.needsPerson, who: c.assigneeId) : c];
+    chats = <Chat>[
+      for (final Chat c in chats)
+        c.id == id ? _chat(id, c.name, waits: c.waitingMinutes, needs: c.needsPerson, who: c.assigneeId) : c
+    ];
     return _log('read $id');
   }
 
   @override
   Future<Either<Failure, Unit>> sendText(String id, String text) => _log('send $id $text');
   @override
-  Future<Either<Failure, Unit>> sendPhoto(String id, ChatPhoto p, {String? caption}) => _log('photo $id ${p.contentType} $caption');
+  Future<Either<Failure, Unit>> sendPhoto(String id, ChatPhoto p, {String? caption}) =>
+      _log('photo $id ${p.contentType} $caption');
   @override
-  Future<Either<Failure, Unit>> sendTemplate(String id, ChatTemplate t, List<String> v) => _log('template $id ${t.name} $v');
+  Future<Either<Failure, Unit>> sendTemplate(String id, ChatTemplate t, List<String> v) =>
+      _log('template $id ${t.name} $v');
   @override
   Future<Either<Failure, Unit>> sendSuggestion(String id, {String? text}) => _log('approve $id $text');
   @override
@@ -152,7 +191,8 @@ class _Inbox implements InboxRepository {
 }
 
 class _Business extends Cubit<BusinessContextState> implements BusinessContextCubit {
-  _Business() : super(const BusinessContextLoaded(businessId: 'b', businessName: 'Sample', allBusinesses: <BusinessSummary>[]));
+  _Business()
+      : super(const BusinessContextLoaded(businessId: 'b', businessName: 'Sample', allBusinesses: <BusinessSummary>[]));
   @override
   String get currencyCode => 'EGP';
   @override
@@ -173,7 +213,8 @@ class _Workspace implements WorkspaceRepository {
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
-Future<void> _pump(WidgetTester tester, String at, {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
+Future<void> _pump(WidgetTester tester, String at,
+    {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
   tester.platformDispatcher.textScaleFactorTestValue = text;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   tester.view
@@ -200,7 +241,8 @@ Future<void> _save(WidgetTester tester, String name) async {
   final String? dir = Platform.environment['SCREENS_DIR'];
   if (dir == null) return;
   await tester.runAsync(() async {
-    final ui.Image image = await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
+    final ui.Image image =
+        await (_shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
     final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
@@ -254,26 +296,47 @@ void main() {
     test('what may be sent follows the platform and the server', () {
       expect(_chat('a', 'A').rule(_now), ReplyRule.open);
       expect(_chat('a', 'A', window: false).rule(_now), ReplyRule.templateOnly);
-      expect(_chat('a', 'A', on: ChatPlatform.instagram, window: false, person: _now.add(const Duration(hours: 1))).rule(_now),
+      expect(
+          _chat('a', 'A', on: ChatPlatform.instagram, window: false, person: _now.add(const Duration(hours: 1)))
+              .rule(_now),
           ReplyRule.personOnly);
-      expect(_chat('a', 'A', on: ChatPlatform.messenger, window: false, person: _ago(minutes: 1)).rule(_now), ReplyRule.closed);
+      expect(_chat('a', 'A', on: ChatPlatform.messenger, window: false, person: _ago(minutes: 1)).rule(_now),
+          ReplyRule.closed);
     });
 
     test('server rows and queries', () {
       final Chat c = chatFromJson(<String, dynamic>{
-        'id': 'x', 'platform': 'instagram', 'display_name': null, 'status': 'open', 'unread_count': 3, 'window_open': false,
-        'human_agent_until': '2030-01-01T00:00:00Z', 'waiting_minutes': 7, 'ai_paused': true,
+        'id': 'x',
+        'platform': 'instagram',
+        'display_name': null,
+        'status': 'open',
+        'unread_count': 3,
+        'window_open': false,
+        'human_agent_until': '2030-01-01T00:00:00Z',
+        'waiting_minutes': 7,
+        'ai_paused': true,
         'ai_summary': <String, dynamic>{'handoff': true, 'reason': 'Price'},
-        'channel': <String, dynamic>{'name': 'Shop', 'ai_mode': 'suggest'}, 'customer': <String, dynamic>{'name': 'Mona'},
+        'channel': <String, dynamic>{'name': 'Shop', 'ai_mode': 'suggest'},
+        'customer': <String, dynamic>{'name': 'Mona'},
       });
       expect((c.name, c.unread, c.waitingMinutes, c.needsPerson, c.aiOn, c.aiPaused), ('Mona', 3, 7, true, true, true));
-      Map<String, dynamic> row(String status, {String by = 'agent'}) =>
-          <String, dynamic>{'id': 'm', 'direction': 'out', 'author': by, 'status': status, 'created_at': '2026-12-01T10:00:00Z'};
+      Map<String, dynamic> row(String status, {String by = 'agent'}) => <String, dynamic>{
+            'id': 'm',
+            'direction': 'out',
+            'author': by,
+            'status': status,
+            'created_at': '2026-12-01T10:00:00Z'
+          };
       expect(messageFromJson(row('discarded')), isNull);
       expect(messageFromJson(row('pending_approval', by: 'ai'))!.status, MessageStatus.suggestion);
       expect(chatQuery(ChatFilter.done, null, ' '), <String, String?>{'status': 'closed'});
-      expect(chatQuery(ChatFilter.waiting, ChatPlatform.whatsapp, 'mo'),
-          <String, String?>{'status': 'open', 'waiting': 'true', 'sort': 'waiting', 'platform': 'whatsapp', 'search': 'mo'});
+      expect(chatQuery(ChatFilter.waiting, ChatPlatform.whatsapp, 'mo'), <String, String?>{
+        'status': 'open',
+        'waiting': 'true',
+        'sort': 'waiting',
+        'platform': 'whatsapp',
+        'search': 'mo'
+      });
     });
   });
 

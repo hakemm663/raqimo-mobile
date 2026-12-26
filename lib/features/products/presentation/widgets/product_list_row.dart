@@ -28,13 +28,11 @@ class ProductListRow extends StatelessWidget {
   final VoidCallback onEdit;
   final bool isFirst;
   final bool isLast;
+
   /// Number of variant children. When > 0, shows an "N options" badge.
   final int variantCount;
 
-  bool get _isService =>
-      product.unit == 'service' ||
-      product.unit == 'hour' ||
-      product.unit == 'day';
+  bool get _isService => product.unit == 'service' || product.unit == 'hour' || product.unit == 'day';
 
   @override
   Widget build(BuildContext context) {
@@ -48,8 +46,7 @@ class ProductListRow extends StatelessWidget {
       bottom: isLast ? const Radius.circular(14) : Radius.zero,
     );
 
-    final Color surface =
-        isDark ? AppColors.darkSurface : AppColors.lightSurface;
+    final Color surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
 
     return Material(
       color: surface,
@@ -75,10 +72,7 @@ class ProductListRow extends StatelessWidget {
                       Expanded(
                         child: Text(
                           product.name,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(fontWeight: FontWeight.w600),
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -94,9 +88,7 @@ class ProductListRow extends StatelessWidget {
                         const SizedBox(width: 6),
                         ProductSmallBadge(
                             label: l.productsInactive,
-                            color: isDark
-                                ? AppColors.darkTextTertiary
-                                : AppColors.lightTextSecondary),
+                            color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextSecondary),
                       ],
                     ]),
                     const SizedBox(height: 2),
@@ -109,15 +101,10 @@ class ProductListRow extends StatelessWidget {
                       )
                     else ...<Widget>[
                       Text(
-                        formatMoney(product.unitPrice,
-                            currencyCode: currencyCode),
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(fontWeight: FontWeight.w700),
+                        formatMoney(product.unitPrice, currencyCode: currencyCode),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
                       ),
-                      if (product.trackStock == true &&
-                          product.stockQty != null) ...<Widget>[
+                      if (product.trackStock == true && product.stockQty != null) ...<Widget>[
                         const SizedBox(height: 4),
                         Row(children: <Widget>[
                           Expanded(
@@ -130,24 +117,14 @@ class ProductListRow extends StatelessWidget {
                           const SizedBox(width: 6),
                           if (isOut)
                             // Out of stock is amber, never red (red = delete/error).
-                            ProductSmallBadge(
-                                label: l.productsOutOfStockBadge,
-                                color: AppColors.warning)
+                            ProductSmallBadge(label: l.productsOutOfStockBadge, color: AppColors.warning)
                           else if (isLow)
-                            ProductSmallBadge(
-                                label: l.productsLowStockBadge,
-                                color: AppColors.warning)
+                            ProductSmallBadge(label: l.productsLowStockBadge, color: AppColors.warning)
                           else
                             Text(
-                              l.productsQtyLeft(
-                                  formatNumber(product.stockQty!)),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelSmall
-                                  ?.copyWith(
-                                    color: isDark
-                                        ? AppColors.darkTextSecondary
-                                        : AppColors.lightTextSecondary,
+                              l.productsQtyLeft(formatNumber(product.stockQty!)),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                    color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
                                   ),
                             ),
                         ]),
@@ -160,9 +137,7 @@ class ProductListRow extends StatelessWidget {
               Icon(
                 Icons.chevron_right_rounded,
                 size: 20,
-                color: isDark
-                    ? AppColors.darkTextTertiary
-                    : AppColors.lightTextSecondary,
+                color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextSecondary,
               ),
             ],
           ),
@@ -174,8 +149,7 @@ class ProductListRow extends StatelessWidget {
 
 /// Tiny tinted label — used for "Low stock", "Out of stock", "Inactive".
 class ProductSmallBadge extends StatelessWidget {
-  const ProductSmallBadge(
-      {required this.label, required this.color, super.key});
+  const ProductSmallBadge({required this.label, required this.color, super.key});
   final String label;
   final Color color;
 
@@ -188,10 +162,7 @@ class ProductSmallBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Text(label,
-          style: Theme.of(context)
-              .textTheme
-              .labelSmall
-              ?.copyWith(color: color, fontWeight: FontWeight.w600)),
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color, fontWeight: FontWeight.w600)),
     );
   }
 }

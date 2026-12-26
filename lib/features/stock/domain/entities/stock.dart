@@ -46,7 +46,13 @@ class StockMovement {
 
 /// Stock received together, with one expiry date.
 class StockBatch {
-  const StockBatch({required this.id, required this.productId, required this.productName, required this.left, required this.expires, this.number});
+  const StockBatch(
+      {required this.id,
+      required this.productId,
+      required this.productName,
+      required this.left,
+      required this.expires,
+      this.number});
   final String id;
   final String productId;
   final String productName;
@@ -55,13 +61,15 @@ class StockBatch {
   final String? number;
 
   /// Below 0 once it expired; 0 on its last day.
-  int daysLeft(DateTime now) =>
-      DateTime.utc(expires.year, expires.month, expires.day).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
+  int daysLeft(DateTime now) => DateTime.utc(expires.year, expires.month, expires.day)
+      .difference(DateTime.utc(now.year, now.month, now.day))
+      .inDays;
 }
 
 /// A delivery line for a product that keeps expiry dates.
 class ReceiveBatchItem {
-  const ReceiveBatchItem({required this.productId, required this.quantity, required this.expires, this.number, this.cost, this.note});
+  const ReceiveBatchItem(
+      {required this.productId, required this.quantity, required this.expires, this.number, this.cost, this.note});
   final String productId;
   final double quantity;
   final DateTime expires;

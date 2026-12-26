@@ -11,16 +11,12 @@ import 'presentation/cubit/new_delivery_cubit.dart';
 /// Call this once from your DI setup.
 void registerDeliveries(GetIt getIt) {
   getIt
-    ..registerLazySingleton<DeliveryDetailRemoteDataSource>(
-        () => DeliveryDetailRemoteDataSource(getIt()))
-    ..registerLazySingleton<DeliveryDetailRepository>(
-        () => DeliveryDetailRepositoryImpl(getIt()))
+    ..registerLazySingleton<DeliveryDetailRemoteDataSource>(() => DeliveryDetailRemoteDataSource(getIt()))
+    ..registerLazySingleton<DeliveryDetailRepository>(() => DeliveryDetailRepositoryImpl(getIt()))
     ..registerLazySingleton<GetDeliveryDetail>(() => GetDeliveryDetail(getIt()))
     ..registerLazySingleton<AssignDelivery>(() => AssignDelivery(getIt()))
     ..registerLazySingleton<ProgressDelivery>(() => ProgressDelivery(getIt()))
     ..registerLazySingleton<CreateDelivery>(() => CreateDelivery(getIt()))
-    ..registerFactory<NewDeliveryCubit>(
-        () => NewDeliveryCubit(getIt(), getIt(), getIt(), getIt()))
-    ..registerFactory<DeliveryDetailCubit>(
-        () => DeliveryDetailCubit(getIt(), getIt(), getIt()));
+    ..registerFactory<NewDeliveryCubit>(() => NewDeliveryCubit(getIt(), getIt(), getIt(), getIt()))
+    ..registerFactory<DeliveryDetailCubit>(() => DeliveryDetailCubit(getIt(), getIt(), getIt()));
 }

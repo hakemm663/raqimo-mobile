@@ -13,11 +13,8 @@ class RoleHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final OsState<WorkspaceSnapshot> state =
-        context.watch<WorkspaceCubit>().state;
+    final OsState<WorkspaceSnapshot> state = context.watch<WorkspaceCubit>().state;
     if (state is! OsLoaded<WorkspaceSnapshot>) return const SizedBox.shrink();
-    return state.data.access.isEmployee
-        ? EmployeeHomePage(snapshot: state.data)
-        : const HomePage();
+    return state.data.access.isEmployee ? EmployeeHomePage(snapshot: state.data) : const HomePage();
   }
 }

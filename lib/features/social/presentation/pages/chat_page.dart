@@ -80,7 +80,8 @@ class _ViewState extends State<_View> {
   String get _id => widget.chatId;
 
   /// Runs one request at a time and shows the result. True when it worked.
-  Future<bool> _run<T>(Future<Either<Failure, T>> Function() call, {bool reaches = false, void Function(T)? then}) async {
+  Future<bool> _run<T>(Future<Either<Failure, T>> Function() call,
+      {bool reaches = false, void Function(T)? then}) async {
     if (_busy) return false;
     setState(() => _busy = true);
     final Either<Failure, T> r = await call();
@@ -143,7 +144,8 @@ class _ViewState extends State<_View> {
     if (photo == null || !mounted) return;
     final String? caption = await showPhotoToSend(context, MemoryImage(Uint8List.fromList(photo.bytes)));
     if (caption == null || !mounted) return;
-    await _run(() => getIt<SendToCustomer>().photo(_id, photo, caption: caption.isEmpty ? null : caption), reaches: true);
+    await _run(() => getIt<SendToCustomer>().photo(_id, photo, caption: caption.isEmpty ? null : caption),
+        reaches: true);
   }
 
   Future<void> _template() async {
@@ -151,8 +153,12 @@ class _ViewState extends State<_View> {
   }
 
   Future<void> _message(ThreadView v, ChatMessage m) async {
-    final Object? choice = await showMessageOptions(context, m,
-        m.author == ChatAuthor.customer && v.chat.rule(DateTime.now()).canWrite ? v.chat.platform.reactions : const <String>[]);
+    final Object? choice = await showMessageOptions(
+        context,
+        m,
+        m.author == ChatAuthor.customer && v.chat.rule(DateTime.now()).canWrite
+            ? v.chat.platform.reactions
+            : const <String>[]);
     if (!mounted) return;
     switch (choice) {
       case final String emoji:
@@ -161,7 +167,11 @@ class _ViewState extends State<_View> {
         await Clipboard.setData(ClipboardData(text: m.text!));
       case MessageAction.hide:
         final bool sure = await RqDialog.confirm(
-                context: context, title: _l.chatHideTitle, message: _l.chatHideBody, confirmLabel: _l.remove, destructive: true) ??
+                context: context,
+                title: _l.chatHideTitle,
+                message: _l.chatHideBody,
+                confirmLabel: _l.remove,
+                destructive: true) ??
             false;
         if (sure && mounted) await _run(() => getIt<HideChatMessage>()(m.id));
     }
@@ -205,7 +215,8 @@ class _ViewState extends State<_View> {
                 child: const Icon(Icons.phone_outlined),
               ),
             if (s is LoadDone<ThreadView>)
-              RqIconChip(tooltip: l.chatOptions, onTap: () => _options(s.data), child: const Icon(Icons.more_horiz_rounded)),
+              RqIconChip(
+                  tooltip: l.chatOptions, onTap: () => _options(s.data), child: const Icon(Icons.more_horiz_rounded)),
           ],
         ),
         body: switch (s) {
@@ -235,7 +246,8 @@ class _ViewState extends State<_View> {
           ChatAvatar(v.chat, size: 38),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: <Widget>[
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: <Widget>[
               OwnWayText(name, style: AppTextStyles.bodyStrong, maxLines: 1),
               Text(v.chat.platform.label, style: AppTextStyles.caption, maxLines: 1, overflow: TextOverflow.ellipsis),
             ]),
@@ -260,8 +272,8 @@ class _ViewState extends State<_View> {
                   // pushes it up.
                   reverse: true,
                   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: EdgeInsets.fromLTRB(
-                      AppSpacing.md, AppSpacing.md, AppSpacing.md, v.canAnswer ? AppSpacing.md : pageBottomPadding(context)),
+                  padding: EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md,
+                      v.canAnswer ? AppSpacing.md : pageBottomPadding(context)),
                   itemCount: all.length,
                   itemBuilder: (_, int back) => _item(l, v, all.length - 1 - back, skin, rule),
                 ),

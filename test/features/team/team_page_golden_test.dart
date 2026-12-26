@@ -48,16 +48,30 @@ const TeamOverview _overview = TeamOverview(
 
 final List<LeaveRequest> _leave = <LeaveRequest>[
   LeaveRequest(
-    id: 'lr1', userId: 'u1', kind: 'annual',
-    start: DateTime(2027, 1, 10), end: DateTime(2027, 1, 12),
-    status: 'pending', reason: 'Family trip', employeeName: 'Mona Khaled',
+    id: 'lr1',
+    userId: 'u1',
+    kind: 'annual',
+    start: DateTime(2027, 1, 10),
+    end: DateTime(2027, 1, 12),
+    status: 'pending',
+    reason: 'Family trip',
+    employeeName: 'Mona Khaled',
   ),
 ];
 
 final List<TeamMemberLocation> _locations = <TeamMemberLocation>[
-  TeamMemberLocation(userId: 'u1', name: 'Mona Khaled', lat: 30.044, lng: 31.235, withinGeofence: true, clockInAt: _ago(180)),
-  TeamMemberLocation(userId: 'u2', name: 'Omar Fathi', lat: 30.047, lng: 31.239, withinGeofence: false, clockInAt: _ago(40)),
-  TeamMemberLocation(userId: 'u4', name: 'Youssef Adel', lat: 30.041, lng: 31.230, withinGeofence: true, clockInAt: _ago(500), clockOutAt: _ago(20)),
+  TeamMemberLocation(
+      userId: 'u1', name: 'Mona Khaled', lat: 30.044, lng: 31.235, withinGeofence: true, clockInAt: _ago(180)),
+  TeamMemberLocation(
+      userId: 'u2', name: 'Omar Fathi', lat: 30.047, lng: 31.239, withinGeofence: false, clockInAt: _ago(40)),
+  TeamMemberLocation(
+      userId: 'u4',
+      name: 'Youssef Adel',
+      lat: 30.041,
+      lng: 31.230,
+      withinGeofence: true,
+      clockInAt: _ago(500),
+      clockOutAt: _ago(20)),
 ];
 
 const CompanyGeofence _geofence = CompanyGeofence(lat: 30.0444, lng: 31.2357, radiusM: 200);
@@ -74,12 +88,14 @@ class _FakeRepo implements TeamLocationRepository, WorkspaceRepository, Location
   @override
   Future<Either<Failure, List<TeamMemberLocation>>> teamLocations() async => right(_locations);
   @override
-  Future<Either<Failure, CompanyGeofence?>> geofence() async => offline ? left(const NetworkFailure()) : right(geofenceData);
+  Future<Either<Failure, CompanyGeofence?>> geofence() async =>
+      offline ? left(const NetworkFailure()) : right(geofenceData);
   @override
   Future<Either<Failure, WorkspaceAccess>> access() async => right(const WorkspaceAccess(
       role: WorkRole.owner, businessName: 'Raqimo', displayName: 'Test', modules: <String>{}, writable: <String>{}));
   @override
-  Future<Either<Failure, CompanyGeofence?>> setGeofence({required double lat, required double lng, required int radiusM}) async =>
+  Future<Either<Failure, CompanyGeofence?>> setGeofence(
+          {required double lat, required double lng, required int radiusM}) async =>
       right(CompanyGeofence(lat: lat, lng: lng, radiusM: radiusM));
   @override
   Future<Either<Failure, List<LeaveRequest>>> leave() async => right(_leave);
@@ -88,8 +104,11 @@ class _FakeRepo implements TeamLocationRepository, WorkspaceRepository, Location
     decided.add((id: id, approve: approve));
     return right(unit);
   }
+
   @override
-  Future<Either<Failure, String>> createEmployee({required String name, required String email, required WorkRole role, String? jobTitle}) async => right('emp');
+  Future<Either<Failure, String>> createEmployee(
+          {required String name, required String email, required WorkRole role, String? jobTitle}) async =>
+      right('emp');
   @override
   Future<GeoPoint?> current() async => here;
   @override
@@ -110,11 +129,18 @@ class _FakeInbox implements NotificationsRepository, WorkspaceRepository {
 }
 
 TeamBoardCubit _cubit(_FakeRepo f) => TeamBoardCubit(
-      GetTeamOverview(f), GetLeave(f), GetTeamLocations(f), GetCompanyGeofence(f),
-      DecideLeave(f), CreateEmployee(f), SetCompanyGeofence(f), GetCurrentPosition(f),
+      GetTeamOverview(f),
+      GetLeave(f),
+      GetTeamLocations(f),
+      GetCompanyGeofence(f),
+      DecideLeave(f),
+      CreateEmployee(f),
+      SetCompanyGeofence(f),
+      GetCurrentPosition(f),
     );
 
-Future<void> _pump(WidgetTester tester, {required Widget page, ThemeMode mode = ThemeMode.dark, Locale locale = const Locale('en')}) async {
+Future<void> _pump(WidgetTester tester,
+    {required Widget page, ThemeMode mode = ThemeMode.dark, Locale locale = const Locale('en')}) async {
   tester.view
     ..devicePixelRatio = 2
     ..physicalSize = const Size(390, 844) * 2
@@ -135,9 +161,16 @@ Future<void> _pump(WidgetTester tester, {required Widget page, ThemeMode mode = 
         create: (_) {
           final _FakeInbox r = _FakeInbox();
           return NotificationsCubit(
-              GetNotifications(r), MarkNotificationRead(r), MarkAllNotificationsRead(r),
-              RegisterPushDevice(r), UnregisterPushDevice(r), WatchPushes(r),
-              WatchLiveNotifications(r), SetLiveNotifications(r), GetWorkspaceAccess(r), RequestPushPermission(r));
+              GetNotifications(r),
+              MarkNotificationRead(r),
+              MarkAllNotificationsRead(r),
+              RegisterPushDevice(r),
+              UnregisterPushDevice(r),
+              WatchPushes(r),
+              WatchLiveNotifications(r),
+              SetLiveNotifications(r),
+              GetWorkspaceAccess(r),
+              RequestPushPermission(r));
         },
         child: page,
       ),
@@ -167,6 +200,7 @@ Future<void> _loadFonts() async {
     }
     return loader.load();
   }
+
   const List<String> w = <String>['Regular', 'Medium', 'SemiBold', 'Bold'];
   await load('Plus Jakarta Sans', w.map((String x) => 'assets/fonts/PlusJakartaSans-$x.ttf'));
   await load('Cairo', w.map((String x) => 'assets/fonts/Cairo-$x.ttf'));
@@ -241,9 +275,16 @@ void main() {
         create: (_) {
           final _FakeInbox r = _FakeInbox();
           return NotificationsCubit(
-              GetNotifications(r), MarkNotificationRead(r), MarkAllNotificationsRead(r),
-              RegisterPushDevice(r), UnregisterPushDevice(r), WatchPushes(r),
-              WatchLiveNotifications(r), SetLiveNotifications(r), GetWorkspaceAccess(r), RequestPushPermission(r));
+              GetNotifications(r),
+              MarkNotificationRead(r),
+              MarkAllNotificationsRead(r),
+              RegisterPushDevice(r),
+              UnregisterPushDevice(r),
+              WatchPushes(r),
+              WatchLiveNotifications(r),
+              SetLiveNotifications(r),
+              GetWorkspaceAccess(r),
+              RequestPushPermission(r));
         },
         child: TeamPage.buildForTest(cubit: cubit),
       ),
@@ -260,7 +301,11 @@ void main() {
     final WorkplaceCubit cubit = _workplace(repo);
     addTearDown(cubit.close);
     await cubit.load();
-    await _pump(tester, page: Scaffold(body: ListView(padding: const EdgeInsets.fromLTRB(16, 70, 16, 0), children: <Widget>[WorkplaceMapCard.buildForTest(cubit: cubit)])));
+    await _pump(tester,
+        page: Scaffold(
+            body: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 70, 16, 0),
+                children: <Widget>[WorkplaceMapCard.buildForTest(cubit: cubit)])));
     final AppLocalizations l = lookupAppLocalizations(const Locale('en'));
     await tester.tap(find.text(l.teamWhereAmI));
     await tester.pumpAndSettle();
@@ -274,7 +319,8 @@ void main() {
     final WorkplaceCubit cubit = _workplace(repo);
     addTearDown(cubit.close);
     await cubit.load();
-    await _pump(tester, page: WorkplacePage.buildForTest(cubit: cubit), mode: ThemeMode.light, locale: const Locale('ar'));
+    await _pump(tester,
+        page: WorkplacePage.buildForTest(cubit: cubit), mode: ThemeMode.light, locale: const Locale('ar'));
     final AppLocalizations l = lookupAppLocalizations(const Locale('ar'));
     expect(find.text(l.save), findsNothing);
     repo.offline = false;

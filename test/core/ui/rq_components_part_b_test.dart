@@ -26,8 +26,7 @@ Future<void> pump(
       theme: (dark ? AppTheme.dark : AppTheme.light).copyWith(platform: platform),
       home: Builder(
         builder: (BuildContext context) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: TextScaler.linear(textScale)),
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
           child: Directionality(textDirection: direction, child: child),
         ),
       ),
@@ -37,8 +36,7 @@ Future<void> pump(
 
 void main() {
   group('RqAppBar', () {
-    for (final TargetPlatform p
-        in <TargetPlatform>[TargetPlatform.android, TargetPlatform.iOS]) {
+    for (final TargetPlatform p in <TargetPlatform>[TargetPlatform.android, TargetPlatform.iOS]) {
       testWidgets('shows title on $p', (WidgetTester tester) async {
         await pump(
           tester,
@@ -58,8 +56,7 @@ void main() {
       RqNavItem(icon: Icons.person_outline, label: 'Me'),
     ];
 
-    for (final TargetPlatform p
-        in <TargetPlatform>[TargetPlatform.android, TargetPlatform.iOS]) {
+    for (final TargetPlatform p in <TargetPlatform>[TargetPlatform.android, TargetPlatform.iOS]) {
       testWidgets('reports taps on $p', (WidgetTester tester) async {
         int selected = 0;
         await pump(
@@ -78,8 +75,7 @@ void main() {
       });
     }
 
-    testWidgets('renders at 320px with 1.5x text in Arabic without overflow',
-        (WidgetTester tester) async {
+    testWidgets('renders at 320px with 1.5x text in Arabic without overflow', (WidgetTester tester) async {
       tester.view.physicalSize = const Size(320, 640);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -87,8 +83,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           builder: (BuildContext context, Widget? child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: const TextScaler.linear(1.5)),
+            data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.5)),
             child: Directionality(
               textDirection: TextDirection.rtl,
               child: child!,
@@ -115,8 +110,7 @@ void main() {
       expect(find.bySemanticsLabel('المزيد'), findsOneWidget);
     });
 
-    testWidgets('the Create button fires on the small bar',
-        (WidgetTester tester) async {
+    testWidgets('the Create button fires on the small bar', (WidgetTester tester) async {
       bool created = false;
       await pump(
         tester,
@@ -135,8 +129,7 @@ void main() {
       expect(created, isTrue);
     });
 
-    testWidgets('icons meet 4.5:1 over a light scrolling list',
-        (WidgetTester tester) async {
+    testWidgets('icons meet 4.5:1 over a light scrolling list', (WidgetTester tester) async {
       await pump(
         tester,
         Scaffold(
@@ -158,15 +151,12 @@ void main() {
       await tester.pumpAndSettle();
       for (final RqNavItem item in items) {
         final Icon t = tester.widget<Icon>(find.byIcon(item.icon));
-        final double ratio =
-            _contrastRatio(t.color!, const Color(0xFFFFFFFF));
-        expect(ratio, greaterThanOrEqualTo(4.5),
-            reason: '"${item.label}" contrast was $ratio');
+        final double ratio = _contrastRatio(t.color!, const Color(0xFFFFFFFF));
+        expect(ratio, greaterThanOrEqualTo(4.5), reason: '"${item.label}" contrast was $ratio');
       }
     });
 
-    testWidgets('compact is ignored when animations are disabled',
-        (WidgetTester tester) async {
+    testWidgets('compact is ignored when animations are disabled', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           builder: (BuildContext context, Widget? child) => MediaQuery(
@@ -218,8 +208,7 @@ void main() {
   });
 
   group('RqDialog', () {
-    for (final TargetPlatform p
-        in <TargetPlatform>[TargetPlatform.android, TargetPlatform.iOS]) {
+    for (final TargetPlatform p in <TargetPlatform>[TargetPlatform.android, TargetPlatform.iOS]) {
       testWidgets('confirm returns true on $p', (WidgetTester tester) async {
         bool? result;
         await pump(
@@ -256,8 +245,7 @@ void main() {
     }
   });
 
-  testWidgets('RqMoneyField shows currency and filters to digits',
-      (WidgetTester tester) async {
+  testWidgets('RqMoneyField shows currency and filters to digits', (WidgetTester tester) async {
     final TextEditingController c = TextEditingController();
     addTearDown(c.dispose);
     await pump(
@@ -269,14 +257,18 @@ void main() {
     expect(find.text('EGP'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '12,500.5');
     expect(c.text, '12500.5');
-    for (final (String typed, String kept) in <(String, String)>[('12a', '12'), ('12,500', '12500'), ('12,5', '12.5'), ('١٢٬٥٠٠٫٧٥', '12500.75')]) {
+    for (final (String typed, String kept) in <(String, String)>[
+      ('12a', '12'),
+      ('12,500', '12500'),
+      ('12,5', '12.5'),
+      ('١٢٬٥٠٠٫٧٥', '12500.75')
+    ]) {
       await tester.enterText(find.byType(TextField), typed);
       expect(c.text, kept);
     }
   });
 
-  testWidgets('RqSearchField clear button empties the field',
-      (WidgetTester tester) async {
+  testWidgets('RqSearchField clear button empties the field', (WidgetTester tester) async {
     final TextEditingController c = TextEditingController();
     addTearDown(c.dispose);
     await pump(
@@ -382,10 +374,8 @@ void main() {
         body: SingleChildScrollView(
           child: RqTimeline(
             entries: <RqTimelineEntry>[
-              RqTimelineEntry(
-                  title: 'Created', meta: '09:00', state: RqTimelineState.done),
-              RqTimelineEntry(
-                  title: 'Sent', subtitle: 'to customer', state: RqTimelineState.current),
+              RqTimelineEntry(title: 'Created', meta: '09:00', state: RqTimelineState.done),
+              RqTimelineEntry(title: 'Sent', subtitle: 'to customer', state: RqTimelineState.current),
               RqTimelineEntry(title: 'Paid', state: RqTimelineState.upcoming),
             ],
           ),
@@ -492,8 +482,7 @@ void main() {
     expect(find.text('EGP 45'), findsOneWidget);
   });
 
-  testWidgets('RqProductTile out of stock disables tap',
-      (WidgetTester tester) async {
+  testWidgets('RqProductTile out of stock disables tap', (WidgetTester tester) async {
     bool tapped = false;
     await pump(
       tester,
@@ -580,7 +569,11 @@ void main() {
       await tester.pumpAndSettle();
       final Rect chart = tester.getRect(find.byType(RqChart));
       final double end = way == TextDirection.ltr ? 0.95 : 0.05;
-      for (final (double at, String value) in <(double, String)>[(1 - end, 'EGP 414500'), (0.5, 'EGP 810000'), (end, 'EGP 606000')]) {
+      for (final (double at, String value) in <(double, String)>[
+        (1 - end, 'EGP 414500'),
+        (0.5, 'EGP 810000'),
+        (end, 'EGP 606000')
+      ]) {
         // Into the plot, past the axis numbers.
         final double x = chart.left + chart.width * at.clamp(0.18, 0.82);
         await tester.tapAt(Offset(x, chart.top + 90));
@@ -629,8 +622,7 @@ void main() {
             child: RqButton.primary(
               label: 'Notify',
               expand: false,
-              onPressed: () => RqToast.show(context, 'Saved',
-                  variant: RqToastVariant.success),
+              onPressed: () => RqToast.show(context, 'Saved', variant: RqToastVariant.success),
             ),
           ),
         ),
@@ -643,8 +635,7 @@ void main() {
   });
 
   group('RqAppBar', () {
-    testWidgets('home variant shows business name and date',
-        (WidgetTester tester) async {
+    testWidgets('home variant shows business name and date', (WidgetTester tester) async {
       await pump(
         tester,
         const Scaffold(
@@ -677,8 +668,7 @@ void main() {
   });
 
   group('RqSliverAppBar', () {
-    testWidgets('search shows only with a callback; notifications badges',
-        (WidgetTester tester) async {
+    testWidgets('search shows only with a callback; notifications badges', (WidgetTester tester) async {
       bool searched = false;
       await pump(
         tester,
@@ -707,8 +697,7 @@ void main() {
       expect(searched, isTrue);
     });
 
-    testWidgets('no search button without a callback',
-        (WidgetTester tester) async {
+    testWidgets('no search button without a callback', (WidgetTester tester) async {
       await pump(
         tester,
         const Scaffold(
@@ -725,8 +714,7 @@ void main() {
   });
 
   group('RqRowDivider', () {
-    testWidgets('insets both edges; start follows reading direction in RTL',
-        (WidgetTester tester) async {
+    testWidgets('insets both edges; start follows reading direction in RTL', (WidgetTester tester) async {
       await pump(
         tester,
         const Scaffold(
@@ -736,8 +724,7 @@ void main() {
       );
       // What is drawn, not the parameters: Divider mirrors itself in Arabic.
       final Rect all = tester.getRect(find.byType(Divider));
-      final Rect line = tester.getRect(find.descendant(
-          of: find.byType(Divider), matching: find.byType(DecoratedBox)));
+      final Rect line = tester.getRect(find.descendant(of: find.byType(Divider), matching: find.byType(DecoratedBox)));
       expect(all.right - line.right, 56);
       expect(line.left - all.left, 16);
     });
@@ -747,13 +734,11 @@ void main() {
     test('white clears 4.5:1 over every heroCardGradient stop', () {
       for (final Color stop in AppColors.heroCardGradient) {
         final double ratio = _contrastRatio(const Color(0xFFFFFFFF), stop);
-        expect(ratio, greaterThanOrEqualTo(4.5),
-            reason: 'white over $stop was $ratio');
+        expect(ratio, greaterThanOrEqualTo(4.5), reason: 'white over $stop was $ratio');
       }
     });
 
-    testWidgets('primary fills with the darkened heroCardGradient',
-        (WidgetTester tester) async {
+    testWidgets('primary fills with the darkened heroCardGradient', (WidgetTester tester) async {
       await pump(
         tester,
         Scaffold(
@@ -774,8 +759,7 @@ void main() {
   });
 
   group('RqNavBar Create glyph', () {
-    testWidgets('the white + carries a >=3:1 shadow boundary',
-        (WidgetTester tester) async {
+    testWidgets('the white + carries a >=3:1 shadow boundary', (WidgetTester tester) async {
       await pump(
         tester,
         Scaffold(
@@ -794,16 +778,13 @@ void main() {
       final Icon plus = tester.widget<Icon>(find.byIcon(Icons.add_rounded));
       expect(plus.shadows, isNotNull);
       expect(plus.shadows!, isNotEmpty);
-      final double ratio =
-          _contrastRatio(const Color(0xFFFFFFFF), plus.shadows!.first.color);
-      expect(ratio, greaterThanOrEqualTo(3.0),
-          reason: 'glyph shadow boundary was $ratio');
+      final double ratio = _contrastRatio(const Color(0xFFFFFFFF), plus.shadows!.first.color);
+      expect(ratio, greaterThanOrEqualTo(3.0), reason: 'glyph shadow boundary was $ratio');
     });
   });
 
   group('RqRoundButton touch target', () {
-    testWidgets('fires from a 48x48 area, outside the 40 visual circle',
-        (WidgetTester tester) async {
+    testWidgets('fires from a 48x48 area, outside the 40 visual circle', (WidgetTester tester) async {
       bool tapped = false;
       await pump(
         tester,
@@ -834,15 +815,12 @@ void main() {
   group('RqHeroCard', () {
     test('white clears 4.5:1 over every hero-card gradient stop', () {
       for (final Color stop in AppColors.heroCardGradient) {
-        final double ratio =
-            _contrastRatio(const Color(0xFFFFFFFF), stop);
-        expect(ratio, greaterThanOrEqualTo(4.5),
-            reason: 'white over $stop was $ratio');
+        final double ratio = _contrastRatio(const Color(0xFFFFFFFF), stop);
+        expect(ratio, greaterThanOrEqualTo(4.5), reason: 'white over $stop was $ratio');
       }
     });
 
-    testWidgets('renders label, amount and two sub-values',
-        (WidgetTester tester) async {
+    testWidgets('renders label, amount and two sub-values', (WidgetTester tester) async {
       await pump(
         tester,
         const Scaffold(
@@ -879,7 +857,5 @@ double _luminance(Color c) {
     return s <= 0.03928 ? s / 12.92 : math.pow((s + 0.055) / 1.055, 2.4) as double;
   }
 
-  return 0.2126 * channel((c.r * 255.0)) +
-      0.7152 * channel((c.g * 255.0)) +
-      0.0722 * channel((c.b * 255.0));
+  return 0.2126 * channel((c.r * 255.0)) + 0.7152 * channel((c.g * 255.0)) + 0.0722 * channel((c.b * 255.0));
 }

@@ -99,8 +99,7 @@ class _SignInViewState extends State<_SignInView> {
     return BlocListener<SignInCubit, FormSubmissionState>(
       listener: (BuildContext context, FormSubmissionState state) {
         if (state is FormFailure) {
-          final bool isProvider =
-              state.message == _kGoogleError || state.message == _kAppleError;
+          final bool isProvider = state.message == _kGoogleError || state.message == _kAppleError;
           final AppLocalizations l = AppLocalizations.of(context)!;
           final String displayMessage = switch (state.message) {
             _kGoogleError => l.googleSignInUnavailable,
@@ -153,7 +152,9 @@ class _SignInViewState extends State<_SignInView> {
                     suffix: IconButton(
                       icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                       onPressed: () => setState(() => _obscure = !_obscure),
-                      tooltip: _obscure ? AppLocalizations.of(context)!.authShowPassword : AppLocalizations.of(context)!.authHidePassword,
+                      tooltip: _obscure
+                          ? AppLocalizations.of(context)!.authShowPassword
+                          : AppLocalizations.of(context)!.authHidePassword,
                     ),
                     validator: (String? v) =>
                         (v == null || v.length < 6) ? AppLocalizations.of(context)!.authMinPassword : null,

@@ -69,8 +69,8 @@ class _FormState extends State<_Form> {
   Future<void> _addProduct() async {
     final Product? p = await pickProduct(context, forOrder: true);
     if (p == null || !mounted) return;
-    setState(() => _lines = addLine(
-        _lines, NewOrderLine(productId: p.id, name: p.fullName, unitPrice: p.unitPrice, max: p.cartMax)));
+    setState(() => _lines =
+        addLine(_lines, NewOrderLine(productId: p.id, name: p.fullName, unitPrice: p.unitPrice, max: p.cartMax)));
   }
 
   void _setQuantity(int i, int q) => setState(() => _lines = <NewOrderLine>[
@@ -82,7 +82,9 @@ class _FormState extends State<_Form> {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final TextStyle soft = AppTextStyles.caption.copyWith(
-        color: Theme.of(context).brightness == Brightness.dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
+        color: Theme.of(context).brightness == Brightness.dark
+            ? AppColors.darkTextSecondary
+            : AppColors.lightTextSecondary);
     const SizedBox gap = SizedBox(height: AppSpacing.lg);
     return BlocConsumer<NewOrderCubit, NewOrderState>(
       listener: (BuildContext ctx, NewOrderState s) {
@@ -101,7 +103,8 @@ class _FormState extends State<_Form> {
                 ? l.ordersCreate
                 : '${l.ordersCreate} · ${formatMoney(_params.total, currencyCode: widget.currency)}',
             loading: s.saving,
-            onPressed: _lines.isEmpty || s.saving || s.created != null ? null : () => ctx.read<NewOrderCubit>().save(_params),
+            onPressed:
+                _lines.isEmpty || s.saving || s.created != null ? null : () => ctx.read<NewOrderCubit>().save(_params),
           ),
         ),
         body: ListView(
@@ -123,7 +126,8 @@ class _FormState extends State<_Form> {
                       ),
                       const SizedBox(width: AppSpacing.sm),
                       // Down to zero takes the product off the order.
-                      RqStepper(value: _lines[i].quantity, max: _lines[i].max, onChanged: (int q) => _setQuantity(i, q)),
+                      RqStepper(
+                          value: _lines[i].quantity, max: _lines[i].max, onChanged: (int q) => _setQuantity(i, q)),
                     ]),
                   ],
                 ]),
@@ -138,7 +142,8 @@ class _FormState extends State<_Form> {
               onChanged: (String? v) => setState(() => _customerId = v),
               options: <RqSelectOption<String?>>[
                 RqSelectOption<String?>(value: null, label: l.ordersNoCustomer),
-                for (final Customer c in s.customers) RqSelectOption<String?>(value: c.id, label: isolateText(c.displayName)),
+                for (final Customer c in s.customers)
+                  RqSelectOption<String?>(value: c.id, label: isolateText(c.displayName)),
               ],
             ),
             gap,
@@ -146,7 +151,10 @@ class _FormState extends State<_Form> {
             const SizedBox(height: AppSpacing.sm),
             Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: <Widget>[
               for (final OrderChannel c in const <OrderChannel>[
-                OrderChannel.whatsapp, OrderChannel.social, OrderChannel.online, OrderChannel.manual,
+                OrderChannel.whatsapp,
+                OrderChannel.social,
+                OrderChannel.online,
+                OrderChannel.manual,
               ])
                 RqChip(
                   label: orderChannel(l, c).$1,
@@ -162,10 +170,10 @@ class _FormState extends State<_Form> {
               child: Material(
                 type: MaterialType.transparency,
                 child: SwitchListTile.adaptive(
-                value: _confirm,
-                onChanged: (bool v) => setState(() => _confirm = v),
-                title: Text(l.ordersConfirmNow, style: AppTextStyles.bodyStrong),
-                subtitle: Text(l.ordersConfirmNowHint, style: soft),
+                  value: _confirm,
+                  onChanged: (bool v) => setState(() => _confirm = v),
+                  title: Text(l.ordersConfirmNow, style: AppTextStyles.bodyStrong),
+                  subtitle: Text(l.ordersConfirmNowHint, style: soft),
                 ),
               ),
             ),

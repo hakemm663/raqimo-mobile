@@ -23,11 +23,8 @@ class FiscalSettings {
 
   factory FiscalSettings.fromJson(Map<String, dynamic> json) => FiscalSettings(
         businessId: json['business_id'] as String? ?? '',
-        fiscalYearStartMonth:
-            (json['fiscal_year_start_month'] as num?)?.toInt() ?? 1,
-        monthlyBudget: json['monthly_budget'] != null
-            ? (json['monthly_budget'] as num).toDouble()
-            : null,
+        fiscalYearStartMonth: (json['fiscal_year_start_month'] as num?)?.toInt() ?? 1,
+        monthlyBudget: json['monthly_budget'] != null ? (json['monthly_budget'] as num).toDouble() : null,
         currency: json['currency'] as String? ?? 'EGP',
       );
 
@@ -45,10 +42,8 @@ class FiscalSettings {
   }) =>
       FiscalSettings(
         businessId: businessId,
-        fiscalYearStartMonth:
-            fiscalYearStartMonth ?? this.fiscalYearStartMonth,
-        monthlyBudget:
-            clearBudget ? null : (monthlyBudget ?? this.monthlyBudget),
+        fiscalYearStartMonth: fiscalYearStartMonth ?? this.fiscalYearStartMonth,
+        monthlyBudget: clearBudget ? null : (monthlyBudget ?? this.monthlyBudget),
         currency: currency ?? this.currency,
       );
 }

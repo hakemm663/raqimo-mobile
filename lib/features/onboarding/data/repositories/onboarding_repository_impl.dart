@@ -14,8 +14,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
   Future<Either<Failure, OnboardingSteps>> getSteps() => _guard(_remote.getSteps);
 
   @override
-  Future<Either<Failure, OnboardingSteps>> skipStep(String key) =>
-      _guard(() => _remote.skipStep(key));
+  Future<Either<Failure, OnboardingSteps>> skipStep(String key) => _guard(() => _remote.skipStep(key));
 
   Future<Either<Failure, T>> _guard<T>(Future<T> Function() run) async {
     try {

@@ -53,10 +53,7 @@ class GetSmartTips {
     _addPositive(candidates, input);
 
     candidates.sort((_ScoredTip a, _ScoredTip b) => b.score.compareTo(a.score));
-    return candidates
-        .take(maxTips)
-        .map((_ScoredTip s) => s.tip)
-        .toList(growable: false);
+    return candidates.take(maxTips).map((_ScoredTip s) => s.tip).toList(growable: false);
   }
 
   // Tier * 1e9 + impact amount => tier dominates, amount breaks ties.
@@ -96,11 +93,8 @@ class GetSmartTips {
   void _addTopDebtor(List<_ScoredTip> out, SmartTipsInput input) {
     final List<TopCustomer>? customers = input.topCustomers;
     if (customers == null || customers.isEmpty) return;
-    final List<TopCustomer> withDebt = customers
-        .where((TopCustomer c) => c.outstanding > 0)
-        .toList()
-      ..sort((TopCustomer a, TopCustomer b) =>
-          b.outstanding.compareTo(a.outstanding));
+    final List<TopCustomer> withDebt = customers.where((TopCustomer c) => c.outstanding > 0).toList()
+      ..sort((TopCustomer a, TopCustomer b) => b.outstanding.compareTo(a.outstanding));
     if (withDebt.isEmpty) return;
     final TopCustomer top = withDebt.first;
     final String cur = input.summary?.currencyCode ?? 'EGP';
@@ -148,19 +142,14 @@ class GetSmartTips {
     if (m == null || !m.burning || m.monthlyBurn <= 0) return;
     final String cur = input.summary?.currencyCode ?? m.currencyCode;
     final String money = formatMoney(m.monthlyBurn, currencyCode: cur);
-    final bool lowRunway =
-        m.runwayMonths != null && m.runwayMonths! < lowRunwayMonths;
-    final String runwayEn = lowRunway
-        ? ' At this rate you have about ${_trimNum(m.runwayMonths!)} months of runway.'
-        : '';
-    final String runwayAr = lowRunway
-        ? ' بالمعدل ده عندك حوالي ${_trimNum(m.runwayMonths!)} شهور بس.'
-        : '';
+    final bool lowRunway = m.runwayMonths != null && m.runwayMonths! < lowRunwayMonths;
+    final String runwayEn =
+        lowRunway ? ' At this rate you have about ${_trimNum(m.runwayMonths!)} months of runway.' : '';
+    final String runwayAr = lowRunway ? ' بالمعدل ده عندك حوالي ${_trimNum(m.runwayMonths!)} شهور بس.' : '';
     out.add(_ScoredTip(
       _score(lowRunway ? 5 : 4, m.monthlyBurn),
       SmartTip(
-        messageEn:
-            "You're spending $money more than you collect each month — worth "
+        messageEn: "You're spending $money more than you collect each month — worth "
             'a look.$runwayEn',
         messageAr: 'بتصرف $money أكتر من اللي بتحصّله كل شهر — محتاج تراجع.'
             '$runwayAr',
@@ -203,12 +192,10 @@ class GetSmartTips {
     out.add(_ScoredTip(
       _score(1, s.netProfit),
       SmartTip(
-        messageEn: grew
-            ? 'You kept $money this month — up ${up.round()}%. Nice.'
-            : 'You kept $money this month — nice work.',
-        messageAr: grew
-            ? 'احتفظت بـ $money الشهر ده — بزيادة ${up.round()}%. تمام.'
-            : 'احتفظت بـ $money الشهر ده — شغل كويس.',
+        messageEn:
+            grew ? 'You kept $money this month — up ${up.round()}%. Nice.' : 'You kept $money this month — nice work.',
+        messageAr:
+            grew ? 'احتفظت بـ $money الشهر ده — بزيادة ${up.round()}%. تمام.' : 'احتفظت بـ $money الشهر ده — شغل كويس.',
         action: SmartTipAction.none,
         tone: SmartTipTone.positive,
       ),
@@ -216,8 +203,7 @@ class GetSmartTips {
   }
 
   /// "2.0" -> "2", "2.5" -> "2.5".
-  static String _trimNum(double v) =>
-      v == v.roundToDouble() ? v.round().toString() : v.toString();
+  static String _trimNum(double v) => v == v.roundToDouble() ? v.round().toString() : v.toString();
 }
 
 class _ScoredTip {

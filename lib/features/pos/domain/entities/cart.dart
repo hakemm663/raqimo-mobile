@@ -53,24 +53,40 @@ class CartLine {
   double get total => money2(unitPrice * quantity);
 
   CartLine withQuantity(int q) => CartLine(
-        description: description, quantity: q, unitPrice: unitPrice,
-        productId: productId, stockMax: stockMax, vatRate: vatRate, rxOnly: rxOnly,
+        description: description,
+        quantity: q,
+        unitPrice: unitPrice,
+        productId: productId,
+        stockMax: stockMax,
+        vatRate: vatRate,
+        rxOnly: rxOnly,
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'description': description, 'quantity': quantity, 'unitPrice': unitPrice, 'productId': productId,
-        'stockMax': stockMax, 'vatRate': vatRate, 'rxOnly': rxOnly,
+        'description': description,
+        'quantity': quantity,
+        'unitPrice': unitPrice,
+        'productId': productId,
+        'stockMax': stockMax,
+        'vatRate': vatRate,
+        'rxOnly': rxOnly,
       };
 }
 
 /// What the invoice will say, so the cash asked for is the cash owed.
 class Bill {
-  const Bill({required this.subtotal, required this.discount, required this.vatRate, required this.vat, this.vatMixed = false});
+  const Bill(
+      {required this.subtotal,
+      required this.discount,
+      required this.vatRate,
+      required this.vat,
+      this.vatMixed = false});
 
   /// VAT is charged after the discount. A product with its own VAT rate keeps
   /// it; the discount is then spread over the lines by value. Same steps as
   /// `order_checkout` in the database.
-  factory Bill.of(Iterable<({double amount, double? vatRate})> lines, {required double businessVat, double discount = 0}) {
+  factory Bill.of(Iterable<({double amount, double? vatRate})> lines,
+      {required double businessVat, double discount = 0}) {
     final double usual = _rate(businessVat);
     final double subtotal = money2(lines.fold(0, (double a, l) => a + l.amount));
     final double off = money2(discount.clamp(0, subtotal).toDouble());
@@ -78,7 +94,8 @@ class Bill {
     final bool mixed = lines.any((l) => l.vatRate != null && _rate(l.vatRate!) != usual);
     final double vat;
     if (mixed) {
-      final double weighted = lines.fold(0, (double a, l) => a + l.amount * (l.vatRate == null ? usual : _rate(l.vatRate!)));
+      final double weighted =
+          lines.fold(0, (double a, l) => a + l.amount * (l.vatRate == null ? usual : _rate(l.vatRate!)));
       vat = subtotal > 0 ? money2(weighted / 100 * net / subtotal) : 0;
     } else {
       vat = money2(net * usual / 100);
@@ -99,7 +116,13 @@ class Bill {
 
 /// Goods coming back whose value pays for the new ones.
 class ExchangeDraft {
-  const ExchangeDraft({required this.orderId, required this.invoiceNumber, required this.lines, required this.items, required this.credit, this.reason});
+  const ExchangeDraft(
+      {required this.orderId,
+      required this.invoiceNumber,
+      required this.lines,
+      required this.items,
+      required this.credit,
+      this.reason});
   final String orderId;
   final String invoiceNumber;
   final List<({String orderItemId, int quantity})> lines;
@@ -136,7 +159,10 @@ class Cart {
 
   bool get isEmpty => lines.isEmpty;
   int get count => lines.fold(0, (int a, CartLine l) => a + l.quantity);
-  List<String> get rxNames => <String>[for (final CartLine l in lines) if (l.rxOnly) l.description];
+  List<String> get rxNames => <String>[
+        for (final CartLine l in lines)
+          if (l.rxOnly) l.description
+      ];
 
   /// An exchange has no discount of its own.
   Bill bill(double businessVat) {
@@ -180,7 +206,8 @@ class Cart {
           if (j != index)
             lines[j]
           else if (quantity > 0)
-            lines[j].withQuantity(lines[j].stockMax == null || quantity <= lines[j].stockMax! ? quantity : lines[j].stockMax!),
+            lines[j].withQuantity(
+                lines[j].stockMax == null || quantity <= lines[j].stockMax! ? quantity : lines[j].stockMax!),
       ]);
 
   Cart copyWith({List<CartLine>? lines, double? discountValue, bool? discountIsPercent, bool? rxChecked}) => Cart(
@@ -193,7 +220,12 @@ class Cart {
       );
 
   Cart withCustomer(CartCustomer? c) => Cart(
-      lines: lines, customer: c, discountValue: discountValue, discountIsPercent: discountIsPercent, exchange: exchange, rxChecked: rxChecked);
+      lines: lines,
+      customer: c,
+      discountValue: discountValue,
+      discountIsPercent: discountIsPercent,
+      exchange: exchange,
+      rxChecked: rxChecked);
 
   Cart withExchange(ExchangeDraft? e) => Cart(lines: lines, customer: customer, exchange: e, rxChecked: rxChecked);
 }
@@ -209,9 +241,12 @@ class HeldSale {
         at: DateTime.parse(j['at'] as String),
         cart: Cart(
           lines: <CartLine>[
-            for (final dynamic l in j['lines'] as List<dynamic>) CartLine.fromJson((l as Map<dynamic, dynamic>).cast<String, dynamic>()),
+            for (final dynamic l in j['lines'] as List<dynamic>)
+              CartLine.fromJson((l as Map<dynamic, dynamic>).cast<String, dynamic>()),
           ],
-          customer: j['customerId'] == null ? null : (id: j['customerId'] as String, name: j['customerName'] as String? ?? ''),
+          customer: j['customerId'] == null
+              ? null
+              : (id: j['customerId'] as String, name: j['customerName'] as String? ?? ''),
           discountValue: (j['discount'] as num?)?.toDouble() ?? 0,
           discountIsPercent: j['percent'] != false,
         ),

@@ -44,23 +44,27 @@ class ChatComposer extends StatelessWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.sm),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
+          child:
+              Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
             if (note case final String text)
               Row(children: <Widget>[
                 Expanded(child: Text(text, style: AppTextStyles.caption)),
                 if (onCloseNote != null)
-                  IconButton(tooltip: l.cancel, onPressed: onCloseNote, icon: const Icon(Icons.close_rounded, size: 20)),
+                  IconButton(
+                      tooltip: l.cancel, onPressed: onCloseNote, icon: const Icon(Icons.close_rounded, size: 20)),
               ]),
             ValueListenableBuilder<TextEditingValue>(
               valueListenable: controller,
               builder: (_, TextEditingValue v, Widget? field) {
                 final bool empty = v.text.trim().isEmpty;
-                final Widget add =
-                    IconButton(tooltip: l.chatAdd, onPressed: busy ? null : onAdd, icon: const Icon(Icons.add_rounded, size: 28));
+                final Widget add = IconButton(
+                    tooltip: l.chatAdd, onPressed: busy ? null : onAdd, icon: const Icon(Icons.add_rounded, size: 28));
                 final Widget camera = skin.cameraFirst
                     ? _round(l.chatPhoto, Icons.photo_camera_rounded, busy ? null : onCamera)
                     : IconButton(
-                        tooltip: l.chatPhoto, onPressed: busy ? null : onCamera, icon: const Icon(Icons.photo_camera_outlined));
+                        tooltip: l.chatPhoto,
+                        onPressed: busy ? null : onCamera,
+                        icon: const Icon(Icons.photo_camera_outlined));
                 return Row(crossAxisAlignment: CrossAxisAlignment.end, children: <Widget>[
                   skin.cameraFirst ? camera : add,
                   const SizedBox(width: AppSpacing.xs),
@@ -68,7 +72,10 @@ class ChatComposer extends StatelessWidget {
                   const SizedBox(width: AppSpacing.xs),
                   if (busy)
                     const SizedBox.square(
-                        dimension: 48, child: Center(child: SizedBox.square(dimension: 22, child: CircularProgressIndicator.adaptive(strokeWidth: 2))))
+                        dimension: 48,
+                        child: Center(
+                            child: SizedBox.square(
+                                dimension: 22, child: CircularProgressIndicator.adaptive(strokeWidth: 2))))
                   else if (empty)
                     skin.cameraFirst ? add : camera
                   else
@@ -83,7 +90,8 @@ class ChatComposer extends StatelessWidget {
                 maxLines: 5,
                 // The most the API takes.
                 maxLength: 4096,
-                buildCounter: (_, {required int currentLength, required bool isFocused, required int? maxLength}) => null,
+                buildCounter: (_, {required int currentLength, required bool isFocused, required int? maxLength}) =>
+                    null,
                 textCapitalization: TextCapitalization.sentences,
                 keyboardType: TextInputType.multiline,
                 style: AppTextStyles.body,

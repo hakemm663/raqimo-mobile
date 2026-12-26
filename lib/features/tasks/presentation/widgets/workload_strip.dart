@@ -17,8 +17,7 @@ class WorkloadStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final List<WorkloadMember> members =
-        workload.members.where((WorkloadMember m) => m.name.isNotEmpty).toList();
+    final List<WorkloadMember> members = workload.members.where((WorkloadMember m) => m.name.isNotEmpty).toList();
     if (members.isEmpty) return const SizedBox.shrink();
     return RqCard(
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -27,8 +26,7 @@ class WorkloadStrip extends StatelessWidget {
         children: <Widget>[
           Row(children: <Widget>[
             Expanded(
-              child: Text(l.tasksWorkloadTitle,
-                  style: AppTextStyles.bodyStrong.copyWith(fontWeight: FontWeight.w700)),
+              child: Text(l.tasksWorkloadTitle, style: AppTextStyles.bodyStrong.copyWith(fontWeight: FontWeight.w700)),
             ),
             if (workload.unassigned > 0)
               RqBadge(label: l.tasksUnassignedCount(workload.unassigned), variant: RqBadgeVariant.warning),
@@ -82,8 +80,7 @@ class _MemberTile extends StatelessWidget {
           Text(l.tasksWorkloadOpen(member.active),
               style: AppTextStyles.caption.copyWith(color: AppColors.info, fontWeight: FontWeight.w700)),
           if (member.onLeaveToday)
-            Text(l.tasksOnLeave,
-                style: AppTextStyles.caption.copyWith(color: AppColors.warning))
+            Text(l.tasksOnLeave, style: AppTextStyles.caption.copyWith(color: AppColors.warning))
           else if (member.overdue > 0)
             Text(l.tasksWorkloadLate(member.overdue),
                 style: AppTextStyles.caption.copyWith(color: AppColors.warning, fontWeight: FontWeight.w600)),

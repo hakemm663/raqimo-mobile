@@ -26,8 +26,14 @@ class _FakeDs implements NotificationsRemoteDataSource {
       ];
 
   static AttentionItem _item(String id) => AttentionItem(
-        id: id, kind: id, severity: 'high', count: 1,
-        titleEn: '', titleAr: '', bodyEn: '', bodyAr: '',
+        id: id,
+        kind: id,
+        severity: 'high',
+        count: 1,
+        titleEn: '',
+        titleAr: '',
+        bodyEn: '',
+        bodyAr: '',
       );
 
   @override
@@ -50,8 +56,7 @@ class _FakeDs implements NotificationsRemoteDataSource {
 
 void main() {
   test('getAttention de-dupes by id (no item twice)', () async {
-    final NotificationsRepositoryImpl repo =
-        NotificationsRepositoryImpl(_FakeDs(), _FakeRealtime());
+    final NotificationsRepositoryImpl repo = NotificationsRepositoryImpl(_FakeDs(), _FakeRealtime());
     final result = await repo.getAttention();
     final List<AttentionItem> items = result.getOrElse((_) => <AttentionItem>[]);
     expect(items.map((AttentionItem i) => i.id), <String>['overdue_invoices', 'unassigned_tasks']);

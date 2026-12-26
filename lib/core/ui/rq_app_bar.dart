@@ -83,18 +83,14 @@ class RqAppBar extends StatelessWidget implements PreferredSizeWidget {
   final ImageProvider? logo;
 
   @override
-  Size get preferredSize =>
-      Size.fromHeight(_home ? 64 : kToolbarHeight);
+  Size get preferredSize => Size.fromHeight(_home ? 64 : kToolbarHeight);
 
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color fg =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
-    final Color fg2 =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
-    final Color bg =
-        isDark ? Colors.transparent : AppColors.lightBackground;
+    final Color fg = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color fg2 = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color bg = isDark ? Colors.transparent : AppColors.lightBackground;
 
     if (_home) {
       return AppBar(
@@ -110,16 +106,12 @@ class RqAppBar extends StatelessWidget implements PreferredSizeWidget {
             ClipRRect(
               borderRadius: const BorderRadius.all(Radius.circular(12)),
               child: Image(
-                image: logo ??
-                    const AssetImage('assets/brand/raqimo_icon.png'),
+                image: logo ?? const AssetImage('assets/brand/raqimo_icon.png'),
                 width: 40,
                 height: 40,
                 fit: BoxFit.cover,
                 // Offline or a removed file: the Raqimo mark, never a hole.
-                errorBuilder: (_, __, ___) => Image.asset(
-                    'assets/brand/raqimo_icon.png',
-                    width: 40,
-                    height: 40),
+                errorBuilder: (_, __, ___) => Image.asset('assets/brand/raqimo_icon.png', width: 40, height: 40),
               ),
             ),
             const SizedBox(width: 12),
@@ -182,9 +174,7 @@ class RqAppBar extends StatelessWidget implements PreferredSizeWidget {
             overflow: TextOverflow.ellipsis,
           ),
       // 48 dp targets hold 42 dp squares: 13 + 3 keeps the 16 dp margin.
-      actions: actions == null
-          ? null
-          : <Widget>[...actions!, const SizedBox(width: 13)],
+      actions: actions == null ? null : <Widget>[...actions!, const SizedBox(width: 13)],
     );
   }
 }
@@ -219,10 +209,8 @@ class RqSliverAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color fg =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
-    final Color bg =
-        isDark ? AppColors.darkBackground : AppColors.lightBackground;
+    final Color fg = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color bg = isDark ? AppColors.darkBackground : AppColors.lightBackground;
 
     final List<Widget> trailing = <Widget>[
       if (onSearch != null)

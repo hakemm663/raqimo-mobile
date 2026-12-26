@@ -26,12 +26,10 @@ class InvoiceListItemModel extends InvoiceListItem {
       amountPaid: (json['amount_paid'] as num? ?? 0).toDouble(),
       currencyCode: (json['currency'] as String?) ?? (json['currency_code'] as String? ?? 'EGP'),
       status: InvoiceStatus.fromDb(json['status'] as String),
-      issuedAt: DateTime.parse(
-          (json['issue_date'] as String?) ?? (json['issued_at'] as String)),
+      issuedAt: DateTime.parse((json['issue_date'] as String?) ?? (json['issued_at'] as String)),
       dueAt: json['due_date'] == null && json['due_at'] == null
           ? null
-          : DateTime.parse(
-              (json['due_date'] as String?) ?? (json['due_at'] as String)),
+          : DateTime.parse((json['due_date'] as String?) ?? (json['due_at'] as String)),
       paidAt: paidAtRaw != null ? DateTime.tryParse(paidAtRaw)?.toLocal() : null,
     );
   }

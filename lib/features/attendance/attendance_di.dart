@@ -9,10 +9,8 @@ import 'domain/usecases/attendance_action_usecases.dart';
 /// Call this once from your DI setup.
 void registerAttendance(GetIt getIt) {
   getIt
-    ..registerLazySingleton<AttendanceActionRemoteDataSource>(
-        () => AttendanceActionRemoteDataSource(getIt()))
-    ..registerLazySingleton<AttendanceActionRepository>(
-        () => AttendanceActionRepositoryImpl(getIt()))
+    ..registerLazySingleton<AttendanceActionRemoteDataSource>(() => AttendanceActionRemoteDataSource(getIt()))
+    ..registerLazySingleton<AttendanceActionRepository>(() => AttendanceActionRepositoryImpl(getIt()))
     ..registerLazySingleton<StartBreak>(() => StartBreak(getIt()))
     ..registerLazySingleton<EndBreak>(() => EndBreak(getIt()))
     ..registerLazySingleton<PingAttendance>(() => PingAttendance(getIt()))

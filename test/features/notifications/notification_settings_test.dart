@@ -73,8 +73,7 @@ void main() {
 
   group('NotificationType', () {
     test('fromValue returns correct enum', () {
-      expect(NotificationType.fromValue('invoice_viewed'),
-          NotificationType.invoiceViewed);
+      expect(NotificationType.fromValue('invoice_viewed'), NotificationType.invoiceViewed);
       expect(NotificationType.fromValue('unknown'), isNull);
     });
 

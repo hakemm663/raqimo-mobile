@@ -8,6 +8,5 @@ class UpdatePassword implements UseCase<Unit, String> {
   const UpdatePassword(this._repository);
 
   @override
-  Future<Either<Failure, Unit>> call(String newPassword) =>
-      _repository.updatePassword(newPassword);
+  Future<Either<Failure, Unit>> call(String newPassword) => _repository.updatePassword(newPassword);
 }

@@ -32,7 +32,6 @@ class BusinessRepositoryImpl implements BusinessRepository {
     }
   }
 
-  Failure _map(BackendApiException e) => e.isNetwork
-      ? NetworkFailure(debugMessage: e.message)
-      : ServerFailure(debugMessage: e.message);
+  Failure _map(BackendApiException e) =>
+      e.isNetwork ? NetworkFailure(debugMessage: e.message) : ServerFailure(debugMessage: e.message);
 }

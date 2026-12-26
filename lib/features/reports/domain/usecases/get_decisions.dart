@@ -12,6 +12,5 @@ class GetDecisions implements UseCase<DecisionsReport, String> {
 
   /// [period] is one of: month | 30d | quarter | ytd | all.
   @override
-  Future<Either<Failure, DecisionsReport>> call(String period) =>
-      _repository.getDecisions(period: period);
+  Future<Either<Failure, DecisionsReport>> call(String period) => _repository.getDecisions(period: period);
 }

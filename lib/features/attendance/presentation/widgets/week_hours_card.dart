@@ -28,7 +28,8 @@ class WeekHoursCard extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
         Row(children: <Widget>[
           Expanded(child: Text(l.attWeek, style: AppTextStyles.bodyStrong)),
-          Text(durationText(l, Duration(minutes: total)), style: AppTextStyles.bodyStrong.copyWith(color: AppColors.brandBlue)),
+          Text(durationText(l, Duration(minutes: total)),
+              style: AppTextStyles.bodyStrong.copyWith(color: AppColors.brandBlue)),
         ]),
         const SizedBox(height: AppSpacing.lg),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: <Widget>[

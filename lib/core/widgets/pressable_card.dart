@@ -25,10 +25,13 @@ class PressableCard extends StatefulWidget {
     required this.child,
     this.onTap,
     this.onLongPress,
+
     /// Corner radius of the card surface.
     this.radius = 14.0,
+
     /// Outer margin — provides the list spacing without an extra Padding.
     this.margin = const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+
     /// Inner padding between the card edge and [child].
     this.padding = const EdgeInsets.all(12),
     super.key,
@@ -90,8 +93,7 @@ class _PressableCardState extends State<PressableCard> {
               onTap: widget.onTap,
               onLongPress: widget.onLongPress,
               // Subtle brand tint on press — visible in addition to the default ripple.
-              highlightColor:
-                  AppColors.brandBlue.withValues(alpha: isDark ? 0.10 : 0.07),
+              highlightColor: AppColors.brandBlue.withValues(alpha: isDark ? 0.10 : 0.07),
               child: Container(
                 padding: widget.padding,
                 // v2 glass: soft top highlight + cyan hairline, like the web cards.

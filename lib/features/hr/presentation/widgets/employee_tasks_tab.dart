@@ -43,11 +43,9 @@ class _Row extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final DateTime now = DateTime.now();
-    final bool overdue =
-        task.dueDate != null && task.dueDate!.isBefore(DateTime(now.year, now.month, now.day));
-    final String? sub = task.dueDate != null
-        ? (overdue ? l.statusOverdue : l.attDue(formatDate(task.dueDate!)))
-        : task.projectName;
+    final bool overdue = task.dueDate != null && task.dueDate!.isBefore(DateTime(now.year, now.month, now.day));
+    final String? sub =
+        task.dueDate != null ? (overdue ? l.statusOverdue : l.attDue(formatDate(task.dueDate!))) : task.projectName;
     return RqListRow(
       title: isolateText(task.title),
       subtitle: sub,

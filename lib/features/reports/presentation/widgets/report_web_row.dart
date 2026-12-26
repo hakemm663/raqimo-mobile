@@ -11,8 +11,7 @@ import '../../../../l10n/app_localizations.dart';
 class ReportWebRow extends StatelessWidget {
   const ReportWebRow({super.key});
 
-  static final Uri _reportUrl =
-      Uri.parse('https://app.raqmio.com/app/reports');
+  static final Uri _reportUrl = Uri.parse('https://app.raqmio.com/app/reports');
 
   Future<void> _open() async {
     if (await canLaunchUrl(_reportUrl)) {
@@ -24,15 +23,13 @@ class ReportWebRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
     return InkWell(
       onTap: _open,
       borderRadius: BorderRadius.circular(AppRadius.card),
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm, vertical: AppSpacing.md),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.md),
         child: Row(
           children: <Widget>[
             Icon(Icons.open_in_browser_outlined, size: 20, color: secondary),

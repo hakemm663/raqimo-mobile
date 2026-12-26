@@ -40,8 +40,7 @@ class RqDatePicker extends StatefulWidget {
 }
 
 class _RqDatePickerState extends State<RqDatePicker> {
-  late final TextEditingController _controller =
-      TextEditingController(text: widget.valueLabel ?? '');
+  late final TextEditingController _controller = TextEditingController(text: widget.valueLabel ?? '');
 
   @override
   void didUpdateWidget(RqDatePicker old) {
@@ -61,8 +60,8 @@ class _RqDatePickerState extends State<RqDatePicker> {
 
   Future<void> _open() async {
     FocusScope.of(context).unfocus();
-    final bool cupertino = Theme.of(context).platform == TargetPlatform.iOS ||
-        Theme.of(context).platform == TargetPlatform.macOS;
+    final bool cupertino =
+        Theme.of(context).platform == TargetPlatform.iOS || Theme.of(context).platform == TargetPlatform.macOS;
     final DateTime initial = widget.initialDate ?? DateTime.now();
 
     if (cupertino) {

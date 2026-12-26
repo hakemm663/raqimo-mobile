@@ -9,7 +9,8 @@ class _FakeHomeRepo implements HomeRepository {
   _FakeHomeRepo(this.result);
   final Either<Failure, HomeSummary> result;
   @override
-  Future<Either<Failure, HomeSummary>> getSummary({String period = 'month', DateTime? from, DateTime? to}) async => result;
+  Future<Either<Failure, HomeSummary>> getSummary({String period = 'month', DateTime? from, DateTime? to}) async =>
+      result;
   @override
   Future<HomeSummary?> cachedSummary({String period = 'month', DateTime? from, DateTime? to}) async => null;
 }
@@ -34,8 +35,7 @@ void main() {
   });
 
   test('propagates a repository failure', () async {
-    final GetHomeSummary usecase =
-        GetHomeSummary(_FakeHomeRepo(left(const ServerFailure())));
+    final GetHomeSummary usecase = GetHomeSummary(_FakeHomeRepo(left(const ServerFailure())));
 
     final result = await usecase(HomeSummaryParams.month);
 

@@ -65,17 +65,13 @@ class RqField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color primary =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
-    final Color secondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
-    final Color fill =
-        isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceAlt;
+    final Color primary = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final Color fill = isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceAlt;
     // A field needs a clearly visible edge against the near-page inset fill —
     // stronger than the soft card hairline.
-    final Color border = isDark
-        ? Colors.white.withValues(alpha: 0.14)
-        : const Color(0xFF0B1220).withValues(alpha: 0.16);
+    final Color border =
+        isDark ? Colors.white.withValues(alpha: 0.14) : const Color(0xFF0B1220).withValues(alpha: 0.16);
     final BorderRadius radius = BorderRadius.circular(AppRadius.input);
     final bool hasError = errorText != null && errorText!.isNotEmpty;
 
@@ -117,9 +113,7 @@ class RqField extends StatelessWidget {
             hintStyle: AppTextStyles.body.copyWith(color: secondary),
             errorText: hasError ? errorText : null,
             errorStyle: AppTextStyles.caption.copyWith(color: AppColors.negative),
-            prefixIcon: prefixIcon == null
-                ? null
-                : Icon(prefixIcon, size: 20, color: secondary),
+            prefixIcon: prefixIcon == null ? null : Icon(prefixIcon, size: 20, color: secondary),
             suffixIcon: suffix,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.lg,

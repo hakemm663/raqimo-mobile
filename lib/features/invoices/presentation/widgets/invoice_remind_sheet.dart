@@ -54,21 +54,14 @@ class _InvoiceRemindSheetState extends State<InvoiceRemindSheet> {
         Container(
           width: 40,
           height: 4,
-          decoration: BoxDecoration(
-              color: Colors.grey.withValues(alpha: 0.4),
-              borderRadius: BorderRadius.circular(2)),
+          decoration: BoxDecoration(color: Colors.grey.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2)),
         ),
         const SizedBox(height: 20),
-        const Icon(Icons.notifications_active_outlined,
-            size: 36, color: AppColors.brand),
+        const Icon(Icons.notifications_active_outlined, size: 36, color: AppColors.brand),
         const SizedBox(height: 12),
-        Text(l.sendReminderTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-            textAlign: TextAlign.center),
+        Text(l.sendReminderTitle, style: Theme.of(context).textTheme.titleMedium, textAlign: TextAlign.center),
         const SizedBox(height: 6),
-        Text(l.sendReminderSubtitle,
-            style: Theme.of(context).textTheme.bodySmall,
-            textAlign: TextAlign.center),
+        Text(l.sendReminderSubtitle, style: Theme.of(context).textTheme.bodySmall, textAlign: TextAlign.center),
         const SizedBox(height: 20),
         for (final _ChannelOption opt in _options) ...<Widget>[
           _ChannelTile(
@@ -81,9 +74,7 @@ class _InvoiceRemindSheetState extends State<InvoiceRemindSheet> {
         ],
         const SizedBox(height: 8),
         RaqimoButton.filled(
-          onPressed: _channel == null
-              ? null
-              : () => Navigator.of(context).pop(_channel),
+          onPressed: _channel == null ? null : () => Navigator.of(context).pop(_channel),
           label: l.sendReminderTitle,
         ),
       ]),
@@ -143,10 +134,9 @@ class _ChannelTile extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
               child: Text(label,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontWeight: selected ? FontWeight.w600 : null))),
-          if (selected)
-            Icon(Icons.check_circle_rounded, color: option.color, size: 20),
+                  style:
+                      Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: selected ? FontWeight.w600 : null))),
+          if (selected) Icon(Icons.check_circle_rounded, color: option.color, size: 20),
         ]),
       ),
     );

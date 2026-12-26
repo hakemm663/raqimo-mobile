@@ -13,8 +13,9 @@ class OrdersRemoteDataSource {
   static const String _path = '/commerce/orders';
   static const int _page = 100;
 
-  static List<CommerceOrder> _orders(List<dynamic> rows) =>
-      <CommerceOrder>[for (final dynamic r in rows) orderFromJson((r as Map<dynamic, dynamic>).cast<String, dynamic>())];
+  static List<CommerceOrder> _orders(List<dynamic> rows) => <CommerceOrder>[
+        for (final dynamic r in rows) orderFromJson((r as Map<dynamic, dynamic>).cast<String, dynamic>())
+      ];
 
   /// The server filters by one status at a time, so open work is one call each.
   Future<OrderBatch> getOrders(OrdersView view, {int offset = 0}) async {
@@ -36,7 +37,8 @@ class OrdersRemoteDataSource {
   Future<OrderBatch> searchOrders(String text) => _onePage(<String, String?>{'search': text});
 
   Future<OrderBatch> _onePage(Map<String, String?> query) async {
-    final List<dynamic> rows = unwrapList(await _client.get(_path, query: <String, String?>{...query, 'limit': '$_page'}));
+    final List<dynamic> rows =
+        unwrapList(await _client.get(_path, query: <String, String?>{...query, 'limit': '$_page'}));
     return (orders: _orders(rows), hasMore: rows.length == _page);
   }
 
@@ -46,7 +48,12 @@ class OrdersRemoteDataSource {
       orderFromJson(unwrapObject(await _client.post(_path, body: <String, dynamic>{
         'items': <Map<String, dynamic>>[
           for (final NewOrderLine l in p.lines)
-            <String, dynamic>{'productId': l.productId, 'description': l.name, 'quantity': l.quantity, 'unitPrice': l.unitPrice},
+            <String, dynamic>{
+              'productId': l.productId,
+              'description': l.name,
+              'quantity': l.quantity,
+              'unitPrice': l.unitPrice
+            },
         ],
         if (p.customerId != null) 'customerId': p.customerId,
         'channel': p.channel.name,
@@ -55,11 +62,12 @@ class OrdersRemoteDataSource {
         if (p.notes.trim().isNotEmpty) 'notes': p.notes.trim(),
       })));
 
-  Future<CommerceOrder> changeStatus(String id, OrderStatus status) async =>
-      orderFromJson(unwrapObject(await _client.post('$_path/$id/status', body: <String, dynamic>{'status': status.name})));
+  Future<CommerceOrder> changeStatus(String id, OrderStatus status) async => orderFromJson(
+      unwrapObject(await _client.post('$_path/$id/status', body: <String, dynamic>{'status': status.name})));
 
   Future<CommerceOrder> checkout(CheckoutParams p) async {
-    final Map<String, dynamic> r = unwrapObject(await _client.post('$_path/${p.orderId}/checkout', body: <String, dynamic>{
+    final Map<String, dynamic> r =
+        unwrapObject(await _client.post('$_path/${p.orderId}/checkout', body: <String, dynamic>{
       'mode': p.paymentMethod == null ? 'sent' : 'paid_now',
       if (p.paymentMethod != null) 'paymentMethod': p.paymentMethod,
     }));

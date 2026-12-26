@@ -16,10 +16,8 @@ import 'presentation/cubit/pos_shift_cubit.dart';
 
 void registerPos(GetIt getIt) {
   getIt
-    ..registerLazySingleton<PosRemoteDataSource>(
-        () => PosRemoteDataSourceImpl(getIt<BackendApiClient>()))
-    ..registerLazySingleton<PosRepository>(
-        () => PosRepositoryImpl(getIt<PosRemoteDataSource>()))
+    ..registerLazySingleton<PosRemoteDataSource>(() => PosRemoteDataSourceImpl(getIt<BackendApiClient>()))
+    ..registerLazySingleton<PosRepository>(() => PosRepositoryImpl(getIt<PosRemoteDataSource>()))
     ..registerLazySingleton(() => GetCurrentShift(getIt<PosRepository>()))
     ..registerLazySingleton(() => OpenShift(getIt<PosRepository>()))
     ..registerLazySingleton(() => CloseShift(getIt<PosRepository>()))

@@ -16,11 +16,37 @@ class FakeCustomerRepository implements CustomerRepository {
   Future<Either<Failure, List<Customer>>> getCustomers({String? search}) async =>
       _listResult ?? right(const <Customer>[]);
 
-  @override Future<Either<Failure, Customer>> getCustomer(String id) => throw UnimplementedError();
-  @override Future<Either<Failure, CustomerStatement>> getCustomerStatement(String id) => throw UnimplementedError();
-  @override Future<Either<Failure, Customer>> createCustomer({required String name, String? nameAr, String? phone, String? email, String? company, String? address, String? taxNumber, String? currency, String? notes}) => throw UnimplementedError();
-  @override Future<Either<Failure, Customer>> updateCustomer({required String id, String? name, String? nameAr, String? phone, String? email, String? company, String? address, String? taxNumber, String? currency, String? notes}) => throw UnimplementedError();
-  @override Future<Either<Failure, Unit>> deleteCustomer(String id) => throw UnimplementedError();
+  @override
+  Future<Either<Failure, Customer>> getCustomer(String id) => throw UnimplementedError();
+  @override
+  Future<Either<Failure, CustomerStatement>> getCustomerStatement(String id) => throw UnimplementedError();
+  @override
+  Future<Either<Failure, Customer>> createCustomer(
+          {required String name,
+          String? nameAr,
+          String? phone,
+          String? email,
+          String? company,
+          String? address,
+          String? taxNumber,
+          String? currency,
+          String? notes}) =>
+      throw UnimplementedError();
+  @override
+  Future<Either<Failure, Customer>> updateCustomer(
+          {required String id,
+          String? name,
+          String? nameAr,
+          String? phone,
+          String? email,
+          String? company,
+          String? address,
+          String? taxNumber,
+          String? currency,
+          String? notes}) =>
+      throw UnimplementedError();
+  @override
+  Future<Either<Failure, Unit>> deleteCustomer(String id) => throw UnimplementedError();
 }
 
 Customer sampleCustomer(String id) => Customer(

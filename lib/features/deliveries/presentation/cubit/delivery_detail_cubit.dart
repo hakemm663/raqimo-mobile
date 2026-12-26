@@ -33,8 +33,7 @@ final class DeliveryDetailFailed extends DeliveryDetailState {
 // ---------------------------------------------------------------------------
 
 class DeliveryDetailCubit extends Cubit<DeliveryDetailState> {
-  DeliveryDetailCubit(this._get, this._assign, this._progress)
-      : super(const DeliveryDetailLoading());
+  DeliveryDetailCubit(this._get, this._assign, this._progress) : super(const DeliveryDetailLoading());
   final GetDeliveryDetail _get;
   final AssignDelivery _assign;
   final ProgressDelivery _progress;
@@ -62,8 +61,7 @@ class DeliveryDetailCubit extends Cubit<DeliveryDetailState> {
     });
   }
 
-  Future<bool> assign(String id, String? courierUserId) =>
-      _act(() => _assign((id: id, courierUserId: courierUserId)));
+  Future<bool> assign(String id, String? courierUserId) => _act(() => _assign((id: id, courierUserId: courierUserId)));
 
   Future<bool> updateProgress(
     String id,

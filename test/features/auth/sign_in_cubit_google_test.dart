@@ -38,23 +38,25 @@ class _FakeRepo implements AuthRepository {
       throw UnimplementedError();
 
   @override
-  Future<Either<Failure, AppUser>> signUpWithEmail({required String email, required String password, required String displayName, required String businessName}) =>
+  Future<Either<Failure, AppUser>> signUpWithEmail(
+          {required String email,
+          required String password,
+          required String displayName,
+          required String businessName}) =>
       throw UnimplementedError();
 
   @override
   Future<Either<Failure, Unit>> signOut() => throw UnimplementedError();
 
   @override
-  Future<Either<Failure, Unit>> sendPasswordResetEmail(String email) =>
-      throw UnimplementedError();
+  Future<Either<Failure, Unit>> sendPasswordResetEmail(String email) => throw UnimplementedError();
 
   @override
   Future<Either<Failure, Unit>> verifyPasswordResetOtp({required String email, required String token}) =>
       throw UnimplementedError();
 
   @override
-  Future<Either<Failure, Unit>> updatePassword(String newPassword) =>
-      throw UnimplementedError();
+  Future<Either<Failure, Unit>> updatePassword(String newPassword) => throw UnimplementedError();
 
   @override
   dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();

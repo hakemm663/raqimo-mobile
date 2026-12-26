@@ -32,7 +32,8 @@ class PosShiftCubit extends Cubit<PosShiftState> {
   Future<Failure?> closeShift(double counted, {String? notes}) =>
       _send(() => _closeShift(counted, notes: notes), PosShiftClosed.new);
 
-  Future<Failure?> _send(Future<Either<Failure, PosShift>> Function() call, PosShiftState Function(PosShift) next) async {
+  Future<Failure?> _send(
+      Future<Either<Failure, PosShift>> Function() call, PosShiftState Function(PosShift) next) async {
     if (_sending) return null;
     _sending = true;
     final Either<Failure, PosShift> r = await call();

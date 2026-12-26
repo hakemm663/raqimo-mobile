@@ -35,8 +35,7 @@ abstract interface class NotificationsRealtimeDataSource {
 /// Rows of another business are dropped: the mobile inbox is business-scoped
 /// (its API call is scoped by `x-business-id`), so they neither refresh a page
 /// nor show a banner here.
-class NotificationsRealtimeDataSourceImpl
-    implements NotificationsRealtimeDataSource {
+class NotificationsRealtimeDataSourceImpl implements NotificationsRealtimeDataSource {
   NotificationsRealtimeDataSourceImpl(
     this._client,
     this._liveBus,
@@ -54,8 +53,7 @@ class NotificationsRealtimeDataSourceImpl
   final String? Function() _activeBusinessId;
 
   RealtimeChannel? _channel;
-  final StreamController<LiveNotification> _controller =
-      StreamController<LiveNotification>.broadcast();
+  final StreamController<LiveNotification> _controller = StreamController<LiveNotification>.broadcast();
 
   /// Active-business inserts, for the inbox to merge live.
   @override
@@ -71,9 +69,7 @@ class NotificationsRealtimeDataSourceImpl
     final SupabaseClient supabase = _client();
     final String? uid = supabase.auth.currentUser?.id;
     if (uid == null) return;
-    final RealtimeChannel channel = supabase
-        .channel('os-notif-$uid')
-        .onPostgresChanges(
+    final RealtimeChannel channel = supabase.channel('os-notif-$uid').onPostgresChanges(
           event: PostgresChangeEvent.insert,
           schema: 'public',
           table: 'notifications',
@@ -82,10 +78,8 @@ class NotificationsRealtimeDataSourceImpl
             column: 'user_id',
             value: uid,
           ),
-          callback: (PostgresChangePayload payload) =>
-              _onInsert(payload.newRecord),
-        )
-      ..subscribe();
+          callback: (PostgresChangePayload payload) => _onInsert(payload.newRecord),
+        )..subscribe();
     _channel = channel;
   }
 
@@ -109,8 +103,7 @@ class NotificationsRealtimeDataSourceImpl
     final LiveNotification? n = _parse(row);
     if (n == null) return;
     final String? active = _activeBusinessId();
-    final bool sameBusiness =
-        n.businessId == null || active == null || n.businessId == active;
+    final bool sameBusiness = n.businessId == null || active == null || n.businessId == active;
     if (!sameBusiness) return;
 
     _controller.add(n);
@@ -138,8 +131,7 @@ class NotificationsRealtimeDataSourceImpl
   static LiveNotification? _parse(Map<String, dynamic> row) {
     final Object? id = row['id'];
     if (id is! String || id.isEmpty) return null;
-    final Map<String, dynamic> data = (row['data'] as Map?)?.cast<String, dynamic>() ??
-        const <String, dynamic>{};
+    final Map<String, dynamic> data = (row['data'] as Map?)?.cast<String, dynamic>() ?? const <String, dynamic>{};
     String? str(Object? v) => v?.toString();
     return LiveNotification(
       id: id,
@@ -154,9 +146,7 @@ class NotificationsRealtimeDataSourceImpl
       invoiceNumber: str(data['invoice_number']),
       entityId: notificationEntityId(data),
       action: str(data['action']),
-      createdAt:
-          DateTime.tryParse(row['created_at']?.toString() ?? '')?.toLocal() ??
-              DateTime.now(),
+      createdAt: DateTime.tryParse(row['created_at']?.toString() ?? '')?.toLocal() ?? DateTime.now(),
     );
   }
 }

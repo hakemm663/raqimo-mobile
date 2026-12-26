@@ -88,7 +88,8 @@ class _SignUpViewState extends State<_SignUpView> {
                   label: AppLocalizations.of(context)!.authBusinessName,
                   prefixIcon: Icons.storefront_outlined,
                   textInputAction: TextInputAction.next,
-                  validator: (String? v) => (v == null || v.trim().isEmpty) ? AppLocalizations.of(context)!.authRequired : null,
+                  validator: (String? v) =>
+                      (v == null || v.trim().isEmpty) ? AppLocalizations.of(context)!.authRequired : null,
                 ),
                 const SizedBox(height: 16),
                 AuthTextField(
@@ -97,7 +98,8 @@ class _SignUpViewState extends State<_SignUpView> {
                   prefixIcon: Icons.person_outline,
                   textInputAction: TextInputAction.next,
                   autofillHints: const <String>[AutofillHints.name],
-                  validator: (String? v) => (v == null || v.trim().isEmpty) ? AppLocalizations.of(context)!.authRequired : null,
+                  validator: (String? v) =>
+                      (v == null || v.trim().isEmpty) ? AppLocalizations.of(context)!.authRequired : null,
                 ),
                 const SizedBox(height: 16),
                 AuthTextField(
@@ -122,11 +124,12 @@ class _SignUpViewState extends State<_SignUpView> {
                   suffix: IconButton(
                     icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                     onPressed: () => setState(() => _obscure = !_obscure),
-                    tooltip: _obscure ? AppLocalizations.of(context)!.authShowPassword : AppLocalizations.of(context)!.authHidePassword,
+                    tooltip: _obscure
+                        ? AppLocalizations.of(context)!.authShowPassword
+                        : AppLocalizations.of(context)!.authHidePassword,
                   ),
-                  validator: (String? v) => PasswordRules.isValid(v ?? '')
-                      ? null
-                      : "Password doesn't meet the requirements",
+                  validator: (String? v) =>
+                      PasswordRules.isValid(v ?? '') ? null : "Password doesn't meet the requirements",
                 ),
                 const SizedBox(height: 12),
                 PasswordRulesChecklist(password: _password.text),
@@ -141,7 +144,9 @@ class _SignUpViewState extends State<_SignUpView> {
                   suffix: IconButton(
                     icon: Icon(_obscureConfirm ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                     onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
-                    tooltip: _obscureConfirm ? AppLocalizations.of(context)!.authShowPassword : AppLocalizations.of(context)!.authHidePassword,
+                    tooltip: _obscureConfirm
+                        ? AppLocalizations.of(context)!.authShowPassword
+                        : AppLocalizations.of(context)!.authHidePassword,
                   ),
                   validator: (String? v) =>
                       (v != _password.text) ? AppLocalizations.of(context)!.authPasswordsMismatch : null,

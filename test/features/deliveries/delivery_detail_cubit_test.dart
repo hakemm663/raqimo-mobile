@@ -69,8 +69,7 @@ void main() {
     });
 
     test('emits Failed on repo error', () async {
-      final _FakeDeliveryRepo repo = _FakeDeliveryRepo()
-        ..detailFailure = const NetworkFailure();
+      final _FakeDeliveryRepo repo = _FakeDeliveryRepo()..detailFailure = const NetworkFailure();
       final DeliveryDetailCubit cubit =
           DeliveryDetailCubit(GetDeliveryDetail(repo), AssignDelivery(repo), ProgressDelivery(repo));
       await cubit.load('1');
@@ -139,8 +138,7 @@ void main() {
     test('assign with null courierUserId (unassign) succeeds', () async {
       final _FakeDeliveryRepo repo = _FakeDeliveryRepo()..detailResult = _d('1');
       final AssignDelivery uc = AssignDelivery(repo);
-      final Either<Failure, DeliveryDetail> r =
-          await uc((id: '1', courierUserId: null));
+      final Either<Failure, DeliveryDetail> r = await uc((id: '1', courierUserId: null));
       expect(r.isRight(), isTrue);
     });
   });

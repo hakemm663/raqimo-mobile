@@ -50,8 +50,8 @@ class _PasswordSheetState extends State<PasswordSheet> {
     final AppLocalizations l = AppLocalizations.of(context)!;
     if (_next.text != _repeat.text) return setState(() => _repeatError = l.authPasswordsMismatch);
     FocusScope.of(context).unfocus();
-    final Either<Failure, PasswordChange> r = await widget.cubit
-        .changePassword(current: widget.hasPassword ? _current.text : null, next: _next.text);
+    final Either<Failure, PasswordChange> r =
+        await widget.cubit.changePassword(current: widget.hasPassword ? _current.text : null, next: _next.text);
     if (!mounted) return;
     r.fold((Failure f) => setState(() => _repeatError = failureText(l, f)), (PasswordChange c) {
       switch (c) {
