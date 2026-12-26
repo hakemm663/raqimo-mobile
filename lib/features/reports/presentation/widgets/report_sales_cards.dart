@@ -115,7 +115,7 @@ class BuyersCard extends StatelessWidget {
             Row(children: <Widget>[
               Expanded(child: Text(l.repWonFrom, style: AppTextStyles.body)),
               Text(formatMoney(o.wonFromSources, currencyCode: currencyCode),
-                  style: AppTextStyles.bodyStrong.copyWith(color: AppColors.positive)),
+                  style: AppTextStyles.bodyStrong.copyWith(color: AppColors.positive.ink(context))),
             ]),
           ],
         ]);

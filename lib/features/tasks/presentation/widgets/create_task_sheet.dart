@@ -126,7 +126,7 @@ class _CreateTaskFormState extends State<_CreateTaskForm> {
         ),
         const SizedBox(height: AppSpacing.lg),
         if (_error case final Failure error) ...<Widget>[
-          Text(failureText(l, error), style: AppTextStyles.caption.copyWith(color: AppColors.negative)),
+          Text(failureText(l, error), style: AppTextStyles.caption.copyWith(color: AppColors.negative.ink(context))),
           const SizedBox(height: AppSpacing.sm),
         ],
         ValueListenableBuilder<TextEditingValue>(

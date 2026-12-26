@@ -34,6 +34,9 @@ class Customer {
     this.overdueInvoices = 0,
   });
 
+  /// The Arabic name in an Arabic app, when there is one.
+  String nameFor(String language) => language == 'ar' ? displayName : name;
+
   /// Arabic name when one is set, otherwise the main name.
   String get displayName => (nameAr?.isNotEmpty ?? false) ? nameAr! : name;
 }

@@ -9,7 +9,6 @@ import '../../../../core/push/push_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/ui/ui.dart';
 import '../../domain/attention_text.dart';
-import 'notification_type_style.dart';
 
 /// Hosts the Raqimo in-app banner: while the app is open, a new notification
 /// slides down from the top over [child] instead of the system banner. One at
@@ -156,7 +155,6 @@ class _BannerCard extends StatelessWidget {
     final bool ar = Localizations.localeOf(context).languageCode == 'ar';
     final String title = ar ? banner.titleAr : banner.titleEn;
     final String body = humanizeAttentionText(ar ? banner.bodyAr : banner.bodyEn);
-    final (IconData icon, Color color) = notificationTypeStyle(banner.type, banner.route);
     final Color onSurface = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
     final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
@@ -179,7 +177,7 @@ class _BannerCard extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    RqIconTile(color: color, icon: icon),
+                    const _AppIcon(),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -216,4 +214,15 @@ class _BannerCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The icon of Raqimo, as on the notifications of the phone.
+class _AppIcon extends StatelessWidget {
+  const _AppIcon();
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: Image.asset('assets/brand/raqimo_icon.png', width: 40, height: 40, cacheWidth: 160),
+      );
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/live/live_refresh.dart';
@@ -209,7 +208,7 @@ class _OwnerCard extends StatelessWidget {
                 : l.deliveriesNoCourier,
             style: TextStyle(
               fontSize: 12,
-              color: d.courierId != null ? fgSub : AppColors.warning,
+              color: d.courierId != null ? fgSub : AppColors.warning.ink(context),
             ),
             overflow: TextOverflow.ellipsis,
           )),
@@ -236,7 +235,7 @@ class _OwnerCard extends StatelessWidget {
       ],
       if (d.failureReason != null) ...<Widget>[
         const SizedBox(height: 2),
-        Text(d.failureReason!, style: const TextStyle(fontSize: 12, color: AppColors.negative)),
+        Text(d.failureReason!, style: TextStyle(fontSize: 12, color: AppColors.negative.ink(context))),
       ],
       const SizedBox(height: AppSpacing.sm),
       // ── Action row: Call | Directions (equal, side by side) ──────────────
@@ -330,7 +329,7 @@ class _ProgressMenu extends StatelessWidget {
       icon: const Icon(Icons.more_vert, size: 20),
       enabled: !busy,
       onSelected: (String v) => switch (v) {
-        'share' => Share.share(d.trackingUrl!, sharePositionOrigin: shareOrigin(context)),
+        'share' => shareText(context, d.trackingUrl!),
         'delivered' || 'failed' => _closeDelivery(context, cubit, d, ok: v == 'delivered'),
         _ => cubit.progress(d.id, v),
       },
@@ -435,7 +434,8 @@ class _CourierBody extends StatelessWidget {
                         ),
                         child: Text(
                           localDigits('${i + 2}'),
-                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.info),
+                          style:
+                              TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.info.ink(context)),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.sm),
@@ -520,8 +520,8 @@ class _NextStopCard extends StatelessWidget {
     return RqCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
         Text(l.deliveriesNextStop,
-            style:
-                const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.info, letterSpacing: 0.6)),
+            style: TextStyle(
+                fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.info.ink(context), letterSpacing: 0.6)),
         const SizedBox(height: 2),
         Text(
           isolateText(d.recipientName ?? l.deliveriesCustomer),
@@ -537,7 +537,7 @@ class _NextStopCard extends StatelessWidget {
         ],
         if (d.onTheWay) ...<Widget>[
           const SizedBox(height: AppSpacing.sm),
-          Text(l.deliveriesLocationNotice, style: const TextStyle(fontSize: 11, color: AppColors.info)),
+          Text(l.deliveriesLocationNotice, style: TextStyle(fontSize: 11, color: AppColors.info.ink(context))),
         ],
         const SizedBox(height: AppSpacing.lg),
         // ── Call | Directions (equal row, side by side) ───────────────────
@@ -794,7 +794,7 @@ class _AssignCourierSheetState extends State<_AssignCourierSheet> {
               ListTile(
                 onTap: () => setState(() => _selected = null),
                 leading: const Icon(Icons.person_remove_outlined, color: AppColors.negative),
-                title: Text(widget.l.deliveriesRemoveCourier, style: const TextStyle(color: AppColors.negative)),
+                title: Text(widget.l.deliveriesRemoveCourier, style: TextStyle(color: AppColors.negative.ink(context))),
                 trailing: _selected == null ? const Icon(Icons.check_circle, color: AppColors.negative) : null,
               ),
             ],

@@ -9,7 +9,7 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/settings/local_settings_store.dart';
-import '../../../../core/widgets/gradient_button.dart';
+import '../../../../core/ui/ui.dart';
 import '../../../../core/widgets/shake_widget.dart';
 import '../cubit/sign_in_cubit.dart';
 import '../widgets/auth_shell.dart';
@@ -197,7 +197,7 @@ class _SignInViewState extends State<_SignInView> {
           const SizedBox(height: 8),
           BlocBuilder<SignInCubit, FormSubmissionState>(
             builder: (BuildContext context, FormSubmissionState state) {
-              return GradientButton(
+              return RqButton.primary(
                 label: AppLocalizations.of(context)!.authSignIn,
                 loading: state is FormSubmitting,
                 onPressed: _submit,

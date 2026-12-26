@@ -117,7 +117,7 @@ Push needs your own Firebase files (`flutterfire configure`). Without them the a
 | `flutter test integration_test/smoke_test.dart --flavor dev --dart-define-from-file=dart_defines.prod.example.json` | First minute of a new user, on a device |
 | `python3 tool/add_strings.py file.json` | Adds a text in both languages |
 
-**Release flow:** `feat/*` → `development` → `main`. A merge to `development` builds a signed APK with Fastlane and Firebase e-mails it to the testers. A `v*` tag on `main` builds the bundle for Google Play, and a person uploads it.
+**Release flow:** `feat/*` → `development` → `main`. A merge to `development` builds a signed APK with Fastlane and Firebase e-mails it to the testers. A merge to `main` builds the signed bundle for Google Play, and a person uploads it.
 
 More: [status](docs/STATUS.md) · [release](docs/RELEASE.md) · [performance](docs/PERFORMANCE.md) · [design direction](docs/design/MOBILE_DESIGN_DIRECTION.md) · [security](SECURITY.md)
 

@@ -17,7 +17,7 @@ class RqInlineError extends StatelessWidget {
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
             const Icon(Icons.error_outline_rounded, size: 18, color: AppColors.negative),
             const SizedBox(width: AppSpacing.sm),
-            Expanded(child: Text(text, style: AppTextStyles.caption.copyWith(color: AppColors.negative))),
+            Expanded(child: Text(text, style: AppTextStyles.caption.copyWith(color: AppColors.negative.ink(context)))),
           ]),
         ),
       );

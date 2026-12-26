@@ -84,14 +84,14 @@ class InvoiceTile extends StatelessWidget {
     if (invoice.status == InvoiceStatus.paid && invoice.paidAt != null) {
       rightSecondary = Text(
         '${l.salesPaidOn} ${formatDate(invoice.paidAt!)}',
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.positive),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.positive.ink(context)),
         textAlign: TextAlign.end,
       );
     } else if (daysLate != null) {
       rightSecondary = Text(
         localDigits(l.daysLate(daysLate)),
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColors.warning,
+              color: AppColors.warning.ink(context),
               fontWeight: FontWeight.w600,
             ),
         textAlign: TextAlign.end,
@@ -99,7 +99,7 @@ class InvoiceTile extends StatelessWidget {
     } else if (daysUntilDue != null) {
       rightSecondary = Text(
         localDigits(l.salesDueInDays(daysUntilDue)),
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.info),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.info.ink(context)),
         textAlign: TextAlign.end,
       );
     }
@@ -117,7 +117,7 @@ class InvoiceTile extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             '${formatMoney(invoice.outstanding, currencyCode: invoice.currencyCode)} left',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.warning, fontSize: 11),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.warning.ink(context), fontSize: 11),
           ),
         ] else if (rightSecondary != null) ...<Widget>[
           const SizedBox(height: 2),

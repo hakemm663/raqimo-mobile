@@ -398,7 +398,7 @@ class _SwipeBackground extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
           const Icon(Icons.check_circle_rounded, color: AppColors.positive, size: 20),
           const SizedBox(width: AppSpacing.sm),
-          Text(label, style: AppTextStyles.bodyStrong.copyWith(color: AppColors.positive)),
+          Text(label, style: AppTextStyles.bodyStrong.copyWith(color: AppColors.positive.ink(context))),
         ]),
       );
 }

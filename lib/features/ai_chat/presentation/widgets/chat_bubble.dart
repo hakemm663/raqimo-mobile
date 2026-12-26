@@ -203,7 +203,7 @@ class _NoticeText extends StatelessWidget {
       text,
       style: TextStyle(
         fontSize: 13,
-        color: isError ? AppColors.warning : Theme.of(context).colorScheme.onSurfaceVariant,
+        color: isError ? AppColors.warning.ink(context) : Theme.of(context).colorScheme.onSurfaceVariant,
         fontStyle: FontStyle.italic,
       ),
     );
@@ -285,7 +285,7 @@ class _ProposalCard extends StatelessWidget {
           Text(
             confirmed ? l.aiProposalSaved : l.aiProposalCancelled,
             style: theme.textTheme.bodySmall?.copyWith(
-              color: confirmed ? AppColors.brandTeal : theme.colorScheme.onSurfaceVariant,
+              color: confirmed ? AppColors.brandTeal.ink(context) : theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ]),
@@ -330,7 +330,7 @@ class _ProposalCard extends StatelessWidget {
               decoration: BoxDecoration(
                   color: AppColors.warning.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(20)),
               child: Text(l.aiReview,
-                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.warning)),
+                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.warning.ink(context))),
             ),
           ]),
           const SizedBox(height: 10),
@@ -378,7 +378,7 @@ class _ProposalCard extends StatelessWidget {
               ),
               child: Text(
                 proposal.failureReason!,
-                style: theme.textTheme.bodySmall?.copyWith(color: AppColors.negative),
+                style: theme.textTheme.bodySmall?.copyWith(color: AppColors.negative.ink(context)),
               ),
             ),
           ],

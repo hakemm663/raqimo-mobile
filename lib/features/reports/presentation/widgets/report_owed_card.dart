@@ -65,7 +65,8 @@ class ReportOwedCard extends StatelessWidget {
             child: Row(
               children: <Widget>[
                 Expanded(
-                  child: Text(l.reportsPartLoadError, style: AppTextStyles.caption.copyWith(color: AppColors.warning)),
+                  child: Text(l.reportsPartLoadError,
+                      style: AppTextStyles.caption.copyWith(color: AppColors.warning.ink(context))),
                 ),
                 if (onRetry != null) Flexible(child: TextButton(onPressed: onRetry, child: Text(l.retry))),
               ],
@@ -75,7 +76,8 @@ class ReportOwedCard extends StatelessWidget {
       CardOk<List<TopDebtor>>(:final data) when data.isEmpty => <Widget>[
           Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
-            child: Text(l.reportsNoDebtors, style: AppTextStyles.caption.copyWith(color: AppColors.positive)),
+            child:
+                Text(l.reportsNoDebtors, style: AppTextStyles.caption.copyWith(color: AppColors.positive.ink(context))),
           ),
         ],
       CardOk<List<TopDebtor>>(:final data) => <Widget>[

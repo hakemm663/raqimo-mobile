@@ -1,10 +1,13 @@
 name: raqimo
 description: "Raqimo (رقيمو) — your business accountant in your pocket."
 publish_to: 'none'
-version: 2.0.0+10
+version: 2.1.0+11
 
 environment:
-  sdk: '>=3.4.0 <4.0.0'
+  # The lower bound is also the language version: raising it past 3.6 reformats
+  # every file, so that is a change of its own.
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
@@ -12,107 +15,66 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  # State management
-  flutter_bloc: ^8.1.6
-  equatable: ^2.0.5
+  # State, errors, routes, dependency injection
+  equatable: ^3.0.0
+  flutter_bloc: ^9.1.2
+  fpdart: ^1.2.0
+  get_it: ^9.3.0
+  go_router: ^18.2.1
 
-  # HTTP client for the NestJS backend API
-  http: ^1.2.2
+  # Backend: the Raqimo API, and Supabase for sign-in
+  crypto: ^3.0.8
+  google_sign_in: ^7.2.0
+  http: ^1.7.0
+  postgrest: ^2.9.2
+  sign_in_with_apple: ^8.2.0
+  supabase_flutter: ^2.18.6
 
-  # Functional error handling (Either/Failure)
-  fpdart: ^1.1.0
+  # On the phone
+  # Stays on 10 for this release: 10 moves the session that Raqimo 1 saved to the
+  # new cipher, 11 cannot read it and would sign everyone out.
+  flutter_secure_storage: ^10.3.1
+  path_provider: ^2.1.7
+  shared_preferences: ^2.5.6
 
-  # Routing
-  go_router: ^14.2.0
+  # Firebase and notifications
+  firebase_analytics: ^13.2.0
+  firebase_core: ^5.3.0
+  firebase_crashlytics: ^6.2.0
+  firebase_messaging: ^17.2.0
+  flutter_local_notifications: ^23.2.0
 
-  # Dependency injection
-  get_it: ^7.7.0
-
-  # Backend (Supabase / PostgreSQL)
-  supabase_flutter: ^2.17.2
-  postgrest: ^2.1.1 # used directly to catch PostgrestException
-
-  # Push notifications
-  firebase_core: ^3.3.0
-  firebase_messaging: ^15.0.4
-
-  # Displays heads-up banners for FCM foreground messages (FCM does NOT
-  # auto-display notification messages while the app is in the foreground).
-  # Also creates the Android high-importance channel required for lock-screen
-  # and heads-up display, and provides the test-notification helper used in
-  # local QA. Latest stable: 22.3.1 (resolved Oct 2026).
-  flutter_local_notifications: ^22.0.0
-
-  # Secure local storage (session cache, secrets)
-  flutter_secure_storage: ^9.2.2
-
-  # Non-secret local prefs (theme mode, locale, onboarding-seen flag)
-  shared_preferences: ^2.3.2
-
-  # App-support directory for the on-device last-good-answer snapshot store
-  # (stale-while-revalidate). Already resolved transitively via the Firebase/
-  # Supabase plugins; listed directly so core/cache can import it.
-  path_provider: ^2.1.6
-
-  # UI
-  # Fonts are bundled locally (see flutter.fonts below) instead of fetched at
-  # runtime by google_fonts — removes the first-launch network fetch + font
-  # flash. See PERFORMANCE.md.
-  intl: ^0.20.3
-  speech_to_text: ^7.4.0
-  # Markdown rendering for AI answers: headings, lists, tables with horizontal
-  # scroll. flutter_markdown is unmaintained; markdown_widget is actively kept.
-  markdown_widget: ^2.3.2
-  cupertino_icons: ^1.0.8
-  flutter_contacts: ^2.3.1
-  flutter_native_splash: ^2.4.8
-  flutter_svg: ^2.3.0
-
-  # Gallery/photo picker for the business logo (official Flutter package).
-  image_picker: ^1.1.2
-
-  # Native Google Sign-In (in-app account picker → Supabase signInWithIdToken).
-  # The session is created IN the app — no browser, so it never lands on the
-  # website. iOS can't supply a nonce via this package, so Supabase's Google
-  # provider must have "Skip nonce checks" enabled (see README / auth notes).
-  google_sign_in: ^6.2.1
-
-  # Native Apple Sign-In (App Store 4.8 mandatory on iOS when another social
-  # provider is offered). Uses a per-request SHA-256 nonce for anti-replay
-  # protection; see auth_remote_data_source.dart for the full flow.
-  sign_in_with_apple: ^6.1.3
-
-  # SHA-256 nonce hashing for Sign in with Apple (crypto is a transitive dep
-  # of supabase_flutter; listed directly so we can import dart:crypto via it).
-  crypto: ^3.0.5
-
-  # Open external URLs (Paymob checkout, invoice links, WhatsApp) + share sheet
-  url_launcher: ^6.3.0
-  geolocator: ^14.0.2
-  share_plus: ^10.0.0
-  # Native "Save file" dialog (SAF on Android, Files on iOS) for PDF download.
-  flutter_file_dialog: ^3.0.2
-  # Real app version/build for the Profile screen.
-  package_info_plus: ^8.0.0
-
-  # Text-to-speech: read Raqimo AI replies aloud (Arabic/English voices).
+  # Phone features
+  flutter_contacts: ^2.6.4
+  flutter_file_dialog: ^3.3.8
   flutter_tts: ^4.2.0
-  firebase_crashlytics: ^4.3.10
-  firebase_analytics: ^11.6.0
-  maplibre_gl: ^0.28.1
+  geolocator: ^14.2.0
+  image_picker: ^1.2.4
   mobile_scanner: ^7.5.1
+  package_info_plus: ^10.2.2
+  share_plus: ^13.3.1
+  speech_to_text: ^7.5.0
+  url_launcher: ^6.3.3
+
+  # Interface
+  cupertino_icons: ^2.0.0
+  flutter_native_splash: ^2.4.8
+  flutter_svg: ^2.5.1
+  intl: ^0.20.3
+  maplibre_gl: ^0.28.1
+  markdown_widget: ^2.3.2
 
 dev_dependencies:
+  flutter_driver:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
   integration_test:
     sdk: flutter
-  flutter_driver:
-    sdk: flutter
-  flutter_lints: ^4.0.0
-  flutter_launcher_icons: ^0.14.4
+  visibility_detector: ^0.4.0
 
-  visibility_detector: any
 flutter:
   uses-material-design: true
   generate: true
@@ -121,8 +83,7 @@ flutter:
     - assets/brand/
     - assets/icons/
 
-  # Bundled locally so text renders on the first frame with no network fetch
-  # (replaces google_fonts runtime download). Weights match AppTextStyles.
+  # In the app, so text is right on the first frame and without internet.
   fonts:
     - family: Plus Jakarta Sans
       fonts:

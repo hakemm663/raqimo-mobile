@@ -620,7 +620,7 @@
   "ppSection8Title": "8. Changes to This Policy",
   "ppSection8Body": "We may update this privacy policy from time to time. When we do, we will update the \"Last updated\" date below and, for material changes, notify you via email or an in-app notice.",
   "ppSection9Title": "9. Contact Us",
-  "ppSection9Body": "Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: raqimo.com",
+  "ppSection9Body": "Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: www.raqmio.com",
   "ppLastUpdated": "Last updated: 1 October 2025",
   "homeSendReminderPrompt": "Draft a payment reminder for my most overdue customer and help me send it.",
   "homeShareInvoicePrompt": "Help me share my latest unpaid invoice with my customer.",
@@ -4472,5 +4472,113 @@
   "coDelete": "Delete company",
   "coDeleteBody": "Its people and deals stay. They are just no longer linked to this company.",
   "coDeleted": "Company deleted",
-  "coOpenSite": "Website"
+  "coOpenSite": "Website",
+  "hubGroupCustomers": "Customers and deals",
+  "hubGroupStore": "Orders and delivery",
+  "hubGroupTeam": "Your team",
+  "hubGroupMoney": "Money and reports",
+  "hubGroupBusiness": "Your business",
+  "hubGroupWork": "Your work",
+  "invWhen": "When should they pay?",
+  "invInDays": "{count} days",
+  "@invInDays": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "invOtherDate": "Another date",
+  "invDueOn": "Due {date}",
+  "@invDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invWhat": "What did you sell?",
+  "invWhatHint": "Add a product or write a line. The total appears above.",
+  "invForWho": "Who is it for?",
+  "invDetails": "Discount, tax and notes",
+  "invCreateAmount": "Create · {amount}",
+  "@invCreateAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invNoEmail": "No email saved",
+  "invNoPhone": "No phone number saved",
+  "invRemindBody": "{name} gets a reminder with the invoice link.",
+  "@invRemindBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invPdfTitle": "Invoice PDF",
+  "invPdfSave": "Save to this phone",
+  "invPdfSaved": "PDF saved",
+  "invPdfSaveFailed": "The PDF could not be saved. Try sharing it.",
+  "invShareApps": "Share with another app",
+  "invSearch": "Search number or customer",
+  "invNoneFound": "No invoices match",
+  "custEdit": "Edit customer",
+  "custName": "Customer name",
+  "custCompany": "Company",
+  "custAddress": "Address",
+  "custTax": "Tax number",
+  "custContact": "How to reach them",
+  "custBilling": "On their invoices",
+  "custImport": "Choose from phone contacts",
+  "custNoContactsAccess": "Raqimo can't open your contacts. Allow it in the phone's settings.",
+  "custContactsFailed": "Your contacts could not be opened.",
+  "custSaved": "Customer saved",
+  "custLoadError": "Couldn't load this customer",
+  "custOwes": "Owes you",
+  "custInvoiced": "Invoiced",
+  "custNoInvoices": "No invoices for this customer yet",
+  "custNewInvoice": "New invoice",
+  "custRemindText": "Hi {name}, a friendly reminder that {amount} is still to pay. Thank you.",
+  "@custRemindText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "custHello": "Hi {name}",
+  "@custHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invRemindFromYou": "From your business number",
+  "invRemindOpensMail": "Opens your email app, ready to send",
+  "invRemindOpensSms": "Opens your messages app, ready to send",
+  "invSms": "Text message",
+  "myHrEmptyTitle": "Your file isn't ready yet",
+  "myHrEmptyBody": "Ask your manager to add you in Team.",
+  "myHrError": "Couldn't load your file",
+  "myHrNoShift": "No shift yet",
+  "myHrWork": "Shift and leave",
+  "myHrDocuments": "Contract and documents",
+  "myHrGoals": "My goals",
+  "filterOpen": "Waiting",
+  "myHrDaysLeft": "{count} days",
+  "@myHrDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

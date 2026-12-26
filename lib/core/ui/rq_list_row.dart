@@ -35,6 +35,9 @@ class RqListRow extends StatelessWidget {
     final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
     final Color primary = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
 
+    // At large text sizes an amount beside the title leaves it no room, so it
+    // goes under it.
+    final bool stacked = MediaQuery.textScalerOf(context).scale(1) > 1.25;
     final Widget row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: AppSpacing.minTouchTarget),
       child: Padding(
@@ -66,10 +69,12 @@ class RqListRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       maxLines: 2,
                     ),
+                  if (stacked && trailingText != null)
+                    Text(trailingText!, style: AppTextStyles.body.copyWith(color: primary)),
                 ],
               ),
             ),
-            if (trailingText != null) ...<Widget>[
+            if (!stacked && trailingText != null) ...<Widget>[
               const SizedBox(width: AppSpacing.sm),
               // Inflexible so the Expanded title takes ALL the free space and
               // pushes the amount to the end edge (a Flexible here would take a

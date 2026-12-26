@@ -8,133 +8,31 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../payments/domain/entities/payment.dart';
 import '../../domain/entities/invoice.dart';
-import '../../domain/entities/invoice_customer.dart';
 import '../../domain/entities/invoice_item.dart';
-import '../cubit/invoice_detail_state.dart';
-import '../widgets/invoice_status_chip.dart';
 
-/// Section card: a titled surface that wraps any child.
-class InvoiceInfoCard extends StatelessWidget {
-  const InvoiceInfoCard({required this.title, required this.child, super.key});
-  final String title;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-        Text(title,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Theme.of(context).colorScheme.primary)),
-        const SizedBox(height: 10),
-        child,
-      ]),
-    );
-  }
-}
-
-/// Two-line label + value pair used inside info cards.
-class InvoiceLabelValue extends StatelessWidget {
-  const InvoiceLabelValue({required this.label, required this.value, this.valueColor, super.key});
-  final String label;
-  final String value;
-  final Color? valueColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-      Text(label, style: Theme.of(context).textTheme.bodySmall),
-      const SizedBox(height: 2),
-      Text(value, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: valueColor)),
-    ]);
-  }
-}
-
-/// Status chip + total amount in one row.
-class InvoiceStatusRow extends StatelessWidget {
-  const InvoiceStatusRow({required this.invoice, super.key});
-  final Invoice invoice;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(children: <Widget>[
-      InvoiceStatusChip(status: invoice.status),
-      const SizedBox(width: 8),
-      Expanded(
-        child: Text(
-          formatMoney(invoice.total, currencyCode: invoice.currency),
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-          textAlign: TextAlign.end,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
-    ]);
-  }
-}
-
-/// Amber info banner used for the draft warning.
-class InvoiceBanner extends StatelessWidget {
-  const InvoiceBanner({required this.icon, required this.text, super.key});
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.amber.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.amber.withValues(alpha: 0.35)),
-      ),
-      child: Row(children: <Widget>[
-        Icon(icon, color: Colors.amber.shade700, size: 20),
-        const SizedBox(width: 10),
-        Expanded(child: Text(text, style: Theme.of(context).textTheme.bodySmall)),
-      ]),
-    );
-  }
-}
-
-/// A card showing the generated share link with a copy button.
+/// The link the customer opens, with a copy button.
 class InvoiceShareLinkCard extends StatelessWidget {
   const InvoiceShareLinkCard({required this.url, super.key});
   final String url;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.brand.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.brand.withValues(alpha: 0.3)),
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    void copy() {
+      Clipboard.setData(ClipboardData(text: url));
+      AppSnackbar.success(context, l.linkCopied);
+    }
+
+    return RqCard(
+      padding: EdgeInsets.zero,
+      child: RqListRow(
+        leading: const RqIconTile(icon: Icons.link_rounded, color: AppColors.brandTeal),
+        title: l.tooltipCopyLink,
+        subtitle: '\u2066${url.replaceFirst('https://', '')}\u2069',
+        showChevron: false,
+        trailing: const Icon(Icons.copy_rounded, size: 20),
+        onTap: copy,
       ),
-      child: Row(children: <Widget>[
-        const Icon(Icons.link_outlined, color: AppColors.brand, size: 20),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(url,
-              textDirection: TextDirection.ltr,
-              style: const TextStyle(color: AppColors.brand, fontSize: 12),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis),
-        ),
-        IconButton(
-          icon: const Icon(Icons.copy_outlined, size: 18),
-          tooltip: AppLocalizations.of(context)!.tooltipCopyLink,
-          onPressed: () {
-            Clipboard.setData(ClipboardData(text: url));
-            AppSnackbar.success(context, AppLocalizations.of(context)!.linkCopied);
-          },
-        ),
-      ]),
     );
   }
 }
@@ -146,15 +44,8 @@ class InvoiceTotalsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final AppLocalizations l = AppLocalizations.of(context)!;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
-      ),
+    return RqCard(
       child: Column(children: <Widget>[
         _TotalsRow(l.subtotal, invoice.subtotal, invoice.currency),
         if (invoice.discountAmount > 0)
@@ -220,103 +111,48 @@ class InvoiceLoadingChip extends StatelessWidget {
       );
 }
 
-/// Customer name / company / phone inside an info card.
-class InvoiceCustomerContent extends StatelessWidget {
-  const InvoiceCustomerContent({required this.customer, required this.locale, super.key});
-  final InvoiceCustomer customer;
-  final String locale;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-      Text(
-        locale == 'ar' && (customer.nameAr?.isNotEmpty ?? false) ? customer.nameAr! : customer.name,
-        style: Theme.of(context).textTheme.titleMedium,
-        overflow: TextOverflow.ellipsis,
-        maxLines: 2,
-      ),
-      if (customer.company != null) ...<Widget>[
-        const SizedBox(height: 2),
-        Text(customer.company!, style: Theme.of(context).textTheme.bodySmall, overflow: TextOverflow.ellipsis),
-      ],
-      if (customer.phone != null) ...<Widget>[
-        const SizedBox(height: 2),
-        Text(customer.phone!,
-            textDirection: TextDirection.ltr,
-            style: Theme.of(context).textTheme.bodySmall,
-            overflow: TextOverflow.ellipsis),
-      ],
-    ]);
-  }
-}
-
-/// Invoice line items list inside an info card.
+/// The lines of the invoice, one card.
 class InvoiceItemsContent extends StatelessWidget {
   const InvoiceItemsContent({required this.items, required this.currency, super.key});
   final List<InvoiceItem> items;
   final String currency;
 
-  static String _qty(double q) => q == q.truncateToDouble() ? q.toInt().toString() : q.toString();
-
   @override
-  Widget build(BuildContext context) {
-    return Column(children: <Widget>[
-      for (final InvoiceItem item in items) ...<Widget>[
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-              Text(item.description, overflow: TextOverflow.ellipsis, maxLines: 3),
-              Text(
-                '${_qty(item.quantity)} × ${formatMoney(item.unitPrice, currencyCode: currency)}',
-                style: Theme.of(context).textTheme.bodySmall,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ]),
-          ),
-          const SizedBox(width: 8),
-          Flexible(
-            flex: 0,
-            child: Text(
-              formatMoney(item.lineTotal, currencyCode: currency),
-              textAlign: TextAlign.end,
+  Widget build(BuildContext context) => RqGroup(
+        title: AppLocalizations.of(context)!.items,
+        children: <Widget>[
+          for (final InvoiceItem i in items)
+            RqListRow(
+              leading: const RqIconTile(icon: Icons.inventory_2_outlined, color: AppColors.brandBlue),
+              title: isolateText(i.description),
+              subtitle: '${formatNumber(i.quantity)} × ${formatMoney(i.unitPrice, currencyCode: currency)}',
+              trailingText: formatMoney(i.lineTotal, currencyCode: currency),
             ),
-          ),
-        ]),
-        if (item != items.last) const Divider(height: 16),
-      ],
-    ]);
-  }
+        ],
+      );
 }
 
-/// Payments list (with delete action) inside an info card.
+/// What was paid so far, each with a way to take it back.
 class InvoicePaymentsContent extends StatelessWidget {
-  const InvoicePaymentsContent({
-    required this.state,
-    required this.locale,
-    required this.onDelete,
-    super.key,
-  });
-  final InvoiceDetailLoaded state;
-  final String locale;
+  const InvoicePaymentsContent({required this.payments, required this.onDelete, super.key});
+  final List<Payment> payments;
   final void Function(Payment) onDelete;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    return Column(children: <Widget>[
-      for (final Payment p in state.payments)
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          dense: true,
-          leading: const Icon(Icons.payments_outlined, color: AppColors.positive),
-          title: Text(formatMoney(p.amount, currencyCode: p.currency)),
-          subtitle: Text([
+    return RqGroup(title: l.payments, children: <Widget>[
+      for (final Payment p in payments)
+        RqListRow(
+          leading: const RqIconTile(icon: Icons.payments_outlined, color: AppColors.positive),
+          title: formatMoney(p.amount, currencyCode: p.currency),
+          subtitle: <String>[
             formatDate(p.paidAt),
-            if (PaymentMethod.fromWire(p.method) case final PaymentMethod m) locale == 'ar' ? m.labelAr : m.label,
-            if (p.reference != null && p.reference!.isNotEmpty) p.reference!,
-          ].join(' · ')),
+            if (PaymentMethod.fromWire(p.method) case final PaymentMethod m) l.localeName == 'ar' ? m.labelAr : m.label,
+            if (p.reference case final String r when r.isNotEmpty) isolateText(r),
+          ].join(' · '),
           trailing: IconButton(
-            icon: const Icon(Icons.delete_outline, size: 20),
+            icon: const Icon(Icons.delete_outline_rounded, size: 20),
             tooltip: l.tooltipRemovePayment,
             onPressed: () => onDelete(p),
           ),

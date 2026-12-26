@@ -42,7 +42,8 @@ class ReportDecisionsCard extends StatelessWidget {
             children: <Widget>[
               Text(l.reportsWhatNeedsDecision, style: AppTextStyles.bodyStrong),
               const SizedBox(height: AppSpacing.sm),
-              Text(l.reportsPartLoadError, style: AppTextStyles.caption.copyWith(color: AppColors.warning)),
+              Text(l.reportsPartLoadError,
+                  style: AppTextStyles.caption.copyWith(color: AppColors.warning.ink(context))),
               if (onRetry != null) ...<Widget>[
                 const SizedBox(height: AppSpacing.sm),
                 TextButton(

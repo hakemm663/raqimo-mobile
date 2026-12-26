@@ -5,6 +5,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../payments/domain/entities/payment.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/invoice_status.dart';
 import '../cubit/invoice_detail_cubit.dart';
@@ -22,8 +23,7 @@ class InvoiceDetailBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final String locale = Localizations.localeOf(context).languageCode;
-    final invoice = state.invoice;
+    final Invoice invoice = state.invoice;
 
     return Scaffold(
       appBar: RqAppBar(
@@ -55,7 +55,7 @@ class InvoiceDetailBody extends StatelessWidget {
               itemBuilder: (_) => <PopupMenuEntry<String>>[
                 PopupMenuItem<String>(
                   value: 'void',
-                  child: Text(l.voidInvoice, style: const TextStyle(color: AppColors.negative)),
+                  child: Text(l.voidInvoice, style: TextStyle(color: AppColors.negative.ink(context))),
                 ),
               ],
               child: const RqIconChipFace(child: Icon(Icons.more_vert_rounded)),
@@ -98,14 +98,12 @@ class InvoiceDetailBody extends StatelessWidget {
               RqButton.secondary(
                 icon: Icons.notifications_active_outlined,
                 label: l.remindCustomer,
-                onPressed: () => invoiceRemind(context),
+                onPressed: () => invoiceRemind(context, state),
               ),
               const SizedBox(height: 8),
             ],
 
             // ── Items ────────────────────────────────────────────────────────
-            const SizedBox(height: 8),
-            _SectionLabel(l.items),
             const SizedBox(height: 8),
             InvoiceItemsContent(items: invoice.items, currency: invoice.currency),
 
@@ -116,12 +114,9 @@ class InvoiceDetailBody extends StatelessWidget {
             // ── Payments ─────────────────────────────────────────────────────
             if (state.payments.isNotEmpty) ...<Widget>[
               const SizedBox(height: 20),
-              _SectionLabel(l.payments),
-              const SizedBox(height: 8),
               InvoicePaymentsContent(
-                state: state,
-                locale: locale,
-                onDelete: (p) => invoiceDeletePayment(context, p),
+                payments: state.payments,
+                onDelete: (Payment p) => invoiceDeletePayment(context, p),
               ),
             ],
 
@@ -207,7 +202,8 @@ class _CustomerAmountHeader extends StatelessWidget {
               // "X days late" — own line in amber, only when overdue
               if (daysLate != null) ...<Widget>[
                 const SizedBox(height: 1),
-                Text(l.daysLate(daysLate), style: secondary?.copyWith(color: AppColors.warning), maxLines: 1),
+                Text(l.daysLate(daysLate),
+                    style: secondary?.copyWith(color: AppColors.warning.ink(context)), maxLines: 1),
               ],
             ],
           ),
@@ -222,7 +218,7 @@ class _CustomerAmountHeader extends StatelessWidget {
                   : formatMoney(invoice.total, currencyCode: invoice.currency),
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
-                    color: isLate ? AppColors.warning : null,
+                    color: isLate ? AppColors.warning.ink(context) : null,
                   ),
             ),
             Text(

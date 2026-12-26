@@ -9,12 +9,14 @@ class CustomersCubit extends Cubit<CustomersState> {
   final GetCustomers _getCustomers;
   CustomersCubit(this._getCustomers) : super(const CustomersLoading());
 
-  Future<void> load() async {
-    emit(const CustomersLoading());
+  /// [quiet] keeps the list on screen while the new one loads, also when it fails.
+  Future<void> load({bool quiet = false}) async {
+    if (!quiet) emit(const CustomersLoading());
     final result = await _getCustomers(const GetCustomersParams());
     if (isClosed) return;
     result.fold(
       (Failure f) {
+        if (quiet && state is CustomersLoaded) return;
         if (f is NetworkFailure) {
           emit(const CustomersOffline());
         } else {
@@ -29,14 +31,5 @@ class CustomersCubit extends Cubit<CustomersState> {
         }
       },
     );
-  }
-
-  /// Called after a new customer is created elsewhere (CreateCustomerPage)
-  /// so the list reflects it without a full reload.
-  void prepend(Customer customer) {
-    final CustomersState current = state;
-    if (current is CustomersLoaded) {
-      emit(CustomersLoaded(<Customer>[customer, ...current.customers]));
-    }
   }
 }

@@ -143,7 +143,7 @@ class ChatBubble extends StatelessWidget {
                 if (m.status == MessageStatus.failed)
                   Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: <Widget>[
                     Text(m.error == null ? l.chatFailed : '${l.chatFailed}: ${isolateText(m.error!)}',
-                        style: AppTextStyles.caption.copyWith(color: AppColors.negative)),
+                        style: AppTextStyles.caption.copyWith(color: AppColors.negative.ink(context))),
                     if (onRetry != null) TextButton(onPressed: onRetry, child: Text(l.chatTryAgain)),
                   ]),
               ],
@@ -236,7 +236,7 @@ class _ByAi extends StatelessWidget {
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
         Icon(Icons.auto_awesome_rounded, size: 12, color: color),
         const SizedBox(width: 3),
-        Text(AppLocalizations.of(context)!.chatByAi, style: AppTextStyles.caption.copyWith(color: color)),
+        Text(AppLocalizations.of(context)!.chatByAi, style: AppTextStyles.caption.copyWith(color: color.ink(context))),
       ]);
 }
 

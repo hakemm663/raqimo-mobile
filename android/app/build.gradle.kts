@@ -32,7 +32,7 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "com.raqimo.app"
-    compileSdk = maxOf(36, flutter.compileSdkVersion)
+    compileSdk = maxOf(37, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

@@ -134,7 +134,7 @@ class _ViewState extends State<_View> {
                 if (c.company case final String n) Text(isolateText(n), style: AppTextStyles.body),
                 Text(
                   '${contactStatus(l, c)} · ${last == null ? l.crmNeverContacted : l.crmLastContact(relativeDay(l, last))}',
-                  style: AppTextStyles.caption.copyWith(color: last == null ? AppColors.warning : null),
+                  style: AppTextStyles.caption.copyWith(color: last == null ? AppColors.warning.ink(context) : null),
                 ),
               ]),
             ),

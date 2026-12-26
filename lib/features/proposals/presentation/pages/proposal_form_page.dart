@@ -13,6 +13,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/number_input.dart';
 import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../core/widgets/line_form.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../crm/domain/entities/crm.dart' show Contact, Deal;
 import '../../../crm/presentation/widgets/crm_parts.dart' show CrmRows, CrmTitle;
@@ -39,7 +40,7 @@ class _ProposalFormPageState extends State<ProposalFormPage> {
   late final Deal? _deal = widget.deal;
   late final TextEditingController _title = TextEditingController(text: _old?.title ?? _deal?.title);
   late final TextEditingController _discount =
-      TextEditingController(text: _old == null || _old.discount == 0 ? null : _plain(_old.discount));
+      TextEditingController(text: _old == null || _old.discount == 0 ? null : plainText(_old.discount));
   late final TextEditingController _notes = TextEditingController(text: _old?.notes);
   late final String _currency = _old?.currency ?? getIt<BusinessContextCubit>().currencyCode;
   late List<ProposalLine> _lines = _old?.lines ?? const <ProposalLine>[];
@@ -87,17 +88,24 @@ class _ProposalFormPageState extends State<ProposalFormPage> {
 
   /// [at] is past the end for a new line.
   Future<void> _line(int at) async {
-    final AppLocalizations l = AppLocalizations.of(context)!;
     final ProposalLine? old = at < _lines.length ? _lines[at] : null;
-    final ({ProposalLine? line})? r = await RqSheet.show<({ProposalLine? line})>(
-      context: context,
-      title: old == null ? l.propOwnLine : l.propLine,
-      builder: (_) => _LineForm(old, currency: _currency),
+    final LineAnswer? r = await showLineForm(
+      context,
+      currency: _currency,
+      old: old == null ? null : (what: old.description, quantity: old.quantity, price: old.unitPrice),
     );
     if (r == null || !mounted) return;
     setState(() => _lines = <ProposalLine>[
           ..._lines.take(at),
-          if (r.line case final ProposalLine line) line,
+          if (r.line case final LineValue line)
+            ProposalLine(
+              description: line.what,
+              // The Arabic text belongs to the words it was written for.
+              descriptionAr: line.what == old?.description ? old?.descriptionAr : null,
+              quantity: line.quantity,
+              unitPrice: line.price,
+              productId: old?.productId,
+            ),
           ..._lines.skip(at + 1),
         ]);
   }
@@ -193,73 +201,5 @@ class _ProposalFormPageState extends State<ProposalFormPage> {
         ],
       ),
     );
-  }
-}
-
-String _plain(double v) => v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
-
-/// Answers with the line, or with null inside to take it off.
-class _LineForm extends StatefulWidget {
-  const _LineForm(this.line, {required this.currency});
-  final ProposalLine? line;
-  final String currency;
-
-  @override
-  State<_LineForm> createState() => _LineFormState();
-}
-
-class _LineFormState extends State<_LineForm> {
-  late final ProposalLine? _old = widget.line;
-  late final TextEditingController _what = TextEditingController(text: _old?.description);
-  late final TextEditingController _quantity = TextEditingController(text: _plain(_old?.quantity ?? 1));
-  late final TextEditingController _price = TextEditingController(text: _old == null ? null : _plain(_old.unitPrice));
-
-  @override
-  void dispose() {
-    _what.dispose();
-    _quantity.dispose();
-    _price.dispose();
-    super.dispose();
-  }
-
-  void _changed(_) => setState(() {});
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context)!;
-    final double? quantity = numberOf(_quantity), price = numberOf(_price);
-    final bool ready = _what.text.trim().isNotEmpty && (quantity ?? 0) > 0 && price != null;
-    const SizedBox gap = SizedBox(height: AppSpacing.md);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: <Widget>[
-      RqField(controller: _what, label: l.propLineWhat, onChanged: _changed),
-      gap,
-      RqField(
-        controller: _quantity,
-        label: l.propLineQty,
-        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: numberInput(decimals: 3),
-        onChanged: _changed,
-      ),
-      gap,
-      RqMoneyField(controller: _price, label: l.propLinePrice, currency: widget.currency, onChanged: _changed),
-      const SizedBox(height: AppSpacing.lg),
-      RqButton.primary(
-        label: l.save,
-        onPressed: ready
-            ? () => Navigator.of(context).pop((
-                  line: ProposalLine(
-                    description: _what.text.trim(),
-                    // The Arabic text belongs to the words it was written for.
-                    descriptionAr: _what.text.trim() == _old?.description ? _old?.descriptionAr : null,
-                    quantity: quantity!,
-                    unitPrice: price,
-                    productId: _old?.productId,
-                  ),
-                ))
-            : null,
-      ),
-      if (_old != null)
-        RqButton.ghost(label: l.propLineRemove, onPressed: () => Navigator.of(context).pop((line: null))),
-    ]);
   }
 }

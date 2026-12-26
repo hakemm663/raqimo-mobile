@@ -38,7 +38,8 @@ class PlanCard extends StatelessWidget {
             const Icon(Icons.format_list_numbered_outlined, size: 15, color: AppColors.brandBlue),
             const SizedBox(width: 6),
             Text(l.aiPlanTitle,
-                style: theme.textTheme.labelMedium?.copyWith(color: AppColors.brandBlue, fontWeight: FontWeight.w700)),
+                style: theme.textTheme.labelMedium
+                    ?.copyWith(color: AppColors.brandBlue.ink(context), fontWeight: FontWeight.w700)),
           ]),
           const SizedBox(height: 8),
           ...plan.steps.map((AgentPlanStep ps) {
@@ -101,7 +102,7 @@ class _StepIcon extends StatelessWidget {
           ),
           child: Center(
             child: Text('$n',
-                style: const TextStyle(fontSize: 9, color: AppColors.brandBlue, fontWeight: FontWeight.w700)),
+                style: TextStyle(fontSize: 9, color: AppColors.brandBlue.ink(context), fontWeight: FontWeight.w700)),
           ),
         ),
     };

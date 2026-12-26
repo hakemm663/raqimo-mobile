@@ -250,7 +250,7 @@ class PushService {
   }
 
   Future<void> _ensureAndroidChannel() async {
-    const AndroidInitializationSettings androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const AndroidInitializationSettings androidInit = AndroidInitializationSettings('ic_stat_raqimo');
     const DarwinInitializationSettings darwinInit = DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,

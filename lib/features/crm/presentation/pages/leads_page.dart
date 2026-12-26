@@ -194,7 +194,7 @@ class _LeadCard extends StatelessWidget {
             Text(about, style: AppTextStyles.caption, maxLines: 2, overflow: TextOverflow.ellipsis),
             Text(
               last == null ? l.crmNeverContacted : l.crmLastContact(relativeDay(l, last)),
-              style: AppTextStyles.caption.copyWith(color: last == null ? AppColors.warning : null),
+              style: AppTextStyles.caption.copyWith(color: last == null ? AppColors.warning.ink(context) : null),
             ),
           ]),
         ),

@@ -44,9 +44,17 @@ The bottom bar (`rq_nav_bar.dart`) shows icons; a title pops up and fades. Slide
 - `test/core/architecture_test.dart` guards the layers on every file. `integration_test/smoke_test.dart` plays the first minute of a new user on an emulator, in CI too.
 - Lines are 120 wide; `analysis_options.yaml` says so and CI checks it.
 
+## 26 Dec: version 2.1
+- **Invoices** (form, detail, remind, share, PDF and payment sheets), **customers** and the employee's **My file** have the new look. The old button, card and skeleton widgets are gone.
+- The invoice form shows its due date, reads products and customers from one picker, and opens the new invoice.
+- Editing a customer changes that customer; before, it made a second one.
+- **Work** and **More**: every group has a title. Home counts again after you come back from a tile.
+- **Alerts**: the tray, the lock screen and themed icons use the real Raqimo mark (`ic_stat_raqimo`, `ic_launcher_monochrome`).
+- **Light pages**: coloured text uses `color.ink(context)`, 4.5:1 or better, guarded by `text_ink_test.dart`.
+- **Packages**: all on their latest version. `flutter_secure_storage` stays on 10: it moves the session of Raqimo 1 to the new store, 11 cannot read it and would sign people out.
+
 ## Decisions
 - Checked against 50 official guides and packages (25 Dec). Architecture stays: Cubit, get_it, go_router, repositories, no code generation, no second state library.
-- Package upgrades come after the screens, in one separate step with a full test run: firebase_*, go_router, flutter_bloc, get_it, flutter_secure_storage (test that people stay signed in), flutter_local_notifications.
 - Before release: every icon-only button has a spoken label, targets of 48 px, contrast 4.5:1, TalkBack and VoiceOver once per role, scrolling measured in profile mode on a real phone.
 - New package when its screen is built: mobile_scanner, local_auth. Nothing else is needed.
 - Sales tabs grow with `SalesPage(extraTabs:)`.

@@ -87,7 +87,8 @@ class _SourceChip extends StatelessWidget {
                     citation.title,
                     style: TextStyle(
                       fontSize: 13,
-                      color: tappable ? AppColors.brandTeal : Theme.of(context).colorScheme.onSurfaceVariant,
+                      color:
+                          tappable ? AppColors.brandTeal.ink(context) : Theme.of(context).colorScheme.onSurfaceVariant,
                       fontWeight: FontWeight.w500,
                     ),
                   ),

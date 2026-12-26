@@ -564,3 +564,9 @@ Still wanted by the phone app: employee photo upload on `/me`; an idempotency ke
 2. A key against double sending on `POST /social/conversations/:id/messages` and `/attachments`. When the line drops, the phone cannot know if the message left. It keeps the text and asks the person to check the chat first.
 3. `social_message` notifications name the chat `conversationId`; every other type uses `entity_id`. The phone reads both.
 4. `GET /workspace/today` has no number of chats waiting for a reply. With it, Home and the Work list could show it.
+
+## Reminders, push and mail (2026-12-26)
+
+1. `POST /invoices/:id/remind` accepts `email` and `sms` in its type but answers with an error for both. The phone now sends only `whatsapp` there and opens the person's own mail or messages app for the other two. Send them from the server, or take them out of the type.
+2. The mail job writes `lifecycle_emails` again every five minutes and fails on `lifecycle_emails_once_uq`. Use `on conflict do nothing`.
+3. Firebase replaces the registration token with an installation ID (`firebase_messaging` 17: `register()`). The phone still sends the token, which works. Before the token is removed the server has to accept and send to installation IDs.

@@ -2,7 +2,7 @@
 ///
 /// Run with:
 ///   SCREENS_DIR=/tmp/screens \
-///   ICON_FONT=<path-to-MaterialIcons-Regular.otf> \
+///   ICON_FONT=path/to/MaterialIcons-Regular.otf \
 ///   flutter test test/features/ai_chat/ai_chat_golden_test.dart --update-goldens
 library;
 
@@ -190,7 +190,7 @@ ChatLoaded _stateWorking() => ChatLoaded(
                 kind: AgentStepKind.read,
                 label: 'Fetching revenue data',
                 status: AgentStepStatus.done,
-                summary: 'Found 23 invoices totalling SAR 42,800'),
+                summary: 'Found 23 invoices totalling EGP 42,800'),
             AgentStep(
                 id: 's2', kind: AgentStepKind.action, label: 'Calculating totals', status: AgentStepStatus.running),
           ],
@@ -216,15 +216,15 @@ ChatLoaded _stateFinished() => ChatLoaded(
           content: '''
 Your revenue for December 2026:
 
-| Category | Amount (SAR) |
+| Category | Amount (EGP) |
 |---|---|
 | Invoices paid | 38,400 |
 | Pending | 4,200 |
 | **Total** | **42,600** |
 
-Compared to November you are **up 12 %**. 🟢
+Compared to November you are **up 12 %**.
 
-Would you like me to record a payment for the SAR 4,200 outstanding?
+Would you like me to record a payment for the EGP 4,200 outstanding?
 ''',
           createdAt: _t,
           streamStatus: ChatStreamStatus.done,
@@ -240,10 +240,10 @@ Would you like me to record a payment for the SAR 4,200 outstanding?
             const AiProposal(
               id: 'pr1',
               kind: ProposalKind.payment,
-              summary: 'Record payment of SAR 4,200 from Al-Farsi Trading',
+              summary: 'Record payment of EGP 4,200 from Al-Farsi Trading',
               fields: <String, dynamic>{
                 'amount': 4200,
-                'currency': 'SAR',
+                'currency': 'EGP',
                 'client': 'Al-Farsi Trading',
               },
             ),
@@ -266,10 +266,10 @@ ChatLoaded _stateArabic() => ChatLoaded(
         ChatMessage(
           id: 'a1',
           role: ChatRole.assistant,
-          content: 'إيراداتك في ديسمبر 2026 بلغت **42,600 ريال سعودي**، '
-              'وهو ما يمثل زيادة بنسبة 12% مقارنةً بشهر نوفمبر. 🟢\n\n'
-              'الفواتير المدفوعة: 38,400 ريال\n'
-              'الفواتير المعلقة: 4,200 ريال',
+          content: 'إيراداتك في ديسمبر 2026 بلغت **42,600 جنيه**، '
+              'وهو ما يمثل زيادة بنسبة 12% مقارنةً بشهر نوفمبر.\n\n'
+              'الفواتير المدفوعة: 38,400 جنيه\n'
+              'الفواتير المعلقة: 4,200 جنيه',
           createdAt: _t,
           streamStatus: ChatStreamStatus.done,
           suggestions: const <String>[

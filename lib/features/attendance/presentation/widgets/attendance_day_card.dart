@@ -127,7 +127,7 @@ class _Clock extends StatelessWidget {
         style: AppTextStyles.metricValue.copyWith(
           fontSize: 44,
           height: 1.15,
-          color: pause != null ? AppColors.warning : Theme.of(context).colorScheme.onSurface,
+          color: pause != null ? AppColors.warning.ink(context) : Theme.of(context).colorScheme.onSurface,
         ),
       ),
       const SizedBox(height: AppSpacing.xs),

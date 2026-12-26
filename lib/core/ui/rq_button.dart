@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -26,6 +27,7 @@ class RqButton extends StatelessWidget {
     this.size = RqButtonSize.medium,
     this.loading = false,
     this.icon,
+    this.svg,
     this.expand = true,
     this.semanticLabel,
     super.key,
@@ -58,6 +60,7 @@ class RqButton extends StatelessWidget {
     RqButtonSize size = RqButtonSize.medium,
     bool loading = false,
     IconData? icon,
+    String? svg,
     bool expand = true,
     String? semanticLabel,
     Key? key,
@@ -68,6 +71,7 @@ class RqButton extends StatelessWidget {
           size: size,
           loading: loading,
           icon: icon,
+          svg: svg,
           expand: expand,
           semanticLabel: semanticLabel,
           key: key,
@@ -121,6 +125,9 @@ class RqButton extends StatelessWidget {
   final RqButtonSize size;
   final bool loading;
   final IconData? icon;
+
+  /// The logo of another app instead of an [icon].
+  final String? svg;
   final bool expand;
   final String? semanticLabel;
 
@@ -153,7 +160,7 @@ class RqButton extends StatelessWidget {
         : switch (variant) {
             RqButtonVariant.primary || RqButtonVariant.danger => Colors.white,
             RqButtonVariant.secondary => isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary,
-            RqButtonVariant.ghost => AppColors.brand,
+            RqButtonVariant.ghost => AppColors.brand.ink(context),
           };
 
     final BorderRadius radius = BorderRadius.circular(AppRadius.input);
@@ -204,14 +211,15 @@ class RqButton extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-            ] else if (icon != null) ...<Widget>[
-              Icon(icon, size: 18, color: fg),
+            ] else if (icon != null || svg != null) ...<Widget>[
+              svg == null ? Icon(icon, size: 18, color: fg) : SvgPicture.asset(svg!, width: 18, height: 18),
               const SizedBox(width: AppSpacing.sm),
             ],
             Flexible(
               child: Text(
                 label,
                 textAlign: TextAlign.center,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.bodyStrong.copyWith(color: fg),
               ),

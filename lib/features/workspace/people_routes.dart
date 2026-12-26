@@ -8,7 +8,7 @@ import '../tasks/presentation/pages/task_detail_page.dart';
 import '../tasks/presentation/pages/tasks_page.dart';
 import '../team/presentation/pages/team_page.dart';
 import '../team/presentation/pages/workplace_page.dart';
-import '../workspace/presentation/pages/work_pages.dart';
+import '../workspace/presentation/pages/my_hr_page.dart';
 
 /// Full-screen routes of the People features. They open above the tab bar, and
 /// the router's sign-in and business checks already cover them.
@@ -63,9 +63,6 @@ final List<RouteBase> peopleRoutes = <RouteBase>[
     pageBuilder: (BuildContext context, GoRouterState state) =>
         fadeSlidePage(context: context, state: state, child: EmployeePage(state.pathParameters['id']!)),
   ),
-  GoRoute(
-    path: '/projects',
-    pageBuilder: (BuildContext context, GoRouterState state) =>
-        fadeSlidePage(context: context, state: state, child: const WorkHubPage()),
-  ),
+  // Notifications about projects: their work is on the task board.
+  GoRoute(path: '/projects', redirect: (_, __) => '/tasks'),
 ];

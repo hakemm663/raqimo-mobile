@@ -45,14 +45,14 @@ class RqBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           if (icon != null) ...<Widget>[
-            Icon(icon, size: 12, color: accent),
+            Icon(icon, size: 12, color: accent.ink(context)),
             const SizedBox(width: AppSpacing.xxs),
           ],
           Flexible(
             child: Text(
               label,
               style: AppTextStyles.caption.copyWith(
-                color: accent,
+                color: accent.ink(context),
                 fontWeight: FontWeight.w600,
                 fontSize: 12,
               ),

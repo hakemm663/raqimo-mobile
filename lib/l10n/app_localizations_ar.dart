@@ -1357,7 +1357,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ppSection9Body =>
-      'لأسئلتك وطلباتك وشكاواك حول سياسة الخصوصية:\n\nالبريد الإلكتروني: raqimosupport@gmail.com\nالموقع: raqimo.com';
+      'لأسئلتك وطلباتك وشكاواك حول سياسة الخصوصية:\n\nالبريد الإلكتروني: raqimosupport@gmail.com\nالموقع: www.raqmio.com';
 
   @override
   String get ppLastUpdated => 'آخر تحديث: 1 أكتوبر 2025';
@@ -6785,4 +6785,186 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get coOpenSite => 'الموقع';
+
+  @override
+  String get hubGroupCustomers => 'العملاء والصفقات';
+
+  @override
+  String get hubGroupStore => 'الطلبات والتوصيل';
+
+  @override
+  String get hubGroupTeam => 'فريقك';
+
+  @override
+  String get hubGroupMoney => 'المال والتقارير';
+
+  @override
+  String get hubGroupBusiness => 'نشاطك';
+
+  @override
+  String get hubGroupWork => 'شغلك';
+
+  @override
+  String get invWhen => 'متى يدفع العميل؟';
+
+  @override
+  String invInDays(String count) {
+    return '$count يوم';
+  }
+
+  @override
+  String get invOtherDate => 'تاريخ آخر';
+
+  @override
+  String invDueOn(String date) {
+    return 'تستحق في $date';
+  }
+
+  @override
+  String get invWhat => 'ماذا بعت؟';
+
+  @override
+  String get invWhatHint => 'أضف منتجًا أو اكتب بندًا، ويظهر الإجمالي بالأعلى.';
+
+  @override
+  String get invForWho => 'لمن الفاتورة؟';
+
+  @override
+  String get invDetails => 'الخصم والضريبة والملاحظات';
+
+  @override
+  String invCreateAmount(String amount) {
+    return 'إنشاء · $amount';
+  }
+
+  @override
+  String get invNoEmail => 'لا يوجد بريد محفوظ';
+
+  @override
+  String get invNoPhone => 'لا يوجد رقم محفوظ';
+
+  @override
+  String invRemindBody(String name) {
+    return 'يصل إلى $name تذكير فيه رابط الفاتورة.';
+  }
+
+  @override
+  String get invPdfTitle => 'ملف الفاتورة PDF';
+
+  @override
+  String get invPdfSave => 'حفظ على الهاتف';
+
+  @override
+  String get invPdfSaved => 'تم حفظ الملف';
+
+  @override
+  String get invPdfSaveFailed => 'تعذر حفظ الملف. جرّب مشاركته.';
+
+  @override
+  String get invShareApps => 'مشاركة عبر تطبيق آخر';
+
+  @override
+  String get invSearch => 'ابحث بالرقم أو العميل';
+
+  @override
+  String get invNoneFound => 'لا توجد فواتير مطابقة';
+
+  @override
+  String get custEdit => 'تعديل العميل';
+
+  @override
+  String get custName => 'اسم العميل';
+
+  @override
+  String get custCompany => 'الشركة';
+
+  @override
+  String get custAddress => 'العنوان';
+
+  @override
+  String get custTax => 'الرقم الضريبي';
+
+  @override
+  String get custContact => 'بيانات التواصل';
+
+  @override
+  String get custBilling => 'تظهر في الفواتير';
+
+  @override
+  String get custImport => 'اختر من جهات الاتصال';
+
+  @override
+  String get custNoContactsAccess => 'لا يمكن لرقيمو فتح جهات الاتصال. اسمح بذلك من إعدادات الهاتف.';
+
+  @override
+  String get custContactsFailed => 'تعذر فتح جهات الاتصال.';
+
+  @override
+  String get custSaved => 'تم حفظ العميل';
+
+  @override
+  String get custLoadError => 'تعذر تحميل بيانات العميل';
+
+  @override
+  String get custOwes => 'مستحق لك';
+
+  @override
+  String get custInvoiced => 'إجمالي الفواتير';
+
+  @override
+  String get custNoInvoices => 'لا توجد فواتير لهذا العميل بعد';
+
+  @override
+  String get custNewInvoice => 'فاتورة جديدة';
+
+  @override
+  String custRemindText(String name, String amount) {
+    return 'مرحبًا $name، نذكّرك بأن المبلغ المستحق هو $amount. شكرًا لك.';
+  }
+
+  @override
+  String custHello(String name) {
+    return 'مرحبًا $name';
+  }
+
+  @override
+  String get invRemindFromYou => 'من رقم نشاطك';
+
+  @override
+  String get invRemindOpensMail => 'يفتح تطبيق البريد والرسالة جاهزة';
+
+  @override
+  String get invRemindOpensSms => 'يفتح تطبيق الرسائل والرسالة جاهزة';
+
+  @override
+  String get invSms => 'رسالة نصية';
+
+  @override
+  String get myHrEmptyTitle => 'ملفك لم يجهز بعد';
+
+  @override
+  String get myHrEmptyBody => 'اطلب من مديرك إضافتك في الفريق.';
+
+  @override
+  String get myHrError => 'تعذر تحميل ملفك';
+
+  @override
+  String get myHrNoShift => 'لا توجد وردية بعد';
+
+  @override
+  String get myHrWork => 'الوردية والإجازات';
+
+  @override
+  String get myHrDocuments => 'العقد والمستندات';
+
+  @override
+  String get myHrGoals => 'أهدافي';
+
+  @override
+  String get filterOpen => 'بانتظار الدفع';
+
+  @override
+  String myHrDaysLeft(String count) {
+    return '$count يوم';
+  }
 }

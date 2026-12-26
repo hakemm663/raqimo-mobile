@@ -61,7 +61,7 @@ class TeamDirectoryEntry {
     this.department,
   });
 
-  /// The employee id — opens /team/<id>.
+  /// The employee id — opens `/team/<id>`.
   final String id;
   final String? fullName;
   final String? employeeCode;

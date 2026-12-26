@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' show Either, Unit;
 import 'package:go_router/go_router.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/business/business_context.dart';
 import '../../../../core/di/injection.dart';
@@ -94,7 +93,7 @@ class _ViewState extends State<_View> {
     if (p.customerPhone case final String phone) {
       if (!await reach(context, whatsAppUri(text, phone: phone))) return;
     } else {
-      await Share.share(text, sharePositionOrigin: shareOrigin(context));
+      await shareText(context, text);
     }
     if (!mounted || !canWrite || p.status != ProposalStatus.draft) return;
     final bool sent = await RqDialog.confirm(

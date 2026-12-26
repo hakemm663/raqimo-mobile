@@ -57,7 +57,7 @@ class EmployeeMetric extends StatelessWidget {
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(value, style: AppTextStyles.bodyStrong.copyWith(color: color)),
+          Text(value, style: AppTextStyles.bodyStrong.copyWith(color: color.ink(context))),
           const SizedBox(height: AppSpacing.xxs),
           Text(label, style: AppTextStyles.caption.copyWith(color: employeeSoft(context))),
         ],
@@ -90,7 +90,7 @@ class EmployeeNotice extends StatelessWidget {
         child: Row(children: <Widget>[
           Icon(Icons.info_outline_rounded, size: 18, color: color),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(child: Text(text, style: AppTextStyles.caption.copyWith(color: color))),
+          Expanded(child: Text(text, style: AppTextStyles.caption.copyWith(color: color.ink(context)))),
         ]),
       );
 }

@@ -56,10 +56,10 @@ class _SaleSheetState extends State<_SaleSheet> {
   void _applyDiscount({bool? percent}) =>
       widget.cubit.setDiscount(moneyOf(_discount) ?? 0, percent: percent ?? widget.cubit.cart.discountIsPercent);
 
-  Future<void> _pickCustomer() => Navigator.of(context, rootNavigator: true).push<void>(MaterialPageRoute<void>(
-        builder: (_) =>
-            CustomersListPage(onSelect: (Customer c) => widget.cubit.setCustomer((id: c.id, name: c.displayName))),
-      ));
+  Future<void> _pickCustomer() async {
+    final Customer? c = await pickCustomer(context);
+    if (c != null) widget.cubit.setCustomer((id: c.id, name: c.displayName));
+  }
 
   void _sell(Cart cart, {bool later = false}) {
     final Bill bill = cart.bill(widget.vat);
@@ -204,7 +204,8 @@ class _SaleSheetState extends State<_SaleSheet> {
         if (short)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.sm),
-            child: Text(l.tillNotEnough, style: AppTextStyles.bodyStrong.copyWith(color: AppColors.negative)),
+            child:
+                Text(l.tillNotEnough, style: AppTextStyles.bodyStrong.copyWith(color: AppColors.negative.ink(context))),
           )
         else if (changeFor(due, cash) case final double change)
           AmountRow(l.posChange, _m(change), strong: true, color: AppColors.positive),

@@ -254,7 +254,7 @@ class _ChatRow extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
                 if (c.lastAt case final DateTime at)
                   Text(chatDay(l, at, time: true),
-                      style: AppTextStyles.caption.copyWith(color: fresh ? AppColors.brand : null)),
+                      style: AppTextStyles.caption.copyWith(color: fresh ? AppColors.brand.ink(context) : null)),
               ]),
               const SizedBox(height: 2),
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[

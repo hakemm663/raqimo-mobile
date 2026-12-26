@@ -9,6 +9,7 @@ import '../../../../core/shell/rq_brand_bar.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../notifications/presentation/cubit/today_cubit.dart';
+import '../../../workspace/presentation/cubit/workspace_cubits.dart';
 import '../cubit/owner_home_cubit.dart';
 import '../widgets/owner_cards_section.dart';
 import '../widgets/owner_do_next_section.dart';
@@ -58,10 +59,22 @@ class HomePage extends StatelessWidget {
         listener: (BuildContext context, BusinessContextState state) => _reload(context, fresh: true),
         child: Builder(
           builder: (BuildContext context) => LiveRefresh(
-            routes: const <String>{'home', 'invoices', 'orders', 'expenses', 'tasks'},
+            routes: const <String>{
+              'home',
+              'invoices',
+              'orders',
+              'expenses',
+              'tasks',
+              'crm',
+              'followups',
+              'deals',
+              'deliveries',
+              'inventory',
+            },
             onNews: () {
               context.read<OwnerHomeCubit>().refresh();
               context.read<TodayCubit>().refresh();
+              context.read<WorkspaceCubit>().load(quiet: true);
             },
             child: const _OwnerHomeView(),
           ),
@@ -73,6 +86,8 @@ class HomePage extends StatelessWidget {
   static Future<void> _reload(BuildContext context, {bool fresh = false}) => Future.wait<void>(<Future<void>>[
         context.read<OwnerHomeCubit>().load(fresh: fresh),
         context.read<TodayCubit>().load(),
+        // The counters of the Today tiles.
+        context.read<WorkspaceCubit>().load(quiet: true),
       ]);
 }
 

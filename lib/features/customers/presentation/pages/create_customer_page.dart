@@ -1,202 +1,148 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
+import 'package:fpdart/fpdart.dart' show Either;
 
-import '../../../../core/ui/ui.dart';
 import '../../../../core/di/injection.dart';
-import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/error/failure_text.dart';
+import '../../../../core/error/failures.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/ui.dart';
 import '../../../../core/widgets/app_snackbar.dart';
-import '../../../../core/widgets/raqimo_button.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/customer.dart';
-import '../cubit/create_customer_cubit.dart';
+import '../../domain/usecases/save_customer.dart';
 
-/// Add-customer form. If [onCreated] is provided, the caller is treated
-/// as a picker flow — this page pops itself with the new customer
-/// instead of just popping empty-handed.
-///
-/// Pass [initialCustomer] to pre-fill fields (e.g. from the detail page
-/// edit button). The form still calls [CreateCustomerCubit.submit], so
-/// the backend creates a new record; a full edit use-case is tracked
-/// separately.
-class CreateCustomerPage extends StatelessWidget {
-  const CreateCustomerPage({this.onCreated, this.initialCustomer, super.key});
-
-  final ValueChanged<Customer>? onCreated;
+/// Adds a customer, or changes [initialCustomer]. Pops the saved customer.
+class CreateCustomerPage extends StatefulWidget {
+  const CreateCustomerPage({this.initialCustomer, super.key});
   final Customer? initialCustomer;
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider<CreateCustomerCubit>(
-      create: (_) => getIt<CreateCustomerCubit>(),
-      child: _CreateCustomerView(onCreated: onCreated, initialCustomer: initialCustomer),
-    );
-  }
+  State<CreateCustomerPage> createState() => _CreateCustomerPageState();
 }
 
-class _CreateCustomerView extends StatefulWidget {
-  const _CreateCustomerView({this.onCreated, this.initialCustomer});
-
-  final ValueChanged<Customer>? onCreated;
-  final Customer? initialCustomer;
-
-  @override
-  State<_CreateCustomerView> createState() => _CreateCustomerViewState();
-}
-
-class _CreateCustomerViewState extends State<_CreateCustomerView> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  late final TextEditingController _name;
-  late final TextEditingController _phone;
-  late final TextEditingController _email;
-
-  @override
-  void initState() {
-    super.initState();
-    _name = TextEditingController(text: widget.initialCustomer?.name ?? '');
-    _phone = TextEditingController(text: widget.initialCustomer?.phone ?? '');
-    _email = TextEditingController(text: widget.initialCustomer?.email ?? '');
-  }
+class _CreateCustomerPageState extends State<CreateCustomerPage> {
+  late final Customer? _old = widget.initialCustomer;
+  late final TextEditingController _name = TextEditingController(text: _old?.name);
+  late final TextEditingController _phone = TextEditingController(text: _old?.phone);
+  late final TextEditingController _email = TextEditingController(text: _old?.email);
+  late final TextEditingController _company = TextEditingController(text: _old?.company);
+  late final TextEditingController _address = TextEditingController(text: _old?.address);
+  late final TextEditingController _tax = TextEditingController(text: _old?.taxNumber);
+  bool _saving = false;
 
   @override
   void dispose() {
-    _name.dispose();
-    _phone.dispose();
-    _email.dispose();
+    for (final TextEditingController c in <TextEditingController>[_name, _phone, _email, _company, _address, _tax]) {
+      c.dispose();
+    }
     super.dispose();
   }
 
-  Future<void> _importFromContacts() async {
-    // Request READ_CONTACTS before opening the picker — the manifest
-    // already declares the permission; we just need to ask at runtime.
+  CustomerDraft get _draft => CustomerDraft(
+        name: _name.text.trim(),
+        phone: _phone.text.trim(),
+        email: _email.text.trim(),
+        company: _company.text.trim(),
+        address: _address.text.trim(),
+        taxNumber: _tax.text.trim(),
+      );
+
+  void _changed(String _) => setState(() {});
+
+  Future<void> _fromContacts() async {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     try {
       final PermissionStatus status = await FlutterContacts.permissions.request(PermissionType.read);
-      final bool granted = status == PermissionStatus.granted || status == PermissionStatus.limited;
       if (!mounted) return;
-      if (!granted) {
-        final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
-        AppSnackbar.error(
-          context,
-          isAr
-              ? 'لا يمكن الوصول إلى جهات الاتصال. يرجى السماح بالإذن من الإعدادات.'
-              : 'Contacts permission denied. Please allow it in Settings.',
-        );
-        return;
+      if (status != PermissionStatus.granted && status != PermissionStatus.limited) {
+        return AppSnackbar.error(context, l.custNoContactsAccess);
       }
-      final Contact? picked = await FlutterContacts.native.showPicker(
-        properties: {
-          ContactProperty.name,
-          ContactProperty.phone,
-          ContactProperty.email,
-        },
+      final Contact? c = await FlutterContacts.native.showPicker(
+        properties: <ContactProperty>{ContactProperty.name, ContactProperty.phone, ContactProperty.email},
       );
-
-      if (picked == null || !mounted) return;
-
+      if (c == null || !mounted) return;
       setState(() {
-        _name.text = picked.displayName ?? '';
-
-        if (picked.phones.isNotEmpty) {
-          _phone.text = picked.phones.first.number;
-        }
-
-        if (picked.emails.isNotEmpty) {
-          _email.text = picked.emails.first.address;
-        }
+        _name.text = c.displayName ?? _name.text;
+        if (c.phones.isNotEmpty) _phone.text = c.phones.first.number;
+        if (c.emails.isNotEmpty) _email.text = c.emails.first.address;
       });
-    } catch (e) {
-      if (!mounted) return;
-      final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
-      AppSnackbar.error(
-        context,
-        isAr ? 'تعذر فتح جهات الاتصال: $e' : 'Could not open contacts: $e',
-      );
+    } catch (_) {
+      if (mounted) AppSnackbar.error(context, l.custContactsFailed);
     }
+  }
+
+  Future<void> _save() async {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    setState(() => _saving = true);
+    final Either<Failure, Customer> r = await getIt<SaveCustomer>()(_draft, id: _old?.id);
+    if (!mounted) return;
+    setState(() => _saving = false);
+    r.fold((Failure f) => AppSnackbar.error(context, failureText(l, f)), (Customer c) {
+      AppSnackbar.success(context, l.custSaved);
+      Navigator.of(context).pop(c);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final CustomerDraft d = _draft;
+    const SizedBox gap = SizedBox(height: AppSpacing.xl);
     return Scaffold(
-      appBar: RqAppBar(
-        title: widget.initialCustomer != null
-            ? (Localizations.localeOf(context).languageCode == 'ar' ? 'تعديل العميل' : 'Edit customer')
-            : (Localizations.localeOf(context).languageCode == 'ar' ? 'عميل جديد' : 'New customer'),
+      appBar: RqAppBar(title: _old == null ? l.createNewCustomer : l.custEdit),
+      bottomNavigationBar: RqActionBar(
+        primary: RqButton.primary(label: l.save, loading: _saving, onPressed: d.isReady && !_saving ? _save : null),
       ),
-      body: SafeArea(
-        child: BlocListener<CreateCustomerCubit, FormSubmissionState>(
-          listener: (BuildContext context, FormSubmissionState state) {
-            if (state is FormFailure) {
-              AppSnackbar.error(context, state.message);
-            } else if (state is FormSuccess) {
-              final Customer? created = context.read<CreateCustomerCubit>().created;
-              if (created != null) widget.onCreated?.call(created);
-              Navigator.of(context).pop(created);
-            }
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Form(
-              key: _formKey,
-              child: ListView(
-                children: <Widget>[
-                  OutlinedButton.icon(
-                    onPressed: _importFromContacts,
-                    icon: const Icon(Icons.contacts_outlined),
-                    label: const Text('Import from contacts'),
-                  ),
-                  const SizedBox(height: 20),
-                  TextFormField(
-                    controller: _name,
-                    decoration: InputDecoration(
-                      labelText: 'Customer name',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                    ),
-                    validator: (String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _phone,
-                    keyboardType: TextInputType.phone,
-                    decoration: InputDecoration(
-                      labelText: 'Phone (optional)',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _email,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: InputDecoration(
-                      labelText: 'Email (optional)',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  BlocBuilder<CreateCustomerCubit, FormSubmissionState>(
-                    builder: (BuildContext context, FormSubmissionState state) {
-                      final bool loading = state is FormSubmitting;
-                      final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
-                      return RaqimoButton.filled(
-                        loading: loading,
-                        onPressed: loading
-                            ? null
-                            : () {
-                                if (_formKey.currentState!.validate()) {
-                                  context.read<CreateCustomerCubit>().submit(
-                                        name: _name.text.trim(),
-                                        phone: _phone.text.trim().isEmpty ? null : _phone.text.trim(),
-                                        email: _email.text.trim().isEmpty ? null : _email.text.trim(),
-                                      );
-                                }
-                              },
-                        label: isAr ? 'حفظ العميل' : 'Save customer',
-                      );
-                    },
-                  ),
-                ],
+      body: ListView(
+        padding: AppSpacing.page.copyWith(bottom: AppSpacing.xxl),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        children: <Widget>[
+          if (_old == null) ...<Widget>[
+            RqCard(
+              padding: EdgeInsets.zero,
+              child: RqListRow(
+                leading: const RqIconTile(icon: Icons.contacts_outlined, color: AppColors.brandTeal),
+                title: l.custImport,
+                onTap: _fromContacts,
               ),
             ),
-          ),
-        ),
+            gap,
+          ],
+          RqGroup.form(title: l.custContact, children: <Widget>[
+            RqField(
+              controller: _name,
+              label: l.custName,
+              textInputAction: TextInputAction.next,
+              autofillHints: const <String>[AutofillHints.name],
+              onChanged: _changed,
+            ),
+            RqField(
+              controller: _phone,
+              label: l.crmLeadPhone,
+              keyboardType: TextInputType.phone,
+              textDirection: TextDirection.ltr,
+              textInputAction: TextInputAction.next,
+              onChanged: _changed,
+            ),
+            RqField(
+              controller: _email,
+              label: l.empEmail,
+              keyboardType: TextInputType.emailAddress,
+              textDirection: TextDirection.ltr,
+              textInputAction: TextInputAction.next,
+              errorText: d.emailLooksWrong && _email.text.contains('@') ? l.authInvalidEmail : null,
+              onChanged: _changed,
+            ),
+          ]),
+          gap,
+          RqGroup.form(title: l.custBilling, children: <Widget>[
+            RqField(controller: _company, label: l.custCompany, textInputAction: TextInputAction.next),
+            RqField(controller: _address, label: l.custAddress, maxLines: 2),
+            RqField(controller: _tax, label: l.custTax, textDirection: TextDirection.ltr),
+          ]),
+        ],
       ),
     );
   }

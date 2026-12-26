@@ -173,7 +173,7 @@ void main() {
     final double title = tester.getCenter(find.text('Sales')).dy;
     final double bell = tester.getCenter(find.byTooltip('Notifications')).dy;
     expect(title, moreOrLessEquals(bell, epsilon: 2));
-    expect(tester.getTopLeft(find.text('Owed to you')).dy - tester.getBottomLeft(find.byType(RqBrandBar)).dy,
+    expect(tester.getTopLeft(find.byType(RqSearchField)).dy - tester.getBottomLeft(find.byType(RqBrandBar)).dy,
         lessThan(48));
   });
 

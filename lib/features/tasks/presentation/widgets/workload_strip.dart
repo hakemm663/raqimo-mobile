@@ -78,12 +78,13 @@ class _MemberTile extends StatelessWidget {
           ]),
           const SizedBox(height: AppSpacing.sm),
           Text(l.tasksWorkloadOpen(member.active),
-              style: AppTextStyles.caption.copyWith(color: AppColors.info, fontWeight: FontWeight.w700)),
+              style: AppTextStyles.caption.copyWith(color: AppColors.info.ink(context), fontWeight: FontWeight.w700)),
           if (member.onLeaveToday)
-            Text(l.tasksOnLeave, style: AppTextStyles.caption.copyWith(color: AppColors.warning))
+            Text(l.tasksOnLeave, style: AppTextStyles.caption.copyWith(color: AppColors.warning.ink(context)))
           else if (member.overdue > 0)
             Text(l.tasksWorkloadLate(member.overdue),
-                style: AppTextStyles.caption.copyWith(color: AppColors.warning, fontWeight: FontWeight.w600)),
+                style:
+                    AppTextStyles.caption.copyWith(color: AppColors.warning.ink(context), fontWeight: FontWeight.w600)),
         ],
       ),
     );

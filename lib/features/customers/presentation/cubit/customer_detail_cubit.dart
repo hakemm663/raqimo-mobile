@@ -8,15 +8,16 @@ class CustomerDetailCubit extends Cubit<CustomerDetailState> {
   CustomerDetailCubit(this._getStatement) : super(const CustomerDetailLoading());
   final GetCustomerStatement _getStatement;
 
-  String _customerId = '';
+  String customerId = '';
 
-  Future<void> load(String customerId) async {
-    _customerId = customerId;
-    emit(const CustomerDetailLoading());
-    final result = await _getStatement(customerId);
+  Future<void> load(String id, {bool quiet = false}) async {
+    customerId = id;
+    if (!quiet) emit(const CustomerDetailLoading());
+    final result = await _getStatement(id);
     if (isClosed) return;
     result.fold(
       (f) {
+        if (quiet && state is CustomerDetailLoaded) return;
         if (f is NetworkFailure) {
           emit(const CustomerDetailOffline());
         } else {
@@ -27,5 +28,5 @@ class CustomerDetailCubit extends Cubit<CustomerDetailState> {
     );
   }
 
-  Future<void> retry() => load(_customerId);
+  Future<void> retry() => load(customerId);
 }

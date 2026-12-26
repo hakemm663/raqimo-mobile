@@ -150,7 +150,7 @@ class _Use extends StatelessWidget {
           ],
           if (below != null) ...<Widget>[
             const SizedBox(height: AppSpacing.xs),
-            Text(below, style: share == 1 ? soft.copyWith(color: AppColors.warning) : soft),
+            Text(below, style: share == 1 ? soft.copyWith(color: AppColors.warning.ink(context)) : soft),
           ],
         ]),
       ),

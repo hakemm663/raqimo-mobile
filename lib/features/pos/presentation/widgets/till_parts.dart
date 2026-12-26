@@ -64,7 +64,8 @@ class AmountRow extends StatelessWidget {
           child: Wrap(alignment: WrapAlignment.spaceBetween, spacing: AppSpacing.sm, children: <Widget>[
             Text(label,
                 style: strong ? AppTextStyles.bodyStrong : AppTextStyles.body.copyWith(color: softText(context))),
-            Text(value, style: (strong ? AppTextStyles.title : AppTextStyles.bodyStrong).copyWith(color: color)),
+            Text(value,
+                style: (strong ? AppTextStyles.title : AppTextStyles.bodyStrong).copyWith(color: color?.ink(context))),
           ]),
         ),
       );

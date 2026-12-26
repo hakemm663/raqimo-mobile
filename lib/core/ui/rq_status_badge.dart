@@ -50,7 +50,7 @@ class RqStatusBadge extends StatelessWidget {
           Text(
             label,
             style: AppTextStyles.caption.copyWith(
-              color: accent,
+              color: accent.ink(context),
               fontWeight: FontWeight.w600,
               fontSize: 12,
             ),

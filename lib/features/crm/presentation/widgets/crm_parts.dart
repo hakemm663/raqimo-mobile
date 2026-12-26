@@ -84,7 +84,7 @@ class ActivityRow extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
               Text(isolateText(a.title), style: AppTextStyles.bodyStrong, maxLines: 2, overflow: TextOverflow.ellipsis),
               if (who.isNotEmpty) Text(who, style: AppTextStyles.caption, maxLines: 3, overflow: TextOverflow.ellipsis),
-              Text(when, style: AppTextStyles.caption.copyWith(color: late ? AppColors.warning : null)),
+              Text(when, style: AppTextStyles.caption.copyWith(color: late ? AppColors.warning.ink(context) : null)),
             ]),
           ),
           if (onLater != null)
@@ -131,7 +131,7 @@ class FactRow extends StatelessWidget {
               flex: 3,
               fit: FlexFit.tight,
               child: Text(isolateText(value),
-                  textAlign: TextAlign.end, style: AppTextStyles.bodyStrong.copyWith(color: color)),
+                  textAlign: TextAlign.end, style: AppTextStyles.bodyStrong.copyWith(color: color?.ink(context))),
             ),
           ]),
         ),
@@ -214,7 +214,7 @@ class ReachButtons extends StatelessWidget {
             onPressed: () => reach(context, Uri(scheme: 'tel', path: p.replaceAll(' ', '')))),
         RqButton.secondary(
             label: l.crmKindWhatsapp,
-            icon: Icons.chat_outlined,
+            svg: 'assets/icons/whatsapp.svg',
             size: RqButtonSize.small,
             expand: false,
             onPressed: () => reach(context, whatsAppUri('', phone: p))),

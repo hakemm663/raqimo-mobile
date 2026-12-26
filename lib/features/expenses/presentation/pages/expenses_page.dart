@@ -114,11 +114,13 @@ class _ExpensesViewState extends State<ExpensesView> {
   Future<void> _export(List<Expense> shown) async {
     final String failed = AppLocalizations.of(context)!.tillShareFailed;
     try {
-      await Share.shareXFiles(
-        <XFile>[XFile.fromData(utf8.encode(expensesCsv(shown)), name: 'raqimo-expenses.csv', mimeType: 'text/csv')],
+      await SharePlus.instance.share(ShareParams(
+        files: <XFile>[
+          XFile.fromData(utf8.encode(expensesCsv(shown)), name: 'raqimo-expenses.csv', mimeType: 'text/csv')
+        ],
         fileNameOverrides: const <String>['raqimo-expenses.csv'],
         sharePositionOrigin: shareOrigin(context),
-      );
+      ));
     } catch (_) {
       if (mounted) AppSnackbar.error(context, failed);
     }

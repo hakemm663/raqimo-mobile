@@ -105,7 +105,7 @@ class _ReturnsState extends State<_Returns> {
         style: soft,
       ),
       if (sale.returnedTotal > 0)
-        Text(l.tillAlreadyReturned(m(sale.returnedTotal)), style: soft.copyWith(color: AppColors.warning)),
+        Text(l.tillAlreadyReturned(m(sale.returnedTotal)), style: soft.copyWith(color: AppColors.warning.ink(context))),
       const SizedBox(height: AppSpacing.md),
       if (!sale.isPaid)
         RqInlineError(l.tillReturnUnpaid)

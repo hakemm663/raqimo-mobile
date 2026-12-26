@@ -7,7 +7,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/utils/password_rules.dart';
 import '../../../../core/widgets/app_snackbar.dart';
-import '../../../../core/widgets/gradient_button.dart';
+import '../../../../core/ui/ui.dart';
 import '../cubit/sign_up_cubit.dart';
 import '../widgets/auth_shell.dart';
 import '../widgets/auth_text_field.dart';
@@ -157,7 +157,7 @@ class _SignUpViewState extends State<_SignUpView> {
           const SizedBox(height: 24),
           BlocBuilder<SignUpCubit, FormSubmissionState>(
             builder: (BuildContext context, FormSubmissionState state) {
-              return GradientButton(
+              return RqButton.primary(
                 label: AppLocalizations.of(context)!.authCreateAccount,
                 loading: state is FormSubmitting,
                 onPressed: _submit,

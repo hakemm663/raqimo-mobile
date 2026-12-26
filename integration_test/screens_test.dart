@@ -18,7 +18,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:raqimo/core/di/injection.dart';
 import 'package:raqimo/core/settings/cubit/locale_cubit.dart';
 import 'package:raqimo/core/settings/cubit/theme_cubit.dart';
-import 'package:raqimo/core/widgets/gradient_button.dart';
+import 'package:raqimo/core/ui/ui.dart';
 import 'package:raqimo/main.dart' as app;
 
 const String _email = String.fromEnvironment('AUDIT_EMAIL');
@@ -54,12 +54,12 @@ void main() {
     await _settle(t, 6000); // native splash + boot intro + session restore
     if (Platform.isAndroid) await binding.convertFlutterSurfaceToImage();
 
-    // Sign in if needed (fields: email, password; first GradientButton = Sign in).
+    // Sign in if needed (fields: email, password; first RqButton = Sign in).
     if (find.byType(TextFormField).evaluate().length >= 2) {
       await binding.takeScreenshot('auth/sign-in');
       await t.enterText(find.byType(TextFormField).at(0), _email);
       await t.enterText(find.byType(TextFormField).at(1), _password);
-      await t.tap(find.byType(GradientButton).first);
+      await t.tap(find.byType(RqButton).first);
       await _settle(t, 6000);
     }
 

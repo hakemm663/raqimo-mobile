@@ -1339,7 +1339,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ppSection9Body =>
-      'Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: raqimo.com';
+      'Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: www.raqmio.com';
 
   @override
   String get ppLastUpdated => 'Last updated: 1 October 2025';
@@ -6755,4 +6755,186 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coOpenSite => 'Website';
+
+  @override
+  String get hubGroupCustomers => 'Customers and deals';
+
+  @override
+  String get hubGroupStore => 'Orders and delivery';
+
+  @override
+  String get hubGroupTeam => 'Your team';
+
+  @override
+  String get hubGroupMoney => 'Money and reports';
+
+  @override
+  String get hubGroupBusiness => 'Your business';
+
+  @override
+  String get hubGroupWork => 'Your work';
+
+  @override
+  String get invWhen => 'When should they pay?';
+
+  @override
+  String invInDays(String count) {
+    return '$count days';
+  }
+
+  @override
+  String get invOtherDate => 'Another date';
+
+  @override
+  String invDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get invWhat => 'What did you sell?';
+
+  @override
+  String get invWhatHint => 'Add a product or write a line. The total appears above.';
+
+  @override
+  String get invForWho => 'Who is it for?';
+
+  @override
+  String get invDetails => 'Discount, tax and notes';
+
+  @override
+  String invCreateAmount(String amount) {
+    return 'Create · $amount';
+  }
+
+  @override
+  String get invNoEmail => 'No email saved';
+
+  @override
+  String get invNoPhone => 'No phone number saved';
+
+  @override
+  String invRemindBody(String name) {
+    return '$name gets a reminder with the invoice link.';
+  }
+
+  @override
+  String get invPdfTitle => 'Invoice PDF';
+
+  @override
+  String get invPdfSave => 'Save to this phone';
+
+  @override
+  String get invPdfSaved => 'PDF saved';
+
+  @override
+  String get invPdfSaveFailed => 'The PDF could not be saved. Try sharing it.';
+
+  @override
+  String get invShareApps => 'Share with another app';
+
+  @override
+  String get invSearch => 'Search number or customer';
+
+  @override
+  String get invNoneFound => 'No invoices match';
+
+  @override
+  String get custEdit => 'Edit customer';
+
+  @override
+  String get custName => 'Customer name';
+
+  @override
+  String get custCompany => 'Company';
+
+  @override
+  String get custAddress => 'Address';
+
+  @override
+  String get custTax => 'Tax number';
+
+  @override
+  String get custContact => 'How to reach them';
+
+  @override
+  String get custBilling => 'On their invoices';
+
+  @override
+  String get custImport => 'Choose from phone contacts';
+
+  @override
+  String get custNoContactsAccess => 'Raqimo can\'t open your contacts. Allow it in the phone\'s settings.';
+
+  @override
+  String get custContactsFailed => 'Your contacts could not be opened.';
+
+  @override
+  String get custSaved => 'Customer saved';
+
+  @override
+  String get custLoadError => 'Couldn\'t load this customer';
+
+  @override
+  String get custOwes => 'Owes you';
+
+  @override
+  String get custInvoiced => 'Invoiced';
+
+  @override
+  String get custNoInvoices => 'No invoices for this customer yet';
+
+  @override
+  String get custNewInvoice => 'New invoice';
+
+  @override
+  String custRemindText(String name, String amount) {
+    return 'Hi $name, a friendly reminder that $amount is still to pay. Thank you.';
+  }
+
+  @override
+  String custHello(String name) {
+    return 'Hi $name';
+  }
+
+  @override
+  String get invRemindFromYou => 'From your business number';
+
+  @override
+  String get invRemindOpensMail => 'Opens your email app, ready to send';
+
+  @override
+  String get invRemindOpensSms => 'Opens your messages app, ready to send';
+
+  @override
+  String get invSms => 'Text message';
+
+  @override
+  String get myHrEmptyTitle => 'Your file isn\'t ready yet';
+
+  @override
+  String get myHrEmptyBody => 'Ask your manager to add you in Team.';
+
+  @override
+  String get myHrError => 'Couldn\'t load your file';
+
+  @override
+  String get myHrNoShift => 'No shift yet';
+
+  @override
+  String get myHrWork => 'Shift and leave';
+
+  @override
+  String get myHrDocuments => 'Contract and documents';
+
+  @override
+  String get myHrGoals => 'My goals';
+
+  @override
+  String get filterOpen => 'Waiting';
+
+  @override
+  String myHrDaysLeft(String count) {
+    return '$count days';
+  }
 }

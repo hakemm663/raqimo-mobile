@@ -2,7 +2,6 @@ import 'dart:io';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
-import 'package:flutter/services.dart' show PlatformException;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -10,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/api/backend_api_client.dart';
 import '../../../../core/config/google_auth_config.dart';
 import '../models/app_user_model.dart';
+import 'google_failure.dart';
 
 abstract interface class AuthRemoteDataSource {
   Stream<AppUserModel?> watchAuthState();
@@ -63,8 +63,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final BackendApiClient _api;
   const AuthRemoteDataSourceImpl(this._client, this._api);
 
-  static const String _cancelled = 'Google sign-in was cancelled.';
-
   @override
   Future<bool> isMyPassword(String password) async {
     try {
@@ -86,7 +84,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     try {
       google = await _googleTokens();
     } on AuthException catch (e) {
-      if (e.message == _cancelled) return false;
+      if (e.message == googleCancelled) return false;
       rethrow;
     }
     await _client.auth.linkIdentityWithIdToken(
@@ -165,79 +163,39 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     );
   }
 
+  static const List<String> _googleScopes = <String>['email', 'profile'];
+
+  /// google_sign_in must be set up once in the life of the app.
+  static Future<void>? _googleReady;
+
+  static Future<void> _prepareGoogle() => _googleReady ??= GoogleSignIn.instance
+          .initialize(
+        // Only iPhones name their own client. Android is recognised by its package
+        // and signing key, and any client ID here would leave it without a token.
+        clientId: Platform.isIOS ? GoogleAuthConfig.iosClientId : null,
+        serverClientId: GoogleAuthConfig.serverClientId,
+      )
+          .onError((Object e, StackTrace s) {
+        _googleReady = null;
+        return Future<void>.error(e, s);
+      });
+
+  /// The phone's own account picker, no browser. The nonce is not sent, so
+  /// Supabase's Google provider has "Skip nonce checks" on.
   Future<({String idToken, String? accessToken})> _googleTokens() async {
-    // Native account picker → exchange Google's ID token for a Supabase
-    // session IN the app (no browser, so it never lands on the website).
-    // `clientId` is the iOS OAuth client; `serverClientId` is the web client
-    // whose audience Supabase trusts. iOS can't supply a nonce via this
-    // package, so the Supabase Google provider must have "Skip nonce checks"
-    // enabled. The new session then flows through watchAuthState.
-    // `clientId` is ONLY for iOS (the iOS OAuth client). On Android it MUST be
-    // null — passing an iOS/any clientId there makes Google return a null
-    // idToken ("could not sign in"). Android identifies the app by its package
-    // + signing SHA registered on the Android OAuth client; only serverClientId
-    // (the Web client, whose audience Supabase trusts) is needed on both.
-    final GoogleSignIn googleSignIn = GoogleSignIn(
-      clientId: Platform.isIOS ? GoogleAuthConfig.iosClientId : null,
-      serverClientId: GoogleAuthConfig.serverClientId,
-    );
-
     try {
-      // Start from a clean slate so the account chooser always shows.
-      await googleSignIn.signOut();
-
-      final GoogleSignInAccount? account = await googleSignIn.signIn();
-      if (account == null) {
-        // User dismissed the picker.
-        throw const AuthException(_cancelled);
-      }
-
-      final GoogleSignInAuthentication auth = await account.authentication;
-      final String? idToken = auth.idToken;
-      if (idToken == null) {
-        // No token despite a chosen account → the app isn't recognised by the
-        // Google project: usually a missing Android OAuth client or a signing
-        // SHA-1 that isn't registered on it.
-        throw const AuthException(
-          'Google returned no ID token — the app\'s signing key (SHA-1) is '
-          'likely not registered on the Android OAuth client.',
-        );
-      }
-
-      return (idToken: idToken, accessToken: auth.accessToken);
-    } on PlatformException catch (e) {
-      // Translate Play-services failure codes into a concrete reason the tester
-      // can read on-device (no debugger). This turns the old opaque "could not
-      // sign in" into an actionable diagnosis.
-      throw AuthException(_googleSignInError(e));
+      await _prepareGoogle();
+      // Without this the last account is taken and the picker never opens.
+      await GoogleSignIn.instance.signOut();
+      final GoogleSignInAccount account = await GoogleSignIn.instance.authenticate(scopeHint: _googleScopes);
+      final String? idToken = account.authentication.idToken;
+      if (idToken == null) throw const AuthException(googleBuildNotTrusted);
+      final GoogleSignInClientAuthorization? access =
+          await account.authorizationClient.authorizationForScopes(_googleScopes);
+      return (idToken: idToken, accessToken: access?.accessToken);
+    } on GoogleSignInException catch (e) {
+      throw AuthException(googleFailureText(e.code, e.description));
     }
-  }
-
-  /// Maps a native `google_sign_in` [PlatformException] to a specific reason.
-  /// Play-services surfaces its `ApiException` status code inside `message`
-  /// (e.g. "...ApiException: 10:"), which pinpoints the misconfiguration.
-  static String _googleSignInError(PlatformException e) {
-    final String detail = (e.message ?? '').trim();
-    bool has(String code) => detail.contains('$code:') || detail.contains(code);
-
-    if (e.code == 'sign_in_canceled' || e.code == 'canceled') {
-      return _cancelled;
-    }
-    if (e.code == 'network_error' || has('7')) {
-      return 'Network error during Google sign-in. Check your connection and retry.';
-    }
-    if (has('DEVELOPER_ERROR') || has('10')) {
-      // The #1 cause of "Continue with Google" failing on a distributed build.
-      return "Google rejected this build (error 10): the installed app's "
-          'SHA-1 signing fingerprint is not registered on an Android OAuth '
-          'client in the Google project. Add the fingerprint and retry.';
-    }
-    if (has('12500')) {
-      return 'Google sign-in could not be configured (error 12500): check the '
-          'OAuth consent screen / Android client setup.';
-    }
-    return 'Google sign-in failed (${e.code}'
-        '${detail.isEmpty ? '' : ': $detail'}).';
   }
 
   @override

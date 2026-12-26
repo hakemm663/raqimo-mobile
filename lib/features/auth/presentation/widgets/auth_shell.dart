@@ -131,7 +131,7 @@ class AuthErrorBanner extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: AppTextStyles.body.copyWith(color: AppColors.negative),
+              style: AppTextStyles.body.copyWith(color: AppColors.negative.ink(context)),
             ),
           ),
         ],

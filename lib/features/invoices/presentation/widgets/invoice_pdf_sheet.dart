@@ -5,26 +5,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/app_snackbar.dart';
-import '../../../../core/widgets/raqimo_button.dart';
+import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/share_origin.dart';
+import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../l10n/app_localizations.dart';
 
-/// Bottom sheet offering Save-to-device and Share actions for a PDF.
+/// Save the PDF on the phone, or send it with another app.
 class InvoicePdfSheet extends StatefulWidget {
-  const InvoicePdfSheet({
-    required this.name,
-    required this.bytes,
-    required this.invoiceNumber,
-    this.tmpFile,
-    super.key,
-  });
+  const InvoicePdfSheet({required this.name, required this.bytes, required this.invoiceNumber, super.key});
 
   final String name;
-  final List<int> bytes;
+  final Uint8List bytes;
   final String invoiceNumber;
-  final File? tmpFile;
 
   @override
   State<InvoicePdfSheet> createState() => _InvoicePdfSheetState();
@@ -35,98 +28,66 @@ class _InvoicePdfSheetState extends State<InvoicePdfSheet> {
 
   Future<void> _share() async {
     final Rect from = shareOrigin(context);
-    Navigator.of(context).pop();
-    final XFile xf = widget.tmpFile != null
-        ? XFile(widget.tmpFile!.path)
-        : XFile.fromData(
-            Uint8List.fromList(widget.bytes),
-            mimeType: 'application/pdf',
-            name: widget.name,
-          );
-    await Share.shareXFiles(<XFile>[xf], subject: widget.invoiceNumber, sharePositionOrigin: from);
+    final String failed = AppLocalizations.of(context)!.pdfCouldNotBeCreated;
+    try {
+      // Other apps show the name of the file, so it gets a real one.
+      final File file = File('${Directory.systemTemp.path}/${widget.name}');
+      await file.writeAsBytes(widget.bytes, flush: true);
+      if (mounted) Navigator.of(context).pop();
+      await SharePlus.instance.share(ShareParams(
+        files: <XFile>[XFile(file.path, mimeType: 'application/pdf')],
+        subject: widget.invoiceNumber,
+        sharePositionOrigin: from,
+      ));
+    } catch (_) {
+      if (mounted) AppSnackbar.error(context, failed);
+    }
   }
 
   Future<void> _save() async {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     setState(() => _saving = true);
-    final String? error = await _savePdfToDevice(
-      bytes: widget.bytes,
-      name: widget.name,
-      tmpFile: widget.tmpFile,
-    );
+    String? path;
+    bool failed = false;
+    try {
+      path = await FlutterFileDialog.saveFile(
+        params: SaveFileDialogParams(
+          data: widget.bytes,
+          fileName: widget.name,
+          mimeTypesFilter: const <String>['application/pdf'],
+        ),
+      );
+    } catch (_) {
+      failed = true;
+    }
     if (!mounted) return;
     setState(() => _saving = false);
-    final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
-    if (error == null) {
-      AppSnackbar.success(
-        context,
-        Platform.isAndroid
-            ? (isAr ? 'تم الحفظ في مجلد التنزيلات' : 'Saved to Downloads')
-            : (isAr ? 'اختر «حفظ في الملفات» لحفظه على الجهاز' : 'Choose "Save to Files" to save it to your device'),
-      );
-      if (Platform.isIOS) Navigator.of(context).pop();
-    } else {
-      AppSnackbar.error(context, error);
-    }
+    if (failed) return AppSnackbar.error(context, l.invPdfSaveFailed);
+    // Null: the person closed the phone's own window, nothing was saved.
+    if (path == null) return;
+    Navigator.of(context).pop();
+    AppSnackbar.success(context, l.invPdfSaved);
   }
 
   @override
   Widget build(BuildContext context) {
-    final bool isAr = Localizations.localeOf(context).languageCode == 'ar';
-    final double bottomClearance = pageBottomPadding(context);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(24, 16, 24, bottomClearance),
-      child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
-        Container(
-          width: 40,
-          height: 4,
-          decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
-        ),
-        const SizedBox(height: 20),
-        const Icon(Icons.picture_as_pdf_outlined, size: 40, color: AppColors.brand),
-        const SizedBox(height: 12),
-        Text(widget.invoiceNumber, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 20),
-        SizedBox(
-          width: double.infinity,
-          child: RaqimoButton.filled(
-            loading: _saving,
-            onPressed: _saving ? null : _save,
-            icon: const Icon(Icons.download_outlined, color: Colors.white, size: 18),
-            label: Platform.isAndroid
-                ? (isAr ? 'حفظ في التنزيلات' : 'Save to Downloads')
-                : (isAr ? 'حفظ في الملفات' : 'Save to Files'),
-          ),
-        ),
-        const SizedBox(height: 10),
-        SizedBox(
-          width: double.infinity,
-          child: OutlinedButton.icon(
-            icon: const Icon(Icons.ios_share),
-            label: Text(isAr ? 'مشاركة…' : 'Share…'),
-            onPressed: _saving ? null : _share,
-          ),
-        ),
-        const SizedBox(height: 4),
-      ]),
-    );
-  }
-}
-
-Future<String?> _savePdfToDevice({
-  required List<int> bytes,
-  required String name,
-  required File? tmpFile,
-}) async {
-  try {
-    await FlutterFileDialog.saveFile(
-      params: SaveFileDialogParams(
-        data: Uint8List.fromList(bytes),
-        fileName: name,
-        mimeTypesFilter: const <String>['application/pdf'],
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    return Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+      RqListRow(
+        leading: const RqIconTile(icon: Icons.download_rounded, color: AppColors.brandBlue),
+        title: l.invPdfSave,
+        subtitle: '\u2066${widget.name}\u2069',
+        trailing: _saving
+            ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator.adaptive(strokeWidth: 2))
+            : null,
+        onTap: _saving ? null : _save,
       ),
-    );
-    return null;
-  } catch (e) {
-    return e.toString();
+      const RqRowDivider(startInset: 68),
+      RqListRow(
+        leading: const RqIconTile(icon: Icons.ios_share_rounded, color: AppColors.brandTeal),
+        title: l.invShareApps,
+        onTap: _saving ? null : _share,
+      ),
+    ]);
   }
 }

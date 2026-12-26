@@ -58,10 +58,9 @@ import '../../features/crm/domain/usecases/crm_usecases.dart';
 import '../../features/customers/data/datasources/customer_remote_data_source.dart';
 import '../../features/customers/data/repositories/customer_repository_impl.dart';
 import '../../features/customers/domain/repositories/customer_repository.dart';
-import '../../features/customers/domain/usecases/create_customer.dart';
+import '../../features/customers/domain/usecases/save_customer.dart';
 import '../../features/customers/domain/usecases/get_customer_statement.dart';
 import '../../features/customers/domain/usecases/get_customers.dart';
-import '../../features/customers/presentation/cubit/create_customer_cubit.dart';
 import '../../features/customers/presentation/cubit/customer_detail_cubit.dart';
 import '../../features/customers/presentation/cubit/customers_cubit.dart';
 import '../../features/deliveries/deliveries_di.dart';
@@ -300,10 +299,9 @@ void configureDependencies(SharedPreferences prefs) {
     )
     ..registerLazySingleton<CustomerRepository>(() => CustomerRepositoryImpl(getIt()))
     ..registerLazySingleton<GetCustomers>(() => GetCustomers(getIt()))
-    ..registerLazySingleton<CreateCustomer>(() => CreateCustomer(getIt()))
+    ..registerLazySingleton<SaveCustomer>(() => SaveCustomer(getIt()))
     ..registerLazySingleton<GetCustomerStatement>(() => GetCustomerStatement(getIt()))
     ..registerFactory<CustomersCubit>(() => CustomersCubit(getIt()))
-    ..registerFactory<CreateCustomerCubit>(() => CreateCustomerCubit(getIt()))
     ..registerFactory<CustomerDetailCubit>(() => CustomerDetailCubit(getIt()));
 
   // Invoices feature

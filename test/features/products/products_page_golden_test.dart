@@ -2,7 +2,7 @@
 ///
 /// Run with:
 ///   SCREENS_DIR=/tmp/screens \
-///   ICON_FONT=<path-to-MaterialIcons-Regular.otf> \
+///   ICON_FONT=path/to/MaterialIcons-Regular.otf \
 ///   flutter test test/features/products/products_page_golden_test.dart
 library;
 

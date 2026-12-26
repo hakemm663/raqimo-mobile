@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:fpdart/fpdart.dart' show Either;
 
 import '../../../../core/di/injection.dart';
@@ -15,7 +16,6 @@ import '../../../stock/presentation/cubit/stock_movements_cubit.dart';
 import '../../../stock/presentation/widgets/record_stock_sheet.dart';
 import '../../../stock/presentation/widgets/stock_movement_row.dart';
 import '../../../invoices/domain/entities/invoice_line_item.dart';
-import '../../../invoices/presentation/pages/create_invoice_page.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/usecases/product_usecases.dart';
 import '../cubit/products_cubit.dart';
@@ -283,11 +283,7 @@ class _ProductDetailViewState extends State<_ProductDetailView> {
       unitPrice: product.unitPrice,
       productId: product.id,
     );
-    Navigator.of(context, rootNavigator: true).push<void>(
-      MaterialPageRoute<void>(
-        builder: (_) => CreateInvoicePage(initialItem: item),
-      ),
-    );
+    context.push('/invoices/new', extra: item);
   }
 }
 
@@ -377,7 +373,8 @@ class _StatusPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(100),
       ),
       child: Text(label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color, fontWeight: FontWeight.w700)),
+          style:
+              Theme.of(context).textTheme.labelSmall?.copyWith(color: color.ink(context), fontWeight: FontWeight.w700)),
     );
   }
 }
