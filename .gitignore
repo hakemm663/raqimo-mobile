@@ -58,3 +58,6 @@ release_notes.txt
 
 # Test coverage
 coverage/
+
+# Built packages
+dist/
