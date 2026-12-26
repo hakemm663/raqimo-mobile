@@ -1,0 +1,7 @@
+# The app is the Pub project. The Gemfile is Fastlane, a tool that runs in CI and
+# is never part of what users install, so its licences do not apply to the app.
+version: 3
+targets:
+  exclude:
+    - type: bundler
+      path: .
