@@ -17,6 +17,9 @@ class SecureSessionStorage extends LocalStorage {
 
   // One instance per call is cheap — FlutterSecureStorage itself is stateless.
   FlutterSecureStorage get _storage => const FlutterSecureStorage(
+        // Raqimo 1 saved the session with this option. Version 10 needs it once, to
+        // move the session to its new cipher.
+        // ignore: deprecated_member_use
         aOptions: AndroidOptions(encryptedSharedPreferences: true),
         iOptions: IOSOptions(
           accessibility: KeychainAccessibility.first_unlock_this_device,
