@@ -4,8 +4,9 @@ import '../entities/product.dart';
 
 abstract interface class ProductRepository {
   /// Paginated product list. Pass [search] to filter by name.
-  /// [activeOnly] defaults to true (the backend default).
-  Future<Either<Failure, List<Product>>> getProducts({
+  /// Returns products for the requested page plus [total] (all matching rows
+  /// on the server, regardless of pagination). [activeOnly] defaults to true.
+  Future<Either<Failure, ({List<Product> products, int total})>> getProducts({
     String? search,
     bool activeOnly = true,
     int? limit,

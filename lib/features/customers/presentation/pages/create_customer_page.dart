@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
 
+import '../../../../core/ui/ui.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/widgets/app_snackbar.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_button.dart';
 import '../../domain/entities/customer.dart';
 import '../cubit/create_customer_cubit.dart';
@@ -119,7 +119,7 @@ class _CreateCustomerViewState extends State<_CreateCustomerView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: RaqimoAppBar(
+      appBar: RqAppBar(
         title: widget.initialCustomer != null
             ? (Localizations.localeOf(context).languageCode == 'ar'
                 ? 'تعديل العميل'

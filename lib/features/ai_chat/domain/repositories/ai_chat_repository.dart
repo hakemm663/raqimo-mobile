@@ -2,14 +2,13 @@ import 'package:fpdart/fpdart.dart';
 import '../../../../core/error/failures.dart';
 import '../entities/ai_alert.dart';
 import '../entities/ai_ask_result.dart';
+import '../entities/ai_conversation.dart';
+import '../entities/ai_conversation_detail.dart';
 import '../entities/chat_message.dart';
+import '../entities/ai_stream_event.dart';
 
 abstract interface class AiChatRepository {
-  /// Ask the AI Accountant. Returns a plain text answer, or a message
-  /// carrying pending [AiProposal]s the user must confirm before anything
-  /// is saved. [history] threads recent turns when there's no server-side
-  /// conversation yet. [locale] ('en'|'ar') is forwarded to the backend so
-  /// the AI replies in the active app language.
+  /// Non-streaming ask (fallback when stream fails before first event).
   Future<Either<Failure, AiAskResult>> ask({
     required String question,
     String? conversationId,
@@ -17,12 +16,26 @@ abstract interface class AiChatRepository {
     String locale,
   });
 
-  /// Execute a pending proposal for real (POST /ai/confirm/:id).
+  /// Streaming ask. Errors emitted on the stream are transport errors after
+  /// the connection was established. Use [ask] as the fallback when the stream
+  /// errors before yielding any event.
+  Stream<AiStreamEvent> askStream({
+    required String question,
+    String? conversationId,
+    List<ChatMessage> history,
+    String locale,
+  });
+
   Future<Either<Failure, Unit>> confirm(String proposalId);
-
-  /// Cancel a pending proposal without executing it (POST /ai/reject/:id).
   Future<Either<Failure, Unit>> reject(String proposalId);
-
-  /// Proactive CFO alerts (GET /ai/alerts) — pure Postgres, no model call.
   Future<Either<Failure, List<AiAlert>>> getAlerts();
+
+  // ── Conversations ──────────────────────────────────────────────────────
+  Future<Either<Failure, List<AiConversation>>> getConversations();
+
+  /// Load a past conversation — returns its messages and metadata.
+  Future<Either<Failure, AiConversationDetail>> getConversation(String id);
+
+  Future<Either<Failure, Unit>> renameConversation(String id, String title);
+  Future<Either<Failure, Unit>> deleteConversation(String id);
 }

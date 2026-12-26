@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' hide TextDirection;
+import '../../../../core/ui/ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'invoice_detail_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,7 +8,6 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/utils/money_formatter.dart';
-import '../../../../core/widgets/raqimo_app_bar.dart';
 import '../../../../core/widgets/raqimo_button.dart';
 import '../../../customers/domain/entities/customer.dart';
 import '../../../customers/presentation/pages/customers_list_page.dart';
@@ -19,10 +18,17 @@ import '../cubit/create_invoice_cubit.dart';
 import '../cubit/create_invoice_state.dart';
 
 class CreateInvoicePage extends StatelessWidget {
-  const CreateInvoicePage({this.prefilledCustomer, super.key});
+  const CreateInvoicePage({
+    this.prefilledCustomer,
+    this.initialItem,
+    super.key,
+  });
 
   /// When set, the invoice form opens with this customer already selected.
   final Customer? prefilledCustomer;
+
+  /// When set, the invoice form opens with this product as the first line item.
+  final InvoiceLineItem? initialItem;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +37,9 @@ class CreateInvoicePage extends StatelessWidget {
         final CreateInvoiceCubit cubit = getIt<CreateInvoiceCubit>();
         if (prefilledCustomer != null) {
           cubit.setCustomer(prefilledCustomer!);
+        }
+        if (initialItem != null) {
+          cubit.addItem(initialItem!);
         }
         return cubit;
       },
@@ -44,7 +53,7 @@ class _CreateInvoiceView extends StatelessWidget {
 
   Future<void> _pickCustomer(BuildContext context) async {
     final CreateInvoiceCubit cubit = context.read<CreateInvoiceCubit>();
-    await Navigator.of(context).push(
+    await Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute<void>(
         builder: (_) => CustomersListPage(onSelect: cubit.setCustomer),
       ),
@@ -53,16 +62,18 @@ class _CreateInvoiceView extends StatelessWidget {
 
   Future<void> _addItem(BuildContext context) async {
     final CreateInvoiceCubit cubit = context.read<CreateInvoiceCubit>();
-    final InvoiceLineItem? item = await showModalBottomSheet<InvoiceLineItem>(
+    InvoiceLineItem? item;
+    await RqSheet.show<void>(
       context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      builder: (ctx) => _AddItemSheet(
+        currencyCode: cubit.state.currencyCode,
+        onAdd: (InvoiceLineItem i) {
+          item = i;
+          Navigator.of(ctx, rootNavigator: true).pop();
+        },
       ),
-      builder: (_) => _AddItemSheet(currencyCode: cubit.state.currencyCode),
     );
-    if (item != null) cubit.addItem(item);
+    if (item != null) cubit.addItem(item!);
   }
 
   Future<void> _pickDueDate(BuildContext context) async {
@@ -80,7 +91,7 @@ class _CreateInvoiceView extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: RaqimoAppBar(title: l.newInvoice),
+      appBar: RqAppBar(title: l.newInvoice),
       body: BlocConsumer<CreateInvoiceCubit, CreateInvoiceState>(
         listener: (BuildContext context, CreateInvoiceState state) {
           if (state.submission is FormFailure) {
@@ -90,7 +101,7 @@ class _CreateInvoiceView extends StatelessWidget {
             // Straight to the invoice so the owner can share it right away.
             final created = context.read<CreateInvoiceCubit>().createdInvoice;
             if (created != null) {
-              Navigator.of(context).pushReplacement(
+              Navigator.of(context, rootNavigator: true).pushReplacement(
                 MaterialPageRoute<void>(
                     builder: (_) => InvoiceDetailPage(invoiceId: created.id)),
                 result: true,
@@ -102,7 +113,6 @@ class _CreateInvoiceView extends StatelessWidget {
         },
         builder: (BuildContext context, CreateInvoiceState state) {
           final AppLocalizations bl = AppLocalizations.of(context)!;
-          final String locale = Localizations.localeOf(context).languageCode;
           final CreateInvoiceCubit cubit = context.read<CreateInvoiceCubit>();
           final bool submitting = state.submission is FormSubmitting;
           return SafeArea(
@@ -154,7 +164,7 @@ class _CreateInvoiceView extends StatelessWidget {
                                 contentPadding: EdgeInsets.zero,
                                 title: Text(state.items[i].description),
                                 subtitle: Text(
-                                  '${state.items[i].quantity.toStringAsFixed(state.items[i].quantity.truncateToDouble() == state.items[i].quantity ? 0 : 2)} × '
+                                  '${formatNumber(state.items[i].quantity)} × '
                                   '${formatMoney(state.items[i].unitPrice, currencyCode: state.currencyCode)}',
                                 ),
                                 trailing: Row(
@@ -219,7 +229,7 @@ class _CreateInvoiceView extends StatelessWidget {
                     title: Text(
                       state.dueAt == null
                           ? bl.noDueDate
-                          : DateFormat.yMMMd(locale).format(state.dueAt!),
+                          : formatDate(state.dueAt!),
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => _pickDueDate(context),
@@ -360,9 +370,10 @@ const List<String> _kProductSuggestions = <String>[
 /// "No Material widget found" for the TextFormFields (the red error box that
 /// made invoices impossible to create).
 class _AddItemSheet extends StatefulWidget {
-  const _AddItemSheet({required this.currencyCode});
+  const _AddItemSheet({required this.currencyCode, required this.onAdd});
 
   final String currencyCode;
+  final void Function(InvoiceLineItem) onAdd;
 
   @override
   State<_AddItemSheet> createState() => _AddItemSheetState();
@@ -398,18 +409,11 @@ class _AddItemSheetState extends State<_AddItemSheet> {
   }
 
   Future<void> _openProductPicker() async {
-    final Product? product = await showModalBottomSheet<Product>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (_) => const ProductPickerSheet(),
-    );
+    final Product? product = await pickProduct(context);
+    if (!mounted) return;
     if (product != null) {
       setState(() => _pickedProduct = product);
-      _description.text = product.name;
+      _description.text = product.fullName;
       _unitPrice.text = product.unitPrice.toStringAsFixed(2);
       _recalc();
     }
@@ -418,7 +422,7 @@ class _AddItemSheetState extends State<_AddItemSheet> {
   void _submit() {
     setState(() => _submitted = true);
     if (_formKey.currentState!.validate()) {
-      Navigator.of(context).pop(
+      widget.onAdd(
         InvoiceLineItem(
           description: _description.text.trim(),
           quantity: double.parse(_quantity.text),
@@ -639,5 +643,4 @@ class _AddItemSheetState extends State<_AddItemSheet> {
   }
 }
 
-String _pct(double r) =>
-    r == r.truncateToDouble() ? r.toStringAsFixed(0) : r.toStringAsFixed(1);
+String _pct(double r) => formatPercent(r);

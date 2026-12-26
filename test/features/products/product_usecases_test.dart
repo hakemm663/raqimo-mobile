@@ -26,13 +26,13 @@ final _stubInsights = ProductInsights.fromJson(<String, dynamic>{
 
 class _OkRepo implements ProductRepository {
   @override
-  Future<Either<Failure, List<Product>>> getProducts({
+  Future<Either<Failure, ({List<Product> products, int total})>> getProducts({
     String? search,
     bool activeOnly = true,
     int? limit,
     int? offset,
   }) async =>
-      right(<Product>[_stub]);
+      right((products: <Product>[_stub], total: 1));
 
   @override
   Future<Either<Failure, Product>> getProduct(String id) async => right(_stub);
@@ -58,7 +58,7 @@ class _ErrRepo implements ProductRepository {
   final Failure fail = const ServerFailure(userMessage: 'Not allowed.');
 
   @override
-  Future<Either<Failure, List<Product>>> getProducts({
+  Future<Either<Failure, ({List<Product> products, int total})>> getProducts({
     String? search,
     bool activeOnly = true,
     int? limit,
@@ -91,7 +91,7 @@ void main() {
       final uc = GetProducts(_OkRepo());
       final result = await uc(const GetProductsParams());
       expect(result.isRight(), true);
-      expect(result.getOrElse((_) => []), hasLength(1));
+      expect(result.getOrElse((_) => (products: <Product>[], total: 0)).products, hasLength(1));
     });
 
     test('left path surfaces failure', () async {

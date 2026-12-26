@@ -11,7 +11,7 @@ class ProductRepositoryImpl implements ProductRepository {
   final ProductRemoteDataSource _remote;
 
   @override
-  Future<Either<Failure, List<Product>>> getProducts({
+  Future<Either<Failure, ({List<Product> products, int total})>> getProducts({
     String? search,
     bool activeOnly = true,
     int? limit,

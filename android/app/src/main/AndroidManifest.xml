@@ -8,10 +8,16 @@
     <!-- "Import from contacts" on the new-customer screen. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
 
+    <!-- Geofenced check-in and delivery proof (only while the app is open). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
     <application
         android:label="${app_label}"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"

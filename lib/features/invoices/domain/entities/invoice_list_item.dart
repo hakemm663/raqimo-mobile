@@ -11,6 +11,9 @@ class InvoiceListItem {
   final DateTime issuedAt;
   final DateTime? dueAt;
 
+  /// When the final payment was recorded (populated only for paid invoices).
+  final DateTime? paidAt;
+
   const InvoiceListItem({
     required this.id,
     required this.invoiceNumber,
@@ -21,7 +24,32 @@ class InvoiceListItem {
     required this.status,
     required this.issuedAt,
     required this.dueAt,
+    this.paidAt,
   });
 
   double get outstanding => (total - amountPaid).clamp(0.0, double.infinity);
+
+  /// Issued and still waiting for money.
+  bool get isOpen =>
+      outstanding > 0 &&
+      switch (status) {
+        InvoiceStatus.sent ||
+        InvoiceStatus.partial ||
+        InvoiceStatus.overdue =>
+          true,
+        InvoiceStatus.draft ||
+        InvoiceStatus.paid ||
+        InvoiceStatus.cancelled ||
+        InvoiceStatus.voided =>
+          false,
+      };
+
+  /// Open and past its due day. The stored status can still say "sent", so
+  /// the due date decides, the same way the reports count late money.
+  bool isLateOn(DateTime day) {
+    final DateTime? due = dueAt;
+    if (!isOpen || due == null) return false;
+    return DateTime(due.year, due.month, due.day)
+        .isBefore(DateTime(day.year, day.month, day.day));
+  }
 }

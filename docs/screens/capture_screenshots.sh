@@ -9,7 +9,7 @@
 #   bash docs/screens/capture_screenshots.sh
 #
 # PREREQUISITES:
-#   - dart_defines.json present at project root (gitignored; never commit it)
+#   - dart_defines.prod.json present at project root (gitignored; never commit it)
 #   - flutter, xcrun, adb on PATH
 #   - Xcode / Android Studio installed
 #   - Android emulator AVD named "Pixel_10_Pro" (flutter emulators shows it)
@@ -27,17 +27,17 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 BASELINE_DIR="$SCRIPT_DIR/baseline"
-DART_DEFINES="$PROJECT_ROOT/dart_defines.json"
+DART_DEFINES="$PROJECT_ROOT/dart_defines.prod.json"
 
 IOS_SIM_NAME="iPhone 17 Pro"
 ANDROID_AVD="Pixel_10_Pro"
 
 # ---------------------------------------------------------------------------
-# Guard: dart_defines.json must exist
+# Guard: dart_defines.prod.json must exist
 # ---------------------------------------------------------------------------
 if [[ ! -f "$DART_DEFINES" ]]; then
   echo "ERROR: $DART_DEFINES not found."
-  echo "  Copy dart_defines.example.json → dart_defines.json and fill in real values."
+  echo "  Copy dart_defines.prod.example.json → dart_defines.prod.json and fill in real values."
   exit 1
 fi
 

@@ -10,6 +10,7 @@ class ExpenseModel extends Expense {
     super.category,
     super.receiptUrl,
     super.hasReceipt,
+    super.isPayroll,
   });
 
   factory ExpenseModel.fromJson(Map<String, dynamic> json) => ExpenseModel(
@@ -22,5 +23,6 @@ class ExpenseModel extends Expense {
         category: json['category'] as String?,
         receiptUrl: json['receipt_url'] as String?,
         hasReceipt: (json['receipt_path'] as String?)?.isNotEmpty ?? false,
+        isPayroll: json['source'] == 'payroll',
       );
 }

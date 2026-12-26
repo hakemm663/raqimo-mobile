@@ -1,7 +1,7 @@
 name: raqimo
 description: "Raqimo (رقيمو) — your business accountant in your pocket."
 publish_to: 'none'
-version: 1.0.4+5
+version: 1.0.8+9
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -49,13 +49,20 @@ dependencies:
   # Non-secret local prefs (theme mode, locale, onboarding-seen flag)
   shared_preferences: ^2.3.2
 
+  # App-support directory for the on-device last-good-answer snapshot store
+  # (stale-while-revalidate). Already resolved transitively via the Firebase/
+  # Supabase plugins; listed directly so core/cache can import it.
+  path_provider: ^2.1.6
+
   # UI
   # Fonts are bundled locally (see flutter.fonts below) instead of fetched at
   # runtime by google_fonts — removes the first-launch network fetch + font
   # flash. See PERFORMANCE.md.
-  fl_chart: ^0.68.0
   intl: ^0.20.3
   speech_to_text: ^7.4.0
+  # Markdown rendering for AI answers: headings, lists, tables with horizontal
+  # scroll. flutter_markdown is unmaintained; markdown_widget is actively kept.
+  markdown_widget: ^2.3.2
   cupertino_icons: ^1.0.8
   flutter_contacts: ^2.3.1
   flutter_native_splash: ^2.4.8
@@ -81,6 +88,7 @@ dependencies:
 
   # Open external URLs (Paymob checkout, invoice links, WhatsApp) + share sheet
   url_launcher: ^6.3.0
+  geolocator: ^14.0.2
   share_plus: ^10.0.0
   # Native "Save file" dialog (SAF on Android, Files on iOS) for PDF download.
   flutter_file_dialog: ^3.0.2
@@ -89,11 +97,20 @@ dependencies:
 
   # Text-to-speech: read Raqimo AI replies aloud (Arabic/English voices).
   flutter_tts: ^4.2.0
+  firebase_crashlytics: ^4.3.10
+  firebase_analytics: ^11.6.0
+  maplibre_gl: ^0.28.1
+  mobile_scanner: ^7.5.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_driver:
+    sdk: flutter
   flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true

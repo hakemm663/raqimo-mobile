@@ -1,0 +1,62 @@
+name: Release
+
+# Tag v* on main -> signed AAB plus mapping and symbols, and a GitHub Release.
+# Nothing here uploads to Google Play; the owner does that.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: The tag must be on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Restore signing and config
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_PROPERTIES: ${{ secrets.ANDROID_KEY_PROPERTIES }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          FIREBASE_OPTIONS_DART: ${{ secrets.FIREBASE_OPTIONS_DART }}
+          DART_DEFINES_JSON: ${{ secrets.DART_DEFINES_JSON }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: bash tool/ci/restore_release_config.sh
+      - uses: ./.github/actions/setup
+      - run: >-
+          flutter build appbundle --release --flavor prod
+          --dart-define-from-file=dart_defines.prod.json
+          --obfuscate --split-debug-info=build/symbols
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: raqimo-${{ github.ref_name }}
+          path: |
+            build/app/outputs/bundle/prodRelease/app-prod-release.aab
+            build/app/outputs/mapping/prodRelease/mapping.txt
+            build/symbols/
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+      - name: Remove signing files
+        if: always()
+        run: bash tool/ci/remove_release_config.sh

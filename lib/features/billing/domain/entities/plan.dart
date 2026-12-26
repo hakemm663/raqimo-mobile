@@ -1,18 +1,26 @@
-/// A subscription plan offered via Paymob. Prices are in EGP.
+/// A plan as the server sells it: its price, limits and what it includes.
 class Plan {
-  final String id; // free | pro | business
-  final String nameEn;
-  final String nameAr;
-  final double priceEgp;
-  final int? invoiceLimit; // null = unlimited
-
   const Plan({
     required this.id,
     required this.nameEn,
     required this.nameAr,
     required this.priceEgp,
-    this.invoiceLimit,
+    this.featuresEn = const <String>[],
+    this.featuresAr = const <String>[],
+    this.cardPayments = false,
   });
 
-  bool get isFree => priceEgp == 0;
+  /// starter | pro | business
+  final String id;
+  final String nameEn;
+  final String nameAr;
+  final double priceEgp;
+  final List<String> featuresEn;
+  final List<String> featuresAr;
+
+  /// Whether the server can take a card payment now.
+  final bool cardPayments;
+
+  String name(String lang) => lang == 'ar' && nameAr.isNotEmpty ? nameAr : nameEn;
+  List<String> features(String lang) => lang == 'ar' && featuresAr.isNotEmpty ? featuresAr : featuresEn;
 }

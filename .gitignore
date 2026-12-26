@@ -20,6 +20,7 @@ ios/Runner/GeneratedPluginRegistrant.*
 
 # Android
 android/.gradle/
+android/.kotlin/
 android/app/debug
 android/app/profile
 android/app/release
@@ -32,8 +33,9 @@ android/key.properties
 .env*
 !.env.example
 
-# Local build config (real values); commit dart_defines.example.json instead
-dart_defines.json
+# Local build config (real values); only the *.example.json files are committed
+dart_defines*.json
+!dart_defines.*.example.json
 
 # Firebase config (contains project keys — inject at build)
 lib/firebase_options.dart
@@ -49,5 +51,7 @@ GoogleService-Info.plist
 # Local agent worktrees
 .claude/worktrees/
 
-# Dev flavor dart-defines (secrets)
-dart_defines*.json
+
+# CI release credentials
+firebase-service-account.json
+release_notes.txt

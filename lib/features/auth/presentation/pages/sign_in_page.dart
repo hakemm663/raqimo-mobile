@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
@@ -14,6 +15,10 @@ import '../cubit/sign_in_cubit.dart';
 import '../widgets/auth_shell.dart';
 import '../widgets/auth_text_field.dart';
 import '../widgets/google_sign_in_button.dart';
+
+// Sentinel codes from sign_in_cubit.dart — duplicated here to avoid a public export.
+const String _kGoogleError = '_provider:google_unavailable';
+const String _kAppleError = '_provider:apple_unavailable';
 
 class SignInPage extends StatelessWidget {
   const SignInPage({super.key});
@@ -42,6 +47,9 @@ class _SignInViewState extends State<_SignInView> {
   // Server-side failure UI: red fields + a shake + a banner. Cleared as soon
   // as the user edits either field.
   String? _errorMessage;
+  // When true, the error came from a provider (Google/Apple) — do NOT mark
+  // the email+password fields red since the user typed nothing wrong.
+  bool _isProviderError = false;
   int _shakeTrigger = 0;
   bool _obscure = true;
   bool _rememberMe = getIt<LocalSettingsStore>().rememberMe;
@@ -54,7 +62,12 @@ class _SignInViewState extends State<_SignInView> {
   }
 
   void _clearError() {
-    if (_errorMessage != null) setState(() => _errorMessage = null);
+    if (_errorMessage != null || _isProviderError) {
+      setState(() {
+        _errorMessage = null;
+        _isProviderError = false;
+      });
+    }
   }
 
   void _submit() {
@@ -80,21 +93,33 @@ class _SignInViewState extends State<_SignInView> {
 
   @override
   Widget build(BuildContext context) {
-    final bool hasError = _errorMessage != null;
+    // hasError drives red borders on the email/password fields.
+    // Provider errors (Google/Apple) must NOT turn those fields red.
+    final bool hasError = _errorMessage != null && !_isProviderError;
     return BlocListener<SignInCubit, FormSubmissionState>(
       listener: (BuildContext context, FormSubmissionState state) {
         if (state is FormFailure) {
+          final bool isProvider =
+              state.message == _kGoogleError || state.message == _kAppleError;
+          final AppLocalizations l = AppLocalizations.of(context)!;
+          final String displayMessage = switch (state.message) {
+            _kGoogleError => l.googleSignInUnavailable,
+            _kAppleError => l.appleSignInUnavailable,
+            _ => state.message,
+          };
           setState(() {
-            _errorMessage = state.message;
-            _shakeTrigger++; // triggers the shake
+            _errorMessage = displayMessage;
+            _isProviderError = isProvider;
+            // Only shake for email/password errors, not provider errors.
+            if (!isProvider) _shakeTrigger++;
           });
         }
         // On success AuthCubit picks up the new session and the router
         // redirects to /home automatically.
       },
       child: AuthShell(
-        title: 'Welcome back',
-        subtitle: 'Sign in to keep track of your business.',
+        title: AppLocalizations.of(context)!.authWelcomeBack,
+        subtitle: AppLocalizations.of(context)!.authSignInSubtitle,
         errorBanner: hasError ? AuthErrorBanner(message: _errorMessage!) : null,
         children: <Widget>[
           Form(
@@ -105,7 +130,7 @@ class _SignInViewState extends State<_SignInView> {
                 children: <Widget>[
                   AuthTextField(
                     controller: _email,
-                    label: 'Email',
+                    label: AppLocalizations.of(context)!.authEmail,
                     prefixIcon: Icons.mail_outline,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
@@ -113,12 +138,12 @@ class _SignInViewState extends State<_SignInView> {
                     hasError: hasError,
                     onChanged: (_) => _clearError(),
                     validator: (String? v) =>
-                        (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
+                        (v == null || !v.contains('@')) ? AppLocalizations.of(context)!.authInvalidEmail : null,
                   ),
                   const SizedBox(height: 16),
                   AuthTextField(
                     controller: _password,
-                    label: 'Password',
+                    label: AppLocalizations.of(context)!.authPassword,
                     prefixIcon: Icons.lock_outline,
                     obscureText: _obscure,
                     textInputAction: TextInputAction.done,
@@ -128,10 +153,10 @@ class _SignInViewState extends State<_SignInView> {
                     suffix: IconButton(
                       icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                       onPressed: () => setState(() => _obscure = !_obscure),
-                      tooltip: _obscure ? 'Show password' : 'Hide password',
+                      tooltip: _obscure ? AppLocalizations.of(context)!.authShowPassword : AppLocalizations.of(context)!.authHidePassword,
                     ),
                     validator: (String? v) =>
-                        (v == null || v.length < 6) ? 'At least 6 characters' : null,
+                        (v == null || v.length < 6) ? AppLocalizations.of(context)!.authMinPassword : null,
                   ),
                 ],
               ),
@@ -157,14 +182,14 @@ class _SignInViewState extends State<_SignInView> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Text('Remember me'),
+                      Text(AppLocalizations.of(context)!.authRememberMe),
                     ],
                   ),
                 ),
               ),
               TextButton(
                 onPressed: () => context.push('/forgot-password'),
-                child: const Text('Forgot password?'),
+                child: Text(AppLocalizations.of(context)!.authForgotPassword),
               ),
             ],
           ),
@@ -172,7 +197,7 @@ class _SignInViewState extends State<_SignInView> {
           BlocBuilder<SignInCubit, FormSubmissionState>(
             builder: (BuildContext context, FormSubmissionState state) {
               return GradientButton(
-                label: 'Sign in',
+                label: AppLocalizations.of(context)!.authSignIn,
                 loading: state is FormSubmitting,
                 onPressed: _submit,
               );
@@ -184,6 +209,7 @@ class _SignInViewState extends State<_SignInView> {
           BlocBuilder<SignInCubit, FormSubmissionState>(
             builder: (BuildContext context, FormSubmissionState state) {
               return GoogleSignInButton(
+                label: AppLocalizations.of(context)!.continueWithGoogle,
                 loading: state is FormSubmitting,
                 onPressed: _google,
               );
@@ -211,10 +237,10 @@ class _SignInViewState extends State<_SignInView> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              const Text("Don't have an account?"),
+              Text(AppLocalizations.of(context)!.authNoAccount),
               TextButton(
                 onPressed: () => context.push('/sign-up'),
-                child: const Text('Sign up'),
+                child: Text(AppLocalizations.of(context)!.authSignUp),
               ),
             ],
           ),

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -32,9 +33,11 @@ class OtpVerificationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
-        BlocProvider<OtpVerificationCubit>(create: (_) => getIt<OtpVerificationCubit>()),
+        BlocProvider<OtpVerificationCubit>(
+            create: (_) => getIt<OtpVerificationCubit>()),
         // A separate cubit purely to drive "resend" from this screen.
-        BlocProvider<ForgotPasswordCubit>(create: (_) => getIt<ForgotPasswordCubit>()),
+        BlocProvider<ForgotPasswordCubit>(
+            create: (_) => getIt<ForgotPasswordCubit>()),
       ],
       child: _OtpView(email: email),
     );
@@ -92,7 +95,9 @@ class _OtpViewState extends State<_OtpView> {
     // Mark recovery in progress BEFORE verifying: a successful verifyOTP
     // establishes a session, and the router must not bounce us to /home.
     context.read<AuthCubit>().inPasswordRecovery = true;
-    context.read<OtpVerificationCubit>().verify(email: widget.email, token: _code);
+    context
+        .read<OtpVerificationCubit>()
+        .verify(email: widget.email, token: _code);
   }
 
   @override
@@ -121,7 +126,8 @@ class _OtpViewState extends State<_OtpView> {
           listener: (BuildContext context, FormSubmissionState state) {
             if (state is FormSuccess) {
               _startCooldown();
-              AppSnackbar.info(context, 'A new code is on its way.');
+              AppSnackbar.info(
+                  context, AppLocalizations.of(context)!.authNewCodeSent);
             } else if (state is FormFailure) {
               AppSnackbar.error(context, state.message);
             }
@@ -129,8 +135,9 @@ class _OtpViewState extends State<_OtpView> {
         ),
       ],
       child: AuthShell(
-        title: 'Enter the code',
-        subtitle: 'We sent an $kOtpLength-digit code to ${widget.email}.',
+        title: AppLocalizations.of(context)!.authEnterCode,
+        subtitle: AppLocalizations.of(context)!
+            .authCodeSentTo(kOtpLength, widget.email),
         onBack: () {
           context.read<AuthCubit>().inPasswordRecovery = false;
           context.pop();
@@ -139,7 +146,7 @@ class _OtpViewState extends State<_OtpView> {
           if (_errorMessage != null)
             AuthErrorBanner(message: _errorMessage!)
           else
-            const _SuccessBanner(message: 'OTP code sent successfully.'),
+            _SuccessBanner(message: AppLocalizations.of(context)!.authOtpSent),
           const SizedBox(height: 24),
           ShakeWidget(
             shakeTrigger: _shakeTrigger,
@@ -158,7 +165,7 @@ class _OtpViewState extends State<_OtpView> {
           BlocBuilder<OtpVerificationCubit, FormSubmissionState>(
             builder: (BuildContext context, FormSubmissionState state) {
               return GradientButton(
-                label: 'Continue',
+                label: AppLocalizations.of(context)!.authContinue,
                 loading: state is FormSubmitting,
                 onPressed: codeComplete ? _verify : null,
               );
@@ -167,10 +174,13 @@ class _OtpViewState extends State<_OtpView> {
           const SizedBox(height: 16),
           Center(
             child: canResend
-                ? TextButton(onPressed: _resend, child: const Text('Resend code'))
+                ? TextButton(
+                    onPressed: _resend,
+                    child: Text(AppLocalizations.of(context)!.authResendCode))
                 : Text(
                     'Resend code in ${_secondsLeft}s',
-                    style: AppTextStyles.body.copyWith(color: Theme.of(context).hintColor),
+                    style: AppTextStyles.body
+                        .copyWith(color: Theme.of(context).hintColor),
                   ),
           ),
         ],
@@ -196,7 +206,8 @@ class _SuccessBanner extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          const Icon(Icons.check_circle_outline, color: AppColors.positive, size: 20),
+          const Icon(Icons.check_circle_outline,
+              color: AppColors.positive, size: 20),
           const SizedBox(width: 10),
           Expanded(
             child: Text(

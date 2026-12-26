@@ -6,6 +6,7 @@ import '../../domain/entities/invoice.dart';
 import '../../domain/entities/invoice_event.dart';
 import '../../domain/entities/invoice_line_item.dart';
 import '../../domain/entities/invoice_list_item.dart';
+import '../../domain/entities/invoice_quota.dart';
 import '../../domain/repositories/invoice_repository.dart';
 import '../datasources/invoice_remote_data_source.dart';
 
@@ -106,6 +107,17 @@ class InvoiceRepositoryImpl implements InvoiceRepository {
         await _remote.recordShared(id, channel);
         return unit;
       });
+
+  @override
+  Future<Either<Failure, Unit>> remindInvoice(String id, {required String channel}) =>
+      _guard(() async {
+        await _remote.remindInvoice(id, channel: channel);
+        return unit;
+      });
+
+  @override
+  Future<Either<Failure, InvoiceQuota>> getQuota() =>
+      _guard(() => _remote.getQuota());
 
   Future<Either<Failure, T>> _guard<T>(Future<T> Function() run) async {
     try {

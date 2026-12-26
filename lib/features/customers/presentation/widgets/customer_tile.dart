@@ -42,8 +42,12 @@ class CustomerTile extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     gradient:
-                        const LinearGradient(colors: AppColors.heroGradient),
-                    borderRadius: BorderRadius.circular(12),
+                        const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: <Color>[Color(0xFF2680EB), Color(0xFF1FA6C9), Color(0xFF10B981)],
+                        ),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   child: Text(initial,
                       style: const TextStyle(

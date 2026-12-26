@@ -47,6 +47,11 @@ class HomeSummary {
 
   final String currencyCode;
 
+  /// Per-day (or per-month) money in/out over the SAME period as the figures
+  /// above, straight from `GET /reports/home` (the `trend` array). Used to draw
+  /// the running-total chart; empty when the backend sent none.
+  final List<TrendPoint> trend;
+
   const HomeSummary({
     required this.netProfit,
     required this.revenue,
@@ -60,5 +65,14 @@ class HomeSummary {
     this.collectedChangePct,
     this.expensesChangePct,
     this.currencyCode = 'EGP',
+    this.trend = const <TrendPoint>[],
   });
+}
+
+/// One point of the home money trend: what came in and went out on [date].
+class TrendPoint {
+  const TrendPoint({required this.date, required this.income, required this.expenses});
+  final DateTime date;
+  final double income;
+  final double expenses;
 }

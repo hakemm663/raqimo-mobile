@@ -22,7 +22,9 @@ class _FakeHomeRepo implements HomeRepository {
   _FakeHomeRepo(this.result);
   final Either<Failure, HomeSummary> result;
   @override
-  Future<Either<Failure, HomeSummary>> getSummary() async => result;
+  Future<Either<Failure, HomeSummary>> getSummary({String period = 'month', DateTime? from, DateTime? to}) async => result;
+  @override
+  Future<HomeSummary?> cachedSummary({String period = 'month', DateTime? from, DateTime? to}) async => null;
 }
 
 class _FakeAccountHealthRepo implements AccountHealthRepository {

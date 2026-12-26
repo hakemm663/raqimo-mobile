@@ -1,11 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/invoices/presentation/pages/invoice_detail_page.dart';
-import '../../features/notifications/presentation/pages/notifications_page.dart';
-
-import '../widgets/app_shell.dart';
 import '../../features/ai_chat/presentation/pages/ai_chat_page.dart';
+import '../../features/attendance/presentation/pages/attendance_page.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/auth/presentation/cubit/auth_state.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
@@ -13,15 +12,32 @@ import '../../features/auth/presentation/pages/otp_verification_page.dart';
 import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/auth/presentation/pages/sign_in_page.dart';
 import '../../features/auth/presentation/pages/sign_up_page.dart';
-import '../../features/home/presentation/pages/home_page.dart';
-import '../../features/invoices/presentation/pages/invoices_list_page.dart';
-import '../../features/more/presentation/pages/more_page.dart';
+import '../../features/crm/presentation/pages/deals_page.dart';
+import '../../features/social/presentation/pages/inbox_page.dart';
+import '../../features/crm/sell_routes.dart';
+import '../../features/deliveries/presentation/pages/deliveries_page.dart';
+import '../../features/home/owner_routes.dart';
+import '../../features/invoices/money_routes.dart';
+import '../../features/invoices/presentation/pages/invoice_detail_page.dart';
+import '../../features/invoices/presentation/pages/sales_page.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
+import '../../features/pos/presentation/pages/cashier_page.dart';
 import '../../features/profile/presentation/pages/account_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
-import '../../features/reports/presentation/pages/reports_page.dart';
-
+import '../../features/tasks/presentation/pages/tasks_page.dart';
+import '../../features/workspace/people_routes.dart';
+import '../../features/workspace/presentation/pages/role_home.dart';
+import '../business/business_context.dart';
+import '../business/presentation/business_gate_page.dart';
+import '../shell/app_shell.dart';
+import '../shell/app_tabs.dart';
+import '../shell/hub_page.dart';
+import '../ui/rq_gallery_page.dart';
 import 'go_router_refresh_stream.dart';
+import '../ui/rq_sky.dart';
+import '../../features/settings/settings_routes.dart';
+import 'page_transition.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -37,67 +53,32 @@ const List<String> _authRoutes = <String>[
   '/reset-password',
 ];
 
-/// Builds a [CustomTransitionPage] with a subtle fade + upward-slide entry.
-///
-/// The slide offset is intentionally small (0.04 → 0.0) so it feels polished
-/// rather than cartoonish. Reduced-motion devices skip the slide entirely and
-/// use a shorter fade-only transition.
-CustomTransitionPage<T> _fadeSlide<T>({
-  required BuildContext context,
-  required GoRouterState state,
-  required Widget child,
-}) {
-  final bool reducedMotion = MediaQuery.disableAnimationsOf(context);
-  return CustomTransitionPage<T>(
-    key: state.pageKey,
-    child: child,
-    transitionDuration: Duration(milliseconds: reducedMotion ? 150 : 280),
-    reverseTransitionDuration: Duration(milliseconds: reducedMotion ? 120 : 220),
-    transitionsBuilder: (
-      BuildContext context,
-      Animation<double> animation,
-      Animation<double> secondaryAnimation,
-      Widget child,
-    ) {
-      final Animation<double> curved = CurvedAnimation(
-        parent: animation,
-        curve: Curves.easeOutCubic,
-        reverseCurve: Curves.easeInCubic,
-      );
-      if (reducedMotion) {
-        return FadeTransition(opacity: curved, child: child);
-      }
-      return FadeTransition(
-        opacity: curved,
-        child: SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0, 0.04),
-            end: Offset.zero,
-          ).animate(curved),
-          child: child,
-        ),
-      );
-    },
-  );
-}
-
 /// Builds the app's route tree, gated on [authCubit]'s session state.
 ///
 /// Redirect rules:
 /// - Session unknown (still checking) -> /splash
 /// - Signed out -> /onboarding once, then /sign-in or /sign-up (never
 ///   back to onboarding after it's been seen)
+/// - Signed in, business not resolved -> /start (loading / retry / create)
 /// - Signed in -> away from splash/onboarding/auth screens, into the
 ///   home shell
 GoRouter buildAppRouter(
-    {required AuthCubit authCubit, required bool onboardingSeen}) {
+    {required AuthCubit authCubit,
+    required BusinessContextCubit businessContext,
+    required bool Function() onboardingSeen}) {
   return GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: '/sign-in',
-    refreshListenable: GoRouterRefreshStream(authCubit.stream),
+    // The gate leaves a signed-out person on '/sign-in', so a first start must
+    // not begin there.
+    initialLocation: onboardingSeen() ? '/sign-in' : '/onboarding',
+    refreshListenable: Listenable.merge(<Listenable>[
+      GoRouterRefreshStream(authCubit.stream),
+      GoRouterRefreshStream(businessContext.stream),
+    ]),
     redirect: (BuildContext context, GoRouterState state) {
       final AuthState authState = authCubit.state;
       final String location = state.matchedLocation;
+      if (kDebugMode && location == '/debug/gallery') return null;
       final bool onAuthRoute = _authRoutes.contains(location);
 
       // Session still resolving: don't move. The native splash
@@ -111,7 +92,12 @@ GoRouter buildAppRouter(
       if (authState is Unauthenticated) {
         if (onAuthRoute) return null;
         if (location == '/onboarding') return null;
-        return onboardingSeen ? '/sign-in' : '/onboarding';
+        return onboardingSeen() ? '/sign-in' : '/onboarding';
+      }
+
+      // Employees created with a temporary password must set their own first.
+      if (authState is Authenticated && authState.user.mustChangePassword) {
+        return location == '/reset-password' ? null : '/reset-password';
       }
 
       // Authenticated. During password recovery, verifying the OTP creates a
@@ -121,29 +107,47 @@ GoRouter buildAppRouter(
           (location == '/verify-otp' || location == '/reset-password')) {
         return null;
       }
-      if (onAuthRoute || location == '/onboarding') return '/home';
+
+      // The one business gate: nothing that calls the API is built until the
+      // active business is known.
+      if (businessContext.state is! BusinessContextLoaded) {
+        return location == '/start' ? null : '/start';
+      }
+      if (onAuthRoute || location == '/onboarding' || location == '/start') {
+        return '/home';
+      }
       return null;
     },
     routes: <RouteBase>[
+      if (kDebugMode)
+        GoRoute(
+          path: '/debug/gallery',
+          builder: (_, __) => const RqGalleryPage(),
+        ),
+      GoRoute(
+        path: '/start',
+        pageBuilder: (context, state) => fadeSlidePage(
+            context: context, state: state, child: const BusinessGatePage()),
+      ),
       GoRoute(
         path: '/onboarding',
-        pageBuilder: (context, state) =>
-            _fadeSlide(context: context, state: state, child: const OnboardingPage()),
+        pageBuilder: (context, state) => fadeSlidePage(
+            context: context, state: state, child: const OnboardingPage()),
       ),
       GoRoute(
         path: '/sign-in',
-        pageBuilder: (context, state) =>
-            _fadeSlide(context: context, state: state, child: const SignInPage()),
+        pageBuilder: (context, state) => fadeSlidePage(
+            context: context, state: state, child: const SignInPage()),
       ),
       GoRoute(
         path: '/sign-up',
-        pageBuilder: (context, state) =>
-            _fadeSlide(context: context, state: state, child: const SignUpPage()),
+        pageBuilder: (context, state) => fadeSlidePage(
+            context: context, state: state, child: const SignUpPage()),
       ),
       GoRoute(
         path: '/forgot-password',
-        pageBuilder: (context, state) =>
-            _fadeSlide(context: context, state: state, child: const ForgotPasswordPage()),
+        pageBuilder: (context, state) => fadeSlidePage(
+            context: context, state: state, child: const ForgotPasswordPage()),
       ),
       GoRoute(
         path: '/verify-otp',
@@ -154,31 +158,33 @@ GoRouter buildAppRouter(
           final Widget page = email is String
               ? OtpVerificationPage(email: email)
               : const ForgotPasswordPage();
-          return _fadeSlide(context: context, state: state, child: page);
+          return fadeSlidePage(context: context, state: state, child: page);
         },
       ),
       GoRoute(
         path: '/reset-password',
         // Reached only after the OTP is verified (recovery session active).
-        pageBuilder: (context, state) =>
-            _fadeSlide(context: context, state: state, child: const ResetPasswordPage()),
+        pageBuilder: (context, state) => fadeSlidePage(
+            context: context, state: state, child: const ResetPasswordPage()),
       ),
       GoRoute(
         path: '/ai-chat',
         parentNavigatorKey: rootNavigatorKey,
         // An optional String `extra` is auto-sent as the first message (used by
         // the Home quick actions: create invoice / record expense / check-up).
-        pageBuilder: (context, GoRouterState state) => _fadeSlide(
+        pageBuilder: (context, GoRouterState state) => fadeSlidePage(
           context: context,
           state: state,
-          child: AiChatPage(initialPrompt: state.extra is String ? state.extra as String : null),
+          child: AiChatPage(
+              initialPrompt:
+                  state.extra is String ? state.extra as String : null),
         ),
       ),
       GoRoute(
         path: '/notifications',
         parentNavigatorKey: rootNavigatorKey,
-        pageBuilder: (context, state) =>
-            _fadeSlide(context: context, state: state, child: const NotificationsPage()),
+        pageBuilder: (context, state) => fadeSlidePage(
+            context: context, state: state, child: const NotificationsPage()),
       ),
       // Deep-link target for push-notification taps that carry an invoice_id.
       // Allows PushService to navigate here directly from a cold-start or
@@ -186,7 +192,7 @@ GoRouter buildAppRouter(
       GoRoute(
         path: '/invoice/:id',
         parentNavigatorKey: rootNavigatorKey,
-        pageBuilder: (context, GoRouterState state) => _fadeSlide(
+        pageBuilder: (context, GoRouterState state) => fadeSlidePage(
           context: context,
           state: state,
           child: InvoiceDetailPage(invoiceId: state.pathParameters['id']!),
@@ -195,61 +201,59 @@ GoRouter buildAppRouter(
       GoRoute(
         path: '/profile',
         parentNavigatorKey: rootNavigatorKey,
-        pageBuilder: (context, state) =>
-            _fadeSlide(context: context, state: state, child: const ProfilePage()),
+        pageBuilder: (context, state) => fadeSlidePage(
+            context: context, state: state, child: const ProfilePage()),
       ),
       GoRoute(
         // A go_router route (not an imperative push) so deleting the account
         // flips auth state and the redirect replaces the whole stack cleanly.
         path: '/account',
         parentNavigatorKey: rootNavigatorKey,
-        pageBuilder: (context, state) =>
-            _fadeSlide(context: context, state: state, child: const AccountPage()),
+        pageBuilder: (context, state) => fadeSlidePage(
+            context: context, state: state, child: const AccountPage()),
       ),
+      ...ownerRoutes,
+      ...moneyRoutes,
+      ...peopleRoutes,
+      ...sellRoutes,
+      ...settingsRoutes,
       StatefulShellRoute.indexedStack(
         builder: (BuildContext context, GoRouterState state,
             StatefulNavigationShell shell) {
-          return AppShell(navigationShell: shell);
+          return RqSky(child: AppShell(navigationShell: shell));
         },
+        // One branch per [AppTab], in its order. The shell shows each person
+        // only their own.
         branches: <StatefulShellBranch>[
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
-                path: '/home',
-                pageBuilder: (context, state) =>
-                    _fadeSlide(context: context, state: state, child: const HomePage()),
+          for (final AppTab tab in AppTab.values)
+            StatefulShellBranch(
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: tab.path,
+                    pageBuilder: (context, state) => fadeSlidePage(
+                        context: context, state: state, child: _tabPage(tab)),
+                  ),
+                ],
               ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
-                path: '/invoices',
-                pageBuilder: (context, state) =>
-                    _fadeSlide(context: context, state: state, child: const InvoicesListPage()),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
-                path: '/reports',
-                pageBuilder: (context, state) =>
-                    _fadeSlide(context: context, state: state, child: const ReportsPage()),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
-                path: '/more',
-                pageBuilder: (context, state) =>
-                    _fadeSlide(context: context, state: state, child: const MorePage()),
-              ),
-            ],
-          ),
         ],
       ),
     ],
   );
 }
+
+Widget _tabPage(AppTab tab) => switch (tab) {
+      AppTab.home => const RoleHome(),
+      AppTab.sales => const SalesPage(),
+      AppTab.work => const HubPage.work(),
+      AppTab.sell => const CashierPage(),
+      AppTab.messages => const InboxPage(),
+      AppTab.deals => const DealsPage(),
+      AppTab.deliveries => const DeliveriesPage(mine: true),
+      AppTab.tasks => const TasksPage(),
+      AppTab.attendance => const AttendancePage(),
+      AppTab.more => const HubPage.more(),
+      // Another business gets another chat.
+      AppTab.ai => Builder(
+          builder: (BuildContext context) =>
+              AiChatPage(key: ValueKey<String?>(BlocProvider.of<BusinessContextCubit>(context, listen: true).businessId))),
+    };

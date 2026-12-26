@@ -2,6 +2,7 @@ import '../../../../core/api/backend_api_client.dart';
 import '../../../../core/api/api_response.dart';
 import '../../domain/entities/invoice_event.dart';
 import '../../domain/entities/invoice_line_item.dart';
+import '../../domain/entities/invoice_quota.dart';
 import '../models/invoice_detail_model.dart';
 import '../models/invoice_list_item_model.dart';
 
@@ -26,6 +27,13 @@ abstract interface class InvoiceRemoteDataSource {
   Future<List<int>> downloadPdf(String id);
   /// Records that the owner shared the link (adds "delivered" to the timeline).
   Future<void> recordShared(String id, String channel);
+
+  /// Sends a payment reminder to the customer.
+  /// [channel] must be one of the values allowed by RemindInvoiceDto (currently "whatsapp").
+  Future<void> remindInvoice(String id, {required String channel});
+
+  /// Returns the invoice quota for the current business plan.
+  Future<InvoiceQuota> getQuota();
 }
 
 class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
@@ -126,5 +134,16 @@ class InvoiceRemoteDataSourceImpl implements InvoiceRemoteDataSource {
   @override
   Future<void> recordShared(String id, String channel) async {
     await _client.post('/invoices/$id/shared', body: {'channel': channel});
+  }
+
+  @override
+  Future<void> remindInvoice(String id, {required String channel}) async {
+    await _client.post('/invoices/$id/remind', body: {'channel': channel});
+  }
+
+  @override
+  Future<InvoiceQuota> getQuota() async {
+    final dynamic data = await _client.get('/invoices/quota');
+    return InvoiceQuota.fromJson(data as Map<String, dynamic>);
   }
 }

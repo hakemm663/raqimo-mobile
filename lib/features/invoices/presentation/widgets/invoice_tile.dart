@@ -1,129 +1,207 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../core/ui/rq_icon_tile.dart';
 import '../../../../core/utils/money_formatter.dart';
-import '../../../../core/widgets/pressable_card.dart';
 import '../../domain/entities/invoice_list_item.dart';
 import '../../domain/entities/invoice_status.dart';
 import '../pages/invoice_detail_page.dart';
-import 'invoice_status_chip.dart';
 
-/// Premium invoice row: a tappable card with a status-tinted leading rail,
-/// customer + number + due date, the total, a status chip, and an
-/// outstanding hint when the invoice is partially paid.
+/// Shared invoice row used by both InvoicesListPage and the Sales tab.
+///
+/// Shows a tinted icon tile, customer + number, status label,
+/// total amount, and a due/late hint. Large text safe (amounts drop
+/// below the name instead of truncating).
+///
+/// Supply [onTap] to override navigation (the Sales tab injects its own
+/// cubit refresh); omit it to let the tile navigate to InvoiceDetailPage.
 class InvoiceTile extends StatelessWidget {
-  const InvoiceTile({required this.invoice, this.onReturn, super.key});
+  const InvoiceTile({
+    required this.invoice,
+    this.onTap,
+    this.onReturn,
+    super.key,
+  });
 
   final InvoiceListItem invoice;
 
-  /// Called after returning from the detail page (e.g. to refresh the list).
+  /// Override the tap target. When null the tile opens InvoiceDetailPage.
+  final VoidCallback? onTap;
+
+  /// Called after returning from InvoiceDetailPage (only used when [onTap]
+  /// is null so the tile navigates itself).
   final VoidCallback? onReturn;
 
-  Color _statusColor() => switch (invoice.status) {
-        InvoiceStatus.paid => AppColors.positive,
-        InvoiceStatus.overdue => AppColors.negative,
-        InvoiceStatus.partial => AppColors.warning,
-        InvoiceStatus.sent => AppColors.info,
-        _ => AppColors.darkTextSecondary,
-      };
+  // ── helpers ───────────────────────────────────────────────────────────────
+
+  String? _initials() {
+    final List<String> words = (invoice.customerName ?? '')
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((String w) => w.isNotEmpty)
+        .toList();
+    if (words.isEmpty) return null;
+    return (words.length > 1
+            ? '${words[0].characters.first}${words[1].characters.first}'
+            : words[0].characters.take(2).toString())
+        .toUpperCase();
+  }
+
+  Color _tint(bool isLate) => isLate
+      ? AppColors.warning
+      : invoice.status == InvoiceStatus.paid
+          ? AppColors.positive
+          : invoice.isOpen
+              ? AppColors.info
+              : AppColors.brandBlue;
 
   @override
   Widget build(BuildContext context) {
-    final Color statusColor = _statusColor();
-    final bool overdue = invoice.dueAt != null &&
-        invoice.dueAt!.isBefore(DateTime.now()) &&
-        invoice.status != InvoiceStatus.paid &&
-        invoice.status != InvoiceStatus.voided;
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final DateTime today = DateTime.now();
+    final bool isLate = invoice.isLateOn(today);
+    final String? initials = _initials();
 
-    return PressableCard(
-      radius: 16,
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-      padding: const EdgeInsets.all(14),
-      onTap: () async {
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => InvoiceDetailPage(invoiceId: invoice.id),
-          ),
-        );
-        onReturn?.call();
-      },
-      child: Row(
-              children: <Widget>[
-                Container(
-                  width: 4,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: statusColor,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        invoice.customerName ?? 'No customer',
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodyLarge
-                            ?.copyWith(fontWeight: FontWeight.w600),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 2),
-                      Row(
-                        children: <Widget>[
-                          Text(invoice.invoiceNumber,
-                              style: Theme.of(context).textTheme.bodySmall),
-                          if (invoice.dueAt != null) ...<Widget>[
-                            Text('  ·  ',
-                                style: Theme.of(context).textTheme.bodySmall),
-                            Text(
-                              'Due ${DateFormat('MMM d').format(invoice.dueAt!)}',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(
-                                    color: overdue ? AppColors.negative : null,
-                                    fontWeight:
-                                        overdue ? FontWeight.w600 : null,
-                                  ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: <Widget>[
-                    Text(
-                      formatMoney(invoice.total,
-                          currencyCode: invoice.currencyCode),
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodyLarge
-                          ?.copyWith(fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 5),
-                    InvoiceStatusChip(status: invoice.status),
-                    if (invoice.status == InvoiceStatus.partial) ...<Widget>[
-                      const SizedBox(height: 3),
-                      Text(
-                        '${formatMoney(invoice.outstanding, currencyCode: invoice.currencyCode)} left',
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(color: AppColors.warning, fontSize: 11),
-                      ),
-                    ],
-                  ],
-                ),
-              ],
+    final DateTime todayDay = DateTime(today.year, today.month, today.day);
+
+    final int? daysLate = isLate && invoice.dueAt != null
+        ? todayDay
+            .difference(DateTime(invoice.dueAt!.year, invoice.dueAt!.month,
+                invoice.dueAt!.day))
+            .inDays
+        : null;
+
+    final int? daysUntilDue =
+        !isLate && invoice.isOpen && invoice.dueAt != null
+            ? DateTime(invoice.dueAt!.year, invoice.dueAt!.month,
+                    invoice.dueAt!.day)
+                .difference(todayDay)
+                .inDays
+            : null;
+
+    final String statusLabel = switch (invoice.status) {
+      InvoiceStatus.sent => l.statusSent,
+      InvoiceStatus.partial => l.statusPartlyPaid,
+      InvoiceStatus.draft => l.statusDraft,
+      InvoiceStatus.paid => l.statusPaid,
+      InvoiceStatus.overdue => l.statusOverdue,
+      InvoiceStatus.cancelled => l.statusCancelled,
+      InvoiceStatus.voided => l.statusVoided,
+    };
+
+    Widget? rightSecondary;
+    if (invoice.status == InvoiceStatus.paid && invoice.paidAt != null) {
+      rightSecondary = Text(
+        '${l.salesPaidOn} ${formatDate(invoice.paidAt!)}',
+        style: Theme.of(context)
+            .textTheme
+            .bodySmall
+            ?.copyWith(color: AppColors.positive),
+        textAlign: TextAlign.end,
+      );
+    } else if (daysLate != null) {
+      rightSecondary = Text(
+        localDigits(l.daysLate(daysLate)),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: AppColors.warning,
+              fontWeight: FontWeight.w600,
             ),
+        textAlign: TextAlign.end,
+      );
+    } else if (daysUntilDue != null) {
+      rightSecondary = Text(
+        localDigits(l.salesDueInDays(daysUntilDue)),
+        style: Theme.of(context)
+            .textTheme
+            .bodySmall
+            ?.copyWith(color: AppColors.info),
+        textAlign: TextAlign.end,
+      );
+    }
+
+    final bool largeText =
+        MediaQuery.textScalerOf(context).scale(10) > 13;
+
+    final Widget amounts = Column(
+      crossAxisAlignment:
+          largeText ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+      children: <Widget>[
+        Text(
+          formatMoney(invoice.total, currencyCode: invoice.currencyCode),
+          style: Theme.of(context)
+              .textTheme
+              .bodyMedium
+              ?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        if (invoice.status == InvoiceStatus.partial) ...<Widget>[
+          const SizedBox(height: 2),
+          Text(
+            '${formatMoney(invoice.outstanding, currencyCode: invoice.currencyCode)} left',
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: AppColors.warning, fontSize: 11),
+          ),
+        ] else if (rightSecondary != null) ...<Widget>[
+          const SizedBox(height: 2),
+          rightSecondary,
+        ],
+      ],
+    );
+
+    return InkWell(
+      onTap: onTap ??
+          () async {
+            await Navigator.of(context, rootNavigator: true).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => InvoiceDetailPage(invoiceId: invoice.id),
+              ),
+            );
+            onReturn?.call();
+          },
+      borderRadius: BorderRadius.circular(16),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        child: Row(
+          children: <Widget>[
+            RqIconTile(
+              color: _tint(isLate),
+              icon: initials == null ? Icons.receipt_long_outlined : null,
+              initials: initials,
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    isolateText(
+                        invoice.customerName?.isNotEmpty == true
+                            ? invoice.customerName!
+                            : l.noCustomer),
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(fontWeight: FontWeight.w600),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${isolateText(invoice.invoiceNumber)} · $statusLabel',
+                    style: Theme.of(context).textTheme.bodySmall,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  ),
+                  if (largeText) amounts,
+                ],
+              ),
+            ),
+            if (!largeText) ...<Widget>[const SizedBox(width: 12), amounts],
+          ],
+        ),
+      ),
     );
   }
 }

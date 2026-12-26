@@ -46,7 +46,7 @@ class BusinessProfile extends Equatable {
   final String walletNumber;
   final String? logoUrl;
 
-  BusinessProfile copyWith({String? logoUrl, bool clearLogo = false}) =>
+  BusinessProfile copyWith({String? logoUrl, bool clearLogo = false, String? defaultCurrency, double? defaultVatRate}) =>
       BusinessProfile(
         id: id,
         name: name,
@@ -58,8 +58,8 @@ class BusinessProfile extends Equatable {
         phone: phone,
         email: email,
         address: address,
-        defaultCurrency: defaultCurrency,
-        defaultVatRate: defaultVatRate,
+        defaultCurrency: defaultCurrency ?? this.defaultCurrency,
+        defaultVatRate: defaultVatRate ?? this.defaultVatRate,
         bankName: bankName,
         bankAccountNumber: bankAccountNumber,
         bankIban: bankIban,

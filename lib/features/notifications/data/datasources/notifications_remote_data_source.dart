@@ -3,15 +3,32 @@ import 'dart:io' show Platform;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
+import '../../../../core/push/notification_route.dart';
 import '../../../../core/api/api_response.dart';
 import '../../../../core/api/backend_api_client.dart';
 import '../../domain/entities/app_notification.dart';
+import '../../domain/entities/attention_item.dart';
 
 abstract interface class NotificationsRemoteDataSource {
   Future<List<AppNotification>> getNotifications();
+
+  /// Manager "needs attention" list (GET /notifications/attention), urgent
+  /// first. Backs the home "Today" action list.
+  Future<List<AttentionItem>> getAttention();
   Future<void> markRead(String id);
   Future<void> markAllRead();
+
+  /// Registers this device's token with the backend — but ONLY if the OS has
+  /// already granted notification permission. Never prompts (so a silent
+  /// background register on every start can't surprise the user with a system
+  /// dialog). Use [requestPermission] to ask.
   Future<void> registerDevice();
+
+  /// Prompts for OS notification permission (the one explicit ask, from the
+  /// after-sign-in sheet). Registers the token when granted. Returns whether
+  /// permission is now granted.
+  Future<bool> requestPermission();
+
   Future<void> unregisterDevice();
   Stream<void> get pushes;
   Future<bool> isOsPermissionGranted();
@@ -41,8 +58,34 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
         bodyAr: (m['body_ar'] ?? m['body_en'] ?? '') as String,
         createdAt: DateTime.tryParse(m['created_at'] as String? ?? '')?.toLocal() ?? DateTime.now(),
         readAt: DateTime.tryParse(m['read_at'] as String? ?? '')?.toLocal(),
+        route: d['route'] as String?,
         invoiceId: d['invoice_id'] as String?,
         invoiceNumber: d['invoice_number'] as String?,
+        entityId: notificationEntityId(d),
+        action: d['action'] as String?,
+      );
+    }).toList(growable: false);
+  }
+
+  @override
+  Future<List<AttentionItem>> getAttention() async {
+    final dynamic data = await _client.get('/notifications/attention');
+    return unwrapList(data).map((dynamic e) {
+      final Map<String, dynamic> m = (e as Map).cast<String, dynamic>();
+      final String titleEn = (m['title'] ?? m['titleEn'] ?? '') as String;
+      final String bodyEn = (m['body'] ?? m['bodyEn'] ?? '') as String;
+      return AttentionItem(
+        id: (m['id'] ?? '${m['kind']}') as String,
+        kind: (m['kind'] ?? '') as String,
+        severity: (m['severity'] ?? 'low') as String,
+        count: (m['count'] as num?)?.toInt() ?? 0,
+        titleEn: titleEn,
+        titleAr: (m['titleAr'] ?? titleEn) as String,
+        bodyEn: bodyEn,
+        bodyAr: (m['bodyAr'] ?? bodyEn) as String,
+        route: m['route'] as String?,
+        params: (m['params'] as Map?)?.cast<String, dynamic>() ?? const <String, dynamic>{},
+        createdAt: DateTime.tryParse(m['createdAt'] as String? ?? '')?.toLocal(),
       );
     }).toList(growable: false);
   }
@@ -53,12 +96,33 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
   @override
   Future<void> markAllRead() async => _client.patch('/notifications/read-all');
 
+  bool _refreshHooked = false;
+
   @override
   Future<void> registerDevice() async {
     if (!_pushAvailable) return;
+    // Register silently only when permission is already granted — never prompt.
+    if (!await isOsPermissionGranted()) return;
+    await _sendToken();
+  }
+
+  @override
+  Future<bool> requestPermission() async {
+    if (!_pushAvailable) return false;
+    final NotificationSettings s =
+        await FirebaseMessaging.instance.requestPermission();
+    final bool granted =
+        s.authorizationStatus == AuthorizationStatus.authorized ||
+            s.authorizationStatus == AuthorizationStatus.provisional;
+    if (granted) await _sendToken();
+    return granted;
+  }
+
+  /// Fetches the FCM token and posts it, and (once) keeps it fresh on rotation.
+  Future<void> _sendToken() async {
     final FirebaseMessaging fm = FirebaseMessaging.instance;
-    final NotificationSettings s = await fm.requestPermission();
-    if (s.authorizationStatus == AuthorizationStatus.denied) return;
+    // An iPhone app signed without Apple's push service has no token to give.
+    if (!await _hasToken(fm)) return;
     final String? token = await fm.getToken();
     if (token == null) return;
     _token = token;
@@ -66,15 +130,23 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
       'fcmToken': token,
       'platform': Platform.isIOS ? 'ios' : 'android',
     });
-    fm.onTokenRefresh.listen((String t) {
-      _token = t;
-      _client.post('/notifications/token', body: {'fcmToken': t, 'platform': Platform.isIOS ? 'ios' : 'android'});
-    });
+    if (!_refreshHooked) {
+      _refreshHooked = true;
+      fm.onTokenRefresh.listen((String t) {
+        _token = t;
+        _client.post('/notifications/token', body: {
+          'fcmToken': t,
+          'platform': Platform.isIOS ? 'ios' : 'android',
+        });
+      });
+    }
   }
+
+  Future<bool> _hasToken(FirebaseMessaging fm) async => !Platform.isIOS || await fm.getAPNSToken() != null;
 
   @override
   Future<void> unregisterDevice() async {
-    if (!_pushAvailable) return;
+    if (!_pushAvailable || !await _hasToken(FirebaseMessaging.instance)) return;
     final String? token = _token ?? await FirebaseMessaging.instance.getToken();
     if (token == null) return;
     await _client.delete('/notifications/token', body: {'fcmToken': token});

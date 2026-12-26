@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -5,8 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:go_router/go_router.dart';
 
+import '../business/business_context.dart';
 import '../di/injection.dart';
+import '../live/live_bus.dart';
+import '../live/notification_banner.dart';
 import '../../features/notifications/presentation/cubit/notifications_cubit.dart';
+import '../settings/local_settings_store.dart';
+import '../../features/notifications/domain/entities/app_notification.dart';
+import 'local_alerts.dart';
+import 'notification_route.dart';
 
 // ---------------------------------------------------------------------------
 // Top-level background handler — MUST be a top-level function (not a method)
@@ -15,58 +23,59 @@ import '../../features/notifications/presentation/cubit/notifications_cubit.dart
 //
 // DI is NOT available in this isolate; only Firebase APIs are safe to call.
 // Notification-message payloads from the backend are FCM notification messages,
-// so the system displays them automatically. Data-only messages would need
-// local-notification display here — that is out of scope for Wave 1.
+// so the system displays them automatically (via the manifest's default
+// channel raqimo_main). The in-app inbox re-fetches when the app next resumes.
 // ---------------------------------------------------------------------------
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  // Ensure Firebase is initialised in the background isolate.
   await Firebase.initializeApp();
-  // Background inbox refresh is deferred until the app foregrounds
-  // (NotificationsCubit.start() re-fetches on next app lifecycle resume).
 }
 
-// ---------------------------------------------------------------------------
-// Constants — shared between the channel declaration and show() calls so
-// Android always resolves the same channel.
-// ---------------------------------------------------------------------------
+// Shared between the channel declaration and the manifest default so Android
+// always resolves the same high-importance channel.
 const String _kChannelId = 'raqimo_main';
 const String _kChannelName = 'Raqimo Alerts';
 const String _kChannelDescription =
     'Invoice views, payments received and account alerts.';
 
-// Monochrome white notification icon name (without prefix).
-// QA must create res/drawable/ic_stat_raqimo.xml (white vector, 24 dp) in
-// android/app/src/main/res/drawable/. Until the asset exists, Android falls
-// back to the launcher icon — the notification still appears but may look
-// slightly off on dark status bars.
-// See native QA to-do list at the bottom of docs/BACKEND_REQUESTS.md.
-const String _kSmallIcon = 'ic_stat_raqimo';
-
 /// Wraps all OS push-notification plumbing for Raqimo:
 ///
 /// - Android high-importance channel  (heads-up + lock-screen + sound)
-/// - iOS foreground presentation      (alert + badge + sound while app is open)
-/// - Foreground message display       via flutter_local_notifications
-/// - Tap → deep-link routing          via go_router
+/// - Foreground messages              shown as the in-app Raqimo banner (the
+///   system banner is suppressed so the two never both appear)
+/// - Tap → deep-link routing          by `route` + ids + role, marking the row
+///   read; Back returns to Home
 /// - Cold-start routing               via [FirebaseMessaging.getInitialMessage]
 ///
-/// Call [init] once from [main] **after** [Firebase.initializeApp] and
-/// [configureDependencies]. The method is a no-op when Firebase is not
-/// configured (missing google-services.json / GoogleService-Info.plist), so
-/// the app continues to work in CI and on devices without a Firebase project.
+/// Permission is NOT requested here — it is asked once, after sign-in, through
+/// a small RqSheet (see askPushPermissionOnce). Call [init] once from [main]
+/// after [Firebase.initializeApp] and [configureDependencies]; it is a no-op
+/// when Firebase is not configured.
 class PushService {
-  PushService({required GlobalKey<NavigatorState> navigatorKey})
-      : _navigatorKey = navigatorKey;
+  PushService({
+    required GlobalKey<NavigatorState> navigatorKey,
+    required BusinessContextCubit businessContext,
+    required NotificationBannerBus bannerBus,
+    required LiveBus liveBus,
+  })  : _navigatorKey = navigatorKey,
+        _businessContext = businessContext,
+        _bannerBus = bannerBus,
+        _liveBus = liveBus;
 
+  final BusinessContextCubit _businessContext;
+  final NotificationBannerBus _bannerBus;
+  final LiveBus _liveBus;
   final GlobalKey<NavigatorState> _navigatorKey;
 
-  // Singleton-safe: FlutterLocalNotificationsPlugin uses a factory constructor
-  // that returns the same instance every time.
   final FlutterLocalNotificationsPlugin _localPlugin =
       FlutterLocalNotificationsPlugin();
 
   bool get _firebaseReady => Firebase.apps.isNotEmpty;
+
+  /// The phone makes the notifications itself: an iPhone app signed without
+  /// Apple's push service. See [LocalAlerts].
+  bool get alertsAreLocal => _local != null;
+  LocalAlerts? _local;
 
   // -------------------------------------------------------------------------
   // Public API
@@ -75,114 +84,199 @@ class PushService {
   Future<void> init() async {
     if (!_firebaseReady) return;
 
-    await _initLocalNotifications();
+    await _ensureAndroidChannel();
+    final LocalSettingsStore settings = getIt<LocalSettingsStore>();
+    _bannerBus.wants = settings.getNotificationTypeEnabled;
+    if (defaultTargetPlatform == TargetPlatform.iOS && !await _hasApplePush()) await _startLocalAlerts(settings);
 
-    // iOS: show alert/badge/sound while the app is in the foreground.
-    // Without this, FCM silently drops notification messages on iOS when the
-    // app is open.
+    // We show our own Raqimo banner while the app is open, so suppress the
+    // iOS system foreground presentation entirely.
     await FirebaseMessaging.instance
         .setForegroundNotificationPresentationOptions(
-      alert: true,
-      badge: true,
-      sound: true,
+      alert: false,
+      badge: false,
+      sound: false,
     );
 
-    // Register the top-level background handler (must be a top-level fn).
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-
-    // Foreground → display a local heads-up notification.
     FirebaseMessaging.onMessage.listen(_handleForegroundMessage);
-
-    // Background → foreground tap (app was suspended, user tapped a banner).
     FirebaseMessaging.onMessageOpenedApp.listen(_handleTap);
 
-    // Cold-start tap (app was terminated, user tapped a notification that
-    // relaunched it). Defer routing until the widget tree is ready.
-    // Timeout guards the iOS Simulator (no APNs), where this call can otherwise
-    // never complete; null just means "not launched from a notification".
     final RemoteMessage? initial = await FirebaseMessaging.instance
         .getInitialMessage()
         .timeout(const Duration(seconds: 5), onTimeout: () => null);
     if (initial != null) {
-      WidgetsBinding.instance
-          .addPostFrameCallback((_) => _handleTap(initial));
+      WidgetsBinding.instance.addPostFrameCallback((_) => _handleTap(initial));
     }
   }
 
-  /// Shows a representative Raqimo notification via flutter_local_notifications.
+  /// Opens the record a notification points at: switches business first when
+  /// it belongs to another business of this user, marks it read, and routes by
+  /// `route` + ids + the signed-in role. Back returns to Home.
   ///
-  /// **Debug only** — this method is a no-op in release builds ([kDebugMode]
-  /// is false after `flutter build`).
-  ///
-  /// UX / QA can wire this to a hidden debug button or invoke it from the
-  /// Dart DevTools / Flutter console:
-  ///   `getIt<PushService>().showTestNotification()`
-  ///
-  /// Tapping the notification routes to `/invoice/<invoiceId>` through the
-  /// same tap handler as a real FCM message.
-  Future<void> showTestNotification({
-    String invoiceId = 'test-invoice-001',
-    String title = 'Invoice #INV-042 opened',
-    String body = 'Your customer just viewed your invoice.',
+  /// Shared by the push/banner taps and the inbox-row tap so behaviour is
+  /// identical in every app state (foreground, background, cold start).
+  Future<void> openNotification({
+    String? route,
+    String? invoiceId,
+    String? entityId,
+    String? action,
+    String? notificationId,
+    String? businessId,
   }) async {
-    if (!kDebugMode) return;
-    await _showLocalNotification(
-      id: 9999,
-      title: title,
-      body: body,
-      invoiceId: invoiceId,
-    );
-  }
-
-  // -------------------------------------------------------------------------
-  // Routing helpers — pure logic, testable without Flutter framework
-  // -------------------------------------------------------------------------
-
-  /// Returns the go_router path for a notification payload.
-  ///
-  /// Exported as a static so unit tests can verify routing rules without
-  /// spinning up the widget tree.
-  static String routeForPayload({String? invoiceId}) {
-    if (invoiceId != null && invoiceId.isNotEmpty) {
-      return '/invoice/$invoiceId';
+    // Cold-start tap arrives before the business is resolved: wait for the
+    // gate, and drop the tap if the user turns out to be signed out.
+    if (_businessContext.state is! BusinessContextLoaded) {
+      final BusinessContextState next = await _businessContext.stream.firstWhere(
+        (BusinessContextState s) =>
+            s is BusinessContextLoaded || s is BusinessContextInitial,
+        orElse: () => const BusinessContextInitial(),
+      );
+      if (next is! BusinessContextLoaded) return;
+      await WidgetsBinding.instance.endOfFrame;
     }
-    return '/notifications';
+
+    final BusinessContextState bstate = _businessContext.state;
+    if (bstate is! BusinessContextLoaded) return;
+
+    // Business the notification belongs to.
+    bool otherUnknownBusiness = false;
+    if (businessId != null &&
+        businessId.isNotEmpty &&
+        businessId != bstate.businessId) {
+      BusinessSummary? target;
+      for (final BusinessSummary b in bstate.allBusinesses) {
+        if (b.id == businessId) {
+          target = b;
+          break;
+        }
+      }
+      if (target != null) {
+        await _businessContext.switchTo(target);
+        await WidgetsBinding.instance.endOfFrame;
+      } else {
+        // Not one of this user's businesses — don't leak it; open the inbox.
+        otherUnknownBusiness = true;
+      }
+    }
+
+    // Mark read in the app-wide inbox (and the backend) if we know the id.
+    if (notificationId != null &&
+        notificationId.isNotEmpty &&
+        getIt.isRegistered<NotificationsCubit>()) {
+      unawaited(getIt<NotificationsCubit>().markRead(notificationId));
+    }
+
+    final BuildContext? ctx = _navigatorKey.currentContext;
+    if (ctx == null || !ctx.mounted) return;
+
+    final String path = otherUnknownBusiness
+        ? '/notifications'
+        : notificationRoute(
+            route: route,
+            invoiceId: invoiceId,
+            entityId: entityId,
+            action: action,
+            isManager: currentUserIsManager,
+          );
+
+    final GoRouter router = GoRouter.of(ctx);
+    if (path == '/home') {
+      router.go('/home');
+      return;
+    }
+    // Reset to Home, then open the record on top, so Back always returns Home.
+    router.go('/home');
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final BuildContext? c = _navigatorKey.currentContext;
+      if (c != null && c.mounted) unawaited(GoRouter.of(c).push(path));
+    });
   }
 
   // -------------------------------------------------------------------------
   // Private helpers
   // -------------------------------------------------------------------------
 
-  Future<void> _initLocalNotifications() async {
-    // Android: @mipmap/ic_launcher is the default fallback icon.
-    // The production small-icon is @drawable/ic_stat_raqimo — QA provides the
-    // monochrome white vector asset (see native to-do list).
+  /// Apple answers a moment after the start, so it gets three seconds.
+  Future<bool> _hasApplePush() async {
+    for (int i = 0; i < 6; i++) {
+      if (await FirebaseMessaging.instance.getAPNSToken() != null) return true;
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    }
+    return false;
+  }
+
+  Future<void> _startLocalAlerts(LocalSettingsStore settings) async {
+    final LocalAlerts local = LocalAlerts(
+      _localPlugin,
+      arabic: () {
+        final BuildContext? c = _navigatorKey.currentContext;
+        return c != null && Localizations.localeOf(c).languageCode == 'ar';
+      },
+      enabled: () async =>
+          settings.notificationsEnabled &&
+          (await FirebaseMessaging.instance.getNotificationSettings()).authorizationStatus ==
+              AuthorizationStatus.authorized,
+    );
+    _local = local;
+    _bannerBus.showOnPhone = local.show;
+    local.onWake(_checkForNews);
+    // The app was started by a tap on one of them.
+    final NotificationAppLaunchDetails? start = await _localPlugin.getNotificationAppLaunchDetails();
+    if (start?.didNotificationLaunchApp ?? false) _openLocal(start!.notificationResponse?.payload);
+  }
+
+  Future<void> _checkForNews() async {
+    if (!getIt.isRegistered<NotificationsCubit>()) return;
+    for (final AppNotification n in await getIt<NotificationsCubit>().loadNew()) {
+      _bannerBus.show(NotificationBanner(
+        id: n.id,
+        type: n.type,
+        titleEn: n.titleEn,
+        titleAr: n.titleAr,
+        bodyEn: n.bodyEn,
+        bodyAr: n.bodyAr,
+        route: n.route,
+        invoiceId: n.invoiceId,
+        entityId: n.entityId,
+        action: n.action,
+        businessId: _businessContext.businessId,
+      ));
+    }
+  }
+
+  void _openLocal(String? payload) {
+    final Map<String, String?> to = LocalAlerts.decode(payload);
+    if (to.isEmpty) return;
+    unawaited(openNotification(
+      route: to['route'],
+      invoiceId: to['invoiceId'],
+      entityId: to['entityId'],
+      action: to['action'],
+      notificationId: to['id'],
+      businessId: to['businessId'],
+    ));
+  }
+
+  Future<void> _ensureAndroidChannel() async {
     const AndroidInitializationSettings androidInit =
         AndroidInitializationSettings('@mipmap/ic_launcher');
-
-    // iOS / macOS: permission is handled by FCM inside registerDevice() in
-    // NotificationsRemoteDataSource — do not prompt again here.
     const DarwinInitializationSettings darwinInit =
         DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
       requestSoundPermission: false,
     );
-
-    // v22+ uses named parameter 'settings:' (not positional).
     await _localPlugin.initialize(
       settings: const InitializationSettings(
         android: androidInit,
         iOS: darwinInit,
       ),
-      onDidReceiveNotificationResponse: _onLocalNotificationTap,
+      onDidReceiveNotificationResponse: (NotificationResponse r) => _openLocal(r.payload),
     );
-
-    // Create the Android high-importance channel once at startup.
-    // High importance = heads-up banners + lock-screen + sound.
-    // Android silently ignores a duplicate createNotificationChannel call
-    // (the channel is immutable after first creation), so this is safe every
-    // cold start.
+    // High-importance channel so background/terminated notification messages
+    // (delivered by the system on this channel) pop up with sound. Creating it
+    // twice is a no-op. Permission is requested separately, after sign-in.
     await _localPlugin
         .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>()
@@ -196,92 +290,47 @@ class PushService {
             playSound: true,
           ),
         );
-
-    // Android 13+ (API 33) REQUIRES an explicit runtime POST_NOTIFICATIONS
-    // grant or the OS silently drops every notification — this is the usual
-    // reason a correctly-configured app shows nothing in the tray. Prompt here
-    // (no-op/returns true on older Android). FirebaseMessaging.requestPermission
-    // alone does not reliably trigger this dialog on Android.
-    await _localPlugin
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
-        ?.requestNotificationsPermission();
   }
 
   void _handleForegroundMessage(RemoteMessage message) {
-    final RemoteNotification? notification = message.notification;
-    if (notification == null) return;
-    final String? invoiceId = message.data['invoice_id'] as String?;
-    _showLocalNotification(
-      // Stable ID from messageId avoids stacking duplicate heads-up banners
-      // for the same FCM message.
-      id: (message.messageId ?? notification.title ?? '').hashCode,
-      title: notification.title ?? '',
-      body: notification.body ?? '',
-      invoiceId: invoiceId,
-    );
-    // Refresh the in-app inbox so the badge + notification list update live
-    // without the user needing to open the Notifications page.
-    // getIt<NotificationsCubit>() is safe here — NotificationsCubit is
-    // registered as a lazySingleton, so this returns the app-wide instance.
+    final Map<String, dynamic> data = message.data;
+    final String id = (data['notification_id'] ?? message.messageId ?? '')
+        .toString();
+    final RemoteNotification? n = message.notification;
+    // Show the Raqimo in-app banner instead of the system one. The banner bus
+    // dedupes by id, so a Realtime row for the same event won't double up.
+    final String? route = data['route']?.toString();
+    final String? businessId = data['business_id']?.toString();
+    final bool isNew = _bannerBus.show(NotificationBanner(
+      id: id.isEmpty ? UniqueKey().toString() : id,
+      type: (data['type'] ?? '').toString(),
+      titleEn: n?.title ?? '',
+      titleAr: n?.title ?? '',
+      bodyEn: n?.body ?? '',
+      bodyAr: n?.body ?? '',
+      route: route,
+      invoiceId: data['invoice_id']?.toString(),
+      entityId: notificationEntityId(data),
+      action: data['action']?.toString(),
+      businessId: businessId,
+    ));
+    if (isNew && route != null && (businessId == null || businessId == _businessContext.businessId)) {
+      _liveBus.publish(route, <String>[id]);
+    }
     if (getIt.isRegistered<NotificationsCubit>()) {
       getIt<NotificationsCubit>().refresh();
     }
   }
 
-  Future<void> _showLocalNotification({
-    required int id,
-    required String title,
-    required String body,
-    String? invoiceId,
-  }) {
-    // v22+ uses named parameters for show().
-    return _localPlugin.show(
-      id: id,
-      title: title,
-      body: body,
-      notificationDetails: const NotificationDetails(
-        android: AndroidNotificationDetails(
-          _kChannelId,
-          _kChannelName,
-          channelDescription: _kChannelDescription,
-          importance: Importance.high,
-          priority: Priority.high,
-          // Monochrome white status-bar icon (system tints it).
-          icon: _kSmallIcon,
-          // Full-colour Raqimo logo shown on the right of the notification so
-          // it reads as a branded Raqimo alert, not a generic one.
-          largeIcon: DrawableResourceAndroidBitmap('@mipmap/ic_launcher'),
-        ),
-        iOS: DarwinNotificationDetails(
-          presentAlert: true,
-          presentBadge: true,
-          presentSound: true,
-        ),
-      ),
-      // Encode the invoiceId as payload so _onLocalNotificationTap can route.
-      payload: invoiceId,
-    );
-  }
-
-  /// Called when the user taps a notification shown by flutter_local_notifications
-  /// (i.e. a foreground FCM message we displayed locally).
-  void _onLocalNotificationTap(NotificationResponse response) {
-    _navigateTo(invoiceId: response.payload);
-  }
-
-  /// Called when the user taps an FCM system notification (app was backgrounded).
   void _handleTap(RemoteMessage message) {
-    final String? invoiceId = message.data['invoice_id'] as String?;
-    _navigateTo(invoiceId: invoiceId);
-  }
-
-  void _navigateTo({String? invoiceId}) {
-    final BuildContext? ctx = _navigatorKey.currentContext;
-    if (ctx == null) return;
-    final String route = routeForPayload(invoiceId: invoiceId);
-    // push() preserves the current route stack (e.g. /home), so Back works
-    // naturally after viewing the notification target.
-    GoRouter.of(ctx).push(route);
+    final Map<String, dynamic> data = message.data;
+    openNotification(
+      route: data['route']?.toString(),
+      invoiceId: data['invoice_id']?.toString(),
+      entityId: notificationEntityId(data),
+      action: data['action']?.toString(),
+      notificationId: data['notification_id']?.toString(),
+      businessId: data['business_id']?.toString(),
+    );
   }
 }

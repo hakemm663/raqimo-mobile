@@ -66,6 +66,25 @@ class AgingBucket {
   });
 }
 
+/// A customer who owes money, worst-first (GET /reports/top-debtors). Powers
+/// the home "Owed to you" list of the largest late balances.
+class TopDebtor {
+  const TopDebtor({
+    required this.customerId,
+    required this.name,
+    required this.outstanding,
+    required this.oldestOverdueDays,
+    required this.overdueCount,
+  });
+  final String customerId;
+  final String name;
+  final double outstanding;
+  final int oldestOverdueDays;
+  final int overdueCount;
+
+  bool get isLate => oldestOverdueDays > 0;
+}
+
 /// Expected money-in over the next N days, from the `cashflow_forecast` RPC
 /// (`GET /reports/cash-flow-forecast`). Powers the "money coming in" card.
 class CashFlowForecast {

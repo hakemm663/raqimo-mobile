@@ -6,7 +6,7 @@ store upload.
 
 ## 1. Build-time configuration (never committed)
 
-Create `dart_defines.json` from `dart_defines.example.json` (gitignored — keep it in your password manager / CI
+Create `dart_defines.prod.json` from `dart_defines.prod.example.json` (gitignored — keep it in your password manager / CI
 secrets) and pass it to every release build:
 
 ```json
@@ -40,32 +40,32 @@ Two product flavors are configured in `android/app/build.gradle.kts`.
 | `dev`  | `com.raqimo.app.dev` | Raqimo Dev | Daily development / QA install alongside prod |
 | `prod` | `com.raqimo.app`     | Raqimo     | Store / release builds |
 
-Create `dart_defines.dev.json` from `dart_defines.dev.json.example` for the
+Create `dart_defines.local.json` from `dart_defines.local.example.json` for the
 dev flavor (gitignored).
 
 **Run (hot-reload):**
 ```bash
 # dev
-flutter run --flavor dev  --dart-define-from-file=dart_defines.dev.json
+flutter run --flavor dev  --dart-define-from-file=dart_defines.local.json
 
 # prod (release-like, no hot reload)
-flutter run --flavor prod --dart-define-from-file=dart_defines.json
+flutter run --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 **Build APK:**
 ```bash
-flutter build apk --debug   --flavor dev  --dart-define-from-file=dart_defines.dev.json
-flutter build apk --release --flavor prod --dart-define-from-file=dart_defines.json
+flutter build apk --debug   --flavor dev  --dart-define-from-file=dart_defines.local.json
+flutter build apk --release --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 **Build App Bundle (Play Store):**
 ```bash
-flutter build appbundle --release --flavor prod --dart-define-from-file=dart_defines.json
+flutter build appbundle --release --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 **Default (no flavor) — still works for quick local debug:**
 ```bash
-flutter build apk --debug --dart-define-from-file=dart_defines.json
+flutter build apk --debug --dart-define-from-file=dart_defines.prod.json
 ```
 
 ---
@@ -87,7 +87,7 @@ flutter build apk --debug --dart-define-from-file=dart_defines.json
    ```
    Without this file a release build is signed with the debug key, which
    Play rejects — that is the guard.
-3. Build: `flutter build appbundle --release --flavor prod --dart-define-from-file=dart_defines.json`
+3. Build: `flutter build appbundle --release --flavor prod --dart-define-from-file=dart_defines.prod.json`
 4. Upload `build/app/outputs/bundle/release/app-prod-release.aab`. Enable Play App
    Signing.
 5. Data safety form: account (email, name), business & financial records
@@ -116,21 +116,21 @@ xcconfig files: `ios/Flutter/Debug-dev.xcconfig`, `Release-dev.xcconfig`, etc.
 **Run (hot-reload):**
 ```bash
 # dev
-flutter run --flavor dev  --dart-define-from-file=dart_defines.dev.json
+flutter run --flavor dev  --dart-define-from-file=dart_defines.local.json
 
 # prod
-flutter run --flavor prod --dart-define-from-file=dart_defines.json
+flutter run --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 **Build for simulator (test locally):**
 ```bash
-flutter build ios --simulator --debug --flavor dev  --dart-define-from-file=dart_defines.dev.json
-flutter build ios --simulator --debug --flavor prod --dart-define-from-file=dart_defines.json
+flutter build ios --simulator --debug --flavor dev  --dart-define-from-file=dart_defines.local.json
+flutter build ios --simulator --debug --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 **Build IPA (App Store):**
 ```bash
-flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.json
+flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.prod.json
 ```
 
 ### App Store Connect
@@ -142,7 +142,7 @@ flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.j
    Developer portal.
 3. Upload the APNs auth key (.p8) to Firebase → Project settings → Cloud
    Messaging, so FCM can deliver to iOS.
-4. Build: `flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.json`
+4. Build: `flutter build ipa --release --flavor prod --dart-define-from-file=dart_defines.prod.json`
    then upload with Transporter or Xcode Organizer.
 5. Privacy nutrition labels: same data as the Play data-safety form; no
    tracking. `ITSAppUsesNonExemptEncryption` is `false` (HTTPS only).
@@ -183,7 +183,7 @@ Project settings → General → Your apps → App ID.
 | `FIREBASE_ANDROID_APP_ID` | Android App ID, format `1:XXXXXXXXX:android:XXXXXXXX` |
 | `FIREBASE_IOS_APP_ID` | iOS App ID, format `1:XXXXXXXXX:ios:XXXXXXXX` |
 | `FIREBASE_TESTER_GROUPS` | Comma-separated tester group aliases, e.g. `qa-team` |
-| `DART_DEFINES_FILE` | Path to dart_defines.json (defaults to repo root) |
+| `DART_DEFINES_FILE` | Path to dart_defines.prod.json (defaults to repo root) |
 
 For iOS distribution: `MATCH_GIT_URL` + `MATCH_PASSWORD` are also needed once
 code-signing profiles are set up with `fastlane match`.
@@ -239,7 +239,7 @@ Format: `1:328141579622:android:3bb7fe234b72d6c3c5d4a7` (already in `google-serv
 ```bash
 export FIREBASE_TOKEN="<token from step 2>"
 export FIREBASE_ANDROID_APP_ID="1:328141579622:android:3bb7fe234b72d6c3c5d4a7"
-# dart_defines.json must be present at the repo root (gitignored — copy from your password manager)
+# dart_defines.prod.json must be present at the repo root (gitignored — copy from your password manager)
 
 cd android
 fastlane android distribute

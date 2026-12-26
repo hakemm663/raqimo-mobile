@@ -1,0 +1,25 @@
+name: Set up Flutter
+description: Pinned Flutter, packages, and compile-only stand-ins for gitignored Firebase config
+runs:
+  using: composite
+  steps:
+    - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+      with:
+        channel: stable
+        flutter-version: 3.47.0
+        cache: true
+    - name: Firebase stand-in
+      shell: bash
+      run: |
+        # main.dart treats a failed Firebase start as "no Firebase", so this
+        # stand-in is safe for checks. Release jobs write the real file first.
+        [ -f lib/firebase_options.dart ] || cat > lib/firebase_options.dart <<'DART'
+        import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+
+        class DefaultFirebaseOptions {
+          static FirebaseOptions get currentPlatform =>
+              throw UnsupportedError('Firebase is not configured in this build.');
+        }
+        DART
+    - shell: bash
+      run: flutter pub get --enforce-lockfile

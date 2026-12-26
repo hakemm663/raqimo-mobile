@@ -1,44 +1,73 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/error/error_messages.dart';
+import 'package:fpdart/fpdart.dart' show Either, Unit;
+
+import '../../../../core/error/failures.dart';
+import '../../../../core/usecases/usecase.dart';
+import '../../../workspace/domain/entities/workspace_entities.dart';
+import '../../../workspace/domain/usecases/workspace_usecases.dart';
+import '../../domain/entities/expense.dart';
 import '../../domain/usecases/delete_expense.dart';
 import '../../domain/usecases/get_expenses.dart';
 import '../../domain/usecases/receipts.dart';
 import 'expenses_state.dart';
 
 class ExpensesCubit extends Cubit<ExpensesState> {
-  ExpensesCubit(this._getExpenses, this._deleteExpense, this._getReceiptUrl)
-      : super(const ExpensesLoading());
+  ExpensesCubit(this._getExpenses, this._deleteExpense, this._getReceiptUrl, this._attachReceipt, this._access) : super(const ExpensesLoading());
   final GetExpenses _getExpenses;
   final DeleteExpense _deleteExpense;
   final GetReceiptUrl _getReceiptUrl;
+  final AttachReceipt _attachReceipt;
+  final GetWorkspaceAccess _access;
 
-  /// A 5-minute signed link to the private receipt: `(url, null)` or `(null, message)`.
-  Future<(String?, String?)> receiptUrl(String expenseId) async {
-    final result = await _getReceiptUrl(expenseId);
-    return result.fold(
-      (f) => (null, mapFailureToMessage(f, fallback: "The receipt couldn't be opened.")),
-      (url) => (url, null),
-    );
-  }
+  bool _isDeleting = false;
 
-  Future<void> load({String? category}) async {
-    emit(const ExpensesLoading());
-    final result = await _getExpenses(GetExpensesParams(category: category));
+  Future<void> load({bool quiet = false}) async {
+    if (!quiet) emit(const ExpensesLoading());
+    final Future<Either<Failure, WorkspaceAccess>> asking = _access(const NoParams());
+    final Either<Failure, List<Expense>> result = await _getExpenses(const GetExpensesParams());
+    final WorkspaceAccess? access = (await asking).toNullable();
+    if (isClosed) return;
+    final ExpensesState before = state;
     result.fold(
-      (f) => emit(ExpensesError(mapFailureToMessage(f, fallback: 'Could not load expenses.'))),
-      (expenses) => emit(ExpensesLoaded(expenses)),
+      (Failure f) {
+        // A quiet refresh that fails keeps the list on screen.
+        if (!quiet || before is! ExpensesLoaded) emit(ExpensesFailed(f));
+      },
+      (List<Expense> all) => emit(ExpensesLoaded(
+        <Expense>[...all]..sort((Expense a, Expense b) => b.spentAt.compareTo(a.spentAt)),
+        canWrite: access?.canWrite('expenses') ?? false,
+        isManager: access?.isManager ?? false,
+        query: before is ExpensesLoaded ? before.query : '',
+        category: before is ExpensesLoaded ? before.category : null,
+      )),
     );
   }
 
-  /// Deletes an expense then reloads. Returns null on success or a message.
-  Future<String?> delete(String id) async {
-    final result = await _deleteExpense(id);
-    return result.fold(
-      (f) => mapFailureToMessage(f, fallback: 'Could not delete the expense.'),
-      (_) {
-        load();
-        return null;
-      },
-    );
+  void search(String query) {
+    if (state case final ExpensesLoaded s) emit(s.filtered(query: query, category: s.category));
+  }
+
+  void showCategory(String? category) {
+    if (state case final ExpensesLoaded s) emit(s.filtered(query: s.query, category: category));
+  }
+
+  /// A five-minute link to the private receipt.
+  Future<Either<Failure, String>> receiptUrl(String expenseId) => _getReceiptUrl(expenseId);
+
+  /// Null when it worked.
+  Future<Failure?> attach(String expenseId, ReceiptFile file) async {
+    final Either<Failure, Unit> r = await _attachReceipt(AttachReceiptParams(expenseId: expenseId, file: file));
+    if (r.isRight() && !isClosed) await load(quiet: true);
+    return r.getLeft().toNullable();
+  }
+
+  /// Null when it worked. A second call while one runs does nothing.
+  Future<Failure?> delete(String id) async {
+    if (_isDeleting) return null;
+    _isDeleting = true;
+    final Either<Failure, Unit> r = await _deleteExpense(id);
+    _isDeleting = false;
+    if (r.isRight() && !isClosed) await load(quiet: true);
+    return r.getLeft().toNullable();
   }
 }

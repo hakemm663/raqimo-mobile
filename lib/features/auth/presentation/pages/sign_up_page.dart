@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -74,8 +75,8 @@ class _SignUpViewState extends State<_SignUpView> {
         }
       },
       child: AuthShell(
-        title: 'Create your account',
-        subtitle: 'Set up your business in a minute.',
+        title: AppLocalizations.of(context)!.authCreateAccountTitle,
+        subtitle: AppLocalizations.of(context)!.authCreateAccountSubtitle,
         onBack: () => context.pop(),
         children: <Widget>[
           Form(
@@ -84,35 +85,35 @@ class _SignUpViewState extends State<_SignUpView> {
               children: <Widget>[
                 AuthTextField(
                   controller: _businessName,
-                  label: 'Business / brand name',
+                  label: AppLocalizations.of(context)!.authBusinessName,
                   prefixIcon: Icons.storefront_outlined,
                   textInputAction: TextInputAction.next,
-                  validator: (String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  validator: (String? v) => (v == null || v.trim().isEmpty) ? AppLocalizations.of(context)!.authRequired : null,
                 ),
                 const SizedBox(height: 16),
                 AuthTextField(
                   controller: _name,
-                  label: 'Your name',
+                  label: AppLocalizations.of(context)!.authYourName,
                   prefixIcon: Icons.person_outline,
                   textInputAction: TextInputAction.next,
                   autofillHints: const <String>[AutofillHints.name],
-                  validator: (String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  validator: (String? v) => (v == null || v.trim().isEmpty) ? AppLocalizations.of(context)!.authRequired : null,
                 ),
                 const SizedBox(height: 16),
                 AuthTextField(
                   controller: _email,
-                  label: 'Email',
+                  label: AppLocalizations.of(context)!.authEmail,
                   prefixIcon: Icons.mail_outline,
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
                   autofillHints: const <String>[AutofillHints.email],
                   validator: (String? v) =>
-                      (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
+                      (v == null || !v.contains('@')) ? AppLocalizations.of(context)!.authInvalidEmail : null,
                 ),
                 const SizedBox(height: 16),
                 AuthTextField(
                   controller: _password,
-                  label: 'Password',
+                  label: AppLocalizations.of(context)!.authPassword,
                   prefixIcon: Icons.lock_outline,
                   obscureText: _obscure,
                   textInputAction: TextInputAction.next,
@@ -121,7 +122,7 @@ class _SignUpViewState extends State<_SignUpView> {
                   suffix: IconButton(
                     icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                     onPressed: () => setState(() => _obscure = !_obscure),
-                    tooltip: _obscure ? 'Show password' : 'Hide password',
+                    tooltip: _obscure ? AppLocalizations.of(context)!.authShowPassword : AppLocalizations.of(context)!.authHidePassword,
                   ),
                   validator: (String? v) => PasswordRules.isValid(v ?? '')
                       ? null
@@ -132,7 +133,7 @@ class _SignUpViewState extends State<_SignUpView> {
                 const SizedBox(height: 16),
                 AuthTextField(
                   controller: _confirmPassword,
-                  label: 'Confirm password',
+                  label: AppLocalizations.of(context)!.authConfirmPassword,
                   prefixIcon: Icons.lock_outline,
                   obscureText: _obscureConfirm,
                   textInputAction: TextInputAction.done,
@@ -140,10 +141,10 @@ class _SignUpViewState extends State<_SignUpView> {
                   suffix: IconButton(
                     icon: Icon(_obscureConfirm ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                     onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
-                    tooltip: _obscureConfirm ? 'Show password' : 'Hide password',
+                    tooltip: _obscureConfirm ? AppLocalizations.of(context)!.authShowPassword : AppLocalizations.of(context)!.authHidePassword,
                   ),
                   validator: (String? v) =>
-                      (v != _password.text) ? 'Passwords do not match' : null,
+                      (v != _password.text) ? AppLocalizations.of(context)!.authPasswordsMismatch : null,
                 ),
               ],
             ),
@@ -152,7 +153,7 @@ class _SignUpViewState extends State<_SignUpView> {
           BlocBuilder<SignUpCubit, FormSubmissionState>(
             builder: (BuildContext context, FormSubmissionState state) {
               return GradientButton(
-                label: 'Create account',
+                label: AppLocalizations.of(context)!.authCreateAccount,
                 loading: state is FormSubmitting,
                 onPressed: _submit,
               );
@@ -173,10 +174,10 @@ class _SignUpViewState extends State<_SignUpView> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              const Text('Already have an account?'),
+              Text(AppLocalizations.of(context)!.authHaveAccount),
               TextButton(
                 onPressed: () => context.pop(),
-                child: const Text('Sign in'),
+                child: Text(AppLocalizations.of(context)!.authSignIn),
               ),
             ],
           ),

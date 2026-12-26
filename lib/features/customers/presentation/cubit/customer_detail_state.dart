@@ -17,3 +17,7 @@ class CustomerDetailError extends CustomerDetailState {
   const CustomerDetailError(this.message);
   final String message;
 }
+
+class CustomerDetailOffline extends CustomerDetailState {
+  const CustomerDetailOffline();
+}

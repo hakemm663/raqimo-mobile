@@ -72,7 +72,8 @@ class AccountCubit extends Cubit<AccountState> {
     result.fold(
       (f) => emit(AccountReady(
         current.profile,
-        saveError: mapFailureToMessage(f, fallback: 'Could not save your changes.'),
+        saveError:
+            mapFailureToMessage(f, fallback: 'Could not save your changes.'),
       )),
       (p) => emit(AccountReady(p, justSaved: true)),
     );

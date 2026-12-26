@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/usecases/usecase.dart';
+import '../catalog.dart';
 import '../entities/product.dart';
 import '../repositories/product_repository.dart';
 
@@ -18,12 +19,15 @@ class GetProductsParams {
   final int? offset;
 }
 
-class GetProducts implements UseCase<List<Product>, GetProductsParams> {
+class GetProducts
+    implements
+        UseCase<({List<Product> products, int total}), GetProductsParams> {
   const GetProducts(this._repository);
   final ProductRepository _repository;
 
   @override
-  Future<Either<Failure, List<Product>>> call(GetProductsParams p) =>
+  Future<Either<Failure, ({List<Product> products, int total})>> call(
+          GetProductsParams p) =>
       _repository.getProducts(
         search: p.search,
         activeOnly: p.activeOnly,
@@ -83,4 +87,23 @@ class DeleteProduct
   @override
   Future<Either<Failure, ({bool deleted, bool archived})>> call(String id) =>
       _repository.deleteProduct(id);
+}
+
+/// Everything on sale, page after page, so a scan or a search misses nothing.
+class GetCatalog {
+  const GetCatalog(this._repository);
+  final ProductRepository _repository;
+  static const int _page = 100;
+
+  Future<Either<Failure, Catalog>> call() async {
+    final List<Product> all = <Product>[];
+    while (true) {
+      final Either<Failure, ({List<Product> products, int total})> r =
+          await _repository.getProducts(activeOnly: true, limit: _page, offset: all.length);
+      final ({List<Product> products, int total})? page = r.toNullable();
+      if (page == null) return left(r.getLeft().toNullable()!);
+      all.addAll(page.products);
+      if (page.products.isEmpty || all.length >= page.total) return right(Catalog(all));
+    }
+  }
 }

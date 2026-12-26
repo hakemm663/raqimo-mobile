@@ -32,14 +32,19 @@ class BusinessContextLoaded extends BusinessContextState {
       );
 
   @override
-  List<Object?> get props => [businessId, businessName];
+  List<Object?> get props => [businessId, businessName, allBusinesses];
+}
+
+/// Signed in, but the account belongs to no business yet.
+class BusinessContextEmpty extends BusinessContextState {
+  const BusinessContextEmpty();
 }
 
 class BusinessContextError extends BusinessContextState {
-  const BusinessContextError(this.message);
-  final String message;
+  const BusinessContextError(this.failure);
+  final Failure failure;
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [failure];
 }
 
 // BusinessSummary now lives in domain/entities/business.dart and is re-exported

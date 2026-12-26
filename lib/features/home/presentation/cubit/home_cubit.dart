@@ -94,11 +94,11 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   Future<void> _loadSummary() async {
-    final result = await _getHomeSummary(const NoParams());
+    final result = await _getHomeSummary(HomeSummaryParams.month);
     emit(
       state.copyWith(
         summary: result.fold(
-          (Failure f) => SectionError<HomeSummary>(_msg(f, 'summary')),
+          (Failure f) => _fail<HomeSummary>(f, 'summary'),
           (HomeSummary d) => SectionData<HomeSummary>(d),
         ),
       ),
@@ -165,4 +165,11 @@ class HomeCubit extends Cubit<HomeState> {
         f,
         fallback: "Couldn't load $what. Pull to refresh.",
       );
+
+  /// Maps a failure to the right section state: a distinct [SectionOffline]
+  /// for no-connectivity, otherwise [SectionError] with a message.
+  HomeSection<T> _fail<T>(Failure f, String what) => switch (f) {
+        NetworkFailure() => SectionOffline<T>(),
+        _ => SectionError<T>(_msg(f, what)),
+      };
 }

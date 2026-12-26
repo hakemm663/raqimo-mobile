@@ -51,3 +51,14 @@ class InvoiceDetailError extends InvoiceDetailState {
   const InvoiceDetailError(this.message);
   final String message;
 }
+
+/// Network was unavailable when trying to load the invoice.
+class InvoiceDetailOffline extends InvoiceDetailState {
+  const InvoiceDetailOffline();
+}
+
+/// An action (void, send, pay…) is in progress. Prevents double-submit.
+class InvoiceDetailActing extends InvoiceDetailState {
+  const InvoiceDetailActing(this.previous);
+  final InvoiceDetailLoaded previous;
+}

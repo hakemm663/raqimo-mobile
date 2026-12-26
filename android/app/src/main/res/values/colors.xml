@@ -4,4 +4,5 @@
     <!-- Brand blue — matches AppColors.primary in the Dart theme.
          Used as the default FCM notification icon accent colour. -->
     <color name="notification_color">#2563EB</color>
+	<color name="ic_launcher_background">#06215E</color>
 </resources>

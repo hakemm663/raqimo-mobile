@@ -2,7 +2,10 @@ import '../../../../core/api/backend_api_client.dart';
 import '../../domain/entities/product.dart';
 
 abstract interface class ProductRemoteDataSource {
-  Future<List<Product>> getProducts({
+  /// Returns products for the requested page, plus the server's [total] count.
+  /// [total] reflects all matching products (may exceed the returned list length
+  /// when the backend paginates). Use it for the "All (N)" chip label.
+  Future<({List<Product> products, int total})> getProducts({
     String? search,
     bool activeOnly = true,
     int? limit,
@@ -21,7 +24,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   final BackendApiClient _client;
 
   @override
-  Future<List<Product>> getProducts({
+  Future<({List<Product> products, int total})> getProducts({
     String? search,
     bool activeOnly = true,
     int? limit,
@@ -36,9 +39,16 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     final List<dynamic> rows = data is Map
         ? ((data['data'] as List?) ?? <dynamic>[])
         : (data is List ? data : <dynamic>[]);
-    return rows
-        .map((e) => Product.fromJson((e as Map).cast<String, dynamic>()))
+    // Server sends {data: [...], pagination: {total, limit, offset}}.
+    // Fall back to the row count so callers never get null.
+    final int serverTotal = data is Map
+        ? ((data['pagination'] as Map?)?['total'] as num?)?.toInt() ?? rows.length
+        : rows.length;
+    final List<Product> products = rows
+        .map((dynamic e) =>
+            Product.fromJson((e as Map).cast<String, dynamic>()))
         .toList(growable: false);
+    return (products: products, total: serverTotal);
   }
 
   @override

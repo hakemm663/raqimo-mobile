@@ -5,6 +5,8 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../cache/snapshot_store.dart';
+
 /// Thin typed client over the Raqimo NestJS API.
 ///
 /// Responsibilities kept here (the data layer boundary — see CLAUDE.md §3/§5):
@@ -20,7 +22,22 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// done here — each data source already unwraps `data['data']` at its call
 /// site, so this returns the raw decoded JSON.
 class BackendApiClient {
-  BackendApiClient({required this.businessIdProvider});
+  BackendApiClient({required this.businessIdProvider, this.snapshots});
+
+  /// Where the answers of [_savedPaths] are kept for the next start.
+  final SnapshotStore? snapshots;
+
+  /// What the main screens open with. See `SavedCopyClient` for reading it.
+  static const Set<String> _savedPaths = <String>{
+    '/workspace/context',
+    '/workspace/today',
+    '/invoices',
+    '/work/tasks',
+    '/deliveries',
+  };
+
+  static String savedKey(String path, Map<String, String?>? query) =>
+      'get$path?${<String>[for (final MapEntry<String, String?> e in (query ?? const <String, String?>{}).entries) if (e.value != null) '${e.key}=${e.value}'].join('&')}';
 
   /// Returns the active business id, or an empty string before one is resolved
   /// (e.g. during bootstrap / non-business-scoped calls like `/me`).
@@ -33,6 +50,13 @@ class BackendApiClient {
 
   static const Duration _timeout = Duration(seconds: 20);
 
+  /// Account-level endpoints: the only ones the backend serves without its
+  /// business-scope guard. Everything else needs `x-business-id`.
+  static const List<String> _unscoped = <String>['/me', '/businesses', '/billing/plans'];
+
+  static bool requiresBusiness(String path) =>
+      !_unscoped.any((String p) => path == p || path.startsWith('$p/'));
+
   SupabaseClient get _sb => Supabase.instance.client;
 
   /// Shared in-flight refresh so parallel requests (e.g. a dashboard firing
@@ -40,30 +64,97 @@ class BackendApiClient {
   /// once — that stampede can invalidate the session mid-flight.
   Future<bool>? _inflightRefresh;
 
-  Future<dynamic> get(String path, {Map<String, String?>? query}) =>
-      _send(() async => http.get(_uri(path, query), headers: _headers()));
+  Future<dynamic> get(String path, {Map<String, String?>? query}) async {
+    // Taken before the request: the business may be switched while it runs.
+    final SnapshotScope? scope = snapshots?.scope;
+    final dynamic json = await _send(() async => http.get(_uri(path, query), headers: _headers(path)));
+    if (scope != null && _savedPaths.contains(path)) {
+      unawaited(snapshots!.write(savedKey(path, query), json, scope: scope));
+    }
+    return json;
+  }
+
+  /// Streamed POST: returns raw UTF-8 text chunks from the SSE response.
+  ///
+  /// Same auth and business-header rules as [post]. On a 401 it refreshes once
+  /// and retries. Throws [BackendApiException] on transport / HTTP errors.
+  Stream<String> postStream(String path, {Object? body}) async* {
+    final Map<String, String> headers = _headers(path);
+    final http.Client client = http.Client();
+    try {
+      http.StreamedResponse streamed;
+      final http.Request req = http.Request('POST', _uri(path))
+        ..headers.addAll(headers)
+        ..body = body != null ? jsonEncode(body) : '';
+      try {
+        streamed = await client.send(req).timeout(_timeout);
+      } on TimeoutException {
+        throw const BackendApiException(
+            0, 'The request timed out. Check your connection and try again.',
+            isNetwork: true);
+      } on SocketException {
+        throw const BackendApiException(
+            0, "You're offline. Check your connection and try again.",
+            isNetwork: true);
+      } on http.ClientException {
+        throw const BackendApiException(
+            0, "Couldn't reach the server. Please try again.",
+            isNetwork: true);
+      }
+
+      if (streamed.statusCode == 401) {
+        await streamed.stream.drain<void>();
+        final bool refreshed = await _tryRefresh();
+        if (refreshed) {
+          final http.Request retry = http.Request('POST', _uri(path))
+            ..headers.addAll(_headers(path))
+            ..body = body != null ? jsonEncode(body) : '';
+          streamed = await client.send(retry);
+        }
+        if (streamed.statusCode == 401) {
+          await streamed.stream.drain<void>();
+          try { await _sb.auth.signOut(); } catch (_) {}
+          throw const BackendApiException(
+              401, 'Your session has expired. Please sign in again.');
+        }
+      }
+
+      if (streamed.statusCode >= 400) {
+        final String errBody = await streamed.stream.bytesToString();
+        _parse(http.Response(errBody, streamed.statusCode)); // always throws
+        return;
+      }
+
+      await for (final String chunk
+          in streamed.stream.transform(const Utf8Decoder(allowMalformed: true))) {
+        yield chunk;
+      }
+    } finally {
+      client.close();
+    }
+  }
 
   Future<dynamic> post(String path, {Object? body}) => _send(() async => http.post(
         _uri(path),
-        headers: _headers(),
+        headers: _headers(path),
         body: body != null ? jsonEncode(body) : null,
       ));
 
   Future<dynamic> patch(String path, {Object? body}) => _send(() async => http.patch(
         _uri(path),
-        headers: _headers(),
+        headers: _headers(path),
         body: body != null ? jsonEncode(body) : null,
       ));
 
   Future<dynamic> put(String path, {Object? body}) => _send(() async => http.put(
         _uri(path),
-        headers: _headers(),
+        headers: _headers(path),
         body: body != null ? jsonEncode(body) : null,
       ));
 
   Future<dynamic> delete(String path, {Object? body}) => _send(() async => http.delete(
         _uri(path),
-        headers: _headers(),
+        headers: _headers(path),
         body: body != null ? jsonEncode(body) : null,
       ));
 
@@ -88,9 +179,9 @@ class BackendApiClient {
   /// Raw bytes (e.g. the invoice PDF). Same auth, refresh and error mapping as
   /// the JSON calls; errors still arrive as the JSON error envelope.
   Future<List<int>> getBytes(String path) async {
-    http.Response res = await _run(() async => http.get(_uri(path), headers: _headers()));
+    http.Response res = await _run(() async => http.get(_uri(path), headers: _headers(path)));
     if (res.statusCode == 401 && await _tryRefresh()) {
-      res = await _run(() async => http.get(_uri(path), headers: _headers()));
+      res = await _run(() async => http.get(_uri(path), headers: _headers(path)));
     }
     if (res.statusCode >= 400) return _parse(res) as List<int>; // throws
     return res.bodyBytes;
@@ -110,9 +201,16 @@ class BackendApiClient {
   /// auto-refreshes the session in the background, so the token is normally
   /// fresh; a stale/rotated token is handled by the single 401 refresh+retry
   /// in [_send].
-  Map<String, String> _headers() {
-    final String token = _sb.auth.currentSession?.accessToken ?? '';
+  Map<String, String> _headers(String path) {
     final String businessId = businessIdProvider();
+    if (businessId.isEmpty && requiresBusiness(path)) {
+      throw const BackendApiException(
+        400,
+        'Your business is not ready yet. Please try again.',
+        code: BackendApiException.businessRequired,
+      );
+    }
+    final String token = _sb.auth.currentSession?.accessToken ?? '';
     return <String, String>{
       if (token.isNotEmpty) 'Authorization': 'Bearer $token',
       if (businessId.isNotEmpty) 'x-business-id': businessId,
@@ -211,6 +309,10 @@ class BackendApiClient {
 
 class BackendApiException implements Exception {
   const BackendApiException(this.statusCode, this.message, {this.isNetwork = false, this.code});
+
+  /// [code] of a business-scoped call attempted before a business is active.
+  /// Raised on the device; the request is never sent.
+  static const String businessRequired = 'business_required';
 
   final int statusCode;
   final String message;

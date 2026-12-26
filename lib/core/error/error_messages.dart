@@ -29,6 +29,6 @@ String mapFailureToMessage(
       showAuthDebugMessage ? (debugMessage ?? fallback) : fallback,
     ValidationFailure(:final String field) => 'Check $field and try again.',
     ServerFailure(:final String? userMessage) => userMessage ?? fallback,
-    CacheFailure() || UnknownFailure() => fallback,
+    BusinessRequiredFailure() || CacheFailure() || UnknownFailure() => fallback,
   };
 }

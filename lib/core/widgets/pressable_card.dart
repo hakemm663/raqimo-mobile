@@ -94,8 +94,17 @@ class _PressableCardState extends State<PressableCard> {
                   AppColors.brandBlue.withValues(alpha: isDark ? 0.10 : 0.07),
               child: Container(
                 padding: widget.padding,
+                // v2 glass: soft top highlight + cyan hairline, like the web cards.
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(widget.radius),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[
+                      Colors.white.withValues(alpha: isDark ? 0.045 : 0.6),
+                      Colors.white.withValues(alpha: isDark ? 0.012 : 0.2),
+                    ],
+                  ),
                   border: Border.all(
                     color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
                   ),

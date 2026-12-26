@@ -59,4 +59,23 @@ class Invoice {
   /// DB statuses: draft | sent | partial | paid | overdue | void (→ voided).
   /// `cancelled` is not a DB value (contract §A); the check is removed.
   bool get isShareable => status != InvoiceStatus.draft && status != InvoiceStatus.voided;
+
+  /// True when the invoice still has money owed (sent, partly paid, or already
+  /// marked overdue by the backend cron).
+  bool get isOpen => switch (status) {
+        InvoiceStatus.sent ||
+        InvoiceStatus.partial ||
+        InvoiceStatus.overdue =>
+          true,
+        _ => false,
+      };
+
+  /// Open and past its due calendar day — mirrors InvoiceListItem.isLateOn so
+  /// the rule is identical across the list and detail views.
+  bool isLateOn(DateTime day) {
+    final DateTime? due = dueDate;
+    if (!isOpen || due == null) return false;
+    return DateTime(due.year, due.month, due.day)
+        .isBefore(DateTime(day.year, day.month, day.day));
+  }
 }

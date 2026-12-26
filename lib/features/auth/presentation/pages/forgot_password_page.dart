@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -59,7 +60,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
       },
       builder: (BuildContext context, FormSubmissionState state) {
         return AuthShell(
-          title: 'Reset password',
+          title: AppLocalizations.of(context)!.authResetPasswordTitle,
           subtitle: "Enter your email and we'll send you a code.",
           onBack: () => context.pop(),
           children: <Widget>[
@@ -67,18 +68,18 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
               key: _formKey,
               child: AuthTextField(
                 controller: _email,
-                label: 'Email',
+                label: AppLocalizations.of(context)!.authEmail,
                 prefixIcon: Icons.mail_outline,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.done,
                 autofillHints: const <String>[AutofillHints.email],
                 validator: (String? v) =>
-                    (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
+                    (v == null || !v.contains('@')) ? AppLocalizations.of(context)!.authInvalidEmail : null,
               ),
             ),
             const SizedBox(height: 20),
             GradientButton(
-              label: 'Send OTP Code',
+              label: AppLocalizations.of(context)!.authSendOtp,
               loading: state is FormSubmitting,
               onPressed: _submit,
             ),

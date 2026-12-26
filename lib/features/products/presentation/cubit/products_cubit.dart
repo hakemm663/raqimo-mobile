@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/presentation/form_submission_state.dart';
@@ -27,38 +28,78 @@ class ProductsCubit extends Cubit<ProductsState> {
   final UpdateProduct _updateProduct;
   final DeleteProduct _deleteProduct;
 
+  /// Load page 1 of products (up to 50), then page through any remaining rows
+  /// so the full catalogue is in memory. The server total (from the pagination
+  /// envelope) is stored in [ProductsLoaded.totalCount] so the "All (N)" chip
+  /// always shows the real number, even before the later pages arrive.
   Future<void> load() async {
     emit(const ProductsLoading());
 
-    final productsResult = await _getProducts(
-      // Match the web request (plain /products): the mobile's activeOnly=false
-      // query uniquely triggered the production 500. Active products only.
-      const GetProductsParams(),
-    );
-    final insightsResult = await _getProductInsights(const NoParams());
+    const int _pageSize = 50;
 
-    productsResult.fold(
-      (failure) => emit(ProductsError(_mapFailureToMessage(failure))),
-      (products) {
-        // Resilient: if the insights endpoint is down, still show the product
-        // list with basic totals computed on-device, rather than failing the
-        // whole page. (The backend /products/insights can 500 independently.)
-        final insights = insightsResult.fold(
-          (_) => ProductInsights(
-            totalProducts: products.length,
-            totalSold: products.where((Product p) => p.timesSold > 0).length,
-            totalRevenue:
-                products.fold<double>(0, (double s, Product p) => s + p.totalRevenue),
-            bestSellers: const <ProductInsightItem>[],
-            marginLeaders: const <ProductInsightItem>[],
-            slowMovers: const <ProductInsightItem>[],
-            missingCost: const <ProductInsightItem>[],
-          ),
-          (ProductInsights i) => i,
-        );
-        emit(ProductsLoaded(products: products, insights: insights));
-      },
+    // Load first page and insights in parallel.
+    final results = await Future.wait<dynamic>(<Future<dynamic>>[
+      _getProducts(const GetProductsParams(limit: _pageSize, offset: 0)),
+      _getProductInsights(const NoParams()),
+    ]);
+
+    final page1Result =
+        results[0] as Either<Failure, ({List<Product> products, int total})>;
+    final insightsResult = results[1] as Either<Failure, ProductInsights>;
+
+    // If the first page failed, surface the error immediately.
+    if (page1Result.isLeft()) {
+      final failure = page1Result.fold((f) => f, (_) => throw StateError(''));
+      if (failure is NetworkFailure) {
+        emit(const ProductsOffline());
+      } else {
+        emit(ProductsError(_mapFailureToMessage(failure)));
+      }
+      return;
+    }
+
+    final ({List<Product> products, int total}) page1 =
+        page1Result.getOrElse((_) => (products: <Product>[], total: 0));
+
+    if (page1.products.isEmpty && page1.total == 0) {
+      emit(const ProductsEmpty());
+      return;
+    }
+
+    // Eagerly fetch remaining pages so the full list is loaded up-front.
+    List<Product> all = List<Product>.of(page1.products);
+    if (page1.total > page1.products.length) {
+      int offset = page1.products.length;
+      while (offset < page1.total) {
+        final result = await _getProducts(
+            GetProductsParams(limit: _pageSize, offset: offset));
+        final extra = result.fold((_) => <Product>[], (v) => v.products);
+        if (extra.isEmpty) break;
+        all = <Product>[...all, ...extra];
+        offset += extra.length;
+      }
+    }
+
+    final insights = insightsResult.fold(
+      (_) => ProductInsights(
+        totalProducts: page1.total,
+        totalSold: all.where((Product p) => p.timesSold > 0).length,
+        totalUnits:
+            all.fold<double>(0, (double s, Product p) => s + p.totalQty),
+        totalRevenue:
+            all.fold<double>(0, (double s, Product p) => s + p.totalRevenue),
+        bestSellers: const <ProductInsightItem>[],
+        marginLeaders: const <ProductInsightItem>[],
+        slowMovers: const <ProductInsightItem>[],
+        missingCost: const <ProductInsightItem>[],
+      ),
+      (ProductInsights i) => i,
     );
+    emit(ProductsLoaded(
+      products: all,
+      insights: insights,
+      totalCount: page1.total,
+    ));
   }
 
   Future<void> createProduct(Product product) async {
@@ -121,7 +162,7 @@ class ProductsCubit extends Cubit<ProductsState> {
   }
 
   String _mapFailureToMessage(Failure failure) => switch (failure) {
-        ServerFailure() => 'Server error. Please try again later.',
+        ServerFailure(:final String? userMessage) => userMessage ?? 'Server error. Please try again later.',
         NetworkFailure() => 'No internet connection.',
         _ => 'Something went wrong.',
       };

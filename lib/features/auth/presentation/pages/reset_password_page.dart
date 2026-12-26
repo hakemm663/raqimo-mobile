@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -70,8 +71,8 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
         }
       },
       child: AuthShell(
-        title: 'Set a new password',
-        subtitle: 'Choose a strong password for your account.',
+        title: AppLocalizations.of(context)!.authSetNewPassword,
+        subtitle: AppLocalizations.of(context)!.authSetNewPasswordSubtitle,
         onBack: () {
           context.read<AuthCubit>().inPasswordRecovery = false;
           context.pop();
@@ -83,7 +84,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
               children: <Widget>[
                 AuthTextField(
                   controller: _password,
-                  label: 'New password',
+                  label: AppLocalizations.of(context)!.authNewPassword,
                   prefixIcon: Icons.lock_outline,
                   obscureText: _obscure,
                   textInputAction: TextInputAction.next,
@@ -92,7 +93,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
                   suffix: IconButton(
                     icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                     onPressed: () => setState(() => _obscure = !_obscure),
-                    tooltip: _obscure ? 'Show password' : 'Hide password',
+                    tooltip: _obscure ? AppLocalizations.of(context)!.authShowPassword : AppLocalizations.of(context)!.authHidePassword,
                   ),
                   validator: (String? v) => PasswordRules.isValid(v ?? '')
                       ? null
@@ -103,7 +104,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
                 const SizedBox(height: 16),
                 AuthTextField(
                   controller: _confirmPassword,
-                  label: 'Confirm password',
+                  label: AppLocalizations.of(context)!.authConfirmPassword,
                   prefixIcon: Icons.lock_outline,
                   obscureText: _obscureConfirm,
                   textInputAction: TextInputAction.done,
@@ -111,10 +112,10 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
                   suffix: IconButton(
                     icon: Icon(_obscureConfirm ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                     onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
-                    tooltip: _obscureConfirm ? 'Show password' : 'Hide password',
+                    tooltip: _obscureConfirm ? AppLocalizations.of(context)!.authShowPassword : AppLocalizations.of(context)!.authHidePassword,
                   ),
                   validator: (String? v) =>
-                      (v != _password.text) ? 'Passwords do not match' : null,
+                      (v != _password.text) ? AppLocalizations.of(context)!.authPasswordsMismatch : null,
                 ),
               ],
             ),
@@ -123,7 +124,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
           BlocBuilder<ResetPasswordCubit, FormSubmissionState>(
             builder: (BuildContext context, FormSubmissionState state) {
               return GradientButton(
-                label: 'Update password',
+                label: AppLocalizations.of(context)!.authUpdatePassword,
                 loading: state is FormSubmitting,
                 onPressed: _submit,
               );

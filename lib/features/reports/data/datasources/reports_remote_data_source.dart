@@ -1,10 +1,24 @@
 import '../../../../core/api/backend_api_client.dart';
+import '../../../../core/api/api_response.dart';
+import '../../domain/entities/decisions_report.dart';
 import '../../domain/entities/fiscal_settings.dart';
 import '../../domain/entities/report_summary.dart';
+import '../models/decisions_report_model.dart';
 
 abstract interface class ReportsRemoteDataSource {
   Future<ReportSummary> getSummary({required DateTime from, required DateTime to});
   Future<List<TrendDataPoint>> getSeries({required DateTime from, required DateTime to});
+
+  /// "What to do next" for the period (GET /reports/decisions?period=).
+  /// [period] is one of: month | 30d | quarter | ytd | all.
+  Future<DecisionsReport> getDecisions({String period});
+
+  /// Money in vs money out per month (GET /reports/cash-flow). Null range =>
+  /// the backend default window (year to date).
+  Future<List<CashFlowPoint>> getCashFlow({DateTime? from, DateTime? to});
+
+  /// Customers who owe the most, worst-first (GET /reports/top-debtors).
+  Future<List<TopDebtor>> getTopDebtors({int limit});
 
   /// Null period => the backend default window (top customers = 90 days).
   Future<List<TopCustomer>> getTopCustomers({DateTime? from, DateTime? to});
@@ -62,6 +76,44 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
       collected: (json['collected'] as num? ?? 0).toDouble(),
       outstanding: (json['outstanding'] as num? ?? 0).toDouble(),
     );
+  }
+
+  @override
+  Future<DecisionsReport> getDecisions({String period = 'month'}) async {
+    final dynamic data = await _client.get(
+      '/reports/decisions',
+      query: <String, String?>{'period': period},
+    );
+    return DecisionsReportModel.fromJson(unwrapObject(data));
+  }
+
+  @override
+  Future<List<TopDebtor>> getTopDebtors({int limit = 3}) async {
+    final dynamic data = await _client.get('/reports/top-debtors', query: <String, String?>{'limit': limit.toString()});
+    return unwrapList(data).map((dynamic e) {
+      final Map<String, dynamic> m = (e as Map).cast<String, dynamic>();
+      return TopDebtor(
+        customerId: (m['customer_id'] ?? '') as String,
+        name: (m['name'] ?? '') as String,
+        outstanding: (m['outstanding'] as num? ?? 0).toDouble(),
+        oldestOverdueDays: (m['oldest_overdue_days'] as num? ?? 0).toInt(),
+        overdueCount: (m['overdue_count'] as num? ?? 0).toInt(),
+      );
+    }).toList(growable: false);
+  }
+
+  @override
+  Future<List<CashFlowPoint>> getCashFlow({DateTime? from, DateTime? to}) async {
+    final dynamic data = await _client.get(
+      '/reports/cash-flow',
+      query: <String, String?>{
+        'from': from == null ? null : _fmt(from),
+        'to': to == null ? null : _fmt(to),
+      },
+    );
+    return unwrapList(data)
+        .map((dynamic e) => DecisionsReportModel.cashFlowPoint((e as Map).cast<String, dynamic>()))
+        .toList(growable: false);
   }
 
   @override
