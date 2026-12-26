@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Raqimo mark for themed icons. Android colours it itself, so it is white only. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.08130"
+        android:scaleY="0.08130"
+        android:translateX="14.976"
+        android:translateY="14.122">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M228,185 L580,183 C690,183 772,270 772,378 C772,482 696,568 588,573 L757,765 C769,780 760,798 742,798 L585,798 C575,798 570,795 564,788 L393,602 C386,594 380,594 373,602 L222,757 C208,772 188,766 188,745 L188,575 C188,547 196,533 212,515 L268,455 C293,430 315,422 345,422 L452,422 L383,493 C376,486 370,488 364,496 L236,642 L376,530 L440,599 C447,607 453,607 460,599 L610,465 C645,435 650,376 618,343 C605,329 588,323 572,323 L290,323 C280,323 275,320 269,312 L210,232 C195,210 205,185 228,185 Z M414,528 L443,563 L543,461 L557,472 L586,384 L492,409 L510,428 Z" />
+    </group>
+</vector>
