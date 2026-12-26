@@ -8,10 +8,9 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
-  # distribute.yml and release.yml run these same checks before they build.
+  # distribute.yml and release.yml run these same checks after a merge, so there is no
+  # push trigger here: it asked GitHub for a second macOS machine for the same commit.
   workflow_call:
 
 # Least privilege: jobs read the repository and nothing else.

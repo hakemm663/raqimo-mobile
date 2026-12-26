@@ -1283,42 +1283,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ppSection1Body =>
-      'Raqimo collects information you provide directly:\n\n• Account data — your name, email address, and password when you create an account.\n• Business data — your business name, logo, tax number, and payment details you enter.\n• Transaction data — invoices, expenses, customers, products, and payments you create inside the app.\n• Device data — your device type, operating system version, and a push-notification token (FCM) so we can deliver alerts.';
+      'We collect what you enter, and what the app needs to work:\n\n• Account — your name, email address, phone number, and password.\n• Business — your business name, address, logo, tax number, and the payment details you show on invoices.\n• Business records — customers, invoices, payments, expenses, products, orders, and deliveries.\n• Team — names, contact details, roles, tasks, attendance, and leave of the employees a business adds.\n• Location — read when an employee clocks in, during a delivery they started, and when you set your workplace from where you are. Never in the background.\n• Messages — questions you ask Raqimo AI, and customer chats from the WhatsApp, Instagram, and Messenger accounts you connect.\n• Photos — receipts, logos, and pictures you choose to send.\n• Contacts — only the person you pick when you add a customer. We do not upload your contact list.\n• Voice — your phone\'s speech service turns what you say into text. We do not store the audio.\n• Device — device type, system version, app identifiers, and a notification token.\n• Usage and crashes — how the app is used, and technical reports when it fails.\n\nLocation, photos, contacts, microphone, and notifications are optional. Your phone asks you first, and you can turn them off in its settings.';
 
   @override
   String get ppSection2Title => '2. How We Use Your Information';
 
   @override
   String get ppSection2Body =>
-      'We use your information solely to provide and improve Raqimo:\n\n• Delivering the features you request (invoicing, expenses, reports, AI insights).\n• Sending push notifications about invoice views, payments, and overdue alerts — only when you have enabled them.\n• Diagnosing errors and improving app reliability.\n• Processing your subscription through our payment partner.';
+      'We use your information to:\n\n• Run the features you use, such as invoices, expenses, attendance, deliveries, reports, and Raqimo AI.\n• Send the notifications you turn on.\n• Keep accounts secure and answer your support requests.\n• Fix errors and improve the app.\n• Manage your subscription.\n\nRaqimo has no ads. We do not sell your information or use it for advertising.';
 
   @override
   String get ppSection3Title => '3. Data Storage and Security';
 
   @override
   String get ppSection3Body =>
-      'Your data is stored on Supabase (supabase.com), a SOC 2 Type II certified infrastructure provider hosted in the EU. All data is encrypted in transit (TLS 1.3) and at rest (AES-256). We never sell, rent, or trade your personal information.';
+      'Your data is stored with Supabase in the European Union (Ireland). It is encrypted while it travels between the app and our servers. Each business\'s records are kept separate, and people see only what their role allows.\n\nNo system is completely secure. If you think someone has used your account, contact us right away.';
 
   @override
-  String get ppSection4Title => '4. Third-Party Services';
+  String get ppSection4Title => '4. Who Receives Your Information';
 
   @override
   String get ppSection4Body =>
-      'Raqimo integrates with the following third parties:\n\n• Supabase — database and authentication.\n• Firebase Cloud Messaging — push notifications.\n• Paymob — subscription billing (card data never touches our servers).\n• Google Sign-In / Apple Sign-In — optional OAuth login.\n\nEach third party has its own privacy policy which governs the data they process.';
+      'These services process data for us, only to run Raqimo:\n\n• Supabase — database, sign-in, and file storage.\n• Google Firebase — notifications, usage statistics, and crash reports.\n• Groq — prepares Raqimo AI answers from your question and the business data it needs. If a business uses AI replies, recent customer messages are processed too.\n• Meta — delivers WhatsApp, Instagram, and Messenger chats when you connect them.\n• OpenStreetMap and OpenFreeMap — address search and maps.\n• Paymob — subscription payments. Card details do not reach our servers.\n• Google and Apple — sign-in, if you choose it.\n\nInside a business, owners and managers can see the records of their team, including attendance and delivery location. A customer who opens a delivery link sees the driver\'s position only while that delivery is on the way.';
 
   @override
-  String get ppSection5Title => '5. Data Retention';
+  String get ppSection5Title => '5. Keeping and Deleting Data';
 
   @override
   String get ppSection5Body =>
-      'We retain your data for as long as your account is active. If you delete your account, all personal data and business records are permanently erased within 30 days. Anonymised aggregate statistics may be retained for product analytics.';
+      'We keep your data while your account is active.\n\nWhen you delete your account, your account, the businesses you own, and their records are deleted right away and cannot be restored. Copies in backups are removed later, when the backups expire. Uploaded files, such as receipt photos, are not removed automatically: email us and we will delete them.\n\nIf you are an employee, the work records belong to the business you work for. Ask the business to correct or delete them.';
 
   @override
   String get ppSection6Title => '6. Your Rights';
 
   @override
   String get ppSection6Body =>
-      'You may at any time:\n\n• Access — request a copy of your data.\n• Correct — update inaccurate information in the app.\n• Delete — remove your account and all associated data from the Account & security screen.\n• Portability — request an export of your data.\n\nTo exercise these rights, email raqimosupport@gmail.com.';
+      'You can:\n\n• See your data, and ask us for a copy.\n• Correct wrong information in the app.\n• Delete your account in Account & security, or without the app at https://app.raqmio.com/en/delete-account\n• Turn off any phone permission at any time.\n\nFor any request, email raqimosupport@gmail.com.';
 
   @override
   String get ppSection7Title => '7. Children\'s Privacy';
@@ -1342,7 +1342,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: www.raqmio.com';
 
   @override
-  String get ppLastUpdated => 'Last updated: 1 October 2025';
+  String get ppLastUpdated => 'Last updated: 26 December 2026';
 
   @override
   String get homeSendReminderPrompt => 'Draft a payment reminder for my most overdue customer and help me send it.';
