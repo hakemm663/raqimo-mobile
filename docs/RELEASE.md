@@ -209,7 +209,8 @@ behind Firebase (`hasebha-b398b`). There are three:
 
 Adding a fingerprint in Firebase normally creates the client. If the app says the build is
 not registered for Google sign-in, look under Google Cloud -> Credentials for one with that
-SHA-1 and create it by hand if it is missing. No new build is needed; it works after some minutes.
+SHA-1 and create it by hand if it is missing. No new build is needed; it works after 5 minutes to a
+few hours. The one for the upload certificate is called `Android upload key (testers)`.
 
 ### iOS signing — owner action required
 
