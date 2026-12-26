@@ -570,3 +570,7 @@ Still wanted by the phone app: employee photo upload on `/me`; an idempotency ke
 1. `POST /invoices/:id/remind` accepts `email` and `sms` in its type but answers with an error for both. The phone now sends only `whatsapp` there and opens the person's own mail or messages app for the other two. Send them from the server, or take them out of the type.
 2. The mail job writes `lifecycle_emails` again every five minutes and fails on `lifecycle_emails_once_uq`. Use `on conflict do nothing`.
 3. Firebase replaces the registration token with an installation ID (`firebase_messaging` 17: `register()`). The phone still sends the token, which works. Before the token is removed the server has to accept and send to installation IDs.
+
+## Account deletion (2026-12-26)
+
+1. `delete_own_account()` removes the rows but not the uploaded files (receipt photos, logos, documents, chat attachments): they stay in storage. Google Play expects all data of the account to go. Remove the files of every owned business too. Until then the privacy policy asks people to email support for them.
