@@ -104,7 +104,9 @@ jobs:
           target: google_apis
           profile: pixel_6
           disable-animations: false
-          script: flutter test integration_test/smoke_test.dart --flavor dev --dart-define-from-file=dart_defines.prod.example.json
+          # `drive` takes the result from the app itself; `flutter test` sometimes
+          # reports "No tests were found" after a test that passed.
+          script: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/smoke_test.dart --use-application-binary=build/app/outputs/flutter-apk/app-dev-debug.apk --flavor dev
 
   android:
     name: Android prod build

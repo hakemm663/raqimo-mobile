@@ -168,6 +168,9 @@ gh workflow run distribute.yml --ref <branch>
 gh run watch
 ```
 
+Anyone can check that an APK came from this repository:
+`gh attestation verify app-prod-release.apk --repo hakemm663/raqimo-mobile`.
+
 **On the phone:** open the e-mail, sign in with the invited Google account, install.
 Android updates an app in place only when both builds have the same signature. A copy
 from `flutter run` (debug key) or from Google Play (Google's key) has to be removed once.

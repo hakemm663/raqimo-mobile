@@ -23,3 +23,6 @@ runs:
         DART
     - shell: bash
       run: flutter pub get --enforce-lockfile
+    # The stand-in follows this project's line width, like every other file.
+    - shell: bash
+      run: dart format lib/firebase_options.dart
