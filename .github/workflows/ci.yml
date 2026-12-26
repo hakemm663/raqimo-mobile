@@ -154,8 +154,9 @@ jobs:
           fail-on-severity: high
 
   ci-passed:
-    # The single required check. Passes when every job above passed or was skipped
-    # on purpose (dependency-review runs on pull requests only).
+    # The single required check. Every job has to say "success". Anything else
+    # stops the merge, also a job that GitHub gave no machine and never ran.
+    # Only dependency-review may be skipped: it runs on pull requests only.
     name: ci-passed
     if: always()
     needs: [secret-scan, quality, e2e-smoke, android, ios, dependency-review]
@@ -164,9 +165,10 @@ jobs:
     steps:
       - name: Every job passed
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          echo "Job results: $RESULTS"
-          case " $RESULTS " in
-            *" failure "*|*" cancelled "*) echo "A required job failed or was cancelled." >&2; exit 1 ;;
-          esac
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$NEEDS" | jq -e '
+            to_entries | all(.value.result == "success"
+              or (.key == "dependency-review" and .value.result == "skipped"))' > /dev/null \
+            || { echo "::error::A required job did not succeed"; exit 1; }
