@@ -17,6 +17,8 @@ TESTERS = "my-testers"
 APK = File.join(ROOT, "build/app/outputs/flutter-apk/app-prod-release.apk")
 AAB = File.join(ROOT, "build/app/outputs/bundle/prodRelease/app-prod-release.aab")
 MAPPING = File.join(ROOT, "build/app/outputs/mapping/prodRelease/mapping.txt")
+# Absolute: fastlane reads this from android/, while __dir__ is only "." inside a lane.
+STORE_TEXTS = File.join(ROOT, "android/fastlane/metadata/android")
 
 # Without key.properties Gradle signs with the debug key. Such a build cannot
 # update the app that testers already have, so it must not leave this machine.
@@ -65,7 +67,7 @@ platform :android do
       aab: AAB,
       mapping: MAPPING,
       json_key: ENV.fetch("GOOGLE_APPLICATION_CREDENTIALS"),
-      metadata_path: File.join(__dir__, "metadata/android"),
+      metadata_path: STORE_TEXTS,
       validate_only: ENV["PLAY_DRY_RUN"] == "1",
       # The store page is edited in Play Console, from docs/store.
       skip_upload_metadata: true,
