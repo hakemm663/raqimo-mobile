@@ -19,6 +19,7 @@ import '../../../workspace/domain/entities/workspace_entities.dart';
 import '../../../workspace/presentation/cubit/workspace_cubits.dart';
 import '../../domain/entities/invoice_groups.dart';
 import '../../domain/entities/invoice_list_item.dart';
+import '../../domain/find_invoices.dart';
 import '../cubit/invoices_cubit.dart';
 import '../cubit/invoices_state.dart';
 import '../pages/invoice_detail_page.dart';
@@ -117,6 +118,30 @@ class _SalesScaffold extends StatelessWidget {
   }
 }
 
+/// The invoices as a page of their own, for people without the Sales tab.
+class InvoicesPage extends StatelessWidget {
+  const InvoicesPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final OsState<WorkspaceSnapshot> ws = context.watch<WorkspaceCubit>().state;
+    if (ws is! OsLoaded<WorkspaceSnapshot>) return Scaffold(appBar: RqAppBar(title: l.invoicesTitle));
+    final WorkspaceAccess access = ws.data.access;
+    return Scaffold(
+      appBar: RqAppBar(title: l.invoicesTitle, actions: <Widget>[
+        if (access.showsCreate('invoices'))
+          RqIconChip(
+            tooltip: l.newInvoice,
+            onTap: () => context.push('/invoices/new'),
+            child: const Icon(Icons.add_rounded),
+          ),
+      ]),
+      body: _InvoicesTabBody(access: access),
+    );
+  }
+}
+
 // ─────────────────────────── invoices tab ────────────────────────────────────
 
 class _InvoicesTabBody extends StatelessWidget {
@@ -165,80 +190,117 @@ class _InvoicesTabView extends StatelessWidget {
             actionLabel: access.showsCreate('invoices') ? AppLocalizations.of(ctx)!.createFirstInvoice : null,
             onAction: access.showsCreate('invoices') ? () => ctx.push('/invoices/new') : null,
           ),
-        InvoicesLoaded(:final List<InvoiceListItem> invoices) =>
-          _InvoicesLoadedBody(invoices: invoices, access: access),
+        InvoicesLoaded(:final List<InvoiceListItem> invoices) => _InvoicesLoadedBody(invoices: invoices),
       },
     );
   }
 }
 
-class _InvoicesLoadedBody extends StatelessWidget {
-  const _InvoicesLoadedBody({
-    required this.invoices,
-    required this.access,
-  });
+class _InvoicesLoadedBody extends StatefulWidget {
+  const _InvoicesLoadedBody({required this.invoices});
   final List<InvoiceListItem> invoices;
-  final WorkspaceAccess access;
+
+  @override
+  State<_InvoicesLoadedBody> createState() => _InvoicesLoadedBodyState();
+}
+
+class _InvoicesLoadedBodyState extends State<_InvoicesLoadedBody> {
+  final TextEditingController _search = TextEditingController();
+  InvoiceFilter _filter = InvoiceFilter.all;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _reload() => context.read<InvoicesCubit>().load();
+
+  static String _label(AppLocalizations l, InvoiceFilter f) => switch (f) {
+        InvoiceFilter.all => l.filterAll,
+        InvoiceFilter.open => l.filterOpen,
+        InvoiceFilter.late => l.filterOverdue,
+        InvoiceFilter.paid => l.filterPaid,
+        InvoiceFilter.draft => l.filterDraft,
+      };
 
   @override
   Widget build(BuildContext context) {
     final DateTime today = DateTime.now();
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final String biz = getIt<BusinessContextCubit>().currencyCode;
-
-    // All grouping/sorting in the domain — never in build().
-    final InvoiceGroups groups = groupInvoices(invoices, today, biz);
-
+    final bool narrowed = _filter != InvoiceFilter.all || _search.text.trim().isNotEmpty;
     return RqRefresh(
       onRefresh: () => context.read<InvoicesCubit>().load(),
       child: ListView(
-        padding: EdgeInsets.fromLTRB(16, 12, 16, pageBottomPadding(context)),
+        padding: AppSpacing.page.copyWith(top: AppSpacing.md, bottom: pageBottomPadding(context)),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         children: <Widget>[
-          // ── Summary card ──────────────────────────────────────────────
-          _OwedLateCard(
-            totalOwed: groups.totalOwed,
-            totalLate: groups.totalLate,
-            currency: groups.businessCurrency,
+          RqSearchField(
+            controller: _search,
+            hint: l.invSearch,
+            onChanged: (_) => setState(() {}),
+            onClear: () => setState(_search.clear),
           ),
-          const SizedBox(height: 20),
-
-          // ── Needs action ──────────────────────────────────────────────
-          if (groups.needsAction.isNotEmpty) ...<Widget>[
-            _SectionHeader(l.salesNeedsAction),
-            const SizedBox(height: 8),
-            _InvoiceSection(
-              invoices: groups.needsAction,
-              today: today,
-              onReturn: () => context.read<InvoicesCubit>().load(),
-            ),
-            const SizedBox(height: 20),
-          ],
-
-          // ── Waiting for payment ───────────────────────────────────────
-          if (groups.waitingForPayment.isNotEmpty) ...<Widget>[
-            _SectionHeader(l.salesWaitingForPayment),
-            const SizedBox(height: 8),
-            _InvoiceSection(
-              invoices: groups.waitingForPayment,
-              today: today,
-              onReturn: () => context.read<InvoicesCubit>().load(),
-            ),
-            const SizedBox(height: 20),
-          ],
-
-          // ── Paid ──────────────────────────────────────────────────────
-          if (groups.paid.isNotEmpty) ...<Widget>[
-            _SectionHeader(l.filterPaid),
-            const SizedBox(height: 8),
-            _InvoiceSection(
-              invoices: groups.paid,
-              today: today,
-              onReturn: () => context.read<InvoicesCubit>().load(),
-            ),
-          ],
+          const SizedBox(height: AppSpacing.md),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            child: Row(children: <Widget>[
+              for (final InvoiceFilter f in InvoiceFilter.values)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+                  child: RqChip(
+                    label: _label(l, f),
+                    selected: _filter == f,
+                    onTap: () => setState(() => _filter = f),
+                  ),
+                ),
+            ]),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          if (narrowed) ..._found(l, today) else ..._groups(l, today),
         ],
       ),
     );
+  }
+
+  List<Widget> _found(AppLocalizations l, DateTime today) {
+    final List<InvoiceListItem> found = findInvoices(widget.invoices, today, filter: _filter, query: _search.text);
+    return <Widget>[
+      if (found.isEmpty)
+        RqEmptyState(icon: Icons.search_off_rounded, title: l.invNoneFound)
+      else
+        // A new key: the list starts from its first page again.
+        _InvoiceSection(
+          key: ValueKey<String>('${_filter.name} ${_search.text}'),
+          invoices: found,
+          today: today,
+          onReturn: _reload,
+        ),
+    ];
+  }
+
+  List<Widget> _groups(AppLocalizations l, DateTime today) {
+    // All grouping/sorting in the domain — never in build().
+    final InvoiceGroups groups = groupInvoices(widget.invoices, today, getIt<BusinessContextCubit>().currencyCode);
+    return <Widget>[
+      _OwedLateCard(
+        totalOwed: groups.totalOwed,
+        totalLate: groups.totalLate,
+        currency: groups.businessCurrency,
+      ),
+      for (final (String title, List<InvoiceListItem> rows) in <(String, List<InvoiceListItem>)>[
+        (l.salesNeedsAction, groups.needsAction),
+        (l.salesWaitingForPayment, groups.waitingForPayment),
+        (l.filterPaid, groups.paid),
+      ])
+        if (rows.isNotEmpty) ...<Widget>[
+          const SizedBox(height: AppSpacing.xl),
+          _SectionHeader(title),
+          const SizedBox(height: AppSpacing.sm),
+          _InvoiceSection(invoices: rows, today: today, onReturn: _reload),
+        ],
+    ];
   }
 }
 
@@ -250,6 +312,7 @@ class _InvoiceSection extends StatefulWidget {
     required this.invoices,
     required this.today,
     required this.onReturn,
+    super.key,
   });
   final List<InvoiceListItem> invoices;
   final DateTime today;
@@ -267,13 +330,8 @@ class _InvoiceSectionState extends State<_InvoiceSection> {
   Widget build(BuildContext context) {
     final List<InvoiceListItem> invoices = widget.invoices;
     final int count = math.min(_shown, invoices.length);
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
-      ),
+    return RqCard(
+      padding: EdgeInsets.zero,
       child: Column(
         children: <Widget>[
           for (int i = 0; i < count; i++) ...<Widget>[
@@ -316,16 +374,9 @@ class _OwedLateCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final double lateFraction = totalOwed > 0 ? (totalLate / totalOwed).clamp(0.0, 1.0) : 0.0;
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
-      ),
+    return RqCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -353,7 +404,7 @@ class _OwedLateCard extends StatelessWidget {
                     formatMoney(totalLate, currencyCode: currency),
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                           fontWeight: FontWeight.w800,
-                          color: AppColors.warning,
+                          color: AppColors.warning.ink(context),
                         ),
                   ),
                 ],

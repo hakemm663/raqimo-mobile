@@ -8,6 +8,7 @@ import '../../core/error/failure_text.dart';
 import '../../core/error/failures.dart';
 import '../../core/router/page_transition.dart';
 import '../../l10n/app_localizations.dart';
+import '../customers/domain/entities/customer.dart';
 import '../customers/presentation/pages/create_customer_page.dart';
 import '../customers/presentation/pages/customers_list_page.dart';
 import '../expenses/presentation/pages/create_expense_page.dart';
@@ -16,14 +17,26 @@ import '../products/domain/entities/product.dart';
 import '../products/domain/usecases/product_usecases.dart';
 import '../products/presentation/cubit/products_cubit.dart';
 import '../products/presentation/pages/products_page.dart';
+import 'domain/entities/invoice_line_item.dart';
 import 'presentation/pages/create_invoice_page.dart';
-import 'presentation/pages/invoices_list_page.dart';
+import 'presentation/pages/sales_page.dart';
 
 /// Full-screen routes of the Money features. They open above the tab bar, and
 /// the router's sign-in and business checks already cover them.
 final List<RouteBase> moneyRoutes = <RouteBase>[
-  _page('/invoices', const InvoicesListPage()),
-  _page('/invoices/new', const CreateInvoicePage()),
+  _page('/invoices', const InvoicesPage()),
+  GoRoute(
+    path: '/invoices/new',
+    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
+      context: context,
+      state: state,
+      // Opened from a customer or a product, the form starts with it.
+      child: CreateInvoicePage(
+        prefilledCustomer: state.extra is Customer ? state.extra! as Customer : null,
+        initialItem: state.extra is InvoiceLineItem ? state.extra! as InvoiceLineItem : null,
+      ),
+    ),
+  ),
   _page('/customers', const CustomersListPage()),
   _page('/customers/new', const CreateCustomerPage()),
   _page('/products', const ProductsPage()),

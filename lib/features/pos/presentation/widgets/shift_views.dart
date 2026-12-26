@@ -158,7 +158,7 @@ class _ShiftSheetState extends State<ShiftSheet> {
         const SizedBox(height: AppSpacing.sm),
         () {
           final (String text, Color color) = _difference(l, money2(counted - widget.shift.expectedCash), _m);
-          return Text(text, style: AppTextStyles.bodyStrong.copyWith(color: color));
+          return Text(text, style: AppTextStyles.bodyStrong.copyWith(color: color.ink(context)));
         }(),
       ],
       const SizedBox(height: AppSpacing.md),
@@ -198,7 +198,7 @@ class ShiftSummary extends StatelessWidget {
             ..._money(l, shift, m),
             AmountRow(l.tillCounted, m(shift.countedCash ?? 0)),
             const SizedBox(height: AppSpacing.sm),
-            Text(text, style: AppTextStyles.bodyStrong.copyWith(color: color)),
+            Text(text, style: AppTextStyles.bodyStrong.copyWith(color: color.ink(context))),
             if (d.abs() >= 1) Text(l.tillManagerTold, style: AppTextStyles.caption.copyWith(color: softText(context))),
             const SizedBox(height: AppSpacing.lg),
             RqButton.primary(label: l.tillNewShift, onPressed: onNew),

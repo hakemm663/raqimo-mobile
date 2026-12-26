@@ -1,8 +1,13 @@
-import '../../../../core/presentation/form_submission_state.dart';
+import '../../../../core/error/failures.dart';
 import '../../../customers/domain/entities/customer.dart';
+import '../../domain/entities/invoice.dart';
 import '../../domain/entities/invoice_line_item.dart';
 
 const List<String> supportedCurrencies = <String>['EGP', 'SAR', 'AED', 'USD', 'EUR'];
+
+/// Raqimo gives two weeks when nobody says otherwise. The form shows it, so the
+/// day on the invoice is never a surprise.
+const int defaultDueDays = 14;
 
 class CreateInvoiceState {
   final Customer? customer;
@@ -15,7 +20,14 @@ class CreateInvoiceState {
   final double vatRate;
   final String? notes;
   final DateTime? dueAt;
-  final FormSubmissionState submission;
+
+  final bool saving;
+
+  /// Why the last try failed. Gone as soon as anything changes.
+  final Failure? failure;
+
+  /// The invoice, once it is saved.
+  final Invoice? created;
 
   const CreateInvoiceState({
     this.customer,
@@ -26,7 +38,9 @@ class CreateInvoiceState {
     this.vatRate = 0,
     this.notes,
     this.dueAt,
-    this.submission = const FormIdle(),
+    this.saving = false,
+    this.failure,
+    this.created,
   });
 
   double get subtotal => _round(items.fold(0, (double sum, InvoiceLineItem i) => sum + _round(i.lineTotal)));
@@ -40,7 +54,9 @@ class CreateInvoiceState {
 
   static double _round(double v) => (v * 100).roundToDouble() / 100;
 
-  bool get canSubmit => items.isNotEmpty && submission is! FormSubmitting;
+  bool get discountTooBig => items.isNotEmpty && discount > subtotal;
+
+  bool get canSubmit => items.isNotEmpty && !discountTooBig && !saving;
 
   CreateInvoiceState copyWith({
     Customer? customer,
@@ -51,7 +67,9 @@ class CreateInvoiceState {
     double? vatRate,
     String? notes,
     DateTime? dueAt,
-    FormSubmissionState? submission,
+    bool? saving,
+    Failure? failure,
+    Invoice? created,
   }) {
     return CreateInvoiceState(
       customer: customer ?? this.customer,
@@ -62,7 +80,9 @@ class CreateInvoiceState {
       vatRate: vatRate ?? this.vatRate,
       notes: notes ?? this.notes,
       dueAt: dueAt ?? this.dueAt,
-      submission: submission ?? this.submission,
+      saving: saving ?? this.saving,
+      failure: failure,
+      created: created ?? this.created,
     );
   }
 }

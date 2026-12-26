@@ -3,15 +3,16 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/ui.dart';
+import '../../../../core/utils/share_origin.dart';
 import '../../../../core/utils/whatsapp.dart';
 import '../../../../core/widgets/app_snackbar.dart';
-import '../../../../core/widgets/raqimo_button.dart';
-import '../../../../core/utils/share_origin.dart';
 import '../../../../l10n/app_localizations.dart';
 
-/// Bottom sheet offering WhatsApp / native share / copy-link channels.
+/// The ways the invoice link reaches the customer: WhatsApp, any other app, or
+/// a copy.
 class InvoiceShareSheet extends StatelessWidget {
   const InvoiceShareSheet({
     required this.url,
@@ -28,71 +29,61 @@ class InvoiceShareSheet extends StatelessWidget {
   /// Called with the channel name after a successful share.
   final Future<void> Function(String channel) onShared;
 
+  Future<void> _whatsApp(BuildContext context) async {
+    final String failed = AppLocalizations.of(context)!.crmCantCall;
+    bool opened = false;
+    try {
+      opened = await launchUrl(whatsAppUri(message, phone: phone), mode: LaunchMode.externalApplication);
+    } catch (_) {}
+    if (opened) await onShared('whatsapp');
+    if (!context.mounted) return;
+    Navigator.of(context).pop();
+    if (!opened) AppSnackbar.error(context, failed);
+  }
+
+  Future<void> _otherApp(BuildContext context) async {
+    // Read before the sheet closes, because iPhones need to know where it was.
+    final Rect from = shareOrigin(context);
+    Navigator.of(context).pop();
+    final ShareResult r = await SharePlus.instance.share(ShareParams(text: message, sharePositionOrigin: from));
+    if (r.status == ShareResultStatus.success) await onShared('manual');
+  }
+
+  Future<void> _copy(BuildContext context) async {
+    await Clipboard.setData(ClipboardData(text: url));
+    if (!context.mounted) return;
+    Navigator.of(context).pop();
+    AppSnackbar.success(context, AppLocalizations.of(context)!.linkCopied);
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final double bottomClearance = pageBottomPadding(context);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(24, 16, 24, bottomClearance),
-      child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
-        Container(
-          width: 40,
-          height: 4,
-          decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
-        ),
-        const SizedBox(height: 20),
-        const Icon(Icons.share_outlined, size: 40, color: AppColors.brand),
-        const SizedBox(height: 12),
-        Text(l.invoiceLinkForCustomer, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 4),
-        Text(l.invoiceLinkNote, style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: 8),
-        Text(url,
-            textAlign: TextAlign.center,
-            textDirection: TextDirection.ltr,
-            style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: 20),
-        SizedBox(
-          width: double.infinity,
-          child: RaqimoButton.filled(
-            onPressed: () async {
-              final bool opened =
-                  await launchUrl(whatsAppUri(message, phone: phone), mode: LaunchMode.externalApplication);
-              if (opened) await onShared('whatsapp');
-              if (context.mounted) Navigator.of(context).pop();
-            },
-            label: l.sendOnWhatsApp,
-            icon: const Icon(Icons.chat_outlined, color: Colors.white),
-          ),
-        ),
-        const SizedBox(height: 10),
-        SizedBox(
-          width: double.infinity,
-          child: OutlinedButton.icon(
-            icon: const Icon(Icons.ios_share),
-            label: Text(l.shareEllipsis),
-            onPressed: () async {
-              final Rect from = shareOrigin(context);
-              Navigator.of(context).pop();
-              final ShareResult r = await Share.share(message, sharePositionOrigin: from);
-              if (r.status == ShareResultStatus.success) await onShared('manual');
-            },
-          ),
-        ),
-        const SizedBox(height: 10),
-        SizedBox(
-          width: double.infinity,
-          child: TextButton.icon(
-            icon: const Icon(Icons.copy_outlined),
-            label: Text(l.tooltipCopyLink),
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: url));
-              Navigator.of(context).pop();
-              AppSnackbar.success(context, l.linkCopied);
-            },
-          ),
-        ),
-      ]),
-    );
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
+      Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.sm),
+        child: Text(l.invoiceLinkNote, style: Theme.of(context).textTheme.bodySmall),
+      ),
+      RqListRow(
+        leading: const RqIconTile(svg: 'assets/icons/whatsapp.svg', color: AppColors.positive),
+        title: l.sendOnWhatsApp,
+        onTap: () => _whatsApp(context),
+      ),
+      const RqRowDivider(startInset: 68),
+      RqListRow(
+        leading: const RqIconTile(icon: Icons.ios_share_rounded, color: AppColors.brandBlue),
+        title: l.invShareApps,
+        onTap: () => _otherApp(context),
+      ),
+      const RqRowDivider(startInset: 68),
+      RqListRow(
+        leading: const RqIconTile(icon: Icons.link_rounded, color: AppColors.brandTeal),
+        title: l.tooltipCopyLink,
+        subtitle: '\u2066${url.replaceFirst('https://', '')}\u2069',
+        showChevron: false,
+        trailing: const Icon(Icons.copy_rounded, size: 20),
+        onTap: () => _copy(context),
+      ),
+    ]);
   }
 }

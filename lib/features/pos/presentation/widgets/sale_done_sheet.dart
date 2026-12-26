@@ -221,10 +221,10 @@ class _DoneState extends State<_Done> {
       final ui.Image image = await box.toImage(pixelRatio: 3);
       final ByteData? png = await image.toByteData(format: ui.ImageByteFormat.png);
       image.dispose();
-      await Share.shareXFiles(
-        <XFile>[XFile.fromData(png!.buffer.asUint8List(), mimeType: 'image/png', name: 'receipt.png')],
+      await SharePlus.instance.share(ShareParams(
+        files: <XFile>[XFile.fromData(png!.buffer.asUint8List(), mimeType: 'image/png', name: 'receipt.png')],
         sharePositionOrigin: from,
-      );
+      ));
     } catch (_) {
       if (mounted) AppSnackbar.error(context, failed);
     }

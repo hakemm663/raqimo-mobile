@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
-import '../../../../core/widgets/raqimo_button.dart';
+import '../../../../core/utils/number_input.dart';
+import '../../../../core/widgets/line_form.dart' show plainText;
 import '../../../../l10n/app_localizations.dart';
 import '../../../payments/domain/entities/payment.dart';
 import '../../domain/entities/invoice.dart';
@@ -32,125 +36,97 @@ class InvoiceRecordPaymentSheet extends StatefulWidget {
 }
 
 class _InvoiceRecordPaymentSheetState extends State<InvoiceRecordPaymentSheet> {
-  late final TextEditingController _amountCtrl =
-      TextEditingController(text: widget.invoice.outstanding.toStringAsFixed(2));
-  final TextEditingController _refCtrl = TextEditingController();
+  late final TextEditingController _amount = TextEditingController(text: plainText(widget.invoice.outstanding));
+  final TextEditingController _reference = TextEditingController();
   PaymentMethod _method = PaymentMethod.instapay;
   DateTime _paidAt = DateTime.now();
-  String? _amountError;
 
   @override
   void dispose() {
-    _amountCtrl.dispose();
-    _refCtrl.dispose();
+    _amount.dispose();
+    _reference.dispose();
     super.dispose();
   }
 
-  void _submit() {
-    final AppLocalizations l = AppLocalizations.of(context)!;
-    final double? amount = double.tryParse(_amountCtrl.text.trim().replaceAll(',', ''));
-    if (amount == null || amount <= 0) {
-      setState(() => _amountError = l.enterValidAmount);
-      return;
-    }
-    if (amount > widget.invoice.outstanding + 0.005) {
-      final String max = formatMoney(widget.invoice.outstanding, currencyCode: widget.invoice.currency);
-      setState(() => _amountError = l.moreThanOwed(max));
-      return;
-    }
-    final String ref = _refCtrl.text.trim();
+  String _money(double v) => formatMoney(v, currencyCode: widget.invoice.currency);
+
+  static IconData _icon(PaymentMethod m) => switch (m) {
+        PaymentMethod.instapay => Icons.bolt_rounded,
+        PaymentMethod.bankTransfer => Icons.account_balance_outlined,
+        PaymentMethod.wallet => Icons.account_balance_wallet_outlined,
+        PaymentMethod.cash => Icons.payments_outlined,
+        PaymentMethod.card => Icons.credit_card_rounded,
+        PaymentMethod.cheque => Icons.edit_document,
+        PaymentMethod.other => Icons.more_horiz_rounded,
+      };
+
+  void _submit(double amount) {
+    final String reference = _reference.text.trim();
     Navigator.of(context).pop(PaymentFormResult(
       amount: amount,
       method: _method,
       paidAt: _paidAt,
-      reference: ref.isEmpty ? null : ref,
+      reference: reference.isEmpty ? null : reference,
     ));
-  }
-
-  Future<void> _pickDate() async {
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: _paidAt,
-      firstDate: DateTime(2020),
-      lastDate: DateTime.now(),
-    );
-    if (picked != null) setState(() => _paidAt = picked);
   }
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final String locale = Localizations.localeOf(context).languageCode;
-    return Container(
-      padding: EdgeInsets.only(left: 20, right: 20, top: 16, bottom: MediaQuery.of(context).viewInsets.bottom + 24),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      child: SingleChildScrollView(
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration:
-                  BoxDecoration(color: Colors.grey.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2)),
+    final bool ar = l.localeName == 'ar';
+    final double amount = numberOf(_amount) ?? 0;
+    final double owed = widget.invoice.outstanding;
+    final bool tooMuch = amount > owed + 0.005;
+    const SizedBox gap = SizedBox(height: AppSpacing.lg);
+    return SingleChildScrollView(
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
+        Text(
+          '${l.recordPaymentSubtitle(widget.invoice.invoiceNumber)} · ${l.stillOwed} ${_money(owed)}',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        gap,
+        RqMoneyField(
+          controller: _amount,
+          label: l.amountReceived,
+          currency: widget.invoice.currency,
+          errorText: tooMuch ? l.moreThanOwed(_money(owed)) : null,
+          onChanged: (_) => setState(() {}),
+        ),
+        gap,
+        Text(l.howPaid, style: AppTextStyles.bodyStrong),
+        const SizedBox(height: AppSpacing.sm),
+        Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: <Widget>[
+          for (final PaymentMethod m in PaymentMethod.values)
+            RqChip(
+              icon: _icon(m),
+              label: ar ? m.labelAr : m.label,
+              selected: _method == m,
+              onTap: () => setState(() => _method = m),
             ),
-          ),
-          const SizedBox(height: 18),
-          Text(l.recordPayment, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 4),
-          Text(l.recordPaymentSubtitle(widget.invoice.invoiceNumber), style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: 18),
-          TextField(
-            controller: _amountCtrl,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(
-              labelText: l.amountReceived,
-              prefixText: '${widget.invoice.currency} ',
-              errorText: _amountError,
-              border: const OutlineInputBorder(),
-            ),
-            onChanged: (_) {
-              if (_amountError != null) setState(() => _amountError = null);
-            },
-          ),
-          const SizedBox(height: 16),
-          Text(l.howPaid, style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: <Widget>[
-              for (final PaymentMethod m in PaymentMethod.values)
-                ChoiceChip(
-                  label: Text(locale == 'ar' ? m.labelAr : m.label),
-                  selected: _method == m,
-                  onSelected: (_) => setState(() => _method = m),
-                ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          OutlinedButton.icon(
-            icon: const Icon(Icons.calendar_today_outlined, size: 18),
-            label: Text(formatDate(_paidAt)),
-            onPressed: _pickDate,
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _refCtrl,
-            maxLength: 120,
-            decoration: InputDecoration(
-              labelText: l.reference,
-              hintText: l.referenceHint,
-              border: const OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 12),
-          RaqimoButton.filled(onPressed: _submit, label: l.savePayment),
         ]),
-      ),
+        gap,
+        RqDatePicker(
+          label: l.salPaidOn,
+          valueLabel: formatDate(_paidAt),
+          initialDate: _paidAt,
+          firstDate: DateTime(2020),
+          lastDate: DateTime.now(),
+          doneLabel: l.done,
+          onChanged: (DateTime d) => setState(() => _paidAt = d),
+        ),
+        gap,
+        RqField(
+          controller: _reference,
+          label: l.reference,
+          hint: l.referenceHint,
+          inputFormatters: <TextInputFormatter>[LengthLimitingTextInputFormatter(120)],
+        ),
+        gap,
+        RqButton.primary(
+          label: amount > 0 ? '${l.savePayment} · ${_money(amount)}' : l.savePayment,
+          onPressed: amount > 0 && !tooMuch ? () => _submit(amount) : null,
+        ),
+      ]),
     );
   }
 }

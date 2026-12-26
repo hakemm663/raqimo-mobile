@@ -1,144 +1,112 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/raqimo_button.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/ui.dart';
+import '../../../../core/utils/money_formatter.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/invoice_customer.dart';
 
-/// Bottom sheet that asks the user which channel to use before sending a
-/// reminder. The reminder reaches a real customer, so it must never fire
-/// without an explicit channel selection and confirmation.
-///
-/// Returns the chosen channel string ('whatsapp' | 'email' | 'sms'), or null
-/// if the user cancelled.
+/// How the reminder goes out. [whatsapp] is sent by Raqimo from the business
+/// number; the others open the phone's own app with the message ready.
+enum RemindWay { whatsapp, email, sms }
+
+/// Asks how to reach the customer. The reminder is a real message, so it needs
+/// two taps: a way, then Send. Pops a [RemindWay], null when closed.
 class InvoiceRemindSheet extends StatefulWidget {
-  const InvoiceRemindSheet({super.key});
+  const InvoiceRemindSheet({required this.customer, super.key});
+  final InvoiceCustomer? customer;
+
+  static Future<RemindWay?> show(BuildContext context, InvoiceCustomer? customer) => RqSheet.show<RemindWay>(
+        context: context,
+        title: AppLocalizations.of(context)!.sendReminderTitle,
+        contentPadding: RqSheet.listPadding,
+        builder: (_) => InvoiceRemindSheet(customer: customer),
+      );
 
   @override
   State<InvoiceRemindSheet> createState() => _InvoiceRemindSheetState();
 }
 
 class _InvoiceRemindSheetState extends State<InvoiceRemindSheet> {
-  String? _channel;
+  static String? _filled(String? s) => s == null || s.trim().isEmpty ? null : s.trim();
 
-  static const List<_ChannelOption> _options = <_ChannelOption>[
-    _ChannelOption(
-      value: 'whatsapp',
-      icon: Icons.chat_outlined,
-      color: AppColors.whatsApp,
-    ),
-    _ChannelOption(
-      value: 'email',
-      icon: Icons.email_outlined,
-      color: AppColors.brand,
-    ),
-    _ChannelOption(
-      value: 'sms',
-      icon: Icons.sms_outlined,
-      color: AppColors.brandBlue,
-    ),
-  ];
+  late final String? _phone = _filled(widget.customer?.phone);
+  late final String? _email = _filled(widget.customer?.email);
+  late RemindWay? _way = _phone != null
+      ? RemindWay.whatsapp
+      : _email != null
+          ? RemindWay.email
+          : null;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final double bottomClearance = pageBottomPadding(context);
-    return Container(
-      padding: EdgeInsets.fromLTRB(24, 16, 24, bottomClearance),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
-        Container(
-          width: 40,
-          height: 4,
-          decoration: BoxDecoration(color: Colors.grey.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2)),
+    final String? name = _filled(widget.customer?.name);
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
+      if (name != null)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.sm),
+          child: Text(l.invRemindBody(isolateText(name)), style: Theme.of(context).textTheme.bodySmall),
         ),
-        const SizedBox(height: 20),
-        const Icon(Icons.notifications_active_outlined, size: 36, color: AppColors.brand),
-        const SizedBox(height: 12),
-        Text(l.sendReminderTitle, style: Theme.of(context).textTheme.titleMedium, textAlign: TextAlign.center),
-        const SizedBox(height: 6),
-        Text(l.sendReminderSubtitle, style: Theme.of(context).textTheme.bodySmall, textAlign: TextAlign.center),
-        const SizedBox(height: 20),
-        for (final _ChannelOption opt in _options) ...<Widget>[
-          _ChannelTile(
-            option: opt,
-            selected: _channel == opt.value,
-            label: _label(context, opt.value),
-            onTap: () => setState(() => _channel = opt.value),
-          ),
-          const SizedBox(height: 8),
-        ],
-        const SizedBox(height: 8),
-        RaqimoButton.filled(
-          onPressed: _channel == null ? null : () => Navigator.of(context).pop(_channel),
+      _row(
+        RemindWay.whatsapp,
+        tile: const RqIconTile(svg: 'assets/icons/whatsapp.svg', color: AppColors.positive),
+        title: l.empWhatsapp,
+        how: _phone == null ? l.invNoPhone : l.invRemindFromYou,
+        enabled: _phone != null,
+      ),
+      const RqRowDivider(startInset: 68),
+      _row(
+        RemindWay.email,
+        tile: const RqIconTile(icon: Icons.mail_outline_rounded, color: AppColors.brandBlue),
+        title: l.empEmail,
+        how: _email == null ? l.invNoEmail : l.invRemindOpensMail,
+        enabled: _email != null,
+      ),
+      const RqRowDivider(startInset: 68),
+      _row(
+        RemindWay.sms,
+        tile: const RqIconTile(icon: Icons.sms_outlined, color: AppColors.brandTeal),
+        title: l.invSms,
+        how: _phone == null ? l.invNoPhone : l.invRemindOpensSms,
+        enabled: _phone != null,
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, 0),
+        child: RqButton.primary(
           label: l.sendReminderTitle,
+          icon: Icons.send_rounded,
+          onPressed: _way == null ? null : () => Navigator.of(context).pop(_way),
         ),
-      ]),
-    );
+      ),
+    ]);
   }
 
-  String _label(BuildContext context, String channel) {
-    final AppLocalizations l = AppLocalizations.of(context)!;
-    return switch (channel) {
-      'whatsapp' => l.sendViaWhatsApp,
-      'email' => l.sendViaEmail,
-      'sms' => l.sendViaSms,
-      _ => channel,
-    };
-  }
-}
-
-class _ChannelOption {
-  const _ChannelOption({required this.value, required this.icon, required this.color});
-  final String value;
-  final IconData icon;
-  final Color color;
-}
-
-class _ChannelTile extends StatelessWidget {
-  const _ChannelTile({
-    required this.option,
-    required this.selected,
-    required this.label,
-    required this.onTap,
-  });
-  final _ChannelOption option;
-  final bool selected;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(
-          color: selected
-              ? option.color.withValues(alpha: 0.12)
-              : (isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurface),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: selected ? option.color : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-            width: selected ? 1.5 : 1,
+  Widget _row(
+    RemindWay way, {
+    required Widget tile,
+    required String title,
+    required String how,
+    required bool enabled,
+  }) =>
+      Semantics(
+        selected: _way == way,
+        child: Opacity(
+          opacity: enabled ? 1 : 0.55,
+          child: RqListRow(
+            leading: tile,
+            title: title,
+            subtitle: how,
+            showChevron: false,
+            trailing: enabled
+                ? Icon(
+                    _way == way ? Icons.check_circle_rounded : Icons.circle_outlined,
+                    color: _way == way ? AppColors.brandTeal : Theme.of(context).disabledColor,
+                  )
+                : null,
+            onTap: enabled ? () => setState(() => _way = way) : null,
           ),
         ),
-        child: Row(children: <Widget>[
-          Icon(option.icon, color: option.color, size: 22),
-          const SizedBox(width: 12),
-          Expanded(
-              child: Text(label,
-                  style:
-                      Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: selected ? FontWeight.w600 : null))),
-          if (selected) Icon(Icons.check_circle_rounded, color: option.color, size: 20),
-        ]),
-      ),
-    );
-  }
+      );
 }
