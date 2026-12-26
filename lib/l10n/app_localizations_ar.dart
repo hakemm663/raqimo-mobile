@@ -1357,7 +1357,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ppSection9Body =>
-      'لأسئلتك وطلباتك وشكاواك حول سياسة الخصوصية:\n\nالبريد الإلكتروني: raqimosupport@gmail.com\nالموقع: raqimo.com';
+      'لأسئلتك وطلباتك وشكاواك حول سياسة الخصوصية:\n\nالبريد الإلكتروني: raqimosupport@gmail.com\nالموقع: www.raqmio.com';
 
   @override
   String get ppLastUpdated => 'آخر تحديث: 1 أكتوبر 2025';

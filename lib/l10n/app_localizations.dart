@@ -2543,7 +2543,7 @@ abstract class AppLocalizations {
   /// No description provided for @ppSection9Body.
   ///
   /// In en, this message translates to:
-  /// **'Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: raqimo.com'**
+  /// **'Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: www.raqmio.com'**
   String get ppSection9Body;
 
   /// No description provided for @ppLastUpdated.

@@ -222,7 +222,7 @@ Your revenue for December 2026:
 | Pending | 4,200 |
 | **Total** | **42,600** |
 
-Compared to November you are **up 12 %**. 🟢
+Compared to November you are **up 12 %**.
 
 Would you like me to record a payment for the EGP 4,200 outstanding?
 ''',
@@ -267,7 +267,7 @@ ChatLoaded _stateArabic() => ChatLoaded(
           id: 'a1',
           role: ChatRole.assistant,
           content: 'إيراداتك في ديسمبر 2026 بلغت **42,600 جنيه**، '
-              'وهو ما يمثل زيادة بنسبة 12% مقارنةً بشهر نوفمبر. 🟢\n\n'
+              'وهو ما يمثل زيادة بنسبة 12% مقارنةً بشهر نوفمبر.\n\n'
               'الفواتير المدفوعة: 38,400 جنيه\n'
               'الفواتير المعلقة: 4,200 جنيه',
           createdAt: _t,
