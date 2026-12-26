@@ -1,7 +1,7 @@
 # Google Play listing
 
 Copy each block into Play Console -> Grow -> Store presence -> Main store listing.
-Pictures: `en/` and `ar/`, in the order of their numbers, plus `feature_graphic.png`.
+Pictures: `icon_512.png`, then `en/` and `ar/` in the order of their numbers, plus `feature_graphic.png`.
 
 ## English (en-US)
 
