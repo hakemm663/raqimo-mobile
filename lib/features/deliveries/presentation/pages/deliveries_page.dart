@@ -32,12 +32,41 @@ class DeliveriesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider<DeliveriesCubit>(
         create: (_) => (getIt<DeliveriesCubit>()..mine = mine)..load(),
-        child: _View(mine: mine),
+        child: _WhileOnScreen(child: _View(mine: mine)),
       );
 
   @visibleForTesting
   static Widget buildForTest({bool mine = false, required DeliveriesCubit cubit}) =>
-      BlocProvider<DeliveriesCubit>.value(value: cubit, child: _View(mine: mine));
+      BlocProvider<DeliveriesCubit>.value(value: cubit, child: _WhileOnScreen(child: _View(mine: mine)));
+}
+
+/// Location is shared only while the app is on screen.
+class _WhileOnScreen extends StatefulWidget {
+  const _WhileOnScreen({required this.child});
+  final Widget child;
+
+  @override
+  State<_WhileOnScreen> createState() => _WhileOnScreenState();
+}
+
+class _WhileOnScreenState extends State<_WhileOnScreen> {
+  late final AppLifecycleListener _life;
+
+  @override
+  void initState() {
+    super.initState();
+    final DeliveriesCubit cubit = context.read<DeliveriesCubit>();
+    _life = AppLifecycleListener(onHide: cubit.hidden, onShow: cubit.shown);
+  }
+
+  @override
+  void dispose() {
+    _life.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _View extends StatelessWidget {
