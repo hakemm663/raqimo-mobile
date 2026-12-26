@@ -100,7 +100,7 @@ class AiComposer extends StatelessWidget {
                     if (prefs.mode == AiMode.ask)
                       Flexible(
                         child: Text(l.aiAskOnly,
-                            style: AppTextStyles.caption.copyWith(color: AppColors.brandTeal),
+                            style: AppTextStyles.caption.copyWith(color: AppColors.brandTeal.ink(context)),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis),
                       ),
@@ -145,7 +145,7 @@ class AiComposer extends StatelessWidget {
                     return IconButton.filled(
                       tooltip: stop ? l.aiStopTooltip : l.chatSend,
                       style: IconButton.styleFrom(
-                        backgroundColor: AppColors.brandBlue,
+                        backgroundColor: AppColors.brandBlue.ink(context),
                         foregroundColor: Colors.white,
                         disabledBackgroundColor: AppColors.brandBlue.withValues(alpha: 0.28),
                         disabledForegroundColor: Colors.white.withValues(alpha: 0.7),

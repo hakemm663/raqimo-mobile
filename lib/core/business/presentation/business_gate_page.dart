@@ -7,7 +7,7 @@ import '../../../features/auth/presentation/cubit/auth_state.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../error/error_messages.dart';
 import '../../error/failures.dart';
-import '../../widgets/raqimo_button.dart';
+import '../../ui/ui.dart';
 import '../business_context.dart';
 
 /// `/start` — shown after sign-in until the active business is known. The
@@ -55,7 +55,7 @@ class _BusinessGatePageState extends State<BusinessGatePage> {
                                 icon: failure is NetworkFailure ? Icons.cloud_off_rounded : Icons.error_outline_rounded,
                                 title: l.gateErrorTitle,
                                 body: failure is NetworkFailure ? l.gateOfflineBody : l.gateErrorBody,
-                                action: RaqimoButton.filled(onPressed: _load, label: l.retry),
+                                action: RqButton.primary(onPressed: _load, label: l.retry),
                               ),
                             BusinessContextEmpty() => _GateMessage(
                                 icon: Icons.storefront_rounded,
@@ -165,7 +165,7 @@ class _CreateBusinessFormState extends State<_CreateBusinessForm> {
           ),
         ),
         const SizedBox(height: 16),
-        RaqimoButton.filled(
+        RqButton.primary(
           onPressed: _name.text.trim().isEmpty ? null : _submit,
           loading: _sending,
           label: l.gateCreate,

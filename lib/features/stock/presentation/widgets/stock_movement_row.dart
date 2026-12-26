@@ -56,7 +56,7 @@ class StockMovementRow extends StatelessWidget {
       trailing: Text(
         // Kept left to right, so the sign stays before the number in Arabic.
         '\u2066${isIn ? '+' : '−'}${formatNumber(m.change.abs())}\u2069',
-        style: AppTextStyles.bodyStrong.copyWith(color: color),
+        style: AppTextStyles.bodyStrong.copyWith(color: color.ink(context)),
       ),
       showChevron: false,
       onTap: m.orderId == null ? null : () => context.push('/orders/${m.orderId}'),

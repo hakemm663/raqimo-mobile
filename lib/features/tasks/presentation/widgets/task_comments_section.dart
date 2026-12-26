@@ -62,7 +62,8 @@ class _TaskCommentsSectionState extends State<TaskCommentsSection> {
               ),
             TaskCommentFailed(:final Failure failure) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                child: Text(failureText(l, failure), style: AppTextStyles.caption.copyWith(color: AppColors.negative)),
+                child: Text(failureText(l, failure),
+                    style: AppTextStyles.caption.copyWith(color: AppColors.negative.ink(context))),
               ),
             TaskCommentEmpty() => Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
@@ -185,8 +186,9 @@ class _LinkButton extends StatelessWidget {
             widthFactor: 1,
             alignment: AlignmentDirectional.centerStart,
             child: Text(label,
-                style: AppTextStyles.caption
-                    .copyWith(color: danger ? AppColors.negative : AppColors.info, fontWeight: FontWeight.w700)),
+                style: AppTextStyles.caption.copyWith(
+                    color: danger ? AppColors.negative.ink(context) : AppColors.info.ink(context),
+                    fontWeight: FontWeight.w700)),
           ),
         ),
       );

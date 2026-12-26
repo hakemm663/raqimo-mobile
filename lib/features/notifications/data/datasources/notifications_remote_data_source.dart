@@ -121,6 +121,9 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
     final FirebaseMessaging fm = FirebaseMessaging.instance;
     // An iPhone app signed without Apple's push service has no token to give.
     if (!await _hasToken(fm)) return;
+    // The backend sends to tokens. register() gives an installation ID instead,
+    // so it has to change there first (docs/BACKEND_REQUESTS.md).
+    // ignore: deprecated_member_use
     final String? token = await fm.getToken();
     if (token == null) return;
     _token = token;
@@ -130,6 +133,7 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
     });
     if (!_refreshHooked) {
       _refreshHooked = true;
+      // ignore: deprecated_member_use
       fm.onTokenRefresh.listen((String t) {
         _token = t;
         _client.post('/notifications/token', body: {
@@ -145,6 +149,7 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
   @override
   Future<void> unregisterDevice() async {
     if (!_pushAvailable || !await _hasToken(FirebaseMessaging.instance)) return;
+    // ignore: deprecated_member_use
     final String? token = _token ?? await FirebaseMessaging.instance.getToken();
     if (token == null) return;
     await _client.delete('/notifications/token', body: {'fcmToken': token});

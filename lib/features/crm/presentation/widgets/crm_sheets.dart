@@ -99,7 +99,7 @@ mixin _Saves<W extends StatefulWidget> on State<W> {
   bool saving = false;
   String? error;
 
-  void clearError([_]) => setState(() => error = null);
+  void clearError([Object? _]) => setState(() => error = null);
 
   Future<bool> save<R>(Future<Either<Failure, R>> request, [void Function(R)? done]) async {
     setState(() {

@@ -114,7 +114,7 @@ class SalariesPage extends StatelessWidget {
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(formatMoney(amount, currencyCode: currency),
-                    style: AppTextStyles.title.copyWith(color: color)),
+                    style: AppTextStyles.title.copyWith(color: color.ink(context))),
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(l.salPeople(formatNumber(people)), style: AppTextStyles.caption),
@@ -139,7 +139,7 @@ class SalariesPage extends StatelessWidget {
         if (p.withoutSalary > 0) ...<Widget>[
           const SizedBox(height: AppSpacing.sm),
           Text(l.salNoSalary(formatNumber(p.withoutSalary)),
-              style: AppTextStyles.caption.copyWith(color: AppColors.warning)),
+              style: AppTextStyles.caption.copyWith(color: AppColors.warning.ink(context))),
         ],
         const SizedBox(height: AppSpacing.md),
         RqCard(

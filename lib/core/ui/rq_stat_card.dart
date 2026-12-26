@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show Bidi;
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -48,7 +49,7 @@ class RqStatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color secondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
-    final Color primary = valueColor ?? (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary);
+    final Color primary = valueColor?.ink(context) ?? (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary);
 
     return RqCard(
       onTap: onTap,
@@ -75,8 +76,8 @@ class RqStatCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           // Money is never cut and never wraps between number and currency:
-          // one line, forced LTR (so "12,500 EGP" reads correctly in Arabic),
-          // scaled down to fit the card width.
+          // one line, scaled down to fit the card width. Figures run left to right;
+          // a value with Arabic words ("3 س 15 د") keeps the page's direction.
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: FittedBox(
@@ -85,7 +86,7 @@ class RqStatCard extends StatelessWidget {
               child: Text(
                 value,
                 maxLines: 1,
-                textDirection: TextDirection.ltr,
+                textDirection: Bidi.hasAnyRtl(value) ? null : TextDirection.ltr,
                 style: AppTextStyles.metricValue.copyWith(color: primary),
               ),
             ),
@@ -125,7 +126,7 @@ class _TrendPill extends StatelessWidget {
         Text(
           trend.label,
           textDirection: TextDirection.ltr,
-          style: AppTextStyles.caption.copyWith(color: color),
+          style: AppTextStyles.caption.copyWith(color: color.ink(context)),
         ),
       ],
     );

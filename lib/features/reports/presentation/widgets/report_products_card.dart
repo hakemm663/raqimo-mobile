@@ -98,7 +98,8 @@ class ReportProductsCard extends StatelessWidget {
           child: Row(
             children: <Widget>[
               Expanded(
-                  child: Text(l.reportsPartLoadError, style: AppTextStyles.caption.copyWith(color: AppColors.warning))),
+                  child: Text(l.reportsPartLoadError,
+                      style: AppTextStyles.caption.copyWith(color: AppColors.warning.ink(context)))),
               if (onRetry != null) Flexible(child: TextButton(onPressed: onRetry, child: Text(l.retry))),
             ],
           ),
@@ -179,7 +180,7 @@ class _ProductRow extends StatelessWidget {
               alignment: Alignment.center,
               child: Text(
                 product.name.isNotEmpty ? product.name[0].toUpperCase() : '?',
-                style: AppTextStyles.bodyStrong.copyWith(color: AppColors.brandTeal),
+                style: AppTextStyles.bodyStrong.copyWith(color: AppColors.brandTeal.ink(context)),
               ),
             ),
             const SizedBox(width: AppSpacing.md),

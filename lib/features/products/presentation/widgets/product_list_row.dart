@@ -162,7 +162,8 @@ class ProductSmallBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Text(label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color, fontWeight: FontWeight.w600)),
+          style:
+              Theme.of(context).textTheme.labelSmall?.copyWith(color: color.ink(context), fontWeight: FontWeight.w600)),
     );
   }
 }

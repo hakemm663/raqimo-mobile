@@ -78,7 +78,7 @@ class _WorkingLineState extends State<WorkingLine> with SingleTickerProviderStat
               Text(
                 headlineText,
                 style: theme.textTheme.bodySmall?.copyWith(
-                  color: streaming ? AppColors.brandTeal : theme.textTheme.bodySmall?.color,
+                  color: streaming ? AppColors.brandTeal.ink(context) : theme.textTheme.bodySmall?.color,
                 ),
               ),
               if (widget.steps.isNotEmpty) ...<Widget>[
@@ -148,7 +148,7 @@ class _StepRow extends StatelessWidget {
           Flexible(
             child: Text(
               isError ? '${step.label} — ${AppLocalizations.of(context)!.aiStepFailed}' : step.summary ?? step.label,
-              style: theme.textTheme.bodySmall?.copyWith(color: color, fontSize: 12),
+              style: theme.textTheme.bodySmall?.copyWith(color: color.ink(context), fontSize: 12),
             ),
           ),
         ],

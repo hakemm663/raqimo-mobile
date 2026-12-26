@@ -47,21 +47,21 @@ class ReportCustomersCard extends StatelessWidget {
               ],
             ),
           ),
-          ..._buildContent(l, isDark),
+          ..._buildContent(context, l, isDark),
         ],
       ),
     );
   }
 
-  List<Widget> _buildContent(AppLocalizations l, bool isDark) => switch (customersResult) {
+  List<Widget> _buildContent(BuildContext context, AppLocalizations l, bool isDark) => switch (customersResult) {
         CardErr<List<TopCustomer>>() => <Widget>[
             Padding(
               padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
               child: Row(
                 children: <Widget>[
                   Expanded(
-                    child:
-                        Text(l.reportsPartLoadError, style: AppTextStyles.caption.copyWith(color: AppColors.warning)),
+                    child: Text(l.reportsPartLoadError,
+                        style: AppTextStyles.caption.copyWith(color: AppColors.warning.ink(context))),
                   ),
                   if (onRetry != null) Flexible(child: TextButton(onPressed: onRetry, child: Text(l.retry))),
                 ],
@@ -137,7 +137,7 @@ class _CustomerRow extends StatelessWidget {
                     Text(
                       '${l.outstanding}: '
                       '${formatMoney(customer.outstanding, currencyCode: currencyCode)}',
-                      style: AppTextStyles.caption.copyWith(color: AppColors.warning),
+                      style: AppTextStyles.caption.copyWith(color: AppColors.warning.ink(context)),
                       maxLines: 1,
                     ),
                   ] else ...<Widget>[

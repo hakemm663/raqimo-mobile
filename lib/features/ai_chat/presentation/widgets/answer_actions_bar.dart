@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/share_origin.dart';
@@ -45,8 +44,7 @@ class _AnswerActionsBarState extends State<AnswerActionsBar> {
       offset: Offset(Directionality.of(context) == TextDirection.rtl ? 14 : -14, 0),
       child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
         _button(_copied ? Icons.check_rounded : Icons.copy_rounded, l.aiCopyAnswer, _copy, on: _copied),
-        _button(Icons.ios_share_rounded, l.aiShareAnswer,
-            () => Share.share(widget.text, sharePositionOrigin: shareOrigin(context))),
+        _button(Icons.ios_share_rounded, l.aiShareAnswer, () => shareText(context, widget.text)),
         ValueListenableBuilder<String?>(
           valueListenable: widget.tts,
           builder: (_, String? reading, __) {

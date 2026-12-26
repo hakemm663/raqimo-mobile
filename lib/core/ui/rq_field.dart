@@ -112,7 +112,7 @@ class RqField extends StatelessWidget {
             hintText: hint,
             hintStyle: AppTextStyles.body.copyWith(color: secondary),
             errorText: hasError ? errorText : null,
-            errorStyle: AppTextStyles.caption.copyWith(color: AppColors.negative),
+            errorStyle: AppTextStyles.caption.copyWith(color: AppColors.negative.ink(context)),
             prefixIcon: prefixIcon == null ? null : Icon(prefixIcon, size: 20, color: secondary),
             suffixIcon: suffix,
             contentPadding: const EdgeInsets.symmetric(

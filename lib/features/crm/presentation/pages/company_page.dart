@@ -295,7 +295,7 @@ class _Figure extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MergeSemantics(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-          Text(value, style: AppTextStyles.title.copyWith(color: color)),
+          Text(value, style: AppTextStyles.title.copyWith(color: color.ink(context))),
           Text(localDigits(label), style: Theme.of(context).textTheme.bodySmall),
         ]),
       );

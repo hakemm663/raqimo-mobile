@@ -277,7 +277,7 @@ class _ViewState extends State<_View> {
                     onPressed: _toEnd,
                     style: IconButton.styleFrom(
                       backgroundColor: Theme.of(context).colorScheme.surface,
-                      foregroundColor: AppColors.brandTeal,
+                      foregroundColor: AppColors.brandTeal.ink(context),
                       minimumSize: const Size(48, 48),
                     ),
                     icon: const Icon(Icons.arrow_downward_rounded),

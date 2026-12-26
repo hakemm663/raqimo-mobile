@@ -52,7 +52,8 @@ class ReportCard<T> extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         switch (result) {
           CardErr<T>() => Row(children: <Widget>[
-              Expanded(child: Text(l.reportsPartLoadError, style: soft.copyWith(color: AppColors.warning))),
+              Expanded(
+                  child: Text(l.reportsPartLoadError, style: soft.copyWith(color: AppColors.warning.ink(context)))),
               Flexible(child: TextButton(onPressed: onRetry, child: Text(l.retry))),
             ]),
           CardOk<T>(:final T data) => body(data) ?? Text(empty, style: soft),

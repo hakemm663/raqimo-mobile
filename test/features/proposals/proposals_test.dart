@@ -332,7 +332,7 @@ void main() {
     await tester.enterText(find.byType(TextField).at(first + 2), '12500');
     await tester.pumpAndSettle();
     await _save(tester, 'prop_line_dark');
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.textContaining('Save ·'));
     await tester.pumpAndSettle();
     await _save(tester, 'prop_form_dark');
     await tester.tap(find.textContaining('Save draft'));

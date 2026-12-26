@@ -12379,6 +12379,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Website'**
   String get coOpenSite;
+
+  /// No description provided for @hubGroupCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers and deals'**
+  String get hubGroupCustomers;
+
+  /// No description provided for @hubGroupStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders and delivery'**
+  String get hubGroupStore;
+
+  /// No description provided for @hubGroupTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team'**
+  String get hubGroupTeam;
+
+  /// No description provided for @hubGroupMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money and reports'**
+  String get hubGroupMoney;
+
+  /// No description provided for @hubGroupBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Your business'**
+  String get hubGroupBusiness;
+
+  /// No description provided for @hubGroupWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Your work'**
+  String get hubGroupWork;
+
+  /// No description provided for @invWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When should they pay?'**
+  String get invWhen;
+
+  /// No description provided for @invInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String invInDays(String count);
+
+  /// No description provided for @invOtherDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Another date'**
+  String get invOtherDate;
+
+  /// No description provided for @invDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String invDueOn(String date);
+
+  /// No description provided for @invWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you sell?'**
+  String get invWhat;
+
+  /// No description provided for @invWhatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a product or write a line. The total appears above.'**
+  String get invWhatHint;
+
+  /// No description provided for @invForWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is it for?'**
+  String get invForWho;
+
+  /// No description provided for @invDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount, tax and notes'**
+  String get invDetails;
+
+  /// No description provided for @invCreateAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create · {amount}'**
+  String invCreateAmount(String amount);
+
+  /// No description provided for @invNoEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'No email saved'**
+  String get invNoEmail;
+
+  /// No description provided for @invNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone number saved'**
+  String get invNoPhone;
+
+  /// No description provided for @invRemindBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gets a reminder with the invoice link.'**
+  String invRemindBody(String name);
+
+  /// No description provided for @invPdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice PDF'**
+  String get invPdfTitle;
+
+  /// No description provided for @invPdfSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to this phone'**
+  String get invPdfSave;
+
+  /// No description provided for @invPdfSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF saved'**
+  String get invPdfSaved;
+
+  /// No description provided for @invPdfSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF could not be saved. Try sharing it.'**
+  String get invPdfSaveFailed;
+
+  /// No description provided for @invShareApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with another app'**
+  String get invShareApps;
+
+  /// No description provided for @invSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search number or customer'**
+  String get invSearch;
+
+  /// No description provided for @invNoneFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices match'**
+  String get invNoneFound;
+
+  /// No description provided for @custEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit customer'**
+  String get custEdit;
+
+  /// No description provided for @custName.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer name'**
+  String get custName;
+
+  /// No description provided for @custCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get custCompany;
+
+  /// No description provided for @custAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get custAddress;
+
+  /// No description provided for @custTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax number'**
+  String get custTax;
+
+  /// No description provided for @custContact.
+  ///
+  /// In en, this message translates to:
+  /// **'How to reach them'**
+  String get custContact;
+
+  /// No description provided for @custBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'On their invoices'**
+  String get custBilling;
+
+  /// No description provided for @custImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from phone contacts'**
+  String get custImport;
+
+  /// No description provided for @custNoContactsAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo can\'t open your contacts. Allow it in the phone\'s settings.'**
+  String get custNoContactsAccess;
+
+  /// No description provided for @custContactsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contacts could not be opened.'**
+  String get custContactsFailed;
+
+  /// No description provided for @custSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer saved'**
+  String get custSaved;
+
+  /// No description provided for @custLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this customer'**
+  String get custLoadError;
+
+  /// No description provided for @custOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'Owes you'**
+  String get custOwes;
+
+  /// No description provided for @custInvoiced.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get custInvoiced;
+
+  /// No description provided for @custNoInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices for this customer yet'**
+  String get custNoInvoices;
+
+  /// No description provided for @custNewInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'New invoice'**
+  String get custNewInvoice;
+
+  /// No description provided for @custRemindText.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi {name}, a friendly reminder that {amount} is still to pay. Thank you.'**
+  String custRemindText(String name, String amount);
+
+  /// No description provided for @custHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi {name}'**
+  String custHello(String name);
+
+  /// No description provided for @invRemindFromYou.
+  ///
+  /// In en, this message translates to:
+  /// **'From your business number'**
+  String get invRemindFromYou;
+
+  /// No description provided for @invRemindOpensMail.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens your email app, ready to send'**
+  String get invRemindOpensMail;
+
+  /// No description provided for @invRemindOpensSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens your messages app, ready to send'**
+  String get invRemindOpensSms;
+
+  /// No description provided for @invSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Text message'**
+  String get invSms;
+
+  /// No description provided for @myHrEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your file isn\'t ready yet'**
+  String get myHrEmptyTitle;
+
+  /// No description provided for @myHrEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your manager to add you in Team.'**
+  String get myHrEmptyBody;
+
+  /// No description provided for @myHrError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your file'**
+  String get myHrError;
+
+  /// No description provided for @myHrNoShift.
+  ///
+  /// In en, this message translates to:
+  /// **'No shift yet'**
+  String get myHrNoShift;
+
+  /// No description provided for @myHrWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift and leave'**
+  String get myHrWork;
+
+  /// No description provided for @myHrDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract and documents'**
+  String get myHrDocuments;
+
+  /// No description provided for @myHrGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'My goals'**
+  String get myHrGoals;
+
+  /// No description provided for @filterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get filterOpen;
+
+  /// No description provided for @myHrDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String myHrDaysLeft(String count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

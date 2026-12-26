@@ -132,8 +132,8 @@ class _Figure extends StatelessWidget {
                 color: pct == 0
                     ? soft
                     : (pct > 0) == moreIsGood
-                        ? AppColors.positive
-                        : AppColors.warning),
+                        ? AppColors.positive.ink(context)
+                        : AppColors.warning.ink(context)),
           ),
       ]),
     );

@@ -129,7 +129,7 @@ class _Loaded extends StatelessWidget {
         Text(
           l.teamYouAreFrom(_formatDistance(l, d), l.teamRadiusMeters(workplace.radiusM)),
           style: AppTextStyles.caption.copyWith(
-            color: d <= workplace.radiusM ? AppColors.positive : AppColors.warning,
+            color: d <= workplace.radiusM ? AppColors.positive.ink(context) : AppColors.warning.ink(context),
           ),
         ),
       ],

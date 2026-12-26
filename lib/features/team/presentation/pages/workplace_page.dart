@@ -252,7 +252,8 @@ class _Controls extends StatelessWidget {
         Row(children: <Widget>[
           Text(l.teamRadius, style: AppTextStyles.bodyStrong),
           const Spacer(),
-          Text(l.teamRadiusMeters(radius), style: AppTextStyles.bodyStrong.copyWith(color: AppColors.info)),
+          Text(l.teamRadiusMeters(radius),
+              style: AppTextStyles.bodyStrong.copyWith(color: AppColors.info.ink(context))),
         ]),
         Slider(
           value: radius.toDouble(),

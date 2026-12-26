@@ -240,7 +240,8 @@ class _CompanyCard extends StatelessWidget {
     Widget money(String label, double value, Color color) =>
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
           Text(label, style: AppTextStyles.caption),
-          Text(formatMoney(value, currencyCode: currency), style: AppTextStyles.bodyStrong.copyWith(color: color)),
+          Text(formatMoney(value, currencyCode: currency),
+              style: AppTextStyles.bodyStrong.copyWith(color: color.ink(context))),
         ]);
     return RqCard(
       onTap: onTap,

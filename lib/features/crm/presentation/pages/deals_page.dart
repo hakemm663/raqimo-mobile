@@ -147,7 +147,7 @@ class _ViewState extends State<_View> {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
               child: Text(localDigits(l.crmLateDeals(p.late)),
-                  style: AppTextStyles.body.copyWith(color: AppColors.warning))),
+                  style: AppTextStyles.body.copyWith(color: AppColors.warning.ink(context)))),
         ])),
       pageBox(who),
       pageBox(RqSearchField(
@@ -228,9 +228,9 @@ class _DealCard extends StatelessWidget {
             Text(formatMoney(d.value, currencyCode: d.currency), style: AppTextStyles.title),
             if (d.stage.isOpen && d.expectedClose != null)
               Text(relativeDay(l, d.expectedClose!),
-                  style: AppTextStyles.caption.copyWith(color: late ? AppColors.warning : null))
+                  style: AppTextStyles.caption.copyWith(color: late ? AppColors.warning.ink(context) : null))
             else if (d.stage == DealStage.won && d.invoiceId == null)
-              Text(l.crmNotInvoiced, style: AppTextStyles.caption.copyWith(color: AppColors.warning)),
+              Text(l.crmNotInvoiced, style: AppTextStyles.caption.copyWith(color: AppColors.warning.ink(context))),
           ],
         ),
         const SizedBox(height: AppSpacing.md),

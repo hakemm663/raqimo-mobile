@@ -67,7 +67,7 @@ abstract final class RqDialog {
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: TextButton.styleFrom(
-              foregroundColor: destructive ? AppColors.negative : AppColors.brand,
+              foregroundColor: destructive ? AppColors.negative.ink(context) : AppColors.brand.ink(context),
             ),
             child: Text(confirmLabel),
           ),

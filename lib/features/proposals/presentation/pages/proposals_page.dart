@@ -191,7 +191,7 @@ class _ProposalCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           Text(deadline,
               style: AppTextStyles.caption
-                  .copyWith(color: (p.daysLeft(DateTime.now()) ?? 9) <= 2 ? AppColors.warning : null)),
+                  .copyWith(color: (p.daysLeft(DateTime.now()) ?? 9) <= 2 ? AppColors.warning.ink(context) : null)),
         ],
       ]),
     );

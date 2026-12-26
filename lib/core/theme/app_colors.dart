@@ -43,7 +43,7 @@ abstract final class AppColors {
   static const Color darkTextSecondary = Color(0xFFA1A1AA); // zinc-400
   static const Color darkTextTertiary = Color(0xFF52525B); // zinc-600
   static const Color lightTextPrimary = Color(0xFF0B1220); // ink
-  static const Color lightTextSecondary = Color(0xFF71717A); // zinc-500
+  static const Color lightTextSecondary = Color(0xFF62626B); // 4.5:1 also on the grey page and on fields
 
   // Semantic — financial states (always pair with a text label/icon).
   // rose-400/500 and amber-400/500/600, matching the web app exactly.
@@ -128,4 +128,20 @@ abstract final class AppColors {
   static const Color instagramTheirsDark = Color(0xFF25282D);
   static const Color instagramTheirsLight = Color(0xFFEFEFEF);
   static const Color instagramAccent = Color(0xFF7638FA);
+}
+
+/// The accents are made for the dark app. As text on white they are too light to
+/// read (the green has 1.9:1), so light pages write them in a darker tone.
+extension TextInk on Color {
+  Color ink(BuildContext context) => Theme.of(context).brightness == Brightness.dark ? this : onLight;
+
+  /// At least 4.5:1 on white and on the grey of light pages.
+  Color get onLight => switch (this) {
+        AppColors.positive => const Color(0xFF047857),
+        AppColors.brandTeal => const Color(0xFF0E6F8A),
+        AppColors.warning => const Color(0xFFA84B05),
+        AppColors.brandBlue => const Color(0xFF1B5FC1),
+        AppColors.negative => const Color(0xFFBE123C),
+        _ => this,
+      };
 }

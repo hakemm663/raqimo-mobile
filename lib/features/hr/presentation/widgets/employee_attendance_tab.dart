@@ -61,13 +61,16 @@ class _Row extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
             Text('${formatWeekday(day.date)} · ${formatDayMonth(day.date)}', style: AppTextStyles.bodyStrong),
             const SizedBox(height: AppSpacing.xxs),
-            Text(inOut, style: AppTextStyles.caption.copyWith(color: day.missingClockOut ? AppColors.warning : soft)),
+            Text(inOut,
+                style:
+                    AppTextStyles.caption.copyWith(color: day.missingClockOut ? AppColors.warning.ink(context) : soft)),
           ]),
         ),
         const SizedBox(width: AppSpacing.sm),
         Text(
           durationText(l, Duration(minutes: day.workedMinutes)),
-          style: AppTextStyles.bodyStrong.copyWith(color: day.missingClockOut ? AppColors.warning : AppColors.positive),
+          style: AppTextStyles.bodyStrong
+              .copyWith(color: day.missingClockOut ? AppColors.warning.ink(context) : AppColors.positive.ink(context)),
         ),
       ]),
     );

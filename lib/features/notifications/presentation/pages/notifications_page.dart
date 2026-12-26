@@ -113,7 +113,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                       child: Text(
                         label,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppColors.brand,
+                              color: AppColors.brand.ink(context),
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.6,
                             ),
@@ -247,8 +247,8 @@ class _NotificationCard extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return Dismissible(
       key: ValueKey<String>('notif-${n.id}'),
-      background: _swipeBackground(l, Alignment.centerLeft),
-      secondaryBackground: _swipeBackground(l, Alignment.centerRight),
+      background: _swipeBackground(context, l, Alignment.centerLeft),
+      secondaryBackground: _swipeBackground(context, l, Alignment.centerRight),
       confirmDismiss: (_) async {
         unawaited(context.read<NotificationsCubit>().markRead(n.id));
         return false; // keep the row, now shown as read
@@ -257,7 +257,7 @@ class _NotificationCard extends StatelessWidget {
     );
   }
 
-  Widget _swipeBackground(AppLocalizations l, Alignment alignment) => Container(
+  Widget _swipeBackground(BuildContext context, AppLocalizations l, Alignment alignment) => Container(
         alignment: alignment,
         padding: const EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
@@ -269,7 +269,8 @@ class _NotificationCard extends StatelessWidget {
           children: <Widget>[
             const Icon(Icons.done_all_rounded, size: 18, color: AppColors.positive),
             const SizedBox(width: 6),
-            Text(l.notifMarkReadAction, style: const TextStyle(color: AppColors.positive, fontWeight: FontWeight.w600)),
+            Text(l.notifMarkReadAction,
+                style: TextStyle(color: AppColors.positive.ink(context), fontWeight: FontWeight.w600)),
           ],
         ),
       );

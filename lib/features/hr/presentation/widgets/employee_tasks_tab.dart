@@ -8,7 +8,7 @@ import '../../../workspace/domain/entities/workspace_entities.dart';
 import '../cubit/employee_state.dart';
 import 'employee_section.dart';
 
-/// This person's open tasks; a row opens /tasks/<id>.
+/// This person's open tasks; a row opens `/tasks/<id>`.
 class EmployeeTasksTab extends StatelessWidget {
   const EmployeeTasksTab({required this.section, super.key});
   final Section<List<WorkTask>> section;

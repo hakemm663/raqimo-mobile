@@ -1,22 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../theme/app_text_styles.dart';
 
 /// The coloured container behind an icon in lists, tiles and cards. [color]
 /// carries the meaning (blue money in, amber late or out, teal waiting, green
-/// done). Shows an [icon], or up to two letters in [initials].
+/// done). Shows an [icon], up to two letters in [initials], or the logo of another
+/// app from an [svg] file, in its own colours.
 class RqIconTile extends StatelessWidget {
   const RqIconTile({
     required this.color,
     this.icon,
     this.initials,
+    this.svg,
     this.size = 40,
     super.key,
-  }) : assert((icon == null) != (initials == null), 'Give an icon or initials, not both');
+  }) : assert(
+          (icon == null ? 0 : 1) + (initials == null ? 0 : 1) + (svg == null ? 0 : 1) == 1,
+          'Give one of icon, initials, svg',
+        );
 
   final Color color;
   final IconData? icon;
   final String? initials;
+  final String? svg;
   final double size;
 
   @override
@@ -42,13 +49,15 @@ class RqIconTile extends StatelessWidget {
           ),
           border: Border.all(color: color.withValues(alpha: 0.30)),
         ),
-        child: icon != null
-            ? Icon(icon, size: size * 0.5, color: ink)
-            : Text(
-                initials!,
-                textScaler: TextScaler.noScaling,
-                style: AppTextStyles.bodyStrong.copyWith(color: ink, fontSize: size * 0.34),
-              ),
+        child: switch ((icon, svg)) {
+          (final IconData icon, _) => Icon(icon, size: size * 0.5, color: ink),
+          (_, final String svg) => SvgPicture.asset(svg, width: size * 0.56, height: size * 0.56),
+          _ => Text(
+              initials!,
+              textScaler: TextScaler.noScaling,
+              style: AppTextStyles.bodyStrong.copyWith(color: ink, fontSize: size * 0.34),
+            ),
+        },
       ),
     );
   }
