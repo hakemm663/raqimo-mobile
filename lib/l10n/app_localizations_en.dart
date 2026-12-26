@@ -1283,7 +1283,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ppSection1Body =>
-      'Raqimo collects information you provide directly:\n\n• Account data — your name, email address, and password when you create an account.\n• Business data — your business name, logo, tax number, and payment details you enter.\n• Transaction data — invoices, expenses, customers, products, and payments you create inside the app.\n• Device data — your device type, operating system version, and a push-notification token (FCM) so we can deliver alerts.';
+      'Raqimo collects information you provide directly:\n\n• Account data — your name, email address, phone number, and password.\n• Business data — your business name, logo, tax number, and payment details you enter.\n• Transaction data — invoices, expenses, customers, products, and payments you create inside the app.\n• Device data — your device type, operating system version, and a push-notification token (FCM) so we can deliver alerts.\n• Location — read when an employee clocks in, during a delivery they started, and when you set your workplace from where you are. Never in the background.\n• Messages — questions you ask Raqimo AI, and customer chats from the WhatsApp, Instagram, and Messenger accounts you connect.\n• Photos — receipts, logos, and pictures you choose to send.\n• Contacts — only the person you pick when you add a customer.\n• Voice — your phone\'s speech service turns what you say into text. We do not store the audio.\n• Usage and crash data — which parts of the app are used, and technical reports when it fails.';
 
   @override
   String get ppSection2Title => '2. How We Use Your Information';
@@ -1304,7 +1304,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ppSection4Body =>
-      'Raqimo integrates with the following third parties:\n\n• Supabase — database and authentication.\n• Firebase Cloud Messaging — push notifications.\n• Paymob — subscription billing (card data never touches our servers).\n• Google Sign-In / Apple Sign-In — optional OAuth login.\n\nEach third party has its own privacy policy which governs the data they process.';
+      'Raqimo integrates with the following third parties:\n\n• Supabase — database and authentication.\n• Google Firebase — push notifications, usage statistics, and crash reports.\n• Groq — processes what you ask Raqimo AI to prepare an answer.\n• Meta — delivers WhatsApp, Instagram, and Messenger chats when you connect them.\n• OpenStreetMap services — maps and address search.\n• Paymob — subscription billing (card data never touches our servers).\n• Google Sign-In / Apple Sign-In — optional OAuth login.\n\nEach third party has its own privacy policy which governs the data they process.';
 
   @override
   String get ppSection5Title => '5. Data Retention';
@@ -1342,7 +1342,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Questions, requests, or complaints about this privacy policy:\n\nEmail: raqimosupport@gmail.com\nWebsite: www.raqmio.com';
 
   @override
-  String get ppLastUpdated => 'Last updated: 1 October 2025';
+  String get ppLastUpdated => 'Last updated: 26 December 2026';
 
   @override
   String get homeSendReminderPrompt => 'Draft a payment reminder for my most overdue customer and help me send it.';
