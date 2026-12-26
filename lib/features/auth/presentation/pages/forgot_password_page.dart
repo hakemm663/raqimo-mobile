@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/widgets/app_snackbar.dart';
-import '../../../../core/widgets/gradient_button.dart';
+import '../../../../core/ui/ui.dart';
 import '../cubit/forgot_password_cubit.dart';
 import '../widgets/auth_shell.dart';
 import '../widgets/auth_text_field.dart';
@@ -78,7 +78,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
               ),
             ),
             const SizedBox(height: 20),
-            GradientButton(
+            RqButton.primary(
               label: AppLocalizations.of(context)!.authSendOtp,
               loading: state is FormSubmitting,
               onPressed: _submit,

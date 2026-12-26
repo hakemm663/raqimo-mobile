@@ -10,7 +10,7 @@ import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/app_snackbar.dart';
-import '../../../../core/widgets/gradient_button.dart';
+import '../../../../core/ui/ui.dart';
 import '../../../../core/widgets/shake_widget.dart';
 import '../cubit/auth_cubit.dart';
 import '../cubit/forgot_password_cubit.dart';
@@ -158,7 +158,7 @@ class _OtpViewState extends State<_OtpView> {
           const SizedBox(height: 28),
           BlocBuilder<OtpVerificationCubit, FormSubmissionState>(
             builder: (BuildContext context, FormSubmissionState state) {
-              return GradientButton(
+              return RqButton.primary(
                 label: AppLocalizations.of(context)!.authContinue,
                 loading: state is FormSubmitting,
                 onPressed: codeComplete ? _verify : null,
@@ -202,7 +202,7 @@ class _SuccessBanner extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: AppTextStyles.body.copyWith(color: AppColors.positive),
+              style: AppTextStyles.body.copyWith(color: AppColors.positive.ink(context)),
             ),
           ),
         ],

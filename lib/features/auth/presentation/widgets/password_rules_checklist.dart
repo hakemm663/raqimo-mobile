@@ -64,7 +64,7 @@ class PasswordRulesChecklist extends StatelessWidget {
                             child: Text(
                               _text(AppLocalizations.of(context)!, rule),
                               style: theme.textTheme.bodySmall?.copyWith(
-                                color: ok ? AppColors.positive : mutedColor,
+                                color: ok ? AppColors.positive.ink(context) : mutedColor,
                               ),
                             ),
                           ),

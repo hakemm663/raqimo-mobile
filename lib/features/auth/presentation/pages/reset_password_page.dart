@@ -7,7 +7,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/utils/password_rules.dart';
 import '../../../../core/widgets/app_snackbar.dart';
-import '../../../../core/widgets/gradient_button.dart';
+import '../../../../core/ui/ui.dart';
 import '../cubit/auth_cubit.dart';
 import '../cubit/reset_password_cubit.dart';
 import '../widgets/auth_shell.dart';
@@ -126,7 +126,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
           const SizedBox(height: 24),
           BlocBuilder<ResetPasswordCubit, FormSubmissionState>(
             builder: (BuildContext context, FormSubmissionState state) {
-              return GradientButton(
+              return RqButton.primary(
                 label: AppLocalizations.of(context)!.authUpdatePassword,
                 loading: state is FormSubmitting,
                 onPressed: _submit,
