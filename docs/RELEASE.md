@@ -1,8 +1,8 @@
 # Raqimo mobile — release checklist (Google Play + App Store)
 
 Bundle / application id: `com.raqimo.app` (Android and iOS). Version comes from
-`pubspec.yaml` (`version: <name>+<build>`); bump the build number for every
-store upload.
+`pubspec.yaml` (`version: <name>+<build>`); the workflows set the build
+number themselves.
 
 ## 1. Build-time configuration (never committed)
 
@@ -90,14 +90,17 @@ flutter build apk --debug --dart-define-from-file=dart_defines.prod.json
 3. Build: `flutter build appbundle --release --flavor prod --dart-define-from-file=dart_defines.prod.json`
 4. Upload `build/app/outputs/bundle/release/app-prod-release.aab`. Enable Play App
    Signing.
-5. Data safety form: account (email, name), business & financial records
-   the user enters, photos only when the user attaches a receipt/logo,
-   microphone only for voice input, push token. Data is encrypted in transit,
+5. Data safety form: account (email, name, phone), business & financial records
+   the user enters, customer messages, photos only when the user attaches a
+   receipt/logo, contacts only when one is picked as a customer, microphone only
+   for voice input, precise location only at clock-in and during an active
+   delivery, push token, usage data of Firebase Analytics. Data is encrypted in transit,
    the user can delete their account in-app (Profile → Account → Delete).
 
 Permissions declared: `INTERNET`, `RECORD_AUDIO` (voice input in Raqimo AI),
-`POST_NOTIFICATIONS` (Android 13+ alerts). The camera is opened through the
-system picker, so no `CAMERA` permission is needed.
+`POST_NOTIFICATIONS` (Android 13+ alerts), `READ_CONTACTS` (pick a customer),
+`ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` (clock-in, active delivery). `CAMERA` comes with
+`mobile_scanner` (cashier barcodes).
 
 ## 3. iOS flavors (`dev` / `prod`)
 
@@ -187,13 +190,34 @@ from `flutter run` (debug key) or from Google Play (Google's key) has to be remo
 ## 5. Production
 
 After the testers' build is approved: PR `development` -> `main`. The merge runs
-`release.yml`: every check, then a signed AAB with its mapping and symbols, and a GitHub
-Release `v<version>`. Nothing uploads to Google Play by itself. The owner does it:
+`release.yml`: every check, a signed AAB, the upload to Google Play, and a GitHub Release
+`v<version>` with the AAB, mapping and symbols kept as an artifact.
 
-1. Raise `version` in `pubspec.yaml` before the PR. Play refuses a build number (`+N`) it has seen.
-2. GitHub -> Actions -> Release -> the run -> Artifacts: download `raqimo-v<version>`.
-3. Play Console -> Production -> Create new release: upload `app-prod-release.aab`.
-4. Paste the texts of `docs/store/` and upload its pictures.
+Before the PR:
+
+1. Raise the version name in `pubspec.yaml`. The build number is `100 + run number`.
+2. Write what is new in `android/fastlane/metadata/android/{en-US,ar}/changelogs/default.txt`
+   (500 characters at most).
+
+**The track** is the repository variable `PLAY_TRACK`: `alpha` is the closed test, `production`
+is everyone. Without the variable the AAB is built but not uploaded.
+`gh variable set PLAY_TRACK --body alpha`
+
+Google opens production only after a closed test with 12 testers for 14 days. Until then an
+upload to `production` is refused.
+
+**Who uploads:** the service account of the secret `FIREBASE_SERVICE_ACCOUNT`. Set up once:
+
+1. Google Cloud, project `hasebha-b398b`: enable the Google Play Android Developer API.
+2. Play Console -> Users and permissions -> Invite new users: the account's e-mail, for this
+   app only, with "View app information" and "Release apps to testing tracks". Add "Release to
+   production" on the day production opens.
+
+"Managed publishing" is on in Play Console: what Google approved goes live only after
+Publishing overview -> Publish.
+
+The store page (texts of `docs/store/listing.md`, pictures of `docs/store/`) is edited in Play
+Console, not by the workflow.
 
 ## 6. Google sign-in
 
