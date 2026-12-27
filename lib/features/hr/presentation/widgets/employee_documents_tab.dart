@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' show Either;
-import 'package:url_launcher/url_launcher.dart';
+import '../../../../core/utils/web_link.dart';
 import '../../../../core/error/failure_text.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -66,12 +66,8 @@ class _Row extends StatelessWidget {
     await r.fold(
       (Failure f) async => AppSnackbar.error(context, failureText(l, f)),
       (String url) async {
-        final Uri uri = Uri.parse(url);
-        if (await canLaunchUrl(uri)) {
-          await launchUrl(uri, mode: LaunchMode.externalApplication);
-        } else if (context.mounted) {
-          AppSnackbar.error(context, l.empDocOpenError);
-        }
+        final bool ok = await openWebLink(url);
+        if (!ok && context.mounted) AppSnackbar.error(context, l.empDocOpenError);
       },
     );
   }

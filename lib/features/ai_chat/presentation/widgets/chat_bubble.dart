@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 
 import '../../../../core/ui/ai_orb.dart';
+import '../../../../core/utils/web_link.dart';
 import 'answer_actions_bar.dart';
 import 'plan_card.dart';
 import 'source_chips.dart';
@@ -219,13 +220,15 @@ class _AnswerBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool dark = Theme.of(context).brightness == Brightness.dark;
-    final MarkdownConfig config = dark
-        ? MarkdownConfig.darkConfig.copy(configs: <WidgetConfig>[
-            const PreConfig(textStyle: TextStyle(fontSize: 13)),
-          ])
-        : MarkdownConfig.defaultConfig.copy(configs: <WidgetConfig>[
-            const PreConfig(textStyle: TextStyle(fontSize: 13)),
-          ]);
+    final MarkdownConfig config = (dark ? MarkdownConfig.darkConfig : MarkdownConfig.defaultConfig).copy(
+      configs: <WidgetConfig>[
+        const PreConfig(textStyle: TextStyle(fontSize: 13)),
+        const LinkConfig(onTap: openWebLink),
+        // An answer can repeat text a customer wrote. A picture loads by itself, and its
+        // address could carry business data to a stranger, so only its label is shown.
+        ImgConfig(builder: (String url, Map<String, String> attributes) => Text(attributes['alt'] ?? '')),
+      ],
+    );
 
     return MarkdownWidget(
       data: text,

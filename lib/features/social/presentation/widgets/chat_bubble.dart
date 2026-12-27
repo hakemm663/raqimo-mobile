@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/utils/web_link.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -188,7 +188,7 @@ class ChatBubble extends StatelessWidget {
     if (m.mediaUrl case final String url) {
       // Video, voice and PDF play in the browser: the app has no player.
       return InkWell(
-        onTap: () => launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView),
+        onTap: () => openWebLink(url, inApp: true),
         child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 48), child: row),
       );
     }

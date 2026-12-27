@@ -29,9 +29,9 @@ class _InvoicePdfSheetState extends State<InvoicePdfSheet> {
   Future<void> _share() async {
     final Rect from = shareOrigin(context);
     final String failed = AppLocalizations.of(context)!.pdfCouldNotBeCreated;
+    // Other apps show the name of the file, so it gets a real one.
+    final File file = File('${Directory.systemTemp.path}/${widget.name}');
     try {
-      // Other apps show the name of the file, so it gets a real one.
-      final File file = File('${Directory.systemTemp.path}/${widget.name}');
       await file.writeAsBytes(widget.bytes, flush: true);
       if (mounted) Navigator.of(context).pop();
       await SharePlus.instance.share(ShareParams(
@@ -41,6 +41,11 @@ class _InvoicePdfSheetState extends State<InvoicePdfSheet> {
       ));
     } catch (_) {
       if (mounted) AppSnackbar.error(context, failed);
+    } finally {
+      // The other app has its own copy; a customer's invoice does not stay behind.
+      try {
+        await file.delete();
+      } catch (_) {}
     }
   }
 

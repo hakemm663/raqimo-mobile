@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/utils/web_link.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/error/failure_text.dart';
 import '../../../../core/error/failures.dart';
@@ -35,10 +35,7 @@ class MyHrView extends StatelessWidget {
     final String failed = AppLocalizations.of(context)!.empDocOpenError;
     final String? url = await context.read<MyHrCubit>().documentUrl(id);
     if (url == null) return;
-    bool ok = false;
-    try {
-      ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-    } catch (_) {}
+    final bool ok = await openWebLink(url);
     if (!ok && context.mounted) AppSnackbar.error(context, failed);
   }
 
