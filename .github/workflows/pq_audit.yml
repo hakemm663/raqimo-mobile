@@ -1,0 +1,46 @@
+name: pq_audit
+
+# Lists the cryptography used in Dart, Kotlin, Java, Swift and pubspec.lock, and fails
+# on a critical finding (RSA or elliptic-curve key exchange). Findings go to
+# Security > Code scanning; the full list (CBOM) is kept as a build artifact.
+#
+# A file of its own, because the upload needs `security-events: write` and ci.yml only
+# reads. Not part of `ci-passed`.
+
+on:
+  push:
+    branches: [development, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cbom:
+    name: Cryptography list (pq_audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      security-events: write # upload SARIF only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      # Installed by version, not with `dart run`: a pull request could point its own
+      # pubspec.yaml at another package.
+      - run: dart pub global activate pq_audit 0.1.2
+      - run: >-
+          dart pub global run pq_audit
+          --cbom cbom.cdx.json --sarif pq_audit.sarif --fail-on critical
+      - if: always()
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: pq_audit.sarif
+          category: pq_audit
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cbom
+          path: cbom.cdx.json
