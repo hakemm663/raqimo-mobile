@@ -1151,7 +1151,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'This permanently deletes your account and every business you own — invoices, customers, expenses and payments. This cannot be undone.';
+      'This permanently deletes your account and every business you own — invoices, customers, expenses, payments and uploaded files. If you work for someone else\'s business, only your account is deleted and the business keeps its records and files. This cannot be undone.';
 
   @override
   String get deleteAccountAction => 'Delete account';
@@ -1311,7 +1311,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ppSection5Body =>
-      'We keep your data while your account is active.\n\nWhen you delete your account, your account, the businesses you own, and their records are deleted right away and cannot be restored. Copies in backups are removed later, when the backups expire. Uploaded files, such as receipt photos, are not removed automatically: email us and we will delete them.\n\nIf you are an employee, the work records belong to the business you work for. Ask the business to correct or delete them.';
+      'We keep your data while your account is active.\n\nWhen you delete your account, your account, the businesses you own, and their records are deleted right away and cannot be restored. Copies in backups are removed later, when the backups expire. Uploaded files, such as receipt photos, are removed too.\n\nIf you are an employee, only your own account is deleted. The work records and files belong to the business you work for, and the business keeps them. Ask the business to correct or delete them.';
 
   @override
   String get ppSection6Title => '6. Your Rights';
