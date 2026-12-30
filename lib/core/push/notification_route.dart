@@ -87,9 +87,12 @@ String notificationRoute({
       return entityId != null && entityId.isNotEmpty ? '/proposals/$entityId' : '/proposals';
     case 'social':
       return entityId != null && entityId.isNotEmpty ? '/messages/$entityId' : '/messages';
-    // Routes the backend can send that have no mobile page yet: budgets, social-publishing. They
-    // open the inbox so the tap is never a dead end.
     case 'budgets':
+      return '/budgets';
+    case 'recurring_invoices':
+      return entityId != null && entityId.isNotEmpty ? '/recurring-invoices/$entityId' : '/recurring-invoices';
+    // Routes the backend can send that have no mobile page yet: social-publishing. They
+    // open the inbox so the tap is never a dead end.
     case 'social-publishing':
       return '/notifications';
     default:

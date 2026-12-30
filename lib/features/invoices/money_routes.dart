@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../customers/domain/entities/customer.dart';
 import '../customers/presentation/pages/create_customer_page.dart';
 import '../customers/presentation/pages/customers_list_page.dart';
+import '../expenses/presentation/pages/budgets_page.dart';
 import '../expenses/presentation/pages/create_expense_page.dart';
 import '../expenses/presentation/pages/expenses_page.dart';
 import '../products/domain/entities/product.dart';
@@ -19,6 +20,9 @@ import '../products/presentation/cubit/products_cubit.dart';
 import '../products/presentation/pages/products_page.dart';
 import 'domain/entities/invoice_line_item.dart';
 import 'presentation/pages/create_invoice_page.dart';
+import 'presentation/pages/invoice_schedule_page.dart';
+import 'presentation/pages/invoice_schedules_page.dart';
+import 'presentation/pages/payment_reminders_page.dart';
 import 'presentation/pages/sales_page.dart';
 
 /// Full-screen routes of the Money features. They open above the tab bar, and
@@ -53,6 +57,14 @@ final List<RouteBase> moneyRoutes = <RouteBase>[
   ),
   _page('/expenses', const ExpensesPage()),
   _page('/expenses/new', const CreateExpensePage()),
+  _page('/budgets', const BudgetsPage()),
+  _page('/payment-reminders', const PaymentRemindersPage()),
+  _page('/recurring-invoices', const InvoiceSchedulesPage()),
+  GoRoute(
+    path: '/recurring-invoices/:id',
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: InvoiceSchedulePage(state.pathParameters['id']!)),
+  ),
 ];
 
 GoRoute _page(String path, Widget child) => GoRoute(

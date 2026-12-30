@@ -2,6 +2,21 @@ import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../features/expenses/data/datasources/budget_remote_data_source.dart';
+import '../../features/expenses/data/repositories/budget_repository_impl.dart';
+import '../../features/expenses/domain/repositories/budget_repository.dart';
+import '../../features/expenses/domain/usecases/budgets.dart';
+import '../../features/expenses/presentation/cubit/budget_cubits.dart';
+import '../../features/invoices/data/datasources/invoice_schedule_remote_data_source.dart';
+import '../../features/invoices/data/datasources/payment_reminder_remote_data_source.dart';
+import '../../features/invoices/data/repositories/invoice_schedule_repository_impl.dart';
+import '../../features/invoices/data/repositories/payment_reminder_repository_impl.dart';
+import '../../features/invoices/domain/repositories/invoice_schedule_repository.dart';
+import '../../features/invoices/domain/repositories/payment_reminder_repository.dart';
+import '../../features/invoices/domain/usecases/invoice_schedules.dart';
+import '../../features/invoices/domain/usecases/payment_reminders.dart';
+import '../../features/invoices/presentation/cubit/invoice_schedule_cubits.dart';
+import '../../features/invoices/presentation/cubit/payment_reminders_cubit.dart';
 import '../../features/ai_chat/data/datasources/ai_chat_remote_data_source.dart';
 import '../../features/ai_chat/data/repositories/ai_chat_repository_impl.dart';
 import '../../features/ai_chat/data/repositories/ai_prefs_repository_impl.dart';
@@ -332,7 +347,17 @@ void configureDependencies(SharedPreferences prefs) {
           getIt<RemindInvoice>()),
     )
     ..registerLazySingleton<RemindInvoice>(() => RemindInvoice(getIt()))
-    ..registerLazySingleton<GetInvoiceQuota>(() => GetInvoiceQuota(getIt()));
+    ..registerLazySingleton<GetInvoiceQuota>(() => GetInvoiceQuota(getIt()))
+    ..registerLazySingleton<InvoiceScheduleRepository>(
+        () => InvoiceScheduleRepositoryImpl(InvoiceScheduleRemoteDataSource(getIt())))
+    ..registerFactory(() => InvoiceSchedulesCubit(getIt(), GetInvoiceSchedules(getIt())))
+    ..registerFactoryParam<InvoiceScheduleCubit, String, void>((String id, _) =>
+        InvoiceScheduleCubit(getIt(), id, GetInvoiceSchedule(getIt()), ChangeInvoiceSchedule(getIt())))
+    ..registerFactory(() => RepeatInvoiceCubit(RepeatInvoice(getIt())))
+    ..registerLazySingleton<PaymentReminderRepository>(
+        () => PaymentReminderRepositoryImpl(PaymentReminderRemoteDataSource(getIt())))
+    ..registerFactory(
+        () => PaymentRemindersCubit(getIt(), GetPaymentReminders(getIt()), SaveReminderSettings(getIt())));
 
   // Payments feature (manual mark-as-paid — no gateway on invoices)
   getIt
@@ -429,7 +454,11 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerFactory<CreateExpenseCubit>(() => CreateExpenseCubit(getIt(), getIt(), getIt(), getIt()))
     ..registerLazySingleton<FixedCostsRepository>(() => FixedCostsRepositoryImpl(FixedCostsRemoteDataSource(getIt())))
     ..registerFactory(() => RegularCostsCubit(GetRegularCosts(getIt()), ChangeRegularCost(getIt())))
-    ..registerFactory(() => SalariesCubit(GetPayroll(getIt()), RecordPayroll(getIt())));
+    ..registerFactory(() => SalariesCubit(GetPayroll(getIt()), RecordPayroll(getIt())))
+    ..registerLazySingleton<BudgetRepository>(() => BudgetRepositoryImpl(BudgetRemoteDataSource(getIt())))
+    ..registerLazySingleton<GetMonthBudgets>(() => GetMonthBudgets(getIt()))
+    ..registerFactory(() => BudgetsCubit(getIt(), getIt(), ChangeBudget(getIt())))
+    ..registerFactory(() => BudgetHintCubit(getIt()));
 
   // Business profile / settings feature (edits the active business record)
   getIt

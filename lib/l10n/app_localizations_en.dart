@@ -7474,4 +7474,302 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shiftDeleted => 'Shift deleted';
+
+  @override
+  String get budgetsTitle => 'Budgets';
+
+  @override
+  String get budgetsHint => 'A limit for each month';
+
+  @override
+  String get budgetsLoadError => 'Couldn\'t load the budgets';
+
+  @override
+  String get budgetsEmptyTitle => 'Set a limit for the month';
+
+  @override
+  String get budgetsEmptyBody =>
+      'Raqimo shows what is left while you write an expense, and warns you before you pass it.';
+
+  @override
+  String get budgetAdd => 'Add a budget';
+
+  @override
+  String get budgetAll => 'All spending';
+
+  @override
+  String get budgetFor => 'Budget for';
+
+  @override
+  String get budgetAmount => 'Limit for a month';
+
+  @override
+  String get budgetWarnAt => 'Warn me when';
+
+  @override
+  String budgetWarnUsed(String percent) {
+    return '$percent is used';
+  }
+
+  @override
+  String get budgetOn => 'Budget is on';
+
+  @override
+  String get budgetOff => 'Off';
+
+  @override
+  String budgetLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String budgetOver(String amount) {
+    return '$amount over';
+  }
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return 'Spent $spent of $limit';
+  }
+
+  @override
+  String budgetPace(String amount) {
+    return 'At this pace: $amount by the end of the month';
+  }
+
+  @override
+  String get budgetsWithout => 'Spending without a budget';
+
+  @override
+  String get budgetsWithoutHint => 'This month';
+
+  @override
+  String get budgetDelete => 'Delete this budget?';
+
+  @override
+  String get budgetDeleteBody => 'Your expenses stay. Raqimo stops warning you about this limit.';
+
+  @override
+  String budgetAfterFine(String name, String amount) {
+    return '$name: $amount left after this';
+  }
+
+  @override
+  String budgetAfterNear(String name, String amount) {
+    return '$name is almost used: $amount left after this';
+  }
+
+  @override
+  String budgetAfterOver(String name, String amount) {
+    return '$name goes over its budget by $amount';
+  }
+
+  @override
+  String get schedTitle => 'Repeating invoices';
+
+  @override
+  String get schedHint => 'Made for you on their day';
+
+  @override
+  String get schedLoadError => 'Couldn\'t load the repeating invoices';
+
+  @override
+  String get schedEmptyTitle => 'No repeating invoices';
+
+  @override
+  String get schedEmptyBody => 'Open an invoice you send often and choose Repeat this invoice.';
+
+  @override
+  String get schedRepeat => 'Repeat this invoice';
+
+  @override
+  String schedSame(String number, String amount) {
+    return 'Same customer, lines and prices as $number. Total now: $amount.';
+  }
+
+  @override
+  String get schedName => 'Name for you';
+
+  @override
+  String get schedNameHint => 'Such as: Monthly care';
+
+  @override
+  String get schedFirst => 'Next invoice on';
+
+  @override
+  String get schedLast => 'Until (optional)';
+
+  @override
+  String get schedDue => 'Customer has to pay';
+
+  @override
+  String get schedDueSame => 'The same day';
+
+  @override
+  String schedDueDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Within $n days',
+      one: 'Within 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schedDraft => 'Let me check each one first';
+
+  @override
+  String get schedNotSent => 'Raqimo makes the invoice and tells you. You share it with the customer.';
+
+  @override
+  String get schedNoAnswer => 'No answer came back. Look at Repeating invoices before you try again.';
+
+  @override
+  String schedSaved(String date) {
+    return 'It repeats from $date';
+  }
+
+  @override
+  String schedNext(String date) {
+    return 'Next on $date';
+  }
+
+  @override
+  String schedEveryN(String every, String n) {
+    return '$every (× $n)';
+  }
+
+  @override
+  String get schedFailed => 'The last invoice could not be made. Raqimo tries again every day.';
+
+  @override
+  String get schedMade => 'Made so far';
+
+  @override
+  String get schedNoneMade => 'None yet';
+
+  @override
+  String get schedLines => 'What is on it';
+
+  @override
+  String get schedStop => 'Stop';
+
+  @override
+  String get schedGoOn => 'Start again';
+
+  @override
+  String get schedStopped => 'Stopped. No new invoice is made.';
+
+  @override
+  String get schedStarted => 'It repeats again';
+
+  @override
+  String get schedDelete => 'Delete this repeating invoice?';
+
+  @override
+  String get schedDeleteBody => 'The invoices it already made stay.';
+
+  @override
+  String get schedDeleted => 'Deleted';
+
+  @override
+  String get remTitle => 'Payment reminders';
+
+  @override
+  String get remHint => 'Sent to customers who have not paid';
+
+  @override
+  String get remLoadError => 'Couldn\'t load the reminders';
+
+  @override
+  String get remSwitch => 'Remind customers automatically';
+
+  @override
+  String get remReal =>
+      'These messages go to your real customers, with the invoice link, while an invoice is not paid.';
+
+  @override
+  String get remAskTitle => 'Write to real customers?';
+
+  @override
+  String remAskBody(String channels) {
+    return 'From today Raqimo writes by $channels to every customer with an unpaid invoice on the days you chose. You can turn it off at any time.';
+  }
+
+  @override
+  String get remAskYes => 'Turn on';
+
+  @override
+  String get remDays => 'When';
+
+  @override
+  String get remDaysHint => 'Up to 8 days, counted from the due date';
+
+  @override
+  String remBefore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days before',
+      one: '1 day before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remOnDay => 'On the due day';
+
+  @override
+  String remAfter(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remHow => 'How';
+
+  @override
+  String get remEmail => 'E-mail';
+
+  @override
+  String get remWhatsappSetup =>
+      'WhatsApp needs a number and a message approved by Meta. Neither is chosen for reminders yet.';
+
+  @override
+  String get remLanguage => 'Language of the message';
+
+  @override
+  String get remLog => 'What was sent';
+
+  @override
+  String get remLogEmpty => 'No reminders yet';
+
+  @override
+  String get remSent => 'Sent';
+
+  @override
+  String get remFailed => 'Not sent';
+
+  @override
+  String get remWaiting => 'Waiting';
+
+  @override
+  String get remNoEmail => 'No e-mail';
+
+  @override
+  String get remNoPhone => 'No phone';
+
+  @override
+  String get remSkipped => 'Skipped';
+
+  @override
+  String schedUntil(String date) {
+    return 'until $date';
+  }
 }

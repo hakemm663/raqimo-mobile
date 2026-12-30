@@ -4876,5 +4876,223 @@
   "shiftSaved": "Shift saved",
   "shiftDelete": "Delete this shift",
   "shiftDeleteConfirm": "People on this shift stay in the team, without a shift.",
-  "shiftDeleted": "Shift deleted"
+  "shiftDeleted": "Shift deleted",
+  "budgetsTitle": "Budgets",
+  "budgetsHint": "A limit for each month",
+  "budgetsLoadError": "Couldn't load the budgets",
+  "budgetsEmptyTitle": "Set a limit for the month",
+  "budgetsEmptyBody": "Raqimo shows what is left while you write an expense, and warns you before you pass it.",
+  "budgetAdd": "Add a budget",
+  "budgetAll": "All spending",
+  "budgetFor": "Budget for",
+  "budgetAmount": "Limit for a month",
+  "budgetWarnAt": "Warn me when",
+  "budgetWarnUsed": "{percent} is used",
+  "@budgetWarnUsed": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOn": "Budget is on",
+  "budgetOff": "Off",
+  "budgetLeft": "{amount} left",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "{amount} over",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSpentOf": "Spent {spent} of {limit}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPace": "At this pace: {amount} by the end of the month",
+  "@budgetPace": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsWithout": "Spending without a budget",
+  "budgetsWithoutHint": "This month",
+  "budgetDelete": "Delete this budget?",
+  "budgetDeleteBody": "Your expenses stay. Raqimo stops warning you about this limit.",
+  "budgetAfterFine": "{name}: {amount} left after this",
+  "@budgetAfterFine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAfterNear": "{name} is almost used: {amount} left after this",
+  "@budgetAfterNear": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAfterOver": "{name} goes over its budget by {amount}",
+  "@budgetAfterOver": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "schedTitle": "Repeating invoices",
+  "schedHint": "Made for you on their day",
+  "schedLoadError": "Couldn't load the repeating invoices",
+  "schedEmptyTitle": "No repeating invoices",
+  "schedEmptyBody": "Open an invoice you send often and choose Repeat this invoice.",
+  "schedRepeat": "Repeat this invoice",
+  "schedSame": "Same customer, lines and prices as {number}. Total now: {amount}.",
+  "@schedSame": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "schedName": "Name for you",
+  "schedNameHint": "Such as: Monthly care",
+  "schedFirst": "Next invoice on",
+  "schedLast": "Until (optional)",
+  "schedDue": "Customer has to pay",
+  "schedDueSame": "The same day",
+  "schedDueDays": "{n, plural, one{Within 1 day} other{Within {n} days}}",
+  "@schedDueDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "schedDraft": "Let me check each one first",
+  "schedNotSent": "Raqimo makes the invoice and tells you. You share it with the customer.",
+  "schedNoAnswer": "No answer came back. Look at Repeating invoices before you try again.",
+  "schedSaved": "It repeats from {date}",
+  "@schedSaved": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "schedNext": "Next on {date}",
+  "@schedNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "schedEveryN": "{every} (× {n})",
+  "@schedEveryN": {
+    "placeholders": {
+      "every": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "schedFailed": "The last invoice could not be made. Raqimo tries again every day.",
+  "schedMade": "Made so far",
+  "schedNoneMade": "None yet",
+  "schedLines": "What is on it",
+  "schedStop": "Stop",
+  "schedGoOn": "Start again",
+  "schedStopped": "Stopped. No new invoice is made.",
+  "schedStarted": "It repeats again",
+  "schedDelete": "Delete this repeating invoice?",
+  "schedDeleteBody": "The invoices it already made stay.",
+  "schedDeleted": "Deleted",
+  "remTitle": "Payment reminders",
+  "remHint": "Sent to customers who have not paid",
+  "remLoadError": "Couldn't load the reminders",
+  "remSwitch": "Remind customers automatically",
+  "remReal": "These messages go to your real customers, with the invoice link, while an invoice is not paid.",
+  "remAskTitle": "Write to real customers?",
+  "remAskBody": "From today Raqimo writes by {channels} to every customer with an unpaid invoice on the days you chose. You can turn it off at any time.",
+  "@remAskBody": {
+    "placeholders": {
+      "channels": {
+        "type": "String"
+      }
+    }
+  },
+  "remAskYes": "Turn on",
+  "remDays": "When",
+  "remDaysHint": "Up to 8 days, counted from the due date",
+  "remBefore": "{n, plural, one{1 day before} other{{n} days before}}",
+  "@remBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "remOnDay": "On the due day",
+  "remAfter": "{n, plural, one{1 day late} other{{n} days late}}",
+  "@remAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "remHow": "How",
+  "remEmail": "E-mail",
+  "remWhatsappSetup": "WhatsApp needs a number and a message approved by Meta. Neither is chosen for reminders yet.",
+  "remLanguage": "Language of the message",
+  "remLog": "What was sent",
+  "remLogEmpty": "No reminders yet",
+  "remSent": "Sent",
+  "remFailed": "Not sent",
+  "remWaiting": "Waiting",
+  "remNoEmail": "No e-mail",
+  "remNoPhone": "No phone",
+  "remSkipped": "Skipped",
+  "schedUntil": "until {date}",
+  "@schedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

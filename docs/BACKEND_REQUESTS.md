@@ -555,3 +555,8 @@ Still wanted by the phone app: employee photo upload on `/me`; attention items a
 1. `POST /invoices/:id/remind` accepts `email` and `sms` in its type but answers with an error for both. The phone now sends only `whatsapp` there and opens the person's own mail or messages app for the other two. Send them from the server, or take them out of the type.
 2. The mail job writes `lifecycle_emails` again every five minutes and fails on `lifecycle_emails_once_uq`. Use `on conflict do nothing`.
 3. Firebase replaces the registration token with an installation ID (`firebase_messaging` 17: `register()`). The phone still sends the token, which works. Before the token is removed the server has to accept and send to installation IDs.
+
+## Repeating invoices and payment reminders (2026-12-30)
+
+1. `PUT /invoice-reminders/settings` wants a WhatsApp number and the name of an approved message, but no address lists the approved messages of a number (only `GET /social/conversations/:id/templates`, for one chat). With `GET /social/channels/:id/templates` the phone can offer WhatsApp for reminders. Until then it says that neither is chosen.
+2. `POST /recurring-invoices` takes no `clientKey`. When the line drops, the phone has to ask the person to look at the list before trying again.

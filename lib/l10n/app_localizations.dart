@@ -13693,6 +13693,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shift deleted'**
   String get shiftDeleted;
+
+  /// No description provided for @budgetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get budgetsTitle;
+
+  /// No description provided for @budgetsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A limit for each month'**
+  String get budgetsHint;
+
+  /// No description provided for @budgetsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the budgets'**
+  String get budgetsLoadError;
+
+  /// No description provided for @budgetsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a limit for the month'**
+  String get budgetsEmptyTitle;
+
+  /// No description provided for @budgetsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo shows what is left while you write an expense, and warns you before you pass it.'**
+  String get budgetsEmptyBody;
+
+  /// No description provided for @budgetAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a budget'**
+  String get budgetAdd;
+
+  /// No description provided for @budgetAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All spending'**
+  String get budgetAll;
+
+  /// No description provided for @budgetFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget for'**
+  String get budgetFor;
+
+  /// No description provided for @budgetAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit for a month'**
+  String get budgetAmount;
+
+  /// No description provided for @budgetWarnAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn me when'**
+  String get budgetWarnAt;
+
+  /// No description provided for @budgetWarnUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} is used'**
+  String budgetWarnUsed(String percent);
+
+  /// No description provided for @budgetOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget is on'**
+  String get budgetOn;
+
+  /// No description provided for @budgetOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get budgetOff;
+
+  /// No description provided for @budgetLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String budgetLeft(String amount);
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over'**
+  String budgetOver(String amount);
+
+  /// No description provided for @budgetSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent {spent} of {limit}'**
+  String budgetSpentOf(String spent, String limit);
+
+  /// No description provided for @budgetPace.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace: {amount} by the end of the month'**
+  String budgetPace(String amount);
+
+  /// No description provided for @budgetsWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending without a budget'**
+  String get budgetsWithout;
+
+  /// No description provided for @budgetsWithoutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get budgetsWithoutHint;
+
+  /// No description provided for @budgetDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this budget?'**
+  String get budgetDelete;
+
+  /// No description provided for @budgetDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your expenses stay. Raqimo stops warning you about this limit.'**
+  String get budgetDeleteBody;
+
+  /// No description provided for @budgetAfterFine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {amount} left after this'**
+  String budgetAfterFine(String name, String amount);
+
+  /// No description provided for @budgetAfterNear.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is almost used: {amount} left after this'**
+  String budgetAfterNear(String name, String amount);
+
+  /// No description provided for @budgetAfterOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} goes over its budget by {amount}'**
+  String budgetAfterOver(String name, String amount);
+
+  /// No description provided for @schedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeating invoices'**
+  String get schedTitle;
+
+  /// No description provided for @schedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Made for you on their day'**
+  String get schedHint;
+
+  /// No description provided for @schedLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the repeating invoices'**
+  String get schedLoadError;
+
+  /// No description provided for @schedEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No repeating invoices'**
+  String get schedEmptyTitle;
+
+  /// No description provided for @schedEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open an invoice you send often and choose Repeat this invoice.'**
+  String get schedEmptyBody;
+
+  /// No description provided for @schedRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat this invoice'**
+  String get schedRepeat;
+
+  /// No description provided for @schedSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same customer, lines and prices as {number}. Total now: {amount}.'**
+  String schedSame(String number, String amount);
+
+  /// No description provided for @schedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name for you'**
+  String get schedName;
+
+  /// No description provided for @schedNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as: Monthly care'**
+  String get schedNameHint;
+
+  /// No description provided for @schedFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Next invoice on'**
+  String get schedFirst;
+
+  /// No description provided for @schedLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Until (optional)'**
+  String get schedLast;
+
+  /// No description provided for @schedDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer has to pay'**
+  String get schedDue;
+
+  /// No description provided for @schedDueSame.
+  ///
+  /// In en, this message translates to:
+  /// **'The same day'**
+  String get schedDueSame;
+
+  /// No description provided for @schedDueDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{Within 1 day} other{Within {n} days}}'**
+  String schedDueDays(int n);
+
+  /// No description provided for @schedDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Let me check each one first'**
+  String get schedDraft;
+
+  /// No description provided for @schedNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo makes the invoice and tells you. You share it with the customer.'**
+  String get schedNotSent;
+
+  /// No description provided for @schedNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came back. Look at Repeating invoices before you try again.'**
+  String get schedNoAnswer;
+
+  /// No description provided for @schedSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'It repeats from {date}'**
+  String schedSaved(String date);
+
+  /// No description provided for @schedNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next on {date}'**
+  String schedNext(String date);
+
+  /// No description provided for @schedEveryN.
+  ///
+  /// In en, this message translates to:
+  /// **'{every} (× {n})'**
+  String schedEveryN(String every, String n);
+
+  /// No description provided for @schedFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The last invoice could not be made. Raqimo tries again every day.'**
+  String get schedFailed;
+
+  /// No description provided for @schedMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Made so far'**
+  String get schedMade;
+
+  /// No description provided for @schedNoneMade.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get schedNoneMade;
+
+  /// No description provided for @schedLines.
+  ///
+  /// In en, this message translates to:
+  /// **'What is on it'**
+  String get schedLines;
+
+  /// No description provided for @schedStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get schedStop;
+
+  /// No description provided for @schedGoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get schedGoOn;
+
+  /// No description provided for @schedStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. No new invoice is made.'**
+  String get schedStopped;
+
+  /// No description provided for @schedStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'It repeats again'**
+  String get schedStarted;
+
+  /// No description provided for @schedDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this repeating invoice?'**
+  String get schedDelete;
+
+  /// No description provided for @schedDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoices it already made stay.'**
+  String get schedDeleteBody;
+
+  /// No description provided for @schedDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get schedDeleted;
+
+  /// No description provided for @remTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reminders'**
+  String get remTitle;
+
+  /// No description provided for @remHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to customers who have not paid'**
+  String get remHint;
+
+  /// No description provided for @remLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the reminders'**
+  String get remLoadError;
+
+  /// No description provided for @remSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind customers automatically'**
+  String get remSwitch;
+
+  /// No description provided for @remReal.
+  ///
+  /// In en, this message translates to:
+  /// **'These messages go to your real customers, with the invoice link, while an invoice is not paid.'**
+  String get remReal;
+
+  /// No description provided for @remAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to real customers?'**
+  String get remAskTitle;
+
+  /// No description provided for @remAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'From today Raqimo writes by {channels} to every customer with an unpaid invoice on the days you chose. You can turn it off at any time.'**
+  String remAskBody(String channels);
+
+  /// No description provided for @remAskYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get remAskYes;
+
+  /// No description provided for @remDays.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get remDays;
+
+  /// No description provided for @remDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 8 days, counted from the due date'**
+  String get remDaysHint;
+
+  /// No description provided for @remBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 day before} other{{n} days before}}'**
+  String remBefore(int n);
+
+  /// No description provided for @remOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the due day'**
+  String get remOnDay;
+
+  /// No description provided for @remAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 day late} other{{n} days late}}'**
+  String remAfter(int n);
+
+  /// No description provided for @remHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How'**
+  String get remHow;
+
+  /// No description provided for @remEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get remEmail;
+
+  /// No description provided for @remWhatsappSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp needs a number and a message approved by Meta. Neither is chosen for reminders yet.'**
+  String get remWhatsappSetup;
+
+  /// No description provided for @remLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language of the message'**
+  String get remLanguage;
+
+  /// No description provided for @remLog.
+  ///
+  /// In en, this message translates to:
+  /// **'What was sent'**
+  String get remLog;
+
+  /// No description provided for @remLogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders yet'**
+  String get remLogEmpty;
+
+  /// No description provided for @remSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get remSent;
+
+  /// No description provided for @remFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get remFailed;
+
+  /// No description provided for @remWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get remWaiting;
+
+  /// No description provided for @remNoEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'No e-mail'**
+  String get remNoEmail;
+
+  /// No description provided for @remNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone'**
+  String get remNoPhone;
+
+  /// No description provided for @remSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get remSkipped;
+
+  /// No description provided for @schedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'until {date}'**
+  String schedUntil(String date);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

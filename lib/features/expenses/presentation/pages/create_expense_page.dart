@@ -16,8 +16,10 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/expense.dart';
 import '../../domain/entities/receipt_draft.dart';
 import '../../domain/usecases/receipts.dart';
+import '../cubit/budget_cubits.dart';
 import '../cubit/create_expense_cubit.dart';
 import '../cubit/create_expense_state.dart';
+import '../widgets/budget_hint.dart';
 import '../widgets/expense_labels.dart';
 import '../widgets/receipt_picker.dart';
 import '../../../../core/widgets/photo_view_page.dart';
@@ -33,12 +35,16 @@ class CreateExpensePage extends StatelessWidget {
   final Future<ReceiptFile?> Function(BuildContext context) pick;
 
   @override
-  Widget build(BuildContext context) => BlocProvider<CreateExpenseCubit>(
-        create: (_) {
-          final CreateExpenseCubit cubit = getIt<CreateExpenseCubit>();
-          if (expense case final Expense e) cubit.edit(e);
-          return cubit;
-        },
+  Widget build(BuildContext context) => MultiBlocProvider(
+        providers: <BlocProvider<dynamic>>[
+          BlocProvider<CreateExpenseCubit>(create: (_) {
+            final CreateExpenseCubit cubit = getIt<CreateExpenseCubit>();
+            if (expense case final Expense e) cubit.edit(e);
+            return cubit;
+          }),
+          BlocProvider<BudgetHintCubit>(
+              create: (_) => getIt<BudgetHintCubit>()..show(expense?.spentAt ?? DateTime.now())),
+        ],
         child: _View(pick: pick, expense: expense),
       );
 }
@@ -71,6 +77,7 @@ class _ViewState extends State<_View> {
     if (read == null || !mounted) return;
     if (read.description != null) _description.text = read.description!;
     if (read.amount != null) _amount.text = read.amount!.toStringAsFixed(2);
+    if (read.spentAt case final DateTime d) await context.read<BudgetHintCubit>().show(d);
   }
 
   void _done(BuildContext context, CreateExpenseState s) {
@@ -129,8 +136,12 @@ class _ViewState extends State<_View> {
               firstDate: DateTime(2020),
               lastDate: DateTime.now(),
               doneLabel: l.done,
-              onChanged: cubit.setSpentAt,
+              onChanged: (DateTime d) {
+                cubit.setSpentAt(d);
+                context.read<BudgetHintCubit>().show(d);
+              },
             ),
+            BudgetHint(category: s.category, amount: s.amount, editing: widget.expense),
             const SizedBox(height: AppSpacing.xl),
             if (s.failure != null) RqInlineError(failureText(l, s.failure!)),
             RqButton.primary(label: l.saveExpense, loading: s.saving, onPressed: s.canSubmit ? cubit.submit : null),

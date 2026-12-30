@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' show Either;
+import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/business/business_context.dart';
@@ -352,6 +353,13 @@ class _ExpensesViewState extends State<ExpensesView> {
                     onTap: () => _costs(s),
                   );
                 },
+              ),
+              const RqRowDivider(startInset: 68),
+              RqListRow(
+                leading: const RqIconTile(icon: Icons.savings_outlined, color: AppColors.brandBlue),
+                title: AppLocalizations.of(context)!.budgetsTitle,
+                subtitle: AppLocalizations.of(context)!.budgetsHint,
+                onTap: () => context.push('/budgets'),
               ),
               if (s.isManager) ...<Widget>[
                 const RqRowDivider(startInset: 68),

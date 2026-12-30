@@ -7505,4 +7505,308 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shiftDeleted => 'تم حذف الوردية';
+
+  @override
+  String get budgetsTitle => 'الميزانيات';
+
+  @override
+  String get budgetsHint => 'حد للصرف كل شهر';
+
+  @override
+  String get budgetsLoadError => 'تعذر تحميل الميزانيات';
+
+  @override
+  String get budgetsEmptyTitle => 'حدد سقفًا للشهر';
+
+  @override
+  String get budgetsEmptyBody => 'يعرض رقيمو المتبقي أثناء كتابة المصروف، وينبهك قبل أن تتجاوزه.';
+
+  @override
+  String get budgetAdd => 'أضف ميزانية';
+
+  @override
+  String get budgetAll => 'كل المصروفات';
+
+  @override
+  String get budgetFor => 'ميزانية لـ';
+
+  @override
+  String get budgetAmount => 'الحد في الشهر';
+
+  @override
+  String get budgetWarnAt => 'نبهني عندما';
+
+  @override
+  String budgetWarnUsed(String percent) {
+    return 'يُستهلك $percent';
+  }
+
+  @override
+  String get budgetOn => 'الميزانية مفعّلة';
+
+  @override
+  String get budgetOff => 'متوقفة';
+
+  @override
+  String budgetLeft(String amount) {
+    return 'متبقٍ $amount';
+  }
+
+  @override
+  String budgetOver(String amount) {
+    return 'تجاوز بـ $amount';
+  }
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return 'صُرف $spent من $limit';
+  }
+
+  @override
+  String budgetPace(String amount) {
+    return 'بهذا المعدل: $amount بنهاية الشهر';
+  }
+
+  @override
+  String get budgetsWithout => 'مصروفات بلا ميزانية';
+
+  @override
+  String get budgetsWithoutHint => 'هذا الشهر';
+
+  @override
+  String get budgetDelete => 'حذف هذه الميزانية؟';
+
+  @override
+  String get budgetDeleteBody => 'تبقى مصروفاتك كما هي. يتوقف رقيمو عن تنبيهك بشأن هذا الحد.';
+
+  @override
+  String budgetAfterFine(String name, String amount) {
+    return '$name: يتبقى $amount بعد هذا المصروف';
+  }
+
+  @override
+  String budgetAfterNear(String name, String amount) {
+    return '$name أوشكت على النفاد: يتبقى $amount بعد هذا المصروف';
+  }
+
+  @override
+  String budgetAfterOver(String name, String amount) {
+    return '$name: يتجاوز الميزانية بـ $amount';
+  }
+
+  @override
+  String get schedTitle => 'الفواتير المتكررة';
+
+  @override
+  String get schedHint => 'تُنشأ لك في موعدها';
+
+  @override
+  String get schedLoadError => 'تعذر تحميل الفواتير المتكررة';
+
+  @override
+  String get schedEmptyTitle => 'لا توجد فواتير متكررة';
+
+  @override
+  String get schedEmptyBody => 'افتح فاتورة ترسلها كثيرًا واختر «كرر هذه الفاتورة».';
+
+  @override
+  String get schedRepeat => 'كرر هذه الفاتورة';
+
+  @override
+  String schedSame(String number, String amount) {
+    return 'نفس العميل والبنود والأسعار في $number. الإجمالي الآن: $amount.';
+  }
+
+  @override
+  String get schedName => 'اسم لك';
+
+  @override
+  String get schedNameHint => 'مثل: العناية الشهرية';
+
+  @override
+  String get schedFirst => 'الفاتورة القادمة في';
+
+  @override
+  String get schedLast => 'حتى (اختياري)';
+
+  @override
+  String get schedDue => 'على العميل أن يدفع';
+
+  @override
+  String get schedDueSame => 'في نفس اليوم';
+
+  @override
+  String schedDueDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'خلال $n يوم',
+      many: 'خلال $n يومًا',
+      few: 'خلال $n أيام',
+      two: 'خلال يومين',
+      one: 'خلال يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schedDraft => 'دعني أراجع كل فاتورة أولًا';
+
+  @override
+  String get schedNotSent => 'ينشئ رقيمو الفاتورة ويخبرك. أنت من يشاركها مع العميل.';
+
+  @override
+  String get schedNoAnswer => 'لم يصل رد. راجع الفواتير المتكررة قبل أن تحاول مرة أخرى.';
+
+  @override
+  String schedSaved(String date) {
+    return 'ستتكرر ابتداءً من $date';
+  }
+
+  @override
+  String schedNext(String date) {
+    return 'القادمة في $date';
+  }
+
+  @override
+  String schedEveryN(String every, String n) {
+    return '$every (× $n)';
+  }
+
+  @override
+  String get schedFailed => 'تعذر إنشاء الفاتورة الأخيرة. يحاول رقيمو مرة أخرى كل يوم.';
+
+  @override
+  String get schedMade => 'ما تم إنشاؤه';
+
+  @override
+  String get schedNoneMade => 'لا شيء بعد';
+
+  @override
+  String get schedLines => 'ما فيها';
+
+  @override
+  String get schedStop => 'أوقف';
+
+  @override
+  String get schedGoOn => 'ابدأ من جديد';
+
+  @override
+  String get schedStopped => 'توقفت. لن تُنشأ فاتورة جديدة.';
+
+  @override
+  String get schedStarted => 'عادت للتكرار';
+
+  @override
+  String get schedDelete => 'حذف هذه الفاتورة المتكررة؟';
+
+  @override
+  String get schedDeleteBody => 'تبقى الفواتير التي أُنشئت من قبل.';
+
+  @override
+  String get schedDeleted => 'تم الحذف';
+
+  @override
+  String get remTitle => 'تذكيرات الدفع';
+
+  @override
+  String get remHint => 'تُرسل للعملاء الذين لم يدفعوا';
+
+  @override
+  String get remLoadError => 'تعذر تحميل التذكيرات';
+
+  @override
+  String get remSwitch => 'تذكير العملاء تلقائيًا';
+
+  @override
+  String get remReal => 'تصل هذه الرسائل إلى عملائك الحقيقيين، ومعها رابط الفاتورة، ما دامت الفاتورة غير مدفوعة.';
+
+  @override
+  String get remAskTitle => 'مراسلة عملاء حقيقيين؟';
+
+  @override
+  String remAskBody(String channels) {
+    return 'ابتداءً من اليوم يراسل رقيمو عبر $channels كل عميل لديه فاتورة غير مدفوعة في الأيام التي اخترتها. يمكنك إيقافه في أي وقت.';
+  }
+
+  @override
+  String get remAskYes => 'تفعيل';
+
+  @override
+  String get remDays => 'متى';
+
+  @override
+  String get remDaysHint => 'حتى 8 أيام، محسوبة من تاريخ الاستحقاق';
+
+  @override
+  String remBefore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'قبلها بـ$n يوم',
+      many: 'قبلها بـ$n يومًا',
+      few: 'قبلها بـ$n أيام',
+      two: 'قبلها بيومين',
+      one: 'قبلها بيوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remOnDay => 'يوم الاستحقاق';
+
+  @override
+  String remAfter(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'بعدها بـ$n يوم',
+      many: 'بعدها بـ$n يومًا',
+      few: 'بعدها بـ$n أيام',
+      two: 'بعدها بيومين',
+      one: 'بعدها بيوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remHow => 'كيف';
+
+  @override
+  String get remEmail => 'البريد الإلكتروني';
+
+  @override
+  String get remWhatsappSetup => 'يحتاج واتساب إلى رقم ورسالة معتمدة من ميتا. لم يتم اختيارهما للتذكيرات بعد.';
+
+  @override
+  String get remLanguage => 'لغة الرسالة';
+
+  @override
+  String get remLog => 'ما تم إرساله';
+
+  @override
+  String get remLogEmpty => 'لا توجد تذكيرات بعد';
+
+  @override
+  String get remSent => 'أُرسل';
+
+  @override
+  String get remFailed => 'لم يُرسل';
+
+  @override
+  String get remWaiting => 'في الانتظار';
+
+  @override
+  String get remNoEmail => 'لا يوجد بريد';
+
+  @override
+  String get remNoPhone => 'لا يوجد هاتف';
+
+  @override
+  String get remSkipped => 'تم التخطي';
+
+  @override
+  String schedUntil(String date) {
+    return 'حتى $date';
+  }
 }

@@ -302,6 +302,25 @@ class _InvoicesLoadedBodyState extends State<_InvoicesLoadedBody> {
         totalLate: groups.totalLate,
         currency: groups.businessCurrency,
       ),
+      const SizedBox(height: AppSpacing.md),
+      RqCard(
+        padding: EdgeInsets.zero,
+        child: Column(children: <Widget>[
+          RqListRow(
+            leading: const RqIconTile(icon: Icons.event_repeat_outlined, color: AppColors.brandBlue),
+            title: l.schedTitle,
+            subtitle: l.schedHint,
+            onTap: () => context.push('/recurring-invoices'),
+          ),
+          const RqRowDivider(startInset: 68),
+          RqListRow(
+            leading: const RqIconTile(icon: Icons.notifications_active_outlined, color: AppColors.warning),
+            title: l.remTitle,
+            subtitle: l.remHint,
+            onTap: () => context.push('/payment-reminders'),
+          ),
+        ]),
+      ),
       for (final (String title, List<InvoiceListItem> rows) in <(String, List<InvoiceListItem>)>[
         (l.salesNeedsAction, groups.needsAction),
         (l.salesWaitingForPayment, groups.waitingForPayment),

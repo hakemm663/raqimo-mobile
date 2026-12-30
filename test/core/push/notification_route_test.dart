@@ -37,7 +37,7 @@ void main() {
       'ops-orders': ('/orders', '/orders'),
       'proposals': ('/proposals', '/proposals'),
       'expenses': ('/expenses', '/expenses'),
-      'budgets': ('/notifications', '/notifications'),
+      'budgets': ('/budgets', '/budgets'),
       'billing': ('/subscription', '/notifications'),
       'social': ('/messages', '/messages'),
       'social-publishing': ('/notifications', '/notifications'),
