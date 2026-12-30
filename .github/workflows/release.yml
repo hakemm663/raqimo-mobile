@@ -1,7 +1,7 @@
 name: Release
 
 # Merge to main -> signed AAB -> Google Play -> a GitHub Release named after the
-# version in pubspec.yaml. See docs/RELEASE.md.
+# version in pubspec.yaml -> the store page. See docs/RELEASE.md.
 # The repository variable PLAY_TRACK names the Play track. Without it nothing is uploaded.
 on:
   push:
@@ -120,6 +120,41 @@ jobs:
         run: >-
           gh release view "$TAG" > /dev/null 2>&1
           || gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes
+      - name: Remove signing files
+        if: always()
+        run: bash tool/ci/remove_release_config.sh
+
+  # On its own: it can be run again without a new build, and it cannot stop a release.
+  store-page:
+    name: Store page
+    needs: release
+    if: ${{ !cancelled() && needs.release.result == 'success' && vars.PLAY_TRACK != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
+        with:
+          ruby-version: '3.3'
+      - run: bundle install
+      - name: Restore signing and config
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_PROPERTIES: ${{ secrets.ANDROID_KEY_PROPERTIES }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          FIREBASE_OPTIONS_DART: ${{ secrets.FIREBASE_OPTIONS_DART }}
+          DART_DEFINES_JSON: ${{ secrets.DART_DEFINES_JSON }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: bash tool/ci/restore_release_config.sh
+      - name: Texts and pictures to Google Play
+        working-directory: android
+        env:
+          PLAY_TRACK: ${{ vars.PLAY_TRACK }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ github.workspace }}/firebase-service-account.json
+        run: bundle exec fastlane android store_page
       - name: Remove signing files
         if: always()
         run: bash tool/ci/remove_release_config.sh
