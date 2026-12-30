@@ -16,8 +16,8 @@ abstract interface class PostMediaRepository {
   /// One picture out of a video, as a JPEG.
   Future<Either<Failure, List<int>>> frame(String path, double seconds);
 
-  /// The same video as Meta takes it, small enough to upload.
-  Future<Either<Failure, VideoFile>> prepare(String path, OnPart onPart);
+  /// The chosen part of the video as Meta takes it, small enough to upload.
+  Future<Either<Failure, VideoFile>> prepare(VideoFile video, OnPart onPart);
 
   /// Goes on while the phone is locked. [onAddress] tells where it will be, before
   /// it is there. [title] stands in the notification on Android.

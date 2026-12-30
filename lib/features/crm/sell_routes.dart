@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../accounts/presentation/pages/accounts_page.dart';
 import '../channels/presentation/pages/ads_page.dart';
 import '../channels/presentation/pages/channels_page.dart';
+import '../../core/share/shared_inbox.dart';
 import '../../core/router/page_transition.dart';
 import '../orders/presentation/pages/new_order_page.dart';
 import '../orders/presentation/pages/order_detail_page.dart';
@@ -139,6 +140,7 @@ final List<RouteBase> sellRoutes = <RouteBase>[
         commentId: state.uri.queryParameters['comment'],
         postId: state.uri.queryParameters['post'],
         reply: state.extra is String ? state.extra! as String : null,
+        shared: state.extra is SharedFile ? state.extra! as SharedFile : null,
       ),
     ),
   ),

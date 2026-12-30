@@ -9819,4 +9819,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pubMore => 'المزيد';
+
+  @override
+  String get pubFromPhotos => 'اختيار من الهاتف';
+
+  @override
+  String get pubTakePhoto => 'التقاط صورة';
+
+  @override
+  String get pubFilm => 'تصوير فيديو';
+
+  @override
+  String get pubSource => 'من أين؟';
+
+  @override
+  String get pubInstagramShape =>
+      'لا يقبل إنستغرام صورة بهذا الطول أو العرض في المنشور. اخترها مرة أخرى وقصها بمقاس 4:5 أو مربعة.';
+
+  @override
+  String get pubCutTitle => 'ضبط الصورة';
+
+  @override
+  String get pubCutHint => 'اسحب الصورة، أو قرّبها بإصبعين.';
+
+  @override
+  String get pubCutWhole => 'كاملة';
+
+  @override
+  String get pubCutUse => 'استخدام هذه الصورة';
+
+  @override
+  String get pubTrimTitle => 'اختيار الجزء';
+
+  @override
+  String get pubTrimUse => 'استخدام هذا الجزء';
+
+  @override
+  String pubTrimPart(String from, String to) {
+    return 'من $from إلى $to';
+  }
+
+  @override
+  String pubTrimLength(String length, String limit) {
+    return '$length من $limit ثانية كحد أقصى';
+  }
+
+  @override
+  String get pubSharedNo => 'نشر الصور والفيديو متاح للمالك أو المدير فقط.';
 }

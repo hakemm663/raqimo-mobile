@@ -9786,4 +9786,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pubMore => 'more';
+
+  @override
+  String get pubFromPhotos => 'Choose from the phone';
+
+  @override
+  String get pubTakePhoto => 'Take a photo';
+
+  @override
+  String get pubFilm => 'Film a video';
+
+  @override
+  String get pubSource => 'Where is it?';
+
+  @override
+  String get pubInstagramShape =>
+      'Instagram does not take a picture this tall or wide in a post. Choose it again and cut it to 4:5 or square.';
+
+  @override
+  String get pubCutTitle => 'Adjust the picture';
+
+  @override
+  String get pubCutHint => 'Drag the picture, or pinch to come closer.';
+
+  @override
+  String get pubCutWhole => 'Whole';
+
+  @override
+  String get pubCutUse => 'Use this picture';
+
+  @override
+  String get pubTrimTitle => 'Choose the part';
+
+  @override
+  String get pubTrimUse => 'Use this part';
+
+  @override
+  String pubTrimPart(String from, String to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String pubTrimLength(String length, String limit) {
+    return '$length of at most $limit seconds';
+  }
+
+  @override
+  String get pubSharedNo => 'Only the owner or an admin can post photos and videos.';
 }

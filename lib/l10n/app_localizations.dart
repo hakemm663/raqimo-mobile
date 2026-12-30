@@ -17809,6 +17809,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'more'**
   String get pubMore;
+
+  /// No description provided for @pubFromPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from the phone'**
+  String get pubFromPhotos;
+
+  /// No description provided for @pubTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get pubTakePhoto;
+
+  /// No description provided for @pubFilm.
+  ///
+  /// In en, this message translates to:
+  /// **'Film a video'**
+  String get pubFilm;
+
+  /// No description provided for @pubSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is it?'**
+  String get pubSource;
+
+  /// No description provided for @pubInstagramShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram does not take a picture this tall or wide in a post. Choose it again and cut it to 4:5 or square.'**
+  String get pubInstagramShape;
+
+  /// No description provided for @pubCutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust the picture'**
+  String get pubCutTitle;
+
+  /// No description provided for @pubCutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the picture, or pinch to come closer.'**
+  String get pubCutHint;
+
+  /// No description provided for @pubCutWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole'**
+  String get pubCutWhole;
+
+  /// No description provided for @pubCutUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this picture'**
+  String get pubCutUse;
+
+  /// No description provided for @pubTrimTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the part'**
+  String get pubTrimTitle;
+
+  /// No description provided for @pubTrimUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this part'**
+  String get pubTrimUse;
+
+  /// No description provided for @pubTrimPart.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {to}'**
+  String pubTrimPart(String from, String to);
+
+  /// No description provided for @pubTrimLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{length} of at most {limit} seconds'**
+  String pubTrimLength(String length, String limit);
+
+  /// No description provided for @pubSharedNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner or an admin can post photos and videos.'**
+  String get pubSharedNo;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +14,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:raqimo/core/api/backend_api_client.dart';
 import 'package:raqimo/core/cache/snapshot_store.dart';
 import 'package:raqimo/core/error/failures.dart';
+import 'package:raqimo/core/share/shared_inbox.dart';
 import 'package:raqimo/core/usecases/usecase.dart';
 import 'package:raqimo/core/utils/money_formatter.dart';
 import 'package:raqimo/features/posts/data/post_activity_remote_data_source.dart';
@@ -30,6 +32,7 @@ import 'package:raqimo/features/posts/presentation/cubit/composer_cubit.dart';
 import 'package:raqimo/features/posts/presentation/cubit/post_activity_cubits.dart';
 import 'package:raqimo/features/posts/presentation/cubit/posts_cubit.dart';
 import 'package:raqimo/features/posts/presentation/pages/composer_page.dart';
+import 'package:raqimo/features/posts/presentation/pages/cut_picture_page.dart';
 import 'package:raqimo/features/posts/presentation/pages/posts_page.dart';
 import 'package:raqimo/features/posts/presentation/post_media_picker.dart';
 import 'package:raqimo/features/posts/presentation/widgets/cut_caption.dart';
@@ -119,6 +122,7 @@ class _Phone implements PostMediaRepository {
   late Completer<Either<Failure, String>> up = Completer<Either<Failure, String>>();
   late OnPart shrinking;
   late OnPart uploading;
+  VideoFile? asked;
   int pictures = 0;
   int stops = 0;
   bool there = true;
@@ -133,7 +137,8 @@ class _Phone implements PostMediaRepository {
   @override
   Future<Either<Failure, List<int>>> frame(String path, double seconds) async => right(_png);
   @override
-  Future<Either<Failure, VideoFile>> prepare(String path, OnPart onPart) {
+  Future<Either<Failure, VideoFile>> prepare(VideoFile video, OnPart onPart) {
+    asked = video;
     shrinking = onPart;
     return small.future;
   }
@@ -156,6 +161,24 @@ class _Phone implements PostMediaRepository {
   Future<void> stop() async => stops++;
   @override
   Future<bool> isThere(String url) async => there;
+}
+
+/// Red on the left, blue on the right.
+Future<List<int>> _picture(int w, int h) async {
+  final ui.PictureRecorder r = ui.PictureRecorder();
+  Canvas(r)
+    ..drawRect(Rect.fromLTWH(0, 0, w / 2, h.toDouble()), Paint()..color = const Color(0xFFFF0000))
+    ..drawRect(Rect.fromLTWH(w / 2, 0, w / 2, h.toDouble()), Paint()..color = const Color(0xFF0000FF));
+  final ui.Image i = await r.endRecording().toImage(w, h);
+  return (await i.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List();
+}
+
+/// Width, height and the colour in the middle.
+Future<(int, int, Color)> _read(List<int> bytes) async {
+  final ui.Image i = (await (await ui.instantiateImageCodec(Uint8List.fromList(bytes))).getNextFrame()).image;
+  final ByteData d = (await i.toByteData())!;
+  final int at = (i.height ~/ 2 * i.width + i.width ~/ 2) * 4;
+  return (i.width, i.height, Color.fromARGB(255, d.getUint8(at), d.getUint8(at + 1), d.getUint8(at + 2)));
 }
 
 class _Access extends Fake implements GetWorkspaceAccess {
@@ -190,7 +213,13 @@ void main() {
       ComposerCubit(PrepareMedia(device), SendMedia(device), WritePost(repo), UnfinishedPosts(repo, device),
           channels: const <String>['fb', 'ig'], post: post);
 
-  Widget app({WorkRole role = WorkRole.owner, String? postId, String lang = 'en', bool dark = false, double text = 1}) {
+  Widget app(
+      {WorkRole role = WorkRole.owner,
+      String? postId,
+      SharedFile? shared,
+      String lang = 'en',
+      bool dark = false,
+      double text = 1}) {
     setNumberLanguage(lang);
     final PostActivityRepositoryImpl activity = PostActivityRepositoryImpl(PostActivityRemoteDataSource(server));
     return routedScreen(
@@ -208,7 +237,7 @@ void main() {
               BlocProvider<PostsCubit>(
                   create: (_) => PostsCubit(_Access(role), GetPosts(repo), WritePost(repo), RemovePost(repo))..load()),
             ],
-            child: PostsView(postId: postId),
+            child: PostsView(postId: postId, shared: shared),
           ),
         ),
         GoRoute(
@@ -228,11 +257,23 @@ void main() {
     );
   }
 
-  Future<void> openNew(WidgetTester tester, {WorkRole role = WorkRole.owner}) async {
+  Future<void> openNew(WidgetTester tester, {WorkRole role = WorkRole.owner, SharedFile? shared}) async {
     phone(tester, const Size(390, 1700));
-    await tester.pumpWidget(app(role: role));
+    await tester.pumpWidget(app(role: role, shared: shared));
     await tester.pumpAndSettle();
+    if (shared != null) return;
     await tester.tap(find.byTooltip('New post'));
+    await tester.pumpAndSettle();
+  }
+
+  /// Real pictures are decoded outside of the test's clock.
+  Future<void> decoded(WidgetTester tester) async {
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    for (int i = 0; i < 200 && find.byType(RawImage).evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+      await tester.pump();
+    }
     await tester.pumpAndSettle();
   }
 
@@ -318,7 +359,7 @@ void main() {
         MockClient((http.Request r) async => http.Response('', 403)));
     Future<Failure?> why(String c) {
       code = c;
-      return media.prepare('/v.mov', (_) {}).then((Either<Failure, VideoFile> r) => r.getLeft().toNullable());
+      return media.prepare(device.video, (_) {}).then((Either<Failure, VideoFile> r) => r.getLeft().toNullable());
     }
 
     expect(await why('offline'), isA<NetworkFailure>());
@@ -337,6 +378,8 @@ void main() {
     expect(server.sent, isEmpty);
 
     await tester.tap(find.text('Choose a picture'));
+    await decoded(tester);
+    await tester.tap(find.text('Use this picture'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'Hello');
     await tester.tap(find.text('Publish'));
@@ -355,6 +398,8 @@ void main() {
     await tester.tap(find.text('Reel'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Choose a video'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Use this part'));
     await tester.pumpAndSettle();
     device.shrinking(0.4);
     await tester.pumpAndSettle();
@@ -391,6 +436,81 @@ void main() {
     await tester.pump(PostsCubit.again);
     await tester.pumpAndSettle(const Duration(seconds: 5));
     expect(find.text('Published'), findsOneWidget);
+  });
+
+  testWidgets('of a long film only the chosen part goes out', (WidgetTester tester) async {
+    device.video = const VideoFile(path: '/v.mov', seconds: 200, width: 1080, height: 1920, bytes: 1);
+    await openNew(tester, shared: const SharedFile('/v.mov', isVideo: true));
+    // A Reel holds a minute and a half.
+    expect(find.text('From 0:00 to 1:30'), findsOneWidget);
+    final RangeSlider slider = tester.widget(find.byType(RangeSlider));
+    slider.onChanged!(const RangeValues(0, 150));
+    await tester.pumpAndSettle();
+    expect(find.text('From 1:00 to 2:30'), findsOneWidget);
+    slider.onChanged!(const RangeValues(149, 150));
+    await tester.pumpAndSettle();
+    expect(find.text('From 2:29 to 2:32'), findsOneWidget);
+    slider.onChanged!(const RangeValues(60, 100));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Use this part'));
+    await tester.pumpAndSettle();
+    expect((device.asked!.path, device.asked!.from, device.asked!.seconds), ('/v.mov', 60, 40));
+    expect(find.text('Getting the video ready: 0%'), findsOneWidget);
+  });
+
+  testWidgets('going back from the part leaves the post without a video', (WidgetTester tester) async {
+    await openNew(tester, shared: const SharedFile('/v.mov', isVideo: true));
+    Navigator.of(tester.element(find.text('Use this part'))).pop();
+    await tester.pumpAndSettle();
+    expect(device.asked, isNull);
+    expect(find.text('Choose a picture'), findsOneWidget);
+  });
+
+  testWidgets('what another app shares waits for a person who may post it', (WidgetTester tester) async {
+    await tester.pumpWidget(app(role: WorkRole.sales, shared: const SharedFile('/v.mov', isVideo: true)));
+    await tester.pumpAndSettle();
+    expect(find.text('Only the owner or an admin can post photos and videos.'), findsOneWidget);
+    expect(find.byType(ComposerView), findsNothing);
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
+  testWidgets('a picture is cut to the shape that was chosen', (WidgetTester tester) async {
+    phone(tester);
+    final List<int> wide = (await tester.runAsync(() => _picture(400, 200)))!;
+    CutPicture? got;
+    await shootFrame(
+        tester,
+        'cut_start',
+        screen(Builder(
+          builder: (BuildContext context) => TextButton(
+            onPressed: () async => got = await CutPicturePage.open(context, wide, PostKind.post),
+            child: const Text('open'),
+          ),
+        )));
+    await tester.tap(find.text('open'));
+    await tester.pump();
+    await decoded(tester);
+    // 2:1 is refused by Instagram, so it starts with a square.
+    expect(tester.getSize(find.byType(InteractiveViewer)).aspectRatio, closeTo(1, 0.01));
+    await tester.tap(find.text('4:5'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(InteractiveViewer), const Offset(900, 0));
+    await tester.pumpAndSettle();
+    await saveShot(tester, 'cut_en');
+    await tester.tap(find.text('Use this picture'));
+    for (int i = 0; i < 200 && got == null; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+      await tester.pump();
+    }
+    expect(got!.shape, closeTo(0.8, 0.01));
+    final (int, int, Color) out = (await tester.runAsync(() => _read(got!.bytes)))!;
+    expect((out.$1, out.$2), (160, 200));
+    // Pulled to the right: the left side of the picture, which is red.
+    expect(out.$3, const Color(0xFFFF0000));
+  });
+
+  test('Instagram takes a post picture from 4:5 to 1.91:1', () {
+    expect(<double>[0.5625, 0.75, 0.8, 1, 1.91, 2].map(fitsInstagram), <bool>[false, false, true, true, true, false]);
   });
 
   testWidgets('a video that is too short is refused at once', (WidgetTester tester) async {
@@ -625,6 +745,10 @@ void main() {
       await tester.pumpAndSettle();
       picked = (picture: null, video: '/v.mov');
       await tester.tap(find.byIcon(Icons.add_photo_alternate_outlined));
+      await tester.pumpAndSettle();
+      await saveShot(tester, 'trim_${lang}_$text');
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text(lang == 'ar' ? 'استخدام هذا الجزء' : 'Use this part'));
       await tester.pumpAndSettle();
       device.shrunk();
       await tester.pumpAndSettle();

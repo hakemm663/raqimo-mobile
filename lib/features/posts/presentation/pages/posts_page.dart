@@ -9,6 +9,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/error/failure_text.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/live/live_refresh.dart';
+import '../../../../core/share/shared_inbox.dart';
 import '../../../../core/state/load_cubit.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
@@ -34,13 +35,16 @@ enum PostsTab { posts, comments, results }
 /// Comments on the pages of the business, and how its posts did. A notice
 /// opens it on its tab, and on [commentId] when it was about one comment.
 class PostsPage extends StatelessWidget {
-  const PostsPage({this.tab, this.commentId, this.postId, this.reply, super.key});
+  const PostsPage({this.tab, this.commentId, this.postId, this.reply, this.shared, super.key});
   final PostsTab? tab;
   final String? commentId;
   final String? postId;
 
   /// Written in the notification of [commentId]: goes out as soon as it is open.
   final String? reply;
+
+  /// A photo or video from another app: opens as a new post.
+  final SharedFile? shared;
 
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
@@ -49,17 +53,19 @@ class PostsPage extends StatelessWidget {
           BlocProvider<CommentsCubit>(create: (_) => getIt<CommentsCubit>()..load()),
           BlocProvider<PostsCubit>(create: (_) => getIt<PostsCubit>()..load()),
         ],
-        child: PostsView(tab: tab ?? PostsTab.posts, commentId: commentId, postId: postId, reply: reply),
+        child:
+            PostsView(tab: tab ?? PostsTab.posts, commentId: commentId, postId: postId, reply: reply, shared: shared),
       );
 }
 
 @visibleForTesting
 class PostsView extends StatefulWidget {
-  const PostsView({this.tab = PostsTab.posts, this.commentId, this.postId, this.reply, super.key});
+  const PostsView({this.tab = PostsTab.posts, this.commentId, this.postId, this.reply, this.shared, super.key});
   final PostsTab tab;
   final String? commentId;
   final String? postId;
   final String? reply;
+  final SharedFile? shared;
 
   @override
   State<PostsView> createState() => _PostsViewState();
@@ -106,6 +112,19 @@ class _PostsViewState extends State<PostsView> {
       canAnswer: c.data.canAnswer,
       send: widget.reply,
     ));
+  }
+
+  /// What another app shared, until it was opened once.
+  late SharedFile? _shared = widget.shared;
+
+  void _openShared() {
+    final LoadState<PostsData> p = context.read<PostsCubit>().state;
+    final SharedFile? file = _shared;
+    if (file == null || p is! LoadDone<PostsData>) return;
+    if (context.read<SocialActivityCubit>().state is! LoadDone<ActivityData>) return;
+    _shared = null;
+    if (!p.data.canPublish) return AppSnackbar.info(context, AppLocalizations.of(context)!.pubSharedNo);
+    unawaited(_compose(null, ComposerOpen.edit, null, file));
   }
 
   void _openAskedPost() {
@@ -155,12 +174,13 @@ class _PostsViewState extends State<PostsView> {
     }
   }
 
-  Future<void> _compose([SocialPost? post, ComposerOpen open = ComposerOpen.edit, DateTime? day]) async {
+  Future<void> _compose(
+      [SocialPost? post, ComposerOpen open = ComposerOpen.edit, DateTime? day, SharedFile? shared]) async {
     final PostsCubit cubit = context.read<PostsCubit>();
     if (cubit.state case LoadDone<PostsData>(:final PostsData data)) {
       final SocialPost? done = await context.push<SocialPost>(
         '/posts/new',
-        extra: (channels: _channels, post: post, canPublish: data.canPublish, open: open, day: day),
+        extra: (channels: _channels, post: post, canPublish: data.canPublish, open: open, day: day, shared: shared),
       );
       if (!mounted) return;
       unawaited(cubit.load(quiet: true));
@@ -192,11 +212,15 @@ class _PostsViewState extends State<PostsView> {
         child: MultiBlocListener(
           listeners: <BlocListener<dynamic, dynamic>>[
             BlocListener<CommentsCubit, LoadState<CommentsData>>(listener: (_, __) => _openAsked()),
-            BlocListener<PostsCubit, LoadState<PostsData>>(listener: (_, __) => _openAskedPost()),
+            BlocListener<PostsCubit, LoadState<PostsData>>(listener: (_, __) {
+              _openAskedPost();
+              _openShared();
+            }),
             BlocListener<SocialActivityCubit, LoadState<ActivityData>>(
               listener: (_, __) {
                 _openAsked();
                 _openAskedPost();
+                _openShared();
               },
             ),
           ],

@@ -89,6 +89,9 @@ GoRouter buildAppRouter(
         return null;
       }
 
+      // A file from another app is not a page; SharedInbox opens it.
+      if (state.uri.isScheme('file')) return '/home';
+
       if (authState is Unauthenticated) {
         if (onAuthRoute) return null;
         if (location == '/onboarding') return null;

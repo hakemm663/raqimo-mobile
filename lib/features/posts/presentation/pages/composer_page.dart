@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/error/failure_text.dart';
+import '../../../../core/share/shared_inbox.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
@@ -19,20 +20,23 @@ import '../post_media_picker.dart';
 import '../widgets/composer_media_box.dart';
 import '../widgets/post_bits.dart';
 import '../widgets/post_text.dart';
+import 'cut_picture_page.dart';
 import 'post_preview_page.dart';
+import 'trim_video_page.dart';
 
 /// Why a post is opened: to change it, to make another one like it, or to give
 /// it a time.
 enum ComposerOpen { edit, copy, plan }
 
 /// What the composer opens with; [post] when there is one already, [day] when
-/// a new one is planned for that day.
+/// a new one is planned for that day, [shared] when another app sent a file.
 typedef ComposerStart = ({
   List<PostChannel> channels,
   SocialPost? post,
   bool canPublish,
   ComposerOpen open,
   DateTime? day,
+  SharedFile? shared,
 });
 
 /// Makes a post, a Reel or a Story. Pops with the post once the server has it.
@@ -86,7 +90,12 @@ class _ComposerViewState extends State<ComposerView> {
     final ComposerStart s = widget.start;
     if (_copy) _cubit.asCopy();
     if (s.day != null || s.open == ComposerOpen.plan) _planLater();
-    if (s.post == null && s.day == null) unawaited(_restore());
+    if (s.shared case final SharedFile f) {
+      // The page that asks which part comes on top of this one.
+      WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_useShared(f)));
+    } else if (s.post == null && s.day == null) {
+      unawaited(_restore());
+    }
   }
 
   /// A moment after the last key, so nothing is lost and typing stays smooth.
@@ -117,18 +126,37 @@ class _ComposerViewState extends State<ComposerView> {
     super.dispose();
   }
 
+  Future<void> _useShared(SharedFile file) async {
+    if (!mounted) return;
+    _cubit.opening(true);
+    final PickedMedia? m = await readShared(context, file);
+    if (!mounted) return;
+    m == null ? _cubit.opening(false) : await _use(m);
+  }
+
   Future<void> _pick() async {
     FocusScope.of(context).unfocus();
-    final String title = AppLocalizations.of(context)!.pubUploadTitle;
     final ComposerState before = _cubit.state;
     if (before.media is NoMedia) _cubit.opening(true);
     final PickedMedia? m = await widget.pick(context, before.kind);
     if (!mounted) return;
-    if (m == null) return _cubit.opening(false);
-    if (m.video != null) {
-      await _cubit.useVideo(m.video!, title: title);
+    m == null ? _cubit.opening(false) : await _use(m);
+  }
+
+  Future<void> _use(PickedMedia m) async {
+    final PostKind kind = _cubit.state.kind;
+    if (m.video case final String path) {
+      await _cubit.useVideo(
+        path,
+        title: AppLocalizations.of(context)!.pubUploadTitle,
+        choose: (VideoFile whole) async =>
+            mounted ? TrimVideoPage.open(context, whole, kind, (double at) => _cubit.still(whole, at)) : null,
+      );
     } else {
-      await _cubit.usePicture(m.picture!);
+      await _cubit.usePicture(
+        m.picture!,
+        choose: (List<int> jpeg) async => mounted ? CutPicturePage.open(context, jpeg, kind) : null,
+      );
     }
   }
 
@@ -143,6 +171,7 @@ class _ComposerViewState extends State<ComposerView> {
       toFacebook: to.any((PostChannel c) => !c.instagram),
       toInstagram: to.any((PostChannel c) => c.instagram),
       video: s.video,
+      pictureShape: s.pictureShape,
       at: _at,
       now: DateTime.now(),
     );

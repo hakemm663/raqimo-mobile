@@ -86,7 +86,7 @@ class PrepareMedia {
   Future<Either<Failure, VideoFile>> look(String path) => _repository.look(path);
   Future<Either<Failure, List<int>>> jpeg(List<int> bytes) => _repository.jpeg(bytes);
   Future<Either<Failure, List<int>>> frame(String path, double seconds) => _repository.frame(path, seconds);
-  Future<Either<Failure, VideoFile>> video(String path, OnPart onPart) => _repository.prepare(path, onPart);
+  Future<Either<Failure, VideoFile>> video(VideoFile video, OnPart onPart) => _repository.prepare(video, onPart);
 }
 
 class SendMedia {

@@ -10,6 +10,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     private val scanner = PaperScanner(this)
     private val postMedia = PostMedia(this)
+    private val shared = SharedInbox(this)
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -17,6 +18,12 @@ class MainActivity : FlutterActivity() {
             if (call.method == "scan") scanner.scan(result) else result.notImplemented()
         }
         postMedia.listen(flutterEngine.dartExecutor.binaryMessenger)
+        shared.listen(flutterEngine.dartExecutor.binaryMessenger)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        shared.receive(intent)
     }
 
     @Deprecated("The base class still answers this way")
@@ -26,6 +33,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) shared.receive(intent)
         // Money and customers do not show in the list of recent apps. Screenshots the
         // person takes still work. Android 13 and newer have this switch.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(false)

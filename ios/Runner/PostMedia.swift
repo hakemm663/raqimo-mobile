@@ -37,7 +37,10 @@ final class PostMedia: NSObject, URLSessionDataDelegate {
       case "look": self.look(path, result)
       case "frame": self.frame(path, at: args["at"] as? Double ?? 0, result)
       case "jpeg": self.jpeg((args["bytes"] as? FlutterStandardTypedData)?.data, result)
-      case "prepare": self.prepare(path, limit: args["limit"] as? Int64 ?? 0, result)
+      case "prepare": 
+        self.prepare(
+          path, from: args["from"] as? Double ?? 0, seconds: args["seconds"] as? Double ?? 0,
+          limit: args["limit"] as? Int64 ?? 0, result)
       case "upload": self.upload(path, to: args["url"] as? String ?? "", type: args["type"] as? String ?? "", result)
       case "stop": self.stop(result)
       default: result(FlutterMethodNotImplemented)
@@ -103,9 +106,9 @@ final class PostMedia: NSObject, URLSessionDataDelegate {
     }
   }
 
-  /// iPhones film in HEVC and HDR; Meta wants H.264 at 1080 × 1920. A long video
-  /// gets a lower quality so that it stays under [limit]; it is never cut.
-  private func prepare(_ path: String, limit: Int64, _ result: @escaping FlutterResult) {
+  /// iPhones film in HEVC and HDR; Meta wants H.264 at 1080 × 1920. A long part
+  /// gets a lower quality so that it stays under [limit]; only the person cuts it.
+  private func prepare(_ path: String, from: Double, seconds: Double, limit: Int64, _ result: @escaping FlutterResult) {
     export?.cancelExport()
     let asset = AVURLAsset(url: URL(fileURLWithPath: path))
     guard let export = AVAssetExportSession(asset: asset, presetName: AVAssetExportPreset1920x1080) else {
@@ -118,6 +121,10 @@ final class PostMedia: NSObject, URLSessionDataDelegate {
     export.outputFileType = .mp4
     export.shouldOptimizeForNetworkUse = true
     if limit > 0 { export.fileLengthLimit = limit }
+    if seconds > 0 {
+      export.timeRange = CMTimeRange(
+        start: CMTime(seconds: from, preferredTimescale: 600), duration: CMTime(seconds: seconds, preferredTimescale: 600))
+    }
     self.export = export
     ticker?.invalidate()
     ticker = Timer.scheduledTimer(withTimeInterval: 0.3, repeats: true) { [weak self, weak export] _ in
@@ -185,4 +192,30 @@ final class PostMedia: NSObject, URLSessionDataDelegate {
   }
 
   private static func error(_ code: String) -> FlutterError { FlutterError(code: code, message: nil, details: nil) }
+}
+
+/// A photo or video opened with Raqimo from another app (see
+/// lib/core/share/shared_inbox.dart). iOS has put a copy into our own inbox.
+enum SharedInbox {
+  private static var waiting: URL?
+  private static let folder = FileManager.default.temporaryDirectory.appendingPathComponent("shared", isDirectory: true)
+
+  static func receive(_ contexts: Set<UIOpenURLContext>) {
+    guard let url = contexts.map(\.url).first(where: \.isFileURL) else { return }
+    let files = FileManager.default
+    try? files.removeItem(at: folder)
+    try? files.createDirectory(at: folder, withIntermediateDirectories: true)
+    let own = folder.appendingPathComponent(UUID().uuidString).appendingPathExtension(url.pathExtension)
+    waiting = (try? files.moveItem(at: url, to: own)) == nil ? nil : own
+  }
+
+  static func listen(_ messenger: FlutterBinaryMessenger) {
+    FlutterMethodChannel(name: "raqimo/shared", binaryMessenger: messenger).setMethodCallHandler { call, result in
+      guard call.method == "take" else { return result(FlutterMethodNotImplemented) }
+      defer { waiting = nil }
+      guard let url = waiting else { return result(nil) }
+      let video = ["mov", "mp4", "m4v", "3gp"].contains(url.pathExtension.lowercased())
+      result(["path": url.path, "video": video])
+    }
+  }
 }

@@ -31,9 +31,10 @@ class PostMediaDevice {
   Future<List<int>> frame(String path, double seconds) async =>
       (await _channel.invokeMethod<Uint8List>('frame', <String, dynamic>{'path': path, 'at': seconds}))!;
 
-  Future<VideoFile> prepare(String path, OnPart onPart) async {
+  Future<VideoFile> prepare(VideoFile video, OnPart onPart) async {
     _listen('prepare', onPart);
-    return look((await _channel.invokeMethod<String>('prepare', <String, dynamic>{'path': path, 'limit': _target}))!);
+    return look((await _channel.invokeMethod<String>('prepare',
+        <String, dynamic>{'path': video.path, 'from': video.from, 'seconds': video.seconds, 'limit': _target}))!);
   }
 
   Future<void> upload(String path, String url, String type, String title, OnPart onPart) {

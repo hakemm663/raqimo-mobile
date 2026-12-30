@@ -78,6 +78,7 @@ String postProblemText(AppLocalizations l, PostProblem p) => switch (p) {
       PostProblem.instagramNeedsPicture => l.pubInstagramPicture,
       PostProblem.storyTooLong => l.pubStoryTooLong,
       PostProblem.facebookNeedsTall => l.pubFacebookTall,
+      PostProblem.instagramShape => l.pubInstagramShape,
       PostProblem.timePassed => l.pubTimePassed,
     };
 

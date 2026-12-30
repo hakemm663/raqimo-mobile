@@ -13,6 +13,7 @@ import 'core/router/app_router.dart';
 import 'core/settings/cubit/locale_cubit.dart';
 import 'core/settings/cubit/theme_cubit.dart';
 import 'core/settings/local_settings_store.dart';
+import 'core/share/shared_inbox.dart';
 import 'core/shell/workspace_scope.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/money_formatter.dart';
@@ -57,8 +58,20 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
     super.dispose();
   }
 
+  /// A photo or video from another app becomes a new post, once somebody is
+  /// signed in and their business is known.
+  Future<void> _openShared({bool started = false}) async {
+    if (getIt<BusinessContextCubit>().state is! BusinessContextLoaded) return;
+    final SharedFile? file = await const SharedInbox().take();
+    if (file == null || !mounted) return;
+    if (started) _router.go('/home');
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_router.push('/posts', extra: file)));
+    WidgetsBinding.instance.scheduleFrame();
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_openShared());
     if (!getIt.isRegistered<NotificationsCubit>()) return;
     final NotificationsCubit inbox = getIt<NotificationsCubit>();
     // Only act when a user is signed in (cubit has started).
@@ -108,7 +121,10 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
         child: BlocListener<BusinessContextCubit, BusinessContextState>(
           // The inbox is business-scoped, so it starts with the business.
           listenWhen: (BusinessContextState prev, BusinessContextState curr) => curr is BusinessContextLoaded,
-          listener: (BuildContext context, _) => context.read<NotificationsCubit>().start(),
+          listener: (BuildContext context, _) {
+            context.read<NotificationsCubit>().start();
+            unawaited(_openShared(started: true));
+          },
           child: WorkspaceScope(
             child: Builder(builder: (BuildContext context) {
               final ThemeMode themeMode = context.watch<ThemeCubit>().state;

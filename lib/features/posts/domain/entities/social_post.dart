@@ -88,20 +88,47 @@ class VideoFile {
     required this.width,
     required this.height,
     required this.bytes,
+    this.from = 0,
   });
   final String path;
+
+  /// Where the part that is used begins, and how long it is.
+  final double from;
   final double seconds;
   final int width;
   final int height;
   final int bytes;
 
+  /// Only [length] seconds of it, [start] seconds in.
+  VideoFile part(double start, double length) =>
+      VideoFile(path: path, seconds: length, width: width, height: height, bytes: bytes, from: start);
+
+  /// The longest a video may be: a Story one minute, a Reel a minute and a half.
+  static double longest(PostKind kind) => kind == PostKind.story ? 60 : 90;
+  static const double shortest = 3;
+
   static const int maxBytes = 50 * 1024 * 1024;
 
   bool get isTall => width / height <= 0.6;
-  bool get tooShort => seconds < 3;
+  bool get tooShort => seconds < shortest;
 
-  /// Longer than a Reel, so of no use here. A phone's 90 seconds are often 90.03.
+  /// Longer than a Reel, so a part has to be chosen. A phone's 90 seconds are
+  /// often 90.03.
   bool get tooLong => seconds > 90.5;
+}
+
+/// Instagram takes pictures in a post from 4:5 to 1.91:1, and refuses others.
+bool fitsInstagram(double shape) => shape > 0.795 && shape < 1.92;
+
+/// The shapes a picture can be cut to: width by height.
+enum PictureCut {
+  whole(null),
+  tall(4 / 5),
+  square(1),
+  screen(9 / 16);
+
+  const PictureCut(this.shape);
+  final double? shape;
 }
 
 /// Why a post can not go out as it is.
@@ -114,12 +141,14 @@ enum PostProblem {
   instagramNeedsPicture,
   storyTooLong,
   facebookNeedsTall,
+  instagramShape,
   timePassed,
 }
 
 /// The rules of Facebook, Instagram and the server, checked before anything is
 /// sent. A draft only has to be something the server can keep. [video] is known
-/// when it was chosen on this phone.
+/// and [pictureShape] (its width by its height) are known when they were chosen
+/// on this phone.
 List<PostProblem> postProblems({
   required PostSend send,
   required PostKind kind,
@@ -129,6 +158,7 @@ List<PostProblem> postProblems({
   required bool toFacebook,
   required bool toInstagram,
   VideoFile? video,
+  double? pictureShape,
   DateTime? at,
   required DateTime now,
 }) {
@@ -140,6 +170,8 @@ List<PostProblem> postProblems({
       if (kind == PostKind.post && !media && caption.trim().isEmpty) PostProblem.empty,
       if (kind == PostKind.post && !media && caption.trim().isNotEmpty && toInstagram)
         PostProblem.instagramNeedsPicture,
+      if (kind == PostKind.post && toInstagram && pictureShape != null && !fitsInstagram(pictureShape))
+        PostProblem.instagramShape,
       if (kind == PostKind.reel && !hasVideo) PostProblem.reelNeedsVideo,
       if (kind == PostKind.story && !media) PostProblem.storyNeedsMedia,
       if (kind == PostKind.story && video != null && video.seconds > 60.5) PostProblem.storyTooLong,

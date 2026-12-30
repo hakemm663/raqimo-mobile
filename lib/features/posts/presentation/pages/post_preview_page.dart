@@ -8,6 +8,7 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/text_direction.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/post_activity.dart';
+import '../../domain/entities/social_post.dart';
 import '../cubit/composer_cubit.dart';
 import '../widgets/cut_caption.dart';
 import '../widgets/post_bits.dart';
@@ -145,7 +146,8 @@ class _FullScreen extends StatelessWidget {
     const TextStyle white = TextStyle(color: Colors.white, shadows: <Shadow>[Shadow(blurRadius: 8)]);
     final Widget still = MediaPicture(media, fit: BoxFit.contain);
     final String? source = switch (media) {
-      VideoMedia(:final video) => video.path,
+      // What goes out, or until it is made the whole film.
+      VideoMedia(:final VideoFile video, :final String? ready) => ready ?? video.path,
       SavedMedia(:final String url, isVideo: true) => url,
       _ => null,
     };

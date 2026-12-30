@@ -37,6 +37,7 @@ import UserNotifications
       call.method == "scan" ? scanner.scan(result) : result(FlutterMethodNotImplemented)
     }
     postMedia.listen(engineBridge.applicationRegistrar.messenger())
+    SharedInbox.listen(engineBridge.applicationRegistrar.messenger())
   }
 
   // The video of a post finished uploading while the app was asleep.

@@ -6250,5 +6250,39 @@
   "pubOptions": "What to do with this post?",
   "pubKept": "We kept this post for you. Go on where you stopped.",
   "pubSeeMore": "See more",
-  "pubMore": "more"
+  "pubMore": "more",
+  "pubFromPhotos": "Choose from the phone",
+  "pubTakePhoto": "Take a photo",
+  "pubFilm": "Film a video",
+  "pubSource": "Where is it?",
+  "pubInstagramShape": "Instagram does not take a picture this tall or wide in a post. Choose it again and cut it to 4:5 or square.",
+  "pubCutTitle": "Adjust the picture",
+  "pubCutHint": "Drag the picture, or pinch to come closer.",
+  "pubCutWhole": "Whole",
+  "pubCutUse": "Use this picture",
+  "pubTrimTitle": "Choose the part",
+  "pubTrimUse": "Use this part",
+  "pubTrimPart": "From {from} to {to}",
+  "@pubTrimPart": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "pubTrimLength": "{length} of at most {limit} seconds",
+  "@pubTrimLength": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "pubSharedNo": "Only the owner or an admin can post photos and videos."
 }

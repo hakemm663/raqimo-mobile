@@ -26,20 +26,27 @@ class SavedMedia extends ComposerMedia {
 }
 
 class PictureMedia extends ComposerMedia {
-  const PictureMedia(this.jpeg);
+  const PictureMedia(this.jpeg, {this.shape});
   final List<int> jpeg;
+
+  /// Its width by its height, when it could be read.
+  final double? shape;
 }
 
 /// [cover] is a picture out of the video, [coverAt] seconds in.
 class VideoMedia extends ComposerMedia {
-  const VideoMedia(this.video, this.step, {this.cover, this.coverAt = 0});
+  const VideoMedia(this.video, this.step, {this.cover, this.coverAt = 0, this.ready});
   final VideoFile video;
   final VideoStep step;
   final List<int>? cover;
   final double coverAt;
 
-  VideoMedia copyWith({VideoStep? step, List<int>? cover, double? coverAt}) =>
-      VideoMedia(video, step ?? this.step, cover: cover ?? this.cover, coverAt: coverAt ?? this.coverAt);
+  /// The part that goes out, once it is made.
+  final String? ready;
+
+  VideoMedia copyWith({VideoStep? step, List<int>? cover, double? coverAt, String? ready}) =>
+      VideoMedia(video, step ?? this.step,
+          cover: cover ?? this.cover, coverAt: coverAt ?? this.coverAt, ready: ready ?? this.ready);
 }
 
 sealed class VideoStep {
@@ -98,6 +105,7 @@ class ComposerState {
   bool get hasVideo => switch (media) { VideoMedia() => true, SavedMedia(:final bool isVideo) => isVideo, _ => false };
   bool get hasPicture =>
       switch (media) { PictureMedia() => true, SavedMedia(:final bool isVideo) => !isVideo, _ => false };
+  double? get pictureShape => switch (media) { PictureMedia(:final double? shape) => shape, _ => null };
   VideoFile? get video => switch (media) { VideoMedia(:final VideoFile video) => video, _ => null };
 
   /// The video is still on its way, so nothing can be sent.
@@ -124,6 +132,9 @@ class ComposerState {
         done: done ?? this.done,
       );
 }
+
+/// The part of a picture that goes out, and its width by its height.
+typedef CutPicture = ({List<int> bytes, double shape});
 
 /// Makes or changes one post.
 class ComposerCubit extends Cubit<ComposerState> {
@@ -164,38 +175,59 @@ class ComposerCubit extends Cubit<ComposerState> {
   /// While the phone fetches the file, from iCloud for example.
   void opening(bool on) => emit(state.copyWith(opening: on, refusal: () => null));
 
-  Future<void> usePicture(List<int> bytes) async {
+  /// [choose] asks which part of it; null when the person went back.
+  Future<void> usePicture(List<int> bytes, {Future<CutPicture?> Function(List<int> jpeg)? choose}) async {
     final int turn = await _clear(opening: true);
-    final Either<Failure, List<int>> r = await _prepare.jpeg(bytes);
+    Either<Failure, List<int>> r = await _prepare.jpeg(bytes);
     if (isClosed || turn != _turn) return;
+    double? shape;
+    if (r.toNullable() case final List<int> whole when choose != null) {
+      final CutPicture? part = await choose(whole);
+      if (isClosed || turn != _turn) return;
+      if (part == null) return emit(state.copyWith(opening: false));
+      shape = part.shape;
+      if (!identical(part.bytes, whole)) r = await _prepare.jpeg(part.bytes);
+      if (isClosed || turn != _turn) return;
+    }
     r.fold(
       (_) => emit(state.copyWith(opening: false, refusal: () => VideoRefusal.unreadable)),
       (List<int> jpeg) => emit(state.copyWith(
         opening: false,
-        media: PictureMedia(jpeg),
+        media: PictureMedia(jpeg, shape: shape),
         kind: state.kind == PostKind.reel ? PostKind.post : null,
       )),
     );
   }
 
+  /// The picture of [seconds] into a video that is not chosen yet.
+  Future<List<int>?> still(VideoFile video, double seconds) async =>
+      (await _prepare.frame(video.path, seconds)).toNullable();
+
   /// The video is made smaller and uploaded at once, while the person writes.
-  Future<void> useVideo(String path, {required String title}) async {
+  /// [choose] asks which part of it; null when the person went back.
+  Future<void> useVideo(String path,
+      {required String title, Future<VideoFile?> Function(VideoFile whole)? choose}) async {
     final int turn = await _clear(opening: true);
     final Either<Failure, VideoFile> looked = await _prepare.look(path);
     if (isClosed || turn != _turn) return;
-    final VideoFile? video = looked.toNullable();
+    VideoFile? video = looked.toNullable();
     final VideoRefusal? no = video == null
         ? VideoRefusal.unreadable
         : video.tooShort
             ? VideoRefusal.tooShort
-            : video.tooLong
+            : video.tooLong && choose == null
                 ? VideoRefusal.tooLong
                 : null;
     if (no != null) return emit(state.copyWith(opening: false, refusal: () => no));
-    final double at = video!.seconds < 2 ? 0 : 1;
+    if (choose != null) {
+      video = await choose(video!);
+      if (isClosed || turn != _turn) return;
+      if (video == null) return emit(state.copyWith(opening: false));
+    }
+    const double at = 1;
     emit(state.copyWith(
       opening: false,
-      media: VideoMedia(video, const VideoShrinking(0), coverAt: at),
+      media: VideoMedia(video!, const VideoShrinking(0), coverAt: at),
       kind: state.kind == PostKind.post ? PostKind.reel : null,
     ));
     unawaited(cover(at));
@@ -215,13 +247,14 @@ class ComposerCubit extends Cubit<ComposerState> {
     }
 
     step(const VideoShrinking(0));
-    final Either<Failure, VideoFile> small = await _prepare.video(video.path, (double p) => step(VideoShrinking(p)));
+    final Either<Failure, VideoFile> small = await _prepare.video(video, (double p) => step(VideoShrinking(p)));
     if (gone()) return;
     final VideoFile? ready = small.toNullable();
     if (ready == null) return step(VideoStuck(small.getLeft().toNullable()!));
     if (ready.bytes > VideoFile.maxBytes) {
       return emit(state.copyWith(media: const NoMedia(), refusal: () => VideoRefusal.tooBig));
     }
+    if (state.media case final VideoMedia m) emit(state.copyWith(media: m.copyWith(ready: ready.path)));
     step(const VideoUploading(0));
     final Either<Failure, String> r = await _send.video(
       ready,
@@ -243,7 +276,7 @@ class ComposerCubit extends Cubit<ComposerState> {
     if (m is! VideoMedia) return;
     final int turn = ++_coverTurn;
     emit(state.copyWith(media: m.copyWith(coverAt: at)));
-    final Either<Failure, List<int>> r = await _prepare.frame(m.video.path, at);
+    final Either<Failure, List<int>> r = await _prepare.frame(m.video.path, m.video.from + at);
     final ComposerMedia now = state.media;
     if (isClosed || turn != _coverTurn || now is! VideoMedia || now.video != m.video) return;
     r.fold((_) {}, (List<int> jpeg) => emit(state.copyWith(media: now.copyWith(cover: jpeg))));

@@ -26,7 +26,8 @@ class PostMediaRepositoryImpl implements PostMediaRepository {
   @override
   Future<Either<Failure, List<int>>> frame(String path, double seconds) => _guard(() => _device.frame(path, seconds));
   @override
-  Future<Either<Failure, VideoFile>> prepare(String path, OnPart onPart) => _guard(() => _device.prepare(path, onPart));
+  Future<Either<Failure, VideoFile>> prepare(VideoFile video, OnPart onPart) =>
+      _guard(() => _device.prepare(video, onPart));
   @override
   Future<void> stop() => _device.stop();
 

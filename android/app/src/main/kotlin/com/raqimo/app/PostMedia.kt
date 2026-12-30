@@ -68,7 +68,10 @@ class PostMedia(private val activity: FlutterActivity) {
                     }
                     "frame" -> later(result) { frame(path, call.argument<Double>("at") ?: 0.0) }
                     "jpeg" -> later(result) { jpeg(call.argument<ByteArray>("bytes")!!) }
-                    "prepare" -> prepare(path, call.argument<Number>("limit")?.toLong() ?: 0L, result)
+                    "prepare" -> prepare(
+                        path, call.argument<Double>("from") ?: 0.0, call.argument<Double>("seconds") ?: 0.0,
+                        call.argument<Number>("limit")?.toLong() ?: 0L, result,
+                    )
                     "upload" -> upload(
                         path, call.argument<String>("url").orEmpty(), call.argument<String>("type").orEmpty(),
                         call.argument<String>("title").orEmpty(), result,
@@ -134,28 +137,35 @@ class PostMedia(private val activity: FlutterActivity) {
     }
 
     /**
-     * H.264 at most 1080 wide, never cut: a long video gets a lower quality so that it stays under [limit].
+     * The chosen part as H.264, at most 1080 wide. It is never made shorter to fit: a long part gets a
+     * lower quality so that it stays under [limit].
      * Many cheap phones can not write 1080: they try again at 720.
      */
-    private fun prepare(path: String, limit: Long, result: MethodChannel.Result) {
+    private fun prepare(path: String, from: Double, seconds: Double, limit: Long, result: MethodChannel.Result) {
         background.execute {
-            val info = runCatching { look(path) }.getOrNull()
+            val whole = runCatching { look(path) }.getOrNull()
+            val info = if (whole != null && seconds > 0) whole.copy(seconds = minOf(seconds, whole.seconds - from)) else whole
             main.post {
                 if (info == null) return@post result.error("unreadable", null, null)
                 stopExport()
                 exporting = result
                 val folder = File(activity.cacheDir, "post-media").apply { deleteRecursively(); mkdirs() }
-                run(path, info, limit, 1080, File(folder, "${UUID.randomUUID()}.mp4"))
+                run(path, from, info, limit, 1080, File(folder, "${UUID.randomUUID()}.mp4"))
             }
         }
     }
 
-    private fun run(path: String, info: Look, limit: Long, side: Int, out: File) {
+    private fun run(path: String, from: Double, info: Look, limit: Long, side: Int, out: File) {
         val room = if (limit > 0) (limit * 0.92 * 8 / info.seconds.coerceAtLeast(1.0)).toLong() - 160_000 else Long.MAX_VALUE
         val rate = minOf(if (side == 1080) 8_000_000L else 4_000_000L, room).coerceAtLeast(500_000L).toInt()
         val k = minOf(1.0, side.toDouble() / minOf(info.width, info.height))
         val height = (info.height * k / 2).toInt() * 2
-        val item = EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(File(path))))
+        val clip = MediaItem.ClippingConfiguration.Builder()
+            .setStartPositionMs((from * 1000).toLong())
+            .setEndPositionMs(((from + info.seconds) * 1000).toLong())
+            .build()
+        val source = MediaItem.Builder().setUri(Uri.fromFile(File(path))).setClippingConfiguration(clip).build()
+        val item = EditedMediaItem.Builder(source)
             .setEffects(Effects(emptyList(), listOf(Presentation.createForHeight(height))))
             .build()
         val video = Composition.Builder(EditedMediaItemSequence.Builder(item).build())
@@ -173,7 +183,7 @@ class PostMedia(private val activity: FlutterActivity) {
                 override fun onCompleted(composition: Composition, exportResult: ExportResult) = answer { success(out.path) }
 
                 override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) {
-                    if (side == 1080) run(path, info, limit, 720, out) else answer { error("unreadable", null, null) }
+                    if (side == 1080) run(path, from, info, limit, 720, out) else answer { error("unreadable", null, null) }
                 }
             })
             .build()

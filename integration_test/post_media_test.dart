@@ -17,7 +17,7 @@ void main() {
     final VideoFile film = await device.look(path);
     expect(film.isTall, isTrue);
     final List<double> parts = <double>[];
-    final VideoFile ready = await device.prepare(path, parts.add);
+    final VideoFile ready = await device.prepare(film, parts.add);
     debugPrint('film ${film.width}x${film.height} ${film.seconds}s ${film.bytes} B → '
         '${ready.width}x${ready.height} ${ready.seconds}s ${ready.bytes} B, ${parts.length} reports');
     expect(ready.path, endsWith('.mp4'));
@@ -25,7 +25,11 @@ void main() {
     expect(ready.seconds, closeTo(film.seconds, 0.3));
     expect(ready.bytes, lessThan(VideoFile.maxBytes));
 
-    final List<int> cover = await device.frame(ready.path, 1);
+    final VideoFile part = await device.prepare(film.part(1, film.seconds - 2), (_) {});
+    debugPrint('part ${part.seconds}s of ${film.seconds}s');
+    expect(part.seconds, closeTo(film.seconds - 2, 0.3));
+
+    final List<int> cover = await device.frame(part.path, 1);
     expect(cover.take(2), <int>[0xFF, 0xD8], reason: 'a JPEG');
     expect((await device.jpeg(cover)).take(2), <int>[0xFF, 0xD8]);
   }, timeout: const Timeout(Duration(minutes: 5)));

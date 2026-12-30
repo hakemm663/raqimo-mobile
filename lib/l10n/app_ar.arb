@@ -3094,5 +3094,19 @@
   "pubOptions": "ماذا تريد أن تفعل بهذا المنشور؟",
   "pubKept": "احتفظنا بمنشورك. أكمل من حيث توقفت.",
   "pubSeeMore": "عرض المزيد",
-  "pubMore": "المزيد"
+  "pubMore": "المزيد",
+  "pubFromPhotos": "اختيار من الهاتف",
+  "pubTakePhoto": "التقاط صورة",
+  "pubFilm": "تصوير فيديو",
+  "pubSource": "من أين؟",
+  "pubInstagramShape": "لا يقبل إنستغرام صورة بهذا الطول أو العرض في المنشور. اخترها مرة أخرى وقصها بمقاس 4:5 أو مربعة.",
+  "pubCutTitle": "ضبط الصورة",
+  "pubCutHint": "اسحب الصورة، أو قرّبها بإصبعين.",
+  "pubCutWhole": "كاملة",
+  "pubCutUse": "استخدام هذه الصورة",
+  "pubTrimTitle": "اختيار الجزء",
+  "pubTrimUse": "استخدام هذا الجزء",
+  "pubTrimPart": "من {from} إلى {to}",
+  "pubTrimLength": "{length} من {limit} ثانية كحد أقصى",
+  "pubSharedNo": "نشر الصور والفيديو متاح للمالك أو المدير فقط."
 }
