@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/live/live_refresh.dart';
 import '../../../../core/business/business_context.dart';
 import '../../../../core/di/injection.dart';
+import '../../../../core/error/failure_text.dart';
 import '../../../../core/shell/rq_brand_bar.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -126,7 +127,19 @@ class InvoicesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final OsState<WorkspaceSnapshot> ws = context.watch<WorkspaceCubit>().state;
-    if (ws is! OsLoaded<WorkspaceSnapshot>) return Scaffold(appBar: RqAppBar(title: l.invoicesTitle));
+    if (ws is! OsLoaded<WorkspaceSnapshot>) {
+      return Scaffold(
+        appBar: RqAppBar(title: l.invoicesTitle),
+        body: ws is OsFailed<WorkspaceSnapshot>
+            ? RqErrorState(
+                title: l.loadInvoicesError,
+                message: failureText(l, ws.failure),
+                retryLabel: l.retry,
+                onRetry: context.read<WorkspaceCubit>().load,
+              )
+            : const RqSkeletonPage(),
+      );
+    }
     final WorkspaceAccess access = ws.data.access;
     return Scaffold(
       appBar: RqAppBar(title: l.invoicesTitle, actions: <Widget>[

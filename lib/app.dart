@@ -13,6 +13,7 @@ import 'core/router/app_router.dart';
 import 'core/settings/cubit/locale_cubit.dart';
 import 'core/settings/cubit/theme_cubit.dart';
 import 'core/settings/local_settings_store.dart';
+import 'core/shell/workspace_scope.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/money_formatter.dart';
 import 'core/live/notification_banner.dart';
@@ -108,8 +109,8 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
           // The inbox is business-scoped, so it starts with the business.
           listenWhen: (BusinessContextState prev, BusinessContextState curr) => curr is BusinessContextLoaded,
           listener: (BuildContext context, _) => context.read<NotificationsCubit>().start(),
-          child: Builder(
-            builder: (BuildContext context) {
+          child: WorkspaceScope(
+            child: Builder(builder: (BuildContext context) {
               final ThemeMode themeMode = context.watch<ThemeCubit>().state;
               final Locale locale = context.watch<LocaleCubit>().state;
               setNumberLanguage(locale.languageCode);
@@ -145,7 +146,7 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
                 supportedLocales: AppLocalizations.supportedLocales,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
               );
-            },
+            }),
           ),
         ),
       ),

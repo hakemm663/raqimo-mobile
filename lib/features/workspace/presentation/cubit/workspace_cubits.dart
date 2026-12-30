@@ -110,6 +110,13 @@ class WorkspaceCubit extends _OsCubit<WorkspaceSnapshot> {
     if (!isClosed && businessId == _businessId) await load();
   }
 
+  /// Forgets the person who signed out. An answer still on its way is dropped.
+  void reset() {
+    _run++;
+    _businessId = null;
+    emit(const OsLoading<WorkspaceSnapshot>());
+  }
+
   @override
   Future<WorkspaceSnapshot?> fetchSaved() async {
     final GetWorkspaceAccess? access = _savedAccess;
