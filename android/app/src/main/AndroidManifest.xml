@@ -76,6 +76,10 @@
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="dataSync"
             tools:node="merge" />
+        <!-- The phone is known by its Firebase installation ID, not by a token. -->
+        <meta-data
+            android:name="firebase_messaging_installation_id_enabled"
+            android:value="true" />
         <!-- Default icon for FCM notification messages (system tray, lock screen).
              Matches the icon reference in PushService AndroidNotificationDetails. -->
         <meta-data

@@ -125,6 +125,7 @@ import '../../features/invoices/presentation/cubit/invoices_cubit.dart';
 import '../../features/live/live_di.dart';
 import '../../features/notifications/data/datasources/notifications_realtime_data_source.dart';
 import '../../features/notifications/data/datasources/notifications_remote_data_source.dart';
+import '../../features/notifications/data/datasources/push_registration.dart';
 import '../../features/notifications/data/repositories/notifications_repository_impl.dart';
 import '../../features/notifications/domain/repositories/notifications_repository.dart';
 import '../../features/notifications/domain/usecases/notification_settings_usecases.dart';
@@ -422,7 +423,11 @@ void configureDependencies(SharedPreferences prefs) {
 
   // Notifications inbox + push registration (one app-wide cubit for badge + page)
   getIt
-    ..registerLazySingleton<NotificationsRemoteDataSource>(() => NotificationsRemoteDataSourceImpl(getIt()))
+    ..registerLazySingleton<NotificationsRemoteDataSource>(() => NotificationsRemoteDataSourceImpl(
+          getIt(),
+          const FirebasePushRegistration(),
+          pushWanted: () => getIt<LocalSettingsStore>().notificationsEnabled,
+        ))
     ..registerLazySingleton<NotificationsRealtimeDataSource>(() => NotificationsRealtimeDataSourceImpl(
           () => getIt<SupabaseClient>(),
           getIt<LiveBus>(),
