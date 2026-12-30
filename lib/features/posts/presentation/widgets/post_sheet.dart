@@ -7,6 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/utils/text_direction.dart';
 import '../../../../core/utils/web_link.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -152,7 +153,10 @@ class _PostSheetState extends State<_PostSheet> {
           ]),
         ),
       ]),
-      if (p.caption != null) ...<Widget>[const SizedBox(height: AppSpacing.md), Text(isolateText(p.caption!))],
+      if (p.caption != null) ...<Widget>[
+        const SizedBox(height: AppSpacing.md),
+        Text(p.caption!, textDirection: directionOf(p.caption!))
+      ],
       if (p.linkUrl != null) ...<Widget>[
         const SizedBox(height: AppSpacing.xs),
         Text(l.pubLinkToo(isolateText(p.linkUrl!)), style: small),

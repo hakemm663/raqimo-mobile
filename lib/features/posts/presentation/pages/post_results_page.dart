@@ -6,6 +6,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/ago_text.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/utils/text_direction.dart';
 import '../../../../core/utils/web_link.dart';
 import '../../../../core/widgets/load_body.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -83,7 +84,7 @@ class PostResultsView extends StatelessWidget {
             ]),
             if (p.caption != null) ...<Widget>[
               const SizedBox(height: AppSpacing.sm),
-              Text(isolateText(p.caption!), maxLines: 6, overflow: TextOverflow.ellipsis),
+              Text(p.caption!, textDirection: directionOf(p.caption!), maxLines: 6, overflow: TextOverflow.ellipsis),
             ],
           ])),
           pageBox(RqCard(

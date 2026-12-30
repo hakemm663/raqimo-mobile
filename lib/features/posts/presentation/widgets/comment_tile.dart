@@ -6,6 +6,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/ago_text.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/utils/text_direction.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/post_activity.dart';
 import '../../domain/entities/post_comment.dart';
@@ -45,7 +46,7 @@ class CommentTile extends StatelessWidget {
               Text(agoText(l, c.at), style: small),
             ]),
             const SizedBox(height: AppSpacing.xs),
-            Text(isolateText(c.body.trim().isEmpty ? l.cmtNoText : c.body.trim())),
+            c.body.trim().isEmpty ? Text(l.cmtNoText) : Text(c.body.trim(), textDirection: directionOf(c.body)),
             if (c.status == CommentStatus.replied && c.reply != null) ...<Widget>[
               const SizedBox(height: AppSpacing.sm),
               _Reply(c, name: channel?.name),
@@ -88,7 +89,7 @@ class _Reply extends StatelessWidget {
           ].join(' · '),
           style: Theme.of(context).textTheme.bodySmall,
         ),
-        Text(isolateText(c.reply!)),
+        Text(c.reply!, textDirection: directionOf(c.reply!)),
       ]),
     );
   }

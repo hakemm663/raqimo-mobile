@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/utils/text_direction.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/post_activity.dart';
 import '../cubit/composer_cubit.dart';
@@ -89,7 +90,9 @@ class _Feed extends StatelessWidget {
   Widget build(BuildContext context) {
     final Widget text = caption.trim().isEmpty
         ? const SizedBox.shrink()
-        : Padding(padding: const EdgeInsets.all(AppSpacing.md), child: Text(isolateText(caption.trim())));
+        : Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Text(caption.trim(), textDirection: directionOf(caption)));
     final Widget? picture = media is NoMedia ? null : MediaPicture(media, fit: BoxFit.fitWidth);
     final Widget actions = Padding(
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -168,7 +171,11 @@ class _FullScreen extends StatelessWidget {
                     who,
                     if (caption.trim().isNotEmpty) ...<Widget>[
                       const SizedBox(height: AppSpacing.sm),
-                      Text(isolateText(caption.trim()), maxLines: 2, overflow: TextOverflow.ellipsis, style: white),
+                      Text(caption.trim(),
+                          textDirection: directionOf(caption),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: white),
                     ],
                   ]),
                 ),
