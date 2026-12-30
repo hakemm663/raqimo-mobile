@@ -15,6 +15,8 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/workspace_entities.dart';
 import '../cubit/workspace_cubits.dart';
+import '../widgets/hr_document_row.dart';
+import '../widgets/hr_review_tile.dart';
 
 /// What the employee's own file holds: shift, leave left, documents, goals.
 class MyHrPage extends StatelessWidget {
@@ -103,7 +105,7 @@ class MyHrView extends StatelessWidget {
               Icons.schedule_rounded,
               AppColors.brandTeal,
               p.shiftName ?? l.empShift,
-              p.shiftStart == null ? l.myHrNoShift : '\u2066${p.shiftStart} – ${p.shiftEnd}\u2069',
+              p.shiftStart == null ? l.myHrNoShift : '${formatClock(p.shiftStart!)} – ${formatClock(p.shiftEnd ?? '')}',
             ),
             row(Icons.beach_access_outlined, AppColors.brandBlue, l.empFieldAnnualLeave,
                 l.myHrDaysLeft(formatNumber(p.annualLeaveDays))),
@@ -114,12 +116,7 @@ class MyHrView extends StatelessWidget {
           RqGroup(title: l.myHrDocuments, children: <Widget>[
             if (data.documents.isEmpty) _Quiet(l.empNoDocuments),
             for (final HrDocument d in data.documents)
-              RqListRow(
-                leading: const RqIconTile(icon: Icons.description_outlined, color: AppColors.brandBlue),
-                title: isolateText(d.title),
-                subtitle: '${_kind(l, d.category)} · ${formatDate(d.createdAt)}',
-                onTap: busy ? null : () => _open(context, d.id),
-              ),
+              HrDocumentRow(d, onTap: busy ? null : () => _open(context, d.id)),
           ]),
           gap,
           RqGroup(title: l.myHrGoals, children: <Widget>[
@@ -127,17 +124,17 @@ class MyHrView extends StatelessWidget {
             for (final HrGoal g in data.goals)
               if (g.status != 'cancelled') _Goal(g, busy: busy, key: ValueKey<String>(g.id)),
           ]),
+          if (data.reviews.isNotEmpty) ...<Widget>[
+            gap,
+            RqGroup(
+              title: l.empTabReviews,
+              children: <Widget>[for (final HrReview r in data.reviews) HrReviewTile(r)],
+            ),
+          ],
         ],
       ),
     );
   }
-
-  static String _kind(AppLocalizations l, String category) => switch (category) {
-        'contract' => l.empDocContract,
-        'id' => l.empDocId,
-        'certificate' => l.empDocCertificate,
-        _ => l.empDocOther,
-      };
 }
 
 class _Quiet extends StatelessWidget {

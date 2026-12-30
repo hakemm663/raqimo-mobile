@@ -1,10 +1,27 @@
 package com.raqimo.app
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private val scanner = PaperScanner(this)
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "raqimo/scanner").setMethodCallHandler { call, result ->
+            if (call.method == "scan") scanner.scan(result) else result.notImplemented()
+        }
+    }
+
+    @Deprecated("The base class still answers this way")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (!scanner.onResult(requestCode, resultCode, data)) super.onActivityResult(requestCode, resultCode, data)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Money and customers do not show in the list of recent apps. Screenshots the

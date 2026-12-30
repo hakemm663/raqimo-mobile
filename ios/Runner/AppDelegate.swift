@@ -31,6 +31,11 @@ import UserNotifications
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     alerts = FlutterMethodChannel(
       name: "raqimo/alerts", binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    FlutterMethodChannel(
+      name: "raqimo/scanner", binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    ).setMethodCallHandler { [scanner] call, result in
+      call.method == "scan" ? scanner.scan(result) : result(FlutterMethodNotImplemented)
+    }
   }
 
   // Forward APNs device token to Firebase so it can map APNs token → FCM token.
@@ -56,6 +61,7 @@ import UserNotifications
   // MARK: - News without Apple's push service (see lib/core/push/local_alerts.dart)
 
   private static let newsTask = "com.raqimo.app.news"
+  private let scanner = PaperScanner()
   private var alerts: FlutterMethodChannel?
   private var stayAwake = UIBackgroundTaskIdentifier.invalid
 

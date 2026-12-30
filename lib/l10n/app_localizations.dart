@@ -13399,6 +13399,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Counted: {amount}'**
   String counterCounted(String amount);
+
+  /// No description provided for @empTabReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get empTabReviews;
+
+  /// No description provided for @empNoReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get empNoReviews;
+
+  /// No description provided for @empAddReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a review'**
+  String get empAddReview;
+
+  /// No description provided for @empReviewSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Review saved'**
+  String get empReviewSaved;
+
+  /// No description provided for @empReviewPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get empReviewPeriod;
+
+  /// No description provided for @empReviewPeriodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as: Q4 2026'**
+  String get empReviewPeriodHint;
+
+  /// No description provided for @empReviewRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get empReviewRating;
+
+  /// No description provided for @empReviewStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of 5'**
+  String empReviewStars(String n);
+
+  /// No description provided for @empReviewStrengths.
+  ///
+  /// In en, this message translates to:
+  /// **'What went well'**
+  String get empReviewStrengths;
+
+  /// No description provided for @empReviewImprovements.
+  ///
+  /// In en, this message translates to:
+  /// **'What to improve'**
+  String get empReviewImprovements;
+
+  /// No description provided for @empReviewSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'The employee can read this in their file.'**
+  String get empReviewSeen;
+
+  /// No description provided for @empAddDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a document'**
+  String get empAddDocument;
+
+  /// No description provided for @empDocSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Document added'**
+  String get empDocSaved;
+
+  /// No description provided for @empDocScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a paper'**
+  String get empDocScan;
+
+  /// No description provided for @empDocScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The pages become one PDF'**
+  String get empDocScanHint;
+
+  /// No description provided for @empDocFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get empDocFile;
+
+  /// No description provided for @empDocFileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF or picture, up to 10 MB'**
+  String get empDocFileHint;
+
+  /// No description provided for @empDocTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the document'**
+  String get empDocTitle;
+
+  /// No description provided for @empDocKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get empDocKind;
+
+  /// No description provided for @empDocExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until (optional)'**
+  String get empDocExpires;
+
+  /// No description provided for @empDocValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String empDocValidUntil(String date);
+
+  /// No description provided for @empDocEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {date}'**
+  String empDocEnded(String date);
+
+  /// No description provided for @empDocReadyPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF ready · {size} MB'**
+  String empDocReadyPdf(String size);
+
+  /// No description provided for @empDocReadyPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture ready · {size} MB'**
+  String empDocReadyPhoto(String size);
+
+  /// No description provided for @empDocNotKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo does not keep the file on this phone.'**
+  String get empDocNotKept;
+
+  /// No description provided for @empDocTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is larger than 10 MB. Choose a smaller one.'**
+  String get empDocTooLarge;
+
+  /// No description provided for @empDocWrongKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF, JPG, PNG or WebP file.'**
+  String get empDocWrongKind;
+
+  /// No description provided for @empDocScanUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone cannot scan papers. Choose a photo or a file instead.'**
+  String get empDocScanUnavailable;
+
+  /// No description provided for @empDocReadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read this file. Try another one.'**
+  String get empDocReadError;
+
+  /// No description provided for @empNoShift.
+  ///
+  /// In en, this message translates to:
+  /// **'No shift'**
+  String get empNoShift;
+
+  /// No description provided for @shiftsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shifts'**
+  String get shiftsTitle;
+
+  /// No description provided for @shiftsRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Working hours and days'**
+  String get shiftsRowHint;
+
+  /// No description provided for @shiftsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the shifts'**
+  String get shiftsLoadError;
+
+  /// No description provided for @shiftsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No shifts yet'**
+  String get shiftsEmptyTitle;
+
+  /// No description provided for @shiftsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the working hours, then put people on them from their file.'**
+  String get shiftsEmptyBody;
+
+  /// No description provided for @shiftAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a shift'**
+  String get shiftAdd;
+
+  /// No description provided for @shiftEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the shift'**
+  String get shiftEdit;
+
+  /// No description provided for @shiftName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get shiftName;
+
+  /// No description provided for @shiftNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as: Morning'**
+  String get shiftNameHint;
+
+  /// No description provided for @shiftStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get shiftStart;
+
+  /// No description provided for @shiftEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get shiftEnd;
+
+  /// No description provided for @shiftNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends the next day'**
+  String get shiftNextDay;
+
+  /// No description provided for @shiftDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Working days'**
+  String get shiftDays;
+
+  /// No description provided for @shiftEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get shiftEveryDay;
+
+  /// No description provided for @shiftGrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes allowed before late'**
+  String get shiftGrace;
+
+  /// No description provided for @shiftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift saved'**
+  String get shiftSaved;
+
+  /// No description provided for @shiftDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this shift'**
+  String get shiftDelete;
+
+  /// No description provided for @shiftDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'People on this shift stay in the team, without a shift.'**
+  String get shiftDeleteConfirm;
+
+  /// No description provided for @shiftDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift deleted'**
+  String get shiftDeleted;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

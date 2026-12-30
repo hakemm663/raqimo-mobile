@@ -54,6 +54,12 @@ String formatWeekdayShort(DateTime date) => _date(date, en: 'E', ar: 'EEEE');
 String formatTime(DateTime date) => '${DateFormat('h:mm', 'en').format(date)} '
     '${DateFormat('a', _arabic ? 'ar' : 'en').format(date)}';
 
+/// The server's wall-clock "18:30" as people read it: "6:30 PM".
+String formatClock(String hhmm) {
+  final List<int?> p = hhmm.split(':').map(int.tryParse).toList();
+  return p.length < 2 || p[0] == null || p[1] == null ? hhmm : formatTime(DateTime(2000, 1, 1, p[0]!, p[1]!));
+}
+
 /// "Dec 1, 2026 · 6:34 PM".
 String formatDateTime(DateTime date) => '${formatDate(date)} · ${formatTime(date)}';
 

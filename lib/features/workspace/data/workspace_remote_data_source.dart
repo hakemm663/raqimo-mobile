@@ -1,6 +1,7 @@
 import '../../../core/api/backend_api_client.dart';
 import '../../attendance/data/attendance_day_mapper.dart';
 import '../domain/entities/workspace_entities.dart';
+import 'hr_mapper.dart';
 
 /// REST calls to the Business OS endpoints + JSON → entity mapping.
 /// Throws [BackendApiException]; the repository maps it to a Failure.
@@ -201,6 +202,7 @@ class WorkspaceRemoteDataSource {
     final List<dynamic> r = await Future.wait<dynamic>(<Future<dynamic>>[
       _c.get('/hr/employees/$id/documents'),
       _c.get('/hr/goals', query: <String, String?>{'employeeId': id}),
+      _c.get('/hr/reviews', query: <String, String?>{'employeeId': id}),
     ]);
     return MyHr(
       profile: EmployeeProfile(
@@ -217,15 +219,9 @@ class WorkspaceRemoteDataSource {
         annualLeaveDays: _num(me['annualLeaveDays']) ?? 0,
         sickLeaveDays: _num(me['sickLeaveDays']) ?? 0,
       ),
-      documents: _list(r[0]).map((e) {
-        final Map<String, dynamic> d = e as Map<String, dynamic>;
-        return HrDocument(
-            id: d['id'] as String,
-            title: d['title'] as String? ?? '',
-            category: d['category'] as String? ?? 'other',
-            createdAt: _date(d['createdAt']) ?? DateTime.now());
-      }).toList(),
+      documents: _list(r[0]).map((dynamic e) => hrDocumentFrom(e as Map<String, dynamic>)).toList(),
       goals: _list(r[1]).map((e) => _goal(e as Map<String, dynamic>)).toList(),
+      reviews: _list(r[2]).map((dynamic e) => hrReviewFrom(e as Map<String, dynamic>)).toList(),
     );
   }
 

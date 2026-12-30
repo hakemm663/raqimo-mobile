@@ -251,10 +251,34 @@ class EmployeeProfile {
 }
 
 class HrDocument {
-  const HrDocument({required this.id, required this.title, required this.category, required this.createdAt});
+  const HrDocument(
+      {required this.id, required this.title, required this.category, required this.createdAt, this.expiresOn});
   final String id;
   final String title;
   final String category;
+  final DateTime createdAt;
+
+  /// The last day the paper itself is good, such as an ID.
+  final DateTime? expiresOn;
+}
+
+/// What a manager wrote about someone's work in one [period], in their words.
+class HrReview {
+  const HrReview({
+    required this.id,
+    required this.period,
+    required this.rating,
+    required this.createdAt,
+    this.strengths,
+    this.improvements,
+  });
+  final String id;
+  final String period;
+
+  /// 1 to 5.
+  final int rating;
+  final String? strengths;
+  final String? improvements;
   final DateTime createdAt;
 }
 
@@ -276,8 +300,13 @@ class HrGoal {
 
 /// Everything on the "My HR" screen. [profile] is null until a manager adds the person.
 class MyHr {
-  const MyHr({this.profile, this.documents = const <HrDocument>[], this.goals = const <HrGoal>[]});
+  const MyHr(
+      {this.profile,
+      this.documents = const <HrDocument>[],
+      this.goals = const <HrGoal>[],
+      this.reviews = const <HrReview>[]});
   final EmployeeProfile? profile;
   final List<HrDocument> documents;
   final List<HrGoal> goals;
+  final List<HrReview> reviews;
 }

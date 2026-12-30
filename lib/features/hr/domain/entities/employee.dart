@@ -18,6 +18,7 @@ class Employee {
     this.workMode,
     this.startDate,
     this.accessRole,
+    this.shiftId,
     this.shiftName,
     this.shiftStart,
     this.shiftEnd,
@@ -44,6 +45,7 @@ class Employee {
   final String? workMode;
   final DateTime? startDate;
   final String? accessRole;
+  final String? shiftId;
   final String? shiftName;
 
   /// Wall-clock times such as "09:00".
@@ -74,6 +76,7 @@ class EmployeeFields {
     this.startDate,
     this.annualLeaveDays,
     this.sickLeaveDays,
+    this.shift,
   });
 
   final String? fullName;
@@ -85,6 +88,9 @@ class EmployeeFields {
   final DateTime? startDate;
   final double? annualLeaveDays;
   final double? sickLeaveDays;
+
+  /// Null leaves the shift as it is; an id of null takes the person off it.
+  final ({String? id})? shift;
 }
 
 /// A worked day with its clock times and breaks, from GET /hr/attendance rows.

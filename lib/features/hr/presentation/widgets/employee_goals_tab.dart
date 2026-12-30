@@ -54,7 +54,7 @@ class _Card extends StatelessWidget {
           if (done)
             RqStatusBadge(label: l.empGoalDone, tone: RqStatusTone.positive)
           else
-            Text(formatPercent(goal.progress / 100), style: AppTextStyles.bodyStrong.copyWith(color: fill)),
+            Text(formatPercent(goal.progress), style: AppTextStyles.bodyStrong.copyWith(color: fill)),
         ]),
         if (goal.description case final String d when d.isNotEmpty) ...<Widget>[
           const SizedBox(height: AppSpacing.xxs),

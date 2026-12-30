@@ -7348,4 +7348,161 @@ class AppLocalizationsAr extends AppLocalizations {
   String counterCounted(String amount) {
     return 'المعدود: $amount';
   }
+
+  @override
+  String get empTabReviews => 'التقييمات';
+
+  @override
+  String get empNoReviews => 'لا توجد تقييمات بعد';
+
+  @override
+  String get empAddReview => 'اكتب تقييمًا';
+
+  @override
+  String get empReviewSaved => 'تم حفظ التقييم';
+
+  @override
+  String get empReviewPeriod => 'الفترة';
+
+  @override
+  String get empReviewPeriodHint => 'مثل: الربع الرابع 2026';
+
+  @override
+  String get empReviewRating => 'التقييم';
+
+  @override
+  String empReviewStars(String n) {
+    return '$n من 5';
+  }
+
+  @override
+  String get empReviewStrengths => 'ما الذي سار جيدًا';
+
+  @override
+  String get empReviewImprovements => 'ما الذي يحتاج إلى تحسين';
+
+  @override
+  String get empReviewSeen => 'يستطيع الموظف قراءة هذا في ملفه.';
+
+  @override
+  String get empAddDocument => 'أضف مستندًا';
+
+  @override
+  String get empDocSaved => 'تمت إضافة المستند';
+
+  @override
+  String get empDocScan => 'امسح ورقة بالكاميرا';
+
+  @override
+  String get empDocScanHint => 'تصبح الصفحات ملف PDF واحدًا';
+
+  @override
+  String get empDocFile => 'اختر ملفًا';
+
+  @override
+  String get empDocFileHint => 'ملف PDF أو صورة، حتى 10 ميجابايت';
+
+  @override
+  String get empDocTitle => 'اسم المستند';
+
+  @override
+  String get empDocKind => 'النوع';
+
+  @override
+  String get empDocExpires => 'صالح حتى (اختياري)';
+
+  @override
+  String empDocValidUntil(String date) {
+    return 'صالح حتى $date';
+  }
+
+  @override
+  String empDocEnded(String date) {
+    return 'انتهى في $date';
+  }
+
+  @override
+  String empDocReadyPdf(String size) {
+    return 'ملف PDF جاهز · $size ميجابايت';
+  }
+
+  @override
+  String empDocReadyPhoto(String size) {
+    return 'الصورة جاهزة · $size ميجابايت';
+  }
+
+  @override
+  String get empDocNotKept => 'لا يحتفظ رقيمو بالملف على هذا الهاتف.';
+
+  @override
+  String get empDocTooLarge => 'هذا الملف أكبر من 10 ميجابايت. اختر ملفًا أصغر.';
+
+  @override
+  String get empDocWrongKind => 'اختر ملف PDF أو JPG أو PNG أو WebP.';
+
+  @override
+  String get empDocScanUnavailable => 'لا يستطيع هذا الهاتف مسح الأوراق. اختر صورة أو ملفًا بدلًا من ذلك.';
+
+  @override
+  String get empDocReadError => 'تعذرت قراءة هذا الملف. جرّب ملفًا آخر.';
+
+  @override
+  String get empNoShift => 'بدون وردية';
+
+  @override
+  String get shiftsTitle => 'الورديات';
+
+  @override
+  String get shiftsRowHint => 'ساعات وأيام العمل';
+
+  @override
+  String get shiftsLoadError => 'تعذر تحميل الورديات';
+
+  @override
+  String get shiftsEmptyTitle => 'لا توجد ورديات بعد';
+
+  @override
+  String get shiftsEmptyBody => 'أضف ساعات العمل، ثم ضع الموظفين عليها من ملفاتهم.';
+
+  @override
+  String get shiftAdd => 'أضف وردية';
+
+  @override
+  String get shiftEdit => 'عدّل الوردية';
+
+  @override
+  String get shiftName => 'الاسم';
+
+  @override
+  String get shiftNameHint => 'مثل: الصباحية';
+
+  @override
+  String get shiftStart => 'تبدأ';
+
+  @override
+  String get shiftEnd => 'تنتهي';
+
+  @override
+  String get shiftNextDay => 'تنتهي في اليوم التالي';
+
+  @override
+  String get shiftDays => 'أيام العمل';
+
+  @override
+  String get shiftEveryDay => 'كل يوم';
+
+  @override
+  String get shiftGrace => 'الدقائق المسموح بها قبل احتساب التأخير';
+
+  @override
+  String get shiftSaved => 'تم حفظ الوردية';
+
+  @override
+  String get shiftDelete => 'احذف هذه الوردية';
+
+  @override
+  String get shiftDeleteConfirm => 'يبقى موظفو هذه الوردية في الفريق، لكن بدون وردية.';
+
+  @override
+  String get shiftDeleted => 'تم حذف الوردية';
 }

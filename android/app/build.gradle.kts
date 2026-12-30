@@ -132,4 +132,7 @@ dependencies {
     // Add the dependency for the Performance Monitoring library
     // When using the BoM, you don't specify versions in Firebase library dependencies
     implementation("com.google.firebase:firebase-perf")
+
+    // Scans an employee's papers to a PDF; the scanner itself lives in Play services.
+    implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
 }

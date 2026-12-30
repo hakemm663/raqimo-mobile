@@ -161,16 +161,11 @@ class _ShiftLine extends StatelessWidget {
   const _ShiftLine({required this.day});
   final AttendanceToday day;
 
-  static String _clock(String hhmm) {
-    final List<int?> p = hhmm.split(':').map(int.tryParse).toList();
-    return p.length < 2 || p[0] == null || p[1] == null ? hhmm : formatTime(DateTime(2000, 1, 1, p[0]!, p[1]!));
-  }
-
   @override
   Widget build(BuildContext context) {
     final String? start = day.shiftStart;
     final String? end = day.shiftEnd;
     if (start == null || end == null) return const SizedBox.shrink();
-    return Text('${day.shiftName ?? ''} · ${_clock(start)} – ${_clock(end)}', style: AppTextStyles.title);
+    return Text('${day.shiftName ?? ''} · ${formatClock(start)} – ${formatClock(end)}', style: AppTextStyles.title);
   }
 }

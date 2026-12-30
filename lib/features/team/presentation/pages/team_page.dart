@@ -103,6 +103,16 @@ class _TeamViewState extends State<_TeamView> {
                     label: l.teamAddEmployee,
                     onPressed: busy ? null : () => _openAddEmployee(ctx),
                   ),
+                  const SizedBox(height: AppSpacing.md),
+                  RqCard(
+                    padding: EdgeInsets.zero,
+                    child: RqListRow(
+                      leading: const RqIconTile(icon: Icons.schedule_rounded, color: AppColors.brandTeal),
+                      title: l.shiftsTitle,
+                      subtitle: l.shiftsRowHint,
+                      onTap: () => ctx.push('/team/shifts'),
+                    ),
+                  ),
                   const SizedBox(height: AppSpacing.xl),
                   _MapSection(board: data),
                   const SizedBox(height: AppSpacing.xl),

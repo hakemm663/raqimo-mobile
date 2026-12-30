@@ -4792,5 +4792,89 @@
         "type": "String"
       }
     }
-  }
+  },
+  "empTabReviews": "Reviews",
+  "empNoReviews": "No reviews yet",
+  "empAddReview": "Write a review",
+  "empReviewSaved": "Review saved",
+  "empReviewPeriod": "Period",
+  "empReviewPeriodHint": "Such as: Q4 2026",
+  "empReviewRating": "Rating",
+  "empReviewStars": "{n} of 5",
+  "@empReviewStars": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "empReviewStrengths": "What went well",
+  "empReviewImprovements": "What to improve",
+  "empReviewSeen": "The employee can read this in their file.",
+  "empAddDocument": "Add a document",
+  "empDocSaved": "Document added",
+  "empDocScan": "Scan a paper",
+  "empDocScanHint": "The pages become one PDF",
+  "empDocFile": "Choose a file",
+  "empDocFileHint": "PDF or picture, up to 10 MB",
+  "empDocTitle": "Name of the document",
+  "empDocKind": "Kind",
+  "empDocExpires": "Valid until (optional)",
+  "empDocValidUntil": "Valid until {date}",
+  "@empDocValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "empDocEnded": "Ended on {date}",
+  "@empDocEnded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "empDocReadyPdf": "PDF ready · {size} MB",
+  "@empDocReadyPdf": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "empDocReadyPhoto": "Picture ready · {size} MB",
+  "@empDocReadyPhoto": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "empDocNotKept": "Raqimo does not keep the file on this phone.",
+  "empDocTooLarge": "This file is larger than 10 MB. Choose a smaller one.",
+  "empDocWrongKind": "Choose a PDF, JPG, PNG or WebP file.",
+  "empDocScanUnavailable": "This phone cannot scan papers. Choose a photo or a file instead.",
+  "empDocReadError": "Couldn't read this file. Try another one.",
+  "empNoShift": "No shift",
+  "shiftsTitle": "Shifts",
+  "shiftsRowHint": "Working hours and days",
+  "shiftsLoadError": "Couldn't load the shifts",
+  "shiftsEmptyTitle": "No shifts yet",
+  "shiftsEmptyBody": "Add the working hours, then put people on them from their file.",
+  "shiftAdd": "Add a shift",
+  "shiftEdit": "Change the shift",
+  "shiftName": "Name",
+  "shiftNameHint": "Such as: Morning",
+  "shiftStart": "Starts",
+  "shiftEnd": "Ends",
+  "shiftNextDay": "Ends the next day",
+  "shiftDays": "Working days",
+  "shiftEveryDay": "Every day",
+  "shiftGrace": "Minutes allowed before late",
+  "shiftSaved": "Shift saved",
+  "shiftDelete": "Delete this shift",
+  "shiftDeleteConfirm": "People on this shift stay in the team, without a shift.",
+  "shiftDeleted": "Shift deleted"
 }

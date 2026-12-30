@@ -1,10 +1,8 @@
 import 'dart:convert';
-import 'dart:typed_data';
-
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/api/backend_api_client.dart';
 import '../../../../core/api/api_response.dart';
+import '../../../../core/api/signed_upload.dart';
 import '../../domain/entities/receipt_draft.dart';
 import '../models/expense_model.dart';
 
@@ -129,16 +127,13 @@ class ExpenseRemoteDataSourceImpl implements ExpenseRemoteDataSource {
     });
     final Map<String, dynamic> m = unwrapObject(slot);
     final String path = m['storagePath'] as String;
-    try {
-      await Supabase.instance.client.storage.from(_bucket).uploadBinaryToSignedUrl(
-            path,
-            m['token'] as String,
-            Uint8List.fromList(bytes),
-            FileOptions(contentType: contentType),
-          );
-    } on StorageException catch (e) {
-      throw BackendApiException(0, e.message, isNetwork: true);
-    }
+    await signedUpload(
+      bucket: _bucket,
+      path: path,
+      token: m['token'] as String,
+      bytes: bytes,
+      contentType: contentType,
+    );
     await _client.post('/expenses/$expenseId/receipt/complete', body: {'storagePath': path});
   }
 

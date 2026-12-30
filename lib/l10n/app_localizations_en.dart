@@ -7317,4 +7317,161 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterCounted(String amount) {
     return 'Counted: $amount';
   }
+
+  @override
+  String get empTabReviews => 'Reviews';
+
+  @override
+  String get empNoReviews => 'No reviews yet';
+
+  @override
+  String get empAddReview => 'Write a review';
+
+  @override
+  String get empReviewSaved => 'Review saved';
+
+  @override
+  String get empReviewPeriod => 'Period';
+
+  @override
+  String get empReviewPeriodHint => 'Such as: Q4 2026';
+
+  @override
+  String get empReviewRating => 'Rating';
+
+  @override
+  String empReviewStars(String n) {
+    return '$n of 5';
+  }
+
+  @override
+  String get empReviewStrengths => 'What went well';
+
+  @override
+  String get empReviewImprovements => 'What to improve';
+
+  @override
+  String get empReviewSeen => 'The employee can read this in their file.';
+
+  @override
+  String get empAddDocument => 'Add a document';
+
+  @override
+  String get empDocSaved => 'Document added';
+
+  @override
+  String get empDocScan => 'Scan a paper';
+
+  @override
+  String get empDocScanHint => 'The pages become one PDF';
+
+  @override
+  String get empDocFile => 'Choose a file';
+
+  @override
+  String get empDocFileHint => 'PDF or picture, up to 10 MB';
+
+  @override
+  String get empDocTitle => 'Name of the document';
+
+  @override
+  String get empDocKind => 'Kind';
+
+  @override
+  String get empDocExpires => 'Valid until (optional)';
+
+  @override
+  String empDocValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String empDocEnded(String date) {
+    return 'Ended on $date';
+  }
+
+  @override
+  String empDocReadyPdf(String size) {
+    return 'PDF ready · $size MB';
+  }
+
+  @override
+  String empDocReadyPhoto(String size) {
+    return 'Picture ready · $size MB';
+  }
+
+  @override
+  String get empDocNotKept => 'Raqimo does not keep the file on this phone.';
+
+  @override
+  String get empDocTooLarge => 'This file is larger than 10 MB. Choose a smaller one.';
+
+  @override
+  String get empDocWrongKind => 'Choose a PDF, JPG, PNG or WebP file.';
+
+  @override
+  String get empDocScanUnavailable => 'This phone cannot scan papers. Choose a photo or a file instead.';
+
+  @override
+  String get empDocReadError => 'Couldn\'t read this file. Try another one.';
+
+  @override
+  String get empNoShift => 'No shift';
+
+  @override
+  String get shiftsTitle => 'Shifts';
+
+  @override
+  String get shiftsRowHint => 'Working hours and days';
+
+  @override
+  String get shiftsLoadError => 'Couldn\'t load the shifts';
+
+  @override
+  String get shiftsEmptyTitle => 'No shifts yet';
+
+  @override
+  String get shiftsEmptyBody => 'Add the working hours, then put people on them from their file.';
+
+  @override
+  String get shiftAdd => 'Add a shift';
+
+  @override
+  String get shiftEdit => 'Change the shift';
+
+  @override
+  String get shiftName => 'Name';
+
+  @override
+  String get shiftNameHint => 'Such as: Morning';
+
+  @override
+  String get shiftStart => 'Starts';
+
+  @override
+  String get shiftEnd => 'Ends';
+
+  @override
+  String get shiftNextDay => 'Ends the next day';
+
+  @override
+  String get shiftDays => 'Working days';
+
+  @override
+  String get shiftEveryDay => 'Every day';
+
+  @override
+  String get shiftGrace => 'Minutes allowed before late';
+
+  @override
+  String get shiftSaved => 'Shift saved';
+
+  @override
+  String get shiftDelete => 'Delete this shift';
+
+  @override
+  String get shiftDeleteConfirm => 'People on this shift stay in the team, without a shift.';
+
+  @override
+  String get shiftDeleted => 'Shift deleted';
 }

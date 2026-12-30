@@ -18,6 +18,7 @@ import '../widgets/employee_goals_tab.dart';
 import '../widgets/employee_header.dart';
 import '../widgets/employee_leave_tab.dart';
 import '../widgets/employee_payslips_tab.dart';
+import '../widgets/employee_reviews_tab.dart';
 import '../widgets/employee_section.dart';
 import '../widgets/employee_tasks_tab.dart';
 import '../widgets/employee_today_card.dart';
@@ -97,6 +98,7 @@ class _EmployeeViewState extends State<_EmployeeView> {
           l.empTabTasks,
           l.empTabDocuments,
           l.empTabGoals,
+          l.empTabReviews,
           l.empTabPayslips,
         ],
         index: _tab.index,
@@ -115,8 +117,9 @@ class _EmployeeViewState extends State<_EmployeeView> {
         EmployeeTab.attendance => EmployeeAttendanceTab(section: data.attendance),
         EmployeeTab.leave => EmployeeLeaveTab(employee: data.employee, section: data.leave, busy: data.busy),
         EmployeeTab.tasks => EmployeeTasksTab(section: data.tasks),
-        EmployeeTab.documents => EmployeeDocumentsTab(section: data.documents),
+        EmployeeTab.documents => EmployeeDocumentsTab(section: data.documents, canAdd: !data.employee.isArchived),
         EmployeeTab.goals => EmployeeGoalsTab(section: data.goals),
+        EmployeeTab.reviews => EmployeeReviewsTab(section: data.reviews, canAdd: !data.employee.isArchived),
         EmployeeTab.payslips => EmployeePayslipsTab(section: data.payslips),
       };
 
@@ -152,7 +155,7 @@ class _EmployeeViewState extends State<_EmployeeView> {
 
   Future<void> _edit(BuildContext context, EmployeeCubit cubit, Employee e) async {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final EmployeeFields? fields = await showEmployeeEditSheet(context, e);
+    final EmployeeFields? fields = await showEmployeeEditSheet(context, e, cubit.shifts);
     if (fields == null || !context.mounted) return;
     final bool ok = await cubit.save(fields);
     if (ok && context.mounted) AppSnackbar.success(context, l.empSaved);

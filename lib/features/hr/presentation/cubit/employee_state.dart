@@ -4,7 +4,7 @@ import '../../domain/entities/employee.dart';
 import '../../domain/entities/payslip.dart';
 
 /// The lazy tabs. Each loads its own data the first time it is opened.
-enum EmployeeTab { attendance, leave, tasks, documents, goals, payslips }
+enum EmployeeTab { attendance, leave, tasks, documents, goals, reviews, payslips }
 
 /// A single section's load state, so one failure never blanks the page.
 sealed class Section<T> {
@@ -39,6 +39,7 @@ class EmployeeData {
     this.tasks = const SectionIdle<List<WorkTask>>(),
     this.documents = const SectionIdle<List<HrDocument>>(),
     this.goals = const SectionIdle<List<HrGoal>>(),
+    this.reviews = const SectionIdle<List<HrReview>>(),
     this.payslips = const SectionIdle<List<Payslip>>(),
     this.busy = false,
     this.actionError,
@@ -50,6 +51,7 @@ class EmployeeData {
   final Section<List<WorkTask>> tasks;
   final Section<List<HrDocument>> documents;
   final Section<List<HrGoal>> goals;
+  final Section<List<HrReview>> reviews;
   final Section<List<Payslip>> payslips;
 
   /// An action (edit, archive, approve) is running.
@@ -65,6 +67,7 @@ class EmployeeData {
     Section<List<WorkTask>>? tasks,
     Section<List<HrDocument>>? documents,
     Section<List<HrGoal>>? goals,
+    Section<List<HrReview>>? reviews,
     Section<List<Payslip>>? payslips,
     bool? busy,
     Failure? actionError,
@@ -77,6 +80,7 @@ class EmployeeData {
         tasks: tasks ?? this.tasks,
         documents: documents ?? this.documents,
         goals: goals ?? this.goals,
+        reviews: reviews ?? this.reviews,
         payslips: payslips ?? this.payslips,
         busy: busy ?? this.busy,
         actionError: clearActionError ? null : (actionError ?? this.actionError),
