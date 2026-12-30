@@ -2,10 +2,12 @@
 #
 #   cd android && bundle exec fastlane android distribute
 #   cd android && bundle exec fastlane android play
+#   cd android && bundle exec fastlane android store_page
 #
 # distribute needs FIREBASE_ANDROID_APP_ID, and GOOGLE_APPLICATION_CREDENTIALS (path
 # to a service-account JSON) or FIREBASE_TOKEN. Optional: RELEASE_NOTES_FILE.
-# play needs PLAY_TRACK and GOOGLE_APPLICATION_CREDENTIALS. PLAY_DRY_RUN=1 only checks.
+# play needs PLAY_TRACK and GOOGLE_APPLICATION_CREDENTIALS, store_page only the second.
+# PLAY_DRY_RUN=1 only asks Google whether it would accept it.
 
 require "json"
 
@@ -69,10 +71,24 @@ platform :android do
       json_key: ENV.fetch("GOOGLE_APPLICATION_CREDENTIALS"),
       metadata_path: STORE_TEXTS,
       validate_only: ENV["PLAY_DRY_RUN"] == "1",
-      # The store page is edited in Play Console, from docs/store.
+      # The store page has its own lane, so a refused picture never stops a release.
       skip_upload_metadata: true,
       skip_upload_images: true,
       skip_upload_screenshots: true,
+    )
+  end
+
+  desc "The store page: texts and pictures of metadata/, in English and Arabic"
+  lane :store_page do
+    upload_to_play_store(
+      json_key: ENV.fetch("GOOGLE_APPLICATION_CREDENTIALS"),
+      metadata_path: STORE_TEXTS,
+      validate_only: ENV["PLAY_DRY_RUN"] == "1",
+      # Sends only the pictures that changed, and removes the ones no longer here.
+      sync_image_upload: true,
+      skip_upload_aab: true,
+      skip_upload_apk: true,
+      skip_upload_changelogs: true,
     )
   end
 end

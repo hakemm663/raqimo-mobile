@@ -219,8 +219,8 @@ upload to `production` is refused.
 "Managed publishing" is on in Play Console: what Google approved goes live only after
 Publishing overview -> Publish.
 
-The store page (texts of `docs/store/listing.md`, pictures of `docs/store/`) is edited in Play
-Console, not by the workflow.
+The store page (`android/fastlane/metadata/android`) is sent after the bundle, by the job
+`store-page`. The service account needs "Manage store presence" for it. See `docs/store/listing.md`.
 
 ## 6. Google sign-in
 
