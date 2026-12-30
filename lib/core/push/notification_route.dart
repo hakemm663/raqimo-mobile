@@ -87,6 +87,9 @@ String notificationRoute({
       return entityId != null && entityId.isNotEmpty ? '/proposals/$entityId' : '/proposals';
     case 'social':
       return entityId != null && entityId.isNotEmpty ? '/messages/$entityId' : '/messages';
+    // A workflow that could not finish.
+    case 'workflows' when isManager:
+      return entityId != null && entityId.isNotEmpty ? '/workflows/runs/$entityId' : '/workflows';
     case 'budgets':
       return '/budgets';
     case 'recurring_invoices':

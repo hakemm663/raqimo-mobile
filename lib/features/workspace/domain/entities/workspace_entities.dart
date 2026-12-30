@@ -50,6 +50,9 @@ class WorkspaceAccess {
   /// Checks what the cashiers sold. Counter sales are orders.
   bool get reviewsTill => isManager && (can('pos') || can('orders'));
 
+  /// What Raqimo does by itself, and the business seen live.
+  bool get managesWorkflows => isManager && can('workflows');
+
   /// The customer inbox goes by role, as on the web: no business type starts
   /// with the social module.
   bool get answersChats => isManager || role == WorkRole.sales;

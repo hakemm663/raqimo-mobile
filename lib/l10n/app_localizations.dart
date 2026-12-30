@@ -14179,6 +14179,612 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'until {date}'**
   String schedUntil(String date);
+
+  /// No description provided for @flowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My workflows'**
+  String get flowTitle;
+
+  /// No description provided for @flowTabList.
+  ///
+  /// In en, this message translates to:
+  /// **'Workflows'**
+  String get flowTabList;
+
+  /// No description provided for @flowTabLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get flowTabLog;
+
+  /// No description provided for @flowLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load your workflows'**
+  String get flowLoadError;
+
+  /// No description provided for @flowLogError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load the activity'**
+  String get flowLogError;
+
+  /// No description provided for @flowRunError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load this run'**
+  String get flowRunError;
+
+  /// No description provided for @flowIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What Raqimo does by itself, and where it stops to ask you.'**
+  String get flowIntro;
+
+  /// No description provided for @flowWhatSale.
+  ///
+  /// In en, this message translates to:
+  /// **'A customer orders in a chat. Raqimo checks price and stock, keeps the item, asks you and makes the order.'**
+  String get flowWhatSale;
+
+  /// No description provided for @flowWhatGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Something is running out. Raqimo works out how many to buy, from whom and by when.'**
+  String get flowWhatGet;
+
+  /// No description provided for @flowWhatCost.
+  ///
+  /// In en, this message translates to:
+  /// **'A subscription, rent or domain is coming up. Keep it or stop it before you pay.'**
+  String get flowWhatCost;
+
+  /// No description provided for @flowWhatBack.
+  ///
+  /// In en, this message translates to:
+  /// **'A regular customer is due to buy again. Raqimo writes only to people who agreed to offers.'**
+  String get flowWhatBack;
+
+  /// No description provided for @flowWhatBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'One message in the morning: what waits, what is late, what to prepare.'**
+  String get flowWhatBrief;
+
+  /// No description provided for @flowWhatAds.
+  ///
+  /// In en, this message translates to:
+  /// **'One post idea a week from your real best sellers. You publish it.'**
+  String get flowWhatAds;
+
+  /// No description provided for @flowWhatSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan, Eid, back to school: a reminder three weeks early, with a draft post.'**
+  String get flowWhatSeason;
+
+  /// No description provided for @flowWhatGrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells you when the next weeks are full, before you promise more work.'**
+  String get flowWhatGrow;
+
+  /// No description provided for @flowWhatCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaints and questions the AI is not sure about go to the right person.'**
+  String get flowWhatCare;
+
+  /// No description provided for @flowWhatPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders for late invoices and payment links.'**
+  String get flowWhatPaid;
+
+  /// No description provided for @flowWhatSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'A won deal starts its project and first tasks.'**
+  String get flowWhatSetup;
+
+  /// No description provided for @flowWhatTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks, shifts, leave and who is free.'**
+  String get flowWhatTeam;
+
+  /// No description provided for @flowWhatTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales at the counter, shifts and returns.'**
+  String get flowWhatTill;
+
+  /// No description provided for @flowWhatKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders move from new to ready on one screen.'**
+  String get flowWhatKitchen;
+
+  /// No description provided for @flowAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'By itself'**
+  String get flowAuto;
+
+  /// No description provided for @flowAsks.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks you'**
+  String get flowAsks;
+
+  /// No description provided for @flowOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get flowOff;
+
+  /// No description provided for @flowAutoUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'By itself up to {amount}'**
+  String flowAutoUpTo(String amount);
+
+  /// No description provided for @flowBuiltIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Set from their own page'**
+  String get flowBuiltIn;
+
+  /// No description provided for @flowYouDecide.
+  ///
+  /// In en, this message translates to:
+  /// **'You decide: {step}'**
+  String flowYouDecide(String step);
+
+  /// No description provided for @flowMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in 30 days'**
+  String flowMonth(String count);
+
+  /// No description provided for @flowMonthWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} waiting'**
+  String flowMonthWaiting(String count);
+
+  /// No description provided for @flowMonthFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} need you'**
+  String flowMonthFailed(String count);
+
+  /// No description provided for @flowMonthNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used in 30 days'**
+  String get flowMonthNone;
+
+  /// No description provided for @flowNeedYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 run could not finish} other{{count} runs could not finish}}'**
+  String flowNeedYou(int count);
+
+  /// No description provided for @flowNeedYouBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what happened'**
+  String get flowNeedYouBody;
+
+  /// No description provided for @flowStopAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop everything'**
+  String get flowStopAll;
+
+  /// No description provided for @flowStartAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get flowStartAll;
+
+  /// No description provided for @flowStopAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop all workflows?'**
+  String get flowStopAsk;
+
+  /// No description provided for @flowStopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new starts until you turn them on again. What already waits for you stays in Waiting for you.'**
+  String get flowStopBody;
+
+  /// No description provided for @flowKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running'**
+  String get flowKeep;
+
+  /// No description provided for @flowStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is stopped'**
+  String get flowStopped;
+
+  /// No description provided for @flowStoppedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new starts. The AI still answers questions in chats.'**
+  String get flowStoppedBody;
+
+  /// No description provided for @flowStoppedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Nothing new starts.'**
+  String get flowStoppedDone;
+
+  /// No description provided for @flowStartedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Workflows are running again.'**
+  String get flowStartedDone;
+
+  /// No description provided for @flowSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get flowSaved;
+
+  /// No description provided for @flowSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get flowSteps;
+
+  /// No description provided for @flowHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How it runs'**
+  String get flowHow;
+
+  /// No description provided for @flowAskMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me'**
+  String get flowAskMe;
+
+  /// No description provided for @flowAskMeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo prepares, you say yes.'**
+  String get flowAskMeBody;
+
+  /// No description provided for @flowOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo does nothing here.'**
+  String get flowOffBody;
+
+  /// No description provided for @flowAutoSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Order or quotation, and the reply, up to a limit you set.'**
+  String get flowAutoSale;
+
+  /// No description provided for @flowAutoGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Makes the purchase order up to a limit you set. You send it.'**
+  String get flowAutoGet;
+
+  /// No description provided for @flowAutoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Writes the draft. You publish it.'**
+  String get flowAutoAds;
+
+  /// No description provided for @flowAutoSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Writes the draft and adds the task. You publish it.'**
+  String get flowAutoSeason;
+
+  /// No description provided for @flowAutoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages only customers who agreed to offers. For others it adds a follow-up.'**
+  String get flowAutoBack;
+
+  /// No description provided for @flowAutoOther.
+  ///
+  /// In en, this message translates to:
+  /// **'No question needed.'**
+  String get flowAutoOther;
+
+  /// No description provided for @flowLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Without asking, up to'**
+  String get flowLimit;
+
+  /// No description provided for @flowLimitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything bigger still asks you.'**
+  String get flowLimitHint;
+
+  /// No description provided for @flowLimitNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a limit. Without one, Raqimo still asks you every time.'**
+  String get flowLimitNone;
+
+  /// No description provided for @flowHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the item for the customer'**
+  String get flowHold;
+
+  /// No description provided for @flowHoldUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'The usual time'**
+  String get flowHoldUsual;
+
+  /// No description provided for @flowMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String flowMinutes(int count);
+
+  /// No description provided for @flowHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String flowHours(int count);
+
+  /// No description provided for @flowDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String flowDays(int count);
+
+  /// No description provided for @flowPath.
+  ///
+  /// In en, this message translates to:
+  /// **'When a customer says yes'**
+  String get flowPath;
+
+  /// No description provided for @flowPathQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotation first'**
+  String get flowPathQuote;
+
+  /// No description provided for @flowPathOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order from stock'**
+  String get flowPathOrder;
+
+  /// No description provided for @flowPharmacy.
+  ///
+  /// In en, this message translates to:
+  /// **'In a pharmacy the pharmacist checks every order.'**
+  String get flowPharmacy;
+
+  /// No description provided for @flowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get flowAll;
+
+  /// No description provided for @flowRunWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get flowRunWaiting;
+
+  /// No description provided for @flowRunRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get flowRunRunning;
+
+  /// No description provided for @flowRunDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get flowRunDone;
+
+  /// No description provided for @flowRunStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced'**
+  String get flowRunStopped;
+
+  /// No description provided for @flowRunFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs you'**
+  String get flowRunFailed;
+
+  /// No description provided for @flowLogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get flowLogEmpty;
+
+  /// No description provided for @flowLogEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When a workflow runs, every step shows up here.'**
+  String get flowLogEmptyBody;
+
+  /// No description provided for @flowLogNoneFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs you'**
+  String get flowLogNoneFailed;
+
+  /// No description provided for @flowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get flowMore;
+
+  /// No description provided for @flowAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer now'**
+  String get flowAnswer;
+
+  /// No description provided for @flowOpenOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the order'**
+  String get flowOpenOrder;
+
+  /// No description provided for @flowOpenQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the quotation'**
+  String get flowOpenQuote;
+
+  /// No description provided for @flowOpenProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the product'**
+  String get flowOpenProduct;
+
+  /// No description provided for @flowOpenCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the customer'**
+  String get flowOpenCustomer;
+
+  /// No description provided for @flowOpenExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the expenses'**
+  String get flowOpenExpenses;
+
+  /// No description provided for @flowOpenChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the chat'**
+  String get flowOpenChat;
+
+  /// No description provided for @flowSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed'**
+  String get flowSkipped;
+
+  /// No description provided for @flowOutOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order made'**
+  String get flowOutOrder;
+
+  /// No description provided for @flowOutQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotation made'**
+  String get flowOutQuote;
+
+  /// No description provided for @flowOutNoStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough stock'**
+  String get flowOutNoStock;
+
+  /// No description provided for @flowOutSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold before the answer'**
+  String get flowOutSold;
+
+  /// No description provided for @flowOutRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get flowOutRefused;
+
+  /// No description provided for @flowOutNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody answered'**
+  String get flowOutNobody;
+
+  /// No description provided for @flowOutPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase order ready'**
+  String get flowOutPurchase;
+
+  /// No description provided for @flowOutEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough already'**
+  String get flowOutEnough;
+
+  /// No description provided for @flowOutKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept'**
+  String get flowOutKept;
+
+  /// No description provided for @flowOutStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get flowOutStopped;
+
+  /// No description provided for @flowOutMessaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Message sent'**
+  String get flowOutMessaged;
+
+  /// No description provided for @flowOutFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up added'**
+  String get flowOutFollowUp;
+
+  /// No description provided for @flowOutDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft ready'**
+  String get flowOutDraft;
+
+  /// No description provided for @flowOutTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task added'**
+  String get flowOutTask;
+
+  /// No description provided for @flowOutTold.
+  ///
+  /// In en, this message translates to:
+  /// **'You were told'**
+  String get flowOutTold;
+
+  /// No description provided for @flowOutReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer changed the order'**
+  String get flowOutReplaced;
+
+  /// No description provided for @flowOutError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not finish'**
+  String get flowOutError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

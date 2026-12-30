@@ -7809,4 +7809,357 @@ class AppLocalizationsAr extends AppLocalizations {
   String schedUntil(String date) {
     return 'حتى $date';
   }
+
+  @override
+  String get flowTitle => 'مسارات العمل';
+
+  @override
+  String get flowTabList => 'المسارات';
+
+  @override
+  String get flowTabLog => 'السجل';
+
+  @override
+  String get flowLoadError => 'تعذر تحميل مسارات العمل';
+
+  @override
+  String get flowLogError => 'تعذر تحميل السجل';
+
+  @override
+  String get flowRunError => 'تعذر تحميل هذه العملية';
+
+  @override
+  String get flowIntro => 'ما ينفذه رقيمو وحده، وأين يتوقف ليسألك.';
+
+  @override
+  String get flowWhatSale => 'عميل يطلب في المحادثة. يراجع رقيمو السعر والمخزون، ويحجز الصنف، ويسألك ثم ينشئ الطلب.';
+
+  @override
+  String get flowWhatGet => 'صنف أوشك على النفاد. يحسب رقيمو الكمية والمورد والموعد.';
+
+  @override
+  String get flowWhatCost => 'اشتراك أو إيجار أو دومين قرب موعده. جدده أو أوقفه قبل الدفع.';
+
+  @override
+  String get flowWhatBack => 'عميل معتاد حان وقت شرائه. رقيمو يراسل فقط من وافق على العروض.';
+
+  @override
+  String get flowWhatBrief => 'رسالة واحدة في الصباح: ما ينتظرك وما تأخر وما يجب تجهيزه.';
+
+  @override
+  String get flowWhatAds => 'فكرة منشور كل أسبوع من الأكثر مبيعًا. أنت من ينشرها.';
+
+  @override
+  String get flowWhatSeason => 'رمضان والعيد والمدارس: تذكير قبلها بثلاثة أسابيع مع مسودة منشور.';
+
+  @override
+  String get flowWhatGrow => 'ينبهك عندما تمتلئ الأسابيع القادمة قبل أن تعد بعمل جديد.';
+
+  @override
+  String get flowWhatCare => 'الشكاوى والأسئلة غير الواضحة تذهب للشخص المناسب.';
+
+  @override
+  String get flowWhatPaid => 'تذكير بالفواتير المتأخرة وروابط الدفع.';
+
+  @override
+  String get flowWhatSetup => 'الصفقة الناجحة تبدأ مشروعها ومهامها الأولى.';
+
+  @override
+  String get flowWhatTeam => 'المهام والورديات والإجازات ومن المتاح.';
+
+  @override
+  String get flowWhatTill => 'البيع في المحل والورديات والمرتجعات.';
+
+  @override
+  String get flowWhatKitchen => 'تتحرك الطلبات من جديد إلى جاهز على شاشة واحدة.';
+
+  @override
+  String get flowAuto => 'تلقائي';
+
+  @override
+  String get flowAsks => 'يسألك';
+
+  @override
+  String get flowOff => 'متوقف';
+
+  @override
+  String flowAutoUpTo(String amount) {
+    return 'تلقائي حتى $amount';
+  }
+
+  @override
+  String get flowBuiltIn => 'تُضبط من صفحتها';
+
+  @override
+  String flowYouDecide(String step) {
+    return 'قرارك: $step';
+  }
+
+  @override
+  String flowMonth(String count) {
+    return '$count خلال 30 يومًا';
+  }
+
+  @override
+  String flowMonthWaiting(String count) {
+    return '$count بالانتظار';
+  }
+
+  @override
+  String flowMonthFailed(String count) {
+    return '$count تحتاجك';
+  }
+
+  @override
+  String get flowMonthNone => 'لم يعمل خلال 30 يومًا';
+
+  @override
+  String flowNeedYou(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عملية لم تكتمل',
+      few: '$count عمليات لم تكتمل',
+      two: 'عمليتان لم تكتملا',
+      one: 'عملية واحدة لم تكتمل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flowNeedYouBody => 'اعرف ما حدث';
+
+  @override
+  String get flowStopAll => 'إيقاف الكل';
+
+  @override
+  String get flowStartAll => 'تشغيل من جديد';
+
+  @override
+  String get flowStopAsk => 'إيقاف كل المسارات؟';
+
+  @override
+  String get flowStopBody => 'لن يبدأ شيء جديد حتى تعيد التشغيل. ما ينتظرك الآن يبقى في صفحة «في انتظارك».';
+
+  @override
+  String get flowKeep => 'استمرار';
+
+  @override
+  String get flowStopped => 'كل شيء متوقف';
+
+  @override
+  String get flowStoppedBody => 'لن يبدأ شيء جديد. ما زال الذكاء يجيب عن الأسئلة في المحادثات.';
+
+  @override
+  String get flowStoppedDone => 'توقفت. لن يبدأ شيء جديد.';
+
+  @override
+  String get flowStartedDone => 'عادت مسارات العمل.';
+
+  @override
+  String get flowSaved => 'تم الحفظ';
+
+  @override
+  String get flowSteps => 'الخطوات';
+
+  @override
+  String get flowHow => 'طريقة العمل';
+
+  @override
+  String get flowAskMe => 'اسألني';
+
+  @override
+  String get flowAskMeBody => 'رقيمو يجهز وأنت توافق.';
+
+  @override
+  String get flowOffBody => 'رقيمو لا يفعل شيئًا هنا.';
+
+  @override
+  String get flowAutoSale => 'الطلب أو عرض السعر والرد، حتى حد تحدده.';
+
+  @override
+  String get flowAutoGet => 'ينشئ أمر الشراء حتى حد تحدده. أنت ترسله.';
+
+  @override
+  String get flowAutoAds => 'يكتب المسودة. أنت تنشرها.';
+
+  @override
+  String get flowAutoSeason => 'يكتب المسودة ويضيف المهمة. أنت تنشرها.';
+
+  @override
+  String get flowAutoBack => 'يراسل فقط من وافق على العروض. ولغيرهم يضيف متابعة.';
+
+  @override
+  String get flowAutoOther => 'لا يحتاج سؤالًا.';
+
+  @override
+  String get flowLimit => 'بدون سؤال حتى';
+
+  @override
+  String get flowLimitHint => 'أي مبلغ أكبر سيسألك عنه.';
+
+  @override
+  String get flowLimitNone => 'حدد مبلغًا. بدونه سيسألك رقيمو كل مرة.';
+
+  @override
+  String get flowHold => 'حجز الصنف للعميل';
+
+  @override
+  String get flowHoldUsual => 'الوقت المعتاد';
+
+  @override
+  String flowMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة',
+      few: '$count دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flowHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ساعة',
+      few: '$count ساعات',
+      two: 'ساعتان',
+      one: 'ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flowPath => 'عندما يوافق العميل';
+
+  @override
+  String get flowPathQuote => 'عرض سعر أولًا';
+
+  @override
+  String get flowPathOrder => 'طلب من المخزون';
+
+  @override
+  String get flowPharmacy => 'في الصيدلية يراجع الصيدلي كل طلب.';
+
+  @override
+  String get flowAll => 'الكل';
+
+  @override
+  String get flowRunWaiting => 'بالانتظار';
+
+  @override
+  String get flowRunRunning => 'يعمل';
+
+  @override
+  String get flowRunDone => 'انتهى';
+
+  @override
+  String get flowRunStopped => 'استُبدل';
+
+  @override
+  String get flowRunFailed => 'يحتاجك';
+
+  @override
+  String get flowLogEmpty => 'لا شيء هنا بعد';
+
+  @override
+  String get flowLogEmptyBody => 'عندما يعمل مسار، تظهر كل خطوة هنا.';
+
+  @override
+  String get flowLogNoneFailed => 'لا شيء يحتاجك';
+
+  @override
+  String get flowMore => 'عرض المزيد';
+
+  @override
+  String get flowAnswer => 'أجب الآن';
+
+  @override
+  String get flowOpenOrder => 'افتح الطلب';
+
+  @override
+  String get flowOpenQuote => 'افتح عرض السعر';
+
+  @override
+  String get flowOpenProduct => 'افتح المنتج';
+
+  @override
+  String get flowOpenCustomer => 'افتح العميل';
+
+  @override
+  String get flowOpenExpenses => 'افتح المصروفات';
+
+  @override
+  String get flowOpenChat => 'افتح المحادثة';
+
+  @override
+  String get flowSkipped => 'لم تكن مطلوبة';
+
+  @override
+  String get flowOutOrder => 'تم إنشاء الطلب';
+
+  @override
+  String get flowOutQuote => 'تم إنشاء عرض السعر';
+
+  @override
+  String get flowOutNoStock => 'المخزون غير كافٍ';
+
+  @override
+  String get flowOutSold => 'بيع قبل الرد';
+
+  @override
+  String get flowOutRefused => 'مرفوض';
+
+  @override
+  String get flowOutNobody => 'لم يرد أحد';
+
+  @override
+  String get flowOutPurchase => 'أمر الشراء جاهز';
+
+  @override
+  String get flowOutEnough => 'الكمية كافية';
+
+  @override
+  String get flowOutKept => 'مستمر';
+
+  @override
+  String get flowOutStopped => 'توقف';
+
+  @override
+  String get flowOutMessaged => 'أُرسلت الرسالة';
+
+  @override
+  String get flowOutFollowUp => 'أُضيفت متابعة';
+
+  @override
+  String get flowOutDraft => 'المسودة جاهزة';
+
+  @override
+  String get flowOutTask => 'أُضيفت مهمة';
+
+  @override
+  String get flowOutTold => 'تم إبلاغك';
+
+  @override
+  String get flowOutReplaced => 'غيّر العميل طلبه';
+
+  @override
+  String get flowOutError => 'لم يكتمل';
 }

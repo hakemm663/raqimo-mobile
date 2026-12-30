@@ -5094,5 +5094,169 @@
         "type": "String"
       }
     }
-  }
+  },
+  "flowTitle": "My workflows",
+  "flowTabList": "Workflows",
+  "flowTabLog": "Activity",
+  "flowLoadError": "We could not load your workflows",
+  "flowLogError": "We could not load the activity",
+  "flowRunError": "We could not load this run",
+  "flowIntro": "What Raqimo does by itself, and where it stops to ask you.",
+  "flowWhatSale": "A customer orders in a chat. Raqimo checks price and stock, keeps the item, asks you and makes the order.",
+  "flowWhatGet": "Something is running out. Raqimo works out how many to buy, from whom and by when.",
+  "flowWhatCost": "A subscription, rent or domain is coming up. Keep it or stop it before you pay.",
+  "flowWhatBack": "A regular customer is due to buy again. Raqimo writes only to people who agreed to offers.",
+  "flowWhatBrief": "One message in the morning: what waits, what is late, what to prepare.",
+  "flowWhatAds": "One post idea a week from your real best sellers. You publish it.",
+  "flowWhatSeason": "Ramadan, Eid, back to school: a reminder three weeks early, with a draft post.",
+  "flowWhatGrow": "Tells you when the next weeks are full, before you promise more work.",
+  "flowWhatCare": "Complaints and questions the AI is not sure about go to the right person.",
+  "flowWhatPaid": "Reminders for late invoices and payment links.",
+  "flowWhatSetup": "A won deal starts its project and first tasks.",
+  "flowWhatTeam": "Tasks, shifts, leave and who is free.",
+  "flowWhatTill": "Sales at the counter, shifts and returns.",
+  "flowWhatKitchen": "Orders move from new to ready on one screen.",
+  "flowAuto": "By itself",
+  "flowAsks": "Asks you",
+  "flowOff": "Off",
+  "flowAutoUpTo": "By itself up to {amount}",
+  "@flowAutoUpTo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "flowBuiltIn": "Set from their own page",
+  "flowYouDecide": "You decide: {step}",
+  "@flowYouDecide": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "flowMonth": "{count} in 30 days",
+  "@flowMonth": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "flowMonthWaiting": "{count} waiting",
+  "@flowMonthWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "flowMonthFailed": "{count} need you",
+  "@flowMonthFailed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "flowMonthNone": "Not used in 30 days",
+  "flowNeedYou": "{count, plural, =1{1 run could not finish} other{{count} runs could not finish}}",
+  "@flowNeedYou": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flowNeedYouBody": "See what happened",
+  "flowStopAll": "Stop everything",
+  "flowStartAll": "Start again",
+  "flowStopAsk": "Stop all workflows?",
+  "flowStopBody": "Nothing new starts until you turn them on again. What already waits for you stays in Waiting for you.",
+  "flowKeep": "Keep running",
+  "flowStopped": "Everything is stopped",
+  "flowStoppedBody": "Nothing new starts. The AI still answers questions in chats.",
+  "flowStoppedDone": "Stopped. Nothing new starts.",
+  "flowStartedDone": "Workflows are running again.",
+  "flowSaved": "Saved",
+  "flowSteps": "Steps",
+  "flowHow": "How it runs",
+  "flowAskMe": "Ask me",
+  "flowAskMeBody": "Raqimo prepares, you say yes.",
+  "flowOffBody": "Raqimo does nothing here.",
+  "flowAutoSale": "Order or quotation, and the reply, up to a limit you set.",
+  "flowAutoGet": "Makes the purchase order up to a limit you set. You send it.",
+  "flowAutoAds": "Writes the draft. You publish it.",
+  "flowAutoSeason": "Writes the draft and adds the task. You publish it.",
+  "flowAutoBack": "Messages only customers who agreed to offers. For others it adds a follow-up.",
+  "flowAutoOther": "No question needed.",
+  "flowLimit": "Without asking, up to",
+  "flowLimitHint": "Anything bigger still asks you.",
+  "flowLimitNone": "Set a limit. Without one, Raqimo still asks you every time.",
+  "flowHold": "Keep the item for the customer",
+  "flowHoldUsual": "The usual time",
+  "flowMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@flowMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flowHours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@flowHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flowDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@flowDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flowPath": "When a customer says yes",
+  "flowPathQuote": "Quotation first",
+  "flowPathOrder": "Order from stock",
+  "flowPharmacy": "In a pharmacy the pharmacist checks every order.",
+  "flowAll": "All",
+  "flowRunWaiting": "Waiting",
+  "flowRunRunning": "Running",
+  "flowRunDone": "Finished",
+  "flowRunStopped": "Replaced",
+  "flowRunFailed": "Needs you",
+  "flowLogEmpty": "Nothing here yet",
+  "flowLogEmptyBody": "When a workflow runs, every step shows up here.",
+  "flowLogNoneFailed": "Nothing needs you",
+  "flowMore": "Show more",
+  "flowAnswer": "Answer now",
+  "flowOpenOrder": "Open the order",
+  "flowOpenQuote": "Open the quotation",
+  "flowOpenProduct": "Open the product",
+  "flowOpenCustomer": "Open the customer",
+  "flowOpenExpenses": "Open the expenses",
+  "flowOpenChat": "Open the chat",
+  "flowSkipped": "Not needed",
+  "flowOutOrder": "Order made",
+  "flowOutQuote": "Quotation made",
+  "flowOutNoStock": "Not enough stock",
+  "flowOutSold": "Sold before the answer",
+  "flowOutRefused": "Refused",
+  "flowOutNobody": "Nobody answered",
+  "flowOutPurchase": "Purchase order ready",
+  "flowOutEnough": "Enough already",
+  "flowOutKept": "Kept",
+  "flowOutStopped": "Stopped",
+  "flowOutMessaged": "Message sent",
+  "flowOutFollowUp": "Follow-up added",
+  "flowOutDraft": "Draft ready",
+  "flowOutTask": "Task added",
+  "flowOutTold": "You were told",
+  "flowOutReplaced": "Customer changed the order",
+  "flowOutError": "Could not finish"
 }

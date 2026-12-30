@@ -11,6 +11,9 @@ void main() {
   test('what waits for an answer opens its card', () {
     expect(notificationRoute(route: 'approvals', entityId: 's1'), '/waiting?card=s1');
     expect(notificationRoute(route: 'approvals'), '/waiting');
+    expect(notificationRoute(route: 'workflows', entityId: 'r1'), '/workflows/runs/r1');
+    expect(notificationRoute(route: 'workflows'), '/workflows');
+    expect(notificationRoute(route: 'workflows', entityId: 'r1', isManager: false), '/notifications');
     // A leave request is decided there too, by a manager only.
     expect(
         notificationRoute(route: 'leave', action: 'decide_leave', entityId: 'l1', isManager: true), '/waiting?card=l1');

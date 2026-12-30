@@ -171,6 +171,7 @@ import '../../features/social/social_di.dart';
 import '../../features/stock/stock_di.dart';
 import '../../features/tasks/tasks_di.dart';
 import '../../features/team/team_di.dart';
+import '../../features/workflows/workflows_di.dart';
 import '../../features/workspace/data/workspace_remote_data_source.dart';
 import '../../features/workspace/data/workspace_repository_impl.dart';
 import '../../features/workspace/domain/repositories/workspace_repository.dart';
@@ -621,6 +622,7 @@ void configureDependencies(SharedPreferences prefs) {
   registerStock(getIt);
   registerSocial(getIt);
   registerApprovals(getIt);
+  registerWorkflows(getIt);
   // After reports: the home shows the largest debtors.
   registerOwnerHome(getIt);
 }

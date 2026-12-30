@@ -7772,4 +7772,352 @@ class AppLocalizationsEn extends AppLocalizations {
   String schedUntil(String date) {
     return 'until $date';
   }
+
+  @override
+  String get flowTitle => 'My workflows';
+
+  @override
+  String get flowTabList => 'Workflows';
+
+  @override
+  String get flowTabLog => 'Activity';
+
+  @override
+  String get flowLoadError => 'We could not load your workflows';
+
+  @override
+  String get flowLogError => 'We could not load the activity';
+
+  @override
+  String get flowRunError => 'We could not load this run';
+
+  @override
+  String get flowIntro => 'What Raqimo does by itself, and where it stops to ask you.';
+
+  @override
+  String get flowWhatSale =>
+      'A customer orders in a chat. Raqimo checks price and stock, keeps the item, asks you and makes the order.';
+
+  @override
+  String get flowWhatGet => 'Something is running out. Raqimo works out how many to buy, from whom and by when.';
+
+  @override
+  String get flowWhatCost => 'A subscription, rent or domain is coming up. Keep it or stop it before you pay.';
+
+  @override
+  String get flowWhatBack =>
+      'A regular customer is due to buy again. Raqimo writes only to people who agreed to offers.';
+
+  @override
+  String get flowWhatBrief => 'One message in the morning: what waits, what is late, what to prepare.';
+
+  @override
+  String get flowWhatAds => 'One post idea a week from your real best sellers. You publish it.';
+
+  @override
+  String get flowWhatSeason => 'Ramadan, Eid, back to school: a reminder three weeks early, with a draft post.';
+
+  @override
+  String get flowWhatGrow => 'Tells you when the next weeks are full, before you promise more work.';
+
+  @override
+  String get flowWhatCare => 'Complaints and questions the AI is not sure about go to the right person.';
+
+  @override
+  String get flowWhatPaid => 'Reminders for late invoices and payment links.';
+
+  @override
+  String get flowWhatSetup => 'A won deal starts its project and first tasks.';
+
+  @override
+  String get flowWhatTeam => 'Tasks, shifts, leave and who is free.';
+
+  @override
+  String get flowWhatTill => 'Sales at the counter, shifts and returns.';
+
+  @override
+  String get flowWhatKitchen => 'Orders move from new to ready on one screen.';
+
+  @override
+  String get flowAuto => 'By itself';
+
+  @override
+  String get flowAsks => 'Asks you';
+
+  @override
+  String get flowOff => 'Off';
+
+  @override
+  String flowAutoUpTo(String amount) {
+    return 'By itself up to $amount';
+  }
+
+  @override
+  String get flowBuiltIn => 'Set from their own page';
+
+  @override
+  String flowYouDecide(String step) {
+    return 'You decide: $step';
+  }
+
+  @override
+  String flowMonth(String count) {
+    return '$count in 30 days';
+  }
+
+  @override
+  String flowMonthWaiting(String count) {
+    return '$count waiting';
+  }
+
+  @override
+  String flowMonthFailed(String count) {
+    return '$count need you';
+  }
+
+  @override
+  String get flowMonthNone => 'Not used in 30 days';
+
+  @override
+  String flowNeedYou(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count runs could not finish',
+      one: '1 run could not finish',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flowNeedYouBody => 'See what happened';
+
+  @override
+  String get flowStopAll => 'Stop everything';
+
+  @override
+  String get flowStartAll => 'Start again';
+
+  @override
+  String get flowStopAsk => 'Stop all workflows?';
+
+  @override
+  String get flowStopBody =>
+      'Nothing new starts until you turn them on again. What already waits for you stays in Waiting for you.';
+
+  @override
+  String get flowKeep => 'Keep running';
+
+  @override
+  String get flowStopped => 'Everything is stopped';
+
+  @override
+  String get flowStoppedBody => 'Nothing new starts. The AI still answers questions in chats.';
+
+  @override
+  String get flowStoppedDone => 'Stopped. Nothing new starts.';
+
+  @override
+  String get flowStartedDone => 'Workflows are running again.';
+
+  @override
+  String get flowSaved => 'Saved';
+
+  @override
+  String get flowSteps => 'Steps';
+
+  @override
+  String get flowHow => 'How it runs';
+
+  @override
+  String get flowAskMe => 'Ask me';
+
+  @override
+  String get flowAskMeBody => 'Raqimo prepares, you say yes.';
+
+  @override
+  String get flowOffBody => 'Raqimo does nothing here.';
+
+  @override
+  String get flowAutoSale => 'Order or quotation, and the reply, up to a limit you set.';
+
+  @override
+  String get flowAutoGet => 'Makes the purchase order up to a limit you set. You send it.';
+
+  @override
+  String get flowAutoAds => 'Writes the draft. You publish it.';
+
+  @override
+  String get flowAutoSeason => 'Writes the draft and adds the task. You publish it.';
+
+  @override
+  String get flowAutoBack => 'Messages only customers who agreed to offers. For others it adds a follow-up.';
+
+  @override
+  String get flowAutoOther => 'No question needed.';
+
+  @override
+  String get flowLimit => 'Without asking, up to';
+
+  @override
+  String get flowLimitHint => 'Anything bigger still asks you.';
+
+  @override
+  String get flowLimitNone => 'Set a limit. Without one, Raqimo still asks you every time.';
+
+  @override
+  String get flowHold => 'Keep the item for the customer';
+
+  @override
+  String get flowHoldUsual => 'The usual time';
+
+  @override
+  String flowMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flowHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flowPath => 'When a customer says yes';
+
+  @override
+  String get flowPathQuote => 'Quotation first';
+
+  @override
+  String get flowPathOrder => 'Order from stock';
+
+  @override
+  String get flowPharmacy => 'In a pharmacy the pharmacist checks every order.';
+
+  @override
+  String get flowAll => 'All';
+
+  @override
+  String get flowRunWaiting => 'Waiting';
+
+  @override
+  String get flowRunRunning => 'Running';
+
+  @override
+  String get flowRunDone => 'Finished';
+
+  @override
+  String get flowRunStopped => 'Replaced';
+
+  @override
+  String get flowRunFailed => 'Needs you';
+
+  @override
+  String get flowLogEmpty => 'Nothing here yet';
+
+  @override
+  String get flowLogEmptyBody => 'When a workflow runs, every step shows up here.';
+
+  @override
+  String get flowLogNoneFailed => 'Nothing needs you';
+
+  @override
+  String get flowMore => 'Show more';
+
+  @override
+  String get flowAnswer => 'Answer now';
+
+  @override
+  String get flowOpenOrder => 'Open the order';
+
+  @override
+  String get flowOpenQuote => 'Open the quotation';
+
+  @override
+  String get flowOpenProduct => 'Open the product';
+
+  @override
+  String get flowOpenCustomer => 'Open the customer';
+
+  @override
+  String get flowOpenExpenses => 'Open the expenses';
+
+  @override
+  String get flowOpenChat => 'Open the chat';
+
+  @override
+  String get flowSkipped => 'Not needed';
+
+  @override
+  String get flowOutOrder => 'Order made';
+
+  @override
+  String get flowOutQuote => 'Quotation made';
+
+  @override
+  String get flowOutNoStock => 'Not enough stock';
+
+  @override
+  String get flowOutSold => 'Sold before the answer';
+
+  @override
+  String get flowOutRefused => 'Refused';
+
+  @override
+  String get flowOutNobody => 'Nobody answered';
+
+  @override
+  String get flowOutPurchase => 'Purchase order ready';
+
+  @override
+  String get flowOutEnough => 'Enough already';
+
+  @override
+  String get flowOutKept => 'Kept';
+
+  @override
+  String get flowOutStopped => 'Stopped';
+
+  @override
+  String get flowOutMessaged => 'Message sent';
+
+  @override
+  String get flowOutFollowUp => 'Follow-up added';
+
+  @override
+  String get flowOutDraft => 'Draft ready';
+
+  @override
+  String get flowOutTask => 'Task added';
+
+  @override
+  String get flowOutTold => 'You were told';
+
+  @override
+  String get flowOutReplaced => 'Customer changed the order';
+
+  @override
+  String get flowOutError => 'Could not finish';
 }
