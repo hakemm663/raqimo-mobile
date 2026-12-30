@@ -7,7 +7,7 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/number_input.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/shift.dart';
-import 'time_field.dart';
+import '../../../../core/widgets/time_field.dart';
 
 /// Sunday is 0, as the server counts. 1 January 2023 was a Sunday.
 String shiftDayName(int day) => formatWeekday(DateTime(2023, 1, 1 + day));

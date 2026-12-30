@@ -565,3 +565,9 @@ Still wanted by the phone app: employee photo upload on `/me`; attention items a
 
 1. Send `social_comment` with `android.notification.channelId: raqimo_comments` (the phone makes that channel from version 2.2) and with the page's id as `aps.thread-id`, so comments stack by page and can be silenced alone. Today every push uses `raqimo_main` and its route.
 2. `GET /social/comments/:id`: a notice about an older comment can only be opened when it is among the newest 50.
+
+## Posts, Reels and Stories (2026-12-30)
+
+1. `POST /social/posts/image-upload-url` is for owner and admin only, so sales can save a draft with words but without a picture. Allow `sales`, as `POST /social/posts` does.
+2. `results[].error` is an English sentence. Add a code (`video_unreadable`, `wrong_shape`, `daily_limit`, `channel_disconnected`) so the reason can be shown in Arabic.
+3. Take an optional key in `POST /social/posts`, as orders do, so a draft whose answer got lost is not saved a second time.

@@ -112,6 +112,7 @@ Color flowStepColor(FlowStepKind k) => k == FlowStepKind.approval ? AppColors.wa
       ('proposals', final String id) => (label: l.flowOpenQuote, path: '/proposals/$id'),
       ('products', final String id) => (label: l.flowOpenProduct, path: '/products/$id'),
       ('customers', final String id) => (label: l.flowOpenCustomer, path: '/people/$id'),
+      ('social_posts', final String id) => (label: l.flowOpenPost, path: '/posts?post=$id'),
       ('recurring_expenses', _) => (label: l.flowOpenExpenses, path: '/expenses'),
       _ => null,
     };

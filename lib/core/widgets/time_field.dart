@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/ui.dart';
-import '../../../../core/utils/money_formatter.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../theme/app_spacing.dart';
+import '../ui/ui.dart';
+import '../utils/money_formatter.dart';
+import '../../l10n/app_localizations.dart';
 
 /// A time of day as the server keeps it, "HH:mm": the wheel on iPhone, the
 /// clock on Android.

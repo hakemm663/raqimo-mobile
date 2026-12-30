@@ -9,12 +9,14 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private val scanner = PaperScanner(this)
+    private val postMedia = PostMedia(this)
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "raqimo/scanner").setMethodCallHandler { call, result ->
             if (call.method == "scan") scanner.scan(result) else result.notImplemented()
         }
+        postMedia.listen(flutterEngine.dartExecutor.binaryMessenger)
     }
 
     @Deprecated("The base class still answers this way")

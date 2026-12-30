@@ -8566,4 +8566,298 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resStory => 'نتائج القصة';
+
+  @override
+  String get postsTabPosts => 'المنشورات';
+
+  @override
+  String get pubNew => 'منشور جديد';
+
+  @override
+  String get pubEdit => 'تعديل المنشور';
+
+  @override
+  String get pubError => 'لم نتمكن من تحميل المنشورات';
+
+  @override
+  String get pubNone => 'لا توجد منشورات بعد';
+
+  @override
+  String get pubNoneBody => 'اكتب مرة واحدة وانشر على فيسبوك وإنستجرام معًا.';
+
+  @override
+  String get pubStDraft => 'مسودة';
+
+  @override
+  String get pubStScheduled => 'مجدول';
+
+  @override
+  String get pubStPublishing => 'جارٍ النشر';
+
+  @override
+  String get pubStPublished => 'منشور';
+
+  @override
+  String get pubStPartly => 'نُشر جزئيًا';
+
+  @override
+  String get pubStFailed => 'لم يُنشر';
+
+  @override
+  String get pubByAi => 'كتبه رقيمو';
+
+  @override
+  String pubGoesOut(String when) {
+    return 'يُنشر $when';
+  }
+
+  @override
+  String pubSuggested(String day) {
+    return 'اليوم المقترح: $day';
+  }
+
+  @override
+  String get pubPreparing => 'فيسبوك وإنستجرام يجهزانه. قد يستغرق ذلك بضع دقائق.';
+
+  @override
+  String get pubOnPage => 'نُشر';
+
+  @override
+  String get pubPagePreparing => 'قيد التجهيز';
+
+  @override
+  String get pubPageFailed => 'لم يُنشر';
+
+  @override
+  String get pubPageGone => 'صفحة لم تعد متصلة';
+
+  @override
+  String get pubOpen => 'فتح';
+
+  @override
+  String get pubNow => 'انشر الآن';
+
+  @override
+  String get pubTryAgain => 'أعد المحاولة';
+
+  @override
+  String get pubNowAsk => 'هل تنشر هذا المنشور الآن؟';
+
+  @override
+  String pubNowAskBody(String pages) {
+    return 'سيراه الجميع على $pages.';
+  }
+
+  @override
+  String get pubDeleteAsk => 'هل تحذف هذا المنشور؟';
+
+  @override
+  String get pubDeleteBody => 'لم يُنشر على صفحاتك بعد.';
+
+  @override
+  String get pubDeleted => 'تم حذف المنشور.';
+
+  @override
+  String get pubIsOut => 'منشورك الآن على صفحاتك.';
+
+  @override
+  String get pubIsPreparing => 'ميتا تجهزه الآن. سيخبرك رقيمو عندما يُنشر.';
+
+  @override
+  String pubIsPlanned(String when) {
+    return 'مجدول في $when.';
+  }
+
+  @override
+  String get pubIsSaved => 'حُفظ كمسودة. لم يُنشر شيء بعد.';
+
+  @override
+  String get pubIsNotOut => 'لم يُنشر في كل مكان. اعرف السبب.';
+
+  @override
+  String get pubKindPost => 'منشور';
+
+  @override
+  String get pubKindReel => 'ريل';
+
+  @override
+  String get pubKindStory => 'ستوري';
+
+  @override
+  String get pubKindPostHint => 'صورة أو نص على الصفحة';
+
+  @override
+  String get pubKindReelHint => 'فيديو طولي من 3 إلى 90 ثانية';
+
+  @override
+  String get pubKindStoryHint => 'صورة أو فيديو حتى 60 ثانية. تختفي بعد 24 ساعة.';
+
+  @override
+  String get pubPickPicture => 'اختر صورة';
+
+  @override
+  String get pubPickVideo => 'اختر فيديو';
+
+  @override
+  String get pubPickMedia => 'اختر صورة أو فيديو';
+
+  @override
+  String get pubChange => 'اختر غيره';
+
+  @override
+  String get pubRemoveMedia => 'إزالة';
+
+  @override
+  String get pubPictureTooLarge => 'هذه الصورة كبيرة جدًا.';
+
+  @override
+  String get pubGetting => 'نجلب الملف من هاتفك. قد يستغرق وقتًا إذا كان على iCloud.';
+
+  @override
+  String pubShrinking(String percent) {
+    return 'نجهز الفيديو: $percent';
+  }
+
+  @override
+  String pubUploading(String percent) {
+    return 'جارٍ الرفع: $percent. يمكنك قفل الهاتف.';
+  }
+
+  @override
+  String get pubUploaded => 'تم رفع الفيديو';
+
+  @override
+  String get pubUploadTitle => 'جارٍ رفع الفيديو';
+
+  @override
+  String get pubStuckOffline => 'توقف الرفع: لا يوجد اتصال.';
+
+  @override
+  String get pubStuck => 'لم نتمكن من رفع الفيديو.';
+
+  @override
+  String get pubStuckUnreadable => 'لم يتمكن الهاتف من تجهيز الفيديو. جرّب فيديو آخر.';
+
+  @override
+  String get pubTooShort => 'يجب ألا يقل الفيديو عن 3 ثوانٍ.';
+
+  @override
+  String get pubTooLong => 'أقصى مدة للفيديو 90 ثانية. قصّه أولًا.';
+
+  @override
+  String get pubTooBig => 'الفيديو أكبر من 50 ميجا حتى بعد تصغيره. قصّه أولًا.';
+
+  @override
+  String get pubUnreadable => 'لا يمكن قراءة هذا الملف. جرّب ملفًا آخر.';
+
+  @override
+  String get pubCover => 'الغلاف';
+
+  @override
+  String get pubCoverHint => 'حرّك لاختيار الصورة التي يراها الناس أولًا.';
+
+  @override
+  String get pubCaption => 'النص';
+
+  @override
+  String get pubCaptionHint => 'ماذا تريد أن تقول؟';
+
+  @override
+  String get pubStoryNoText => 'تُنشر الستوري بدون نص.';
+
+  @override
+  String pubLinkToo(String link) {
+    return 'مع الرابط $link';
+  }
+
+  @override
+  String get pubWhere => 'أين';
+
+  @override
+  String get pubWhen => 'متى';
+
+  @override
+  String get pubWhenNow => 'الآن';
+
+  @override
+  String get pubWhenLater => 'لاحقًا';
+
+  @override
+  String get pubDay => 'اليوم';
+
+  @override
+  String get pubTime => 'الوقت';
+
+  @override
+  String get pubPublish => 'انشر';
+
+  @override
+  String get pubPlan => 'جدوله';
+
+  @override
+  String get pubSaveDraft => 'احفظ كمسودة';
+
+  @override
+  String get pubPreview => 'معاينة';
+
+  @override
+  String get pubDraftOnly => 'يمكنك حفظ مسودة. يضيف المالك أو المدير الصورة وينشرها.';
+
+  @override
+  String get pubNoPage => 'اختر أين يُنشر.';
+
+  @override
+  String get pubEmpty => 'اكتب شيئًا أو اختر صورة.';
+
+  @override
+  String get pubReelNeedsVideo => 'الريل يحتاج إلى فيديو.';
+
+  @override
+  String get pubStoryNeedsMedia => 'الستوري تحتاج إلى صورة أو فيديو.';
+
+  @override
+  String get pubVideoInPost => 'يُنشر الفيديو كريل أو ستوري. اختر أحدهما بالأعلى.';
+
+  @override
+  String get pubInstagramPicture => 'إنستجرام يحتاج إلى صورة. أضف صورة أو ألغِ اختيار إنستجرام.';
+
+  @override
+  String get pubStoryTooLong => 'أقصى مدة للستوري 60 ثانية. انشر هذا الفيديو كريل.';
+
+  @override
+  String get pubFacebookTall =>
+      'فيسبوك يقبل فقط فيديو طوليًا 9:16 لا يقل عن 540 × 960. ألغِ اختيار فيسبوك أو استخدم فيديو طوليًا.';
+
+  @override
+  String get pubTimePassed => 'اختر وقتًا لم يمر بعد.';
+
+  @override
+  String get pubNotTall => 'هذا الفيديو ليس طوليًا. سيعرضه إنستجرام مع مساحة فارغة حوله.';
+
+  @override
+  String get pubLeaveAsk => 'هل تترك هذا المنشور؟';
+
+  @override
+  String get pubLeaveBody => 'لن تُحفظ التغييرات.';
+
+  @override
+  String get pubLeave => 'اترك';
+
+  @override
+  String get pubStay => 'ابقَ';
+
+  @override
+  String get pubBack => 'أُغلق التطبيق أثناء تجهيز هذا المنشور. تم رفع الفيديو. راجعه مرة أخرى ثم انشره.';
+
+  @override
+  String get pubBackNoVideo => 'أُغلق التطبيق قبل رفع الفيديو. النص محفوظ هنا، اختر الفيديو من جديد.';
+
+  @override
+  String get pubYourPage => 'صفحتك';
+
+  @override
+  String get pubPlay => 'تشغيل أو إيقاف';
+
+  @override
+  String get flowOpenPost => 'افتح المنشور';
 }

@@ -135,4 +135,10 @@ dependencies {
 
     // Scans an employee's papers to a PDF; the scanner itself lives in Play services.
     implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
+
+    // Videos for Reels and Stories: made smaller on the phone (the same version as
+    // video_player's), and uploaded by Android itself so a locked phone does not stop it.
+    implementation("androidx.media3:media3-transformer:1.9.2")
+    implementation("androidx.media3:media3-effect:1.9.2")
+    implementation("androidx.work:work-runtime:2.12.0")
 }

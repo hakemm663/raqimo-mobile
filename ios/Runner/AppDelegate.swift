@@ -36,6 +36,19 @@ import UserNotifications
     ).setMethodCallHandler { [scanner] call, result in
       call.method == "scan" ? scanner.scan(result) : result(FlutterMethodNotImplemented)
     }
+    postMedia.listen(engineBridge.applicationRegistrar.messenger())
+  }
+
+  // The video of a post finished uploading while the app was asleep.
+  override func application(
+    _ application: UIApplication, handleEventsForBackgroundURLSession identifier: String,
+    completionHandler: @escaping () -> Void
+  ) {
+    guard identifier == PostMedia.sessionId else {
+      return super.application(
+        application, handleEventsForBackgroundURLSession: identifier, completionHandler: completionHandler)
+    }
+    postMedia.wake(completionHandler)
   }
 
   // Forward APNs device token to Firebase so it can map APNs token → FCM token.
@@ -62,6 +75,7 @@ import UserNotifications
 
   private static let newsTask = "com.raqimo.app.news"
   private let scanner = PaperScanner()
+  private let postMedia = PostMedia()
   private var alerts: FlutterMethodChannel?
   private var stayAwake = UIBackgroundTaskIdentifier.invalid
 

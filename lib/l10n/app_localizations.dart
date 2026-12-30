@@ -15511,6 +15511,564 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Story results'**
   String get resStory;
+
+  /// No description provided for @postsTabPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts'**
+  String get postsTabPosts;
+
+  /// No description provided for @pubNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New post'**
+  String get pubNew;
+
+  /// No description provided for @pubEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the post'**
+  String get pubEdit;
+
+  /// No description provided for @pubError.
+  ///
+  /// In en, this message translates to:
+  /// **'The posts could not be loaded'**
+  String get pubError;
+
+  /// No description provided for @pubNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts yet'**
+  String get pubNone;
+
+  /// No description provided for @pubNoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Write once, post to Facebook and Instagram together.'**
+  String get pubNoneBody;
+
+  /// No description provided for @pubStDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get pubStDraft;
+
+  /// No description provided for @pubStScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get pubStScheduled;
+
+  /// No description provided for @pubStPublishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing'**
+  String get pubStPublishing;
+
+  /// No description provided for @pubStPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get pubStPublished;
+
+  /// No description provided for @pubStPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly published'**
+  String get pubStPartly;
+
+  /// No description provided for @pubStFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not published'**
+  String get pubStFailed;
+
+  /// No description provided for @pubByAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by Raqimo'**
+  String get pubByAi;
+
+  /// No description provided for @pubGoesOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes out {when}'**
+  String pubGoesOut(String when);
+
+  /// No description provided for @pubSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested day: {day}'**
+  String pubSuggested(String day);
+
+  /// No description provided for @pubPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Facebook and Instagram are preparing it. This can take some minutes.'**
+  String get pubPreparing;
+
+  /// No description provided for @pubOnPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get pubOnPage;
+
+  /// No description provided for @pubPagePreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Being prepared'**
+  String get pubPagePreparing;
+
+  /// No description provided for @pubPageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not published'**
+  String get pubPageFailed;
+
+  /// No description provided for @pubPageGone.
+  ///
+  /// In en, this message translates to:
+  /// **'A page that is not connected any more'**
+  String get pubPageGone;
+
+  /// No description provided for @pubOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get pubOpen;
+
+  /// No description provided for @pubNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish now'**
+  String get pubNow;
+
+  /// No description provided for @pubTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get pubTryAgain;
+
+  /// No description provided for @pubNowAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish this post now?'**
+  String get pubNowAsk;
+
+  /// No description provided for @pubNowAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone can see it on {pages}.'**
+  String pubNowAskBody(String pages);
+
+  /// No description provided for @pubDeleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this post?'**
+  String get pubDeleteAsk;
+
+  /// No description provided for @pubDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is not on your pages yet.'**
+  String get pubDeleteBody;
+
+  /// No description provided for @pubDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The post is deleted.'**
+  String get pubDeleted;
+
+  /// No description provided for @pubIsOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Your post is on your pages.'**
+  String get pubIsOut;
+
+  /// No description provided for @pubIsPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Meta is preparing it. Raqimo tells you when it is out.'**
+  String get pubIsPreparing;
+
+  /// No description provided for @pubIsPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned for {when}.'**
+  String pubIsPlanned(String when);
+
+  /// No description provided for @pubIsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as a draft. Nothing is published yet.'**
+  String get pubIsSaved;
+
+  /// No description provided for @pubIsNotOut.
+  ///
+  /// In en, this message translates to:
+  /// **'It did not go out everywhere. See why.'**
+  String get pubIsNotOut;
+
+  /// No description provided for @pubKindPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get pubKindPost;
+
+  /// No description provided for @pubKindReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reel'**
+  String get pubKindReel;
+
+  /// No description provided for @pubKindStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get pubKindStory;
+
+  /// No description provided for @pubKindPostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture or text in the feed'**
+  String get pubKindPostHint;
+
+  /// No description provided for @pubKindReelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A tall video, 3 to 90 seconds'**
+  String get pubKindReelHint;
+
+  /// No description provided for @pubKindStoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture, or a video up to 60 seconds. Gone after 24 hours.'**
+  String get pubKindStoryHint;
+
+  /// No description provided for @pubPickPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture'**
+  String get pubPickPicture;
+
+  /// No description provided for @pubPickVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video'**
+  String get pubPickVideo;
+
+  /// No description provided for @pubPickMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture or video'**
+  String get pubPickMedia;
+
+  /// No description provided for @pubChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another'**
+  String get pubChange;
+
+  /// No description provided for @pubRemoveMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get pubRemoveMedia;
+
+  /// No description provided for @pubPictureTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This picture is too large.'**
+  String get pubPictureTooLarge;
+
+  /// No description provided for @pubGetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the file from your phone. From iCloud this can take a while.'**
+  String get pubGetting;
+
+  /// No description provided for @pubShrinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the video ready: {percent}'**
+  String pubShrinking(String percent);
+
+  /// No description provided for @pubUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading: {percent}. You can lock the phone.'**
+  String pubUploading(String percent);
+
+  /// No description provided for @pubUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'The video is uploaded'**
+  String get pubUploaded;
+
+  /// No description provided for @pubUploadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading your video'**
+  String get pubUploadTitle;
+
+  /// No description provided for @pubStuckOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The upload stopped: there is no connection.'**
+  String get pubStuckOffline;
+
+  /// No description provided for @pubStuck.
+  ///
+  /// In en, this message translates to:
+  /// **'The video could not be uploaded.'**
+  String get pubStuck;
+
+  /// No description provided for @pubStuckUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone could not prepare the video. Try another one.'**
+  String get pubStuckUnreadable;
+
+  /// No description provided for @pubTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The video must be at least 3 seconds.'**
+  String get pubTooShort;
+
+  /// No description provided for @pubTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The video can be up to 90 seconds. Cut it first.'**
+  String get pubTooLong;
+
+  /// No description provided for @pubTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'The video is larger than 50 MB, also after making it smaller. Cut it first.'**
+  String get pubTooBig;
+
+  /// No description provided for @pubUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This file can not be read. Try another one.'**
+  String get pubUnreadable;
+
+  /// No description provided for @pubCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get pubCover;
+
+  /// No description provided for @pubCoverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to choose the picture people see first.'**
+  String get pubCoverHint;
+
+  /// No description provided for @pubCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get pubCaption;
+
+  /// No description provided for @pubCaptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to say?'**
+  String get pubCaptionHint;
+
+  /// No description provided for @pubStoryNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'A Story goes out without text.'**
+  String get pubStoryNoText;
+
+  /// No description provided for @pubLinkToo.
+  ///
+  /// In en, this message translates to:
+  /// **'With the link {link}'**
+  String pubLinkToo(String link);
+
+  /// No description provided for @pubWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get pubWhere;
+
+  /// No description provided for @pubWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get pubWhen;
+
+  /// No description provided for @pubWhenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get pubWhenNow;
+
+  /// No description provided for @pubWhenLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get pubWhenLater;
+
+  /// No description provided for @pubDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get pubDay;
+
+  /// No description provided for @pubTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get pubTime;
+
+  /// No description provided for @pubPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get pubPublish;
+
+  /// No description provided for @pubPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan it'**
+  String get pubPlan;
+
+  /// No description provided for @pubSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a draft'**
+  String get pubSaveDraft;
+
+  /// No description provided for @pubPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get pubPreview;
+
+  /// No description provided for @pubDraftOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'You can save a draft. The owner or an admin adds the picture and publishes it.'**
+  String get pubDraftOnly;
+
+  /// No description provided for @pubNoPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where it goes.'**
+  String get pubNoPage;
+
+  /// No description provided for @pubEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something or choose a picture.'**
+  String get pubEmpty;
+
+  /// No description provided for @pubReelNeedsVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'A Reel needs a video.'**
+  String get pubReelNeedsVideo;
+
+  /// No description provided for @pubStoryNeedsMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'A Story needs a picture or a video.'**
+  String get pubStoryNeedsMedia;
+
+  /// No description provided for @pubVideoInPost.
+  ///
+  /// In en, this message translates to:
+  /// **'A video goes out as a Reel or a Story. Choose one above.'**
+  String get pubVideoInPost;
+
+  /// No description provided for @pubInstagramPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram needs a picture. Add one, or turn Instagram off.'**
+  String get pubInstagramPicture;
+
+  /// No description provided for @pubStoryTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'A Story can be up to 60 seconds. Post this video as a Reel.'**
+  String get pubStoryTooLong;
+
+  /// No description provided for @pubFacebookTall.
+  ///
+  /// In en, this message translates to:
+  /// **'Facebook takes only a tall 9:16 video of at least 540 × 960. Turn Facebook off, or use a tall video.'**
+  String get pubFacebookTall;
+
+  /// No description provided for @pubTimePassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time that is still to come.'**
+  String get pubTimePassed;
+
+  /// No description provided for @pubNotTall.
+  ///
+  /// In en, this message translates to:
+  /// **'This video is not tall. Instagram shows empty space around it.'**
+  String get pubNotTall;
+
+  /// No description provided for @pubLeaveAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this post?'**
+  String get pubLeaveAsk;
+
+  /// No description provided for @pubLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you changed is not saved.'**
+  String get pubLeaveBody;
+
+  /// No description provided for @pubLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get pubLeave;
+
+  /// No description provided for @pubStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get pubStay;
+
+  /// No description provided for @pubBack.
+  ///
+  /// In en, this message translates to:
+  /// **'The app was closed while you made this post. Your video is uploaded. Look once more, then publish.'**
+  String get pubBack;
+
+  /// No description provided for @pubBackNoVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'The app was closed before your video was uploaded. Your text is here, choose the video again.'**
+  String get pubBackNoVideo;
+
+  /// No description provided for @pubYourPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your page'**
+  String get pubYourPage;
+
+  /// No description provided for @pubPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play or stop'**
+  String get pubPlay;
+
+  /// No description provided for @flowOpenPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the post'**
+  String get flowOpenPost;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

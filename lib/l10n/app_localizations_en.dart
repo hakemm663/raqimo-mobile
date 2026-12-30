@@ -8526,4 +8526,300 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resStory => 'Story results';
+
+  @override
+  String get postsTabPosts => 'Posts';
+
+  @override
+  String get pubNew => 'New post';
+
+  @override
+  String get pubEdit => 'Change the post';
+
+  @override
+  String get pubError => 'The posts could not be loaded';
+
+  @override
+  String get pubNone => 'No posts yet';
+
+  @override
+  String get pubNoneBody => 'Write once, post to Facebook and Instagram together.';
+
+  @override
+  String get pubStDraft => 'Draft';
+
+  @override
+  String get pubStScheduled => 'Planned';
+
+  @override
+  String get pubStPublishing => 'Publishing';
+
+  @override
+  String get pubStPublished => 'Published';
+
+  @override
+  String get pubStPartly => 'Partly published';
+
+  @override
+  String get pubStFailed => 'Not published';
+
+  @override
+  String get pubByAi => 'Written by Raqimo';
+
+  @override
+  String pubGoesOut(String when) {
+    return 'Goes out $when';
+  }
+
+  @override
+  String pubSuggested(String day) {
+    return 'Suggested day: $day';
+  }
+
+  @override
+  String get pubPreparing => 'Facebook and Instagram are preparing it. This can take some minutes.';
+
+  @override
+  String get pubOnPage => 'Published';
+
+  @override
+  String get pubPagePreparing => 'Being prepared';
+
+  @override
+  String get pubPageFailed => 'Not published';
+
+  @override
+  String get pubPageGone => 'A page that is not connected any more';
+
+  @override
+  String get pubOpen => 'Open';
+
+  @override
+  String get pubNow => 'Publish now';
+
+  @override
+  String get pubTryAgain => 'Try again';
+
+  @override
+  String get pubNowAsk => 'Publish this post now?';
+
+  @override
+  String pubNowAskBody(String pages) {
+    return 'Everyone can see it on $pages.';
+  }
+
+  @override
+  String get pubDeleteAsk => 'Delete this post?';
+
+  @override
+  String get pubDeleteBody => 'It is not on your pages yet.';
+
+  @override
+  String get pubDeleted => 'The post is deleted.';
+
+  @override
+  String get pubIsOut => 'Your post is on your pages.';
+
+  @override
+  String get pubIsPreparing => 'Meta is preparing it. Raqimo tells you when it is out.';
+
+  @override
+  String pubIsPlanned(String when) {
+    return 'Planned for $when.';
+  }
+
+  @override
+  String get pubIsSaved => 'Saved as a draft. Nothing is published yet.';
+
+  @override
+  String get pubIsNotOut => 'It did not go out everywhere. See why.';
+
+  @override
+  String get pubKindPost => 'Post';
+
+  @override
+  String get pubKindReel => 'Reel';
+
+  @override
+  String get pubKindStory => 'Story';
+
+  @override
+  String get pubKindPostHint => 'A picture or text in the feed';
+
+  @override
+  String get pubKindReelHint => 'A tall video, 3 to 90 seconds';
+
+  @override
+  String get pubKindStoryHint => 'A picture, or a video up to 60 seconds. Gone after 24 hours.';
+
+  @override
+  String get pubPickPicture => 'Choose a picture';
+
+  @override
+  String get pubPickVideo => 'Choose a video';
+
+  @override
+  String get pubPickMedia => 'Choose a picture or video';
+
+  @override
+  String get pubChange => 'Choose another';
+
+  @override
+  String get pubRemoveMedia => 'Remove';
+
+  @override
+  String get pubPictureTooLarge => 'This picture is too large.';
+
+  @override
+  String get pubGetting => 'Getting the file from your phone. From iCloud this can take a while.';
+
+  @override
+  String pubShrinking(String percent) {
+    return 'Getting the video ready: $percent';
+  }
+
+  @override
+  String pubUploading(String percent) {
+    return 'Uploading: $percent. You can lock the phone.';
+  }
+
+  @override
+  String get pubUploaded => 'The video is uploaded';
+
+  @override
+  String get pubUploadTitle => 'Uploading your video';
+
+  @override
+  String get pubStuckOffline => 'The upload stopped: there is no connection.';
+
+  @override
+  String get pubStuck => 'The video could not be uploaded.';
+
+  @override
+  String get pubStuckUnreadable => 'This phone could not prepare the video. Try another one.';
+
+  @override
+  String get pubTooShort => 'The video must be at least 3 seconds.';
+
+  @override
+  String get pubTooLong => 'The video can be up to 90 seconds. Cut it first.';
+
+  @override
+  String get pubTooBig => 'The video is larger than 50 MB, also after making it smaller. Cut it first.';
+
+  @override
+  String get pubUnreadable => 'This file can not be read. Try another one.';
+
+  @override
+  String get pubCover => 'Cover';
+
+  @override
+  String get pubCoverHint => 'Move to choose the picture people see first.';
+
+  @override
+  String get pubCaption => 'Text';
+
+  @override
+  String get pubCaptionHint => 'What do you want to say?';
+
+  @override
+  String get pubStoryNoText => 'A Story goes out without text.';
+
+  @override
+  String pubLinkToo(String link) {
+    return 'With the link $link';
+  }
+
+  @override
+  String get pubWhere => 'Where';
+
+  @override
+  String get pubWhen => 'When';
+
+  @override
+  String get pubWhenNow => 'Now';
+
+  @override
+  String get pubWhenLater => 'Later';
+
+  @override
+  String get pubDay => 'Day';
+
+  @override
+  String get pubTime => 'Time';
+
+  @override
+  String get pubPublish => 'Publish';
+
+  @override
+  String get pubPlan => 'Plan it';
+
+  @override
+  String get pubSaveDraft => 'Save as a draft';
+
+  @override
+  String get pubPreview => 'Preview';
+
+  @override
+  String get pubDraftOnly => 'You can save a draft. The owner or an admin adds the picture and publishes it.';
+
+  @override
+  String get pubNoPage => 'Choose where it goes.';
+
+  @override
+  String get pubEmpty => 'Write something or choose a picture.';
+
+  @override
+  String get pubReelNeedsVideo => 'A Reel needs a video.';
+
+  @override
+  String get pubStoryNeedsMedia => 'A Story needs a picture or a video.';
+
+  @override
+  String get pubVideoInPost => 'A video goes out as a Reel or a Story. Choose one above.';
+
+  @override
+  String get pubInstagramPicture => 'Instagram needs a picture. Add one, or turn Instagram off.';
+
+  @override
+  String get pubStoryTooLong => 'A Story can be up to 60 seconds. Post this video as a Reel.';
+
+  @override
+  String get pubFacebookTall =>
+      'Facebook takes only a tall 9:16 video of at least 540 × 960. Turn Facebook off, or use a tall video.';
+
+  @override
+  String get pubTimePassed => 'Choose a time that is still to come.';
+
+  @override
+  String get pubNotTall => 'This video is not tall. Instagram shows empty space around it.';
+
+  @override
+  String get pubLeaveAsk => 'Leave this post?';
+
+  @override
+  String get pubLeaveBody => 'What you changed is not saved.';
+
+  @override
+  String get pubLeave => 'Leave';
+
+  @override
+  String get pubStay => 'Stay';
+
+  @override
+  String get pubBack =>
+      'The app was closed while you made this post. Your video is uploaded. Look once more, then publish.';
+
+  @override
+  String get pubBackNoVideo =>
+      'The app was closed before your video was uploaded. Your text is here, choose the video again.';
+
+  @override
+  String get pubYourPage => 'Your page';
+
+  @override
+  String get pubPlay => 'Play or stop';
+
+  @override
+  String get flowOpenPost => 'Open the post';
 }

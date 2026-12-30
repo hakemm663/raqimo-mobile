@@ -5,15 +5,20 @@ import 'package:fpdart/fpdart.dart' hide State;
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:raqimo/core/api/backend_api_client.dart';
+import 'package:raqimo/core/cache/snapshot_store.dart';
 import 'package:raqimo/core/error/failures.dart';
 import 'package:raqimo/core/usecases/usecase.dart';
 import 'package:raqimo/core/utils/money_formatter.dart';
 import 'package:raqimo/features/posts/data/post_activity_model.dart';
 import 'package:raqimo/features/posts/data/post_activity_remote_data_source.dart';
 import 'package:raqimo/features/posts/data/post_activity_repository_impl.dart';
+import 'package:raqimo/features/posts/data/social_post_remote_data_source.dart';
+import 'package:raqimo/features/posts/data/social_post_repository_impl.dart';
 import 'package:raqimo/features/posts/domain/entities/post_activity.dart';
 import 'package:raqimo/features/posts/domain/usecases/post_activity_usecases.dart';
+import 'package:raqimo/features/posts/domain/usecases/social_post_usecases.dart';
 import 'package:raqimo/features/posts/presentation/cubit/post_activity_cubits.dart';
+import 'package:raqimo/features/posts/presentation/cubit/posts_cubit.dart';
 import 'package:raqimo/features/posts/presentation/pages/post_results_page.dart';
 import 'package:raqimo/features/posts/presentation/pages/posts_page.dart';
 import 'package:raqimo/features/workspace/domain/entities/workspace_entities.dart';
@@ -73,6 +78,7 @@ class _Server extends Fake implements BackendApiClient {
         },
       };
     }
+    if (path == '/social/posts') return <dynamic>[];
     final String? status = query!['status'];
     asked.add(status);
     final List<_Json> rows = <_Json>[
@@ -159,6 +165,11 @@ void main() {
                       _Access(role), GetSocialActivity(repo), SyncSocialActivity(repo), SetCommentMode(repo))
                     ..open()),
               BlocProvider<CommentsCubit>(create: (_) => comments()),
+              BlocProvider<PostsCubit>(create: (_) {
+                final SocialPostRepositoryImpl posts =
+                    SocialPostRepositoryImpl(SocialPostRemoteDataSource(server), SnapshotStore.memory());
+                return PostsCubit(_Access(role), GetPosts(posts), WritePost(posts), RemovePost(posts))..load();
+              }),
             ],
             child: PostsView(tab: tab, commentId: commentId),
           ),

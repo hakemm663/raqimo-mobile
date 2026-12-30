@@ -5,6 +5,7 @@ import '../../core/router/page_transition.dart';
 import '../orders/presentation/pages/new_order_page.dart';
 import '../orders/presentation/pages/order_detail_page.dart';
 import '../orders/presentation/pages/orders_page.dart';
+import '../posts/presentation/pages/composer_page.dart';
 import '../posts/presentation/pages/post_results_page.dart';
 import '../posts/presentation/pages/posts_page.dart';
 import '../pos/presentation/pages/cashier_page.dart';
@@ -118,7 +119,19 @@ final List<RouteBase> sellRoutes = <RouteBase>[
       child: PostsPage(
         tab: PostsTab.values.asNameMap()[state.uri.queryParameters['tab']],
         commentId: state.uri.queryParameters['comment'],
+        postId: state.uri.queryParameters['post'],
       ),
+    ),
+  ),
+  GoRoute(
+    path: '/posts/new',
+    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
+      context: context,
+      state: state,
+      child: switch (state.extra) {
+        final ComposerStart start => ComposerPage(start),
+        _ => const PostsPage(),
+      },
     ),
   ),
   GoRoute(

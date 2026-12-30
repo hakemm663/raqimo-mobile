@@ -22,6 +22,14 @@ void main() {
       ),
       '/posts?tab=comments&comment=c1',
     );
+    final Map<String, dynamic> post = <String, dynamic>{
+      'type': 'post_failed', 'route': 'social-publishing', 'post_id': 'p1', //
+    };
+    expect(
+      notificationRoute(
+          route: 'social-publishing', entityId: notificationEntityId(post), action: notificationAction(post)),
+      '/posts?post=p1',
+    );
     expect(notificationRoute(route: 'social-publishing', action: 'comments'), '/posts?tab=comments');
     expect(notificationRoute(route: 'social-publishing', action: 'results'), '/posts?tab=results');
     expect(notificationRoute(route: 'workflows', entityId: 'r1'), '/workflows/runs/r1');
@@ -56,7 +64,7 @@ void main() {
       'budgets': ('/budgets', '/budgets'),
       'billing': ('/subscription', '/notifications'),
       'social': ('/messages', '/messages'),
-      'social-publishing': ('/notifications', '/notifications'),
+      'social-publishing': ('/posts', '/posts'),
       'home': ('/home', '/home'),
     };
 

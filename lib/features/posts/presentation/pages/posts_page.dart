@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/live/live_refresh.dart';
@@ -10,37 +11,45 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/widgets/load_error.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/post_activity.dart';
 import '../../domain/entities/post_comment.dart';
+import '../../domain/entities/social_post.dart';
 import '../cubit/post_activity_cubits.dart';
+import '../cubit/posts_cubit.dart';
 import '../widgets/comments_tab.dart';
 import '../widgets/post_bits.dart';
+import '../widgets/post_sheet.dart';
+import '../widgets/posts_tab.dart';
 import '../widgets/reply_sheet.dart';
 import '../widgets/results_tab.dart';
 
-enum PostsTab { comments, results }
+enum PostsTab { posts, comments, results }
 
 /// Comments on the pages of the business, and how its posts did. A notice
 /// opens it on its tab, and on [commentId] when it was about one comment.
 class PostsPage extends StatelessWidget {
-  const PostsPage({this.tab, this.commentId, super.key});
+  const PostsPage({this.tab, this.commentId, this.postId, super.key});
   final PostsTab? tab;
   final String? commentId;
+  final String? postId;
 
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
           BlocProvider<SocialActivityCubit>(create: (_) => getIt<SocialActivityCubit>()..open()),
           BlocProvider<CommentsCubit>(create: (_) => getIt<CommentsCubit>()..load()),
+          BlocProvider<PostsCubit>(create: (_) => getIt<PostsCubit>()..load()),
         ],
-        child: PostsView(tab: tab ?? PostsTab.comments, commentId: commentId),
+        child: PostsView(tab: tab ?? PostsTab.posts, commentId: commentId, postId: postId),
       );
 }
 
 @visibleForTesting
 class PostsView extends StatefulWidget {
-  const PostsView({this.tab = PostsTab.comments, this.commentId, super.key});
+  const PostsView({this.tab = PostsTab.posts, this.commentId, this.postId, super.key});
   final PostsTab tab;
   final String? commentId;
+  final String? postId;
 
   @override
   State<PostsView> createState() => _PostsViewState();
@@ -52,7 +61,11 @@ class _PostsViewState extends State<PostsView> {
   /// The comment of the notice, until it was opened once.
   late String? _asked = widget.commentId;
 
+  /// The post of the notice, until it was opened once.
+  late String? _askedPost = widget.postId;
+
   void _again() {
+    unawaited(context.read<PostsCubit>().load(quiet: true));
     unawaited(context.read<CommentsCubit>().load(quiet: true));
     unawaited(context.read<SocialActivityCubit>().load(quiet: true));
   }
@@ -81,19 +94,70 @@ class _PostsViewState extends State<PostsView> {
     ));
   }
 
+  void _openAskedPost() {
+    final String? id = _askedPost;
+    final PostsCubit cubit = context.read<PostsCubit>();
+    if (id == null || cubit.state is! LoadDone<PostsData>) return;
+    if (context.read<SocialActivityCubit>().state is! LoadDone<ActivityData>) return;
+    _askedPost = null;
+    final SocialPost? post = cubit.post(id);
+    if (post != null) _open(post);
+  }
+
+  List<PostChannel> get _channels => switch (context.read<SocialActivityCubit>().state) {
+        LoadDone<ActivityData>(:final ActivityData data) => data.activity.channels,
+        _ => const <PostChannel>[],
+      };
+
+  void _open(SocialPost post) {
+    final PostsCubit cubit = context.read<PostsCubit>();
+    if (cubit.state case LoadDone<PostsData>(:final PostsData data)) {
+      unawaited(openPost(context,
+          post: post, channels: _channels, cubit: cubit, data: data, onEdit: (SocialPost p) => unawaited(_compose(p))));
+    }
+  }
+
+  Future<void> _compose([SocialPost? post]) async {
+    final PostsCubit cubit = context.read<PostsCubit>();
+    if (cubit.state case LoadDone<PostsData>(:final PostsData data)) {
+      final SocialPost? done = await context.push<SocialPost>(
+        '/posts/new',
+        extra: (channels: _channels, post: post, canPublish: data.canPublish),
+      );
+      if (!mounted) return;
+      unawaited(cubit.load(quiet: true));
+      if (done != null) tellOutcome(context, done);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
+    final bool canNew = context.select((PostsCubit c) => switch (c.state) {
+              LoadDone<PostsData>(:final PostsData data) => data.canWrite,
+              _ => false,
+            }) &&
+        context.select((SocialActivityCubit c) => switch (c.state) {
+              LoadDone<ActivityData>(:final ActivityData data) => data.activity.channels.isNotEmpty,
+              _ => false,
+            });
     return Scaffold(
-      appBar: RqAppBar(title: l.postsTitle),
+      appBar: RqAppBar(title: l.postsTitle, actions: <Widget>[
+        if (canNew && _tab == PostsTab.posts)
+          RqIconChip(tooltip: l.pubNew, onTap: _compose, child: const Icon(Icons.add_rounded)),
+      ]),
       body: LiveRefresh(
         routes: const <String>{'social-publishing'},
         onNews: _again,
         child: MultiBlocListener(
           listeners: <BlocListener<dynamic, dynamic>>[
             BlocListener<CommentsCubit, LoadState<CommentsData>>(listener: (_, __) => _openAsked()),
+            BlocListener<PostsCubit, LoadState<PostsData>>(listener: (_, __) => _openAskedPost()),
             BlocListener<SocialActivityCubit, LoadState<ActivityData>>(
-              listener: (BuildContext context, LoadState<ActivityData> s) => _openAsked(),
+              listener: (_, __) {
+                _openAsked();
+                _openAskedPost();
+              },
             ),
           ],
           child: BlocBuilder<SocialActivityCubit, LoadState<ActivityData>>(
@@ -126,13 +190,14 @@ class _PostsViewState extends State<PostsView> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
                     child: RqSegmented(
-                      segments: <String>[l.postsTabComments, l.postsTabResults],
+                      segments: <String>[l.postsTabPosts, l.postsTabComments, l.postsTabResults],
                       index: _tab.index,
                       onChanged: (int i) => setState(() => _tab = PostsTab.values[i]),
                     ),
                   ),
                   Expanded(
                     child: switch (_tab) {
+                      PostsTab.posts => PostsTabView(channels: data.activity.channels, onOpen: _open, onNew: _compose),
                       PostsTab.comments => CommentsTab(data: data),
                       PostsTab.results => ResultsTab(data: data),
                     },

@@ -27,7 +27,8 @@ void setCurrentUserIsManager(bool value) => _isManager = value;
 
 /// The record a notification is about. Customer messages name it differently.
 String? notificationEntityId(Map<String, dynamic> data) =>
-    (data['entity_id'] ?? data['conversationId'] ?? data['toolCallId'] ?? data['commentId'])?.toString();
+    (data['entity_id'] ?? data['conversationId'] ?? data['toolCallId'] ?? data['commentId'] ?? data['post_id'])
+        ?.toString();
 
 /// What to do with it. News about posts names the tab of the page instead.
 String? notificationAction(Map<String, dynamic> data) => (data['action'] ?? data['tab'])?.toString();
@@ -101,9 +102,8 @@ String notificationRoute({
       return entityId != null && entityId.isNotEmpty ? '/posts?tab=comments&comment=$entityId' : '/posts?tab=comments';
     case 'social-publishing' when action == 'results':
       return '/posts?tab=results';
-    // A post that went out or failed: publishing has no mobile page yet.
     case 'social-publishing':
-      return '/notifications';
+      return entityId != null && entityId.isNotEmpty ? '/posts?post=$entityId' : '/posts';
     default:
       // No route (older payloads carried only `invoice_id`), or an unknown
       // one: open the invoice when we have it, otherwise the inbox.
