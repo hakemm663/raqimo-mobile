@@ -13,6 +13,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/entities/app_user.dart';
+import '../../../auth/domain/entities/provider_failure.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../../auth/presentation/cubit/auth_state.dart';
 import '../../../profile/presentation/cubit/my_profile_cubit.dart';
@@ -60,7 +61,14 @@ class _SecurityView extends StatelessWidget {
       final Either<Failure, bool> r = await cubit.linkGoogle();
       if (!context.mounted) return;
       r.fold(
-        (Failure f) => _say(context, f is NetworkFailure ? failureText(l, f) : l.secGoogleFail, bad: true),
+        (Failure f) => _say(
+            context,
+            switch (f) {
+              NetworkFailure() => failureText(l, f),
+              AuthFailure(debugMessage: googleBuildNotTrusted) => l.googleBuildUnknown,
+              _ => l.secGoogleFail,
+            },
+            bad: true),
         (bool linked) {
           if (linked) _say(context, l.googleLinked);
         },

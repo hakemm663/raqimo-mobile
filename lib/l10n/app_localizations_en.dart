@@ -6937,4 +6937,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String myHrDaysLeft(String count) {
     return '$count days';
   }
+
+  @override
+  String get googleBuildUnknown =>
+      'Google doesn\'t recognise this copy of Raqimo yet. Use your email, or install the app from Google Play.';
 }

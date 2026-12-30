@@ -2245,5 +2245,6 @@
   "myHrDocuments": "العقد والمستندات",
   "myHrGoals": "أهدافي",
   "filterOpen": "بانتظار الدفع",
-  "myHrDaysLeft": "{count} يوم"
+  "myHrDaysLeft": "{count} يوم",
+  "googleBuildUnknown": "جوجل لا تتعرف على هذه النسخة من رقيمو بعد. ادخل ببريدك الإلكتروني، أو ثبّت التطبيق من Google Play."
 }

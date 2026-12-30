@@ -6967,4 +6967,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String myHrDaysLeft(String count) {
     return '$count يوم';
   }
+
+  @override
+  String get googleBuildUnknown =>
+      'جوجل لا تتعرف على هذه النسخة من رقيمو بعد. ادخل ببريدك الإلكتروني، أو ثبّت التطبيق من Google Play.';
 }

@@ -12715,6 +12715,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} days'**
   String myHrDaysLeft(String count);
+
+  /// No description provided for @googleBuildUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Google doesn\'t recognise this copy of Raqimo yet. Use your email, or install the app from Google Play.'**
+  String get googleBuildUnknown;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

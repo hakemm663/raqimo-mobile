@@ -12,6 +12,7 @@ import '../cubit/sign_up_cubit.dart';
 import '../widgets/auth_shell.dart';
 import '../widgets/auth_text_field.dart';
 import '../widgets/google_sign_in_button.dart';
+import '../widgets/provider_error_text.dart';
 import '../widgets/password_rules_checklist.dart';
 
 class SignUpPage extends StatelessWidget {
@@ -71,7 +72,7 @@ class _SignUpViewState extends State<_SignUpView> {
     return BlocListener<SignUpCubit, FormSubmissionState>(
       listener: (BuildContext context, FormSubmissionState state) {
         if (state is FormFailure) {
-          AppSnackbar.error(context, state.message);
+          AppSnackbar.error(context, signInErrorText(AppLocalizations.of(context)!, state.message));
         }
       },
       child: AuthShell(
