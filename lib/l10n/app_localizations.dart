@@ -17707,6 +17707,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The journal changed while it was read. Please try again.'**
   String get errorJournalChanged;
+
+  /// No description provided for @adsYouSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent on ads'**
+  String get adsYouSpent;
+
+  /// No description provided for @adsBrought.
+  ///
+  /// In en, this message translates to:
+  /// **'That is what it brought: {clicks} clicks'**
+  String adsBrought(String clicks);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

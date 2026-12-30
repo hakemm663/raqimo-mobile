@@ -9729,4 +9729,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorJournalChanged => 'The journal changed while it was read. Please try again.';
+
+  @override
+  String get adsYouSpent => 'You spent on ads';
+
+  @override
+  String adsBrought(String clicks) {
+    return 'That is what it brought: $clicks clicks';
+  }
 }

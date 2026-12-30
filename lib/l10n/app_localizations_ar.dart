@@ -9762,4 +9762,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorJournalChanged => 'تغيّر دفتر اليومية أثناء القراءة. حاول مرة أخرى.';
+
+  @override
+  String get adsYouSpent => 'صرفت على الإعلانات';
+
+  @override
+  String adsBrought(String clicks) {
+    return 'وهذا ما جاء به: $clicks نقرة';
+  }
 }

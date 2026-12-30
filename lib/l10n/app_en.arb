@@ -6209,5 +6209,14 @@
   "errorMonthNotOver": "A month can be closed when it is over.",
   "errorBooksProblems": "Some documents are not in the accounts yet.",
   "errorYearLocked": "This year is closed. Open the year first, on the website.",
-  "errorJournalChanged": "The journal changed while it was read. Please try again."
+  "errorJournalChanged": "The journal changed while it was read. Please try again.",
+  "adsYouSpent": "You spent on ads",
+  "adsBrought": "That is what it brought: {clicks} clicks",
+  "@adsBrought": {
+    "placeholders": {
+      "clicks": {
+        "type": "String"
+      }
+    }
+  }
 }

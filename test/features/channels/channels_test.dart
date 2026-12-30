@@ -216,7 +216,7 @@ void main() {
 
   testWidgets('ads: numbers, periods, and how to allow them', (WidgetTester tester) async {
     await open(tester, const AdsPage());
-    expect(find.textContaining('EGP 1,500.50\n'), findsOneWidget);
+    expect(find.textContaining(RegExp('EGP 1,500.50.*·.*USD 40')), findsOneWidget);
     expect(find.textContaining('125.04'), findsOneWidget);
     expect(find.text('Instagram ads'), findsOneWidget);
     repo.ads = <String, dynamic>{'connected': true, 'adsPermission': false};

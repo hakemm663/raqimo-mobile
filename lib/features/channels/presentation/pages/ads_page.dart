@@ -52,17 +52,19 @@ class AdsPage extends StatelessWidget {
       else if (r.campaigns.isEmpty)
         pageBox(RqCard(child: Text(l.adsNone)))
       else ...<Widget>[
-        pageBox(_Numbers(<(String, String)>[
-          (
-            l.adsSpent,
-            <String>[
-              for (final MapEntry<String, double> x in r.spent.entries) formatMoney(x.value, currencyCode: x.key),
-            ].join('\n')
-          ),
-          (l.adsLeads, formatNumber(r.leads)),
-          (l.adsChats, formatNumber(r.chats)),
-          (l.adsClicks, formatNumber(r.clicks)),
-        ])),
+        // The question an owner asks: I spent this, what did it bring?
+        pageBox(RqHeroCard(
+          label: l.adsYouSpent,
+          // Money of two currencies stands beside each other, never added up.
+          amount: <String>[
+            for (final MapEntry<String, double> x in r.spent.entries) formatMoney(x.value, currencyCode: x.key),
+          ].join('  ·  '),
+          subValues: <RqHeroSubValue>[
+            RqHeroSubValue(label: l.adsLeads, value: formatNumber(r.leads)),
+            RqHeroSubValue(label: l.adsChats, value: formatNumber(r.chats)),
+          ],
+          child: Text(l.adsBrought(formatNumber(r.clicks)), style: AppTextStyles.body.copyWith(color: Colors.white)),
+        )),
         pageBox(
           RqGroup.form(title: l.adsCampaigns, children: <Widget>[
             for (final Campaign c in r.campaigns) _CampaignRow(c),
@@ -126,30 +128,6 @@ class _NoAds extends StatelessWidget {
       ]),
     );
   }
-}
-
-class _Numbers extends StatelessWidget {
-  const _Numbers(this.values);
-  final List<(String, String)> values;
-
-  @override
-  Widget build(BuildContext context) => RqCard(
-        child: LayoutBuilder(
-          builder: (_, BoxConstraints box) => Wrap(runSpacing: AppSpacing.lg, children: <Widget>[
-            for (final (String label, String value) in values)
-              SizedBox(
-                width: box.maxWidth / 2,
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-                    Text(value, style: AppTextStyles.title),
-                    Text(label, style: Theme.of(context).textTheme.bodySmall),
-                  ]),
-                ),
-              ),
-          ]),
-        ),
-      );
 }
 
 class _CampaignRow extends StatelessWidget {
