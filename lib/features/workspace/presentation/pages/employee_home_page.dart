@@ -168,6 +168,13 @@ class _NeedsYou extends StatelessWidget {
 
   static List<_Need> _all(AppLocalizations l) => <_Need>[
         (
+          key: 'waitingChats',
+          title: l.homeChatsWaiting,
+          icon: Icons.forum_outlined,
+          color: AppColors.warning,
+          path: '/messages'
+        ),
+        (
           key: 'myOverdueTasks',
           title: l.homeOverdueTasks,
           icon: Icons.running_with_errors_rounded,

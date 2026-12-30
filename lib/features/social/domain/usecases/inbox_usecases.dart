@@ -27,7 +27,8 @@ class GetChatPhotos {
 class GetChatThread {
   const GetChatThread(this._repo);
   final InboxRepository _repo;
-  Future<Either<Failure, ChatThread>> call(String chatId) => _repo.getThread(chatId);
+  Future<Either<Failure, ChatThread>> call(String chatId, {DateTime? before}) =>
+      _repo.getThread(chatId, before: before);
 }
 
 class MarkChatRead {
@@ -43,9 +44,10 @@ class SendToCustomer {
 
   static const int maxPhotoBytes = 8 * 1024 * 1024;
 
-  Future<Either<Failure, Unit>> text(String chatId, String text) => _repo.sendText(chatId, text.trim());
-  Future<Either<Failure, Unit>> photo(String chatId, ChatPhoto photo, {String? caption}) =>
-      _repo.sendPhoto(chatId, photo, caption: caption);
+  Future<Either<Failure, Unit>> text(String chatId, String text, {required String key}) =>
+      _repo.sendText(chatId, text.trim(), key: key);
+  Future<Either<Failure, Unit>> photo(String chatId, ChatPhoto photo, {String? caption, required String key}) =>
+      _repo.sendPhoto(chatId, photo, caption: caption, key: key);
   Future<Either<Failure, Unit>> template(String chatId, ChatTemplate template, List<String> values) =>
       _repo.sendTemplate(chatId, template, <String>[for (final String v in values) v.trim()]);
   Future<Either<Failure, Unit>> suggestion(String messageId, {String? text}) =>

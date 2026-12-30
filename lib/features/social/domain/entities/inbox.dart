@@ -160,7 +160,9 @@ class ChatMessage {
   bool get isPicture => mediaUrl != null && (kind == 'image' || kind == 'sticker');
 }
 
-typedef ChatThread = ({Chat chat, List<ChatMessage> messages});
+/// One page of a chat, oldest message first. [oldest] is where the page above
+/// it starts; [hasMore] says there is one.
+typedef ChatThread = ({Chat chat, List<ChatMessage> messages, bool hasMore, DateTime? oldest});
 
 enum ChatFilter { open, waiting, unread, mine, unassigned, done }
 

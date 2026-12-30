@@ -10,14 +10,15 @@ abstract interface class InboxRepository {
 
   /// Asks Meta for the profile photos again: their links run out.
   Future<Either<Failure, Map<String, String>>> getPhotos(List<String> chatIds);
-  Future<Either<Failure, ChatThread>> getThread(String chatId);
+  Future<Either<Failure, ChatThread>> getThread(String chatId, {DateTime? before});
 
   /// Clears the count; on WhatsApp the customer sees that it was read.
   Future<Either<Failure, Unit>> markRead(String chatId);
 
   /// These reach the customer. Only ever called from a button the person taps.
-  Future<Either<Failure, Unit>> sendText(String chatId, String text);
-  Future<Either<Failure, Unit>> sendPhoto(String chatId, ChatPhoto photo, {String? caption});
+  /// The same [key] twice reaches them once.
+  Future<Either<Failure, Unit>> sendText(String chatId, String text, {required String key});
+  Future<Either<Failure, Unit>> sendPhoto(String chatId, ChatPhoto photo, {String? caption, required String key});
   Future<Either<Failure, Unit>> sendTemplate(String chatId, ChatTemplate template, List<String> values);
   Future<Either<Failure, Unit>> sendSuggestion(String messageId, {String? text});
   Future<Either<Failure, Unit>> react(String messageId, String? emoji);

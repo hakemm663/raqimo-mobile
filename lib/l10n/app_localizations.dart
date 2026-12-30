@@ -12721,6 +12721,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Google doesn\'t recognise this copy of Raqimo yet. Use your email, or install the app from Google Play.'**
   String get googleBuildUnknown;
+
+  /// No description provided for @chatNotSentYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Your message is still here: send it again, the customer gets it once.'**
+  String get chatNotSentYet;
+
+  /// No description provided for @chatPhotoRetryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is not sent yet'**
+  String get chatPhotoRetryTitle;
+
+  /// No description provided for @chatPhotoRetryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped. Try again: the customer gets it once.'**
+  String get chatPhotoRetryBody;
+
+  /// No description provided for @chatOlderError.
+  ///
+  /// In en, this message translates to:
+  /// **'Older messages did not load. Tap to try again.'**
+  String get chatOlderError;
+
+  /// No description provided for @hubWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} waiting'**
+  String hubWaiting(int count);
+
+  /// No description provided for @homeChatsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats waiting'**
+  String get homeChatsWaiting;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -79,7 +79,13 @@ class HubPage extends StatelessWidget {
               title: l.hubGroupCustomers,
               links: <HubLink>[
                 if (access.seesChats)
-                  (icon: Icons.forum_outlined, title: l.chatTitle, path: '/messages', module: null, count: null),
+                  (
+                    icon: Icons.forum_outlined,
+                    title: l.chatTitle,
+                    path: '/messages',
+                    module: null,
+                    count: 'waitingChats'
+                  ),
                 (icon: Icons.handshake_outlined, title: l.crmDeals, path: '/deals', module: 'crm', count: null),
                 (
                   icon: Icons.request_quote_outlined,
@@ -326,6 +332,7 @@ class _Group extends StatelessWidget {
       'lowStock' => localDigits(l.hubLowStock(n)),
       'activeDeliveries' => localDigits(l.hubActive(n)),
       'pendingLeave' => localDigits(l.hubToDecide(n)),
+      'waitingChats' => localDigits(l.hubWaiting(n)),
       _ => localDigits(l.hubOpen(n)),
     };
   }

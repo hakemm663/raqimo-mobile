@@ -6941,4 +6941,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get googleBuildUnknown =>
       'Google doesn\'t recognise this copy of Raqimo yet. Use your email, or install the app from Google Play.';
+
+  @override
+  String get chatNotSentYet => 'No connection. Your message is still here: send it again, the customer gets it once.';
+
+  @override
+  String get chatPhotoRetryTitle => 'The photo is not sent yet';
+
+  @override
+  String get chatPhotoRetryBody => 'The connection dropped. Try again: the customer gets it once.';
+
+  @override
+  String get chatOlderError => 'Older messages did not load. Tap to try again.';
+
+  @override
+  String hubWaiting(int count) {
+    return '$count waiting';
+  }
+
+  @override
+  String get homeChatsWaiting => 'Chats waiting';
 }

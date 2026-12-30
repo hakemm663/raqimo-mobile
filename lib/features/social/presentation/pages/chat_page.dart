@@ -15,6 +15,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/utils/send_once.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/own_way_text.dart';
 import '../../../../core/widgets/photo_picker.dart';
@@ -66,6 +67,9 @@ class _ViewState extends State<_View> {
   final FocusNode _focus = FocusNode();
   bool _busy = false;
 
+  /// The same text or photo tried again must not reach the customer twice.
+  final SendOnce _once = SendOnce();
+
   /// The AI suggestion now being edited: sending approves it with the new text.
   String? _editing;
 
@@ -80,8 +84,9 @@ class _ViewState extends State<_View> {
   String get _id => widget.chatId;
 
   /// Runs one request at a time and shows the result. True when it worked.
+  /// [offline] is said, or done, when the line dropped.
   Future<bool> _run<T>(Future<Either<Failure, T>> Function() call,
-      {bool reaches = false, void Function(T)? then}) async {
+      {String? offline, void Function(Failure)? settled, void Function(T)? then}) async {
     if (_busy) return false;
     setState(() => _busy = true);
     final Either<Failure, T> r = await call();
@@ -90,8 +95,10 @@ class _ViewState extends State<_View> {
     if (!mounted) return false;
     setState(() => _busy = false);
     r.fold(
-      // It may have arrived before the line dropped: sending twice is worse.
-      (Failure f) => AppSnackbar.error(context, reaches && f is NetworkFailure ? _l.chatMaybeSent : failureText(_l, f)),
+      (Failure f) {
+        settled?.call(f);
+        AppSnackbar.error(context, f is NetworkFailure ? offline ?? failureText(_l, f) : failureText(_l, f));
+      },
       (T value) => then?.call(value),
     );
     return r.isRight();
@@ -104,9 +111,13 @@ class _ViewState extends State<_View> {
     final SendToCustomer send = getIt<SendToCustomer>();
     // The text stays until the server has it.
     final bool ok = await _run(
-        () => suggestion == null ? send.text(_id, text) : send.suggestion(suggestion, text: text),
-        reaches: true);
+        () => suggestion == null
+            ? send.text(_id, text, key: _once.keyFor(text))
+            : send.suggestion(suggestion, text: text),
+        offline: suggestion == null ? _l.chatNotSentYet : null,
+        settled: _once.settle);
     if (!ok || !mounted) return;
+    _once.settle(null);
     _text.clear();
     setState(() => _editing = null);
   }
@@ -144,8 +155,22 @@ class _ViewState extends State<_View> {
     if (photo == null || !mounted) return;
     final String? caption = await showPhotoToSend(context, MemoryImage(Uint8List.fromList(photo.bytes)));
     if (caption == null || !mounted) return;
-    await _run(() => getIt<SendToCustomer>().photo(_id, photo, caption: caption.isEmpty ? null : caption),
-        reaches: true);
+    final String key = SendOnce.newKey();
+    bool again = true;
+    while (again && mounted) {
+      again = false;
+      Failure? failed;
+      await _run(() => getIt<SendToCustomer>().photo(_id, photo, caption: caption.isEmpty ? null : caption, key: key),
+          settled: (Failure f) => failed = f);
+      if (!mounted || failed is! NetworkFailure) return;
+      again = await RqDialog.confirm(
+              context: context,
+              title: _l.chatPhotoRetryTitle,
+              message: _l.chatPhotoRetryBody,
+              confirmLabel: _l.retry,
+              cancelLabel: _l.cancel) ??
+          false;
+    }
   }
 
   Future<void> _template() async {
@@ -162,7 +187,7 @@ class _ViewState extends State<_View> {
     if (!mounted) return;
     switch (choice) {
       case final String emoji:
-        await _run(() => getIt<SendToCustomer>().reaction(m.id, emoji.isEmpty ? null : emoji), reaches: true);
+        await _run(() => getIt<SendToCustomer>().reaction(m.id, emoji.isEmpty ? null : emoji));
       case MessageAction.copy:
         await Clipboard.setData(ClipboardData(text: m.text!));
       case MessageAction.hide:
@@ -173,7 +198,9 @@ class _ViewState extends State<_View> {
                 confirmLabel: _l.remove,
                 destructive: true) ??
             false;
-        if (sure && mounted) await _run(() => getIt<HideChatMessage>()(m.id));
+        if (sure && mounted && await _run(() => getIt<HideChatMessage>()(m.id)) && mounted) {
+          context.read<ThreadCubit>().forget(m.id);
+        }
     }
   }
 
@@ -267,21 +294,39 @@ class _ViewState extends State<_View> {
           color: skin.page,
           child: all.isEmpty
               ? Center(child: Text(l.chatNoText, style: AppTextStyles.body))
-              : ListView.builder(
-                  // From the bottom, so it opens on the newest and the keyboard
-                  // pushes it up.
-                  reverse: true,
-                  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md,
-                      v.canAnswer ? AppSpacing.md : pageBottomPadding(context)),
-                  itemCount: all.length,
-                  itemBuilder: (_, int back) => _item(l, v, all.length - 1 - back, skin, rule),
-                ),
+              : NotificationListener<ScrollNotification>(
+                  // The page above is fetched before the thumb gets there. The
+                  // list grows at its far end, so nothing jumps.
+                  onNotification: (ScrollNotification n) {
+                    if (v.older == OlderMessages.waiting && n.metrics.extentAfter < 800) {
+                      context.read<ThreadCubit>().loadOlder();
+                    }
+                    return false;
+                  },
+                  child: ListView.builder(
+                    // From the bottom, so it opens on the newest and the keyboard
+                    // pushes it up.
+                    reverse: true,
+                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                    padding: EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md,
+                        v.canAnswer ? AppSpacing.md : pageBottomPadding(context)),
+                    itemCount: all.length + (v.older == OlderMessages.none ? 0 : 1),
+                    itemBuilder: (_, int back) =>
+                        back == all.length ? _above(l, v.older) : _item(l, v, all.length - 1 - back, skin, rule),
+                  )),
         ),
       ),
       if (v.canAnswer) _answer(l, v, rule, skin),
     ]);
   }
+
+  Widget _above(AppLocalizations l, OlderMessages older) => older == OlderMessages.failed
+      ? RqButton.ghost(label: l.chatOlderError, onPressed: context.read<ThreadCubit>().loadOlder)
+      : const Padding(
+          padding: EdgeInsets.all(AppSpacing.lg),
+          child:
+              Center(child: SizedBox.square(dimension: 22, child: CircularProgressIndicator.adaptive(strokeWidth: 2))),
+        );
 
   /// A day, or in Messenger and Instagram also a time after a pause.
   String? _divider(AppLocalizations l, List<ChatMessage> all, int i, ChatSkin skin) {
@@ -336,7 +381,7 @@ class _ViewState extends State<_View> {
   /// A second double tap takes the heart back.
   Future<void> _like(ChatMessage m) {
     unawaited(HapticFeedback.lightImpact());
-    return _run(() => getIt<SendToCustomer>().reaction(m.id, m.reaction == '❤️' ? null : '❤️'), reaches: true);
+    return _run(() => getIt<SendToCustomer>().reaction(m.id, m.reaction == '❤️' ? null : '❤️'));
   }
 
   Widget _suggestion(ThreadView v, int i, ReplyRule rule) {
@@ -349,7 +394,7 @@ class _ViewState extends State<_View> {
     return SuggestionCard(
       m,
       busy: _busy || !v.canAnswer,
-      onSend: can ? () => _run(() => getIt<SendToCustomer>().suggestion(m.id), reaches: true) : null,
+      onSend: can ? () => _run(() => getIt<SendToCustomer>().suggestion(m.id)) : null,
       onEdit: can ? () => _write(m.text ?? '', suggestion: m.id) : null,
       onDrop: drop,
     );

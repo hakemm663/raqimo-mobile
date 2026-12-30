@@ -93,7 +93,16 @@ class InboxCubit extends LoadCubit<InboxView> {
   }
 }
 
-typedef ThreadView = ({Chat chat, List<ChatMessage> messages, bool canAnswer, bool aiReady});
+/// The page above the first message shown.
+enum OlderMessages { none, waiting, loading, failed }
+
+typedef ThreadView = ({
+  Chat chat,
+  List<ChatMessage> messages,
+  bool canAnswer,
+  bool aiReady,
+  OlderMessages older,
+});
 
 class ThreadCubit extends LoadCubit<ThreadView> {
   ThreadCubit(this._thread, this._read, this._setup, super._access, this.id);
@@ -103,6 +112,11 @@ class ThreadCubit extends LoadCubit<ThreadView> {
   final String id;
   bool? _aiReady;
 
+  /// The pages above the newest one, oldest first, and where the next starts.
+  List<ChatMessage> _above = const <ChatMessage>[];
+  DateTime? _oldest;
+  bool _hasMore = false;
+
   @override
   Future<Either<Failure, ThreadView>> fetch(WorkspaceAccess? access) async {
     final bool canAnswer = access?.answersChats ?? false;
@@ -110,7 +124,67 @@ class ThreadCubit extends LoadCubit<ThreadView> {
     _aiReady ??= canAnswer ? (await _setup()).toNullable()?.aiReady : false;
     // Someone who only looks must not tell the customer it was read.
     if (canAnswer && (r.toNullable()?.chat.unread ?? 0) > 0) await _read(id);
-    return r
-        .map((ChatThread t) => (chat: t.chat, messages: t.messages, canAnswer: canAnswer, aiReady: _aiReady ?? false));
+    return r.map((ChatThread t) {
+      final LoadState<ThreadView> now = state;
+      final List<ChatMessage> shown = now is LoadDone<ThreadView> ? now.data.messages : const <ChatMessage>[];
+      if (_oldest == null) {
+        _oldest = t.oldest;
+        _hasMore = t.hasMore;
+      } else if (t.oldest case final DateTime start) {
+        // New messages push the first ones out of the newest page: keep them.
+        final Set<String> page = <String>{for (final ChatMessage m in t.messages) m.id};
+        _above = <ChatMessage>[
+          for (final ChatMessage m in shown)
+            if (m.at.isBefore(start) && !page.contains(m.id)) m,
+        ];
+      }
+      return (
+        chat: t.chat,
+        messages: <ChatMessage>[..._above, ...t.messages],
+        canAnswer: canAnswer,
+        aiReady: _aiReady ?? false,
+        older: now is LoadDone<ThreadView> && now.data.older == OlderMessages.loading
+            ? OlderMessages.loading
+            : _hasMore
+                ? OlderMessages.waiting
+                : OlderMessages.none,
+      );
+    });
+  }
+
+  /// The 200 messages above the first one shown.
+  Future<void> loadOlder() async {
+    final LoadState<ThreadView> s = state;
+    if (s is! LoadDone<ThreadView> || !_hasMore || s.data.older == OlderMessages.loading) return;
+    _show(s.data.messages, OlderMessages.loading);
+    final ChatThread? page = (await _thread(id, before: _oldest)).toNullable();
+    final LoadState<ThreadView> now = state;
+    if (isClosed || now is! LoadDone<ThreadView>) return;
+    if (page == null) return _show(now.data.messages, OlderMessages.failed);
+    _hasMore = page.hasMore && page.oldest != null;
+    _oldest = page.oldest ?? _oldest;
+    final Set<String> have = <String>{for (final ChatMessage m in now.data.messages) m.id};
+    _show(<ChatMessage>[
+      for (final ChatMessage m in page.messages)
+        if (!have.contains(m.id)) m,
+      ...now.data.messages,
+    ], _hasMore ? OlderMessages.waiting : OlderMessages.none);
+  }
+
+  /// Takes a hidden message away, also from a page that is not read again.
+  void forget(String messageId) {
+    if (state case LoadDone<ThreadView>(:final ThreadView data)) {
+      _show(<ChatMessage>[
+        for (final ChatMessage m in data.messages)
+          if (m.id != messageId) m,
+      ], data.older);
+    }
+  }
+
+  void _show(List<ChatMessage> messages, OlderMessages older) {
+    if (state case LoadDone<ThreadView>(:final ThreadView data)) {
+      emit(LoadDone<ThreadView>(
+          (chat: data.chat, messages: messages, canAnswer: data.canAnswer, aiReady: data.aiReady, older: older)));
+    }
   }
 }

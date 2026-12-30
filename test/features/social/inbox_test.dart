@@ -12,12 +12,14 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:raqimo/core/business/business_context.dart';
 import 'package:raqimo/core/error/failures.dart';
+import 'package:raqimo/core/state/load_cubit.dart';
 import 'package:raqimo/core/theme/app_theme.dart';
 import 'package:raqimo/core/ui/ui.dart';
 import 'package:raqimo/features/crm/sell_routes.dart';
 import 'package:raqimo/features/social/data/models/inbox_models.dart';
 import 'package:raqimo/features/social/domain/entities/inbox.dart';
 import 'package:raqimo/features/social/domain/repositories/inbox_repository.dart';
+import 'package:raqimo/features/social/presentation/cubit/inbox_cubits.dart';
 import 'package:raqimo/features/social/presentation/pages/chat_page.dart';
 import 'package:raqimo/features/social/presentation/widgets/chat_bubble.dart';
 import 'package:raqimo/features/social/presentation/widgets/chat_composer.dart';
@@ -114,6 +116,7 @@ class _Inbox implements InboxRepository {
         status: MessageStatus.suggestion, at: _ago(minutes: 10)),
   ];
   final List<String> calls = <String>[];
+  final List<String> keys = <String>[];
   Failure? fails;
   final StreamController<void> live = StreamController<void>.broadcast();
 
@@ -140,8 +143,21 @@ class _Inbox implements InboxRepository {
   }
 
   @override
-  Future<Either<Failure, ChatThread>> getThread(String id) async =>
-      right((chat: chats.firstWhere((Chat c) => c.id == id), messages: List<ChatMessage>.of(messages)));
+  Future<Either<Failure, ChatThread>> getThread(String id, {DateTime? before}) async {
+    if (before != null && fails != null) return left(fails!);
+    final List<ChatMessage> all = <ChatMessage>[
+      for (final ChatMessage m in messages)
+        if (before == null || m.at.isBefore(before)) m,
+    ];
+    final List<ChatMessage> page = all.skip(all.length > 200 ? all.length - 200 : 0).toList();
+    return right((
+      chat: chats.firstWhere((Chat c) => c.id == id),
+      messages: page,
+      hasMore: all.length > 200,
+      oldest: page.firstOrNull?.at,
+    ));
+  }
+
   @override
   Future<Either<Failure, Unit>> markRead(String id) {
     chats = <Chat>[
@@ -152,10 +168,17 @@ class _Inbox implements InboxRepository {
   }
 
   @override
-  Future<Either<Failure, Unit>> sendText(String id, String text) => _log('send $id $text');
+  Future<Either<Failure, Unit>> sendText(String id, String text, {required String key}) {
+    keys.add(key);
+    return _log('send $id $text');
+  }
+
   @override
-  Future<Either<Failure, Unit>> sendPhoto(String id, ChatPhoto p, {String? caption}) =>
-      _log('photo $id ${p.contentType} $caption');
+  Future<Either<Failure, Unit>> sendPhoto(String id, ChatPhoto p, {String? caption, required String key}) {
+    keys.add(key);
+    return _log('photo $id ${p.contentType} $caption');
+  }
+
   @override
   Future<Either<Failure, Unit>> sendTemplate(String id, ChatTemplate t, List<String> v) =>
       _log('template $id ${t.name} $v');
@@ -431,16 +454,76 @@ void main() {
       expect(typed(tester), isEmpty);
     });
 
-    testWidgets('a dropped line keeps the text and warns before a second send', (WidgetTester tester) async {
+    testWidgets('a dropped line keeps the text, and the second try is the same message', (WidgetTester tester) async {
       await _pump(tester, '/messages/mona');
       inbox.fails = const NetworkFailure();
       await tester.enterText(find.byType(EditableText), 'Hello');
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Send'));
       await tester.pump(const Duration(milliseconds: 400));
-      expect(t('Check the chat before you send it again'), findsOneWidget);
+      expect(t('the customer gets it once'), findsOneWidget);
       expect(typed(tester), 'Hello');
-      await tester.pumpAndSettle(const Duration(seconds: 1));
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+      inbox.fails = null;
+      await tester.tap(find.byTooltip('Send'));
+      await tester.pumpAndSettle();
+      expect(typed(tester), isEmpty);
+      // The same words later are a new message.
+      await tester.enterText(find.byType(EditableText), 'Hello');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Send'));
+      await tester.pumpAndSettle();
+      expect(inbox.keys, hasLength(3));
+      expect(inbox.keys[1], inbox.keys[0]);
+      expect(inbox.keys[2], isNot(inbox.keys[0]));
+    });
+
+    testWidgets('a photo is tried again with the same key', (WidgetTester tester) async {
+      await _pump(tester, '/photo');
+      await tap(tester, find.byTooltip('Add to the message'));
+      await tap(tester, find.widgetWithText(RqListRow, 'Photo'));
+      inbox.fails = const NetworkFailure();
+      await tap(tester, find.widgetWithText(RqButton, 'Send').last);
+      expect(t('The photo is not sent yet'), findsOneWidget);
+      inbox.fails = null;
+      await tap(tester, find.text('Retry').last);
+      expect(inbox.calls.last, startsWith('photo mona'));
+      expect(inbox.keys, hasLength(2));
+      expect(inbox.keys.toSet(), hasLength(1));
+    });
+
+    testWidgets('500 messages: opens on the last one, older pages come without a jump', (WidgetTester tester) async {
+      inbox.messages = <ChatMessage>[
+        for (int i = 1; i <= 500; i++) _m('$i', ChatAuthor.customer, 'Message $i', at: _ago(minutes: 1000 - i)),
+      ];
+      await _pump(tester, '/messages/mona');
+      expect(t('Message 500'), findsOneWidget);
+      final ThreadCubit cubit = tester.element(find.byType(ChatComposer)).read<ThreadCubit>();
+      List<ChatMessage> shown() => (cubit.state as LoadDone<ThreadView>).data.messages;
+      expect(shown(), hasLength(200));
+
+      final ScrollableState list = tester.state(find.byType(Scrollable).first);
+      list.position.jumpTo(list.position.maxScrollExtent - 700);
+      await tester.pump();
+      final String seen = tester.widget<ChatBubble>(find.byType(ChatBubble).last).message.id;
+      final double y = tester.getTopLeft(find.byKey(ValueKey<String>(seen))).dy;
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(shown(), hasLength(400));
+      expect(tester.getTopLeft(find.byKey(ValueKey<String>(seen))).dy, y);
+
+      // A new message arrives: nothing that was read is lost or doubled.
+      inbox.messages.add(_m('501', ChatAuthor.customer, 'Message 501', at: _ago(minutes: 1)));
+      await cubit.load(quiet: true);
+      expect(shown().map((ChatMessage m) => m.id), <String>[for (int i = 101; i <= 501; i++) '$i']);
+
+      // Offline the page says so and can be asked again.
+      inbox.fails = const NetworkFailure();
+      await cubit.loadOlder();
+      expect((cubit.state as LoadDone<ThreadView>).data.older, OlderMessages.failed);
+      inbox.fails = null;
+      await cubit.loadOlder();
+      expect(shown(), hasLength(501));
+      expect((cubit.state as LoadDone<ThreadView>).data.older, OlderMessages.none);
     });
 
     testWidgets('the AI suggestion: send, edit, discard', (WidgetTester tester) async {

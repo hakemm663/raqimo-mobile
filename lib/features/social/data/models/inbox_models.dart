@@ -62,6 +62,21 @@ ChatMessage? messageFromJson(Map<String, dynamic> j) {
   );
 }
 
+ChatThread threadFromJson(Map<String, dynamic> j) {
+  final List<Map<String, dynamic>> rows =
+      (j['messages'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<String, dynamic>>();
+  return (
+    chat: chatFromJson(j),
+    messages: <ChatMessage>[
+      for (final Map<String, dynamic> m in rows)
+        if (messageFromJson(m) case final ChatMessage message) message,
+    ],
+    hasMore: j['hasMore'] == true,
+    // From the rows, not the messages: the first one may be a dropped suggestion.
+    oldest: rows.isEmpty ? null : _time(rows.first['created_at']),
+  );
+}
+
 Map<String, String?> chatQuery(ChatFilter filter, ChatPlatform? platform, String? search) => <String, String?>{
       'status': filter == ChatFilter.done ? 'closed' : 'open',
       ...switch (filter) {

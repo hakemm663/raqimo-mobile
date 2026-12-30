@@ -4581,5 +4581,18 @@
       }
     }
   },
-  "googleBuildUnknown": "Google doesn't recognise this copy of Raqimo yet. Use your email, or install the app from Google Play."
+  "googleBuildUnknown": "Google doesn't recognise this copy of Raqimo yet. Use your email, or install the app from Google Play.",
+  "chatNotSentYet": "No connection. Your message is still here: send it again, the customer gets it once.",
+  "chatPhotoRetryTitle": "The photo is not sent yet",
+  "chatPhotoRetryBody": "The connection dropped. Try again: the customer gets it once.",
+  "chatOlderError": "Older messages did not load. Tap to try again.",
+  "hubWaiting": "{count} waiting",
+  "@hubWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeChatsWaiting": "Chats waiting"
 }

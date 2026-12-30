@@ -6971,4 +6971,24 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get googleBuildUnknown =>
       'جوجل لا تتعرف على هذه النسخة من رقيمو بعد. ادخل ببريدك الإلكتروني، أو ثبّت التطبيق من Google Play.';
+
+  @override
+  String get chatNotSentYet => 'لا يوجد اتصال. رسالتك ما زالت هنا: أرسلها مرة أخرى وستصل للعميل مرة واحدة.';
+
+  @override
+  String get chatPhotoRetryTitle => 'لم يتم إرسال الصورة بعد';
+
+  @override
+  String get chatPhotoRetryBody => 'انقطع الاتصال. حاول مرة أخرى: ستصل للعميل مرة واحدة.';
+
+  @override
+  String get chatOlderError => 'لم يتم تحميل الرسائل الأقدم. اضغط للمحاولة مرة أخرى.';
+
+  @override
+  String hubWaiting(int count) {
+    return '$count بانتظار الرد';
+  }
+
+  @override
+  String get homeChatsWaiting => 'محادثات تنتظر الرد';
 }

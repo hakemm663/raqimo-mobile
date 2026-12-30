@@ -560,10 +560,8 @@ Still wanted by the phone app: employee photo upload on `/me`; an idempotency ke
 
 ## Messages (2026-12-25)
 
-1. **Long chats show old messages.** `GET /social/conversations/:id` orders by date ascending with a limit of 200, so after 200 messages the newest ones are missing, on the web too. Return the newest 200, and take `before` for older ones.
-2. A key against double sending on `POST /social/conversations/:id/messages` and `/attachments`. When the line drops, the phone cannot know if the message left. It keeps the text and asks the person to check the chat first.
-3. `social_message` notifications name the chat `conversationId`; every other type uses `entity_id`. The phone reads both.
-4. `GET /workspace/today` has no number of chats waiting for a reply. With it, Home and the Work list could show it.
+1. `POST /social/conversations/:id/template` takes no `clientKey` (`/messages` and `/attachments` do). When the line drops, the phone still has to ask the person to check the chat before sending a template again.
+2. `social_message` notifications name the chat `conversationId`; every other type uses `entity_id`. The phone reads both.
 
 ## Reminders, push and mail (2026-12-26)
 
