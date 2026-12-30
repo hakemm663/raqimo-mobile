@@ -6,7 +6,7 @@
 #
 # distribute needs FIREBASE_ANDROID_APP_ID, and GOOGLE_APPLICATION_CREDENTIALS (path
 # to a service-account JSON) or FIREBASE_TOKEN. Optional: RELEASE_NOTES_FILE.
-# play needs PLAY_TRACK and GOOGLE_APPLICATION_CREDENTIALS, store_page only the second.
+# play and store_page need PLAY_TRACK and GOOGLE_APPLICATION_CREDENTIALS.
 # PLAY_DRY_RUN=1 only asks Google whether it would accept it.
 
 require "json"
@@ -81,6 +81,8 @@ platform :android do
   desc "The store page: texts and pictures of metadata/, in English and Arabic"
   lane :store_page do
     upload_to_play_store(
+      # Fastlane wants a track that already holds a release, also when it sends none.
+      track: ENV.fetch("PLAY_TRACK"),
       json_key: ENV.fetch("GOOGLE_APPLICATION_CREDENTIALS"),
       metadata_path: STORE_TEXTS,
       validate_only: ENV["PLAY_DRY_RUN"] == "1",

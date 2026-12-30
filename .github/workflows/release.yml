@@ -152,6 +152,7 @@ jobs:
       - name: Texts and pictures to Google Play
         working-directory: android
         env:
+          PLAY_TRACK: ${{ vars.PLAY_TRACK }}
           GOOGLE_APPLICATION_CREDENTIALS: ${{ github.workspace }}/firebase-service-account.json
         run: bundle exec fastlane android store_page
       - name: Remove signing files

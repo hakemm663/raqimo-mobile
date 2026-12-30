@@ -207,7 +207,11 @@ is everyone. Without the variable the AAB is built but not uploaded.
 `gh variable set PLAY_TRACK --body alpha`
 
 Google opens production only after a closed test with 12 testers for 14 days. Until then an
-upload to `production` is refused.
+upload to `production` is refused (30 Dec 2026: "Precondition check failed").
+
+Play Console -> App content -> **Foreground service permissions** has to be declared (`dataSync`:
+a post's photo or video goes on uploading when the person leaves the app). Until then Google refuses
+every upload from 2.2 on, also to the closed test.
 
 **Who uploads:** the service account of the secret `FIREBASE_SERVICE_ACCOUNT`. Set up once:
 
