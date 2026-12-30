@@ -120,6 +120,7 @@ import '../../features/invoices/domain/usecases/void_invoice.dart';
 import '../../features/invoices/presentation/cubit/create_invoice_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoice_detail_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoices_cubit.dart';
+import '../../features/live/live_di.dart';
 import '../../features/notifications/data/datasources/notifications_realtime_data_source.dart';
 import '../../features/notifications/data/datasources/notifications_remote_data_source.dart';
 import '../../features/notifications/data/repositories/notifications_repository_impl.dart';
@@ -623,6 +624,7 @@ void configureDependencies(SharedPreferences prefs) {
   registerSocial(getIt);
   registerApprovals(getIt);
   registerWorkflows(getIt);
+  registerLive(getIt);
   // After reports: the home shows the largest debtors.
   registerOwnerHome(getIt);
 }

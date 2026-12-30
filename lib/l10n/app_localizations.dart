@@ -14785,6 +14785,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not finish'**
   String get flowOutError;
+
+  /// No description provided for @liveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live view'**
+  String get liveTitle;
+
+  /// No description provided for @liveLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load the live view'**
+  String get liveLoadError;
+
+  /// No description provided for @liveNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing needs a person} =1{1 thing needs a person} other{{count} things need a person}}'**
+  String liveNeeds(int count);
+
+  /// No description provided for @liveCheckedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked at {time}'**
+  String liveCheckedAt(String time);
+
+  /// No description provided for @liveOld.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. This is how it was at {time}.'**
+  String liveOld(String time);
+
+  /// No description provided for @liveExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get liveExample;
+
+  /// No description provided for @liveExampleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These are not your numbers. Your first message, order or invoice replaces them by itself.'**
+  String get liveExampleBody;
+
+  /// No description provided for @liveMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 24 hours'**
+  String get liveMoves;
+
+  /// No description provided for @liveMovesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing moved in the last 24 hours.'**
+  String get liveMovesEmpty;
+
+  /// No description provided for @liveNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get liveNew;
+
+  /// No description provided for @liveClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get liveClear;
+
+  /// No description provided for @liveChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get liveChat;
+
+  /// No description provided for @liveApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Approvals'**
+  String get liveApproval;
+
+  /// No description provided for @liveStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get liveStock;
+
+  /// No description provided for @livePacking.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing'**
+  String get livePacking;
+
+  /// No description provided for @liveKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get liveKitchen;
+
+  /// No description provided for @liveQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotations'**
+  String get liveQuote;
+
+  /// No description provided for @liveWorkshop.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop'**
+  String get liveWorkshop;
+
+  /// No description provided for @liveWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get liveWork;
+
+  /// No description provided for @liveDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get liveDelivery;
+
+  /// No description provided for @liveMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get liveMoney;
+
+  /// No description provided for @liveToAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'to answer'**
+  String get liveToAnswer;
+
+  /// No description provided for @liveToDecide.
+  ///
+  /// In en, this message translates to:
+  /// **'to decide'**
+  String get liveToDecide;
+
+  /// No description provided for @liveReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'reserved for customers'**
+  String get liveReserved;
+
+  /// No description provided for @livePackingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'being prepared'**
+  String get livePackingNow;
+
+  /// No description provided for @liveCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'being cooked'**
+  String get liveCooking;
+
+  /// No description provided for @liveOpenQuotes.
+  ///
+  /// In en, this message translates to:
+  /// **'open'**
+  String get liveOpenQuotes;
+
+  /// No description provided for @liveQuoteNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'to read and send'**
+  String get liveQuoteNeed;
+
+  /// No description provided for @liveMaking.
+  ///
+  /// In en, this message translates to:
+  /// **'being made'**
+  String get liveMaking;
+
+  /// No description provided for @liveRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'running'**
+  String get liveRunning;
+
+  /// No description provided for @liveLate.
+  ///
+  /// In en, this message translates to:
+  /// **'late'**
+  String get liveLate;
+
+  /// No description provided for @liveOnTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'on the way'**
+  String get liveOnTheWay;
+
+  /// No description provided for @liveNotDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'not delivered'**
+  String get liveNotDelivered;
+
+  /// No description provided for @liveToCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'to collect'**
+  String get liveToCollect;
+
+  /// No description provided for @liveOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'overdue'**
+  String get liveOverdue;
+
+  /// No description provided for @liveOfAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{need} {word}'**
+  String liveOfAll(String need, String word);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

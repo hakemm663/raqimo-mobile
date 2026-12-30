@@ -55,7 +55,7 @@ class RqChip extends StatelessWidget {
                 Icon(icon, size: 16, color: fg),
                 const SizedBox(width: AppSpacing.xs),
               ],
-              Text(label, style: AppTextStyles.caption.copyWith(color: fg)),
+              Flexible(child: Text(label, style: AppTextStyles.caption.copyWith(color: fg))),
             ],
           ),
         ),

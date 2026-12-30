@@ -8120,4 +8120,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flowOutError => 'Could not finish';
+
+  @override
+  String get liveTitle => 'Live view';
+
+  @override
+  String get liveLoadError => 'We could not load the live view';
+
+  @override
+  String liveNeeds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things need a person',
+      one: '1 thing needs a person',
+      zero: 'Nothing needs a person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liveCheckedAt(String time) {
+    return 'Checked at $time';
+  }
+
+  @override
+  String liveOld(String time) {
+    return 'No connection. This is how it was at $time.';
+  }
+
+  @override
+  String get liveExample => 'Example';
+
+  @override
+  String get liveExampleBody =>
+      'These are not your numbers. Your first message, order or invoice replaces them by itself.';
+
+  @override
+  String get liveMoves => 'Last 24 hours';
+
+  @override
+  String get liveMovesEmpty => 'Nothing moved in the last 24 hours.';
+
+  @override
+  String get liveNew => 'New';
+
+  @override
+  String get liveClear => 'Clear';
+
+  @override
+  String get liveChat => 'Chats';
+
+  @override
+  String get liveApproval => 'Approvals';
+
+  @override
+  String get liveStock => 'Stock';
+
+  @override
+  String get livePacking => 'Packing';
+
+  @override
+  String get liveKitchen => 'Kitchen';
+
+  @override
+  String get liveQuote => 'Quotations';
+
+  @override
+  String get liveWorkshop => 'Workshop';
+
+  @override
+  String get liveWork => 'Projects';
+
+  @override
+  String get liveDelivery => 'Delivery';
+
+  @override
+  String get liveMoney => 'Money';
+
+  @override
+  String get liveToAnswer => 'to answer';
+
+  @override
+  String get liveToDecide => 'to decide';
+
+  @override
+  String get liveReserved => 'reserved for customers';
+
+  @override
+  String get livePackingNow => 'being prepared';
+
+  @override
+  String get liveCooking => 'being cooked';
+
+  @override
+  String get liveOpenQuotes => 'open';
+
+  @override
+  String get liveQuoteNeed => 'to read and send';
+
+  @override
+  String get liveMaking => 'being made';
+
+  @override
+  String get liveRunning => 'running';
+
+  @override
+  String get liveLate => 'late';
+
+  @override
+  String get liveOnTheWay => 'on the way';
+
+  @override
+  String get liveNotDelivered => 'not delivered';
+
+  @override
+  String get liveToCollect => 'to collect';
+
+  @override
+  String get liveOverdue => 'overdue';
+
+  @override
+  String liveOfAll(String need, String word) {
+    return '$need $word';
+  }
 }

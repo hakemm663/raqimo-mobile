@@ -8162,4 +8162,129 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get flowOutError => 'لم يكتمل';
+
+  @override
+  String get liveTitle => 'نشاطك الآن';
+
+  @override
+  String get liveLoadError => 'تعذر تحميل نشاطك الآن';
+
+  @override
+  String liveNeeds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شيئًا يحتاج شخصًا',
+      few: '$count أشياء تحتاج شخصًا',
+      two: 'شيئان يحتاجان شخصًا',
+      one: 'شيء واحد يحتاج شخصًا',
+      zero: 'لا شيء يحتاج شخصًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String liveCheckedAt(String time) {
+    return 'آخر فحص $time';
+  }
+
+  @override
+  String liveOld(String time) {
+    return 'لا يوجد اتصال. هكذا كان الوضع $time.';
+  }
+
+  @override
+  String get liveExample => 'مثال';
+
+  @override
+  String get liveExampleBody => 'هذه ليست أرقامك. أول رسالة أو طلب أو فاتورة تحل محلها تلقائيًا.';
+
+  @override
+  String get liveMoves => 'آخر 24 ساعة';
+
+  @override
+  String get liveMovesEmpty => 'لم يتحرك شيء في آخر 24 ساعة.';
+
+  @override
+  String get liveNew => 'جديد';
+
+  @override
+  String get liveClear => 'لا شيء';
+
+  @override
+  String get liveChat => 'المحادثات';
+
+  @override
+  String get liveApproval => 'الموافقات';
+
+  @override
+  String get liveStock => 'المخزون';
+
+  @override
+  String get livePacking => 'التجهيز';
+
+  @override
+  String get liveKitchen => 'المطبخ';
+
+  @override
+  String get liveQuote => 'عروض الأسعار';
+
+  @override
+  String get liveWorkshop => 'الورشة';
+
+  @override
+  String get liveWork => 'المشاريع';
+
+  @override
+  String get liveDelivery => 'التوصيل';
+
+  @override
+  String get liveMoney => 'الفلوس';
+
+  @override
+  String get liveToAnswer => 'تنتظر ردًا';
+
+  @override
+  String get liveToDecide => 'في انتظارك';
+
+  @override
+  String get liveReserved => 'محجوز للعملاء';
+
+  @override
+  String get livePackingNow => 'قيد التجهيز';
+
+  @override
+  String get liveCooking => 'قيد التحضير';
+
+  @override
+  String get liveOpenQuotes => 'مفتوحة';
+
+  @override
+  String get liveQuoteNeed => 'للمراجعة والإرسال';
+
+  @override
+  String get liveMaking => 'قيد التصنيع';
+
+  @override
+  String get liveRunning => 'جارية';
+
+  @override
+  String get liveLate => 'متأخرة';
+
+  @override
+  String get liveOnTheWay => 'في الطريق';
+
+  @override
+  String get liveNotDelivered => 'لم تصل';
+
+  @override
+  String get liveToCollect => 'للتحصيل';
+
+  @override
+  String get liveOverdue => 'متأخرة السداد';
+
+  @override
+  String liveOfAll(String need, String word) {
+    return '$need $word';
+  }
 }

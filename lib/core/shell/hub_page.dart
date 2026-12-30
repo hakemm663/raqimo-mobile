@@ -84,7 +84,8 @@ class HubPage extends StatelessWidget {
               title: l.hubGroupAnswers,
               links: <HubLink>[
                 (icon: Icons.rule_rounded, title: l.waitTitle, path: '/waiting', module: null, count: 'waitingAnswers'),
-                if (access.managesWorkflows)
+                if (access.managesWorkflows) ...<HubLink>[
+                  (icon: Icons.sensors_rounded, title: l.liveTitle, path: '/live', module: null, count: null),
                   (
                     icon: Icons.account_tree_outlined,
                     title: l.flowTitle,
@@ -92,6 +93,7 @@ class HubPage extends StatelessWidget {
                     module: null,
                     count: null
                   ),
+                ],
               ]
             ),
             (

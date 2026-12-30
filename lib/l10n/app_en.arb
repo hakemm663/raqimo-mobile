@@ -5258,5 +5258,72 @@
   "flowOutTask": "Task added",
   "flowOutTold": "You were told",
   "flowOutReplaced": "Customer changed the order",
-  "flowOutError": "Could not finish"
+  "flowOutError": "Could not finish",
+  "liveTitle": "Live view",
+  "liveLoadError": "We could not load the live view",
+  "liveNeeds": "{count, plural, =0{Nothing needs a person} =1{1 thing needs a person} other{{count} things need a person}}",
+  "@liveNeeds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liveCheckedAt": "Checked at {time}",
+  "@liveCheckedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveOld": "No connection. This is how it was at {time}.",
+  "@liveOld": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveExample": "Example",
+  "liveExampleBody": "These are not your numbers. Your first message, order or invoice replaces them by itself.",
+  "liveMoves": "Last 24 hours",
+  "liveMovesEmpty": "Nothing moved in the last 24 hours.",
+  "liveNew": "New",
+  "liveClear": "Clear",
+  "liveChat": "Chats",
+  "liveApproval": "Approvals",
+  "liveStock": "Stock",
+  "livePacking": "Packing",
+  "liveKitchen": "Kitchen",
+  "liveQuote": "Quotations",
+  "liveWorkshop": "Workshop",
+  "liveWork": "Projects",
+  "liveDelivery": "Delivery",
+  "liveMoney": "Money",
+  "liveToAnswer": "to answer",
+  "liveToDecide": "to decide",
+  "liveReserved": "reserved for customers",
+  "livePackingNow": "being prepared",
+  "liveCooking": "being cooked",
+  "liveOpenQuotes": "open",
+  "liveQuoteNeed": "to read and send",
+  "liveMaking": "being made",
+  "liveRunning": "running",
+  "liveLate": "late",
+  "liveOnTheWay": "on the way",
+  "liveNotDelivered": "not delivered",
+  "liveToCollect": "to collect",
+  "liveOverdue": "overdue",
+  "liveOfAll": "{need} {word}",
+  "@liveOfAll": {
+    "placeholders": {
+      "need": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  }
 }

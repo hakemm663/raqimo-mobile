@@ -10,6 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../notifications/presentation/cubit/today_cubit.dart';
 import '../../../approvals/presentation/widgets/waiting_row.dart';
+import '../../../live/presentation/widgets/live_strip.dart';
 import '../../../workspace/presentation/cubit/workspace_cubits.dart';
 import '../cubit/owner_home_cubit.dart';
 import '../widgets/owner_cards_section.dart';
@@ -115,6 +116,7 @@ class _OwnerHomeView extends StatelessWidget {
             OwnerMoneyBlock(currencyCode: currency),
             const SizedBox(height: AppSpacing.xxl),
             const WaitingRow(),
+            const LiveStrip(),
             const OwnerDoNextSection(),
             const SizedBox(height: AppSpacing.xxl),
             const OwnerTodaySection(),

@@ -5,6 +5,7 @@ import '../../core/router/page_transition.dart';
 import '../approvals/presentation/pages/waiting_page.dart';
 import '../billing/presentation/pages/subscription_page.dart';
 import '../business_profile/presentation/pages/business_profile_page.dart';
+import '../live/presentation/pages/live_page.dart';
 import '../reports/presentation/pages/reports_page.dart';
 import '../workflows/presentation/pages/flow_run_page.dart';
 import '../workflows/presentation/pages/workflows_page.dart';
@@ -17,6 +18,7 @@ final List<RouteBase> ownerRoutes = <RouteBase>[
     pageBuilder: (BuildContext context, GoRouterState state) =>
         fadeSlidePage(context: context, state: state, child: WaitingPage(cardId: state.uri.queryParameters['card'])),
   ),
+  _page('/live', const LivePage()),
   _page('/workflows', const WorkflowsPage()),
   GoRoute(
     path: '/workflows/runs/:id',
