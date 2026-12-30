@@ -5693,5 +5693,40 @@
       }
     }
   },
-  "cardReplyCopied": "Reply copied. Paste it there."
+  "cardReplyCopied": "Reply copied. Paste it there.",
+  "shopCart": "The customer's cart",
+  "shopPriceChanged": "Your price has changed since. The order uses today's price.",
+  "shopPriceNow": "Today {price}",
+  "@shopPriceNow": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shopMakeOrder": "Make it an order",
+  "shopInvoice": "Open the invoice",
+  "shopAsked": "Asked about this product",
+  "shopSendProducts": "Send products",
+  "shopSendOrder": "Send an order",
+  "shopSendCount": "Send {count} of {max}",
+  "@shopSendCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "shopNoPrice": "No price",
+  "shopNoProducts": "No products yet. Add them first, then send them from any chat.",
+  "shopNoOrders": "This customer has no orders yet. Make one first, then it shows here.",
+  "shopLine": "A line above them (optional)",
+  "shopHowCards": "They go as cards side by side, each with its price.",
+  "shopHowPictures": "Each one goes as a picture with its price.",
+  "shopHowCatalogue": "They go as WhatsApp products: the customer can fill a cart and send it to you.",
+  "shopHowOrder": "The customer gets the items, the total and where the order is now.",
+  "shopNotSentYet": "No connection. Send it again: the customer gets it once."
 }

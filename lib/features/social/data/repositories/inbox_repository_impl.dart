@@ -49,6 +49,15 @@ class InboxRepositoryImpl implements InboxRepository {
   Future<Either<Failure, Unit>> sendPhoto(String chatId, ChatPhoto photo, {String? caption, required String key}) =>
       _do(() => _remote.sendPhoto(chatId, photo, caption: caption, key: key));
   @override
+  Future<Either<Failure, Unit>> sendProducts(String chatId, List<String> productIds,
+          {String? text, required String key}) =>
+      _do(() => _remote.sendProducts(chatId, productIds, text: text, key: key));
+  @override
+  Future<Either<Failure, List<ChatOrder>>> getOrders(String chatId) => _try(() => _remote.getOrders(chatId));
+  @override
+  Future<Either<Failure, Unit>> sendOrder(String chatId, String orderId, {required String key}) =>
+      _do(() => _remote.sendOrder(chatId, orderId, key: key));
+  @override
   Future<Either<Failure, Unit>> sendTemplate(String chatId, ChatTemplate template, List<String> values) =>
       _do(() => _remote.sendTemplate(chatId, template, values));
   @override

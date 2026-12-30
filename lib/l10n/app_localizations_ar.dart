@@ -8908,4 +8908,62 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cardReplyCopied => 'تم نسخ الرد. الصقه هناك.';
+
+  @override
+  String get shopCart => 'سلة العميل';
+
+  @override
+  String get shopPriceChanged => 'تغيّر سعرك بعد ذلك. الطلب سيكون بسعر اليوم.';
+
+  @override
+  String shopPriceNow(String price) {
+    return 'اليوم $price';
+  }
+
+  @override
+  String get shopMakeOrder => 'حوّلها إلى طلب';
+
+  @override
+  String get shopInvoice => 'افتح الفاتورة';
+
+  @override
+  String get shopAsked => 'يسأل عن هذا المنتج';
+
+  @override
+  String get shopSendProducts => 'إرسال منتجات';
+
+  @override
+  String get shopSendOrder => 'إرسال طلب';
+
+  @override
+  String shopSendCount(String count, String max) {
+    return 'إرسال $count من $max';
+  }
+
+  @override
+  String get shopNoPrice => 'بلا سعر';
+
+  @override
+  String get shopNoProducts => 'لا توجد منتجات بعد. أضفها أولًا ثم أرسلها من أي محادثة.';
+
+  @override
+  String get shopNoOrders => 'لا توجد طلبات لهذا العميل بعد. أنشئ طلبًا أولًا وسيظهر هنا.';
+
+  @override
+  String get shopLine => 'جملة فوقها (اختياري)';
+
+  @override
+  String get shopHowCards => 'تصل كبطاقات متجاورة، كل بطاقة بسعرها.';
+
+  @override
+  String get shopHowPictures => 'يصل كل منتج كصورة مع سعره.';
+
+  @override
+  String get shopHowCatalogue => 'تصل كمنتجات واتساب: يمكن للعميل أن يملأ سلة ويرسلها إليك.';
+
+  @override
+  String get shopHowOrder => 'يصل العميل الأصناف والإجمالي وحالة الطلب الآن.';
+
+  @override
+  String get shopNotSentYet => 'لا يوجد اتصال. أعد الإرسال: سيصل العميل مرة واحدة فقط.';
 }

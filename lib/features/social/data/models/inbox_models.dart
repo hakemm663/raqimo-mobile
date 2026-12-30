@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import '../../../orders/domain/entities/order.dart' show OrderStatus;
 import '../../domain/entities/chat_card.dart';
 import '../../domain/entities/inbox.dart';
 
@@ -27,18 +30,70 @@ Chat chatFromJson(Map<String, dynamic> j) {
     handoffReason: _text(ai['reason']),
     customerId: j['customer_id'] as String?,
     channelName: _text(channel['name']),
+    hasCatalogue: _text(channel['catalog_id']) != null,
     photoUrl: _text(j['avatar_url']),
     phone: _text(_map(j['customer'])['phone']) ??
         (j['platform'] == 'whatsapp' && j['external_user_id'] is String ? '+${j['external_user_id']}' : null),
   );
 }
 
-/// Meta's cards. [platform] matters: WhatsApp never hides one, so an unknown
+double? _money(dynamic v) => v is num ? v.toDouble() : (v is String ? double.tryParse(v) : null);
+String _currency(Map<String, dynamic> j) => _text(j['currency']) ?? 'EGP';
+
+List<CardLine> _lines(dynamic rows) => <CardLine>[
+      for (final dynamic r in rows is List<dynamic> ? rows : const <dynamic>[])
+        if (r is Map<String, dynamic>)
+          CardLine(
+            productId: _text(r['productId']),
+            name: _text(r['name']) ?? '—',
+            quantity: math.max(1, (_money(r['qty']) ?? 1).round()),
+            price: _money(r['price']),
+            priceNow: _money(r['current']),
+            image: _text(r['image']),
+          ),
+    ];
+
+AskedProduct? _asked(Map<String, dynamic> j) {
+  final Map<String, dynamic> a = _map(_map(j['payload'])['about']);
+  final String? name = _text(a['name']);
+  return name == null
+      ? null
+      : (name: name, price: _money(a['price']), currency: _currency(a), image: _text(a['image']));
+}
+
+ChatOrder chatOrderFromJson(Map<String, dynamic> j) => (
+      id: j['id'] as String,
+      number: _text(j['order_number']) ?? '',
+      status: OrderStatus.values.asNameMap()[j['status']] ?? OrderStatus.draft,
+      total: _money(j['total']) ?? 0,
+      currency: _text(j['currency_code']) ?? 'EGP',
+    );
+
+/// Cards of the shop, and Meta's own. [platform] matters: WhatsApp never hides one, so an unknown
 /// message there keeps its own words.
 ChatCard? cardFromJson(Map<String, dynamic> j, ChatPlatform platform) {
-  final Object? raw = j['payload'];
-  final Map<String, dynamic> p = raw is Map<String, dynamic> ? raw : const <String, dynamic>{};
+  final Map<String, dynamic> p = _map(j['payload']);
   switch (p['card']) {
+    case 'products':
+      final List<CardLine> items = _lines(p['items']);
+      if (items.isNotEmpty) return ProductsCard(items: items, currency: _currency(p), text: _text(p['text']));
+    case 'cart':
+      final List<CardLine> lines = _lines(p['lines']);
+      if (lines.isNotEmpty) {
+        return CartCard(lines: lines, currency: _currency(p), total: _money(p['total']), note: _text(p['note']));
+      }
+    case 'order':
+      final List<CardLine> lines = _lines(p['lines']);
+      if (lines.isNotEmpty) {
+        return OrderCard(
+          number: _text(p['number']) ?? '',
+          status: OrderStatus.values.asNameMap()[p['status']] ?? OrderStatus.draft,
+          lines: lines,
+          total: _money(p['total']) ?? 0,
+          currency: _currency(p),
+          link: _text(p['url']),
+        );
+      }
     case 'unsent':
       return const UnsentCard();
     case 'appointment':
@@ -93,6 +148,7 @@ ChatMessage? messageFromJson(Map<String, dynamic> j, {ChatPlatform platform = Ch
     customerReaction: _text(j['customer_reaction']),
     error: _text(j['error']),
     card: cardFromJson(j, platform),
+    asked: _asked(j),
   );
 }
 

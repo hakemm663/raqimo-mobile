@@ -48,7 +48,7 @@ class OrdersRemoteDataSource {
         'items': <Map<String, dynamic>>[
           for (final NewOrderLine l in p.lines)
             <String, dynamic>{
-              'productId': l.productId,
+              if (l.productId != null) 'productId': l.productId,
               'description': l.name,
               'quantity': l.quantity,
               'unitPrice': l.unitPrice

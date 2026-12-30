@@ -3,7 +3,9 @@ import 'order.dart';
 class NewOrderLine {
   const NewOrderLine(
       {required this.productId, required this.name, required this.unitPrice, this.quantity = 1, this.max});
-  final String productId;
+
+  /// Null for a line that is not one of the shop's products.
+  final String? productId;
   final String name;
   final double unitPrice;
   final int quantity;

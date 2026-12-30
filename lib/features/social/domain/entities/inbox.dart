@@ -1,3 +1,4 @@
+import '../../../orders/domain/entities/order.dart' show OrderStatus;
 import 'chat_card.dart';
 
 enum ChatPlatform {
@@ -57,6 +58,7 @@ class Chat {
     this.channelName,
     this.photoUrl,
     this.phone,
+    this.hasCatalogue = false,
   });
 
   final String id;
@@ -86,6 +88,12 @@ class Chat {
   final bool needsPerson;
   final String? handoffReason;
   final String? customerId;
+
+  /// The WhatsApp number shows the shop's products.
+  final bool hasCatalogue;
+
+  /// WhatsApp without a catalogue takes one message per product.
+  int get maxProducts => platform == ChatPlatform.whatsapp && !hasCatalogue ? 5 : 10;
   final String? channelName;
 
   /// Their profile photo. WhatsApp never gives one.
@@ -142,6 +150,7 @@ class ChatMessage {
     this.customerReaction,
     this.error,
     this.card,
+    this.asked,
   });
 
   final String id;
@@ -162,6 +171,10 @@ class ChatMessage {
 
   /// Drawn instead of the words.
   final ChatCard? card;
+  final AskedProduct? asked;
+
+  /// Drawn by Meta, with nothing in it to copy or answer to here.
+  bool get isMetaCard => card is AppointmentCard || card is HiddenCard || card is UnsentCard;
 
   bool get isPicture => mediaUrl != null && (kind == 'image' || kind == 'sticker');
 }
@@ -174,6 +187,9 @@ enum ChatFilter { open, waiting, unread, mine, unassigned, done }
 
 /// The connected channels, and whether the AI can suggest replies.
 typedef InboxSetup = ({bool connected, bool aiReady, List<String> broken});
+
+/// An order of this customer that can be sent in the chat.
+typedef ChatOrder = ({String id, String number, OrderStatus status, double total, String currency});
 
 typedef SavedReply = ({String id, String shortcut, String text});
 

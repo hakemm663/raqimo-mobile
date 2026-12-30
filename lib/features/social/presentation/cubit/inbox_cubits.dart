@@ -102,6 +102,10 @@ typedef ThreadView = ({
   bool canAnswer,
   bool aiReady,
   OlderMessages older,
+
+  /// Sends an order, and makes one from a cart.
+  bool orders,
+  bool makesOrders,
 });
 
 class ThreadCubit extends LoadCubit<ThreadView> {
@@ -143,6 +147,8 @@ class ThreadCubit extends LoadCubit<ThreadView> {
         messages: <ChatMessage>[..._above, ...t.messages],
         canAnswer: canAnswer,
         aiReady: _aiReady ?? false,
+        orders: canAnswer && access!.can('orders'),
+        makesOrders: canAnswer && access!.canWrite('orders'),
         older: now is LoadDone<ThreadView> && now.data.older == OlderMessages.loading
             ? OlderMessages.loading
             : _hasMore
@@ -183,8 +189,15 @@ class ThreadCubit extends LoadCubit<ThreadView> {
 
   void _show(List<ChatMessage> messages, OlderMessages older) {
     if (state case LoadDone<ThreadView>(:final ThreadView data)) {
-      emit(LoadDone<ThreadView>(
-          (chat: data.chat, messages: messages, canAnswer: data.canAnswer, aiReady: data.aiReady, older: older)));
+      emit(LoadDone<ThreadView>((
+        chat: data.chat,
+        messages: messages,
+        canAnswer: data.canAnswer,
+        aiReady: data.aiReady,
+        older: older,
+        orders: data.orders,
+        makesOrders: data.makesOrders,
+      )));
     }
   }
 }

@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../../core/api/backend_api_client.dart';
 import '../../core/business/business_context.dart';
+import '../orders/domain/usecases/order_usecases.dart';
 import '../workspace/domain/usecases/workspace_usecases.dart';
 import 'data/datasources/inbox_live_data_source.dart';
 import 'data/datasources/inbox_remote_data_source.dart';
@@ -32,6 +33,8 @@ void registerInboxUseCases(GetIt getIt) {
     ..registerLazySingleton(() => SuggestReply(repo()))
     ..registerLazySingleton(() => HideChatMessage(repo()))
     ..registerLazySingleton(() => ManageChat(repo()))
+    ..registerLazySingleton(() => GetChatOrders(repo()))
+    ..registerLazySingleton(() => OrderFromCart(getIt<CreateOrder>()))
     ..registerLazySingleton(() => GetSavedReplies(repo()))
     ..registerLazySingleton(() => GetChatTemplates(repo()))
     ..registerLazySingleton(() => WatchInbox(repo()))

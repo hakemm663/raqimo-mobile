@@ -181,6 +181,13 @@ class _Inbox implements InboxRepository {
   }
 
   @override
+  Future<Either<Failure, Unit>> sendProducts(String id, List<String> products, {String? text, required String key}) =>
+      _log('products $id $products $text');
+  @override
+  Future<Either<Failure, List<ChatOrder>>> getOrders(String id) async => right(const <ChatOrder>[]);
+  @override
+  Future<Either<Failure, Unit>> sendOrder(String id, String order, {required String key}) => _log('order $id $order');
+  @override
   Future<Either<Failure, Unit>> sendTemplate(String id, ChatTemplate t, List<String> v) =>
       _log('template $id ${t.name} $v');
   @override

@@ -8870,4 +8870,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardReplyCopied => 'Reply copied. Paste it there.';
+
+  @override
+  String get shopCart => 'The customer\'s cart';
+
+  @override
+  String get shopPriceChanged => 'Your price has changed since. The order uses today\'s price.';
+
+  @override
+  String shopPriceNow(String price) {
+    return 'Today $price';
+  }
+
+  @override
+  String get shopMakeOrder => 'Make it an order';
+
+  @override
+  String get shopInvoice => 'Open the invoice';
+
+  @override
+  String get shopAsked => 'Asked about this product';
+
+  @override
+  String get shopSendProducts => 'Send products';
+
+  @override
+  String get shopSendOrder => 'Send an order';
+
+  @override
+  String shopSendCount(String count, String max) {
+    return 'Send $count of $max';
+  }
+
+  @override
+  String get shopNoPrice => 'No price';
+
+  @override
+  String get shopNoProducts => 'No products yet. Add them first, then send them from any chat.';
+
+  @override
+  String get shopNoOrders => 'This customer has no orders yet. Make one first, then it shows here.';
+
+  @override
+  String get shopLine => 'A line above them (optional)';
+
+  @override
+  String get shopHowCards => 'They go as cards side by side, each with its price.';
+
+  @override
+  String get shopHowPictures => 'Each one goes as a picture with its price.';
+
+  @override
+  String get shopHowCatalogue => 'They go as WhatsApp products: the customer can fill a cart and send it to you.';
+
+  @override
+  String get shopHowOrder => 'The customer gets the items, the total and where the order is now.';
+
+  @override
+  String get shopNotSentYet => 'No connection. Send it again: the customer gets it once.';
 }

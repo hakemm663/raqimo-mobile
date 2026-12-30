@@ -82,6 +82,16 @@ class InboxRemoteDataSource {
   Future<void> sendTemplate(String id, ChatTemplate t, List<String> values) => _client
       .post('${_chat(id)}/template', body: <String, dynamic>{'name': t.name, 'language': t.language, 'params': values});
 
+  Future<void> sendProducts(String id, List<String> productIds, {String? text, required String key}) async =>
+      _mustBeSent(await _client.post('${_chat(id)}/products',
+          body: <String, dynamic>{'productIds': productIds, if (text != null) 'text': text, 'clientKey': key}));
+
+  Future<List<ChatOrder>> getOrders(String id) async =>
+      unwrapList(await _client.get('${_chat(id)}/orders')).cast<Map<String, dynamic>>().map(chatOrderFromJson).toList();
+
+  Future<void> sendOrder(String id, String orderId, {required String key}) async => _mustBeSent(
+      await _client.post('${_chat(id)}/order', body: <String, dynamic>{'orderId': orderId, 'clientKey': key}));
+
   Future<bool> suggest(String id) async => unwrapObject(await _client.post('${_chat(id)}/ai-draft'))['handoff'] == true;
 
   Future<void> sendSuggestion(String messageId, {String? text}) =>

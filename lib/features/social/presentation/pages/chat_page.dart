@@ -20,6 +20,8 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/own_way_text.dart';
 import '../../../../core/widgets/photo_picker.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../orders/domain/entities/order.dart' show CommerceOrder;
+import '../../domain/entities/chat_card.dart';
 import '../../domain/entities/inbox.dart';
 import '../../domain/usecases/inbox_usecases.dart';
 import '../cubit/inbox_cubits.dart';
@@ -29,6 +31,7 @@ import '../widgets/chat_labels.dart';
 import '../widgets/chat_sheets.dart';
 import '../widgets/chat_skin.dart';
 import '../widgets/inbox_live.dart';
+import '../widgets/shop_sheets.dart';
 
 /// One customer's chat: read it and answer.
 class ChatPage extends StatelessWidget {
@@ -97,7 +100,10 @@ class _ViewState extends State<_View> {
     r.fold(
       (Failure f) {
         settled?.call(f);
-        AppSnackbar.error(context, f is NetworkFailure ? offline ?? failureText(_l, f) : failureText(_l, f));
+        final LoadState<ThreadView> now = context.read<ThreadCubit>().state;
+        final String why =
+            now is LoadDone<ThreadView> ? sendFailureText(_l, f, now.data.chat.platform) : failureText(_l, f);
+        AppSnackbar.error(context, f is NetworkFailure ? offline ?? why : why);
       },
       (T value) => then?.call(value),
     );
@@ -129,12 +135,22 @@ class _ViewState extends State<_View> {
   }
 
   Future<void> _add(ThreadView v) async {
-    final AddToChat? what =
-        await showAddToChat(context, ai: v.aiReady, templates: v.chat.platform == ChatPlatform.whatsapp);
+    final AddToChat? what = await showAddToChat(context,
+        ai: v.aiReady, templates: v.chat.platform == ChatPlatform.whatsapp, orders: v.orders);
     if (what == null || !mounted) return;
     switch (what) {
       case AddToChat.photo:
         await _photo();
+      case AddToChat.products:
+        // The words already written go above the products, not out a second time.
+        final String line = _editing == null ? _text.text.trim() : '';
+        final bool sent = await showSendProducts(context, v.chat, text: line);
+        if (!mounted) return;
+        if (sent && line.isNotEmpty) _text.clear();
+        await context.read<ThreadCubit>().load(quiet: true);
+      case AddToChat.order:
+        await showSendOrder(context, v.chat);
+        if (mounted) await context.read<ThreadCubit>().load(quiet: true);
       case AddToChat.savedReply:
         final String? text = await showSavedReplies(context);
         if (text != null && mounted) {
@@ -171,6 +187,13 @@ class _ViewState extends State<_View> {
               cancelLabel: _l.cancel) ??
           false;
     }
+  }
+
+  /// The order opens as a draft: someone looks at it before stock moves.
+  Future<void> _makeOrder(ThreadView v, ChatMessage m, CartCard cart) async {
+    String? made;
+    await _run(() => getIt<OrderFromCart>()(v.chat, m.id, cart), then: (CommerceOrder o) => made = o.id);
+    if (made != null && mounted) await context.push('/orders/$made');
   }
 
   Future<void> _template() async {
@@ -367,14 +390,18 @@ class _ViewState extends State<_View> {
                   newestMine: m.author != ChatAuthor.customer &&
                       !all.skip(i + 1).any((ChatMessage x) => x.status != MessageStatus.suggestion),
                   avatar: ExcludeSemantics(child: ChatAvatar(v.chat, size: 30, badge: false)),
-                  onOptions: v.canAnswer && m.card == null ? () => _message(v, m) : null,
+                  onOptions: v.canAnswer && !m.isMetaCard ? () => _message(v, m) : null,
                   onLike: v.canAnswer &&
                           rule.canWrite &&
                           !skin.timeInside &&
                           m.author == ChatAuthor.customer &&
-                          m.card == null
+                          !m.isMetaCard
                       ? () => _like(m)
                       : null,
+                  onMakeOrder: switch (m.card) {
+                    final CartCard cart when v.makesOrders && !_busy => () => _makeOrder(v, m, cart),
+                    _ => null,
+                  },
                   onRetry:
                       v.canAnswer && rule.canWrite && m.kind == 'text' && m.text != null ? () => _write(m.text!) : null,
                 ),

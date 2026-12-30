@@ -16141,6 +16141,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reply copied. Paste it there.'**
   String get cardReplyCopied;
+
+  /// No description provided for @shopCart.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer\'s cart'**
+  String get shopCart;
+
+  /// No description provided for @shopPriceChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your price has changed since. The order uses today\'s price.'**
+  String get shopPriceChanged;
+
+  /// No description provided for @shopPriceNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Today {price}'**
+  String shopPriceNow(String price);
+
+  /// No description provided for @shopMakeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it an order'**
+  String get shopMakeOrder;
+
+  /// No description provided for @shopInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the invoice'**
+  String get shopInvoice;
+
+  /// No description provided for @shopAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked about this product'**
+  String get shopAsked;
+
+  /// No description provided for @shopSendProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Send products'**
+  String get shopSendProducts;
+
+  /// No description provided for @shopSendOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Send an order'**
+  String get shopSendOrder;
+
+  /// No description provided for @shopSendCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {count} of {max}'**
+  String shopSendCount(String count, String max);
+
+  /// No description provided for @shopNoPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'No price'**
+  String get shopNoPrice;
+
+  /// No description provided for @shopNoProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'No products yet. Add them first, then send them from any chat.'**
+  String get shopNoProducts;
+
+  /// No description provided for @shopNoOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'This customer has no orders yet. Make one first, then it shows here.'**
+  String get shopNoOrders;
+
+  /// No description provided for @shopLine.
+  ///
+  /// In en, this message translates to:
+  /// **'A line above them (optional)'**
+  String get shopLine;
+
+  /// No description provided for @shopHowCards.
+  ///
+  /// In en, this message translates to:
+  /// **'They go as cards side by side, each with its price.'**
+  String get shopHowCards;
+
+  /// No description provided for @shopHowPictures.
+  ///
+  /// In en, this message translates to:
+  /// **'Each one goes as a picture with its price.'**
+  String get shopHowPictures;
+
+  /// No description provided for @shopHowCatalogue.
+  ///
+  /// In en, this message translates to:
+  /// **'They go as WhatsApp products: the customer can fill a cart and send it to you.'**
+  String get shopHowCatalogue;
+
+  /// No description provided for @shopHowOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer gets the items, the total and where the order is now.'**
+  String get shopHowOrder;
+
+  /// No description provided for @shopNotSentYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Send it again: the customer gets it once.'**
+  String get shopNotSentYet;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

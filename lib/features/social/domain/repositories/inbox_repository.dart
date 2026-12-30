@@ -19,6 +19,9 @@ abstract interface class InboxRepository {
   /// The same [key] twice reaches them once.
   Future<Either<Failure, Unit>> sendText(String chatId, String text, {required String key});
   Future<Either<Failure, Unit>> sendPhoto(String chatId, ChatPhoto photo, {String? caption, required String key});
+  Future<Either<Failure, Unit>> sendProducts(String chatId, List<String> productIds,
+      {String? text, required String key});
+  Future<Either<Failure, Unit>> sendOrder(String chatId, String orderId, {required String key});
   Future<Either<Failure, Unit>> sendTemplate(String chatId, ChatTemplate template, List<String> values);
   Future<Either<Failure, Unit>> sendSuggestion(String messageId, {String? text});
   Future<Either<Failure, Unit>> react(String messageId, String? emoji);
@@ -33,6 +36,9 @@ abstract interface class InboxRepository {
   Future<Either<Failure, Unit>> setOpen(String chatId, {required bool open});
   Future<Either<Failure, Unit>> setAiPaused(String chatId, {required bool paused});
   Future<Either<Failure, Unit>> assign(String chatId, String? userId);
+
+  /// This customer's latest orders.
+  Future<Either<Failure, List<ChatOrder>>> getOrders(String chatId);
   Future<Either<Failure, List<SavedReply>>> getSavedReplies();
   Future<Either<Failure, List<ChatTemplate>>> getTemplates(String chatId);
 

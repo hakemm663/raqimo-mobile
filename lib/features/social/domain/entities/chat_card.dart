@@ -1,3 +1,5 @@
+import '../../../orders/domain/entities/order.dart' show OrderStatus;
+
 /// A message that is more than words: a card of Instagram or Messenger.
 sealed class ChatCard {
   const ChatCard();
@@ -22,6 +24,62 @@ class HiddenCard extends ChatCard {
 class UnsentCard extends ChatCard {
   const UnsentCard();
 }
+
+class CardLine {
+  const CardLine({required this.name, this.productId, this.quantity = 1, this.price, this.priceNow, this.image});
+  final String? productId;
+  final String name;
+  final int quantity;
+
+  /// One of them, when the card was made. Null when the shop shows no price.
+  final double? price;
+
+  /// The shop's price today, for a cart.
+  final double? priceNow;
+  final String? image;
+
+  double? get total => price == null ? null : (price! * quantity * 100).round() / 100;
+  bool get priceChanged => price != null && priceNow != null && price != priceNow;
+}
+
+/// Products we sent, side by side.
+class ProductsCard extends ChatCard {
+  const ProductsCard({required this.items, required this.currency, this.text});
+  final List<CardLine> items;
+  final String currency;
+  final String? text;
+}
+
+/// What the customer put together in WhatsApp.
+class CartCard extends ChatCard {
+  const CartCard({required this.lines, required this.currency, this.total, this.note});
+  final List<CardLine> lines;
+  final String currency;
+  final double? total;
+  final String? note;
+}
+
+/// An order we sent, as it was at that moment.
+class OrderCard extends ChatCard {
+  const OrderCard(
+      {required this.number,
+      required this.status,
+      required this.lines,
+      required this.total,
+      required this.currency,
+      this.link});
+  final String number;
+  final OrderStatus status;
+  final List<CardLine> lines;
+  final double total;
+  final String currency;
+
+  /// The invoice.
+  final String? link;
+}
+
+/// The product a customer writes about.
+typedef AskedProduct = ({String name, double? price, String currency, String? image});
 
 /// The number, ready for WhatsApp and a call, when [text] is a phone number and
 /// nothing else. Egyptian numbers get their country code.

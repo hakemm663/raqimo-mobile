@@ -1,3 +1,5 @@
+import '../../../../core/error/failure_text.dart';
+import '../../../../core/error/failures.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/chat_card.dart';
@@ -32,6 +34,11 @@ String kindLabel(AppLocalizations l, String kind) => switch (kind) {
       'order' => l.chatKindOrder,
       _ => l.chatKindOther,
     };
+
+/// Why a message did not go. Meta's own words about its review say nothing to
+/// the owner.
+String sendFailureText(AppLocalizations l, Failure f, ChatPlatform platform) =>
+    f is ServerFailure && blockedByMeta(f.userMessage) ? l.cardBlocked(platform.label) : failureText(l, f);
 
 String appointmentLabel(AppLocalizations l, AppointmentState state) => switch (state) {
       AppointmentState.requested => l.cardApptRequested,

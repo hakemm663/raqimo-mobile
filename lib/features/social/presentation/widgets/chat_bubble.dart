@@ -14,6 +14,7 @@ import '../../domain/entities/inbox.dart';
 import 'chat_cards.dart';
 import 'chat_labels.dart';
 import 'chat_skin.dart';
+import 'shop_cards.dart';
 
 /// One message, drawn like the app it came from.
 class ChatBubble extends StatelessWidget {
@@ -28,6 +29,7 @@ class ChatBubble extends StatelessWidget {
     this.onOptions,
     this.onLike,
     this.onRetry,
+    this.onMakeOrder,
     super.key,
   });
   final ChatMessage message;
@@ -48,6 +50,9 @@ class ChatBubble extends StatelessWidget {
   /// A double tap, as in Instagram and Messenger.
   final VoidCallback? onLike;
   final VoidCallback? onRetry;
+
+  /// Under the customer's cart.
+  final VoidCallback? onMakeOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -90,11 +95,7 @@ class ChatBubble extends StatelessWidget {
                 if (m.text case final String text) OwnWayText(text, style: AppTextStyles.body.copyWith(color: ink)),
               if (skin.timeInside) ...<Widget>[
                 const SizedBox(height: 2),
-                Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
-                  if (m.author == ChatAuthor.ai) ...<Widget>[_ByAi(soft), const SizedBox(width: 6)],
-                  Text(formatTime(m.at), style: AppTextStyles.caption.copyWith(color: soft)),
-                  if (!theirs) ...<Widget>[const SizedBox(width: 4), _ticks(l, soft)],
-                ]),
+                _stamp(l, soft),
               ],
             ]),
           ),
@@ -110,6 +111,14 @@ class ChatBubble extends StatelessWidget {
             MessageStatus.read => l.chatSeen,
             _ => null,
           };
+    final Widget? card = switch (m.card) {
+      final AppointmentCard c => AppointmentView(c, platform: platform),
+      HiddenCard() => HiddenCardView(platform: platform, mine: !theirs),
+      final ProductsCard c => ProductsView(c),
+      final CartCard c => CartView(c, onMakeOrder: onMakeOrder),
+      final OrderCard c => OrderView(c),
+      UnsentCard() || null => null,
+    };
     final Color quiet = AppTextStyles.caption.color ?? Theme.of(context).hintColor;
     return Row(
       mainAxisAlignment: theirs ? MainAxisAlignment.start : MainAxisAlignment.end,
@@ -126,11 +135,13 @@ class ChatBubble extends StatelessWidget {
             child: Column(
               crossAxisAlignment: theirs ? CrossAxisAlignment.start : CrossAxisAlignment.end,
               children: <Widget>[
-                switch (m.card) {
-                  final AppointmentCard c => AppointmentView(c, platform: platform),
-                  HiddenCard() => HiddenCardView(platform: platform, mine: !theirs),
-                  UnsentCard() || null => bubble,
-                },
+                if (m.asked case final AskedProduct product) AskedAbout(product),
+                if (card == null)
+                  bubble
+                else ...<Widget>[
+                  GestureDetector(onLongPress: onOptions, child: card),
+                  if (skin.timeInside) Padding(padding: const EdgeInsets.only(top: 3), child: _stamp(l, quiet)),
+                ],
                 if (theirs)
                   if (phoneIn(m.text) case final String phone) PhoneButtons(phone),
                 if (reaction != null)
@@ -171,6 +182,13 @@ class ChatBubble extends StatelessWidget {
       ],
     );
   }
+
+  /// When, and how far it got.
+  Widget _stamp(AppLocalizations l, Color color) => Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
+        if (message.author == ChatAuthor.ai) ...<Widget>[_ByAi(color), const SizedBox(width: 6)],
+        Text(formatTime(message.at), style: AppTextStyles.caption.copyWith(color: color)),
+        if (message.author != ChatAuthor.customer) ...<Widget>[const SizedBox(width: 4), _ticks(l, color)],
+      ]);
 
   Widget _ticks(AppLocalizations l, Color color) {
     final (IconData icon, String label, Color c) = switch (message.status) {
