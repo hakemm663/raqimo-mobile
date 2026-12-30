@@ -30,13 +30,25 @@ void main() {
           'id': 'd',
           'status': 'in_transit',
           'last_seen_at': '2026-12-25T06:00:00Z',
-          'dest_source': 'customer'
+          'dest_source': 'customer',
+          'courier_name': 'Hany',
+          'cash_collected': '150.50',
         },
       ],
     })).deliveries(mine: false, active: true))
         .single;
     expect(d.courierSeenAt, DateTime.utc(2026, 12, 25, 6).toLocal());
     expect(d.customerPinned, isTrue);
+    expect((d.courierName, d.cashCollected), ('Hany', 150.5));
+  });
+
+  test('the cash at the door goes with a delivered order only', () async {
+    final _Client client = _Client(<String, dynamic>{'id': 'd', 'status': 'delivered'});
+    final WorkspaceRemoteDataSource source = WorkspaceRemoteDataSource(client);
+    await source.progress('d', 'delivered', null, null, cash: 150.5);
+    expect(client.sent, <String, dynamic>{'status': 'delivered', 'cashCollected': 150.5});
+    await source.progress('d', 'failed', 'No answer', null, cash: 150.5);
+    expect(client.sent, <String, dynamic>{'status': 'failed', 'failureReason': 'No answer'});
   });
 
   test('a comment reads its author and time from the server columns', () async {

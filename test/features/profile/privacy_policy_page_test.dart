@@ -59,6 +59,16 @@ void main() {
     });
   }
 
+  test('uploaded files are removed with the account, a business keeps its own (#43)', () {
+    final AppLocalizations en = lookupAppLocalizations(const Locale('en'));
+    final AppLocalizations ar = lookupAppLocalizations(const Locale('ar'));
+    expect(en.ppSection5Body, allOf(contains('are removed too'), contains('the business keeps them')));
+    expect(en.ppSection5Body, isNot(contains('email us')));
+    expect(ar.ppSection5Body, allOf(contains('وتُحذف أيضًا الملفات المرفوعة'), isNot(contains('راسلنا'))));
+    expect(en.deleteAccountBody, contains('uploaded files'));
+    expect(ar.deleteAccountBody, contains('الملفات المرفوعة'));
+  });
+
   for (final String language in <String>['en', 'ar']) {
     testWidgets('$language: every part is on the page', (WidgetTester tester) async {
       await show(tester, language, Size(430, dir == null ? 9000 : 3700), 1);

@@ -12,6 +12,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../core/widgets/load_error.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../products/domain/entities/product.dart';
 import '../../../products/presentation/widgets/product_glyph.dart';
@@ -112,11 +113,7 @@ class _ViewState extends State<_View> {
                 StockFailed(:final Failure failure) => <Widget>[
                     SliverFillRemaining(
                       hasScrollBody: false,
-                      child: RqErrorState(
-                          title: l.stockLoadError,
-                          message: failureText(l, failure),
-                          retryLabel: l.retry,
-                          onRetry: cubit.load),
+                      child: LoadErrorState(title: l.stockLoadError, failure: failure, onRetry: cubit.load),
                     ),
                   ],
                 StockLoaded() => _loaded(l, cubit, s),

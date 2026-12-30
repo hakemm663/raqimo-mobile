@@ -149,6 +149,8 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     await _liveSub?.cancel();
     _liveSub = null;
     await _setLive(false);
+    // A session can also end without the sign-out button, or without a line.
+    unawaited(_unregister(const NoParams()));
     emit(const NotificationsInitial());
   }
 

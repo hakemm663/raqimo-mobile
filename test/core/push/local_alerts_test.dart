@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:raqimo/core/live/notification_banner.dart';
 import 'package:raqimo/core/push/local_alerts.dart';
+import 'package:raqimo/core/push/notification_route.dart';
 
 NotificationBanner _n(String id, {String type = 'payment_received'}) => NotificationBanner(
     id: id,
@@ -17,12 +18,14 @@ NotificationBanner _n(String id, {String type = 'payment_received'}) => Notifica
 
 class _Plugin implements FlutterLocalNotificationsPlugin {
   final List<(int, String?, String?)> shown = <(int, String?, String?)>[];
+  final List<(String?, String?)> kinds = <(String?, String?)>[];
   bool broken = false;
   @override
   Future<void> show(
       {required int id, String? title, String? body, NotificationDetails? notificationDetails, String? payload}) async {
     if (broken) throw PlatformException(code: 'x');
     shown.add((id, title, payload));
+    kinds.add((notificationDetails?.iOS?.categoryIdentifier, notificationDetails?.iOS?.threadIdentifier));
   }
 
   @override
@@ -42,6 +45,45 @@ void main() {
         <String?>['1', 'invoices', 'i1', 'b1', null]);
     expect(LocalAlerts.decode('not json'), isEmpty);
     expect(LocalAlerts.decode(null), isEmpty);
+  });
+
+  test('answering and approving in a notification, only on an unlocked phone', () {
+    for (final DarwinNotificationCategory c in LocalAlerts.categories) {
+      expect(c.actions.single.options, contains(DarwinNotificationActionOption.authenticationRequired));
+    }
+    NotificationResponse answer(String? action, String? text) => NotificationResponse(
+        notificationResponseType: NotificationResponseType.selectedNotificationAction, actionId: action, input: text);
+    expect(LocalAlerts.replyOf(answer(LocalAlerts.replyAction, ' Yes ')), 'Yes');
+    expect(LocalAlerts.replyOf(answer(LocalAlerts.replyAction, '  ')), isNull);
+    expect(LocalAlerts.replyOf(answer(null, 'Yes')), isNull);
+    expect(LocalAlerts.replyOf(answer(LocalAlerts.approveAction, null)), approveExtra);
+  });
+
+  test('a chat can be answered and is a pile of its own; what waits can be approved', () async {
+    final _Plugin p = _Plugin();
+    final LocalAlerts a = LocalAlerts(p, enabled: () async => true, arabic: () => false);
+    for (final (String type, String route, String? id, String? action) in <(String, String, String?, String?)>[
+      ('social_message', 'social', 'c1', null),
+      ('ai_needs_approval', 'approvals', 'k1', null),
+      ('leave_requested', 'leave', 'l1', 'decide_leave'),
+      ('leave_decided', 'leave', 'l1', null),
+      ('payment_received', 'invoices', null, null),
+    ]) {
+      await a.show(NotificationBanner(
+          id: '$type$route',
+          type: type,
+          titleEn: '',
+          titleAr: '',
+          bodyEn: '',
+          bodyAr: '', //
+          route: route,
+          entityId: id,
+          action: action));
+    }
+    expect(p.kinds, <(String?, String?)>[
+      ('comment_en', 'chat-c1'), ('approve_en', 'approvals'), ('approve_en', 'leave'), (null, 'leave'), //
+      (null, 'invoices'),
+    ]);
   });
 
   test('not allowed or broken: the banner in the app takes over, once', () async {

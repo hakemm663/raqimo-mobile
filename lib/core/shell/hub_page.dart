@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/approvals/presentation/cubit/waiting_cubit.dart';
 import '../../features/workspace/domain/entities/workspace_entities.dart';
 import '../../features/workspace/presentation/cubit/workspace_cubits.dart';
 import '../../l10n/app_localizations.dart';
@@ -38,6 +39,10 @@ class HubPage extends StatelessWidget {
     final OsState<WorkspaceSnapshot> state = context.watch<WorkspaceCubit>().state;
     if (state is! OsLoaded<WorkspaceSnapshot>) return const Scaffold();
     final WorkspaceSnapshot data = state.data;
+    final TodayCounters today = TodayCounters(<String, int>{
+      ...data.today.values,
+      'waitingAnswers': context.select((WaitingCubit c) => c.count),
+    });
 
     final List<HubGroup> groups = <HubGroup>[
       for (final HubGroup group in _groups(l, data.access))
@@ -65,7 +70,7 @@ class HubPage extends StatelessWidget {
             for (final HubGroup group in groups)
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.xl),
-                child: _Group(group, today: data.today),
+                child: _Group(group, today: today),
               ),
           ],
         ),
@@ -76,10 +81,38 @@ class HubPage extends StatelessWidget {
   List<HubGroup> _groups(AppLocalizations l, WorkspaceAccess access) => switch (_kind) {
         _Hub.work => <HubGroup>[
             (
+              title: l.hubGroupAnswers,
+              links: <HubLink>[
+                (icon: Icons.rule_rounded, title: l.waitTitle, path: '/waiting', module: null, count: 'waitingAnswers'),
+                if (access.managesWorkflows) ...<HubLink>[
+                  (icon: Icons.sensors_rounded, title: l.liveTitle, path: '/live', module: null, count: null),
+                  (
+                    icon: Icons.account_tree_outlined,
+                    title: l.flowTitle,
+                    path: '/workflows',
+                    module: null,
+                    count: null
+                  ),
+                ],
+              ]
+            ),
+            (
               title: l.hubGroupCustomers,
               links: <HubLink>[
                 if (access.seesChats)
-                  (icon: Icons.forum_outlined, title: l.chatTitle, path: '/messages', module: null, count: null),
+                  (
+                    icon: Icons.forum_outlined,
+                    title: l.chatTitle,
+                    path: '/messages',
+                    module: null,
+                    count: 'waitingChats'
+                  ),
+                if (access.seesPosts)
+                  (icon: Icons.mode_comment_outlined, title: l.postsTitle, path: '/posts', module: null, count: null),
+                if (access.seesAds)
+                  (icon: Icons.campaign_outlined, title: l.adsTitle, path: '/ads', module: null, count: null),
+                if (access.isManager)
+                  (icon: Icons.hub_outlined, title: l.chanTitle, path: '/channels', module: null, count: null),
                 (icon: Icons.handshake_outlined, title: l.crmDeals, path: '/deals', module: 'crm', count: null),
                 (
                   icon: Icons.request_quote_outlined,
@@ -111,6 +144,13 @@ class HubPage extends StatelessWidget {
                     count: null
                   ),
                 (
+                  icon: Icons.soup_kitchen_outlined,
+                  title: l.kitTitle,
+                  path: '/kitchen',
+                  module: 'kitchen',
+                  count: null
+                ),
+                (
                   icon: Icons.shopping_bag_outlined,
                   title: l.ordersTitle,
                   path: '/orders',
@@ -123,6 +163,13 @@ class HubPage extends StatelessWidget {
                   path: '/stock',
                   module: 'inventory',
                   count: 'lowStock'
+                ),
+                (
+                  icon: Icons.add_shopping_cart_rounded,
+                  title: l.buyTitle,
+                  path: '/purchasing',
+                  module: 'purchasing',
+                  count: null
                 ),
                 (
                   icon: Icons.local_shipping_outlined,
@@ -161,6 +208,8 @@ class HubPage extends StatelessWidget {
               (
                 title: l.hubGroupWork,
                 links: <HubLink>[
+                  if (access.seesPosts)
+                    (icon: Icons.mode_comment_outlined, title: l.postsTitle, path: '/posts', module: null, count: null),
                   if (access.role == WorkRole.sales && !tabsFor(access).contains(AppTab.attendance))
                     (
                       icon: Icons.schedule_rounded,
@@ -216,6 +265,20 @@ class HubPage extends StatelessWidget {
                     count: 'lowStock'
                   ),
                   (
+                    icon: Icons.add_shopping_cart_rounded,
+                    title: l.buyTitle,
+                    path: '/purchasing',
+                    module: 'purchasing',
+                    count: null
+                  ),
+                  (
+                    icon: Icons.soup_kitchen_outlined,
+                    title: l.kitTitle,
+                    path: '/kitchen',
+                    module: 'kitchen',
+                    count: null
+                  ),
+                  (
                     icon: Icons.shopping_bag_outlined,
                     title: l.ordersTitle,
                     path: '/orders',
@@ -234,6 +297,8 @@ class HubPage extends StatelessWidget {
             (
               title: l.hubGroupMoney,
               links: <HubLink>[
+                if (access.seesBooks)
+                  (icon: Icons.balance_outlined, title: l.accTitle, path: '/accounts', module: null, count: null),
                 (icon: Icons.insights_outlined, title: l.navReports, path: '/reports', module: 'reports', count: null),
                 (
                   icon: Icons.payments_outlined,
@@ -315,7 +380,7 @@ class _Group extends StatelessWidget {
         '/team' ||
         '/my-hr' =>
           AppColors.brandTeal,
-        '/reports' || '/tasks' || '/subscription' => AppColors.positive,
+        '/accounts' || '/reports' || '/tasks' || '/subscription' => AppColors.positive,
         _ => AppColors.brandBlue,
       };
 
@@ -326,6 +391,8 @@ class _Group extends StatelessWidget {
       'lowStock' => localDigits(l.hubLowStock(n)),
       'activeDeliveries' => localDigits(l.hubActive(n)),
       'pendingLeave' => localDigits(l.hubToDecide(n)),
+      'waitingAnswers' => localDigits(l.hubToDecide(n)),
+      'waitingChats' => localDigits(l.hubWaiting(n)),
       _ => localDigits(l.hubOpen(n)),
     };
   }

@@ -110,6 +110,13 @@ class WorkspaceCubit extends _OsCubit<WorkspaceSnapshot> {
     if (!isClosed && businessId == _businessId) await load();
   }
 
+  /// Forgets the person who signed out. An answer still on its way is dropped.
+  void reset() {
+    _run++;
+    _businessId = null;
+    emit(const OsLoading<WorkspaceSnapshot>());
+  }
+
   @override
   Future<WorkspaceSnapshot?> fetchSaved() async {
     final GetWorkspaceAccess? access = _savedAccess;
@@ -159,6 +166,7 @@ class DeliveriesCubit extends _OsCubit<List<Delivery>> {
   final GetTeam _getTeam;
   bool mine = false;
   bool active = true;
+  bool _visible = true;
   Timer? _timer;
 
   /// userId → display name, populated after each successful [fetch].
@@ -215,6 +223,21 @@ class DeliveriesCubit extends _OsCubit<List<Delivery>> {
     load();
   }
 
+  /// The app is no longer on screen: no position is read or sent.
+  void hidden() {
+    _visible = false;
+    _timer?.cancel();
+  }
+
+  /// Back on screen. Without a connection the known list decides if sharing goes on.
+  Future<void> shown() async {
+    if (_visible) return;
+    _visible = true;
+    await load(quiet: true);
+    if (isClosed || !_visible || (_timer?.isActive ?? false)) return;
+    if (state case OsLoaded<List<Delivery>>(:final List<Delivery> data)) _syncTracking(data);
+  }
+
   /// The courier shares their position while a delivery is on the way; the
   /// dispatcher's board follows them. Looking at finished deliveries must not
   /// stop the sharing, so only the active list decides.
@@ -224,6 +247,7 @@ class DeliveriesCubit extends _OsCubit<List<Delivery>> {
       return;
     }
     _timer?.cancel();
+    if (!_visible) return;
     if (!mine) {
       if (list.any((Delivery d) => d.onTheWay || d.status == 'assigned')) {
         _timer = Timer.periodic(const Duration(seconds: 15), (_) => load(quiet: true));
@@ -234,7 +258,7 @@ class DeliveriesCubit extends _OsCubit<List<Delivery>> {
     if (ids.isEmpty) return;
     Future<void> tick() async {
       final GeoPoint? at = await _position();
-      if (at == null) return;
+      if (at == null || !_visible || isClosed) return;
       for (final String id in ids) {
         await _ping((id: id, at: at));
       }
@@ -244,11 +268,11 @@ class DeliveriesCubit extends _OsCubit<List<Delivery>> {
     _timer = Timer.periodic(const Duration(seconds: 20), (_) => tick());
   }
 
-  Future<bool> progress(String id, String status, {String? note}) async {
+  Future<bool> progress(String id, String status, {String? note, double? cash}) async {
     // Only the courier's own position: the dispatcher's would move the
     // courier's pin to the office.
     final GeoPoint? at = mine ? await _position() : null;
-    return act(() => _progress((id: id, status: status, note: note, at: at)));
+    return act(() => _progress((id: id, status: status, note: note, at: at, cash: cash)));
   }
 
   Future<bool> assignCourier(String id, String? courierUserId) =>

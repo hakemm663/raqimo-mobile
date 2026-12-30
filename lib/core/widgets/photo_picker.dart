@@ -8,11 +8,15 @@ import '../../l10n/app_localizations.dart';
 
 typedef PickedPhoto = ({List<int> bytes, String contentType, String fileName});
 
-/// Takes or chooses a photo. Null when the person changes their mind.
+/// Takes or chooses a photo; with [source] it does not ask which. Null when the person changes their mind.
 Future<PickedPhoto?> pickPhoto(BuildContext context,
-    {required String title, required int maxBytes, required String tooLarge, ImagePicker? picker}) async {
+    {required String title,
+    required int maxBytes,
+    required String tooLarge,
+    ImageSource? source,
+    ImagePicker? picker}) async {
   final AppLocalizations l = AppLocalizations.of(context)!;
-  final ImageSource? source = await RqSheet.show<ImageSource>(
+  source ??= await RqSheet.show<ImageSource>(
     context: context,
     title: title,
     contentPadding: RqSheet.listPadding,

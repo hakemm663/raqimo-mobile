@@ -34,6 +34,7 @@ class BackendApiClient {
     '/invoices',
     '/work/tasks',
     '/deliveries',
+    '/workflows/live',
   };
 
   static String savedKey(String path, Map<String, String?>? query) => 'get$path?${<String>[

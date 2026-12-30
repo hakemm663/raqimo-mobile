@@ -13,6 +13,8 @@ import 'core/router/app_router.dart';
 import 'core/settings/cubit/locale_cubit.dart';
 import 'core/settings/cubit/theme_cubit.dart';
 import 'core/settings/local_settings_store.dart';
+import 'core/shell/outside_entry.dart';
+import 'core/shell/workspace_scope.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/money_formatter.dart';
 import 'core/live/notification_banner.dart';
@@ -38,7 +40,11 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
     authCubit: getIt<AuthCubit>(),
     businessContext: getIt<BusinessContextCubit>(),
     onboardingSeen: () => getIt<LocalSettingsStore>().onboardingSeen,
+    onLink: (Uri link) => _link.value = link,
   );
+
+  /// The page a link or a shortcut asked for, until it can be opened.
+  final ValueNotifier<Uri?> _link = ValueNotifier<Uri?>(null);
 
   /// Each number plays the intro once: on every start and after signing out.
   int _introRun = 0;
@@ -53,6 +59,7 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _link.dispose();
     super.dispose();
   }
 
@@ -108,8 +115,8 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
           // The inbox is business-scoped, so it starts with the business.
           listenWhen: (BusinessContextState prev, BusinessContextState curr) => curr is BusinessContextLoaded,
           listener: (BuildContext context, _) => context.read<NotificationsCubit>().start(),
-          child: Builder(
-            builder: (BuildContext context) {
+          child: WorkspaceScope(
+            child: Builder(builder: (BuildContext context) {
               final ThemeMode themeMode = context.watch<ThemeCubit>().state;
               final Locale locale = context.watch<LocaleCubit>().state;
               setNumberLanguage(locale.languageCode);
@@ -136,7 +143,11 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
                       run: _introRun,
                       child: NotificationBannerHost(
                         bus: getIt<NotificationBannerBus>(),
-                        child: child ?? const SizedBox.shrink(),
+                        child: OutsideEntry(
+                          router: _router,
+                          link: _link,
+                          child: child ?? const SizedBox.shrink(),
+                        ),
                       ),
                     ),
                   );
@@ -145,7 +156,7 @@ class _RaqimoAppState extends State<RaqimoApp> with WidgetsBindingObserver {
                 supportedLocales: AppLocalizations.supportedLocales,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
               );
-            },
+            }),
           ),
         ),
       ),

@@ -10,11 +10,15 @@ import 'package:fpdart/fpdart.dart';
 import 'package:raqimo/core/error/failures.dart';
 import 'package:raqimo/core/theme/app_theme.dart';
 import 'package:raqimo/features/hr/domain/entities/employee.dart';
+import 'package:raqimo/features/hr/domain/entities/hr_file.dart';
+import 'package:raqimo/features/hr/domain/entities/new_review.dart';
 import 'package:raqimo/features/hr/domain/entities/payslip.dart';
 import 'package:raqimo/features/hr/domain/repositories/employee_repository.dart';
 import 'package:raqimo/features/hr/domain/repositories/payslip_repository.dart';
+import 'package:raqimo/features/hr/domain/repositories/shift_repository.dart';
 import 'package:raqimo/features/hr/domain/usecases/employee_usecases.dart';
 import 'package:raqimo/features/hr/domain/usecases/payslip_usecases.dart';
+import 'package:raqimo/features/hr/domain/usecases/shift_usecases.dart';
 import 'package:raqimo/features/hr/presentation/cubit/employee_cubit.dart';
 import 'package:raqimo/features/hr/presentation/pages/employee_page.dart';
 import 'package:raqimo/features/workspace/domain/entities/workspace_entities.dart';
@@ -97,6 +101,18 @@ class _Repo implements EmployeeRepository {
   Future<Either<Failure, List<HrGoal>>> goals(String id) async =>
       right(const <HrGoal>[HrGoal(id: 'g1', title: 'Raise basket size', progress: 60, status: 'active')]);
   @override
+  Future<Either<Failure, Unit>> addDocument(String id, NewHrDocument document) async => right(unit);
+
+  @override
+  Future<Either<Failure, List<HrReview>>> reviews(String employeeId) async => right(<HrReview>[
+        HrReview(
+            id: 'r1', period: 'Q4 2026', rating: 4, strengths: 'Kind to customers', createdAt: DateTime(2026, 12, 20))
+      ]);
+
+  @override
+  Future<Either<Failure, Unit>> addReview(String employeeId, NewReview review) async => right(unit);
+
+  @override
   Future<Either<Failure, List<WorkTask>>> tasks(String u) async =>
       right(const <WorkTask>[WorkTask(id: 't1', title: 'Pack the morning orders', status: 'todo', priority: 'high')]);
 }
@@ -156,7 +172,11 @@ EmployeeCubit _cubit() {
       archiveEmployee: ArchiveEmployee(r),
       restoreEmployee: RestoreEmployee(r),
       decideLeave: DecideLeave(w),
-      documentUrl: GetHrDocumentUrl(w));
+      documentUrl: GetHrDocumentUrl(w),
+      addDocument: AddEmployeeDocument(r),
+      getReviews: GetEmployeeReviews(r),
+      addReview: AddEmployeeReview(r),
+      getShifts: GetShifts(_Shifts()));
 }
 
 Future<void> _pump(WidgetTester tester, EmployeeCubit cubit,
@@ -217,6 +237,8 @@ Future<void> _loadFonts() async {
   if (icons != null) await load('MaterialIcons', <String>[icons]);
 }
 
+class _Shifts extends Fake implements ShiftRepository {}
+
 void main() {
   setUpAll(_loadFonts);
 
@@ -245,6 +267,18 @@ void main() {
     await cubit.load();
     await _pump(tester, cubit, size: const Size(320, 740), scale: 1.5);
     expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a goal at 60 reads 60%, not 0.6%', (WidgetTester tester) async {
+    final EmployeeCubit cubit = _cubit();
+    addTearDown(cubit.close);
+    await cubit.load();
+    await _pump(tester, cubit, size: const Size(390, 1600));
+    await tester.ensureVisible(find.text('Goals'));
+    await tester.tap(find.text('Goals'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('60%'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

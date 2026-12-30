@@ -136,7 +136,7 @@ class NotificationsRealtimeDataSourceImpl implements NotificationsRealtimeDataSo
     return LiveNotification(
       id: id,
       type: (row['type'] ?? data['type'] ?? '').toString(),
-      route: str(data['route']),
+      route: notificationPage(data),
       businessId: str(row['business_id']),
       titleEn: (row['title_en'] ?? row['title'] ?? '').toString(),
       titleAr: (row['title_ar'] ?? row['title_en'] ?? row['title'] ?? '').toString(),
@@ -145,7 +145,7 @@ class NotificationsRealtimeDataSourceImpl implements NotificationsRealtimeDataSo
       invoiceId: str(data['invoice_id']),
       invoiceNumber: str(data['invoice_number']),
       entityId: notificationEntityId(data),
-      action: str(data['action']),
+      action: notificationAction(data),
       createdAt: DateTime.tryParse(row['created_at']?.toString() ?? '')?.toLocal() ?? DateTime.now(),
     );
   }

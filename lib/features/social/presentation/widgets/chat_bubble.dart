@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/utils/web_link.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -9,15 +9,19 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/own_way_text.dart';
 import '../../../../core/widgets/photo_view_page.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/chat_card.dart';
 import '../../domain/entities/inbox.dart';
+import 'chat_cards.dart';
 import 'chat_labels.dart';
 import 'chat_skin.dart';
+import 'shop_cards.dart';
 
 /// One message, drawn like the app it came from.
 class ChatBubble extends StatelessWidget {
   const ChatBubble(
     this.message, {
     required this.skin,
+    required this.platform,
     this.first = true,
     this.last = true,
     this.newestMine = false,
@@ -25,10 +29,12 @@ class ChatBubble extends StatelessWidget {
     this.onOptions,
     this.onLike,
     this.onRetry,
+    this.onMakeOrder,
     super.key,
   });
   final ChatMessage message;
   final ChatSkin skin;
+  final ChatPlatform platform;
 
   /// Its place in a run of messages by the same side.
   final bool first;
@@ -44,6 +50,9 @@ class ChatBubble extends StatelessWidget {
   /// A double tap, as in Instagram and Messenger.
   final VoidCallback? onLike;
   final VoidCallback? onRetry;
+
+  /// Under the customer's cart.
+  final VoidCallback? onMakeOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -76,15 +85,17 @@ class ChatBubble extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.md, 9, AppSpacing.md, 9),
             child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: <Widget>[
-              if (m.isPicture) _Picture(m.mediaUrl!) else if (m.kind != 'text') _kind(l, ink),
-              if (m.text case final String text) OwnWayText(text, style: AppTextStyles.body.copyWith(color: ink)),
+              if (m.card is UnsentCard)
+                Text(l.chatKindUnsent, style: AppTextStyles.body.copyWith(color: soft, fontStyle: FontStyle.italic))
+              else if (m.isPicture)
+                _Picture(m.mediaUrl!)
+              else if (m.kind != 'text')
+                _kind(l, ink),
+              if (m.card is! UnsentCard)
+                if (m.text case final String text) OwnWayText(text, style: AppTextStyles.body.copyWith(color: ink)),
               if (skin.timeInside) ...<Widget>[
                 const SizedBox(height: 2),
-                Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
-                  if (m.author == ChatAuthor.ai) ...<Widget>[_ByAi(soft), const SizedBox(width: 6)],
-                  Text(formatTime(m.at), style: AppTextStyles.caption.copyWith(color: soft)),
-                  if (!theirs) ...<Widget>[const SizedBox(width: 4), _ticks(l, soft)],
-                ]),
+                _stamp(l, soft),
               ],
             ]),
           ),
@@ -100,6 +111,14 @@ class ChatBubble extends StatelessWidget {
             MessageStatus.read => l.chatSeen,
             _ => null,
           };
+    final Widget? card = switch (m.card) {
+      final AppointmentCard c => AppointmentView(c, platform: platform),
+      HiddenCard() => HiddenCardView(platform: platform, mine: !theirs),
+      final ProductsCard c => ProductsView(c),
+      final CartCard c => CartView(c, onMakeOrder: onMakeOrder),
+      final OrderCard c => OrderView(c),
+      UnsentCard() || null => null,
+    };
     final Color quiet = AppTextStyles.caption.color ?? Theme.of(context).hintColor;
     return Row(
       mainAxisAlignment: theirs ? MainAxisAlignment.start : MainAxisAlignment.end,
@@ -116,7 +135,15 @@ class ChatBubble extends StatelessWidget {
             child: Column(
               crossAxisAlignment: theirs ? CrossAxisAlignment.start : CrossAxisAlignment.end,
               children: <Widget>[
-                bubble,
+                if (m.asked case final AskedProduct product) AskedAbout(product),
+                if (card == null)
+                  bubble
+                else ...<Widget>[
+                  GestureDetector(onLongPress: onOptions, child: card),
+                  if (skin.timeInside) Padding(padding: const EdgeInsets.only(top: 3), child: _stamp(l, quiet)),
+                ],
+                if (theirs)
+                  if (phoneIn(m.text) case final String phone) PhoneButtons(phone),
                 if (reaction != null)
                   Transform.translate(
                     offset: const Offset(0, -8),
@@ -140,7 +167,9 @@ class ChatBubble extends StatelessWidget {
                       if (state != null) Text(state, style: AppTextStyles.caption),
                     ]),
                   ),
-                if (m.status == MessageStatus.failed)
+                if (m.status == MessageStatus.failed && blockedByMeta(m.error))
+                  AnswerThere(platform: platform, text: m.text)
+                else if (m.status == MessageStatus.failed)
                   Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: <Widget>[
                     Text(m.error == null ? l.chatFailed : '${l.chatFailed}: ${isolateText(m.error!)}',
                         style: AppTextStyles.caption.copyWith(color: AppColors.negative.ink(context))),
@@ -153,6 +182,13 @@ class ChatBubble extends StatelessWidget {
       ],
     );
   }
+
+  /// When, and how far it got.
+  Widget _stamp(AppLocalizations l, Color color) => Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
+        if (message.author == ChatAuthor.ai) ...<Widget>[_ByAi(color), const SizedBox(width: 6)],
+        Text(formatTime(message.at), style: AppTextStyles.caption.copyWith(color: color)),
+        if (message.author != ChatAuthor.customer) ...<Widget>[const SizedBox(width: 4), _ticks(l, color)],
+      ]);
 
   Widget _ticks(AppLocalizations l, Color color) {
     final (IconData icon, String label, Color c) = switch (message.status) {
@@ -188,7 +224,7 @@ class ChatBubble extends StatelessWidget {
     if (m.mediaUrl case final String url) {
       // Video, voice and PDF play in the browser: the app has no player.
       return InkWell(
-        onTap: () => launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView),
+        onTap: () => openWebLink(url, inApp: true),
         child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 48), child: row),
       );
     }

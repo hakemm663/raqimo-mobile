@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/error/failures.dart';
@@ -5,9 +7,13 @@ import '../../../../core/usecases/usecase.dart';
 import '../../../workspace/domain/entities/workspace_entities.dart';
 import '../../../workspace/domain/usecases/workspace_usecases.dart';
 import '../../domain/entities/employee.dart';
+import '../../domain/entities/hr_file.dart';
+import '../../domain/entities/new_review.dart';
 import '../../domain/entities/payslip.dart';
+import '../../domain/entities/shift.dart';
 import '../../domain/usecases/employee_usecases.dart';
 import '../../domain/usecases/payslip_usecases.dart';
+import '../../domain/usecases/shift_usecases.dart';
 import 'employee_state.dart';
 
 /// Loads one employee for a manager. The record loads first; every section
@@ -28,6 +34,10 @@ class EmployeeCubit extends Cubit<EmployeePageState> {
     required RestoreEmployee restoreEmployee,
     required DecideLeave decideLeave,
     required GetHrDocumentUrl documentUrl,
+    required AddEmployeeDocument addDocument,
+    required GetEmployeeReviews getReviews,
+    required AddEmployeeReview addReview,
+    required GetShifts getShifts,
   })  : _getEmployee = getEmployee,
         _getAttendance = getAttendance,
         _getDocuments = getDocuments,
@@ -40,6 +50,10 @@ class EmployeeCubit extends Cubit<EmployeePageState> {
         _restoreEmployee = restoreEmployee,
         _decideLeave = decideLeave,
         _documentUrl = documentUrl,
+        _addDocument = addDocument,
+        _getReviews = getReviews,
+        _addReview = addReview,
+        _getShifts = getShifts,
         super(const EmployeePageLoading());
 
   final String _id;
@@ -55,6 +69,10 @@ class EmployeeCubit extends Cubit<EmployeePageState> {
   final RestoreEmployee _restoreEmployee;
   final DecideLeave _decideLeave;
   final GetHrDocumentUrl _documentUrl;
+  final AddEmployeeDocument _addDocument;
+  final GetEmployeeReviews _getReviews;
+  final AddEmployeeReview _addReview;
+  final GetShifts _getShifts;
 
   EmployeeData? get _data => switch (state) { EmployeePageReady(:final EmployeeData data) => data, _ => null };
 
@@ -115,6 +133,7 @@ class EmployeeCubit extends Cubit<EmployeePageState> {
       EmployeeTab.tasks => d.tasks,
       EmployeeTab.documents => d.documents,
       EmployeeTab.goals => d.goals,
+      EmployeeTab.reviews => d.reviews,
       EmployeeTab.payslips => d.payslips,
     };
     if (current is SectionLoading || current is SectionReady) return;
@@ -145,6 +164,9 @@ class EmployeeCubit extends Cubit<EmployeePageState> {
       case EmployeeTab.goals:
         _set(goals: const SectionLoading<List<HrGoal>>());
         _set(goals: _section(await _getGoals(_id)));
+      case EmployeeTab.reviews:
+        _set(reviews: const SectionLoading<List<HrReview>>());
+        _set(reviews: _section(await _getReviews(_id)));
       case EmployeeTab.payslips:
         _set(payslips: const SectionLoading<List<Payslip>>());
         _set(payslips: _section(await _getPayslips(_id)));
@@ -213,6 +235,23 @@ class EmployeeCubit extends Cubit<EmployeePageState> {
     };
   }
 
+  /// The shifts a person can be put on.
+  Future<Either<Failure, List<Shift>>> shifts() => _getShifts(const NoParams());
+
+  /// Null when it is saved; otherwise why not, for the sheet that is still open.
+  Future<Failure?> addDocument(NewHrDocument document) =>
+      _add(EmployeeTab.documents, () => _addDocument((employeeId: _id, document: document)));
+
+  Future<Failure?> addReview(NewReview review) =>
+      _add(EmployeeTab.reviews, () => _addReview((employeeId: _id, review: review)));
+
+  Future<Failure?> _add(EmployeeTab tab, Future<Either<Failure, Unit>> Function() run) async {
+    final Failure? failure = (await run()).getLeft().toNullable();
+    // Also after a lost answer: the server may have it, and the list shows it.
+    if (!isClosed && (failure == null || failure is NetworkFailure)) unawaited(reloadTab(tab));
+    return failure;
+  }
+
   /// A short-lived link to open a document; the page launches it.
   Future<Either<Failure, String>> openDocumentUrl(String documentId) => _documentUrl(documentId);
 
@@ -228,6 +267,7 @@ class EmployeeCubit extends Cubit<EmployeePageState> {
     Section<List<WorkTask>>? tasks,
     Section<List<HrDocument>>? documents,
     Section<List<HrGoal>>? goals,
+    Section<List<HrReview>>? reviews,
     Section<List<Payslip>>? payslips,
     bool? busy,
     Failure? actionError,
@@ -243,6 +283,7 @@ class EmployeeCubit extends Cubit<EmployeePageState> {
       tasks: tasks,
       documents: documents,
       goals: goals,
+      reviews: reviews,
       payslips: payslips,
       busy: busy,
       actionError: actionError,

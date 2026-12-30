@@ -177,6 +177,7 @@ class _Broken extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => RqCard(
+        onTap: () => context.push('/channels'),
         child: Row(children: <Widget>[
           const RqIconTile(icon: Icons.link_off_rounded, color: AppColors.warning),
           const SizedBox(width: AppSpacing.md),
@@ -260,7 +261,7 @@ class _ChatRow extends StatelessWidget {
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
                 Expanded(
                   child: OwnWayText(
-                    c.preview ?? c.platform.label,
+                    c.preview == null ? c.platform.label : previewLabel(l, c.preview!),
                     style: fresh ? AppTextStyles.bodyStrong : AppTextStyles.caption.copyWith(fontSize: 14),
                     maxLines: fresh ? 2 : 1,
                   ),

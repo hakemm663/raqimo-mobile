@@ -41,14 +41,32 @@
 		<false/>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
+		<key>CFBundleDocumentTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeName</key>
+				<string>Photo or video</string>
+				<key>CFBundleTypeRole</key>
+				<string>Viewer</string>
+				<key>LSHandlerRank</key>
+				<string>Alternate</string>
+				<key>LSItemContentTypes</key>
+				<array>
+					<string>public.image</string>
+					<string>public.movie</string>
+				</array>
+			</dict>
+		</array>
+		<key>LSSupportsOpeningDocumentsInPlace</key>
+		<false/>
 		<key>NSCameraUsageDescription</key>
-		<string>Raqimo uses the camera so you can scan product barcodes, and photograph a receipt to attach it to an expense.</string>
+		<string>Raqimo uses the camera so you can scan product barcodes, take a photo or film for a post, photograph a receipt for an expense or scan a paper for an employee's file.</string>
 		<key>NSContactsUsageDescription</key>
 		<string>Raqimo reads the contact you pick so you can add a customer without typing.</string>
 		<key>NSMicrophoneUsageDescription</key>
-		<string>Raqimo uses the microphone so you can talk to Raqimo AI instead of typing.</string>
+		<string>Raqimo uses the microphone so you can talk to Raqimo AI instead of typing, and film with sound for a post.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Raqimo uses your photos so you can choose a business logo or attach a receipt to an expense.</string>
+		<string>Raqimo uses your photos so you can choose a business logo, a photo or video for a post, a receipt for an expense or a paper for an employee's file.</string>
 		<key>NSSpeechRecognitionUsageDescription</key>
 		<string>Raqimo turns your voice into text so you can ask Raqimo AI questions hands-free.</string>
 		<key>UIApplicationSceneManifest</key>
@@ -102,6 +120,8 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
+		<key>FirebaseMessagingInstallationIdEnabled</key>
+		<true/>
 		<key>UIViewControllerBasedStatusBarAppearance</key>
 		<false/>
 	</dict>

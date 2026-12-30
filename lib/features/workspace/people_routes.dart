@@ -4,6 +4,7 @@ import '../../core/router/page_transition.dart';
 import '../attendance/presentation/pages/attendance_page.dart';
 import '../deliveries/presentation/pages/deliveries_page.dart';
 import '../hr/presentation/pages/employee_page.dart';
+import '../hr/presentation/pages/shifts_page.dart';
 import '../tasks/presentation/pages/task_detail_page.dart';
 import '../tasks/presentation/pages/tasks_page.dart';
 import '../team/presentation/pages/team_page.dart';
@@ -57,6 +58,11 @@ final List<RouteBase> peopleRoutes = <RouteBase>[
     path: '/team',
     pageBuilder: (BuildContext context, GoRouterState state) =>
         fadeSlidePage(context: context, state: state, child: const TeamPage()),
+  ),
+  GoRoute(
+    path: '/team/shifts',
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: const ShiftsPage()),
   ),
   GoRoute(
     path: '/team/:id',

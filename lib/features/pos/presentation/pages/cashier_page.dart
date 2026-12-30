@@ -17,6 +17,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../core/widgets/load_error.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../products/domain/catalog.dart';
 import '../../../products/domain/entities/product.dart';
@@ -83,13 +84,8 @@ class _View extends StatelessWidget {
             PosShiftLoading() => const Padding(
                 padding: AppSpacing.page,
                 child: Align(alignment: Alignment.topCenter, child: RqSkeleton(height: 220, radius: 20))),
-            PosShiftFailed(:final Failure failure) => RqErrorState(
-                title: l.posShiftLoadError,
-                message: failureText(l, failure),
-                offline: failure is NetworkFailure,
-                retryLabel: l.retry,
-                onRetry: cubit.load,
-              ),
+            PosShiftFailed(:final Failure failure) =>
+              LoadErrorState(title: l.posShiftLoadError, failure: failure, onRetry: cubit.load),
             PosShiftClosed(:final PosShift? last) => last == null
                 ? OpenShiftView(currency: currency)
                 : ShiftSummary(shift: last, currency: currency, onNew: cubit.startNew),
@@ -223,7 +219,6 @@ class _TillState extends State<_Till> {
         }
 
         if (sale is PosSalePaymentUnconfirmed) return _PaymentCheckingView(cubit: cubit, onReset: startOver);
-        if (sale is PosSaleOrderUnknown) return _OrderUnknownView(onReset: startOver);
         return Column(children: <Widget>[
           _strip(l),
           if (sale is PosSaleError)
@@ -532,46 +527,6 @@ class _PaymentCheckingView extends StatelessWidget {
                 ],
               );
             },
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _OrderUnknownView extends StatelessWidget {
-  final VoidCallback onReset;
-  const _OrderUnknownView({required this.onReset});
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return Padding(
-      padding: AppSpacing.page,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.help_outline_rounded,
-              size: 64, color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary),
-          const SizedBox(height: AppSpacing.xl),
-          Text(
-            l.posOrderUnknown,
-            style: AppTextStyles.headline,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            l.posOrderUnknownMessage,
-            style: AppTextStyles.body.copyWith(
-              color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: AppSpacing.xxxl),
-          RqButton.primary(
-            label: l.posResetBasket,
-            onPressed: onReset,
           ),
         ],
       ),

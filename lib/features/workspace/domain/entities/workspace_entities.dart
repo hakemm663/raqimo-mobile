@@ -50,10 +50,22 @@ class WorkspaceAccess {
   /// Checks what the cashiers sold. Counter sales are orders.
   bool get reviewsTill => isManager && (can('pos') || can('orders'));
 
+  /// What Raqimo does by itself, and the business seen live.
+  bool get managesWorkflows => isManager && can('workflows');
+
   /// The customer inbox goes by role, as on the web: no business type starts
   /// with the social module.
   bool get answersChats => isManager || role == WorkRole.sales;
   bool get seesChats => answersChats || can('social') || can('crm');
+
+  /// Reads the comments and results of the pages, as the server allows it.
+  bool get seesPosts => answersChats || role == WorkRole.viewer || role == WorkRole.accountant;
+
+  /// What the ads cost and brought.
+  bool get seesAds => isManager || role == WorkRole.accountant;
+
+  /// The accounts: the server refuses everybody else.
+  bool get seesBooks => isManager || role == WorkRole.accountant;
   bool get seesFinance => !isEmployee && can('reports');
 
   // --- Navigation helpers (signature for the navigation layer to use) ---
@@ -115,6 +127,8 @@ class Delivery {
     this.lastLng,
     this.courierSeenAt,
     this.customerPinned = false,
+    this.courierName,
+    this.cashCollected,
   });
   final String id;
   final String status;
@@ -128,6 +142,13 @@ class Delivery {
   final String? failureReason;
   final String? trackingUrl;
   final String? courierId;
+
+  /// Named by the list only, not by the answer to a change.
+  final String? courierName;
+
+  /// What the customer handed to the courier. A note for the office: the
+  /// payment itself is recorded on the invoice.
+  final double? cashCollected;
 
   /// Estimated minutes to destination — only shown when [courierSeenAt] is recent.
   final int? etaMinutes;
@@ -242,10 +263,34 @@ class EmployeeProfile {
 }
 
 class HrDocument {
-  const HrDocument({required this.id, required this.title, required this.category, required this.createdAt});
+  const HrDocument(
+      {required this.id, required this.title, required this.category, required this.createdAt, this.expiresOn});
   final String id;
   final String title;
   final String category;
+  final DateTime createdAt;
+
+  /// The last day the paper itself is good, such as an ID.
+  final DateTime? expiresOn;
+}
+
+/// What a manager wrote about someone's work in one [period], in their words.
+class HrReview {
+  const HrReview({
+    required this.id,
+    required this.period,
+    required this.rating,
+    required this.createdAt,
+    this.strengths,
+    this.improvements,
+  });
+  final String id;
+  final String period;
+
+  /// 1 to 5.
+  final int rating;
+  final String? strengths;
+  final String? improvements;
   final DateTime createdAt;
 }
 
@@ -267,8 +312,13 @@ class HrGoal {
 
 /// Everything on the "My HR" screen. [profile] is null until a manager adds the person.
 class MyHr {
-  const MyHr({this.profile, this.documents = const <HrDocument>[], this.goals = const <HrGoal>[]});
+  const MyHr(
+      {this.profile,
+      this.documents = const <HrDocument>[],
+      this.goals = const <HrGoal>[],
+      this.reviews = const <HrReview>[]});
   final EmployeeProfile? profile;
   final List<HrDocument> documents;
   final List<HrGoal> goals;
+  final List<HrReview> reviews;
 }

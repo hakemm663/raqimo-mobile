@@ -7,6 +7,8 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../payments/domain/entities/payment.dart';
 import '../../domain/entities/invoice.dart';
+import '../../../workspace/presentation/cubit/workspace_cubits.dart';
+import '../../domain/entities/invoice_schedule.dart';
 import '../../domain/entities/invoice_status.dart';
 import '../cubit/invoice_detail_cubit.dart';
 import '../cubit/invoice_detail_state.dart';
@@ -14,6 +16,7 @@ import 'invoice_detail_actions.dart';
 import 'invoice_info_widgets.dart';
 import 'invoice_journey_tracker.dart';
 import 'invoice_timeline.dart';
+import 'repeat_invoice_sheet.dart';
 
 /// The main body for a loaded invoice. Extracted to keep the page file thin.
 class InvoiceDetailBody extends StatelessWidget {
@@ -24,6 +27,11 @@ class InvoiceDetailBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final Invoice invoice = state.invoice;
+    final bool repeats = canRepeat(invoice) &&
+        switch (context.watch<WorkspaceCubit?>()?.state) {
+          OsLoaded<WorkspaceSnapshot>(:final WorkspaceSnapshot data) => data.access.canWrite('invoices'),
+          _ => false,
+        };
 
     return Scaffold(
       appBar: RqAppBar(
@@ -45,18 +53,21 @@ class InvoiceDetailBody extends StatelessWidget {
                     onTap: () => invoicePdf(context, state),
                     child: const Icon(Icons.picture_as_pdf_outlined),
                   ),
-          if (invoice.canVoid)
+          if (invoice.canVoid || repeats)
             PopupMenuButton<String>(
               padding: EdgeInsets.zero,
               tooltip: MaterialLocalizations.of(context).showMenuTooltip,
               onSelected: (String v) {
                 if (v == 'void') invoiceVoid(context);
+                if (v == 'repeat') repeatInvoice(context, invoice);
               },
               itemBuilder: (_) => <PopupMenuEntry<String>>[
-                PopupMenuItem<String>(
-                  value: 'void',
-                  child: Text(l.voidInvoice, style: TextStyle(color: AppColors.negative.ink(context))),
-                ),
+                if (repeats) PopupMenuItem<String>(value: 'repeat', child: Text(l.schedRepeat)),
+                if (invoice.canVoid)
+                  PopupMenuItem<String>(
+                    value: 'void',
+                    child: Text(l.voidInvoice, style: TextStyle(color: AppColors.negative.ink(context))),
+                  ),
               ],
               child: const RqIconChipFace(child: Icon(Icons.more_vert_rounded)),
             ),

@@ -69,6 +69,7 @@ class InvoiceDetailModel extends Invoice {
         id: json['id'] as String? ?? '',
         description: json['description'] as String? ?? '',
         descriptionAr: json['description_ar'] as String?,
+        productId: json['product_id'] as String?,
         quantity: (json['quantity'] as num? ?? 0).toDouble(),
         unitPrice: (json['unit_price'] as num? ?? 0).toDouble(),
         lineTotal: (json['line_total'] as num? ?? 0).toDouble(),

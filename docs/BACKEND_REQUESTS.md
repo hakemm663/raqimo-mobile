@@ -543,34 +543,60 @@ on the Android emulator even without Google Play services.
 5. **Follow-ups due** on Home says 0 while the Follow-ups page says 2 today. Use one rule.
 6. **AI "spending more than you collect each month"** uses an average but does not name the period, so it contradicts this month's figures.
 
-Still wanted by the phone app: employee photo upload on `/me`; an idempotency key on `POST /commerce/orders`; cash collected and courier name in the deliveries list; last event in the invoice list; attention items as fields instead of text; one search across the business.
-
-## Orders (2026-12-25)
-
-1. `POST /commerce/orders` with `status: confirmed`: if taking the stock fails, the order stays behind as a draft and the phone only sees an error. A second try makes a second draft. Remove the draft, or do both in one transaction.
-2. Cancelling an invoiced order leaves its invoice open. The phone tells the person to cancel the invoice too.
-3. `GET /commerce/orders` search covers the order number and notes, not the customer's name. It also takes one `status` at a time, so "To prepare" needs three calls.
-
-## Cashier and stock (2026-12-25)
-
-1. **Shifts for the manager.** The shift endpoints return only the caller's own shift. The owner cannot see who has an open drawer, or past shifts with counted cash and difference. Wanted: `GET /commerce/pos/shifts?from&to` for owner, admin and accountant. Until then the review page shows the `shift_difference` notifications.
-2. **List of returns** for the manager, with who recorded them. Today only the notifications tell.
-3. `POST /commerce/orders/:id/checkout`: if it is refused after the order was made, the confirmed order stays behind and keeps its stock. Same cause as Orders 1.
-4. The receipt has `invoiceNumber` but no `invoiceId`, so the phone cannot open the invoice from it.
+Still wanted by the phone app: employee photo upload on `/me`; attention items as fields instead of text; one search across the business.
 
 ## Messages (2026-12-25)
 
-1. **Long chats show old messages.** `GET /social/conversations/:id` orders by date ascending with a limit of 200, so after 200 messages the newest ones are missing, on the web too. Return the newest 200, and take `before` for older ones.
-2. A key against double sending on `POST /social/conversations/:id/messages` and `/attachments`. When the line drops, the phone cannot know if the message left. It keeps the text and asks the person to check the chat first.
-3. `social_message` notifications name the chat `conversationId`; every other type uses `entity_id`. The phone reads both.
-4. `GET /workspace/today` has no number of chats waiting for a reply. With it, Home and the Work list could show it.
+1. `POST /social/conversations/:id/template` takes no `clientKey` (`/messages` and `/attachments` do). When the line drops, the phone still has to ask the person to check the chat before sending a template again.
+2. `social_message` notifications name the chat `conversationId`; every other type uses `entity_id`. The phone reads both.
 
 ## Reminders, push and mail (2026-12-26)
 
 1. `POST /invoices/:id/remind` accepts `email` and `sms` in its type but answers with an error for both. The phone now sends only `whatsapp` there and opens the person's own mail or messages app for the other two. Send them from the server, or take them out of the type.
 2. The mail job writes `lifecycle_emails` again every five minutes and fails on `lifecycle_emails_once_uq`. Use `on conflict do nothing`.
-3. Firebase replaces the registration token with an installation ID (`firebase_messaging` 17: `register()`). The phone still sends the token, which works. Before the token is removed the server has to accept and send to installation IDs.
+3. Done in the app: from version 2.2 the phone registers with its Firebase installation ID (`kind: fid`). Its old token then stops working and the server deletes it at the next alert.
 
-## Account deletion (2026-12-26)
+## Repeating invoices and payment reminders (2026-12-30)
 
-1. `delete_own_account()` removes the rows but not the uploaded files (receipt photos, logos, documents, chat attachments): they stay in storage. Google Play expects all data of the account to go. Remove the files of every owned business too. Until then the privacy policy asks people to email support for them.
+1. `PUT /invoice-reminders/settings` wants a WhatsApp number and the name of an approved message, but no address lists the approved messages of a number (only `GET /social/conversations/:id/templates`, for one chat). With `GET /social/channels/:id/templates` the phone can offer WhatsApp for reminders. Until then it says that neither is chosen.
+2. `POST /recurring-invoices` takes no `clientKey`. When the line drops, the phone has to ask the person to look at the list before trying again.
+
+## Comments (2026-12-30)
+
+1. Send `social_comment` with `android.notification.channelId: raqimo_comments` (the phone makes that channel from version 2.2) and with the page's id as `aps.thread-id`, so comments stack by page and can be silenced alone. Today every push uses `raqimo_main` and its route.
+2. `GET /social/comments/:id`: a notice about an older comment can only be opened when it is among the newest 50.
+3. To answer a comment inside its notification the server has to help. iPhone: send `aps.category: comment_en` or `comment_ar`, by the language of the person. Android: send comments as data only (no `notification` part), because a notification the system draws itself cannot hold a text field. Until then it works on an iPhone when the app made the notification itself, and not on Android.
+
+## Posts, Reels and Stories (2026-12-30)
+
+1. `POST /social/posts/image-upload-url` is for owner and admin only, so sales can save a draft with words but without a picture. Allow `sales`, as `POST /social/posts` does.
+2. `results[].error` is an English sentence. Add a code (`video_unreadable`, `wrong_shape`, `daily_limit`, `channel_disconnected`) so the reason can be shown in Arabic.
+3. Take an optional key in `POST /social/posts`, as orders do, so a draft whose answer got lost is not saved a second time.
+
+## Accounts (2026-12-30)
+
+1. `GET /accounting/journal` cannot search. With `q` the phone would not have to read the whole period, 200 entries at a time, before it can say that nothing was found.
+2. `GET /accounting/journal/:id`: an account's movements carry `entry_id`, but one entry can only be found by reading all entries of its day.
+3. `GET /payments/:id` and `GET /expenses/:id`, or the invoice id on the entry of a payment. Today the phone looks them up in the lists of the days around it.
+4. The entries behind each line of the cash flow. On the phone those lines cannot be opened.
+
+## Purchasing (2026-12-30)
+
+1. `POST /supply/orders` takes no key. When the line drops, the phone has to ask the person to look at the list before saving the order again. `/receive` already does it right.
+2. `POST /supply/orders/:id/receive` refuses the whole delivery when one line is 0 good and 0 damaged (`receipt_empty`). The phone leaves such lines out; the website sends them.
+
+## Kitchen (2026-12-30)
+
+1. A till sale that is paid on the spot is set to `delivered` at once (`commerce.service.ts`, `invoiceOrder`), so in a restaurant it never reaches the kitchen. Leave it `confirmed` when the business type has `kitchen`.
+2. An order can only move forward. The phone waits five seconds before it sends a step so a wrong tap can be undone; after that nobody can. Allow one step back (`fulfilling` to `confirmed`, `ready` to `fulfilling`).
+
+## AI charts (2026-12-30)
+
+1. `GET /ai/conversations/:id` does not give the `charts` of an answer, so a chat that is opened again shows the words without the bars.
+
+## Links and notifications on the phone (2026-12-30)
+
+1. Website: `https://app.raqmio.com/.well-known/assetlinks.json` (package and the SHA-256 of the Play signing key) and `/.well-known/apple-app-site-association` for `/app/*`. Without them a link in a mail still opens the browser. The iPhone also needs Associated Domains in the Apple account.
+2. Mails should link to the record itself (`/app/invoices/<id>`), not only to a list.
+3. Send `social_message` with `android.notification.channelId: raqimo_messages`, and things to approve with `raqimo_approvals`. The phone makes both channels. Send messages with `aps.thread-id: chat-<conversationId>` so they stack by chat.
+4. Answering or approving inside a notification: the same as for comments. iPhone: `aps.category` with the language of the person. Android: data only.

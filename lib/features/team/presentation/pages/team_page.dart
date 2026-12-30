@@ -15,6 +15,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../attendance/presentation/leave_label.dart';
 import '../../../workspace/domain/entities/workspace_entities.dart';
 import '../../../workspace/presentation/role_label.dart';
 import '../../domain/entities/team_location.dart';
@@ -101,6 +102,16 @@ class _TeamViewState extends State<_TeamView> {
                   RqButton.primary(
                     label: l.teamAddEmployee,
                     onPressed: busy ? null : () => _openAddEmployee(ctx),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  RqCard(
+                    padding: EdgeInsets.zero,
+                    child: RqListRow(
+                      leading: const RqIconTile(icon: Icons.schedule_rounded, color: AppColors.brandTeal),
+                      title: l.shiftsTitle,
+                      subtitle: l.shiftsRowHint,
+                      onTap: () => ctx.push('/team/shifts'),
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   _MapSection(board: data),
@@ -476,13 +487,6 @@ class _LeaveInbox extends StatelessWidget {
   }
 }
 
-String _leaveKind(AppLocalizations l, String k) => switch (k) {
-      'annual' => l.attLeaveAnnual,
-      'sick' => l.attLeaveSick,
-      'unpaid' => l.attLeaveUnpaid,
-      _ => l.attLeaveOther,
-    };
-
 class _LeaveCard extends StatelessWidget {
   const _LeaveCard({required this.request, required this.busy});
   final LeaveRequest request;
@@ -501,10 +505,10 @@ class _LeaveCard extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-              Text(isolateText(r.employeeName ?? _leaveKind(l, r.kind)), style: AppTextStyles.bodyStrong),
+              Text(isolateText(r.employeeName ?? leaveKindLabel(l, r.kind)), style: AppTextStyles.bodyStrong),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                <String>[if (r.employeeName != null) _leaveKind(l, r.kind), dates, l.attDays(r.days)].join(' · '),
+                <String>[if (r.employeeName != null) leaveKindLabel(l, r.kind), dates, l.attDays(r.days)].join(' · '),
                 style: AppTextStyles.caption.copyWith(color: soft),
               ),
               if (r.reason case final String reason when reason.isNotEmpty)

@@ -39,10 +39,12 @@ class AiStreamDoneEvent extends AiStreamEvent {
   final List<Citation> citations;
   final List<String> suggestions;
   final String? conversationId;
+  final List<AnswerChart> charts;
   AiStreamDoneEvent({
     this.citations = const <Citation>[],
     this.suggestions = const <String>[],
     this.conversationId,
+    this.charts = const <AnswerChart>[],
   });
 }
 
@@ -126,6 +128,7 @@ AiStreamEvent? fromSse(String eventName, String data) {
         conversationId: raw['conversationId'] as String?,
         citations: _parseCitations(raw['citations']),
         suggestions: _parseSuggestions(raw['suggestions']),
+        charts: answerCharts(raw['charts']),
       );
 
     case 'error':

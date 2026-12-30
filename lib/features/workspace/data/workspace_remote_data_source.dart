@@ -1,6 +1,7 @@
 import '../../../core/api/backend_api_client.dart';
 import '../../attendance/data/attendance_day_mapper.dart';
 import '../domain/entities/workspace_entities.dart';
+import 'hr_mapper.dart';
 
 /// REST calls to the Business OS endpoints + JSON → entity mapping.
 /// Throws [BackendApiException]; the repository maps it to a Failure.
@@ -85,6 +86,8 @@ class WorkspaceRemoteDataSource {
         lastLng: _num(d['last_lng']),
         courierSeenAt: _date(d['last_seen_at']),
         customerPinned: d['dest_source'] == 'customer',
+        courierName: d['courier_name'] as String?,
+        cashCollected: _num(d['cash_collected']),
       );
 
   Future<List<Delivery>> deliveries({required bool mine, required bool active}) async => _list(await _c.get(
@@ -93,11 +96,12 @@ class WorkspaceRemoteDataSource {
       .map((e) => _delivery(e as Map<String, dynamic>))
       .toList();
 
-  Future<Delivery> progress(String id, String status, String? note, GeoPoint? at) async =>
+  Future<Delivery> progress(String id, String status, String? note, GeoPoint? at, {double? cash}) async =>
       _delivery(await _c.post('/deliveries/$id/progress', body: <String, dynamic>{
         'status': status,
         if (note != null && status == 'delivered') 'proofNote': note,
         if (note != null && status == 'failed') 'failureReason': note,
+        if (cash != null && status == 'delivered') 'cashCollected': cash,
         if (at != null) 'lat': at.lat,
         if (at != null) 'lng': at.lng,
       }) as Map<String, dynamic>);
@@ -137,8 +141,8 @@ class WorkspaceRemoteDataSource {
       });
   Future<void> clockOut() => _c.post('/hr/attendance/clock-out', body: const <String, dynamic>{});
 
-  Future<List<LeaveRequest>> leave() async =>
-      _list(await _c.get('/hr/leave', query: const <String, String?>{'limit': '100'})).map((e) {
+  Future<List<LeaveRequest>> leave({String? status}) async =>
+      _list(await _c.get('/hr/leave', query: <String, String?>{'limit': '100', 'status': status})).map((e) {
         final Map<String, dynamic> l = e as Map<String, dynamic>;
         return LeaveRequest(
           id: l['id'] as String,
@@ -198,6 +202,7 @@ class WorkspaceRemoteDataSource {
     final List<dynamic> r = await Future.wait<dynamic>(<Future<dynamic>>[
       _c.get('/hr/employees/$id/documents'),
       _c.get('/hr/goals', query: <String, String?>{'employeeId': id}),
+      _c.get('/hr/reviews', query: <String, String?>{'employeeId': id}),
     ]);
     return MyHr(
       profile: EmployeeProfile(
@@ -214,15 +219,9 @@ class WorkspaceRemoteDataSource {
         annualLeaveDays: _num(me['annualLeaveDays']) ?? 0,
         sickLeaveDays: _num(me['sickLeaveDays']) ?? 0,
       ),
-      documents: _list(r[0]).map((e) {
-        final Map<String, dynamic> d = e as Map<String, dynamic>;
-        return HrDocument(
-            id: d['id'] as String,
-            title: d['title'] as String? ?? '',
-            category: d['category'] as String? ?? 'other',
-            createdAt: _date(d['createdAt']) ?? DateTime.now());
-      }).toList(),
+      documents: _list(r[0]).map((dynamic e) => hrDocumentFrom(e as Map<String, dynamic>)).toList(),
       goals: _list(r[1]).map((e) => _goal(e as Map<String, dynamic>)).toList(),
+      reviews: _list(r[2]).map((dynamic e) => hrReviewFrom(e as Map<String, dynamic>)).toList(),
     );
   }
 

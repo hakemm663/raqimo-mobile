@@ -22,6 +22,8 @@ import 'core/ui/rq_glass.dart';
 
 Future<void> main() async {
   StartupTrace.markProcessStart();
+  // The phone's log can be read with a cable: a store build writes nothing there.
+  if (kReleaseMode) debugPrint = (String? message, {int? wrapWidth}) {};
   final WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
 
   // Preserve the native splash until the initial session is resolved.

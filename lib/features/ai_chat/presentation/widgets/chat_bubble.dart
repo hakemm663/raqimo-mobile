@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 
 import '../../../../core/ui/ai_orb.dart';
+import '../../../../core/utils/web_link.dart';
 import 'answer_actions_bar.dart';
+import 'answer_chart_card.dart';
 import 'plan_card.dart';
 import 'source_chips.dart';
 import 'working_line.dart';
@@ -150,6 +152,9 @@ class _AssistantBubble extends StatelessWidget {
                 // ── 3. Answer ─────────────────────────────────────────────
                 if (message.content.isNotEmpty) _AnswerBody(text: message.content),
 
+                if (_isDone)
+                  for (final AnswerChart c in message.charts) AnswerChartCard(c),
+
                 // ── Aborted / error notices ───────────────────────────────
                 if (_isAborted) _NoticeText(l.aiAnswerAborted),
                 if (_isError && message.content.isEmpty) _NoticeText(l.aiAnswerError, isError: true),
@@ -219,13 +224,15 @@ class _AnswerBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool dark = Theme.of(context).brightness == Brightness.dark;
-    final MarkdownConfig config = dark
-        ? MarkdownConfig.darkConfig.copy(configs: <WidgetConfig>[
-            const PreConfig(textStyle: TextStyle(fontSize: 13)),
-          ])
-        : MarkdownConfig.defaultConfig.copy(configs: <WidgetConfig>[
-            const PreConfig(textStyle: TextStyle(fontSize: 13)),
-          ]);
+    final MarkdownConfig config = (dark ? MarkdownConfig.darkConfig : MarkdownConfig.defaultConfig).copy(
+      configs: <WidgetConfig>[
+        const PreConfig(textStyle: TextStyle(fontSize: 13)),
+        const LinkConfig(onTap: openWebLink),
+        // An answer can repeat text a customer wrote. A picture loads by itself, and its
+        // address could carry business data to a stranger, so only its label is shown.
+        ImgConfig(builder: (String url, Map<String, String> attributes) => Text(attributes['alt'] ?? '')),
+      ],
+    );
 
     return MarkdownWidget(
       data: text,

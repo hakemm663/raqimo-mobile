@@ -6,6 +6,7 @@ import 'data/datasources/orders_remote_data_source.dart';
 import 'data/repositories/orders_repository_impl.dart';
 import 'domain/repositories/orders_repository.dart';
 import 'domain/usecases/order_usecases.dart';
+import 'presentation/cubit/kitchen_cubit.dart';
 import 'presentation/cubit/new_order_cubit.dart';
 import 'presentation/cubit/order_detail_cubit.dart';
 import 'presentation/cubit/orders_cubit.dart';
@@ -23,5 +24,6 @@ void registerOrders(GetIt getIt) {
     ..registerFactory(() => OrdersCubit(getIt(), getIt(), getIt(), getIt(),
         saved: GetOrders(OrdersRepositoryImpl(OrdersRemoteDataSource(getIt<SavedCopyClient>())))))
     ..registerFactory(() => OrderDetailCubit(getIt(), getIt(), getIt(), getIt()))
+    ..registerFactory(() => KitchenCubit(getIt(), getIt(), getIt()))
     ..registerFactory(() => NewOrderCubit(getIt(), getIt()));
 }

@@ -1,4 +1,5 @@
 import '../../domain/entities/cashier_review.dart';
+import 'pos_shift_model.dart';
 
 double _d(Object? v) => v is num ? v.toDouble() : double.tryParse('${v ?? ''}') ?? 0;
 
@@ -6,7 +7,11 @@ double _d(Object? v) => v is num ? v.toDouble() : double.tryParse('${v ?? ''}') 
 /// are the money really received. The credit of an exchange is recorded as a
 /// payment but is not money, so it is left out.
 CashierReview cashierReviewFromJson(
-    {required List<dynamic> orders, required List<dynamic> payments, required List<dynamic> members}) {
+    {required List<dynamic> orders,
+    required List<dynamic> payments,
+    required List<dynamic> members,
+    List<dynamic> shifts = const <dynamic>[],
+    List<dynamic> returns = const <dynamic>[]}) {
   final Map<String, String?> names = <String, String?>{
     for (final Map<dynamic, dynamic> m in members.cast<Map<dynamic, dynamic>>())
       m['userId'] as String: m['fullName'] as String?,
@@ -57,6 +62,22 @@ CashierReview cashierReviewFromJson(
   sales.sort((CounterSale a, CounterSale b) => b.at.compareTo(a.at));
   return CashierReview(
     sales: sales,
+    shifts: <PosShiftModel>[
+      for (final Map<dynamic, dynamic> s in shifts.cast<Map<dynamic, dynamic>>())
+        PosShiftModel.fromJson(s.cast<String, dynamic>()),
+    ],
+    returns: <CounterReturn>[
+      for (final Map<dynamic, dynamic> x in returns.cast<Map<dynamic, dynamic>>())
+        CounterReturn(
+          orderId: x['order_id'] as String,
+          number: x['return_number'] as String? ?? '',
+          at: DateTime.parse(x['created_at'] as String).toLocal(),
+          total: _d(x['total']),
+          exchange: x['kind'] == 'exchange',
+          by: x['recorded_by_name'] as String?,
+          reason: x['reason'] as String?,
+        ),
+    ],
     byMethod: <({String method, double amount})>[
       for (final MapEntry<String, double> e in byMethod.entries) (method: e.key, amount: e.value)
     ]..sort((a, b) => b.amount.compareTo(a.amount)),

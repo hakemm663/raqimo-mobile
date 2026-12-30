@@ -3,6 +3,7 @@ import '../../../../core/error/error_messages.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/usecases/usecase.dart';
+import '../../domain/entities/provider_failure.dart';
 import '../../domain/usecases/sign_in_with_google.dart';
 import '../../domain/usecases/sign_up_with_email.dart';
 
@@ -45,15 +46,10 @@ class SignUpCubit extends Cubit<FormSubmissionState> {
     emit(const FormSubmitting());
     final result = await _signInWithGoogle(const NoParams());
     result.fold(
-      (Failure f) => emit(
-        FormFailure(
-          mapFailureToMessage(
-            f,
-            showAuthDebugMessage: true,
-            fallback: 'Could not sign in with Google.',
-          ),
-        ),
-      ),
+      (Failure f) {
+        final String? why = ProviderError.ofGoogle(f);
+        emit(why == null ? const FormIdle() : FormFailure(why));
+      },
       (_) => emit(const FormSuccess()),
     );
   }

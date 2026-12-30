@@ -15,7 +15,10 @@ import 'package:raqimo/core/theme/app_theme.dart';
 import 'package:raqimo/core/ui/ui.dart';
 import 'package:raqimo/features/crm/crm_di.dart';
 import 'package:raqimo/features/crm/data/models/crm_models.dart';
+import 'package:raqimo/features/crm/data/repositories/consent_repository_impl.dart';
+import 'package:raqimo/features/crm/domain/entities/consent.dart';
 import 'package:raqimo/features/crm/domain/entities/crm.dart';
+import 'package:raqimo/features/crm/domain/repositories/consent_repository.dart';
 import 'package:raqimo/features/crm/domain/entities/sales_overview.dart';
 import 'package:raqimo/features/crm/domain/repositories/crm_repository.dart';
 import 'package:raqimo/features/crm/sell_routes.dart';
@@ -202,6 +205,24 @@ class _Crm implements CrmRepository {
   Future<Either<Failure, Map<String, String>>> getPeople() async => right(<String, String>{'u': 'Sara'});
 }
 
+class _Consents implements ConsentRepository {
+  Consents now = <ConsentChannel, Consent>{
+    ConsentChannel.whatsapp: Consent(granted: true, at: DateTime(2026, 12, 12)),
+    ConsentChannel.messenger: Consent(granted: false, at: DateTime(2026, 12, 20), byStop: true),
+  };
+  final List<(ConsentChannel, bool)> saved = <(ConsentChannel, bool)>[];
+  Failure? fails;
+  @override
+  Future<Either<Failure, Consents>> get(String customerId) async => right(now);
+  @override
+  Future<Either<Failure, Consents>> add(String customerId, ConsentChannel channel, {required bool granted}) async {
+    if (fails case final Failure f) return left(f);
+    saved.add((channel, granted));
+    return right(
+        now = <ConsentChannel, Consent>{...now, channel: Consent(granted: granted, at: DateTime(2026, 12, 30))});
+  }
+}
+
 class _Business extends Cubit<BusinessContextState> implements BusinessContextCubit {
   _Business()
       : super(const BusinessContextLoaded(businessId: 'b', businessName: 'Sample', allBusinesses: <BusinessSummary>[]));
@@ -213,9 +234,10 @@ class _Business extends Cubit<BusinessContextState> implements BusinessContextCu
 
 class _Workspace implements WorkspaceRepository {
   Set<String> write = <String>{'crm', 'invoices'};
+  WorkRole role = WorkRole.owner;
   @override
-  Future<Either<Failure, WorkspaceAccess>> access() async => right(
-      WorkspaceAccess(role: WorkRole.owner, businessName: 'Sample', modules: const <String>{'crm'}, writable: write));
+  Future<Either<Failure, WorkspaceAccess>> access() async =>
+      right(WorkspaceAccess(role: role, businessName: 'Sample', modules: const <String>{'crm'}, writable: write));
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
@@ -275,13 +297,16 @@ void main() {
   final GetIt g = GetIt.instance;
   late _Crm crm;
   late _Workspace workspace;
+  late _Consents consents;
   setUpAll(_loadFonts);
   setUp(() async {
     await g.reset();
     crm = _Crm();
     workspace = _Workspace();
+    consents = _Consents();
     g
       ..registerSingleton<CrmRepository>(crm)
+      ..registerSingleton<ConsentRepository>(consents)
       ..registerSingleton<BusinessContextCubit>(_Business())
       ..registerSingleton(GetWorkspaceAccess(workspace));
     registerCrmUseCases(g);
@@ -307,6 +332,64 @@ void main() {
   }
 
   Future<void> rest(WidgetTester tester) => tester.pumpAndSettle(const Duration(seconds: 5));
+
+  group('offers', () {
+    Finder switchOf(String channel) => find.descendant(
+        of: find.ancestor(of: find.text(channel), matching: find.byType(MergeSemantics)).first,
+        matching: find.byType(Switch));
+
+    test('the newest answer counts, and a stop is known', () {
+      final Consents c = consentsFromJson(<String, dynamic>{
+        'latest': <String, dynamic>{},
+        'history': <dynamic>[
+          for (final (String ch, bool yes, String source, String at) in <(String, bool, String, String)>[
+            ('whatsapp', false, 'opt_out', '2026-12-20T10:00:00Z'),
+            ('whatsapp', true, 'in_person', '2026-12-10T10:00:00Z'),
+            ('email', true, 'form', '2026-12-01T10:00:00Z'),
+            ('sms', true, 'form', '2026-12-01T10:00:00Z'),
+          ])
+            <String, dynamic>{'channel': ch, 'granted': yes, 'source': source, 'created_at': at},
+        ],
+      });
+      expect(c.keys, <ConsentChannel>[ConsentChannel.whatsapp, ConsentChannel.email]);
+      expect((c[ConsentChannel.whatsapp]!.granted, c[ConsentChannel.whatsapp]!.byStop), (false, true));
+    });
+
+    testWidgets('a yes is saved, and a customer who wrote stop is asked about first', (WidgetTester tester) async {
+      await _pump(tester, '/people/c1');
+      await tester.scrollUntilVisible(find.text('Email'), 200, scrollable: find.byType(Scrollable).first);
+      await tester.pumpAndSettle();
+      expect(find.text('Said yes · Dec 12, 2026'), findsOneWidget);
+      expect(find.text('Wrote "stop" · Dec 20, 2026'), findsOneWidget);
+      await _save(tester, 'consent_en');
+      await tap(tester, switchOf('Messenger'));
+      expect(consents.saved, isEmpty);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(consents.saved, isEmpty);
+      await tap(tester, switchOf('Messenger'));
+      await tester.tap(find.text('They said yes'));
+      await tester.pumpAndSettle();
+      expect(consents.saved, <(ConsentChannel, bool)>[(ConsentChannel.messenger, true)]);
+      await rest(tester);
+      consents.fails = const NetworkFailure();
+      await tap(tester, switchOf('Email'));
+      expect(tester.widget<Switch>(switchOf('Email')).value, isFalse);
+      await rest(tester);
+    });
+
+    testWidgets('who may not edit sees it, another role does not', (WidgetTester tester) async {
+      workspace.write = <String>{};
+      await _pump(tester, '/people/c1', lang: 'ar', mode: ThemeMode.light, text: 1.6);
+      await tester.scrollUntilVisible(find.text('ماسنجر'), 200, scrollable: find.byType(Scrollable).first);
+      expect(tester.widget<Switch>(switchOf('ماسنجر')).onChanged, isNull);
+      await _save(tester, 'consent_ar');
+      workspace.role = WorkRole.viewer;
+      await tester.pumpWidget(const SizedBox());
+      await _pump(tester, '/people/c1');
+      expect(find.text('Offers and news', skipOffstage: false), findsNothing);
+    });
+  });
 
   test('reads what the server sends', () {
     final Deal d = dealFromJson(<String, dynamic>{
@@ -478,6 +561,7 @@ void main() {
     expect(crm.calls, <String>['done f1', 'later f2 3']);
     await rest(tester);
     await tap(tester, t('Send samples'));
+    await tester.scrollUntilVisible(find.text('History'), 200, scrollable: find.byType(Scrollable).first);
     expect(find.text('History'), findsOneWidget);
   });
 

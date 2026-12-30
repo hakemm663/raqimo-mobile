@@ -1,7 +1,7 @@
 name: raqimo
 description: "Raqimo (رقيمو) — your business accountant in your pocket."
 publish_to: 'none'
-version: 2.1.0+11
+version: 2.2.0+12
 
 environment:
   # The lower bound is also the language version: raising it past 3.6 reformats
@@ -63,6 +63,8 @@ dependencies:
   intl: ^0.20.3
   maplibre_gl: ^0.28.1
   markdown_widget: ^2.3.2
+  video_player: ^2.14.1
+  quick_actions: ^1.1.1
 
 dev_dependencies:
   flutter_driver:
@@ -73,6 +75,7 @@ dev_dependencies:
     sdk: flutter
   integration_test:
     sdk: flutter
+  pq_audit: ^0.1.2
   visibility_detector: ^0.4.0
 
 flutter:

@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../accounts/presentation/pages/accounts_page.dart';
+import '../channels/presentation/pages/ads_page.dart';
+import '../channels/presentation/pages/channels_page.dart';
+import '../../core/share/shared_inbox.dart';
 import '../../core/router/page_transition.dart';
 import '../orders/presentation/pages/new_order_page.dart';
 import '../orders/presentation/pages/order_detail_page.dart';
 import '../orders/presentation/pages/orders_page.dart';
+import '../posts/presentation/pages/composer_page.dart';
+import '../posts/presentation/pages/post_results_page.dart';
+import '../posts/presentation/pages/posts_page.dart';
 import '../pos/presentation/pages/cashier_page.dart';
 import '../pos/presentation/pages/cashier_review_page.dart';
 import 'presentation/pages/companies_page.dart';
@@ -20,6 +27,9 @@ import '../proposals/domain/entities/proposal.dart';
 import '../proposals/presentation/pages/proposal_form_page.dart';
 import '../proposals/presentation/pages/proposal_page.dart';
 import '../proposals/presentation/pages/proposals_page.dart';
+import '../orders/presentation/pages/kitchen_page.dart';
+import '../purchasing/presentation/pages/purchase_order_page.dart';
+import '../purchasing/presentation/pages/purchasing_page.dart';
 import '../stock/presentation/pages/stock_page.dart';
 import 'domain/entities/crm.dart';
 
@@ -40,6 +50,21 @@ final List<RouteBase> sellRoutes = <RouteBase>[
     path: StockPage.routeName,
     pageBuilder: (BuildContext context, GoRouterState state) =>
         fadeSlidePage(context: context, state: state, child: const StockPage()),
+  ),
+  GoRoute(
+    path: KitchenPage.routeName,
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: const KitchenPage()),
+  ),
+  GoRoute(
+    path: '/purchasing',
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: const PurchasingPage()),
+  ),
+  GoRoute(
+    path: '/purchasing/:id',
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: PurchaseOrderPage(orderId: state.pathParameters['id']!)),
   ),
   GoRoute(
     path: DealsPage.routeName,
@@ -105,8 +130,63 @@ final List<RouteBase> sellRoutes = <RouteBase>[
   ),
   GoRoute(
     path: '/messages/:id',
+    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
+        context: context,
+        state: state,
+        child: ChatPage(
+            chatId: state.pathParameters['id']!, reply: state.extra is String ? state.extra! as String : null)),
+  ),
+  GoRoute(
+    path: '/channels',
     pageBuilder: (BuildContext context, GoRouterState state) =>
-        fadeSlidePage(context: context, state: state, child: ChatPage(chatId: state.pathParameters['id']!)),
+        fadeSlidePage(context: context, state: state, child: const ChannelsPage()),
+  ),
+  GoRoute(
+    path: '/accounts',
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: const AccountsPage()),
+  ),
+  GoRoute(
+    path: '/ads',
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: const AdsPage()),
+  ),
+  GoRoute(
+    path: '/posts',
+    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
+      context: context,
+      state: state,
+      child: PostsPage(
+        tab: PostsTab.values.asNameMap()[state.uri.queryParameters['tab']],
+        commentId: state.uri.queryParameters['comment'],
+        postId: state.uri.queryParameters['post'],
+        reply: state.extra is String ? state.extra! as String : null,
+        shared: state.extra is SharedFile ? state.extra! as SharedFile : null,
+      ),
+    ),
+  ),
+  GoRoute(
+    path: '/posts/new',
+    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
+      context: context,
+      state: state,
+      child: switch (state.extra) {
+        final ComposerStart start => ComposerPage(start),
+        _ => const PostsPage(),
+      },
+    ),
+  ),
+  GoRoute(
+    path: '/posts/results',
+    // Without the post it was opened from there is only the list.
+    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
+      context: context,
+      state: state,
+      child: switch (state.extra) {
+        final ShownPost shown => PostResultsPage(shown),
+        _ => const PostsPage(tab: PostsTab.results),
+      },
+    ),
   ),
   GoRoute(
     path: '/orders',

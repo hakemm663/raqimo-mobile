@@ -1,14 +1,19 @@
 import '../../../core/api/backend_api_client.dart';
+import '../../../core/api/signed_upload.dart';
+import '../../workspace/data/hr_mapper.dart';
 import '../../workspace/domain/entities/workspace_entities.dart';
 import '../domain/entities/employee.dart';
+import '../domain/entities/hr_file.dart';
+import '../domain/entities/new_review.dart';
 import 'employee_mapper.dart';
 
 /// Manager-facing per-employee REST calls. Throws [BackendApiException];
 /// the repository maps it to a Failure.
 /// Paths confirmed in hr-people.controller.ts and hr.controller.ts.
 class EmployeeRemoteDataSource {
-  const EmployeeRemoteDataSource(this._c);
+  const EmployeeRemoteDataSource(this._c, {SignedUpload upload = signedUpload}) : _upload = upload;
   final BackendApiClient _c;
+  final SignedUpload _upload;
 
   static List<dynamic> _list(dynamic d) =>
       d is List ? d : ((d as Map<String, dynamic>)['data'] as List<dynamic>? ?? const <dynamic>[]);
@@ -42,16 +47,46 @@ class EmployeeRemoteDataSource {
       ).map((dynamic e) => employeeDayFrom(e as Map<String, dynamic>)).toList();
 
   /// GET /hr/employees/:id/documents
-  Future<List<HrDocument>> documents(String id) async =>
-      _list(await _c.get('/hr/employees/$id/documents')).map((dynamic e) {
-        final Map<String, dynamic> d = e as Map<String, dynamic>;
-        return HrDocument(
-          id: d['id'] as String,
-          title: d['title'] as String? ?? '',
-          category: d['category'] as String? ?? 'other',
-          createdAt: _date(d['createdAt']) ?? DateTime.now(),
-        );
-      }).toList();
+  Future<List<HrDocument>> documents(String id) async => _list(await _c.get('/hr/employees/$id/documents'))
+      .map((dynamic e) => hrDocumentFrom(e as Map<String, dynamic>))
+      .toList();
+
+  /// A place for the file, the file, then the document that points at it.
+  Future<void> addDocument(String id, NewHrDocument d) async {
+    final Map<String, dynamic> slot = await _c.post('/hr/documents/upload-url', body: <String, dynamic>{
+      'employeeId': id,
+      'contentType': d.file.contentType,
+    }) as Map<String, dynamic>;
+    final String path = slot['storagePath'] as String;
+    await _upload(
+      bucket: 'hr-documents',
+      path: path,
+      token: slot['token'] as String,
+      bytes: d.file.bytes,
+      contentType: d.file.contentType,
+    );
+    await _c.post('/hr/employees/$id/documents', body: <String, dynamic>{
+      'title': d.title.trim(),
+      'category': d.category,
+      'storagePath': path,
+      if (d.expiresOn case final DateTime day) 'expiresOn': _day(day),
+    });
+  }
+
+  /// GET /hr/reviews?employeeId=:id, newest first.
+  Future<List<HrReview>> reviews(String employeeId) async =>
+      _list(await _c.get('/hr/reviews', query: <String, String?>{'employeeId': employeeId}))
+          .map((dynamic e) => hrReviewFrom(e as Map<String, dynamic>))
+          .toList();
+
+  /// POST /hr/reviews
+  Future<void> addReview(String employeeId, NewReview r) async => _c.post('/hr/reviews', body: <String, dynamic>{
+        'employeeId': employeeId,
+        'period': r.period.trim(),
+        'rating': r.rating,
+        if (r.strengths.trim().isNotEmpty) 'strengths': r.strengths.trim(),
+        if (r.improvements.trim().isNotEmpty) 'improvements': r.improvements.trim(),
+      });
 
   /// GET /hr/goals?employeeId=:id
   Future<List<HrGoal>> goals(String employeeId) async =>

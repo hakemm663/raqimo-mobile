@@ -16,7 +16,8 @@ class _FakeRepo implements WorkspaceRepository {
   }
 
   @override
-  Future<Either<Failure, Delivery>> deliveryProgress(String id, String status, {String? note, GeoPoint? at}) async {
+  Future<Either<Failure, Delivery>> deliveryProgress(String id, String status,
+      {String? note, GeoPoint? at, double? cash}) async {
     calls.add('progress:$status:${note ?? ''}');
     return right(Delivery(id: id, status: status));
   }
@@ -64,9 +65,9 @@ void main() {
 
   test('A failed delivery needs a reason; delivered does not', () async {
     final UpdateDeliveryProgress uc = UpdateDeliveryProgress(repo);
-    final Either<Failure, Delivery> noReason = await uc((id: 'd', status: 'failed', note: ' ', at: null));
+    final Either<Failure, Delivery> noReason = await uc((id: 'd', status: 'failed', note: ' ', at: null, cash: null));
     expect(noReason.getLeft().toNullable(), isA<ValidationFailure>());
-    expect((await uc((id: 'd', status: 'delivered', note: null, at: null))).isRight(), isTrue);
+    expect((await uc((id: 'd', status: 'delivered', note: null, at: null, cash: null))).isRight(), isTrue);
     expect(repo.calls, <String>['progress:delivered:']);
   });
 

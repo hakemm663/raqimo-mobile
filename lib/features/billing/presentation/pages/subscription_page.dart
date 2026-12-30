@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' show Either;
-import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/utils/web_link.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/error/failure_text.dart';
 import '../../../../core/error/failures.dart';
@@ -82,7 +82,7 @@ class _SubscriptionViewState extends State<_SubscriptionView> {
     await r.fold(
       (Failure f) async => AppSnackbar.error(context, failureText(l, f)),
       (String url) async {
-        final bool opened = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+        final bool opened = await openWebLink(url);
         if (!opened && mounted) AppSnackbar.error(context, l.subCouldNotOpenPayment);
       },
     );

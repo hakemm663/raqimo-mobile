@@ -51,6 +51,7 @@ abstract final class AppColors {
   static const Color negative = Color(0xFFF43F5E); // rose-500
   static const Color negativeLight = Color(0xFFFB7185); // rose-400
   static const Color warning = Color(0xFFD97706); // amber — cost or warning
+  static const Color lateFill = Color(0xFFB45309); // amber-700: white text on it stays readable
   static const Color info = Color(0xFF1FA6C9); // brand teal (v2: no indigo)
   static const Color whatsApp = Color(0xFF25D366); // WhatsApp brand green
 
