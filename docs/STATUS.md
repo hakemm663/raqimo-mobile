@@ -1,6 +1,6 @@
-# Status (26 Dec 2026)
+# Status (30 Dec 2026)
 
-Version 2.0.0, in review for `development`. Checks: `.github/workflows/ci.yml`. The way to testers and the store: `RELEASE.md`.
+Version 2.2.0 on `feat/mobile-security`, not pushed. Checks: `.github/workflows/ci.yml`. The way to testers and the store: `RELEASE.md`.
 
 ## Done
 - New design kit, brand bar, floating bottom bar, Home, Sales, invoice detail, courier Deliveries with map, clock-in on site and off site.
@@ -56,6 +56,15 @@ The bottom bar (`rq_nav_bar.dart`) shows icons; a title pops up and fades. Slide
 ## 30 Dec: Accounts
 
 Overview, four reports, journal and closing for owner, admin and accountant. The Excel and PDF files are made on the phone (`core/utils/xlsx.dart`, `core/utils/picture_pdf.dart`), with the sheets, columns and names of the website. The PDF holds pictures of its pages, because the Arabic font lacks the letter shapes a PDF library needs: Arabic is right, but its text cannot be selected. Not on the phone yet: writing an entry, opening balances, closing a year.
+
+### The rest of 2.2 (30 Dec)
+- **Posts** (`features/posts`): post, Reel and Story with a cut and a cover, now or planned, calendar, comments, results, WhatsApp Status. A picture or video uploads while the phone is locked.
+- **Purchasing** (`features/purchasing`), **Kitchen** (`features/kitchen`, a step is sent after 5 s so it can be undone), **Waiting for you** (`features/approvals`), live view, repeating invoices, consent for offers per channel.
+- **Raqimo AI**: bars under an answer, shared as a table or a PDF.
+- **Phone**: links to `app.raqmio.com/app/…`, sharing into Raqimo, four shortcuts on the icon, answers and approvals from a notification, unsent chat text is kept. `full_screen_routes_test.dart` opens every page on a 320 px phone with text twice as large.
+- **Push**: the phone registers with its Firebase installation ID. Signed out or switched off in Settings it is taken off Firebase too, also without a line.
+- Waits for others: website files for the links and server fields for notifications (`BACKEND_REQUESTS.md`); Apple account for push, links and the Share Extension on iPhone.
+- Not tried on a real phone: publishing, chats, comments, WhatsApp Status, scanner, Google sign-in, answers from a notification.
 
 ## Decisions
 - Checked against 50 official guides and packages (25 Dec). Architecture stays: Cubit, get_it, go_router, repositories, no code generation, no second state library.

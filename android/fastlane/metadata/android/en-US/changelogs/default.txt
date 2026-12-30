@@ -1,8 +1,8 @@
-A new Raqimo.
-• New design, dark and light
-• Invoices rebuilt: faster to create, easier to follow
-• WhatsApp, Instagram and Messenger in one inbox
-• Cashier, stock, orders and deliveries
-• Attendance, leave and tasks for your team
-• Raqimo AI answers from your own numbers
-• Reports that show what came in, went out and is left
+• Accounts: profit, balance sheet and journal, as Excel or PDF for your accountant
+• Posts, Reels and Stories for Facebook and Instagram: publish or plan them
+• Read and answer comments, see how each post did
+• Purchasing: what to buy, orders to suppliers, deliveries
+• A kitchen screen for restaurants
+• "Waiting for you": approve leave and requests in one place
+• Hold the app icon for a new invoice or expense
+• Clearer with large text, and many fixes

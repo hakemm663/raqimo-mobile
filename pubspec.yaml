@@ -1,7 +1,7 @@
 name: raqimo
 description: "Raqimo (رقيمو) — your business accountant in your pocket."
 publish_to: 'none'
-version: 2.1.0+11
+version: 2.2.0+12
 
 environment:
   # The lower bound is also the language version: raising it past 3.6 reformats
