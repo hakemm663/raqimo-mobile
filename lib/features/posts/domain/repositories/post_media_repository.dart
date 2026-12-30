@@ -30,6 +30,13 @@ abstract interface class PostMediaRepository {
   Future<Either<Failure, String>> sendPicture(List<int> jpeg);
   Future<void> stop();
 
+  /// A copy of a post's picture or video on this phone, to give to another app.
+  Future<Either<Failure, StatusFile>> fetch(String url);
+
+  /// False when WhatsApp is not on this phone, or can only be reached through
+  /// the phone's share window.
+  Future<bool> openWhatsApp({StatusFile? file, String? text});
+
   /// Whether a video really arrived at [url].
   Future<bool> isThere(String url);
 }

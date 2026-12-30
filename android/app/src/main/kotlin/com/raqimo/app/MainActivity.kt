@@ -18,6 +18,7 @@ class MainActivity : FlutterActivity() {
             if (call.method == "scan") scanner.scan(result) else result.notImplemented()
         }
         postMedia.listen(flutterEngine.dartExecutor.binaryMessenger)
+        WhatsAppStatus(this).listen(flutterEngine.dartExecutor.binaryMessenger)
         shared.listen(flutterEngine.dartExecutor.binaryMessenger)
     }
 

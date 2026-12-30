@@ -41,8 +41,9 @@ void registerPosts(GetIt getIt) {
     ..registerLazySingleton(() => WritePost(getIt()))
     ..registerLazySingleton(() => UnfinishedPosts(getIt(), getIt()))
     ..registerLazySingleton(() => PrepareMedia(getIt()))
+    ..registerLazySingleton(() => ShareToStatus(getIt()))
     ..registerLazySingleton(() => SendMedia(getIt()))
-    ..registerFactory(() => PostsCubit(getIt(), getIt(), getIt(), getIt()))
+    ..registerFactory(() => PostsCubit(getIt(), getIt(), getIt(), getIt(), getIt()))
     ..registerFactoryParam<ComposerCubit, List<String>, SocialPost?>((List<String> channels, SocialPost? post) =>
         ComposerCubit(getIt(), getIt(), getIt(), getIt(), channels: channels, post: post));
 }

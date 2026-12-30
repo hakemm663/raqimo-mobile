@@ -183,6 +183,9 @@ List<PostProblem> postProblems({
   ];
 }
 
+/// A picture or video on this phone that goes to a WhatsApp Status.
+typedef StatusFile = ({String path, String type});
+
 /// A post that was being made: kept on the phone while the person writes.
 class UnfinishedPost {
   const UnfinishedPost({

@@ -43,6 +43,17 @@ class PostMediaDevice {
         .invokeMethod<void>('upload', <String, dynamic>{'path': path, 'url': url, 'type': type, 'title': title});
   }
 
+  /// Only Android can open WhatsApp with a file; an iPhone has its share window.
+  Future<bool> openWhatsApp(String? path, String? type, String? text) async {
+    try {
+      return await const MethodChannel('raqimo/status')
+              .invokeMethod<bool>('open', <String, dynamic>{'path': path, 'type': type, 'text': text}) ??
+          false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
   Future<void> stop() => _channel.invokeMethod<void>('stop');
 
   void _listen(String work, OnPart onPart) {

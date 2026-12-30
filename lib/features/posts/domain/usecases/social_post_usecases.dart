@@ -102,3 +102,17 @@ class SendMedia {
       _repository.sendVideo(video, title: title, onPart: onPart, onAddress: onAddress);
   Future<void> stop() => _repository.stop();
 }
+
+/// Gives a post to WhatsApp, where the person puts it in their Status.
+class ShareToStatus {
+  const ShareToStatus(this._repository);
+  final PostMediaRepository _repository;
+
+  /// Null for a post that is only text.
+  Future<Either<Failure, StatusFile?>> file(SocialPost p) async {
+    final String? url = p.mediaUrl;
+    return url == null ? right(null) : (await _repository.fetch(url)).map((StatusFile f) => f);
+  }
+
+  Future<bool> open(StatusFile? file, String? text) => _repository.openWhatsApp(file: file, text: text);
+}

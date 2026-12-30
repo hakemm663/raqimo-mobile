@@ -15,6 +15,7 @@ import 'package:raqimo/features/posts/data/post_activity_repository_impl.dart';
 import 'package:raqimo/features/posts/data/social_post_remote_data_source.dart';
 import 'package:raqimo/features/posts/data/social_post_repository_impl.dart';
 import 'package:raqimo/features/posts/domain/entities/post_activity.dart';
+import 'package:raqimo/features/posts/domain/repositories/post_media_repository.dart';
 import 'package:raqimo/features/posts/domain/usecases/post_activity_usecases.dart';
 import 'package:raqimo/features/posts/domain/usecases/social_post_usecases.dart';
 import 'package:raqimo/features/posts/presentation/cubit/post_activity_cubits.dart';
@@ -131,6 +132,8 @@ class _Access extends Fake implements GetWorkspaceAccess {
       right(WorkspaceAccess(role: role, businessName: 'Oak', modules: const <String>{}, writable: const <String>{}));
 }
 
+class _NoMedia extends Fake implements PostMediaRepository {}
+
 void main() {
   late _Server server;
 
@@ -169,7 +172,9 @@ void main() {
               BlocProvider<PostsCubit>(create: (_) {
                 final SocialPostRepositoryImpl posts =
                     SocialPostRepositoryImpl(SocialPostRemoteDataSource(server), SnapshotStore.memory());
-                return PostsCubit(_Access(role), GetPosts(posts), WritePost(posts), RemovePost(posts))..load();
+                return PostsCubit(
+                    _Access(role), GetPosts(posts), WritePost(posts), RemovePost(posts), ShareToStatus(_NoMedia()))
+                  ..load();
               }),
             ],
             child: PostsView(tab: tab, commentId: commentId, reply: reply),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fpdart/fpdart.dart' show Either;
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/error/failure_text.dart';
 import '../../../../core/error/failures.dart';
@@ -7,6 +9,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/utils/share_origin.dart';
 import '../../../../core/utils/text_direction.dart';
 import '../../../../core/utils/web_link.dart';
 import '../../../../core/widgets/app_snackbar.dart';
@@ -118,7 +121,7 @@ class _PostSheet extends StatefulWidget {
   State<_PostSheet> createState() => _PostSheetState();
 }
 
-enum _Work { publish, remove }
+enum _Work { publish, status, remove }
 
 class _PostSheetState extends State<_PostSheet> {
   _Work? _busy;
@@ -144,6 +147,36 @@ class _PostSheetState extends State<_PostSheet> {
     _start(_Work.publish);
     final Either<Failure, SocialPost> r = await widget.cubit.publish(widget.post);
     if (mounted) r.fold(_fail, (SocialPost p) => Navigator.of(context).pop(p));
+  }
+
+  /// WhatsApp lets only a person post a Status, so nobody says "published" here.
+  Future<void> _toStatus() async {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final Rect from = shareOrigin(context);
+    _start(_Work.status);
+    final Either<Failure, StatusFile?> r = await widget.cubit.statusFile(widget.post);
+    if (!mounted) return;
+    if (r.getLeft().toNullable() case final Failure f) return _fail(f);
+    final StatusFile? file = r.toNullable();
+    final String? text = widget.post.caption;
+    // WhatsApp drops the text that comes with a file on some phones.
+    if (text != null) await Clipboard.setData(ClipboardData(text: text));
+    bool opened = await widget.cubit.openWhatsApp(file, text);
+    if (!opened) {
+      try {
+        final ShareResult s = await SharePlus.instance.share(ShareParams(
+          files: file == null ? null : <XFile>[XFile(file.path, mimeType: file.type)],
+          text: file == null ? text : null,
+          sharePositionOrigin: from,
+        ));
+        opened = s.status == ShareResultStatus.success && s.raw.toLowerCase().contains('whatsapp');
+      } catch (_) {
+        if (mounted) _fail(const UnknownFailure());
+        return;
+      }
+    }
+    if (!mounted) return;
+    opened ? Navigator.of(context).pop(l.stsOpened) : setState(() => _busy = null);
   }
 
   Future<void> _remove() async {
@@ -208,6 +241,17 @@ class _PostSheetState extends State<_PostSheet> {
           loading: _busy == _Work.publish,
           onPressed: idle ? _publish : null,
         ),
+      ],
+      if (p.mediaUrl != null || p.caption != null) ...<Widget>[
+        const SizedBox(height: AppSpacing.md),
+        RqButton.secondary(
+          label: l.stsShare,
+          svg: 'assets/icons/whatsapp.svg',
+          loading: _busy == _Work.status,
+          onPressed: idle ? _toStatus : null,
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(p.caption == null ? l.stsHintNoText : l.stsHint, style: small),
       ],
       if (widget.canWrite) ...<Widget>[
         const SizedBox(height: AppSpacing.sm),

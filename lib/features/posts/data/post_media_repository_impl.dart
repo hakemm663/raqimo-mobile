@@ -64,6 +64,43 @@ class PostMediaRepositoryImpl implements PostMediaRepository {
         return to.publicUrl;
       });
 
+  static const Map<String, String> _endings = <String, String>{
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp',
+    'video/mp4': 'mp4',
+    'video/quicktime': 'mov',
+  };
+
+  @override
+  Future<Either<Failure, StatusFile>> fetch(String url) => _guard(() async {
+        final Uri from = Uri.parse(url);
+        if (!from.isScheme('https')) throw PlatformException(code: 'unreadable');
+        final Directory folder = Directory('${Directory.systemTemp.path}/status');
+        try {
+          final http.Response r = await _http.get(from).timeout(const Duration(minutes: 2));
+          if (r.statusCode != 200) throw BackendApiException(r.statusCode, 'file answered ${r.statusCode}');
+          final String type = r.headers['content-type']?.split(';').first.trim() ?? '';
+          final String? ending = _endings[type];
+          if (ending == null) throw PlatformException(code: 'unreadable');
+          // Only the newest one stays on the phone.
+          if (folder.existsSync()) await folder.delete(recursive: true);
+          await folder.create(recursive: true);
+          final File file = File('${folder.path}/raqimo-status.$ending');
+          await file.writeAsBytes(r.bodyBytes, flush: true);
+          return (path: file.path, type: type);
+        } on TimeoutException {
+          throw const BackendApiException(0, 'file timed out', isNetwork: true);
+        } on SocketException catch (e) {
+          throw BackendApiException(0, e.message, isNetwork: true);
+        } on http.ClientException catch (e) {
+          throw BackendApiException(0, e.message, isNetwork: true);
+        }
+      });
+
+  @override
+  Future<bool> openWhatsApp({StatusFile? file, String? text}) => _device.openWhatsApp(file?.path, file?.type, text);
+
   @override
   Future<bool> isThere(String url) async {
     try {

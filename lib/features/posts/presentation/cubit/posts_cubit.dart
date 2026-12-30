@@ -13,10 +13,11 @@ typedef PostsData = ({List<SocialPost> posts, bool canWrite, bool canPublish});
 
 /// The posts of the business. While Meta prepares one, it looks again by itself.
 class PostsCubit extends LoadCubit<PostsData> {
-  PostsCubit(super.access, this._get, this._write, this._remove);
+  PostsCubit(super.access, this._get, this._write, this._remove, this._share);
   final GetPosts _get;
   final WritePost _write;
   final RemovePost _remove;
+  final ShareToStatus _share;
 
   static const Duration again = Duration(seconds: 10);
   Timer? _timer;
@@ -45,6 +46,11 @@ class PostsCubit extends LoadCubit<PostsData> {
     if (!isClosed) unawaited(load(quiet: true));
     return r;
   }
+
+  Future<Either<Failure, StatusFile?>> statusFile(SocialPost p) => _share.file(p);
+
+  /// False when the phone's share window has to do it.
+  Future<bool> openWhatsApp(StatusFile? file, String? text) => _share.open(file, text);
 
   /// Null when it is gone.
   Future<Failure?> remove(SocialPost p) async {

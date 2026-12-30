@@ -157,6 +157,18 @@ class _Phone implements PostMediaRepository {
     return right('https://cdn.example/p$pictures.jpg');
   }
 
+  /// What WhatsApp got; null [whatsApp] when it is not on this phone.
+  final List<(String?, String?)> whatsApp = <(String?, String?)>[];
+  bool fileThere = true;
+  @override
+  Future<Either<Failure, StatusFile>> fetch(String url) async =>
+      fileThere ? right((path: '/tmp/s.jpg', type: 'image/jpeg')) : left(const NetworkFailure());
+  @override
+  Future<bool> openWhatsApp({StatusFile? file, String? text}) async {
+    whatsApp.add((file?.path, text));
+    return true;
+  }
+
   @override
   Future<void> stop() async => stops++;
   @override
@@ -235,7 +247,9 @@ void main() {
               BlocProvider<CommentsCubit>(
                   create: (_) => CommentsCubit(_Access(role), GetComments(activity), AnswerComment(activity))..load()),
               BlocProvider<PostsCubit>(
-                  create: (_) => PostsCubit(_Access(role), GetPosts(repo), WritePost(repo), RemovePost(repo))..load()),
+                  create: (_) => PostsCubit(
+                      _Access(role), GetPosts(repo), WritePost(repo), RemovePost(repo), ShareToStatus(device))
+                    ..load()),
             ],
             child: PostsView(postId: postId, shared: shared),
           ),
@@ -436,6 +450,47 @@ void main() {
     await tester.pump(PostsCubit.again);
     await tester.pumpAndSettle(const Duration(seconds: 5));
     expect(find.text('Published'), findsOneWidget);
+  });
+
+  testWidgets('a post goes to WhatsApp with its text copied, and nobody says published', (WidgetTester tester) async {
+    phone(tester, const Size(390, 1200));
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (MethodCall c) async {
+      if (c.method == 'Clipboard.setData') copied = (c.arguments as Map<Object?, Object?>)['text'] as String?;
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    server.posts['p1'] = _post('p1', 'draft')..['media_url'] = 'https://cdn.example/a.jpg';
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('New oak table'));
+    await tester.pumpAndSettle();
+    device.fileThere = false;
+    await tester.tap(find.text('Share to WhatsApp Status'));
+    await tester.pumpAndSettle();
+    expect(device.whatsApp, isEmpty);
+    device.fileThere = true;
+    await tester.tap(find.text('Share to WhatsApp Status'));
+    await tester.pumpAndSettle();
+    expect(device.whatsApp, <(String?, String?)>[('/tmp/s.jpg', 'New oak table')]);
+    expect(copied, 'New oak table');
+    expect(find.text('Opened in WhatsApp'), findsOneWidget);
+    expect(find.text('Published'), findsNothing);
+    expect(server.sent, isEmpty);
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
+  test('only a picture or video of a safe address is copied to the phone', () async {
+    PostMediaRepositoryImpl media(int status, String type) => PostMediaRepositoryImpl(
+        SocialPostRemoteDataSource(server),
+        PostMediaDevice(),
+        MockClient(
+            (http.Request r) async => http.Response('x', status, headers: <String, String>{'content-type': type})));
+    final StatusFile f = (await media(200, 'video/mp4').fetch('https://cdn.example/v.mp4')).toNullable()!;
+    expect((f.path.endsWith('/status/raqimo-status.mp4'), f.type), (true, 'video/mp4'));
+    expect((await media(200, 'text/html').fetch('https://cdn.example/v.mp4')).isLeft(), isTrue);
+    expect((await media(404, 'video/mp4').fetch('https://cdn.example/v.mp4')).isLeft(), isTrue);
+    expect((await media(200, 'video/mp4').fetch('http://cdn.example/v.mp4')).isLeft(), isTrue);
   });
 
   testWidgets('of a long film only the chosen part goes out', (WidgetTester tester) async {
