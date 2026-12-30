@@ -1,6 +1,6 @@
 # Status (30 Dec 2026)
 
-Version 2.2.0 on `feat/mobile-security`, not pushed. Checks: `.github/workflows/ci.yml`. The way to testers and the store: `RELEASE.md`.
+Version 2.2.0, in review for `development`. Checks: `.github/workflows/ci.yml`. The way to testers and the store: `RELEASE.md`.
 
 ## Done
 - New design kit, brand bar, floating bottom bar, Home, Sales, invoice detail, courier Deliveries with map, clock-in on site and off site.
