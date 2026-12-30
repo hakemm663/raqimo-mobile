@@ -36,6 +36,14 @@ import UserNotifications
     ).setMethodCallHandler { [scanner] call, result in
       call.method == "scan" ? scanner.scan(result) : result(FlutterMethodNotImplemented)
     }
+    // The kitchen stays readable all day.
+    FlutterMethodChannel(
+      name: "raqimo/screen", binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    ).setMethodCallHandler { call, result in
+      guard call.method == "awake" else { return result(FlutterMethodNotImplemented) }
+      UIApplication.shared.isIdleTimerDisabled = call.arguments as? Bool ?? false
+      result(nil)
+    }
     postMedia.listen(engineBridge.applicationRegistrar.messenger())
     SharedInbox.listen(engineBridge.applicationRegistrar.messenger())
   }

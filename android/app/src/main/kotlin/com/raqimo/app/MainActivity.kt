@@ -3,6 +3,7 @@ package com.raqimo.app
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -19,6 +20,13 @@ class MainActivity : FlutterActivity() {
         }
         postMedia.listen(flutterEngine.dartExecutor.binaryMessenger)
         WhatsAppStatus(this).listen(flutterEngine.dartExecutor.binaryMessenger)
+        // The kitchen stays readable all day.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "raqimo/screen").setMethodCallHandler { call, result ->
+            if (call.method != "awake") return@setMethodCallHandler result.notImplemented()
+            if (call.arguments == true) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            result.success(null)
+        }
         shared.listen(flutterEngine.dartExecutor.binaryMessenger)
     }
 

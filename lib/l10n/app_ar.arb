@@ -3221,5 +3221,18 @@
   "supProduct": "سعر منتج",
   "supSaved": "تم الحفظ",
   "supOpenError": "تعذّر فتح هذا المورد",
-  "poOpenError": "تعذّر فتح هذا الأمر"
+  "poOpenError": "تعذّر فتح هذا الأمر",
+  "kitTitle": "المطبخ",
+  "kitNew": "جديد",
+  "kitCooking": "قيد التحضير",
+  "kitReady": "جاهز",
+  "kitStart": "ابدأ التحضير",
+  "kitDone": "أصبح جاهزًا",
+  "kitHand": "تم التسليم",
+  "kitMinutes": "{n} د",
+  "kitNone": "لا توجد طلبات للتحضير",
+  "kitNoneHint": "يظهر أي طلب مؤكد هنا تلقائيًا.",
+  "kitEmpty": "لا شيء هنا",
+  "kitLost": "لا يوجد اتصال. قد تكون هناك طلبات جديدة لا تظهر. آخر تحديث {time}.",
+  "kitError": "تعذّر فتح المطبخ"
 }

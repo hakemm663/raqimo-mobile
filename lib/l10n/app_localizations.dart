@@ -18571,6 +18571,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This order did not open'**
   String get poOpenError;
+
+  /// No description provided for @kitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get kitTitle;
+
+  /// No description provided for @kitNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get kitNew;
+
+  /// No description provided for @kitCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking'**
+  String get kitCooking;
+
+  /// No description provided for @kitReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get kitReady;
+
+  /// No description provided for @kitStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start cooking'**
+  String get kitStart;
+
+  /// No description provided for @kitDone.
+  ///
+  /// In en, this message translates to:
+  /// **'It is ready'**
+  String get kitDone;
+
+  /// No description provided for @kitHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over'**
+  String get kitHand;
+
+  /// No description provided for @kitMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String kitMinutes(String n);
+
+  /// No description provided for @kitNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders to cook'**
+  String get kitNone;
+
+  /// No description provided for @kitNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmed order shows here by itself.'**
+  String get kitNoneHint;
+
+  /// No description provided for @kitEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here'**
+  String get kitEmpty;
+
+  /// No description provided for @kitLost.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. New orders may be missing. Last checked {time}.'**
+  String kitLost(String time);
+
+  /// No description provided for @kitError.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen could not open'**
+  String get kitError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

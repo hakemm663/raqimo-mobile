@@ -144,6 +144,13 @@ class HubPage extends StatelessWidget {
                     count: null
                   ),
                 (
+                  icon: Icons.soup_kitchen_outlined,
+                  title: l.kitTitle,
+                  path: '/kitchen',
+                  module: 'kitchen',
+                  count: null
+                ),
+                (
                   icon: Icons.shopping_bag_outlined,
                   title: l.ordersTitle,
                   path: '/orders',
@@ -262,6 +269,13 @@ class HubPage extends StatelessWidget {
                     title: l.buyTitle,
                     path: '/purchasing',
                     module: 'purchasing',
+                    count: null
+                  ),
+                  (
+                    icon: Icons.soup_kitchen_outlined,
+                    title: l.kitTitle,
+                    path: '/kitchen',
+                    module: 'kitchen',
                     count: null
                   ),
                   (

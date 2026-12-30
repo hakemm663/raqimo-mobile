@@ -6539,5 +6539,32 @@
   "supProduct": "Price of a product",
   "supSaved": "Saved",
   "supOpenError": "This supplier did not open",
-  "poOpenError": "This order did not open"
+  "poOpenError": "This order did not open",
+  "kitTitle": "Kitchen",
+  "kitNew": "New",
+  "kitCooking": "Cooking",
+  "kitReady": "Ready",
+  "kitStart": "Start cooking",
+  "kitDone": "It is ready",
+  "kitHand": "Handed over",
+  "kitMinutes": "{n} min",
+  "@kitMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kitNone": "No orders to cook",
+  "kitNoneHint": "A confirmed order shows here by itself.",
+  "kitEmpty": "Nothing here",
+  "kitLost": "No connection. New orders may be missing. Last checked {time}.",
+  "@kitLost": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kitError": "The kitchen could not open"
 }

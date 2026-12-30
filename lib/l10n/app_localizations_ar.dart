@@ -10251,4 +10251,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get poOpenError => 'تعذّر فتح هذا الأمر';
+
+  @override
+  String get kitTitle => 'المطبخ';
+
+  @override
+  String get kitNew => 'جديد';
+
+  @override
+  String get kitCooking => 'قيد التحضير';
+
+  @override
+  String get kitReady => 'جاهز';
+
+  @override
+  String get kitStart => 'ابدأ التحضير';
+
+  @override
+  String get kitDone => 'أصبح جاهزًا';
+
+  @override
+  String get kitHand => 'تم التسليم';
+
+  @override
+  String kitMinutes(String n) {
+    return '$n د';
+  }
+
+  @override
+  String get kitNone => 'لا توجد طلبات للتحضير';
+
+  @override
+  String get kitNoneHint => 'يظهر أي طلب مؤكد هنا تلقائيًا.';
+
+  @override
+  String get kitEmpty => 'لا شيء هنا';
+
+  @override
+  String kitLost(String time) {
+    return 'لا يوجد اتصال. قد تكون هناك طلبات جديدة لا تظهر. آخر تحديث $time.';
+  }
+
+  @override
+  String get kitError => 'تعذّر فتح المطبخ';
 }

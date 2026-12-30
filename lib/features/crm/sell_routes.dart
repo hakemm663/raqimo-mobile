@@ -27,6 +27,7 @@ import '../proposals/domain/entities/proposal.dart';
 import '../proposals/presentation/pages/proposal_form_page.dart';
 import '../proposals/presentation/pages/proposal_page.dart';
 import '../proposals/presentation/pages/proposals_page.dart';
+import '../orders/presentation/pages/kitchen_page.dart';
 import '../purchasing/presentation/pages/purchase_order_page.dart';
 import '../purchasing/presentation/pages/purchasing_page.dart';
 import '../stock/presentation/pages/stock_page.dart';
@@ -49,6 +50,11 @@ final List<RouteBase> sellRoutes = <RouteBase>[
     path: StockPage.routeName,
     pageBuilder: (BuildContext context, GoRouterState state) =>
         fadeSlidePage(context: context, state: state, child: const StockPage()),
+  ),
+  GoRoute(
+    path: KitchenPage.routeName,
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: const KitchenPage()),
   ),
   GoRoute(
     path: '/purchasing',

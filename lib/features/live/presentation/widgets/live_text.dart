@@ -55,7 +55,7 @@ const Set<String> liveRoutes = <String>{
           name: l.liveKitchen,
           now: l.liveCooking,
           need: l.flowRunFailed,
-          path: '/orders'
+          path: '/kitchen'
         ),
       Place.quote => (
           icon: Icons.request_quote_outlined,

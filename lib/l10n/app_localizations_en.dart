@@ -10219,4 +10219,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get poOpenError => 'This order did not open';
+
+  @override
+  String get kitTitle => 'Kitchen';
+
+  @override
+  String get kitNew => 'New';
+
+  @override
+  String get kitCooking => 'Cooking';
+
+  @override
+  String get kitReady => 'Ready';
+
+  @override
+  String get kitStart => 'Start cooking';
+
+  @override
+  String get kitDone => 'It is ready';
+
+  @override
+  String get kitHand => 'Handed over';
+
+  @override
+  String kitMinutes(String n) {
+    return '$n min';
+  }
+
+  @override
+  String get kitNone => 'No orders to cook';
+
+  @override
+  String get kitNoneHint => 'A confirmed order shows here by itself.';
+
+  @override
+  String get kitEmpty => 'Nothing here';
+
+  @override
+  String kitLost(String time) {
+    return 'No connection. New orders may be missing. Last checked $time.';
+  }
+
+  @override
+  String get kitError => 'The kitchen could not open';
 }

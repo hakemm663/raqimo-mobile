@@ -584,3 +584,8 @@ Still wanted by the phone app: employee photo upload on `/me`; attention items a
 
 1. `POST /supply/orders` takes no key. When the line drops, the phone has to ask the person to look at the list before saving the order again. `/receive` already does it right.
 2. `POST /supply/orders/:id/receive` refuses the whole delivery when one line is 0 good and 0 damaged (`receipt_empty`). The phone leaves such lines out; the website sends them.
+
+## Kitchen (2026-12-30)
+
+1. A till sale that is paid on the spot is set to `delivered` at once (`commerce.service.ts`, `invoiceOrder`), so in a restaurant it never reaches the kitchen. Leave it `confirmed` when the business type has `kitchen`.
+2. An order can only move forward. The phone waits five seconds before it sends a step so a wrong tap can be undone; after that nobody can. Allow one step back (`fulfilling` to `confirmed`, `ready` to `fulfilling`).
