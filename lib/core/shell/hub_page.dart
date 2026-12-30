@@ -269,6 +269,8 @@ class HubPage extends StatelessWidget {
             (
               title: l.hubGroupMoney,
               links: <HubLink>[
+                if (access.seesBooks)
+                  (icon: Icons.balance_outlined, title: l.accTitle, path: '/accounts', module: null, count: null),
                 (icon: Icons.insights_outlined, title: l.navReports, path: '/reports', module: 'reports', count: null),
                 (
                   icon: Icons.payments_outlined,
@@ -350,7 +352,7 @@ class _Group extends StatelessWidget {
         '/team' ||
         '/my-hr' =>
           AppColors.brandTeal,
-        '/reports' || '/tasks' || '/subscription' => AppColors.positive,
+        '/accounts' || '/reports' || '/tasks' || '/subscription' => AppColors.positive,
         _ => AppColors.brandBlue,
       };
 

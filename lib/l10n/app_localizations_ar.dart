@@ -6850,12 +6850,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invPdfSave => 'حفظ على الهاتف';
 
   @override
-  String get invPdfSaved => 'تم حفظ الملف';
-
-  @override
-  String get invPdfSaveFailed => 'تعذر حفظ الملف. جرّب مشاركته.';
-
-  @override
   String get invShareApps => 'مشاركة عبر تطبيق آخر';
 
   @override
@@ -9197,4 +9191,575 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get crmSrcInstagramAds => 'إعلانات إنستجرام';
+
+  @override
+  String get accTitle => 'الحسابات';
+
+  @override
+  String get accError => 'لم تفتح الحسابات';
+
+  @override
+  String get accRole => 'الحسابات يراها المالك والمديرون والمحاسب فقط.';
+
+  @override
+  String get accOffTitle => 'شغّل حساباتك';
+
+  @override
+  String get accOffBody =>
+      'يقرأ رقيمو فواتير هذه السنة ومدفوعاتها ومصروفاتها ومخزونها ويكتب الحسابات، وتبقى كلها كما هي.';
+
+  @override
+  String get accOffGo => 'تشغيل';
+
+  @override
+  String get accOffNote => 'قبل إرسال أي شيء لمصلحة الضرائب، دع محاسبك يراجعه.';
+
+  @override
+  String get accTabNow => 'نظرة عامة';
+
+  @override
+  String get accTabReports => 'التقارير';
+
+  @override
+  String get accTabJournal => 'دفتر اليومية';
+
+  @override
+  String get accTabClose => 'الإقفال';
+
+  @override
+  String accSaved(String time) {
+    return 'لا يوجد اتصال. نسخة محفوظة من $time.';
+  }
+
+  @override
+  String accProblems(String n) {
+    return '$n مستند لم يدخل الحسابات بعد. رقيمو يحاول كل يوم.';
+  }
+
+  @override
+  String get accPeriod => 'الفترة';
+
+  @override
+  String get accMonth => 'شهر';
+
+  @override
+  String get accQuarter => 'ربع سنة';
+
+  @override
+  String get accYear => 'سنة';
+
+  @override
+  String get accOwn => 'اختر الأيام';
+
+  @override
+  String get accEarlier => 'السابق';
+
+  @override
+  String get accLater => 'التالي';
+
+  @override
+  String get accProfitNow => 'ربح هذه الفترة';
+
+  @override
+  String get accLossNow => 'خسارة هذه الفترة';
+
+  @override
+  String accBetter(String amount) {
+    return 'أفضل من الفترة السابقة بمقدار $amount';
+  }
+
+  @override
+  String accWorse(String amount) {
+    return 'أقل من الفترة السابقة بمقدار $amount';
+  }
+
+  @override
+  String get accNothing => 'لم يُسجّل شيء في هذه الفترة.';
+
+  @override
+  String get accMoney => 'الأموال المتاحة';
+
+  @override
+  String get accCustomers => 'لك عند العملاء';
+
+  @override
+  String get accSuppliers => 'عليك للموردين';
+
+  @override
+  String accSuppliersOld(String amount) {
+    return 'عليك للموردين $amount منذ أكثر من 90 يومًا';
+  }
+
+  @override
+  String get accVatPay => 'ضريبة مستحقة';
+
+  @override
+  String get accVatBack => 'ضريبة لك';
+
+  @override
+  String get accVat => 'ضريبة القيمة المضافة';
+
+  @override
+  String get accVatSales => 'ضريبة على المبيعات';
+
+  @override
+  String get accVatBuys => 'ضريبة على المشتريات';
+
+  @override
+  String get accFine => 'الدفاتر متوازنة.';
+
+  @override
+  String get accNotFine => 'الدفاتر غير متوازنة. لا تستخدم هذه الأرقام الآن.';
+
+  @override
+  String get accWarn => 'هذا التقرير غير متوازن. لا تستخدمه الآن.';
+
+  @override
+  String get accProfitLoss => 'الأرباح والخسائر';
+
+  @override
+  String get accBalance => 'الميزانية';
+
+  @override
+  String get accCash => 'التدفقات النقدية';
+
+  @override
+  String get accTrial => 'ميزان المراجعة';
+
+  @override
+  String get accRowIncome => 'الإيرادات';
+
+  @override
+  String get accRowTotalIncome => 'إجمالي الإيرادات';
+
+  @override
+  String get accRowGoods => 'تكلفة المبيعات';
+
+  @override
+  String get accRowTotalGoods => 'إجمالي التكلفة';
+
+  @override
+  String get accRowGross => 'مجمل الربح';
+
+  @override
+  String get accRowExpenses => 'المصروفات';
+
+  @override
+  String get accRowTotalExpenses => 'إجمالي المصروفات';
+
+  @override
+  String get accRowProfit => 'صافي الربح';
+
+  @override
+  String get accRowLoss => 'صافي الخسارة';
+
+  @override
+  String get accRowHas => 'ما تملكه المنشأة';
+
+  @override
+  String get accRowTotal => 'الإجمالي';
+
+  @override
+  String get accRowOwes => 'ما عليها';
+
+  @override
+  String get accRowTotalOwed => 'إجمالي الالتزامات';
+
+  @override
+  String get accRowShare => 'حقوق المالك';
+
+  @override
+  String get accRowTotalShare => 'الإجمالي قبل ربح السنة';
+
+  @override
+  String get accRowOpenProfit => 'ربح السنة المفتوحة';
+
+  @override
+  String get accRowOwedShare => 'الالتزامات + حقوق المالك';
+
+  @override
+  String get accRowCashStart => 'النقدية أول الفترة';
+
+  @override
+  String get accRowCashEnd => 'النقدية آخر الفترة';
+
+  @override
+  String get accCashOpening => 'رصيد أول المدة';
+
+  @override
+  String get accCashCustomers => 'من العملاء';
+
+  @override
+  String get accCashRefunds => 'مبالغ ردّت للعملاء';
+
+  @override
+  String get accCashSalaries => 'الرواتب';
+
+  @override
+  String get accCashSuppliers => 'للموردين';
+
+  @override
+  String get accCashExpenses => 'مصروفات أخرى';
+
+  @override
+  String get accCashTaxes => 'الضرائب';
+
+  @override
+  String get accCashInvesting => 'أصول ومعدات';
+
+  @override
+  String get accCashFinancing => 'المالك والقروض';
+
+  @override
+  String get accFromInvoice => 'فاتورة';
+
+  @override
+  String get accFromPayment => 'دفعة';
+
+  @override
+  String get accFromReturn => 'مرتجع';
+
+  @override
+  String get accFromExpense => 'مصروف';
+
+  @override
+  String get accFromExpensePaid => 'سداد مستحق';
+
+  @override
+  String get accFromStock => 'مخزون';
+
+  @override
+  String get accFromOrder => 'بضاعة';
+
+  @override
+  String get accFromStockOpen => 'مخزون أول';
+
+  @override
+  String get accFromOpening => 'افتتاحي';
+
+  @override
+  String get accFromManual => 'يدوي';
+
+  @override
+  String get accFromSpread => 'نصيب الشهر';
+
+  @override
+  String get accFromYear => 'إقفال سنة';
+
+  @override
+  String get accReversal => 'عكس';
+
+  @override
+  String get accThis => 'هذه الفترة';
+
+  @override
+  String get accBefore => 'الفترة السابقة';
+
+  @override
+  String get accAmount => 'المبلغ';
+
+  @override
+  String accBeforeWas(String amount) {
+    return 'السابقة: $amount';
+  }
+
+  @override
+  String get accStart => 'أول المدة';
+
+  @override
+  String get accDebit => 'مدين';
+
+  @override
+  String get accCredit => 'دائن';
+
+  @override
+  String get accEnd => 'آخر المدة';
+
+  @override
+  String get accAccount => 'الحساب';
+
+  @override
+  String get accMonthOne => 'الشهر';
+
+  @override
+  String get accFrom => 'من';
+
+  @override
+  String get accTo => 'إلى';
+
+  @override
+  String get accState => 'الحالة';
+
+  @override
+  String get accNo => 'رقم القيد';
+
+  @override
+  String get accDate => 'التاريخ';
+
+  @override
+  String get accType => 'النوع';
+
+  @override
+  String get accWords => 'البيان';
+
+  @override
+  String get accAccountNo => 'رقم الحساب';
+
+  @override
+  String get accBy => 'كتبه';
+
+  @override
+  String accBalanceIs(String amount) {
+    return 'الرصيد $amount';
+  }
+
+  @override
+  String get accNoMoves => 'لا توجد حركات في هذه الفترة.';
+
+  @override
+  String get accMore => 'عرض المزيد';
+
+  @override
+  String accShown(String n, String total) {
+    return '$n من $total';
+  }
+
+  @override
+  String accEntry(String n) {
+    return 'القيد $n';
+  }
+
+  @override
+  String get accByRaqimo => 'كتبه رقيمو';
+
+  @override
+  String accByPerson(String name) {
+    return 'كتبه $name';
+  }
+
+  @override
+  String get accOpenInvoice => 'افتح الفاتورة';
+
+  @override
+  String get accOpenOrder => 'افتح الطلب';
+
+  @override
+  String get accOpenExpense => 'شاهد المصروف';
+
+  @override
+  String get accGone => 'هذا المستند حُذف.';
+
+  @override
+  String get accSearch => 'ابحث في دفتر اليومية';
+
+  @override
+  String get accReading => 'جارٍ قراءة الفترة كلها…';
+
+  @override
+  String get accNoEntries => 'لا توجد قيود في هذه الفترة';
+
+  @override
+  String get accNoMatch => 'لا يوجد قيد مطابق';
+
+  @override
+  String get accHand => 'كتابة قيد أو أرصدة افتتاحية أو إقفال سنة';
+
+  @override
+  String get accHandHint => 'على الموقع حاليًا';
+
+  @override
+  String accBeforeClose(String month) {
+    return 'قبل إقفال $month';
+  }
+
+  @override
+  String get accNoClose => 'لا يوجد شهر للإقفال الآن';
+
+  @override
+  String get accByRaqimoChecks => 'راجعها رقيمو';
+
+  @override
+  String get accByYouChecks => 'لا يراجعها إلا أنت';
+
+  @override
+  String get accOkBalance => 'المدين يساوي الدائن في كل القيود';
+
+  @override
+  String get accBadBalance => 'الدفاتر غير متوازنة';
+
+  @override
+  String get accOkDocs => 'كل المستندات دخلت الحسابات';
+
+  @override
+  String accBadDocs(String n) {
+    return '$n مستند لم يدخل الحسابات';
+  }
+
+  @override
+  String get accOkCustomers => 'ما على العملاء يساوي الفواتير غير المسددة';
+
+  @override
+  String get accBadCustomers => 'ما على العملاء لا يطابق الفواتير';
+
+  @override
+  String get accOkStock => 'حساب المخزون يساوي مخزونك';
+
+  @override
+  String get accBadStock => 'حساب المخزون لا يطابق مخزونك';
+
+  @override
+  String accNoCost(String n) {
+    return '$n منتج في المخزون بلا تكلفة، فيظهر الربح أعلى من الحقيقة';
+  }
+
+  @override
+  String accOtherCurrency(String n) {
+    return '$n مستند بعملة أخرى غير محسوب';
+  }
+
+  @override
+  String get accCountCash => 'عُدّ النقدية. يجب أن تكون';
+
+  @override
+  String get accLookBank => 'راجع البنك وإنستاباي. معًا';
+
+  @override
+  String get accLookWallets => 'راجع المحافظ';
+
+  @override
+  String get accLookCards => 'مدفوعات بطاقات لم تصل البنك';
+
+  @override
+  String get accLookBills => 'مصروفات لم تسددها بعد';
+
+  @override
+  String get accNoOpening =>
+      'لا يعرف رقيمو كم كان معك في أول يوم، لذلك قد تبدو النقدية والبنك غير صحيحين. يمكنك إضافته من الموقع.';
+
+  @override
+  String accClose(String month) {
+    return 'أقفل $month';
+  }
+
+  @override
+  String accCloseAsk(String month) {
+    return 'إقفال $month؟';
+  }
+
+  @override
+  String get accCloseWhat =>
+      'بعد الإقفال لا يُكتب شيء في هذا الشهر. وأي تعديل لاحق على مستنداته يُحسب في أول شهر مفتوح.';
+
+  @override
+  String accClosed(String month) {
+    return 'تم إقفال $month.';
+  }
+
+  @override
+  String get accMonths => 'الشهور';
+
+  @override
+  String get accStLocked => 'السنة مقفلة';
+
+  @override
+  String get accStClosed => 'مقفل';
+
+  @override
+  String get accStReady => 'جاهز للإقفال';
+
+  @override
+  String get accStWaiting => 'بعد الشهر السابق';
+
+  @override
+  String get accStNow => 'لم ينتهِ بعد';
+
+  @override
+  String accReopen(String month) {
+    return 'افتح $month من جديد';
+  }
+
+  @override
+  String get accReopenWhat => 'ستُفتح الشهور التالية أيضًا، وقد تتغير تقارير أرسلتها من قبل.';
+
+  @override
+  String get accWhy => 'السبب (يُحفظ في السجل)';
+
+  @override
+  String get accReopenGo => 'افتح من جديد';
+
+  @override
+  String get accReopened => 'تم الفتح من جديد.';
+
+  @override
+  String get accSend => 'إرسال للمحاسب';
+
+  @override
+  String get accSendHint => 'ملف Excel واحد فيه 8 جداول';
+
+  @override
+  String get accThisPage => 'هذه الصفحة فقط';
+
+  @override
+  String accThisPageHint(String name) {
+    return 'Excel: $name';
+  }
+
+  @override
+  String get accPdf => 'PDF للطباعة';
+
+  @override
+  String get accShare => 'حفظ أو إرسال';
+
+  @override
+  String get accMaking => 'جارٍ تجهيز الملف…';
+
+  @override
+  String accMakingRead(String n, String total) {
+    return '$n من $total قيد';
+  }
+
+  @override
+  String accFileSheets(String sheets, String rows, String size) {
+    return 'عدد الجداول $sheets، عدد الصفوف $rows، $size';
+  }
+
+  @override
+  String accFilePages(String pages, String size) {
+    return 'عدد الصفحات $pages، $size';
+  }
+
+  @override
+  String accPage(String n, String total) {
+    return 'صفحة $n من $total';
+  }
+
+  @override
+  String get accFooter => 'أُنشئ بواسطة رقيمو · raqmio.com';
+
+  @override
+  String get fileSaved => 'تم حفظ الملف';
+
+  @override
+  String get fileNotSaved => 'تعذّر حفظ الملف. جرّب مشاركته.';
+
+  @override
+  String get fileNotShared => 'تعذّرت مشاركة الملف. حاول مرة أخرى.';
+
+  @override
+  String get errorBooksNotReady => 'الحسابات غير متاحة على الخادم بعد.';
+
+  @override
+  String get errorBooksOff => 'شغّل الحسابات أولًا.';
+
+  @override
+  String get errorMonthNotOver => 'يمكن إقفال الشهر بعد انتهائه.';
+
+  @override
+  String get errorBooksProblems => 'بعض المستندات لم تدخل الحسابات بعد.';
+
+  @override
+  String get errorYearLocked => 'هذه السنة مقفلة. افتح السنة أولًا من الموقع.';
+
+  @override
+  String get errorJournalChanged => 'تغيّر دفتر اليومية أثناء القراءة. حاول مرة أخرى.';
 }

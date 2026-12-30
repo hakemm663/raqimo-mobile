@@ -12488,18 +12488,6 @@ abstract class AppLocalizations {
   /// **'Save to this phone'**
   String get invPdfSave;
 
-  /// No description provided for @invPdfSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'PDF saved'**
-  String get invPdfSaved;
-
-  /// No description provided for @invPdfSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The PDF could not be saved. Try sharing it.'**
-  String get invPdfSaveFailed;
-
   /// No description provided for @invShareApps.
   ///
   /// In en, this message translates to:
@@ -16675,6 +16663,1050 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Instagram ads'**
   String get crmSrcInstagramAds;
+
+  /// No description provided for @accTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get accTitle;
+
+  /// No description provided for @accError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your accounts did not open'**
+  String get accError;
+
+  /// No description provided for @accRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner, admins and the accountant see the accounts.'**
+  String get accRole;
+
+  /// No description provided for @accOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on your accounts'**
+  String get accOffTitle;
+
+  /// No description provided for @accOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo reads this year\'s invoices, payments, expenses and stock, and writes the accounts. They stay as they are.'**
+  String get accOffBody;
+
+  /// No description provided for @accOffGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get accOffGo;
+
+  /// No description provided for @accOffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you send anything to the tax authority, let your accountant check it.'**
+  String get accOffNote;
+
+  /// No description provided for @accTabNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get accTabNow;
+
+  /// No description provided for @accTabReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get accTabReports;
+
+  /// No description provided for @accTabJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal'**
+  String get accTabJournal;
+
+  /// No description provided for @accTabClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing'**
+  String get accTabClose;
+
+  /// No description provided for @accSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Saved copy from {time}.'**
+  String accSaved(String time);
+
+  /// No description provided for @accProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} documents are not in the accounts yet. Raqimo tries again every day.'**
+  String accProblems(String n);
+
+  /// No description provided for @accPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get accPeriod;
+
+  /// No description provided for @accMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get accMonth;
+
+  /// No description provided for @accQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter'**
+  String get accQuarter;
+
+  /// No description provided for @accYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get accYear;
+
+  /// No description provided for @accOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the days'**
+  String get accOwn;
+
+  /// No description provided for @accEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get accEarlier;
+
+  /// No description provided for @accLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get accLater;
+
+  /// No description provided for @accProfitNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit in this period'**
+  String get accProfitNow;
+
+  /// No description provided for @accLossNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Loss in this period'**
+  String get accLossNow;
+
+  /// No description provided for @accBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} better than the period before'**
+  String accBetter(String amount);
+
+  /// No description provided for @accWorse.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} less than the period before'**
+  String accWorse(String amount);
+
+  /// No description provided for @accNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was recorded in this period.'**
+  String get accNothing;
+
+  /// No description provided for @accMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you have'**
+  String get accMoney;
+
+  /// No description provided for @accCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers owe you'**
+  String get accCustomers;
+
+  /// No description provided for @accSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe suppliers'**
+  String get accSuppliers;
+
+  /// No description provided for @accSuppliersOld.
+  ///
+  /// In en, this message translates to:
+  /// **'You have owed suppliers {amount} for more than 90 days'**
+  String accSuppliersOld(String amount);
+
+  /// No description provided for @accVatPay.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT to pay'**
+  String get accVatPay;
+
+  /// No description provided for @accVatBack.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT to get back'**
+  String get accVatBack;
+
+  /// No description provided for @accVat.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get accVat;
+
+  /// No description provided for @accVatSales.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT on sales'**
+  String get accVatSales;
+
+  /// No description provided for @accVatBuys.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT on purchases'**
+  String get accVatBuys;
+
+  /// No description provided for @accFine.
+  ///
+  /// In en, this message translates to:
+  /// **'The books balance.'**
+  String get accFine;
+
+  /// No description provided for @accNotFine.
+  ///
+  /// In en, this message translates to:
+  /// **'The books do not balance. Do not use these numbers yet.'**
+  String get accNotFine;
+
+  /// No description provided for @accWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'This report does not add up. Do not use it yet.'**
+  String get accWarn;
+
+  /// No description provided for @accProfitLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit and loss'**
+  String get accProfitLoss;
+
+  /// No description provided for @accBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance sheet'**
+  String get accBalance;
+
+  /// No description provided for @accCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash flow'**
+  String get accCash;
+
+  /// No description provided for @accTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial balance'**
+  String get accTrial;
+
+  /// No description provided for @accRowIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get accRowIncome;
+
+  /// No description provided for @accRowTotalIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Total income'**
+  String get accRowTotalIncome;
+
+  /// No description provided for @accRowGoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of what was sold'**
+  String get accRowGoods;
+
+  /// No description provided for @accRowTotalGoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Total cost'**
+  String get accRowTotalGoods;
+
+  /// No description provided for @accRowGross.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit before expenses'**
+  String get accRowGross;
+
+  /// No description provided for @accRowExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get accRowExpenses;
+
+  /// No description provided for @accRowTotalExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Total expenses'**
+  String get accRowTotalExpenses;
+
+  /// No description provided for @accRowProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit'**
+  String get accRowProfit;
+
+  /// No description provided for @accRowLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Loss'**
+  String get accRowLoss;
+
+  /// No description provided for @accRowHas.
+  ///
+  /// In en, this message translates to:
+  /// **'What the business has'**
+  String get accRowHas;
+
+  /// No description provided for @accRowTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get accRowTotal;
+
+  /// No description provided for @accRowOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'What it owes'**
+  String get accRowOwes;
+
+  /// No description provided for @accRowTotalOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Total owed'**
+  String get accRowTotalOwed;
+
+  /// No description provided for @accRowShare.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner\'s share'**
+  String get accRowShare;
+
+  /// No description provided for @accRowTotalShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Total before this year\'s profit'**
+  String get accRowTotalShare;
+
+  /// No description provided for @accRowOpenProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit of the open year'**
+  String get accRowOpenProfit;
+
+  /// No description provided for @accRowOwedShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed + the owner\'s share'**
+  String get accRowOwedShare;
+
+  /// No description provided for @accRowCashStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Money at the start'**
+  String get accRowCashStart;
+
+  /// No description provided for @accRowCashEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Money at the end'**
+  String get accRowCashEnd;
+
+  /// No description provided for @accCashOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Already there'**
+  String get accCashOpening;
+
+  /// No description provided for @accCashCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'From customers'**
+  String get accCashCustomers;
+
+  /// No description provided for @accCashRefunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds to customers'**
+  String get accCashRefunds;
+
+  /// No description provided for @accCashSalaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Salaries'**
+  String get accCashSalaries;
+
+  /// No description provided for @accCashSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'To suppliers'**
+  String get accCashSuppliers;
+
+  /// No description provided for @accCashExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Other expenses'**
+  String get accCashExpenses;
+
+  /// No description provided for @accCashTaxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxes'**
+  String get accCashTaxes;
+
+  /// No description provided for @accCashInvesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment and furniture'**
+  String get accCashInvesting;
+
+  /// No description provided for @accCashFinancing.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner and loans'**
+  String get accCashFinancing;
+
+  /// No description provided for @accFromInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get accFromInvoice;
+
+  /// No description provided for @accFromPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get accFromPayment;
+
+  /// No description provided for @accFromReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get accFromReturn;
+
+  /// No description provided for @accFromExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get accFromExpense;
+
+  /// No description provided for @accFromExpensePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill paid'**
+  String get accFromExpensePaid;
+
+  /// No description provided for @accFromStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get accFromStock;
+
+  /// No description provided for @accFromOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods'**
+  String get accFromOrder;
+
+  /// No description provided for @accFromStockOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'First stock'**
+  String get accFromStockOpen;
+
+  /// No description provided for @accFromOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening'**
+  String get accFromOpening;
+
+  /// No description provided for @accFromManual.
+  ///
+  /// In en, this message translates to:
+  /// **'By hand'**
+  String get accFromManual;
+
+  /// No description provided for @accFromSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly share'**
+  String get accFromSpread;
+
+  /// No description provided for @accFromYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get accFromYear;
+
+  /// No description provided for @accReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversal'**
+  String get accReversal;
+
+  /// No description provided for @accThis.
+  ///
+  /// In en, this message translates to:
+  /// **'This period'**
+  String get accThis;
+
+  /// No description provided for @accBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get accBefore;
+
+  /// No description provided for @accAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get accAmount;
+
+  /// No description provided for @accBeforeWas.
+  ///
+  /// In en, this message translates to:
+  /// **'Before: {amount}'**
+  String accBeforeWas(String amount);
+
+  /// No description provided for @accStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get accStart;
+
+  /// No description provided for @accDebit.
+  ///
+  /// In en, this message translates to:
+  /// **'Debit'**
+  String get accDebit;
+
+  /// No description provided for @accCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit'**
+  String get accCredit;
+
+  /// No description provided for @accEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get accEnd;
+
+  /// No description provided for @accAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accAccount;
+
+  /// No description provided for @accMonthOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get accMonthOne;
+
+  /// No description provided for @accFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get accFrom;
+
+  /// No description provided for @accTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get accTo;
+
+  /// No description provided for @accState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get accState;
+
+  /// No description provided for @accNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No.'**
+  String get accNo;
+
+  /// No description provided for @accDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get accDate;
+
+  /// No description provided for @accType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get accType;
+
+  /// No description provided for @accWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get accWords;
+
+  /// No description provided for @accAccountNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Account no.'**
+  String get accAccountNo;
+
+  /// No description provided for @accBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by'**
+  String get accBy;
+
+  /// No description provided for @accBalanceIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance {amount}'**
+  String accBalanceIs(String amount);
+
+  /// No description provided for @accNoMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'No movements in this period.'**
+  String get accNoMoves;
+
+  /// No description provided for @accMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get accMore;
+
+  /// No description provided for @accShown.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total}'**
+  String accShown(String n, String total);
+
+  /// No description provided for @accEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry {n}'**
+  String accEntry(String n);
+
+  /// No description provided for @accByRaqimo.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by Raqimo'**
+  String get accByRaqimo;
+
+  /// No description provided for @accByPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by {name}'**
+  String accByPerson(String name);
+
+  /// No description provided for @accOpenInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the invoice'**
+  String get accOpenInvoice;
+
+  /// No description provided for @accOpenOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the order'**
+  String get accOpenOrder;
+
+  /// No description provided for @accOpenExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'See the expense'**
+  String get accOpenExpense;
+
+  /// No description provided for @accGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This document was removed.'**
+  String get accGone;
+
+  /// No description provided for @accSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the journal'**
+  String get accSearch;
+
+  /// No description provided for @accReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the whole period…'**
+  String get accReading;
+
+  /// No description provided for @accNoEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries in this period'**
+  String get accNoEntries;
+
+  /// No description provided for @accNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No entry matches'**
+  String get accNoMatch;
+
+  /// No description provided for @accHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an entry, opening balances or close a year'**
+  String get accHand;
+
+  /// No description provided for @accHandHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the website for now'**
+  String get accHandHint;
+
+  /// No description provided for @accBeforeClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you close {month}'**
+  String accBeforeClose(String month);
+
+  /// No description provided for @accNoClose.
+  ///
+  /// In en, this message translates to:
+  /// **'No month to close now'**
+  String get accNoClose;
+
+  /// No description provided for @accByRaqimoChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked by Raqimo'**
+  String get accByRaqimoChecks;
+
+  /// No description provided for @accByYouChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can check'**
+  String get accByYouChecks;
+
+  /// No description provided for @accOkBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Debit equals credit in every entry'**
+  String get accOkBalance;
+
+  /// No description provided for @accBadBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'The books do not balance'**
+  String get accBadBalance;
+
+  /// No description provided for @accOkDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Every document is in the accounts'**
+  String get accOkDocs;
+
+  /// No description provided for @accBadDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} documents are not in the accounts'**
+  String accBadDocs(String n);
+
+  /// No description provided for @accOkCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'What customers owe equals the unpaid invoices'**
+  String get accOkCustomers;
+
+  /// No description provided for @accBadCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'What customers owe does not match the invoices'**
+  String get accBadCustomers;
+
+  /// No description provided for @accOkStock.
+  ///
+  /// In en, this message translates to:
+  /// **'The stock account equals your stock'**
+  String get accOkStock;
+
+  /// No description provided for @accBadStock.
+  ///
+  /// In en, this message translates to:
+  /// **'The stock account does not match your stock'**
+  String get accBadStock;
+
+  /// No description provided for @accNoCost.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} products in stock have no cost, so profit looks higher than it is'**
+  String accNoCost(String n);
+
+  /// No description provided for @accOtherCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} documents in another currency are not counted'**
+  String accOtherCurrency(String n);
+
+  /// No description provided for @accCountCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the cash. It should be'**
+  String get accCountCash;
+
+  /// No description provided for @accLookBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the bank and InstaPay. Together'**
+  String get accLookBank;
+
+  /// No description provided for @accLookWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the wallets'**
+  String get accLookWallets;
+
+  /// No description provided for @accLookCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Card payments not in the bank yet'**
+  String get accLookCards;
+
+  /// No description provided for @accLookBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills you have not paid yet'**
+  String get accLookBills;
+
+  /// No description provided for @accNoOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo does not know how much money you had on the first day, so cash and bank can look wrong. You can add it on the website.'**
+  String get accNoOpening;
+
+  /// No description provided for @accClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close {month}'**
+  String accClose(String month);
+
+  /// No description provided for @accCloseAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Close {month}?'**
+  String accCloseAsk(String month);
+
+  /// No description provided for @accCloseWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'After closing, nothing can be written in that month. A later change to one of its documents is counted in the first open month.'**
+  String get accCloseWhat;
+
+  /// No description provided for @accClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} is closed.'**
+  String accClosed(String month);
+
+  /// No description provided for @accMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get accMonths;
+
+  /// No description provided for @accStLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Year closed'**
+  String get accStLocked;
+
+  /// No description provided for @accStClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get accStClosed;
+
+  /// No description provided for @accStReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to close'**
+  String get accStReady;
+
+  /// No description provided for @accStWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'After the month before'**
+  String get accStWaiting;
+
+  /// No description provided for @accStNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Still running'**
+  String get accStNow;
+
+  /// No description provided for @accReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {month} again'**
+  String accReopen(String month);
+
+  /// No description provided for @accReopenWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'The months after it open too, and reports you already sent may change.'**
+  String get accReopenWhat;
+
+  /// No description provided for @accWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why (it is kept in the history)'**
+  String get accWhy;
+
+  /// No description provided for @accReopenGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Open again'**
+  String get accReopenGo;
+
+  /// No description provided for @accReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'It is open again.'**
+  String get accReopened;
+
+  /// No description provided for @accSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to my accountant'**
+  String get accSend;
+
+  /// No description provided for @accSendHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One Excel file with 8 sheets'**
+  String get accSendHint;
+
+  /// No description provided for @accThisPage.
+  ///
+  /// In en, this message translates to:
+  /// **'This page only'**
+  String get accThisPage;
+
+  /// No description provided for @accThisPageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel: {name}'**
+  String accThisPageHint(String name);
+
+  /// No description provided for @accPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF to print'**
+  String get accPdf;
+
+  /// No description provided for @accShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or send'**
+  String get accShare;
+
+  /// No description provided for @accMaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the file…'**
+  String get accMaking;
+
+  /// No description provided for @accMakingRead.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} entries'**
+  String accMakingRead(String n, String total);
+
+  /// No description provided for @accFileSheets.
+  ///
+  /// In en, this message translates to:
+  /// **'{sheets} sheets, {rows} rows, {size}'**
+  String accFileSheets(String sheets, String rows, String size);
+
+  /// No description provided for @accFilePages.
+  ///
+  /// In en, this message translates to:
+  /// **'{pages} pages, {size}'**
+  String accFilePages(String pages, String size);
+
+  /// No description provided for @accPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n} of {total}'**
+  String accPage(String n, String total);
+
+  /// No description provided for @accFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Created with Raqimo · raqmio.com'**
+  String get accFooter;
+
+  /// No description provided for @fileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved'**
+  String get fileSaved;
+
+  /// No description provided for @fileNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be saved. Try sharing it.'**
+  String get fileNotSaved;
+
+  /// No description provided for @fileNotShared.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be shared. Please try again.'**
+  String get fileNotShared;
+
+  /// No description provided for @errorBooksNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts are not ready on the server yet.'**
+  String get errorBooksNotReady;
+
+  /// No description provided for @errorBooksOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the accounts first.'**
+  String get errorBooksOff;
+
+  /// No description provided for @errorMonthNotOver.
+  ///
+  /// In en, this message translates to:
+  /// **'A month can be closed when it is over.'**
+  String get errorMonthNotOver;
+
+  /// No description provided for @errorBooksProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'Some documents are not in the accounts yet.'**
+  String get errorBooksProblems;
+
+  /// No description provided for @errorYearLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This year is closed. Open the year first, on the website.'**
+  String get errorYearLocked;
+
+  /// No description provided for @errorJournalChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The journal changed while it was read. Please try again.'**
+  String get errorJournalChanged;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

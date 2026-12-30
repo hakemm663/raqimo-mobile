@@ -6820,12 +6820,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invPdfSave => 'Save to this phone';
 
   @override
-  String get invPdfSaved => 'PDF saved';
-
-  @override
-  String get invPdfSaveFailed => 'The PDF could not be saved. Try sharing it.';
-
-  @override
   String get invShareApps => 'Share with another app';
 
   @override
@@ -9164,4 +9158,575 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get crmSrcInstagramAds => 'Instagram ads';
+
+  @override
+  String get accTitle => 'Accounts';
+
+  @override
+  String get accError => 'Your accounts did not open';
+
+  @override
+  String get accRole => 'Only the owner, admins and the accountant see the accounts.';
+
+  @override
+  String get accOffTitle => 'Turn on your accounts';
+
+  @override
+  String get accOffBody =>
+      'Raqimo reads this year\'s invoices, payments, expenses and stock, and writes the accounts. They stay as they are.';
+
+  @override
+  String get accOffGo => 'Turn on';
+
+  @override
+  String get accOffNote => 'Before you send anything to the tax authority, let your accountant check it.';
+
+  @override
+  String get accTabNow => 'Overview';
+
+  @override
+  String get accTabReports => 'Reports';
+
+  @override
+  String get accTabJournal => 'Journal';
+
+  @override
+  String get accTabClose => 'Closing';
+
+  @override
+  String accSaved(String time) {
+    return 'No connection. Saved copy from $time.';
+  }
+
+  @override
+  String accProblems(String n) {
+    return '$n documents are not in the accounts yet. Raqimo tries again every day.';
+  }
+
+  @override
+  String get accPeriod => 'Period';
+
+  @override
+  String get accMonth => 'Month';
+
+  @override
+  String get accQuarter => 'Quarter';
+
+  @override
+  String get accYear => 'Year';
+
+  @override
+  String get accOwn => 'Choose the days';
+
+  @override
+  String get accEarlier => 'Earlier';
+
+  @override
+  String get accLater => 'Later';
+
+  @override
+  String get accProfitNow => 'Profit in this period';
+
+  @override
+  String get accLossNow => 'Loss in this period';
+
+  @override
+  String accBetter(String amount) {
+    return '$amount better than the period before';
+  }
+
+  @override
+  String accWorse(String amount) {
+    return '$amount less than the period before';
+  }
+
+  @override
+  String get accNothing => 'Nothing was recorded in this period.';
+
+  @override
+  String get accMoney => 'Money you have';
+
+  @override
+  String get accCustomers => 'Customers owe you';
+
+  @override
+  String get accSuppliers => 'You owe suppliers';
+
+  @override
+  String accSuppliersOld(String amount) {
+    return 'You have owed suppliers $amount for more than 90 days';
+  }
+
+  @override
+  String get accVatPay => 'VAT to pay';
+
+  @override
+  String get accVatBack => 'VAT to get back';
+
+  @override
+  String get accVat => 'VAT';
+
+  @override
+  String get accVatSales => 'VAT on sales';
+
+  @override
+  String get accVatBuys => 'VAT on purchases';
+
+  @override
+  String get accFine => 'The books balance.';
+
+  @override
+  String get accNotFine => 'The books do not balance. Do not use these numbers yet.';
+
+  @override
+  String get accWarn => 'This report does not add up. Do not use it yet.';
+
+  @override
+  String get accProfitLoss => 'Profit and loss';
+
+  @override
+  String get accBalance => 'Balance sheet';
+
+  @override
+  String get accCash => 'Cash flow';
+
+  @override
+  String get accTrial => 'Trial balance';
+
+  @override
+  String get accRowIncome => 'Income';
+
+  @override
+  String get accRowTotalIncome => 'Total income';
+
+  @override
+  String get accRowGoods => 'Cost of what was sold';
+
+  @override
+  String get accRowTotalGoods => 'Total cost';
+
+  @override
+  String get accRowGross => 'Profit before expenses';
+
+  @override
+  String get accRowExpenses => 'Expenses';
+
+  @override
+  String get accRowTotalExpenses => 'Total expenses';
+
+  @override
+  String get accRowProfit => 'Profit';
+
+  @override
+  String get accRowLoss => 'Loss';
+
+  @override
+  String get accRowHas => 'What the business has';
+
+  @override
+  String get accRowTotal => 'Total';
+
+  @override
+  String get accRowOwes => 'What it owes';
+
+  @override
+  String get accRowTotalOwed => 'Total owed';
+
+  @override
+  String get accRowShare => 'The owner\'s share';
+
+  @override
+  String get accRowTotalShare => 'Total before this year\'s profit';
+
+  @override
+  String get accRowOpenProfit => 'Profit of the open year';
+
+  @override
+  String get accRowOwedShare => 'Owed + the owner\'s share';
+
+  @override
+  String get accRowCashStart => 'Money at the start';
+
+  @override
+  String get accRowCashEnd => 'Money at the end';
+
+  @override
+  String get accCashOpening => 'Already there';
+
+  @override
+  String get accCashCustomers => 'From customers';
+
+  @override
+  String get accCashRefunds => 'Refunds to customers';
+
+  @override
+  String get accCashSalaries => 'Salaries';
+
+  @override
+  String get accCashSuppliers => 'To suppliers';
+
+  @override
+  String get accCashExpenses => 'Other expenses';
+
+  @override
+  String get accCashTaxes => 'Taxes';
+
+  @override
+  String get accCashInvesting => 'Equipment and furniture';
+
+  @override
+  String get accCashFinancing => 'Owner and loans';
+
+  @override
+  String get accFromInvoice => 'Invoice';
+
+  @override
+  String get accFromPayment => 'Payment';
+
+  @override
+  String get accFromReturn => 'Return';
+
+  @override
+  String get accFromExpense => 'Expense';
+
+  @override
+  String get accFromExpensePaid => 'Bill paid';
+
+  @override
+  String get accFromStock => 'Stock';
+
+  @override
+  String get accFromOrder => 'Goods';
+
+  @override
+  String get accFromStockOpen => 'First stock';
+
+  @override
+  String get accFromOpening => 'Opening';
+
+  @override
+  String get accFromManual => 'By hand';
+
+  @override
+  String get accFromSpread => 'Monthly share';
+
+  @override
+  String get accFromYear => 'Year';
+
+  @override
+  String get accReversal => 'Reversal';
+
+  @override
+  String get accThis => 'This period';
+
+  @override
+  String get accBefore => 'Before';
+
+  @override
+  String get accAmount => 'Amount';
+
+  @override
+  String accBeforeWas(String amount) {
+    return 'Before: $amount';
+  }
+
+  @override
+  String get accStart => 'Start';
+
+  @override
+  String get accDebit => 'Debit';
+
+  @override
+  String get accCredit => 'Credit';
+
+  @override
+  String get accEnd => 'End';
+
+  @override
+  String get accAccount => 'Account';
+
+  @override
+  String get accMonthOne => 'Month';
+
+  @override
+  String get accFrom => 'From';
+
+  @override
+  String get accTo => 'To';
+
+  @override
+  String get accState => 'State';
+
+  @override
+  String get accNo => 'No.';
+
+  @override
+  String get accDate => 'Date';
+
+  @override
+  String get accType => 'Type';
+
+  @override
+  String get accWords => 'Description';
+
+  @override
+  String get accAccountNo => 'Account no.';
+
+  @override
+  String get accBy => 'Written by';
+
+  @override
+  String accBalanceIs(String amount) {
+    return 'Balance $amount';
+  }
+
+  @override
+  String get accNoMoves => 'No movements in this period.';
+
+  @override
+  String get accMore => 'Show more';
+
+  @override
+  String accShown(String n, String total) {
+    return '$n of $total';
+  }
+
+  @override
+  String accEntry(String n) {
+    return 'Entry $n';
+  }
+
+  @override
+  String get accByRaqimo => 'Written by Raqimo';
+
+  @override
+  String accByPerson(String name) {
+    return 'Written by $name';
+  }
+
+  @override
+  String get accOpenInvoice => 'Open the invoice';
+
+  @override
+  String get accOpenOrder => 'Open the order';
+
+  @override
+  String get accOpenExpense => 'See the expense';
+
+  @override
+  String get accGone => 'This document was removed.';
+
+  @override
+  String get accSearch => 'Search the journal';
+
+  @override
+  String get accReading => 'Reading the whole period…';
+
+  @override
+  String get accNoEntries => 'No entries in this period';
+
+  @override
+  String get accNoMatch => 'No entry matches';
+
+  @override
+  String get accHand => 'Write an entry, opening balances or close a year';
+
+  @override
+  String get accHandHint => 'On the website for now';
+
+  @override
+  String accBeforeClose(String month) {
+    return 'Before you close $month';
+  }
+
+  @override
+  String get accNoClose => 'No month to close now';
+
+  @override
+  String get accByRaqimoChecks => 'Checked by Raqimo';
+
+  @override
+  String get accByYouChecks => 'Only you can check';
+
+  @override
+  String get accOkBalance => 'Debit equals credit in every entry';
+
+  @override
+  String get accBadBalance => 'The books do not balance';
+
+  @override
+  String get accOkDocs => 'Every document is in the accounts';
+
+  @override
+  String accBadDocs(String n) {
+    return '$n documents are not in the accounts';
+  }
+
+  @override
+  String get accOkCustomers => 'What customers owe equals the unpaid invoices';
+
+  @override
+  String get accBadCustomers => 'What customers owe does not match the invoices';
+
+  @override
+  String get accOkStock => 'The stock account equals your stock';
+
+  @override
+  String get accBadStock => 'The stock account does not match your stock';
+
+  @override
+  String accNoCost(String n) {
+    return '$n products in stock have no cost, so profit looks higher than it is';
+  }
+
+  @override
+  String accOtherCurrency(String n) {
+    return '$n documents in another currency are not counted';
+  }
+
+  @override
+  String get accCountCash => 'Count the cash. It should be';
+
+  @override
+  String get accLookBank => 'Look at the bank and InstaPay. Together';
+
+  @override
+  String get accLookWallets => 'Look at the wallets';
+
+  @override
+  String get accLookCards => 'Card payments not in the bank yet';
+
+  @override
+  String get accLookBills => 'Bills you have not paid yet';
+
+  @override
+  String get accNoOpening =>
+      'Raqimo does not know how much money you had on the first day, so cash and bank can look wrong. You can add it on the website.';
+
+  @override
+  String accClose(String month) {
+    return 'Close $month';
+  }
+
+  @override
+  String accCloseAsk(String month) {
+    return 'Close $month?';
+  }
+
+  @override
+  String get accCloseWhat =>
+      'After closing, nothing can be written in that month. A later change to one of its documents is counted in the first open month.';
+
+  @override
+  String accClosed(String month) {
+    return '$month is closed.';
+  }
+
+  @override
+  String get accMonths => 'Months';
+
+  @override
+  String get accStLocked => 'Year closed';
+
+  @override
+  String get accStClosed => 'Closed';
+
+  @override
+  String get accStReady => 'Ready to close';
+
+  @override
+  String get accStWaiting => 'After the month before';
+
+  @override
+  String get accStNow => 'Still running';
+
+  @override
+  String accReopen(String month) {
+    return 'Open $month again';
+  }
+
+  @override
+  String get accReopenWhat => 'The months after it open too, and reports you already sent may change.';
+
+  @override
+  String get accWhy => 'Why (it is kept in the history)';
+
+  @override
+  String get accReopenGo => 'Open again';
+
+  @override
+  String get accReopened => 'It is open again.';
+
+  @override
+  String get accSend => 'Send to my accountant';
+
+  @override
+  String get accSendHint => 'One Excel file with 8 sheets';
+
+  @override
+  String get accThisPage => 'This page only';
+
+  @override
+  String accThisPageHint(String name) {
+    return 'Excel: $name';
+  }
+
+  @override
+  String get accPdf => 'PDF to print';
+
+  @override
+  String get accShare => 'Save or send';
+
+  @override
+  String get accMaking => 'Preparing the file…';
+
+  @override
+  String accMakingRead(String n, String total) {
+    return '$n of $total entries';
+  }
+
+  @override
+  String accFileSheets(String sheets, String rows, String size) {
+    return '$sheets sheets, $rows rows, $size';
+  }
+
+  @override
+  String accFilePages(String pages, String size) {
+    return '$pages pages, $size';
+  }
+
+  @override
+  String accPage(String n, String total) {
+    return 'Page $n of $total';
+  }
+
+  @override
+  String get accFooter => 'Created with Raqimo · raqmio.com';
+
+  @override
+  String get fileSaved => 'File saved';
+
+  @override
+  String get fileNotSaved => 'The file could not be saved. Try sharing it.';
+
+  @override
+  String get fileNotShared => 'The file could not be shared. Please try again.';
+
+  @override
+  String get errorBooksNotReady => 'Accounts are not ready on the server yet.';
+
+  @override
+  String get errorBooksOff => 'Turn on the accounts first.';
+
+  @override
+  String get errorMonthNotOver => 'A month can be closed when it is over.';
+
+  @override
+  String get errorBooksProblems => 'Some documents are not in the accounts yet.';
+
+  @override
+  String get errorYearLocked => 'This year is closed. Open the year first, on the website.';
+
+  @override
+  String get errorJournalChanged => 'The journal changed while it was read. Please try again.';
 }

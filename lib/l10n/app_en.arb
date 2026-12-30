@@ -4519,8 +4519,6 @@
   },
   "invPdfTitle": "Invoice PDF",
   "invPdfSave": "Save to this phone",
-  "invPdfSaved": "PDF saved",
-  "invPdfSaveFailed": "The PDF could not be saved. Try sharing it.",
   "invShareApps": "Share with another app",
   "invSearch": "Search number or customer",
   "invNoneFound": "No invoices match",
@@ -5858,5 +5856,358 @@
     }
   },
   "crmSrcFacebookAds": "Facebook ads",
-  "crmSrcInstagramAds": "Instagram ads"
+  "crmSrcInstagramAds": "Instagram ads",
+  "accTitle": "Accounts",
+  "accError": "Your accounts did not open",
+  "accRole": "Only the owner, admins and the accountant see the accounts.",
+  "accOffTitle": "Turn on your accounts",
+  "accOffBody": "Raqimo reads this year's invoices, payments, expenses and stock, and writes the accounts. They stay as they are.",
+  "accOffGo": "Turn on",
+  "accOffNote": "Before you send anything to the tax authority, let your accountant check it.",
+  "accTabNow": "Overview",
+  "accTabReports": "Reports",
+  "accTabJournal": "Journal",
+  "accTabClose": "Closing",
+  "accSaved": "No connection. Saved copy from {time}.",
+  "@accSaved": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "accProblems": "{n} documents are not in the accounts yet. Raqimo tries again every day.",
+  "@accProblems": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "accPeriod": "Period",
+  "accMonth": "Month",
+  "accQuarter": "Quarter",
+  "accYear": "Year",
+  "accOwn": "Choose the days",
+  "accEarlier": "Earlier",
+  "accLater": "Later",
+  "accProfitNow": "Profit in this period",
+  "accLossNow": "Loss in this period",
+  "accBetter": "{amount} better than the period before",
+  "@accBetter": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accWorse": "{amount} less than the period before",
+  "@accWorse": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accNothing": "Nothing was recorded in this period.",
+  "accMoney": "Money you have",
+  "accCustomers": "Customers owe you",
+  "accSuppliers": "You owe suppliers",
+  "accSuppliersOld": "You have owed suppliers {amount} for more than 90 days",
+  "@accSuppliersOld": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accVatPay": "VAT to pay",
+  "accVatBack": "VAT to get back",
+  "accVat": "VAT",
+  "accVatSales": "VAT on sales",
+  "accVatBuys": "VAT on purchases",
+  "accFine": "The books balance.",
+  "accNotFine": "The books do not balance. Do not use these numbers yet.",
+  "accWarn": "This report does not add up. Do not use it yet.",
+  "accProfitLoss": "Profit and loss",
+  "accBalance": "Balance sheet",
+  "accCash": "Cash flow",
+  "accTrial": "Trial balance",
+  "accRowIncome": "Income",
+  "accRowTotalIncome": "Total income",
+  "accRowGoods": "Cost of what was sold",
+  "accRowTotalGoods": "Total cost",
+  "accRowGross": "Profit before expenses",
+  "accRowExpenses": "Expenses",
+  "accRowTotalExpenses": "Total expenses",
+  "accRowProfit": "Profit",
+  "accRowLoss": "Loss",
+  "accRowHas": "What the business has",
+  "accRowTotal": "Total",
+  "accRowOwes": "What it owes",
+  "accRowTotalOwed": "Total owed",
+  "accRowShare": "The owner's share",
+  "accRowTotalShare": "Total before this year's profit",
+  "accRowOpenProfit": "Profit of the open year",
+  "accRowOwedShare": "Owed + the owner's share",
+  "accRowCashStart": "Money at the start",
+  "accRowCashEnd": "Money at the end",
+  "accCashOpening": "Already there",
+  "accCashCustomers": "From customers",
+  "accCashRefunds": "Refunds to customers",
+  "accCashSalaries": "Salaries",
+  "accCashSuppliers": "To suppliers",
+  "accCashExpenses": "Other expenses",
+  "accCashTaxes": "Taxes",
+  "accCashInvesting": "Equipment and furniture",
+  "accCashFinancing": "Owner and loans",
+  "accFromInvoice": "Invoice",
+  "accFromPayment": "Payment",
+  "accFromReturn": "Return",
+  "accFromExpense": "Expense",
+  "accFromExpensePaid": "Bill paid",
+  "accFromStock": "Stock",
+  "accFromOrder": "Goods",
+  "accFromStockOpen": "First stock",
+  "accFromOpening": "Opening",
+  "accFromManual": "By hand",
+  "accFromSpread": "Monthly share",
+  "accFromYear": "Year",
+  "accReversal": "Reversal",
+  "accThis": "This period",
+  "accBefore": "Before",
+  "accAmount": "Amount",
+  "accBeforeWas": "Before: {amount}",
+  "@accBeforeWas": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accStart": "Start",
+  "accDebit": "Debit",
+  "accCredit": "Credit",
+  "accEnd": "End",
+  "accAccount": "Account",
+  "accMonthOne": "Month",
+  "accFrom": "From",
+  "accTo": "To",
+  "accState": "State",
+  "accNo": "No.",
+  "accDate": "Date",
+  "accType": "Type",
+  "accWords": "Description",
+  "accAccountNo": "Account no.",
+  "accBy": "Written by",
+  "accBalanceIs": "Balance {amount}",
+  "@accBalanceIs": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accNoMoves": "No movements in this period.",
+  "accMore": "Show more",
+  "accShown": "{n} of {total}",
+  "@accShown": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "accEntry": "Entry {n}",
+  "@accEntry": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "accByRaqimo": "Written by Raqimo",
+  "accByPerson": "Written by {name}",
+  "@accByPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accOpenInvoice": "Open the invoice",
+  "accOpenOrder": "Open the order",
+  "accOpenExpense": "See the expense",
+  "accGone": "This document was removed.",
+  "accSearch": "Search the journal",
+  "accReading": "Reading the whole period…",
+  "accNoEntries": "No entries in this period",
+  "accNoMatch": "No entry matches",
+  "accHand": "Write an entry, opening balances or close a year",
+  "accHandHint": "On the website for now",
+  "accBeforeClose": "Before you close {month}",
+  "@accBeforeClose": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "accNoClose": "No month to close now",
+  "accByRaqimoChecks": "Checked by Raqimo",
+  "accByYouChecks": "Only you can check",
+  "accOkBalance": "Debit equals credit in every entry",
+  "accBadBalance": "The books do not balance",
+  "accOkDocs": "Every document is in the accounts",
+  "accBadDocs": "{n} documents are not in the accounts",
+  "@accBadDocs": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "accOkCustomers": "What customers owe equals the unpaid invoices",
+  "accBadCustomers": "What customers owe does not match the invoices",
+  "accOkStock": "The stock account equals your stock",
+  "accBadStock": "The stock account does not match your stock",
+  "accNoCost": "{n} products in stock have no cost, so profit looks higher than it is",
+  "@accNoCost": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "accOtherCurrency": "{n} documents in another currency are not counted",
+  "@accOtherCurrency": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "accCountCash": "Count the cash. It should be",
+  "accLookBank": "Look at the bank and InstaPay. Together",
+  "accLookWallets": "Look at the wallets",
+  "accLookCards": "Card payments not in the bank yet",
+  "accLookBills": "Bills you have not paid yet",
+  "accNoOpening": "Raqimo does not know how much money you had on the first day, so cash and bank can look wrong. You can add it on the website.",
+  "accClose": "Close {month}",
+  "@accClose": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "accCloseAsk": "Close {month}?",
+  "@accCloseAsk": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "accCloseWhat": "After closing, nothing can be written in that month. A later change to one of its documents is counted in the first open month.",
+  "accClosed": "{month} is closed.",
+  "@accClosed": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "accMonths": "Months",
+  "accStLocked": "Year closed",
+  "accStClosed": "Closed",
+  "accStReady": "Ready to close",
+  "accStWaiting": "After the month before",
+  "accStNow": "Still running",
+  "accReopen": "Open {month} again",
+  "@accReopen": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "accReopenWhat": "The months after it open too, and reports you already sent may change.",
+  "accWhy": "Why (it is kept in the history)",
+  "accReopenGo": "Open again",
+  "accReopened": "It is open again.",
+  "accSend": "Send to my accountant",
+  "accSendHint": "One Excel file with 8 sheets",
+  "accThisPage": "This page only",
+  "accThisPageHint": "Excel: {name}",
+  "@accThisPageHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accPdf": "PDF to print",
+  "accShare": "Save or send",
+  "accMaking": "Preparing the file…",
+  "accMakingRead": "{n} of {total} entries",
+  "@accMakingRead": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "accFileSheets": "{sheets} sheets, {rows} rows, {size}",
+  "@accFileSheets": {
+    "placeholders": {
+      "sheets": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "accFilePages": "{pages} pages, {size}",
+  "@accFilePages": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "accPage": "Page {n} of {total}",
+  "@accPage": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "accFooter": "Created with Raqimo · raqmio.com",
+  "fileSaved": "File saved",
+  "fileNotSaved": "The file could not be saved. Try sharing it.",
+  "fileNotShared": "The file could not be shared. Please try again.",
+  "errorBooksNotReady": "Accounts are not ready on the server yet.",
+  "errorBooksOff": "Turn on the accounts first.",
+  "errorMonthNotOver": "A month can be closed when it is over.",
+  "errorBooksProblems": "Some documents are not in the accounts yet.",
+  "errorYearLocked": "This year is closed. Open the year first, on the website.",
+  "errorJournalChanged": "The journal changed while it was read. Please try again."
 }

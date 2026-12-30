@@ -63,6 +63,15 @@ String formatClock(String hhmm) {
 /// "Dec 1, 2026 · 6:34 PM".
 String formatDateTime(DateTime date) => '${formatDate(date)} · ${formatTime(date)}';
 
+/// "-1,234.50" without a currency and always with piasters, for tables. It reads
+/// left to right, also in Arabic.
+String moneyDigits(double amount) => '$_ltrStart${NumberFormat('#,##0.00', 'en_US').format(amount)}$_isolateEnd';
+
+/// "182 KB" or "1.4 MB".
+String formatFileSize(int bytes) => bytes < 1000 * 1000
+    ? '$_ltrStart${(bytes / 1000).ceil()} KB$_isolateEnd'
+    : '$_ltrStart${(bytes / 1000 / 1000).toStringAsFixed(1)} MB$_isolateEnd';
+
 /// A count or a quantity: "1,250", "2.5".
 String formatNumber(num value) => NumberFormat('#,##0.##', 'en_US').format(value);
 

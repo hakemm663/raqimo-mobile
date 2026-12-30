@@ -63,6 +63,9 @@ class WorkspaceAccess {
 
   /// What the ads cost and brought.
   bool get seesAds => isManager || role == WorkRole.accountant;
+
+  /// The accounts: the server refuses everybody else.
+  bool get seesBooks => isManager || role == WorkRole.accountant;
   bool get seesFinance => !isEmployee && can('reports');
 
   // --- Navigation helpers (signature for the navigation layer to use) ---

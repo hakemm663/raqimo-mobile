@@ -53,6 +53,10 @@ The bottom bar (`rq_nav_bar.dart`) shows icons; a title pops up and fades. Slide
 - **Light pages**: coloured text uses `color.ink(context)`, 4.5:1 or better, guarded by `text_ink_test.dart`.
 - **Packages**: all on their latest version. `flutter_secure_storage` stays on 10: it moves the session of Raqimo 1 to the new store, 11 cannot read it and would sign people out.
 
+## 30 Dec: Accounts
+
+Overview, four reports, journal and closing for owner, admin and accountant. The Excel and PDF files are made on the phone (`core/utils/xlsx.dart`, `core/utils/picture_pdf.dart`), with the sheets, columns and names of the website. The PDF holds pictures of its pages, because the Arabic font lacks the letter shapes a PDF library needs: Arabic is right, but its text cannot be selected. Not on the phone yet: writing an entry, opening balances, closing a year.
+
 ## Decisions
 - Checked against 50 official guides and packages (25 Dec). Architecture stays: Cubit, get_it, go_router, repositories, no code generation, no second state library.
 - Before release: every icon-only button has a spoken label, targets of 48 px, contrast 4.5:1, TalkBack and VoiceOver once per role, scrolling measured in profile mode on a real phone.

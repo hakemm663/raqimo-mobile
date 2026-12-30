@@ -2,6 +2,7 @@ import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../features/accounts/accounts_di.dart';
 import '../../features/expenses/data/datasources/budget_remote_data_source.dart';
 import '../../features/expenses/data/repositories/budget_repository_impl.dart';
 import '../../features/expenses/domain/repositories/budget_repository.dart';
@@ -629,6 +630,7 @@ void configureDependencies(SharedPreferences prefs) {
   registerLive(getIt);
   registerPosts(getIt);
   registerChannels(getIt);
+  registerAccounts(getIt);
   // After reports: the home shows the largest debtors.
   registerOwnerHome(getIt);
 }

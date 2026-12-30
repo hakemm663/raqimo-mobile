@@ -571,3 +571,10 @@ Still wanted by the phone app: employee photo upload on `/me`; attention items a
 1. `POST /social/posts/image-upload-url` is for owner and admin only, so sales can save a draft with words but without a picture. Allow `sales`, as `POST /social/posts` does.
 2. `results[].error` is an English sentence. Add a code (`video_unreadable`, `wrong_shape`, `daily_limit`, `channel_disconnected`) so the reason can be shown in Arabic.
 3. Take an optional key in `POST /social/posts`, as orders do, so a draft whose answer got lost is not saved a second time.
+
+## Accounts (2026-12-30)
+
+1. `GET /accounting/journal` cannot search. With `q` the phone would not have to read the whole period, 200 entries at a time, before it can say that nothing was found.
+2. `GET /accounting/journal/:id`: an account's movements carry `entry_id`, but one entry can only be found by reading all entries of its day.
+3. `GET /payments/:id` and `GET /expenses/:id`, or the invoice id on the entry of a payment. Today the phone looks them up in the lists of the days around it.
+4. The entries behind each line of the cash flow. On the phone those lines cannot be opened.

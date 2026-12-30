@@ -7,12 +7,12 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../core/widgets/file_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../payments/domain/entities/payment.dart';
 import '../../domain/entities/invoice_customer.dart';
 import '../cubit/invoice_detail_cubit.dart';
 import '../cubit/invoice_detail_state.dart';
-import 'invoice_pdf_sheet.dart';
 import 'invoice_record_payment_sheet.dart';
 import 'invoice_remind_sheet.dart';
 import 'invoice_share_sheet.dart';
@@ -67,10 +67,12 @@ Future<void> invoicePdf(BuildContext context, InvoiceDetailLoaded state) async {
     context: context,
     title: l.invPdfTitle,
     contentPadding: RqSheet.listPadding,
-    builder: (_) => InvoicePdfSheet(
+    builder: (_) => FileActions(
       name: '${state.invoice.invoiceNumber}.pdf',
       bytes: Uint8List.fromList(bytes),
-      invoiceNumber: state.invoice.invoiceNumber,
+      mimeType: 'application/pdf',
+      subject: state.invoice.invoiceNumber,
+      about: formatFileSize(bytes.length),
     ),
   );
 }
