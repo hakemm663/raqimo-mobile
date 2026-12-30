@@ -62,7 +62,7 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
         invoiceId: d['invoice_id'] as String?,
         invoiceNumber: d['invoice_number'] as String?,
         entityId: notificationEntityId(d),
-        action: d['action'] as String?,
+        action: notificationAction(d),
       );
     }).toList(growable: false);
   }

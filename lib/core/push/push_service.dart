@@ -37,6 +37,9 @@ const String _kChannelId = 'raqimo_main';
 const String _kChannelName = 'Raqimo Alerts';
 const String _kChannelDescription = 'Invoice views, payments received and account alerts.';
 
+/// Its own switch in the phone's settings. The server names it for comments.
+const String _kCommentsChannelId = 'raqimo_comments';
+
 /// Wraps all OS push-notification plumbing for Raqimo:
 ///
 /// - Android high-importance channel  (heads-up + lock-screen + sound)
@@ -266,18 +269,26 @@ class PushService {
     // High-importance channel so background/terminated notification messages
     // (delivered by the system on this channel) pop up with sound. Creating it
     // twice is a no-op. Permission is requested separately, after sign-in.
-    await _localPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-        ?.createNotificationChannel(
-          const AndroidNotificationChannel(
-            _kChannelId,
-            _kChannelName,
-            description: _kChannelDescription,
-            importance: Importance.high,
-            enableVibration: true,
-            playSound: true,
-          ),
-        );
+    final AndroidFlutterLocalNotificationsPlugin? android =
+        _localPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+    await android?.createNotificationChannel(
+      const AndroidNotificationChannel(
+        _kCommentsChannelId,
+        'Comments',
+        description: 'New comments on your Facebook and Instagram posts.',
+        importance: Importance.high,
+      ),
+    );
+    await android?.createNotificationChannel(
+      const AndroidNotificationChannel(
+        _kChannelId,
+        _kChannelName,
+        description: _kChannelDescription,
+        importance: Importance.high,
+        enableVibration: true,
+        playSound: true,
+      ),
+    );
   }
 
   void _handleForegroundMessage(RemoteMessage message) {
@@ -298,7 +309,7 @@ class PushService {
       route: route,
       invoiceId: data['invoice_id']?.toString(),
       entityId: notificationEntityId(data),
-      action: data['action']?.toString(),
+      action: notificationAction(data),
       businessId: businessId,
     ));
     if (isNew && route != null && (businessId == null || businessId == _businessContext.businessId)) {
@@ -315,7 +326,7 @@ class PushService {
       route: notificationPage(data),
       invoiceId: data['invoice_id']?.toString(),
       entityId: notificationEntityId(data),
-      action: data['action']?.toString(),
+      action: notificationAction(data),
       notificationId: data['notification_id']?.toString(),
       businessId: data['business_id']?.toString(),
     );

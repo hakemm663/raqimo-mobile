@@ -5,6 +5,8 @@ import '../../core/router/page_transition.dart';
 import '../orders/presentation/pages/new_order_page.dart';
 import '../orders/presentation/pages/order_detail_page.dart';
 import '../orders/presentation/pages/orders_page.dart';
+import '../posts/presentation/pages/post_results_page.dart';
+import '../posts/presentation/pages/posts_page.dart';
 import '../pos/presentation/pages/cashier_page.dart';
 import '../pos/presentation/pages/cashier_review_page.dart';
 import 'presentation/pages/companies_page.dart';
@@ -107,6 +109,29 @@ final List<RouteBase> sellRoutes = <RouteBase>[
     path: '/messages/:id',
     pageBuilder: (BuildContext context, GoRouterState state) =>
         fadeSlidePage(context: context, state: state, child: ChatPage(chatId: state.pathParameters['id']!)),
+  ),
+  GoRoute(
+    path: '/posts',
+    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
+      context: context,
+      state: state,
+      child: PostsPage(
+        tab: PostsTab.values.asNameMap()[state.uri.queryParameters['tab']],
+        commentId: state.uri.queryParameters['comment'],
+      ),
+    ),
+  ),
+  GoRoute(
+    path: '/posts/results',
+    // Without the post it was opened from there is only the list.
+    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
+      context: context,
+      state: state,
+      child: switch (state.extra) {
+        final ShownPost shown => PostResultsPage(shown),
+        _ => const PostsPage(tab: PostsTab.results),
+      },
+    ),
   ),
   GoRoute(
     path: '/orders',

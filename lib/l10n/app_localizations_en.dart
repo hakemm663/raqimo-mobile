@@ -8244,4 +8244,286 @@ class AppLocalizationsEn extends AppLocalizations {
   String liveOfAll(String need, String word) {
     return '$need $word';
   }
+
+  @override
+  String get postsTitle => 'Posts and comments';
+
+  @override
+  String get postsTabComments => 'Comments';
+
+  @override
+  String get postsTabResults => 'Results';
+
+  @override
+  String get postsLoadError => 'We could not load your pages';
+
+  @override
+  String get postsNoPages => 'No page is connected';
+
+  @override
+  String get postsNoPagesBody =>
+      'Connect a Facebook page or an Instagram account to see its comments and results here.';
+
+  @override
+  String get postsConnect => 'Connect Meta';
+
+  @override
+  String get postsConnectAgain => 'Connect Meta again';
+
+  @override
+  String postsGapComments(String names) {
+    return 'Meta has not allowed Raqimo to read and answer comments on $names yet. Connect Meta again and allow comments.';
+  }
+
+  @override
+  String postsGapNumbers(String names) {
+    return 'Likes and followers are here. For views and reach on $names, connect Meta again and allow insights.';
+  }
+
+  @override
+  String postsGapPosts(String names) {
+    return 'Meta has not allowed Raqimo to read the posts of $names yet. Connect Meta again and allow everything it asks for.';
+  }
+
+  @override
+  String postsGapOther(String names) {
+    return 'Meta did not answer for $names. The numbers can be old.';
+  }
+
+  @override
+  String postsPermission(String name) {
+    return 'Missing permission: $name';
+  }
+
+  @override
+  String get cmtWho => 'Who answers comments';
+
+  @override
+  String get cmtOff => 'Off';
+
+  @override
+  String get cmtSuggest => 'Suggest';
+
+  @override
+  String get cmtAuto => 'Automatic';
+
+  @override
+  String get cmtOffBody => 'Your team answers.';
+
+  @override
+  String get cmtSuggestBody => 'Raqimo writes, you send.';
+
+  @override
+  String get cmtAutoBody =>
+      'Raqimo answers in public by itself. Complaints, and anything it is not sure of, wait for you.';
+
+  @override
+  String get cmtAutoAsk => 'Let Raqimo answer by itself?';
+
+  @override
+  String cmtAutoAskBody(String name) {
+    return 'Its answers go under the comments of $name, where everybody reads them.';
+  }
+
+  @override
+  String get cmtAutoYes => 'Yes, automatic';
+
+  @override
+  String get cmtWaiting => 'Waiting';
+
+  @override
+  String get cmtAnswered => 'Answered';
+
+  @override
+  String get cmtAll => 'All';
+
+  @override
+  String get cmtError => 'We could not load the comments';
+
+  @override
+  String get cmtNoneWaiting => 'No comment is waiting';
+
+  @override
+  String get cmtNone => 'No comments yet';
+
+  @override
+  String get cmtNoneBody => 'New comments from Facebook and Instagram appear here by themselves.';
+
+  @override
+  String get cmtClosed => 'Comments are not connected yet';
+
+  @override
+  String get cmtSomeone => 'Someone';
+
+  @override
+  String get cmtNoText => '(a picture or sticker)';
+
+  @override
+  String get cmtHidden => 'Hidden';
+
+  @override
+  String get cmtDraftReady => 'Answer ready to check';
+
+  @override
+  String get cmtWorking => 'Raqimo is answering';
+
+  @override
+  String get cmtNoAnswerNeeded => 'No answer needed';
+
+  @override
+  String cmtReplyTo(String name) {
+    return 'Answer $name';
+  }
+
+  @override
+  String get cmtYourAnswer => 'Your answer';
+
+  @override
+  String get cmtAiWrote => 'Raqimo wrote this. Nothing is sent yet.';
+
+  @override
+  String get cmtPublic => 'Answer in public';
+
+  @override
+  String get cmtWriteForMe => 'Write it for me';
+
+  @override
+  String get cmtWriteAnother => 'Write another';
+
+  @override
+  String get cmtHide => 'Hide';
+
+  @override
+  String get cmtShow => 'Show';
+
+  @override
+  String get cmtOpenPost => 'Open post';
+
+  @override
+  String get cmtSent => 'Your answer is under the comment.';
+
+  @override
+  String get cmtHiddenDone => 'The comment is hidden.';
+
+  @override
+  String get cmtShownDone => 'The comment is visible again.';
+
+  @override
+  String get cmtOlder => 'Older comments';
+
+  @override
+  String get cmtWhyNumber => 'It has a number Raqimo could not find in your prices. Check it first.';
+
+  @override
+  String get cmtWhyLink => 'It has a link that is not your website. Check it first.';
+
+  @override
+  String get cmtWhyAddress => 'It has an email address. Check it first.';
+
+  @override
+  String get cmtWhyLong => 'It is long for a comment. Shorten it if you like.';
+
+  @override
+  String get cmtWhyUnsure => 'Meta did not confirm. Look at the post before you send.';
+
+  @override
+  String get cmtWhyPermission => 'Meta did not allow Raqimo to answer comments yet. Connect Meta again.';
+
+  @override
+  String get cmtWhyReview =>
+      'Meta has not approved this for Raqimo yet. Answer in the Facebook or Instagram app for now.';
+
+  @override
+  String get cmtWhyToken => 'The Meta connection ended. Connect Meta again.';
+
+  @override
+  String get cmtWhyRefused => 'Meta refused it. Try again later.';
+
+  @override
+  String resDays(String count) {
+    return '$count days';
+  }
+
+  @override
+  String resFollowers(String count) {
+    return '$count followers';
+  }
+
+  @override
+  String get resPages => 'Your pages';
+
+  @override
+  String get resPosts => 'Posts';
+
+  @override
+  String resNothing(String count) {
+    return 'Nothing was posted in the last $count days.';
+  }
+
+  @override
+  String get resNothingBody => 'Choose a longer period, or publish something new.';
+
+  @override
+  String get resViews => 'Views';
+
+  @override
+  String get resReach => 'People reached';
+
+  @override
+  String get resLikes => 'Likes';
+
+  @override
+  String get resComments => 'Comments';
+
+  @override
+  String get resShares => 'Shares';
+
+  @override
+  String get resSaves => 'Saves';
+
+  @override
+  String get resClicks => 'Clicks';
+
+  @override
+  String get resFollows => 'New followers';
+
+  @override
+  String get resUnknown => 'A dash means Meta has not shared the number.';
+
+  @override
+  String get resLearn => 'What the numbers say';
+
+  @override
+  String get resNewest => 'Newest';
+
+  @override
+  String get resBest => 'Best';
+
+  @override
+  String resLessonBest(String post, String times) {
+    return '“$post” got $times times the reactions of your average post. Make more like it.';
+  }
+
+  @override
+  String get resLessonReels => 'Your Reels get more reactions than your pictures.';
+
+  @override
+  String get resLessonPictures => 'Your pictures get more reactions than your Reels.';
+
+  @override
+  String resLessonRate(String count) {
+    return 'Out of 100 views, $count lead to a reaction.';
+  }
+
+  @override
+  String get resNoText => 'No text';
+
+  @override
+  String get resPost => 'Post results';
+
+  @override
+  String get resReel => 'Reel results';
+
+  @override
+  String get resStory => 'Story results';
 }

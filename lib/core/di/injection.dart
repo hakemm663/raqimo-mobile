@@ -139,6 +139,7 @@ import '../../features/payments/domain/usecases/delete_payment.dart';
 import '../../features/payments/domain/usecases/get_payments.dart';
 import '../../features/payments/domain/usecases/record_payment.dart';
 import '../../features/pos/pos_di.dart';
+import '../../features/posts/posts_di.dart';
 import '../../features/products/data/datasources/product_remote_data_source.dart';
 import '../../features/products/data/repositories/product_repository_impl.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
@@ -625,6 +626,7 @@ void configureDependencies(SharedPreferences prefs) {
   registerApprovals(getIt);
   registerWorkflows(getIt);
   registerLive(getIt);
+  registerPosts(getIt);
   // After reports: the home shows the largest debtors.
   registerOwnerHome(getIt);
 }

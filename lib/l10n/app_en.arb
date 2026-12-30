@@ -5325,5 +5325,177 @@
         "type": "String"
       }
     }
-  }
+  },
+  "postsTitle": "Posts and comments",
+  "postsTabComments": "Comments",
+  "postsTabResults": "Results",
+  "postsLoadError": "We could not load your pages",
+  "postsNoPages": "No page is connected",
+  "postsNoPagesBody": "Connect a Facebook page or an Instagram account to see its comments and results here.",
+  "postsConnect": "Connect Meta",
+  "postsConnectAgain": "Connect Meta again",
+  "postsGapComments": "Meta has not allowed Raqimo to read and answer comments on {names} yet. Connect Meta again and allow comments.",
+  "@postsGapComments": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "postsGapNumbers": "Likes and followers are here. For views and reach on {names}, connect Meta again and allow insights.",
+  "@postsGapNumbers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "postsGapPosts": "Meta has not allowed Raqimo to read the posts of {names} yet. Connect Meta again and allow everything it asks for.",
+  "@postsGapPosts": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "postsGapOther": "Meta did not answer for {names}. The numbers can be old.",
+  "@postsGapOther": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "postsPermission": "Missing permission: {name}",
+  "@postsPermission": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cmtWho": "Who answers comments",
+  "cmtOff": "Off",
+  "cmtSuggest": "Suggest",
+  "cmtAuto": "Automatic",
+  "cmtOffBody": "Your team answers.",
+  "cmtSuggestBody": "Raqimo writes, you send.",
+  "cmtAutoBody": "Raqimo answers in public by itself. Complaints, and anything it is not sure of, wait for you.",
+  "cmtAutoAsk": "Let Raqimo answer by itself?",
+  "cmtAutoAskBody": "Its answers go under the comments of {name}, where everybody reads them.",
+  "@cmtAutoAskBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cmtAutoYes": "Yes, automatic",
+  "cmtWaiting": "Waiting",
+  "cmtAnswered": "Answered",
+  "cmtAll": "All",
+  "cmtError": "We could not load the comments",
+  "cmtNoneWaiting": "No comment is waiting",
+  "cmtNone": "No comments yet",
+  "cmtNoneBody": "New comments from Facebook and Instagram appear here by themselves.",
+  "cmtClosed": "Comments are not connected yet",
+  "cmtSomeone": "Someone",
+  "cmtNoText": "(a picture or sticker)",
+  "cmtHidden": "Hidden",
+  "cmtDraftReady": "Answer ready to check",
+  "cmtWorking": "Raqimo is answering",
+  "cmtNoAnswerNeeded": "No answer needed",
+  "cmtReplyTo": "Answer {name}",
+  "@cmtReplyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cmtYourAnswer": "Your answer",
+  "cmtAiWrote": "Raqimo wrote this. Nothing is sent yet.",
+  "cmtPublic": "Answer in public",
+  "cmtWriteForMe": "Write it for me",
+  "cmtWriteAnother": "Write another",
+  "cmtHide": "Hide",
+  "cmtShow": "Show",
+  "cmtOpenPost": "Open post",
+  "cmtSent": "Your answer is under the comment.",
+  "cmtHiddenDone": "The comment is hidden.",
+  "cmtShownDone": "The comment is visible again.",
+  "cmtOlder": "Older comments",
+  "cmtWhyNumber": "It has a number Raqimo could not find in your prices. Check it first.",
+  "cmtWhyLink": "It has a link that is not your website. Check it first.",
+  "cmtWhyAddress": "It has an email address. Check it first.",
+  "cmtWhyLong": "It is long for a comment. Shorten it if you like.",
+  "cmtWhyUnsure": "Meta did not confirm. Look at the post before you send.",
+  "cmtWhyPermission": "Meta did not allow Raqimo to answer comments yet. Connect Meta again.",
+  "cmtWhyReview": "Meta has not approved this for Raqimo yet. Answer in the Facebook or Instagram app for now.",
+  "cmtWhyToken": "The Meta connection ended. Connect Meta again.",
+  "cmtWhyRefused": "Meta refused it. Try again later.",
+  "resDays": "{count} days",
+  "@resDays": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "resFollowers": "{count} followers",
+  "@resFollowers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "resPages": "Your pages",
+  "resPosts": "Posts",
+  "resNothing": "Nothing was posted in the last {count} days.",
+  "@resNothing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "resNothingBody": "Choose a longer period, or publish something new.",
+  "resViews": "Views",
+  "resReach": "People reached",
+  "resLikes": "Likes",
+  "resComments": "Comments",
+  "resShares": "Shares",
+  "resSaves": "Saves",
+  "resClicks": "Clicks",
+  "resFollows": "New followers",
+  "resUnknown": "A dash means Meta has not shared the number.",
+  "resLearn": "What the numbers say",
+  "resNewest": "Newest",
+  "resBest": "Best",
+  "resLessonBest": "“{post}” got {times} times the reactions of your average post. Make more like it.",
+  "@resLessonBest": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      },
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "resLessonReels": "Your Reels get more reactions than your pictures.",
+  "resLessonPictures": "Your pictures get more reactions than your Reels.",
+  "resLessonRate": "Out of 100 views, {count} lead to a reaction.",
+  "@resLessonRate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "resNoText": "No text",
+  "resPost": "Post results",
+  "resReel": "Reel results",
+  "resStory": "Story results"
 }

@@ -11,6 +11,19 @@ void main() {
   test('what waits for an answer opens its card', () {
     expect(notificationRoute(route: 'approvals', entityId: 's1'), '/waiting?card=s1');
     expect(notificationRoute(route: 'approvals'), '/waiting');
+    final Map<String, dynamic> comment = <String, dynamic>{
+      'type': 'social_comment', 'route': 'social-publishing', 'tab': 'comments', 'postId': 'p1', 'commentId': 'c1', //
+    };
+    expect(
+      notificationRoute(
+        route: comment['route'] as String,
+        entityId: notificationEntityId(comment),
+        action: notificationAction(comment),
+      ),
+      '/posts?tab=comments&comment=c1',
+    );
+    expect(notificationRoute(route: 'social-publishing', action: 'comments'), '/posts?tab=comments');
+    expect(notificationRoute(route: 'social-publishing', action: 'results'), '/posts?tab=results');
     expect(notificationRoute(route: 'workflows', entityId: 'r1'), '/workflows/runs/r1');
     expect(notificationRoute(route: 'workflows'), '/workflows');
     expect(notificationRoute(route: 'workflows', entityId: 'r1', isManager: false), '/notifications');

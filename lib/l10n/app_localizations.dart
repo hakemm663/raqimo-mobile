@@ -15001,6 +15001,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{need} {word}'**
   String liveOfAll(String need, String word);
+
+  /// No description provided for @postsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts and comments'**
+  String get postsTitle;
+
+  /// No description provided for @postsTabComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get postsTabComments;
+
+  /// No description provided for @postsTabResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get postsTabResults;
+
+  /// No description provided for @postsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load your pages'**
+  String get postsLoadError;
+
+  /// No description provided for @postsNoPages.
+  ///
+  /// In en, this message translates to:
+  /// **'No page is connected'**
+  String get postsNoPages;
+
+  /// No description provided for @postsNoPagesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a Facebook page or an Instagram account to see its comments and results here.'**
+  String get postsNoPagesBody;
+
+  /// No description provided for @postsConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Meta'**
+  String get postsConnect;
+
+  /// No description provided for @postsConnectAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Meta again'**
+  String get postsConnectAgain;
+
+  /// No description provided for @postsGapComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Meta has not allowed Raqimo to read and answer comments on {names} yet. Connect Meta again and allow comments.'**
+  String postsGapComments(String names);
+
+  /// No description provided for @postsGapNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Likes and followers are here. For views and reach on {names}, connect Meta again and allow insights.'**
+  String postsGapNumbers(String names);
+
+  /// No description provided for @postsGapPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Meta has not allowed Raqimo to read the posts of {names} yet. Connect Meta again and allow everything it asks for.'**
+  String postsGapPosts(String names);
+
+  /// No description provided for @postsGapOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Meta did not answer for {names}. The numbers can be old.'**
+  String postsGapOther(String names);
+
+  /// No description provided for @postsPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing permission: {name}'**
+  String postsPermission(String name);
+
+  /// No description provided for @cmtWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who answers comments'**
+  String get cmtWho;
+
+  /// No description provided for @cmtOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get cmtOff;
+
+  /// No description provided for @cmtSuggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest'**
+  String get cmtSuggest;
+
+  /// No description provided for @cmtAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get cmtAuto;
+
+  /// No description provided for @cmtOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team answers.'**
+  String get cmtOffBody;
+
+  /// No description provided for @cmtSuggestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo writes, you send.'**
+  String get cmtSuggestBody;
+
+  /// No description provided for @cmtAutoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo answers in public by itself. Complaints, and anything it is not sure of, wait for you.'**
+  String get cmtAutoBody;
+
+  /// No description provided for @cmtAutoAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Let Raqimo answer by itself?'**
+  String get cmtAutoAsk;
+
+  /// No description provided for @cmtAutoAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its answers go under the comments of {name}, where everybody reads them.'**
+  String cmtAutoAskBody(String name);
+
+  /// No description provided for @cmtAutoYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, automatic'**
+  String get cmtAutoYes;
+
+  /// No description provided for @cmtWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get cmtWaiting;
+
+  /// No description provided for @cmtAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get cmtAnswered;
+
+  /// No description provided for @cmtAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get cmtAll;
+
+  /// No description provided for @cmtError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load the comments'**
+  String get cmtError;
+
+  /// No description provided for @cmtNoneWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'No comment is waiting'**
+  String get cmtNoneWaiting;
+
+  /// No description provided for @cmtNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet'**
+  String get cmtNone;
+
+  /// No description provided for @cmtNoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New comments from Facebook and Instagram appear here by themselves.'**
+  String get cmtNoneBody;
+
+  /// No description provided for @cmtClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments are not connected yet'**
+  String get cmtClosed;
+
+  /// No description provided for @cmtSomeone.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get cmtSomeone;
+
+  /// No description provided for @cmtNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'(a picture or sticker)'**
+  String get cmtNoText;
+
+  /// No description provided for @cmtHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get cmtHidden;
+
+  /// No description provided for @cmtDraftReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer ready to check'**
+  String get cmtDraftReady;
+
+  /// No description provided for @cmtWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo is answering'**
+  String get cmtWorking;
+
+  /// No description provided for @cmtNoAnswerNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer needed'**
+  String get cmtNoAnswerNeeded;
+
+  /// No description provided for @cmtReplyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer {name}'**
+  String cmtReplyTo(String name);
+
+  /// No description provided for @cmtYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get cmtYourAnswer;
+
+  /// No description provided for @cmtAiWrote.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo wrote this. Nothing is sent yet.'**
+  String get cmtAiWrote;
+
+  /// No description provided for @cmtPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer in public'**
+  String get cmtPublic;
+
+  /// No description provided for @cmtWriteForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it for me'**
+  String get cmtWriteForMe;
+
+  /// No description provided for @cmtWriteAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Write another'**
+  String get cmtWriteAnother;
+
+  /// No description provided for @cmtHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get cmtHide;
+
+  /// No description provided for @cmtShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get cmtShow;
+
+  /// No description provided for @cmtOpenPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Open post'**
+  String get cmtOpenPost;
+
+  /// No description provided for @cmtSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is under the comment.'**
+  String get cmtSent;
+
+  /// No description provided for @cmtHiddenDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The comment is hidden.'**
+  String get cmtHiddenDone;
+
+  /// No description provided for @cmtShownDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The comment is visible again.'**
+  String get cmtShownDone;
+
+  /// No description provided for @cmtOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Older comments'**
+  String get cmtOlder;
+
+  /// No description provided for @cmtWhyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'It has a number Raqimo could not find in your prices. Check it first.'**
+  String get cmtWhyNumber;
+
+  /// No description provided for @cmtWhyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'It has a link that is not your website. Check it first.'**
+  String get cmtWhyLink;
+
+  /// No description provided for @cmtWhyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'It has an email address. Check it first.'**
+  String get cmtWhyAddress;
+
+  /// No description provided for @cmtWhyLong.
+  ///
+  /// In en, this message translates to:
+  /// **'It is long for a comment. Shorten it if you like.'**
+  String get cmtWhyLong;
+
+  /// No description provided for @cmtWhyUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'Meta did not confirm. Look at the post before you send.'**
+  String get cmtWhyUnsure;
+
+  /// No description provided for @cmtWhyPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Meta did not allow Raqimo to answer comments yet. Connect Meta again.'**
+  String get cmtWhyPermission;
+
+  /// No description provided for @cmtWhyReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Meta has not approved this for Raqimo yet. Answer in the Facebook or Instagram app for now.'**
+  String get cmtWhyReview;
+
+  /// No description provided for @cmtWhyToken.
+  ///
+  /// In en, this message translates to:
+  /// **'The Meta connection ended. Connect Meta again.'**
+  String get cmtWhyToken;
+
+  /// No description provided for @cmtWhyRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Meta refused it. Try again later.'**
+  String get cmtWhyRefused;
+
+  /// No description provided for @resDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String resDays(String count);
+
+  /// No description provided for @resFollowers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} followers'**
+  String resFollowers(String count);
+
+  /// No description provided for @resPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pages'**
+  String get resPages;
+
+  /// No description provided for @resPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts'**
+  String get resPosts;
+
+  /// No description provided for @resNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was posted in the last {count} days.'**
+  String resNothing(String count);
+
+  /// No description provided for @resNothingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a longer period, or publish something new.'**
+  String get resNothingBody;
+
+  /// No description provided for @resViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Views'**
+  String get resViews;
+
+  /// No description provided for @resReach.
+  ///
+  /// In en, this message translates to:
+  /// **'People reached'**
+  String get resReach;
+
+  /// No description provided for @resLikes.
+  ///
+  /// In en, this message translates to:
+  /// **'Likes'**
+  String get resLikes;
+
+  /// No description provided for @resComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get resComments;
+
+  /// No description provided for @resShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares'**
+  String get resShares;
+
+  /// No description provided for @resSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves'**
+  String get resSaves;
+
+  /// No description provided for @resClicks.
+  ///
+  /// In en, this message translates to:
+  /// **'Clicks'**
+  String get resClicks;
+
+  /// No description provided for @resFollows.
+  ///
+  /// In en, this message translates to:
+  /// **'New followers'**
+  String get resFollows;
+
+  /// No description provided for @resUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'A dash means Meta has not shared the number.'**
+  String get resUnknown;
+
+  /// No description provided for @resLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'What the numbers say'**
+  String get resLearn;
+
+  /// No description provided for @resNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get resNewest;
+
+  /// No description provided for @resBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get resBest;
+
+  /// No description provided for @resLessonBest.
+  ///
+  /// In en, this message translates to:
+  /// **'“{post}” got {times} times the reactions of your average post. Make more like it.'**
+  String resLessonBest(String post, String times);
+
+  /// No description provided for @resLessonReels.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Reels get more reactions than your pictures.'**
+  String get resLessonReels;
+
+  /// No description provided for @resLessonPictures.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pictures get more reactions than your Reels.'**
+  String get resLessonPictures;
+
+  /// No description provided for @resLessonRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of 100 views, {count} lead to a reaction.'**
+  String resLessonRate(String count);
+
+  /// No description provided for @resNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'No text'**
+  String get resNoText;
+
+  /// No description provided for @resPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post results'**
+  String get resPost;
+
+  /// No description provided for @resReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reel results'**
+  String get resReel;
+
+  /// No description provided for @resStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Story results'**
+  String get resStory;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -57,6 +57,9 @@ class WorkspaceAccess {
   /// with the social module.
   bool get answersChats => isManager || role == WorkRole.sales;
   bool get seesChats => answersChats || can('social') || can('crm');
+
+  /// Reads the comments and results of the pages, as the server allows it.
+  bool get seesPosts => answersChats || role == WorkRole.viewer || role == WorkRole.accountant;
   bool get seesFinance => !isEmployee && can('reports');
 
   // --- Navigation helpers (signature for the navigation layer to use) ---

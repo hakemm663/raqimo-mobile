@@ -27,7 +27,10 @@ void setCurrentUserIsManager(bool value) => _isManager = value;
 
 /// The record a notification is about. Customer messages name it differently.
 String? notificationEntityId(Map<String, dynamic> data) =>
-    (data['entity_id'] ?? data['conversationId'] ?? data['toolCallId'])?.toString();
+    (data['entity_id'] ?? data['conversationId'] ?? data['toolCallId'] ?? data['commentId'])?.toString();
+
+/// What to do with it. News about posts names the tab of the page instead.
+String? notificationAction(Map<String, dynamic> data) => (data['action'] ?? data['tab'])?.toString();
 
 /// The page a notification is about. Cards of Raqimo AI name no page, only the
 /// card that waits.
@@ -94,8 +97,11 @@ String notificationRoute({
       return '/budgets';
     case 'recurring_invoices':
       return entityId != null && entityId.isNotEmpty ? '/recurring-invoices/$entityId' : '/recurring-invoices';
-    // Routes the backend can send that have no mobile page yet: social-publishing. They
-    // open the inbox so the tap is never a dead end.
+    case 'social-publishing' when action == 'comments':
+      return entityId != null && entityId.isNotEmpty ? '/posts?tab=comments&comment=$entityId' : '/posts?tab=comments';
+    case 'social-publishing' when action == 'results':
+      return '/posts?tab=results';
+    // A post that went out or failed: publishing has no mobile page yet.
     case 'social-publishing':
       return '/notifications';
     default:

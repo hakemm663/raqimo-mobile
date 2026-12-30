@@ -44,7 +44,8 @@ class LocalAlerts {
             presentBanner: true,
             presentList: true,
             presentSound: true,
-            threadIdentifier: n.route,
+            // Comments stack on their own, apart from the results of posts.
+            threadIdentifier: n.type == 'social_comment' ? n.type : n.route,
           ),
         ),
         payload: encode(n),

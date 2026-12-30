@@ -8287,4 +8287,283 @@ class AppLocalizationsAr extends AppLocalizations {
   String liveOfAll(String need, String word) {
     return '$need $word';
   }
+
+  @override
+  String get postsTitle => 'المنشورات والتعليقات';
+
+  @override
+  String get postsTabComments => 'التعليقات';
+
+  @override
+  String get postsTabResults => 'النتائج';
+
+  @override
+  String get postsLoadError => 'تعذر تحميل صفحاتك';
+
+  @override
+  String get postsNoPages => 'لا توجد صفحة مرتبطة';
+
+  @override
+  String get postsNoPagesBody => 'اربط صفحة فيسبوك أو حساب إنستجرام لترى التعليقات والنتائج هنا.';
+
+  @override
+  String get postsConnect => 'ربط Meta';
+
+  @override
+  String get postsConnectAgain => 'إعادة ربط Meta';
+
+  @override
+  String postsGapComments(String names) {
+    return 'لم تسمح Meta لرقيمو بعد بقراءة تعليقات $names والرد عليها. أعد ربط Meta واسمح بالتعليقات.';
+  }
+
+  @override
+  String postsGapNumbers(String names) {
+    return 'الإعجابات والمتابعون ظاهرون. لرؤية المشاهدات والوصول على $names، أعد ربط Meta واسمح بالإحصاءات.';
+  }
+
+  @override
+  String postsGapPosts(String names) {
+    return 'لم تسمح Meta لرقيمو بعد بقراءة منشورات $names. أعد ربط Meta واسمح بكل ما تطلبه.';
+  }
+
+  @override
+  String postsGapOther(String names) {
+    return 'لم ترد Meta بخصوص $names. قد تكون الأرقام قديمة.';
+  }
+
+  @override
+  String postsPermission(String name) {
+    return 'الإذن الناقص: $name';
+  }
+
+  @override
+  String get cmtWho => 'من يرد على التعليقات';
+
+  @override
+  String get cmtOff => 'متوقف';
+
+  @override
+  String get cmtSuggest => 'اقتراح';
+
+  @override
+  String get cmtAuto => 'تلقائي';
+
+  @override
+  String get cmtOffBody => 'فريقك يرد.';
+
+  @override
+  String get cmtSuggestBody => 'رقيمو يكتب وأنت ترسل.';
+
+  @override
+  String get cmtAutoBody => 'رقيمو يرد وحده أمام الناس. الشكاوى وأي شيء غير متأكد منه ينتظرك.';
+
+  @override
+  String get cmtAutoAsk => 'هل يرد رقيمو وحده؟';
+
+  @override
+  String cmtAutoAskBody(String name) {
+    return 'تظهر ردوده تحت تعليقات $name أمام الجميع.';
+  }
+
+  @override
+  String get cmtAutoYes => 'نعم، تلقائي';
+
+  @override
+  String get cmtWaiting => 'بالانتظار';
+
+  @override
+  String get cmtAnswered => 'تم الرد';
+
+  @override
+  String get cmtAll => 'الكل';
+
+  @override
+  String get cmtError => 'تعذر تحميل التعليقات';
+
+  @override
+  String get cmtNoneWaiting => 'لا يوجد تعليق ينتظر';
+
+  @override
+  String get cmtNone => 'لا توجد تعليقات بعد';
+
+  @override
+  String get cmtNoneBody => 'تظهر التعليقات الجديدة من فيسبوك وإنستجرام هنا تلقائيًا.';
+
+  @override
+  String get cmtClosed => 'التعليقات غير مرتبطة بعد';
+
+  @override
+  String get cmtSomeone => 'شخص ما';
+
+  @override
+  String get cmtNoText => '(صورة أو ملصق)';
+
+  @override
+  String get cmtHidden => 'مخفي';
+
+  @override
+  String get cmtDraftReady => 'رد جاهز للمراجعة';
+
+  @override
+  String get cmtWorking => 'رقيمو يرد الآن';
+
+  @override
+  String get cmtNoAnswerNeeded => 'لا يحتاج ردًا';
+
+  @override
+  String cmtReplyTo(String name) {
+    return 'الرد على $name';
+  }
+
+  @override
+  String get cmtYourAnswer => 'ردك';
+
+  @override
+  String get cmtAiWrote => 'كتب رقيمو هذا. لم يُرسل شيء بعد.';
+
+  @override
+  String get cmtPublic => 'رد أمام الجميع';
+
+  @override
+  String get cmtWriteForMe => 'اكتبه لي';
+
+  @override
+  String get cmtWriteAnother => 'اكتب غيره';
+
+  @override
+  String get cmtHide => 'إخفاء';
+
+  @override
+  String get cmtShow => 'إظهار';
+
+  @override
+  String get cmtOpenPost => 'افتح المنشور';
+
+  @override
+  String get cmtSent => 'ظهر ردك تحت التعليق.';
+
+  @override
+  String get cmtHiddenDone => 'تم إخفاء التعليق.';
+
+  @override
+  String get cmtShownDone => 'عاد التعليق للظهور.';
+
+  @override
+  String get cmtOlder => 'تعليقات أقدم';
+
+  @override
+  String get cmtWhyNumber => 'فيه رقم لم يجده رقيمو في أسعارك. راجعه أولًا.';
+
+  @override
+  String get cmtWhyLink => 'فيه رابط ليس لموقعك. راجعه أولًا.';
+
+  @override
+  String get cmtWhyAddress => 'فيه بريد إلكتروني. راجعه أولًا.';
+
+  @override
+  String get cmtWhyLong => 'طويل على تعليق. اختصره إن أردت.';
+
+  @override
+  String get cmtWhyUnsure => 'لم تؤكد Meta الإرسال. انظر إلى المنشور قبل أن ترسل.';
+
+  @override
+  String get cmtWhyPermission => 'لم تسمح Meta لرقيمو بالرد على التعليقات بعد. أعد ربط Meta.';
+
+  @override
+  String get cmtWhyReview => 'لم توافق Meta على هذا لرقيمو بعد. رد من تطبيق فيسبوك أو إنستجرام الآن.';
+
+  @override
+  String get cmtWhyToken => 'انتهى الربط مع Meta. أعد الربط.';
+
+  @override
+  String get cmtWhyRefused => 'رفضت Meta الإرسال. حاول لاحقًا.';
+
+  @override
+  String resDays(String count) {
+    return '$count يومًا';
+  }
+
+  @override
+  String resFollowers(String count) {
+    return '$count متابع';
+  }
+
+  @override
+  String get resPages => 'صفحاتك';
+
+  @override
+  String get resPosts => 'المنشورات';
+
+  @override
+  String resNothing(String count) {
+    return 'لم يُنشر شيء في آخر $count يومًا.';
+  }
+
+  @override
+  String get resNothingBody => 'اختر مدة أطول، أو انشر شيئًا جديدًا.';
+
+  @override
+  String get resViews => 'المشاهدات';
+
+  @override
+  String get resReach => 'وصل إلى';
+
+  @override
+  String get resLikes => 'الإعجابات';
+
+  @override
+  String get resComments => 'التعليقات';
+
+  @override
+  String get resShares => 'المشاركات';
+
+  @override
+  String get resSaves => 'الحفظ';
+
+  @override
+  String get resClicks => 'النقرات';
+
+  @override
+  String get resFollows => 'متابعون جدد';
+
+  @override
+  String get resUnknown => 'الشرطة تعني أن Meta لم تشارك الرقم.';
+
+  @override
+  String get resLearn => 'ماذا تقول الأرقام';
+
+  @override
+  String get resNewest => 'الأحدث';
+
+  @override
+  String get resBest => 'الأفضل';
+
+  @override
+  String resLessonBest(String post, String times) {
+    return 'حصل «$post» على تفاعل $times مرة أكثر من متوسط منشوراتك. اعمل مثله.';
+  }
+
+  @override
+  String get resLessonReels => 'مقاطع الريلز لديك تجلب تفاعلًا أكثر من الصور.';
+
+  @override
+  String get resLessonPictures => 'صورك تجلب تفاعلًا أكثر من الريلز.';
+
+  @override
+  String resLessonRate(String count) {
+    return 'من كل 100 مشاهدة، يتفاعل $count.';
+  }
+
+  @override
+  String get resNoText => 'بلا نص';
+
+  @override
+  String get resPost => 'نتائج المنشور';
+
+  @override
+  String get resReel => 'نتائج الريل';
+
+  @override
+  String get resStory => 'نتائج القصة';
 }

@@ -107,6 +107,8 @@ class HubPage extends StatelessWidget {
                     module: null,
                     count: 'waitingChats'
                   ),
+                if (access.seesPosts)
+                  (icon: Icons.mode_comment_outlined, title: l.postsTitle, path: '/posts', module: null, count: null),
                 (icon: Icons.handshake_outlined, title: l.crmDeals, path: '/deals', module: 'crm', count: null),
                 (
                   icon: Icons.request_quote_outlined,
@@ -188,6 +190,8 @@ class HubPage extends StatelessWidget {
               (
                 title: l.hubGroupWork,
                 links: <HubLink>[
+                  if (access.seesPosts)
+                    (icon: Icons.mode_comment_outlined, title: l.postsTitle, path: '/posts', module: null, count: null),
                   if (access.role == WorkRole.sales && !tabsFor(access).contains(AppTab.attendance))
                     (
                       icon: Icons.schedule_rounded,

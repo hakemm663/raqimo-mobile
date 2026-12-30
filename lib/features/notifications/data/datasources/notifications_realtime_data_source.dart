@@ -145,7 +145,7 @@ class NotificationsRealtimeDataSourceImpl implements NotificationsRealtimeDataSo
       invoiceId: str(data['invoice_id']),
       invoiceNumber: str(data['invoice_number']),
       entityId: notificationEntityId(data),
-      action: str(data['action']),
+      action: notificationAction(data),
       createdAt: DateTime.tryParse(row['created_at']?.toString() ?? '')?.toLocal() ?? DateTime.now(),
     );
   }

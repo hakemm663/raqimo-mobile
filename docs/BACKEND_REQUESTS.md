@@ -560,3 +560,8 @@ Still wanted by the phone app: employee photo upload on `/me`; attention items a
 
 1. `PUT /invoice-reminders/settings` wants a WhatsApp number and the name of an approved message, but no address lists the approved messages of a number (only `GET /social/conversations/:id/templates`, for one chat). With `GET /social/channels/:id/templates` the phone can offer WhatsApp for reminders. Until then it says that neither is chosen.
 2. `POST /recurring-invoices` takes no `clientKey`. When the line drops, the phone has to ask the person to look at the list before trying again.
+
+## Comments (2026-12-30)
+
+1. Send `social_comment` with `android.notification.channelId: raqimo_comments` (the phone makes that channel from version 2.2) and with the page's id as `aps.thread-id`, so comments stack by page and can be silenced alone. Today every push uses `raqimo_main` and its route.
+2. `GET /social/comments/:id`: a notice about an older comment can only be opened when it is among the newest 50.

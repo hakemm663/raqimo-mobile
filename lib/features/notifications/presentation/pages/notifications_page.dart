@@ -8,7 +8,7 @@ import '../../../../core/push/push_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
-import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/utils/ago_text.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/attention_text.dart';
 import '../../domain/entities/app_notification.dart';
@@ -213,7 +213,7 @@ class _NotificationCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      _when(context, n.createdAt),
+                      agoText(AppLocalizations.of(context)!, n.createdAt),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(color: secondary),
                     ),
                     if (!n.isRead) ...<Widget>[
@@ -274,18 +274,6 @@ class _NotificationCard extends StatelessWidget {
           ],
         ),
       );
-
-  /// Relative time for recent rows, a day-month date for older ones. Digits
-  /// follow the app language (Arabic-Indic in Arabic) via money_formatter.
-  String _when(BuildContext context, DateTime t) {
-    final AppLocalizations l = AppLocalizations.of(context)!;
-    final Duration d = DateTime.now().difference(t);
-    if (d.inMinutes < 1) return l.timeAgoNow;
-    if (d.inMinutes < 60) return localDigits(l.timeAgoMinutes(d.inMinutes));
-    if (d.inHours < 24) return localDigits(l.timeAgoHours(d.inHours));
-    if (d.inDays < 7) return localDigits(l.timeAgoDays(d.inDays));
-    return formatDayMonth(t);
-  }
 }
 
 class _LoadingSkeleton extends StatelessWidget {
