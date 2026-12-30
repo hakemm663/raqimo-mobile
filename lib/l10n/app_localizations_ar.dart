@@ -10294,4 +10294,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kitError => 'تعذّر فتح المطبخ';
+
+  @override
+  String get aiChartName => 'الاسم';
+
+  @override
+  String get aiChartAmount => 'المبلغ';
+
+  @override
+  String get aiChartCount => 'الكمية';
+
+  @override
+  String get aiChartExcel => 'جدول لبرنامج Excel';
+
+  @override
+  String get aiChartFailed => 'تعذّر إنشاء الملف. حاول مرة أخرى.';
 }

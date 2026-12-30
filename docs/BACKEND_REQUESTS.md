@@ -589,3 +589,7 @@ Still wanted by the phone app: employee photo upload on `/me`; attention items a
 
 1. A till sale that is paid on the spot is set to `delivered` at once (`commerce.service.ts`, `invoiceOrder`), so in a restaurant it never reaches the kitchen. Leave it `confirmed` when the business type has `kitchen`.
 2. An order can only move forward. The phone waits five seconds before it sends a step so a wrong tap can be undone; after that nobody can. Allow one step back (`fulfilling` to `confirmed`, `ready` to `fulfilling`).
+
+## AI charts (2026-12-30)
+
+1. `GET /ai/conversations/:id` does not give the `charts` of an answer, so a chat that is opened again shows the words without the bars.

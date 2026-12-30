@@ -4,6 +4,7 @@ import 'package:markdown_widget/markdown_widget.dart';
 import '../../../../core/ui/ai_orb.dart';
 import '../../../../core/utils/web_link.dart';
 import 'answer_actions_bar.dart';
+import 'answer_chart_card.dart';
 import 'plan_card.dart';
 import 'source_chips.dart';
 import 'working_line.dart';
@@ -150,6 +151,9 @@ class _AssistantBubble extends StatelessWidget {
 
                 // ── 3. Answer ─────────────────────────────────────────────
                 if (message.content.isNotEmpty) _AnswerBody(text: message.content),
+
+                if (_isDone)
+                  for (final AnswerChart c in message.charts) AnswerChartCard(c),
 
                 // ── Aborted / error notices ───────────────────────────────
                 if (_isAborted) _NoticeText(l.aiAnswerAborted),

@@ -6566,5 +6566,10 @@
       }
     }
   },
-  "kitError": "The kitchen could not open"
+  "kitError": "The kitchen could not open",
+  "aiChartName": "Name",
+  "aiChartAmount": "Amount",
+  "aiChartCount": "Quantity",
+  "aiChartExcel": "Table for Excel",
+  "aiChartFailed": "The file could not be made. Try again."
 }

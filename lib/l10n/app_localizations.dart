@@ -18649,6 +18649,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The kitchen could not open'**
   String get kitError;
+
+  /// No description provided for @aiChartName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get aiChartName;
+
+  /// No description provided for @aiChartAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get aiChartAmount;
+
+  /// No description provided for @aiChartCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get aiChartCount;
+
+  /// No description provided for @aiChartExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Table for Excel'**
+  String get aiChartExcel;
+
+  /// No description provided for @aiChartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be made. Try again.'**
+  String get aiChartFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -10262,4 +10262,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kitError => 'The kitchen could not open';
+
+  @override
+  String get aiChartName => 'Name';
+
+  @override
+  String get aiChartAmount => 'Amount';
+
+  @override
+  String get aiChartCount => 'Quantity';
+
+  @override
+  String get aiChartExcel => 'Table for Excel';
+
+  @override
+  String get aiChartFailed => 'The file could not be made. Try again.';
 }

@@ -3234,5 +3234,10 @@
   "kitNoneHint": "يظهر أي طلب مؤكد هنا تلقائيًا.",
   "kitEmpty": "لا شيء هنا",
   "kitLost": "لا يوجد اتصال. قد تكون هناك طلبات جديدة لا تظهر. آخر تحديث {time}.",
-  "kitError": "تعذّر فتح المطبخ"
+  "kitError": "تعذّر فتح المطبخ",
+  "aiChartName": "الاسم",
+  "aiChartAmount": "المبلغ",
+  "aiChartCount": "الكمية",
+  "aiChartExcel": "جدول لبرنامج Excel",
+  "aiChartFailed": "تعذّر إنشاء الملف. حاول مرة أخرى."
 }

@@ -44,6 +44,7 @@ class AiAskResultModel {
           role: ChatRole.assistant,
           content: (json['message'] as String?) ?? '',
           proposals: proposals,
+          charts: answerCharts(json['charts']),
           createdAt: DateTime.now(),
         ),
       );
@@ -56,6 +57,7 @@ class AiAskResultModel {
         id: id,
         role: ChatRole.assistant,
         content: (json['answer'] as String?) ?? '(empty response)',
+        charts: answerCharts(json['charts']),
         createdAt: DateTime.now(),
       ),
     );

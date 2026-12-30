@@ -171,7 +171,15 @@ void main() {
           askCalled = true;
           return right(AiAskResult(
             conversationId: 'cid',
-            message: ChatMessage(id: 'fb', role: ChatRole.assistant, content: 'Fallback', createdAt: DateTime.now()),
+            message: ChatMessage(
+              id: 'fb',
+              role: ChatRole.assistant,
+              content: 'Fallback',
+              createdAt: DateTime.now(),
+              charts: const <AnswerChart>[
+                AnswerChart(id: 'c', title: 'T', isMoney: true, points: <({String label, double value})>[]),
+              ],
+            ),
           ));
         },
       );
@@ -182,6 +190,7 @@ void main() {
       expect(askCalled, isTrue);
       final s = c.state as ChatLoaded;
       expect(s.messages.last.content, 'Fallback');
+      expect(s.messages.last.charts, hasLength(1));
       expect(s.messages.last.streamStatus, ChatStreamStatus.done);
       await c.close();
     });
