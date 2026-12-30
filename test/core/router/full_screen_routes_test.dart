@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -96,28 +97,46 @@ void main() {
   ];
 
   for (final GoRoute route in all.whereType<GoRoute>().where((GoRoute r) => r.redirect == null)) {
-    testWidgets('${route.path} opens without the shell', (WidgetTester tester) async {
-      phone(tester);
-      await tester.pumpWidget(MultiBlocProvider(
-        providers: <BlocProvider<dynamic>>[
-          BlocProvider<AuthCubit>.value(value: getIt<AuthCubit>()),
-          BlocProvider<BusinessContextCubit>.value(value: getIt<BusinessContextCubit>()),
-          BlocProvider<NotificationsCubit>.value(value: getIt<NotificationsCubit>()),
-        ],
-        child: WorkspaceScope(
-          child: MaterialApp.router(
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            routerConfig: GoRouter(initialLocation: route.path.replaceAll(':id', 'x'), routes: all),
+    for (final (String how, Size size, double text) in const <(String, Size, double)>[
+      ('opens without the shell', Size(390, 844), 1),
+      ('fits a small phone with large text, and every button has a name', Size(320, 640), 2),
+    ]) {
+      testWidgets('${route.path} $how', (WidgetTester tester) async {
+        phone(tester, size);
+        tester.platformDispatcher.textScaleFactorTestValue = text;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final SemanticsHandle handle = tester.ensureSemantics();
+        await tester.pumpWidget(MultiBlocProvider(
+          providers: <BlocProvider<dynamic>>[
+            BlocProvider<AuthCubit>.value(value: getIt<AuthCubit>()),
+            BlocProvider<BusinessContextCubit>.value(value: getIt<BusinessContextCubit>()),
+            BlocProvider<NotificationsCubit>.value(value: getIt<NotificationsCubit>()),
+          ],
+          child: WorkspaceScope(
+            child: MaterialApp.router(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              routerConfig: GoRouter(initialLocation: route.path.replaceAll(':id', 'x'), routes: all),
+            ),
           ),
-        ),
-      ));
-      await tester.pump(const Duration(milliseconds: 100));
-      await tester.pump(const Duration(seconds: 1));
-      expect(tester.takeException(), isNull);
-      // Lets cubits close and their timers end.
-      await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pump(const Duration(seconds: 1));
-    });
+        ));
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull, reason: _tooWide(tester));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        handle.dispose();
+        // Lets cubits close and their timers end.
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump(const Duration(seconds: 1));
+      });
+    }
   }
 }
+
+/// Names the row or column that ran over, which the exception itself does not.
+String _tooWide(WidgetTester tester) => <String>[
+      for (final Element e in find.byType(Flex, skipOffstage: false).evaluate().followedBy(
+          find.byWidgetPredicate((Widget w) => w is Flex && w.runtimeType != Flex, skipOffstage: false).evaluate()))
+        if (e.renderObject case final RenderFlex r when r.hasSize)
+          if (r.toStringShort().contains('OVERFLOWING')) e.debugGetCreatorChain(8),
+    ].join('\n');

@@ -10309,4 +10309,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiChartFailed => 'تعذّر إنشاء الملف. حاول مرة أخرى.';
+
+  @override
+  String get shortcutClockIn => 'تسجيل الحضور';
+
+  @override
+  String get shareWhat => 'ما هذه الصورة؟';
+
+  @override
+  String get shareReceipt => 'إيصال لمصروف';
+
+  @override
+  String get shareReceiptHint => 'يقرأ رقيمو المبلغ والتاريخ.';
+
+  @override
+  String get sharePost => 'منشور جديد';
+
+  @override
+  String get chatReplyNotSent => 'لم يُرسل ردك. لا يمكن الرد في هذه المحادثة الآن.';
 }

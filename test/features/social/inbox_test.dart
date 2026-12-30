@@ -18,6 +18,7 @@ import 'package:raqimo/core/ui/ui.dart';
 import 'package:raqimo/features/crm/sell_routes.dart';
 import 'package:raqimo/features/social/data/models/inbox_models.dart';
 import 'package:raqimo/features/social/domain/entities/inbox.dart';
+import 'package:raqimo/features/social/domain/repositories/chat_draft_repository.dart';
 import 'package:raqimo/features/social/domain/repositories/inbox_repository.dart';
 import 'package:raqimo/features/social/presentation/cubit/inbox_cubits.dart';
 import 'package:raqimo/features/social/presentation/pages/chat_page.dart';
@@ -245,7 +246,7 @@ class _Workspace implements WorkspaceRepository {
 }
 
 Future<void> _pump(WidgetTester tester, String at,
-    {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1}) async {
+    {ThemeMode mode = ThemeMode.dark, String lang = 'en', double text = 1, GoRouter? router}) async {
   tester.platformDispatcher.textScaleFactorTestValue = text;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   tester.view
@@ -262,7 +263,7 @@ Future<void> _pump(WidgetTester tester, String at,
       locale: Locale(lang),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
-      routerConfig: _router(at),
+      routerConfig: router ?? _router(at),
     ),
   ));
   await tester.pumpAndSettle();
@@ -295,6 +296,14 @@ Future<void> _loadFonts() async {
   if (Platform.environment['ICON_FONT'] case final String icons) await load('MaterialIcons', <String>[icons]);
 }
 
+class _Drafts implements ChatDraftRepository {
+  final Map<String, String> kept = <String, String>{};
+  @override
+  Future<String?> read(String chatId) async => kept[chatId];
+  @override
+  Future<void> keep(String chatId, String? text) async => text == null ? kept.remove(chatId) : kept[chatId] = text;
+}
+
 void main() {
   final GetIt g = GetIt.instance;
   late _Inbox inbox;
@@ -306,6 +315,7 @@ void main() {
     workspace = _Workspace();
     g
       ..registerSingleton<InboxRepository>(inbox)
+      ..registerSingleton<ChatDraftRepository>(_Drafts())
       ..registerSingleton<BusinessContextCubit>(_Business())
       ..registerSingleton(GetTeam(workspace))
       ..registerSingleton(GetWorkspaceAccess(workspace));
@@ -471,6 +481,37 @@ void main() {
       await tester.pumpAndSettle();
       expect(inbox.calls, contains('send mona On its way'));
       expect(typed(tester), isEmpty);
+    });
+
+    testWidgets('what is half written is there again, and gone once it is sent', (WidgetTester tester) async {
+      await _pump(tester, '/messages/mona');
+      await tester.enterText(find.byType(EditableText), 'I will ask');
+      await tester.pumpWidget(const SizedBox());
+      await _pump(tester, '/messages/omar');
+      expect(typed(tester), isEmpty);
+      await tester.pumpWidget(const SizedBox());
+      await _pump(tester, '/messages/mona');
+      expect(typed(tester), 'I will ask');
+      await tester.tap(find.byTooltip('Send'));
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox());
+      expect(await g<ChatDraftRepository>().read('mona'), isNull);
+    });
+
+    testWidgets('an answer written in the notification is sent once', (WidgetTester tester) async {
+      final GoRouter router = _router('/messages');
+      await _pump(tester, '/messages', router: router);
+      unawaited(router.push('/messages/mona', extra: 'On its way'));
+      await tester.pumpAndSettle();
+      expect(inbox.calls.where((String c) => c.startsWith('send ')), <String>['send mona On its way']);
+      // The day is over: it is said, and the words are still there.
+      router.pop();
+      await tester.pumpAndSettle();
+      unawaited(router.push('/messages/late', extra: 'Sorry'));
+      await tester.pumpAndSettle();
+      expect(t('Your answer was not sent'), findsOneWidget);
+      expect(inbox.calls.where((String c) => c.startsWith('send ')), hasLength(1));
+      await tester.pumpAndSettle(const Duration(seconds: 5));
     });
 
     testWidgets('a dropped line keeps the text, and the second try is the same message', (WidgetTester tester) async {

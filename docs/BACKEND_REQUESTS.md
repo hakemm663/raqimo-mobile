@@ -593,3 +593,10 @@ Still wanted by the phone app: employee photo upload on `/me`; attention items a
 ## AI charts (2026-12-30)
 
 1. `GET /ai/conversations/:id` does not give the `charts` of an answer, so a chat that is opened again shows the words without the bars.
+
+## Links and notifications on the phone (2026-12-30)
+
+1. Website: `https://app.raqmio.com/.well-known/assetlinks.json` (package and the SHA-256 of the Play signing key) and `/.well-known/apple-app-site-association` for `/app/*`. Without them a link in a mail still opens the browser. The iPhone also needs Associated Domains in the Apple account.
+2. Mails should link to the record itself (`/app/invoices/<id>`), not only to a list.
+3. Send `social_message` with `android.notification.channelId: raqimo_messages`, and things to approve with `raqimo_approvals`. The phone makes both channels. Send messages with `aps.thread-id: chat-<conversationId>` so they stack by chat.
+4. Answering or approving inside a notification: the same as for comments. iPhone: `aps.category` with the language of the person. Android: data only.

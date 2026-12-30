@@ -240,39 +240,49 @@ class _Controls extends StatelessWidget {
     final bool dark = Theme.of(context).brightness == Brightness.dark;
     final Color soft = dark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
     return Container(
-      padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, pageBottomPadding(context)),
+      // The map keeps its place when large text makes the controls tall.
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.6),
       decoration: BoxDecoration(
         color: dark ? AppColors.darkSurface : AppColors.lightSurface,
         border: Border(top: BorderSide(color: dark ? AppColors.darkBorder : AppColors.lightBorder)),
       ),
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
-        Text(placed ? l.teamWorkplaceMoveHint : l.teamWorkplacePickFirst,
-            style: AppTextStyles.caption.copyWith(color: soft)),
-        const SizedBox(height: AppSpacing.sm),
-        Row(children: <Widget>[
-          Text(l.teamRadius, style: AppTextStyles.bodyStrong),
-          const Spacer(),
-          Text(l.teamRadiusMeters(radius),
-              style: AppTextStyles.bodyStrong.copyWith(color: AppColors.info.ink(context))),
+      child: SingleChildScrollView(
+        primary: false,
+        padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, pageBottomPadding(context)),
+        child:
+            Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
+          Text(placed ? l.teamWorkplaceMoveHint : l.teamWorkplacePickFirst,
+              style: AppTextStyles.caption.copyWith(color: soft)),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: <Widget>[
+                Text(l.teamRadius, style: AppTextStyles.bodyStrong),
+                Text(l.teamRadiusMeters(radius),
+                    style: AppTextStyles.bodyStrong.copyWith(color: AppColors.info.ink(context))),
+              ]),
+          Slider(
+            value: radius.toDouble(),
+            min: 30,
+            max: 1000,
+            divisions: 97,
+            label: l.teamRadiusMeters(radius),
+            activeColor: AppColors.info,
+            onChanged: busy ? null : (double v) => onRadius((v / 10).round() * 10),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          RqButton.secondary(
+            label: l.teamUseMyLocation,
+            icon: Icons.my_location_rounded,
+            onPressed: busy ? null : onUseLocation,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          RqButton.primary(label: l.save, loading: busy, onPressed: busy ? null : onSave),
         ]),
-        Slider(
-          value: radius.toDouble(),
-          min: 30,
-          max: 1000,
-          divisions: 97,
-          label: l.teamRadiusMeters(radius),
-          activeColor: AppColors.info,
-          onChanged: busy ? null : (double v) => onRadius((v / 10).round() * 10),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        RqButton.secondary(
-          label: l.teamUseMyLocation,
-          icon: Icons.my_location_rounded,
-          onPressed: busy ? null : onUseLocation,
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        RqButton.primary(label: l.save, loading: busy, onPressed: busy ? null : onSave),
-      ]),
+      ),
     );
   }
 }

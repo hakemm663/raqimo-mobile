@@ -26,11 +26,16 @@ class WeekHoursCard extends StatelessWidget {
     final int top = days.fold(480, (int m, AttendanceDay d) => math.max(m, d.workedMinutes));
     return RqCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
-        Row(children: <Widget>[
-          Expanded(child: Text(l.attWeek, style: AppTextStyles.bodyStrong)),
-          Text(durationText(l, Duration(minutes: total)),
-              style: AppTextStyles.bodyStrong.copyWith(color: AppColors.brandBlue.ink(context))),
-        ]),
+        Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
+            children: <Widget>[
+              Text(l.attWeek, style: AppTextStyles.bodyStrong),
+              Text(durationText(l, Duration(minutes: total)),
+                  style: AppTextStyles.bodyStrong.copyWith(color: AppColors.brandBlue.ink(context))),
+            ]),
         const SizedBox(height: AppSpacing.lg),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: <Widget>[
           for (final (int i, AttendanceDay d) in days.indexed) ...<Widget>[

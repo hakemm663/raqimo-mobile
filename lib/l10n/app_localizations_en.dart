@@ -10277,4 +10277,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiChartFailed => 'The file could not be made. Try again.';
+
+  @override
+  String get shortcutClockIn => 'Clock in';
+
+  @override
+  String get shareWhat => 'What is this photo?';
+
+  @override
+  String get shareReceipt => 'Receipt for an expense';
+
+  @override
+  String get shareReceiptHint => 'Raqimo reads the amount and the date.';
+
+  @override
+  String get sharePost => 'New post';
+
+  @override
+  String get chatReplyNotSent => 'Your answer was not sent. This chat does not accept it now.';
 }

@@ -7,6 +7,7 @@ import '../../core/di/injection.dart';
 import '../../core/error/failure_text.dart';
 import '../../core/error/failures.dart';
 import '../../core/router/page_transition.dart';
+import '../../core/share/shared_inbox.dart';
 import '../../l10n/app_localizations.dart';
 import '../customers/domain/entities/customer.dart';
 import '../customers/presentation/pages/create_customer_page.dart';
@@ -56,7 +57,14 @@ final List<RouteBase> moneyRoutes = <RouteBase>[
     },
   ),
   _page('/expenses', const ExpensesPage()),
-  _page('/expenses/new', const CreateExpensePage()),
+  GoRoute(
+    path: '/expenses/new',
+    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
+      context: context,
+      state: state,
+      child: CreateExpensePage(shared: state.extra is SharedFile ? state.extra! as SharedFile : null),
+    ),
+  ),
   _page('/budgets', const BudgetsPage()),
   _page('/payment-reminders', const PaymentRemindersPage()),
   _page('/recurring-invoices', const InvoiceSchedulesPage()),

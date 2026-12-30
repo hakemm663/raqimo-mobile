@@ -37,25 +37,30 @@ class _AttendanceDayCardState extends State<AttendanceDayCard> {
 
     return RqCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
-        Row(children: <Widget>[
-          Expanded(child: Text(l.attMyDay, style: AppTextStyles.bodyStrong)),
-          RqStatusBadge(
-            label: pause != null
-                ? l.attOnBreak
-                : switch (day.state) {
-                    ShiftState.onShift => l.attWorking,
-                    ShiftState.done => l.empHomeShiftDone,
-                    ShiftState.notStarted => l.empHomeNotClockedIn,
-                  },
-            tone: pause != null
-                ? RqStatusTone.warning
-                : switch (day.state) {
-                    ShiftState.onShift => RqStatusTone.positive,
-                    ShiftState.done => RqStatusTone.info,
-                    ShiftState.notStarted => RqStatusTone.neutral,
-                  },
-          ),
-        ]),
+        Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
+            children: <Widget>[
+              Text(l.attMyDay, style: AppTextStyles.bodyStrong),
+              RqStatusBadge(
+                label: pause != null
+                    ? l.attOnBreak
+                    : switch (day.state) {
+                        ShiftState.onShift => l.attWorking,
+                        ShiftState.done => l.empHomeShiftDone,
+                        ShiftState.notStarted => l.empHomeNotClockedIn,
+                      },
+                tone: pause != null
+                    ? RqStatusTone.warning
+                    : switch (day.state) {
+                        ShiftState.onShift => RqStatusTone.positive,
+                        ShiftState.done => RqStatusTone.info,
+                        ShiftState.notStarted => RqStatusTone.neutral,
+                      },
+              ),
+            ]),
         const SizedBox(height: AppSpacing.sm),
         if (day.clockIn != null)
           LiveTick(

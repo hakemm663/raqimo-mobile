@@ -50,7 +50,15 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- A photo or video shared from another app becomes a new post. -->
+            <!-- A link of the website opens the app when it is installed. Android
+                 checks assetlinks.json on that address first. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="app.raqmio.com" android:pathPrefix="/app"/>
+            </intent-filter>
+            <!-- A photo or video shared from another app: a new post, or a receipt. -->
             <intent-filter android:label="@string/share_as_post">
                 <action android:name="android.intent.action.SEND"/>
                 <category android:name="android.intent.category.DEFAULT"/>

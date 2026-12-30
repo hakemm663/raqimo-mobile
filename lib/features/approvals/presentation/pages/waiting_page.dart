@@ -21,8 +21,11 @@ import '../widgets/waiting_card_view.dart';
 /// Everything that needs this person's yes or no. [cardId] is the one a
 /// notification was about: it comes first.
 class WaitingPage extends StatefulWidget {
-  const WaitingPage({this.cardId, super.key});
+  const WaitingPage({this.cardId, this.approve = false, super.key});
   final String? cardId;
+
+  /// The person said yes in the notification itself, on an unlocked phone.
+  final bool approve;
 
   @override
   State<WaitingPage> createState() => _WaitingPageState();
@@ -31,11 +34,23 @@ class WaitingPage extends StatefulWidget {
 class _WaitingPageState extends State<WaitingPage> {
   /// The card of the notification was on the list, so its going is our doing.
   bool _found = false;
+  late bool _approve = widget.approve;
 
   @override
   void initState() {
     super.initState();
-    context.read<WaitingCubit>().load();
+    context.read<WaitingCubit>().load().then((_) => _answerAsked());
+  }
+
+  /// Only the one card of the notification, only once, and only as the server
+  /// has it now.
+  void _answerAsked() {
+    if (!mounted || !_approve) return;
+    if (context.read<WaitingCubit>().state case WaitingLoaded(:final List<WaitingCard> cards)) {
+      _approve = false;
+      final WaitingCard? card = cards.where((WaitingCard c) => c.id == widget.cardId).firstOrNull;
+      if (card != null && !card.ended(DateTime.now())) _answer(card, approve: true);
+    }
   }
 
   Future<void> _answer(WaitingCard card, {required bool approve}) async {

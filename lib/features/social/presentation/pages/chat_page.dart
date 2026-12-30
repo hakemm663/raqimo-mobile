@@ -23,6 +23,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../orders/domain/entities/order.dart' show CommerceOrder;
 import '../../domain/entities/chat_card.dart';
 import '../../domain/entities/inbox.dart';
+import '../../domain/usecases/chat_drafts.dart';
 import '../../domain/usecases/inbox_usecases.dart';
 import '../cubit/inbox_cubits.dart';
 import '../widgets/chat_bubble.dart';
@@ -35,8 +36,11 @@ import '../widgets/shop_sheets.dart';
 
 /// One customer's chat: read it and answer.
 class ChatPage extends StatelessWidget {
-  const ChatPage({required this.chatId, this.pick = pickPhoto, super.key});
+  const ChatPage({required this.chatId, this.reply, this.pick = pickPhoto, super.key});
   final String chatId;
+
+  /// An answer written in the notification: sent at once.
+  final String? reply;
 
   /// Replaced in tests: the camera needs a real phone.
   final Future<PickedPhoto?> Function(BuildContext context,
@@ -49,14 +53,15 @@ class ChatPage extends StatelessWidget {
           builder: (BuildContext ctx) => InboxLive(
             every: const Duration(seconds: 30),
             onNews: () => ctx.read<ThreadCubit>().load(quiet: true),
-            child: _View(chatId, pick),
+            child: _View(chatId, pick, reply),
           ),
         ),
       );
 }
 
 class _View extends StatefulWidget {
-  const _View(this.chatId, this.pick);
+  const _View(this.chatId, this.pick, this.reply);
+  final String? reply;
   final String chatId;
   final Future<PickedPhoto?> Function(BuildContext context,
       {required String title, required int maxBytes, required String tooLarge}) pick;
@@ -76,8 +81,51 @@ class _ViewState extends State<_View> {
   /// The AI suggestion now being edited: sending approves it with the new text.
   String? _editing;
 
+  final ChatDrafts _drafts = getIt<ChatDrafts>();
+  Timer? _keep;
+
+  @override
+  void initState() {
+    super.initState();
+    final Future<LoadState<ThreadView>> ready =
+        context.read<ThreadCubit>().stream.firstWhere((LoadState<ThreadView> s) => s is! LoadBusy<ThreadView>);
+    if (widget.reply case final String reply) {
+      _text.text = reply;
+      unawaited(ready.then((_) => _sendReply(), onError: (_) {}));
+    } else {
+      unawaited(_drafts.read(_id).then((String? kept) {
+        if (kept != null && mounted && _text.text.isEmpty) _text.text = kept;
+      }));
+    }
+    _text.addListener(_typed);
+  }
+
+  /// What is half written survives a call, another chat or the end of the app.
+  void _typed() {
+    _keep?.cancel();
+    _keep = Timer(const Duration(milliseconds: 700), _keepDraft);
+  }
+
+  void _keepDraft() {
+    _keep?.cancel();
+    // An edited suggestion stays with the AI's card.
+    if (_editing == null) unawaited(_drafts.keep(_id, _text.text));
+  }
+
+  void _sendReply() {
+    if (!mounted) return;
+    final LoadState<ThreadView> s = context.read<ThreadCubit>().state;
+    if (s is LoadDone<ThreadView> && s.data.canAnswer && s.data.chat.rule(DateTime.now()).canWrite) {
+      unawaited(_send());
+    } else {
+      // The words stay in the field, or are kept until the chat opens again.
+      AppSnackbar.error(context, _l.chatReplyNotSent);
+    }
+  }
+
   @override
   void dispose() {
+    _keepDraft();
     _text.dispose();
     _focus.dispose();
     super.dispose();

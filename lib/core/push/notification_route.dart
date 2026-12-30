@@ -25,6 +25,10 @@ bool get currentUserIsManager => _isManager;
 
 void setCurrentUserIsManager(bool value) => _isManager = value;
 
+/// Travels beside the path when the person said yes in the notification. Never
+/// in the path: a link from outside must not be able to approve.
+const String approveExtra = 'approve';
+
 /// The record a notification is about. Customer messages name it differently.
 String? notificationEntityId(Map<String, dynamic> data) =>
     (data['entity_id'] ?? data['conversationId'] ?? data['toolCallId'] ?? data['commentId'] ?? data['post_id'])

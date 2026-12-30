@@ -3,12 +3,16 @@ import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../../core/api/backend_api_client.dart';
 import '../../core/business/business_context.dart';
+import '../../core/cache/snapshot_store.dart';
 import '../orders/domain/usecases/order_usecases.dart';
 import '../workspace/domain/usecases/workspace_usecases.dart';
 import 'data/datasources/inbox_live_data_source.dart';
 import 'data/datasources/inbox_remote_data_source.dart';
+import 'data/repositories/chat_draft_repository_impl.dart';
 import 'data/repositories/inbox_repository_impl.dart';
+import 'domain/repositories/chat_draft_repository.dart';
 import 'domain/repositories/inbox_repository.dart';
+import 'domain/usecases/chat_drafts.dart';
 import 'domain/usecases/inbox_usecases.dart';
 import 'presentation/cubit/inbox_cubits.dart';
 
@@ -17,6 +21,7 @@ void registerSocial(GetIt getIt) {
         InboxRemoteDataSource(getIt<BackendApiClient>()),
         InboxLiveDataSource(() => getIt<SupabaseClient>(), () => getIt<BusinessContextCubit>().businessId),
       ));
+  getIt.registerLazySingleton<ChatDraftRepository>(() => ChatDraftRepositoryImpl(getIt<SnapshotStore>()));
   registerInboxUseCases(getIt);
 }
 
@@ -26,6 +31,7 @@ void registerInboxUseCases(GetIt getIt) {
   getIt
     ..registerLazySingleton(() => GetInboxSetup(repo()))
     ..registerLazySingleton(() => GetChats(repo()))
+    ..registerLazySingleton(() => ChatDrafts(getIt<ChatDraftRepository>()))
     ..registerLazySingleton(() => GetChatPhotos(repo()))
     ..registerLazySingleton(() => GetChatThread(repo()))
     ..registerLazySingleton(() => MarkChatRead(repo()))

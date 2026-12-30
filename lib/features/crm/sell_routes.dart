@@ -130,8 +130,11 @@ final List<RouteBase> sellRoutes = <RouteBase>[
   ),
   GoRoute(
     path: '/messages/:id',
-    pageBuilder: (BuildContext context, GoRouterState state) =>
-        fadeSlidePage(context: context, state: state, child: ChatPage(chatId: state.pathParameters['id']!)),
+    pageBuilder: (BuildContext context, GoRouterState state) => fadeSlidePage(
+        context: context,
+        state: state,
+        child: ChatPage(
+            chatId: state.pathParameters['id']!, reply: state.extra is String ? state.extra! as String : null)),
   ),
   GoRoute(
     path: '/channels',

@@ -31,7 +31,9 @@ class RqEmptyState extends StatelessWidget {
     final Color primary = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
 
     return Center(
-      child: Padding(
+      // With large text on a small phone it is taller than the page.
+      child: SingleChildScrollView(
+        primary: false,
         padding: const EdgeInsets.all(AppSpacing.xxl),
         child: Column(
           mainAxisSize: MainAxisSize.min,

@@ -22,14 +22,18 @@ import '../cubit/create_expense_state.dart';
 import '../widgets/budget_hint.dart';
 import '../widgets/expense_labels.dart';
 import '../widgets/receipt_picker.dart';
+import '../../../../core/share/shared_inbox.dart';
 import '../../../../core/widgets/photo_view_page.dart';
 
 /// Photograph the receipt, check what was read, save. Typing works too.
 class CreateExpensePage extends StatelessWidget {
-  const CreateExpensePage({this.expense, this.pick = pickReceipt, super.key});
+  const CreateExpensePage({this.expense, this.shared, this.pick = pickReceipt, super.key});
 
   /// The one to change. Null records a new one.
   final Expense? expense;
+
+  /// A photo that another app shared: read at once.
+  final SharedFile? shared;
 
   /// Replaced in tests, where there is no camera.
   final Future<ReceiptFile?> Function(BuildContext context) pick;
@@ -45,12 +49,13 @@ class CreateExpensePage extends StatelessWidget {
           BlocProvider<BudgetHintCubit>(
               create: (_) => getIt<BudgetHintCubit>()..show(expense?.spentAt ?? DateTime.now())),
         ],
-        child: _View(pick: pick, expense: expense),
+        child: _View(pick: pick, expense: expense, shared: shared),
       );
 }
 
 class _View extends StatefulWidget {
-  const _View({required this.pick, this.expense});
+  const _View({required this.pick, this.expense, this.shared});
+  final SharedFile? shared;
   final Expense? expense;
   final Future<ReceiptFile?> Function(BuildContext context) pick;
 
@@ -63,6 +68,18 @@ class _ViewState extends State<_View> {
   late final TextEditingController _amount = TextEditingController(text: widget.expense?.amount.toStringAsFixed(2));
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.shared case final SharedFile file) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) return;
+        final ReceiptFile? receipt = await sharedReceipt(context, file);
+        if (receipt != null && mounted) await _use(receipt);
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _description.dispose();
     _amount.dispose();
@@ -70,10 +87,12 @@ class _ViewState extends State<_View> {
   }
 
   Future<void> _photograph() async {
-    final CreateExpenseCubit cubit = context.read<CreateExpenseCubit>();
     final ReceiptFile? file = await widget.pick(context);
-    if (file == null || !mounted) return;
-    final ReceiptDraft? read = await cubit.useReceipt(file);
+    if (file != null && mounted) await _use(file);
+  }
+
+  Future<void> _use(ReceiptFile file) async {
+    final ReceiptDraft? read = await context.read<CreateExpenseCubit>().useReceipt(file);
     if (read == null || !mounted) return;
     if (read.description != null) _description.text = read.description!;
     if (read.amount != null) _amount.text = read.amount!.toStringAsFixed(2);

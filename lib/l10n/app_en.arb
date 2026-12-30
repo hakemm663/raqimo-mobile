@@ -6571,5 +6571,11 @@
   "aiChartAmount": "Amount",
   "aiChartCount": "Quantity",
   "aiChartExcel": "Table for Excel",
-  "aiChartFailed": "The file could not be made. Try again."
+  "aiChartFailed": "The file could not be made. Try again.",
+  "shortcutClockIn": "Clock in",
+  "shareWhat": "What is this photo?",
+  "shareReceipt": "Receipt for an expense",
+  "shareReceiptHint": "Raqimo reads the amount and the date.",
+  "sharePost": "New post",
+  "chatReplyNotSent": "Your answer was not sent. This chat does not accept it now."
 }

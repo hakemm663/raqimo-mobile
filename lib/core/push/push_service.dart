@@ -37,9 +37,6 @@ const String _kChannelId = 'raqimo_main';
 const String _kChannelName = 'Raqimo Alerts';
 const String _kChannelDescription = 'Invoice views, payments received and account alerts.';
 
-/// Its own switch in the phone's settings. The server names it for comments.
-const String _kCommentsChannelId = 'raqimo_comments';
-
 /// Wraps all OS push-notification plumbing for Raqimo:
 ///
 /// - Android high-importance channel  (heads-up + lock-screen + sound)
@@ -277,24 +274,32 @@ class PushService {
     // twice is a no-op. Permission is requested separately, after sign-in.
     final AndroidFlutterLocalNotificationsPlugin? android =
         _localPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
-    await android?.createNotificationChannel(
-      const AndroidNotificationChannel(
-        _kCommentsChannelId,
-        'Comments',
-        description: 'New comments on your Facebook and Instagram posts.',
-        importance: Importance.high,
+    // One for each kind, so a person can silence one of them. The server names
+    // the channel; what names none comes through the first.
+    final bool ar = WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'ar';
+    for (final (String id, String name, String about) in <(String, String, String)>[
+      (_kChannelId, ar ? 'تنبيهات رقيمو' : _kChannelName, ar ? 'الفواتير والمدفوعات وحسابك.' : _kChannelDescription),
+      ('raqimo_messages', ar ? 'الرسائل' : 'Messages', ar ? 'رسائل العملاء.' : 'Messages from customers.'),
+      (
+        'raqimo_comments',
+        ar ? 'التعليقات' : 'Comments',
+        ar ? 'تعليقات جديدة على منشوراتك.' : 'New comments on your Facebook and Instagram posts.'
       ),
-    );
-    await android?.createNotificationChannel(
-      const AndroidNotificationChannel(
-        _kChannelId,
-        _kChannelName,
-        description: _kChannelDescription,
+      (
+        'raqimo_approvals',
+        ar ? 'بانتظارك' : 'Waiting for you',
+        ar ? 'ما يحتاج موافقتك.' : 'What needs your yes or no.'
+      ),
+    ]) {
+      await android?.createNotificationChannel(AndroidNotificationChannel(
+        id,
+        name,
+        description: about,
         importance: Importance.high,
         enableVibration: true,
         playSound: true,
-      ),
-    );
+      ));
+    }
   }
 
   void _handleForegroundMessage(RemoteMessage message) {

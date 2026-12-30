@@ -18679,6 +18679,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The file could not be made. Try again.'**
   String get aiChartFailed;
+
+  /// No description provided for @shortcutClockIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock in'**
+  String get shortcutClockIn;
+
+  /// No description provided for @shareWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What is this photo?'**
+  String get shareWhat;
+
+  /// No description provided for @shareReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt for an expense'**
+  String get shareReceipt;
+
+  /// No description provided for @shareReceiptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo reads the amount and the date.'**
+  String get shareReceiptHint;
+
+  /// No description provided for @sharePost.
+  ///
+  /// In en, this message translates to:
+  /// **'New post'**
+  String get sharePost;
+
+  /// No description provided for @chatReplyNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer was not sent. This chat does not accept it now.'**
+  String get chatReplyNotSent;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -3239,5 +3239,11 @@
   "aiChartAmount": "المبلغ",
   "aiChartCount": "الكمية",
   "aiChartExcel": "جدول لبرنامج Excel",
-  "aiChartFailed": "تعذّر إنشاء الملف. حاول مرة أخرى."
+  "aiChartFailed": "تعذّر إنشاء الملف. حاول مرة أخرى.",
+  "shortcutClockIn": "تسجيل الحضور",
+  "shareWhat": "ما هذه الصورة؟",
+  "shareReceipt": "إيصال لمصروف",
+  "shareReceiptHint": "يقرأ رقيمو المبلغ والتاريخ.",
+  "sharePost": "منشور جديد",
+  "chatReplyNotSent": "لم يُرسل ردك. لا يمكن الرد في هذه المحادثة الآن."
 }

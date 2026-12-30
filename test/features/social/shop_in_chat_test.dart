@@ -20,6 +20,7 @@ import 'package:raqimo/features/products/domain/usecases/product_usecases.dart';
 import 'package:raqimo/features/social/data/models/inbox_models.dart';
 import 'package:raqimo/features/social/domain/entities/chat_card.dart';
 import 'package:raqimo/features/social/domain/entities/inbox.dart';
+import 'package:raqimo/features/social/domain/repositories/chat_draft_repository.dart';
 import 'package:raqimo/features/social/domain/repositories/inbox_repository.dart';
 import 'package:raqimo/features/social/presentation/pages/chat_page.dart';
 import 'package:raqimo/features/social/social_di.dart';
@@ -203,6 +204,14 @@ class _Workspace implements WorkspaceRepository {
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
+class _Drafts implements ChatDraftRepository {
+  final Map<String, String> kept = <String, String>{};
+  @override
+  Future<String?> read(String chatId) async => kept[chatId];
+  @override
+  Future<void> keep(String chatId, String? text) async => text == null ? kept.remove(chatId) : kept[chatId] = text;
+}
+
 void main() {
   final GetIt g = GetIt.instance;
   late _Inbox inbox;
@@ -219,6 +228,7 @@ void main() {
     workspace = _Workspace();
     g
       ..registerSingleton<InboxRepository>(inbox)
+      ..registerSingleton<ChatDraftRepository>(_Drafts())
       ..registerSingleton<BusinessContextCubit>(_Business())
       ..registerSingleton(CreateOrder(orders))
       ..registerSingleton(GetCatalog(_ProductsRepo()))

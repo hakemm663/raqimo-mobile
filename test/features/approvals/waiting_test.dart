@@ -139,9 +139,14 @@ _Rig _rig() {
 List<WaitingCard> _cards(WaitingCubit c) => (c.state as WaitingLoaded).cards;
 
 Future<void> _open(WidgetTester tester, WaitingCubit cubit,
-    {String lang = 'en', bool dark = true, double text = 1, String? card, String name = 'waiting'}) async {
+    {String lang = 'en',
+    bool dark = true,
+    double text = 1,
+    String? card,
+    bool approve = false,
+    String name = 'waiting'}) async {
   final GoRouter router = GoRouter(routes: <RouteBase>[
-    GoRoute(path: '/', builder: (_, __) => WaitingPage(cardId: card)),
+    GoRoute(path: '/', builder: (_, __) => WaitingPage(cardId: card, approve: approve)),
     GoRoute(path: '/orders/:id', builder: (_, GoRouterState s) => Text('order ${s.pathParameters['id']}')),
   ]);
   addTearDown(router.dispose);
@@ -274,6 +279,27 @@ void main() {
       await tester.tap(find.text('Confirm order'));
       await tester.pumpAndSettle();
       expect(find.text('order o1'), findsOneWidget);
+    });
+
+    testWidgets('yes in the notification answers that one card, once', (WidgetTester tester) async {
+      phone(tester);
+      final _Rig r = _rig();
+      await r.cubit.start(withLeave: true);
+      await _open(tester, r.cubit, card: 'l1', approve: true);
+      await tester.pumpAndSettle();
+      expect(r.decide.decided, <({String id, bool approve})>[(id: 'l1', approve: true)]);
+      expect(r.api.posts, isEmpty);
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+    });
+
+    testWidgets('yes in the notification does nothing for a card that is gone', (WidgetTester tester) async {
+      phone(tester);
+      final _Rig r = _rig();
+      await r.cubit.start(withLeave: true);
+      await _open(tester, r.cubit, card: 'other', approve: true);
+      await tester.pumpAndSettle();
+      expect(r.decide.decided, isEmpty);
+      expect(r.api.posts, isEmpty);
     });
 
     testWidgets('a no asks for a reason first', (WidgetTester tester) async {
