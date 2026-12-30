@@ -1409,7 +1409,7 @@
   "attWorkingDay": "My working day",
   "attWeek": "Last 7 days",
   "attMissingOut": "A day with an amber dot has no clock-out, so its hours are not counted.",
-  "attMissingOutToday": "You didn't clock out, so this day has no hours.",
+  "attMissingOutToday": "You didn't check out, so these hours are not counted.",
   "attDue": "Due {date}",
   "@attDue": {
     "placeholders": {
@@ -6284,5 +6284,45 @@
       }
     }
   },
-  "pubSharedNo": "Only the owner or an admin can post photos and videos."
+  "pubSharedNo": "Only the owner or an admin can post photos and videos.",
+  "conTitle": "Offers and news",
+  "conHint": "Turn on only when the customer said yes. Order messages do not need this.",
+  "conYes": "Said yes · {day}",
+  "@conYes": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "conNo": "Said no · {day}",
+  "@conNo": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "conStop": "Wrote \"stop\" · {day}",
+  "@conStop": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "conNever": "Not asked yet",
+  "conStopAsk": "Did they say yes again?",
+  "conStopBody": "This customer wrote \"stop\". Turn offers on only when they told you that they want them again.",
+  "conStopYes": "They said yes",
+  "conSavedYes": "Saved: offers are welcome.",
+  "conSavedNo": "Saved: no offers.",
+  "conEmail": "Email",
+  "conInstagram": "Instagram",
+  "conMessenger": "Messenger",
+  "conWhatsApp": "WhatsApp",
+  "stsShare": "Share to WhatsApp Status",
+  "stsHint": "In WhatsApp choose My status. Only you can post it there. Raqimo copies the text, so you can paste it.",
+  "stsHintNoText": "In WhatsApp choose My status. Only you can post it there.",
+  "stsOpened": "Opened in WhatsApp"
 }

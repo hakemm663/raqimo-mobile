@@ -136,6 +136,12 @@ class _Shift extends StatelessWidget {
                 () => clockInWithNotice(context, remote: day.workMode == WorkMode.remote),
               ),
             // Clocking in again is rare: it lives on the attendance page.
+            // Forgot to check out: they may still be at work.
+            ShiftState.done when day.missingClockOut => (
+                l.attClockInAgain,
+                Icons.login_rounded,
+                () => clockInWithNotice(context, remote: day.workMode == WorkMode.remote),
+              ),
             ShiftState.done => (l.empHomeAttendance, Icons.schedule_rounded, () => context.push('/attendance')),
           };
     return RqHeroCard(

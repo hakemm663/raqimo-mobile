@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:raqimo/core/error/failures.dart';
 import 'package:raqimo/core/theme/app_theme.dart';
+import 'package:raqimo/features/attendance/data/attendance_day_mapper.dart';
 import 'package:raqimo/features/attendance/domain/entities/attendance_entities.dart';
 import 'package:raqimo/features/attendance/domain/repositories/attendance_action_repository.dart';
 import 'package:raqimo/features/attendance/domain/usecases/attendance_action_usecases.dart';
@@ -298,6 +299,24 @@ void main() {
     await tester.pump();
     expect(repo.sent, (at: null, remote: true));
     await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
+  testWidgets('a day nobody checked out of counts no hours and can start again', (WidgetTester tester) async {
+    // The server since 30 December 2026: done, but without an end.
+    final AttendanceCubit cubit = _makeCubit(attendanceTodayFrom(<String, dynamic>{
+      'state': 'done',
+      'missingCheckOut': true,
+      'workedMinutes': 0,
+      'record': <String, dynamic>{'clock_in_at': '2026-12-29T07:00:00Z', 'clock_out_at': null},
+    }));
+    addTearDown(cubit.close);
+    await cubit.load();
+    await _pump(tester, page: AttendancePage.buildForTest(attendanceCubit: cubit));
+    expect(find.text("You didn't check out, so these hours are not counted."), findsOneWidget);
+    expect(find.text('Clock in again'), findsOneWidget);
+    expect(find.text('Clock out'), findsNothing);
+    expect((cubit.state as OsLoaded<AttendanceData>).data.today.workedAt(DateTime.now()), Duration.zero);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('a break the server knows shows Back to work, never a new break', (WidgetTester tester) async {

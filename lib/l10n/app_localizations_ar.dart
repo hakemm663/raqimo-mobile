@@ -9866,4 +9866,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pubSharedNo => 'نشر الصور والفيديو متاح للمالك أو المدير فقط.';
+
+  @override
+  String get conTitle => 'العروض والأخبار';
+
+  @override
+  String get conHint => 'فعّل فقط إذا وافق العميل. رسائل الطلبات لا تحتاج هذا.';
+
+  @override
+  String conYes(String day) {
+    return 'وافق · $day';
+  }
+
+  @override
+  String conNo(String day) {
+    return 'لم يوافق · $day';
+  }
+
+  @override
+  String conStop(String day) {
+    return 'كتب \"إيقاف\" · $day';
+  }
+
+  @override
+  String get conNever => 'لم يُسأل بعد';
+
+  @override
+  String get conStopAsk => 'هل وافق مرة أخرى؟';
+
+  @override
+  String get conStopBody => 'كتب هذا العميل \"إيقاف\". فعّل العروض فقط إذا أخبرك أنه يريدها مجددًا.';
+
+  @override
+  String get conStopYes => 'نعم، وافق';
+
+  @override
+  String get conSavedYes => 'تم الحفظ: يوافق على العروض.';
+
+  @override
+  String get conSavedNo => 'تم الحفظ: بدون عروض.';
+
+  @override
+  String get conEmail => 'البريد الإلكتروني';
+
+  @override
+  String get conInstagram => 'إنستغرام';
+
+  @override
+  String get conMessenger => 'ماسنجر';
+
+  @override
+  String get conWhatsApp => 'واتساب';
+
+  @override
+  String get stsShare => 'المشاركة في حالة واتساب';
+
+  @override
+  String get stsHint => 'في واتساب اختر حالتي. أنت فقط من ينشرها هناك. رقيمو ينسخ النص لتلصقه.';
+
+  @override
+  String get stsHintNoText => 'في واتساب اختر حالتي. أنت فقط من ينشرها هناك.';
+
+  @override
+  String get stsOpened => 'تم الفتح في واتساب';
 }

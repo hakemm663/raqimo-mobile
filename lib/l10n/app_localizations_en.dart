@@ -2794,7 +2794,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attMissingOut => 'A day with an amber dot has no clock-out, so its hours are not counted.';
 
   @override
-  String get attMissingOutToday => 'You didn\'t clock out, so this day has no hours.';
+  String get attMissingOutToday => 'You didn\'t check out, so these hours are not counted.';
 
   @override
   String attDue(String date) {
@@ -9833,4 +9833,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pubSharedNo => 'Only the owner or an admin can post photos and videos.';
+
+  @override
+  String get conTitle => 'Offers and news';
+
+  @override
+  String get conHint => 'Turn on only when the customer said yes. Order messages do not need this.';
+
+  @override
+  String conYes(String day) {
+    return 'Said yes · $day';
+  }
+
+  @override
+  String conNo(String day) {
+    return 'Said no · $day';
+  }
+
+  @override
+  String conStop(String day) {
+    return 'Wrote \"stop\" · $day';
+  }
+
+  @override
+  String get conNever => 'Not asked yet';
+
+  @override
+  String get conStopAsk => 'Did they say yes again?';
+
+  @override
+  String get conStopBody =>
+      'This customer wrote \"stop\". Turn offers on only when they told you that they want them again.';
+
+  @override
+  String get conStopYes => 'They said yes';
+
+  @override
+  String get conSavedYes => 'Saved: offers are welcome.';
+
+  @override
+  String get conSavedNo => 'Saved: no offers.';
+
+  @override
+  String get conEmail => 'Email';
+
+  @override
+  String get conInstagram => 'Instagram';
+
+  @override
+  String get conMessenger => 'Messenger';
+
+  @override
+  String get conWhatsApp => 'WhatsApp';
+
+  @override
+  String get stsShare => 'Share to WhatsApp Status';
+
+  @override
+  String get stsHint =>
+      'In WhatsApp choose My status. Only you can post it there. Raqimo copies the text, so you can paste it.';
+
+  @override
+  String get stsHintNoText => 'In WhatsApp choose My status. Only you can post it there.';
+
+  @override
+  String get stsOpened => 'Opened in WhatsApp';
 }

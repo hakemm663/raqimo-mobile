@@ -5255,7 +5255,7 @@ abstract class AppLocalizations {
   /// No description provided for @attMissingOutToday.
   ///
   /// In en, this message translates to:
-  /// **'You didn\'t clock out, so this day has no hours.'**
+  /// **'You didn\'t check out, so these hours are not counted.'**
   String get attMissingOutToday;
 
   /// No description provided for @attDue.
@@ -17893,6 +17893,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only the owner or an admin can post photos and videos.'**
   String get pubSharedNo;
+
+  /// No description provided for @conTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers and news'**
+  String get conTitle;
+
+  /// No description provided for @conHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on only when the customer said yes. Order messages do not need this.'**
+  String get conHint;
+
+  /// No description provided for @conYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Said yes · {day}'**
+  String conYes(String day);
+
+  /// No description provided for @conNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Said no · {day}'**
+  String conNo(String day);
+
+  /// No description provided for @conStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrote \"stop\" · {day}'**
+  String conStop(String day);
+
+  /// No description provided for @conNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not asked yet'**
+  String get conNever;
+
+  /// No description provided for @conStopAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Did they say yes again?'**
+  String get conStopAsk;
+
+  /// No description provided for @conStopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This customer wrote \"stop\". Turn offers on only when they told you that they want them again.'**
+  String get conStopBody;
+
+  /// No description provided for @conStopYes.
+  ///
+  /// In en, this message translates to:
+  /// **'They said yes'**
+  String get conStopYes;
+
+  /// No description provided for @conSavedYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: offers are welcome.'**
+  String get conSavedYes;
+
+  /// No description provided for @conSavedNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: no offers.'**
+  String get conSavedNo;
+
+  /// No description provided for @conEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get conEmail;
+
+  /// No description provided for @conInstagram.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram'**
+  String get conInstagram;
+
+  /// No description provided for @conMessenger.
+  ///
+  /// In en, this message translates to:
+  /// **'Messenger'**
+  String get conMessenger;
+
+  /// No description provided for @conWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get conWhatsApp;
+
+  /// No description provided for @stsShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to WhatsApp Status'**
+  String get stsShare;
+
+  /// No description provided for @stsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In WhatsApp choose My status. Only you can post it there. Raqimo copies the text, so you can paste it.'**
+  String get stsHint;
+
+  /// No description provided for @stsHintNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'In WhatsApp choose My status. Only you can post it there.'**
+  String get stsHintNoText;
+
+  /// No description provided for @stsOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened in WhatsApp'**
+  String get stsOpened;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
