@@ -3083,5 +3083,16 @@
   "cmtByPerson": "فريقك",
   "cmtSwipeReply": "رد",
   "cmtTab": "التعليقات {count}",
-  "cmtReplyLost": "لم نجد هذا التعليق، لذلك لم يُرسل ردك."
+  "cmtReplyLost": "لم نجد هذا التعليق، لذلك لم يُرسل ردك.",
+  "pubList": "قائمة",
+  "pubCalendar": "التقويم",
+  "pubDayNothing": "لا يوجد شيء في هذا اليوم",
+  "pubPlanDay": "جدول منشورًا لهذا اليوم",
+  "pubDayPosts": "{day}، المنشورات: {count}",
+  "pubCopy": "نسخ كمنشور جديد",
+  "pubSchedule": "اختر موعدًا",
+  "pubOptions": "ماذا تريد أن تفعل بهذا المنشور؟",
+  "pubKept": "احتفظنا بمنشورك. أكمل من حيث توقفت.",
+  "pubSeeMore": "عرض المزيد",
+  "pubMore": "المزيد"
 }

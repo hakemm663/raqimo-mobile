@@ -32,6 +32,8 @@ import 'package:raqimo/features/posts/presentation/cubit/posts_cubit.dart';
 import 'package:raqimo/features/posts/presentation/pages/composer_page.dart';
 import 'package:raqimo/features/posts/presentation/pages/posts_page.dart';
 import 'package:raqimo/features/posts/presentation/post_media_picker.dart';
+import 'package:raqimo/features/posts/presentation/widgets/cut_caption.dart';
+import 'package:raqimo/features/posts/presentation/widgets/post_calendar.dart';
 import 'package:raqimo/features/workspace/domain/entities/workspace_entities.dart';
 import 'package:raqimo/features/workspace/domain/usecases/workspace_usecases.dart';
 
@@ -445,11 +447,135 @@ void main() {
     await first.keep('My words', DateTime(2026, 12, 30, 10));
 
     final ComposerCubit second = composer();
-    final ({String caption, bool arrived})? r = await second.restore(DateTime(2026, 12, 30, 12));
-    expect(r, (caption: 'My words', arrived: true));
+    final ({String caption, bool hadVideo, bool arrived})? r = await second.restore(DateTime(2026, 12, 30, 12));
+    expect(r, (caption: 'My words', hadVideo: true, arrived: true));
     expect(second.state.kind, PostKind.reel);
     expect((second.state.media as SavedMedia).url, 'https://cdn.example/v.mp4');
     expect(await composer().restore(DateTime(2026, 12, 30, 12)), isNull);
+  });
+
+  test('words and a picture are kept while writing, and gone once left or sent', () async {
+    final DateTime now = DateTime(2026, 12, 30, 10);
+    final ComposerCubit first = composer();
+    await first.usePicture(_png);
+    await first.keep('Half a sent', now);
+    final ComposerCubit second = composer();
+    expect(await second.restore(now), (caption: 'Half a sent', hadVideo: false, arrived: true));
+    expect((second.state.media as PictureMedia).jpeg, _png);
+
+    await second.keep('Half a sentence', now);
+    await second.drop();
+    await second.keep('Too late', now);
+    expect(await composer().restore(now), isNull);
+
+    final ComposerCubit third = composer();
+    await third.keep('Out it goes', now);
+    await third.send(PostSend.draft, 'Out it goes');
+    await pumpEventQueue();
+    await third.keep('Out it goes', now);
+    expect(await composer().restore(now), isNull);
+  });
+
+  test('a video whose upload had not begun is asked for again', () async {
+    final ComposerCubit c = composer();
+    unawaited(c.useVideo('/v.mov', title: 't'));
+    await pumpEventQueue();
+    await c.keep('Film', DateTime(2026, 12, 30));
+    expect(await composer().restore(DateTime(2026, 12, 30)), (caption: 'Film', hadVideo: true, arrived: false));
+  });
+
+  testWidgets('a post that is held can be copied: the new one leaves the old one alone', (WidgetTester tester) async {
+    phone(tester, const Size(390, 1700));
+    server.posts['p1'] = _post('p1', 'published');
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.longPress(find.textContaining('New oak table'));
+    await tester.pumpAndSettle();
+    // It is out: nothing to change, plan or delete here.
+    expect(find.text('Delete'), findsNothing);
+    expect(find.text('Choose a time'), findsNothing);
+    await tester.tap(find.text('Copy as a new post'));
+    await tester.pumpAndSettle();
+    expect(find.text('New oak table'), findsWidgets);
+    await tester.tap(find.text('Save as a draft'));
+    await tester.pumpAndSettle();
+    expect(server.paths, <String>['/social/posts']);
+    expect(server.posts['p1']!['status'], 'published');
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
+  testWidgets('a held draft gets a time, or goes after a yes', (WidgetTester tester) async {
+    phone(tester, const Size(390, 1700));
+    server.posts['p1'] = _post('p1', 'draft');
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.longPress(find.textContaining('New oak table'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Choose a time'));
+    await tester.pumpAndSettle();
+    expect(find.text('Plan it'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tester.longPress(find.textContaining('New oak table'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    expect(server.sent, isEmpty);
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(server.posts, isEmpty);
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
+  testWidgets('the calendar shows the posts of a day and plans no past one', (WidgetTester tester) async {
+    phone(tester, const Size(390, 900));
+    DateTime? asked;
+    await tester.pumpWidget(screen(Scaffold(
+      body: SingleChildScrollView(
+        child: PostCalendar(
+          today: DateTime(2026, 12, 10),
+          posts: <SocialPost>[
+            SocialPost(
+                id: 'a',
+                kind: PostKind.post,
+                status: PostStatus.scheduled,
+                createdAt: DateTime(2026, 12),
+                caption: 'Soon',
+                scheduledAt: DateTime(2026, 12, 24, 18)),
+          ],
+          tile: (SocialPost p) => Text(p.caption!),
+          onPlan: (DateTime d) => asked = d,
+        ),
+      ),
+    )));
+    expect(find.text('Soon'), findsNothing);
+    await tester.tap(find.text('24'));
+    await tester.pump();
+    expect(find.text('Soon'), findsOneWidget);
+    await tester.tap(find.text('Plan a post for this day'));
+    expect(asked, DateTime(2026, 12, 24));
+    await tester.tap(find.text('9'));
+    await tester.pump();
+    expect(find.text('Plan a post for this day'), findsNothing);
+    await tester.tap(find.byTooltip('Next month'));
+    await tester.pump();
+    expect(find.text('January 2027'), findsOneWidget);
+  });
+
+  testWidgets('a long caption is cut where the app cuts it', (WidgetTester tester) async {
+    phone(tester);
+    final String long = List<String>.filled(60, 'words').join(' ');
+    await tester.pumpWidget(screen(Scaffold(
+      body: Column(children: <Widget>[
+        CutCaption(long, lines: 2, more: 'more'),
+        const CutCaption('Short', lines: 2, more: 'more'),
+      ]),
+    )));
+    final Finder cut = find.textContaining('… more', findRichText: true);
+    expect(cut, findsOneWidget);
+    await tester.tap(cut);
+    await tester.pump();
+    expect(find.text(long, findRichText: true), findsOneWidget);
   });
 
   test('leaving stops the upload', () async {
@@ -484,6 +610,12 @@ void main() {
       });
       await shootFrame(
           tester, 'posts_${lang}_$text', app(lang: lang, dark: dark, text: text), const Duration(seconds: 1));
+      await tester.tap(find.text(lang == 'ar' ? 'التقويم' : 'Calendar'));
+      await tester.pumpAndSettle();
+      await saveShot(tester, 'calendar_${lang}_$text');
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text(lang == 'ar' ? 'قائمة' : 'List'));
+      await tester.pumpAndSettle();
       await tester.tap(find.textContaining('New oak table').last);
       await tester.pumpAndSettle();
       await saveShot(tester, 'post_sheet_${lang}_$text');

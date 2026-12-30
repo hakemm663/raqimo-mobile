@@ -9784,4 +9784,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cmtReplyLost => 'لم نجد هذا التعليق، لذلك لم يُرسل ردك.';
+
+  @override
+  String get pubList => 'قائمة';
+
+  @override
+  String get pubCalendar => 'التقويم';
+
+  @override
+  String get pubDayNothing => 'لا يوجد شيء في هذا اليوم';
+
+  @override
+  String get pubPlanDay => 'جدول منشورًا لهذا اليوم';
+
+  @override
+  String pubDayPosts(String day, String count) {
+    return '$day، المنشورات: $count';
+  }
+
+  @override
+  String get pubCopy => 'نسخ كمنشور جديد';
+
+  @override
+  String get pubSchedule => 'اختر موعدًا';
+
+  @override
+  String get pubOptions => 'ماذا تريد أن تفعل بهذا المنشور؟';
+
+  @override
+  String get pubKept => 'احتفظنا بمنشورك. أكمل من حيث توقفت.';
+
+  @override
+  String get pubSeeMore => 'عرض المزيد';
+
+  @override
+  String get pubMore => 'المزيد';
 }

@@ -17743,6 +17743,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t find that comment, so your answer was not sent.'**
   String get cmtReplyLost;
+
+  /// No description provided for @pubList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get pubList;
+
+  /// No description provided for @pubCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get pubCalendar;
+
+  /// No description provided for @pubDayNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this day'**
+  String get pubDayNothing;
+
+  /// No description provided for @pubPlanDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a post for this day'**
+  String get pubPlanDay;
+
+  /// No description provided for @pubDayPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, posts: {count}'**
+  String pubDayPosts(String day, String count);
+
+  /// No description provided for @pubCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy as a new post'**
+  String get pubCopy;
+
+  /// No description provided for @pubSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get pubSchedule;
+
+  /// No description provided for @pubOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do with this post?'**
+  String get pubOptions;
+
+  /// No description provided for @pubKept.
+  ///
+  /// In en, this message translates to:
+  /// **'We kept this post for you. Go on where you stopped.'**
+  String get pubKept;
+
+  /// No description provided for @pubSeeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'See more'**
+  String get pubSeeMore;
+
+  /// No description provided for @pubMore.
+  ///
+  /// In en, this message translates to:
+  /// **'more'**
+  String get pubMore;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

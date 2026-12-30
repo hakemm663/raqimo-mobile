@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:fpdart/fpdart.dart';
 
 import '../../../core/api/guard_api.dart';
@@ -15,6 +17,7 @@ class SocialPostRepositoryImpl implements SocialPostRepository {
   /// Kept for this person and business only, and gone after signing out.
   final SnapshotStore _store;
   static const String _key = 'unfinished_post';
+  static const String _pictureKey = 'unfinished_picture';
 
   @override
   Future<Either<Failure, List<SocialPost>>> posts() => guardApi(_remote.posts);
@@ -29,7 +32,11 @@ class SocialPostRepositoryImpl implements SocialPostRepository {
   Future<Either<Failure, Unit>> remove(String id) => guardApiUnit(() => _remote.remove(id));
 
   @override
-  Future<UnfinishedPost?> unfinished() async => unfinishedFromJson(await _store.read(_key));
+  Future<UnfinishedPost?> unfinished() async =>
+      unfinishedFromJson(await _store.read(_key), picture: await _store.read(_pictureKey));
   @override
   Future<void> keepUnfinished(UnfinishedPost? post) => _store.write(_key, post == null ? null : unfinishedToJson(post));
+  @override
+  Future<void> keepUnfinishedPicture(List<int>? jpeg) =>
+      _store.write(_pictureKey, jpeg == null ? null : base64Encode(jpeg));
 }

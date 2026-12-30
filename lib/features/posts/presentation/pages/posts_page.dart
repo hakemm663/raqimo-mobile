@@ -1,10 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection.dart';
+import '../../../../core/error/failure_text.dart';
+import '../../../../core/error/failures.dart';
 import '../../../../core/live/live_refresh.dart';
 import '../../../../core/state/load_cubit.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -24,6 +27,7 @@ import '../widgets/post_sheet.dart';
 import '../widgets/posts_tab.dart';
 import '../widgets/reply_sheet.dart';
 import '../widgets/results_tab.dart';
+import 'composer_page.dart';
 
 enum PostsTab { posts, comments, results }
 
@@ -127,12 +131,36 @@ class _PostsViewState extends State<PostsView> {
     }
   }
 
-  Future<void> _compose([SocialPost? post]) async {
+  /// Held down: change, plan, copy or delete.
+  Future<void> _hold(SocialPost post) async {
+    final PostsCubit cubit = context.read<PostsCubit>();
+    if (cubit.state case LoadDone<PostsData>(:final PostsData data) when data.canWrite) {
+      unawaited(HapticFeedback.mediumImpact());
+      switch (await askPostChoice(context, post, data)) {
+        case null:
+          return;
+        case PostChoice.edit:
+          return _compose(post);
+        case PostChoice.plan:
+          return _compose(post, ComposerOpen.plan);
+        case PostChoice.copy:
+          return _compose(post, ComposerOpen.copy);
+        case PostChoice.delete:
+          if (!mounted || !await askDeletePost(context)) return;
+          final Failure? f = await cubit.remove(post);
+          if (!mounted) return;
+          final AppLocalizations l = AppLocalizations.of(context)!;
+          f == null ? AppSnackbar.success(context, l.pubDeleted) : AppSnackbar.error(context, failureText(l, f));
+      }
+    }
+  }
+
+  Future<void> _compose([SocialPost? post, ComposerOpen open = ComposerOpen.edit, DateTime? day]) async {
     final PostsCubit cubit = context.read<PostsCubit>();
     if (cubit.state case LoadDone<PostsData>(:final PostsData data)) {
       final SocialPost? done = await context.push<SocialPost>(
         '/posts/new',
-        extra: (channels: _channels, post: post, canPublish: data.canPublish),
+        extra: (channels: _channels, post: post, canPublish: data.canPublish, open: open, day: day),
       );
       if (!mounted) return;
       unawaited(cubit.load(quiet: true));
@@ -204,7 +232,9 @@ class _PostsViewState extends State<PostsView> {
                     child: RqSegmented(
                       segments: <String>[
                         l.postsTabPosts,
-                        waiting > 0 ? l.cmtTab(formatNumber(waiting)) : l.postsTabComments,
+                        waiting > 0 && MediaQuery.textScalerOf(context).scale(1) <= 1.3
+                            ? l.cmtTab(formatNumber(waiting))
+                            : l.postsTabComments,
                         l.postsTabResults,
                       ],
                       index: _tab.index,
@@ -213,7 +243,13 @@ class _PostsViewState extends State<PostsView> {
                   ),
                   Expanded(
                     child: switch (_tab) {
-                      PostsTab.posts => PostsTabView(channels: data.activity.channels, onOpen: _open, onNew: _compose),
+                      PostsTab.posts => PostsTabView(
+                          channels: data.activity.channels,
+                          onOpen: _open,
+                          onHold: _hold,
+                          onNew: _compose,
+                          onPlan: (DateTime day) => _compose(null, ComposerOpen.edit, day),
+                        ),
                       PostsTab.comments => CommentsTab(data: data),
                       PostsTab.results => ResultsTab(data: data),
                     },

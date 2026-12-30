@@ -9751,4 +9751,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cmtReplyLost => 'We couldn\'t find that comment, so your answer was not sent.';
+
+  @override
+  String get pubList => 'List';
+
+  @override
+  String get pubCalendar => 'Calendar';
+
+  @override
+  String get pubDayNothing => 'Nothing on this day';
+
+  @override
+  String get pubPlanDay => 'Plan a post for this day';
+
+  @override
+  String pubDayPosts(String day, String count) {
+    return '$day, posts: $count';
+  }
+
+  @override
+  String get pubCopy => 'Copy as a new post';
+
+  @override
+  String get pubSchedule => 'Choose a time';
+
+  @override
+  String get pubOptions => 'What to do with this post?';
+
+  @override
+  String get pubKept => 'We kept this post for you. Go on where you stopped.';
+
+  @override
+  String get pubSeeMore => 'See more';
+
+  @override
+  String get pubMore => 'more';
 }

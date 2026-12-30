@@ -9,6 +9,7 @@ import '../../../../core/utils/text_direction.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/post_activity.dart';
 import '../cubit/composer_cubit.dart';
+import '../widgets/cut_caption.dart';
 import '../widgets/post_bits.dart';
 import '../widgets/post_video.dart';
 
@@ -88,11 +89,17 @@ class _Feed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
     final Widget text = caption.trim().isEmpty
         ? const SizedBox.shrink()
         : Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
-            child: Text(caption.trim(), textDirection: directionOf(caption)));
+            child: CutCaption(
+              caption.trim(),
+              // Instagram cuts after two lines, Facebook after five.
+              lines: channel.instagram ? 2 : 5,
+              more: channel.instagram ? l.pubMore : l.pubSeeMore,
+            ));
     final Widget? picture = media is NoMedia ? null : MediaPicture(media, fit: BoxFit.fitWidth);
     final Widget actions = Padding(
       padding: const EdgeInsets.all(AppSpacing.md),

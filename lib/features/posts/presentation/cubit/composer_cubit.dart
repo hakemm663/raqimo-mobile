@@ -149,7 +149,7 @@ class ComposerCubit extends Cubit<ComposerState> {
   /// Another file was chosen meanwhile: what the old one reports is dropped.
   int _turn = 0;
 
-  /// Where the running upload will be; kept in case the app is closed.
+  /// Where the video is or will be; kept in case the app is closed.
   String? _address;
   (List<int>, String)? _sentPicture;
 
@@ -265,30 +265,57 @@ class ComposerCubit extends Cubit<ComposerState> {
     return turn;
   }
 
-  /// The app goes to the background, where the phone may close it.
+  /// The same content once more, as a post of its own.
+  void asCopy() => _id = null;
+
+  List<int>? _keptPicture;
+  bool _left = false;
+
+  /// While the person writes, and when the app goes to the background, where the
+  /// phone may close it.
   Future<void> keep(String caption, DateTime now) async {
-    final String? url = _address;
-    if (url == null || state.done != null) return;
+    bool over() => _left || state.done != null;
+    if (over()) return;
+    final ComposerMedia m = state.media;
+    if (caption.trim().isEmpty && m is NoMedia) return _unfinished.forget();
+    final List<int>? picture = m is PictureMedia ? m.jpeg : null;
+    if (!identical(picture, _keptPicture)) {
+      _keptPicture = picture;
+      await _unfinished.keepPicture(picture);
+      if (over()) return _unfinished.forget();
+    }
     await _unfinished.keep(UnfinishedPost(
       postId: _id,
       startedAt: now,
-      content: PostContent(kind: state.kind, channelIds: state.channelIds.toList(), caption: caption, mediaUrl: url),
+      videoLost: m is VideoMedia && _address == null,
+      content: PostContent(
+        kind: state.kind,
+        channelIds: state.channelIds.toList(),
+        caption: caption,
+        mediaUrl: m is SavedMedia ? m.url : _address,
+        coverUrl: m is SavedMedia ? m.cover : null,
+      ),
     ));
   }
 
-  /// The post of last time, when the app was closed during its upload. Its text,
-  /// and whether its video arrived; null when there is none.
-  Future<({String caption, bool arrived})?> restore(DateTime now) async {
+  /// The post of last time. Its text, and whether its video arrived when it had
+  /// one; null when there is none.
+  Future<({String caption, bool hadVideo, bool arrived})?> restore(DateTime now) async {
     final ({UnfinishedPost post, bool arrived})? r = await _unfinished.take(now);
     if (isClosed || r == null || state.media is! NoMedia) return null;
     final PostContent c = r.post.content;
+    final List<int>? picture = r.post.picture;
     _id = r.post.postId;
     emit(state.copyWith(
       kind: c.kind,
       channelIds: c.channelIds.toSet(),
-      media: r.arrived ? SavedMedia(c.mediaUrl!) : null,
+      media: picture != null
+          ? PictureMedia(picture)
+          : r.arrived && c.mediaUrl != null
+              ? SavedMedia(c.mediaUrl!, cover: c.coverUrl)
+              : null,
     ));
-    return (caption: c.caption, arrived: r.arrived);
+    return (caption: c.caption, hadVideo: r.post.videoLost || isVideoLink(c.mediaUrl), arrived: r.arrived);
   }
 
   Future<void> send(PostSend how, String caption, {DateTime? at}) async {
@@ -345,6 +372,7 @@ class ComposerCubit extends Cubit<ComposerState> {
 
   /// The person leaves without the post.
   Future<void> drop() async {
+    _left = true;
     _turn++;
     if (state.media is VideoMedia) await _send.stop();
     await _unfinished.forget();

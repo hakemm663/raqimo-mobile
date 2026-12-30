@@ -6229,5 +6229,26 @@
       }
     }
   },
-  "cmtReplyLost": "We couldn't find that comment, so your answer was not sent."
+  "cmtReplyLost": "We couldn't find that comment, so your answer was not sent.",
+  "pubList": "List",
+  "pubCalendar": "Calendar",
+  "pubDayNothing": "Nothing on this day",
+  "pubPlanDay": "Plan a post for this day",
+  "pubDayPosts": "{day}, posts: {count}",
+  "@pubDayPosts": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pubCopy": "Copy as a new post",
+  "pubSchedule": "Choose a time",
+  "pubOptions": "What to do with this post?",
+  "pubKept": "We kept this post for you. Go on where you stopped.",
+  "pubSeeMore": "See more",
+  "pubMore": "more"
 }

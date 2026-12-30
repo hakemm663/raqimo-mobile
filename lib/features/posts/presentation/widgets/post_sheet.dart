@@ -50,6 +50,47 @@ Future<void> openPost(
   }
 }
 
+Future<bool> askDeletePost(BuildContext context) async {
+  final AppLocalizations l = AppLocalizations.of(context)!;
+  return await RqDialog.confirm(
+        context: context,
+        title: l.pubDeleteAsk,
+        message: l.pubDeleteBody,
+        confirmLabel: l.delete,
+        cancelLabel: l.cancel,
+        destructive: true,
+      ) ??
+      false;
+}
+
+enum PostChoice { edit, plan, copy, delete }
+
+/// What can be done with a post that was held down; null when nothing was chosen.
+Future<PostChoice?> askPostChoice(BuildContext context, SocialPost post, PostsData data) {
+  final AppLocalizations l = AppLocalizations.of(context)!;
+  return RqSheet.show<PostChoice>(
+    context: context,
+    title: l.pubOptions,
+    contentPadding: RqSheet.listPadding,
+    builder: (BuildContext sheet) => Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+      for (final (PostChoice c, IconData icon, String text, Color color, bool may)
+          in <(PostChoice, IconData, String, Color, bool)>[
+        (PostChoice.edit, Icons.edit_outlined, l.pubEdit, AppColors.brandBlue, post.isOpen),
+        (PostChoice.plan, Icons.schedule_rounded, l.pubSchedule, AppColors.brandTeal, post.isOpen && data.canPublish),
+        (PostChoice.copy, Icons.copy_rounded, l.pubCopy, AppColors.brandBlue, true),
+        (PostChoice.delete, Icons.delete_outline_rounded, l.delete, AppColors.negative, post.isOpen),
+      ])
+        if (may)
+          RqListRow(
+            leading: RqIconTile(icon: icon, color: color),
+            title: text,
+            showChevron: false,
+            onTap: () => Navigator.of(sheet).pop(c),
+          ),
+    ]),
+  );
+}
+
 void tellOutcome(BuildContext context, SocialPost p) {
   final (String text, bool good) = postOutcomeText(AppLocalizations.of(context)!, p);
   good ? AppSnackbar.success(context, text) : AppSnackbar.error(context, text);
@@ -107,15 +148,7 @@ class _PostSheetState extends State<_PostSheet> {
 
   Future<void> _remove() async {
     final AppLocalizations l = AppLocalizations.of(context)!;
-    final bool? yes = await RqDialog.confirm(
-      context: context,
-      title: l.pubDeleteAsk,
-      message: l.pubDeleteBody,
-      confirmLabel: l.delete,
-      cancelLabel: l.cancel,
-      destructive: true,
-    );
-    if (yes != true || !mounted) return;
+    if (!await askDeletePost(context) || !mounted) return;
     _start(_Work.remove);
     final Failure? f = await widget.cubit.remove(widget.post);
     if (mounted) f == null ? Navigator.of(context).pop(l.pubDeleted) : _fail(f);

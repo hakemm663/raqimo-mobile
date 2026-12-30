@@ -54,24 +54,28 @@ class WritePost {
   }
 }
 
-/// The post that was being made when the app was closed, once.
+/// The post that was being made when the person or the phone left, once.
 class UnfinishedPosts {
   const UnfinishedPosts(this._posts, this._media);
   final SocialPostRepository _posts;
   final PostMediaRepository _media;
 
   Future<void> keep(UnfinishedPost post) => _posts.keepUnfinished(post);
-  Future<void> forget() => _posts.keepUnfinished(null);
+  Future<void> keepPicture(List<int>? jpeg) => _posts.keepUnfinishedPicture(jpeg);
+  Future<void> forget() async {
+    await _posts.keepUnfinished(null);
+    await _posts.keepUnfinishedPicture(null);
+  }
 
-  /// [arrived]: its video is on the server. Only of the last day: after that
-  /// nobody remembers it, and the server removes videos without a post.
+  /// [arrived]: its video, when it has one, is on the server. After a week
+  /// nobody remembers the post; the server removes videos without one sooner.
   Future<({UnfinishedPost post, bool arrived})?> take(DateTime now) async {
     final UnfinishedPost? post = await _posts.unfinished();
     if (post == null) return null;
     await forget();
-    if (now.difference(post.startedAt) > const Duration(hours: 24)) return null;
+    if (now.difference(post.startedAt) > const Duration(days: 7)) return null;
     final String? url = post.content.mediaUrl;
-    return (post: post, arrived: url != null && await _media.isThere(url));
+    return (post: post, arrived: !post.videoLost && (url == null || await _media.isThere(url)));
   }
 }
 

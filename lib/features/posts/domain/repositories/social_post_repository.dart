@@ -17,4 +17,7 @@ abstract interface class SocialPostRepository {
 
   Future<UnfinishedPost?> unfinished();
   Future<void> keepUnfinished(UnfinishedPost? post);
+
+  /// Apart from the text, which is written again and again.
+  Future<void> keepUnfinishedPicture(List<int>? jpeg);
 }

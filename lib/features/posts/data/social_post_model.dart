@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../domain/entities/post_activity.dart';
 import '../domain/entities/social_post.dart';
 
@@ -57,21 +59,25 @@ Map<String, dynamic> unfinishedToJson(UnfinishedPost p) => <String, dynamic>{
       ...postContentToJson(p.content),
       'caption': p.content.caption,
       'postId': p.postId,
+      'videoLost': p.videoLost,
       'startedAt': p.startedAt.toUtc().toIso8601String(),
     };
 
-UnfinishedPost? unfinishedFromJson(Object? j) {
+UnfinishedPost? unfinishedFromJson(Object? j, {Object? picture}) {
   if (j is! Map<String, dynamic>) return null;
   final DateTime? at = _time(j['startedAt']);
   if (at == null) return null;
   return UnfinishedPost(
     startedAt: at,
     postId: _text(j['postId']),
+    videoLost: j['videoLost'] == true,
+    picture: picture is String ? base64Decode(picture) : null,
     content: PostContent(
       kind: _kind(j['format']),
       channelIds: (j['channelIds'] as List<dynamic>? ?? const <dynamic>[]).whereType<String>().toList(),
       caption: j['caption'] as String? ?? '',
       mediaUrl: _text(j['mediaUrl']),
+      coverUrl: _text(j['coverUrl']),
     ),
   );
 }

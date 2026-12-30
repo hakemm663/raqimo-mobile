@@ -21,8 +21,19 @@ import '../widgets/post_bits.dart';
 import '../widgets/post_text.dart';
 import 'post_preview_page.dart';
 
-/// What the composer opens with; [post] when one is changed.
-typedef ComposerStart = ({List<PostChannel> channels, SocialPost? post, bool canPublish});
+/// Why a post is opened: to change it, to make another one like it, or to give
+/// it a time.
+enum ComposerOpen { edit, copy, plan }
+
+/// What the composer opens with; [post] when there is one already, [day] when
+/// a new one is planned for that day.
+typedef ComposerStart = ({
+  List<PostChannel> channels,
+  SocialPost? post,
+  bool canPublish,
+  ComposerOpen open,
+  DateTime? day,
+});
 
 /// Makes a post, a Reel or a Story. Pops with the post once the server has it.
 class ComposerPage extends StatelessWidget {
@@ -55,7 +66,8 @@ class _ComposerViewState extends State<ComposerView> {
   late final AppLifecycleListener _life =
       AppLifecycleListener(onHide: () => unawaited(_cubit.keep(_text.text, DateTime.now())));
 
-  late DateTime? _at = widget.start.post?.scheduledAt;
+  late final bool _copy = widget.start.open == ComposerOpen.copy;
+  late DateTime? _at = _copy ? null : widget.start.post?.scheduledAt;
   late bool _later = _at != null;
 
   /// What to say about a post that was brought back.
@@ -65,25 +77,41 @@ class _ComposerViewState extends State<ComposerView> {
   PostSend? _tried;
   bool _leaving = false;
 
+  Timer? _wait;
+
   @override
   void initState() {
     super.initState();
     _life;
-    if (widget.start.post == null && widget.start.canPublish) unawaited(_restore());
+    final ComposerStart s = widget.start;
+    if (_copy) _cubit.asCopy();
+    if (s.day != null || s.open == ComposerOpen.plan) _planLater();
+    if (s.post == null && s.day == null) unawaited(_restore());
+  }
+
+  /// A moment after the last key, so nothing is lost and typing stays smooth.
+  void _keepSoon() {
+    _wait?.cancel();
+    _wait = Timer(const Duration(milliseconds: 700), () => unawaited(_cubit.keep(_text.text, DateTime.now())));
   }
 
   Future<void> _restore() async {
-    final ({String caption, bool arrived})? r = await _cubit.restore(DateTime.now());
+    final ({String caption, bool hadVideo, bool arrived})? r = await _cubit.restore(DateTime.now());
     if (r == null || !mounted) return;
     final AppLocalizations l = AppLocalizations.of(context)!;
     setState(() {
       if (_text.text.isEmpty) _text.text = r.caption;
-      _back = r.arrived ? l.pubBack : l.pubBackNoVideo;
+      _back = !r.hadVideo
+          ? l.pubKept
+          : r.arrived
+              ? l.pubBack
+              : l.pubBackNoVideo;
     });
   }
 
   @override
   void dispose() {
+    _wait?.cancel();
     _life.dispose();
     _text.dispose();
     super.dispose();
@@ -127,6 +155,7 @@ class _ComposerViewState extends State<ComposerView> {
   }
 
   Future<void> _leave() async {
+    _wait?.cancel();
     final AppLocalizations l = AppLocalizations.of(context)!;
     final bool same = _text.text == (widget.start.post?.caption ?? '') &&
         switch (_cubit.state.media) { PictureMedia() || VideoMedia() => false, _ => _back == null };
@@ -138,7 +167,7 @@ class _ComposerViewState extends State<ComposerView> {
         confirmLabel: l.pubLeave,
         cancelLabel: l.pubStay,
       );
-      if (yes != true) return;
+      if (yes != true) return _keepSoon();
     }
     await _cubit.drop();
     _close(null);
@@ -163,8 +192,12 @@ class _ComposerViewState extends State<ComposerView> {
         if (!did && _cubit.state.sending == null) unawaited(_leave());
       },
       child: BlocConsumer<ComposerCubit, ComposerState>(
-        listenWhen: (ComposerState a, ComposerState b) => a.done != b.done,
-        listener: (_, ComposerState s) => _close(s.done),
+        listenWhen: (ComposerState a, ComposerState b) =>
+            a.done != b.done ||
+            a.media.runtimeType != b.media.runtimeType ||
+            a.kind != b.kind ||
+            a.channelIds != b.channelIds,
+        listener: (_, ComposerState s) => s.done == null ? _keepSoon() : _close(s.done),
         builder: (BuildContext context, ComposerState s) {
           final bool idle = s.sending == null;
           final PostSend main = !canPublish
@@ -176,7 +209,7 @@ class _ComposerViewState extends State<ComposerView> {
           final List<PostChannel> to =
               widget.start.channels.where((PostChannel c) => s.channelIds.contains(c.id)).toList();
           return Scaffold(
-            appBar: RqAppBar(title: widget.start.post == null ? l.pubNew : l.pubEdit),
+            appBar: RqAppBar(title: widget.start.post == null || _copy ? l.pubNew : l.pubEdit),
             body: ListView(
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, pageBottomPadding(context)),
@@ -218,7 +251,10 @@ class _ComposerViewState extends State<ComposerView> {
                     maxLines: 6,
                     enabled: idle,
                     inputFormatters: maxLength(2200),
-                    onChanged: _tried == null ? null : (_) => setState(() {}),
+                    onChanged: (_) {
+                      _keepSoon();
+                      if (_tried != null) setState(() {});
+                    },
                   ),
                 if (widget.start.post?.linkUrl case final String link) ...<Widget>[
                   const SizedBox(height: AppSpacing.xs),
@@ -291,9 +327,13 @@ class _ComposerViewState extends State<ComposerView> {
 
   void _planLater() => setState(() {
         final DateTime now = DateTime.now();
-        final DateTime day = widget.start.post?.suggestedDay ?? now.add(const Duration(days: 1));
+        final DateTime day = widget.start.day ?? widget.start.post?.suggestedDay ?? now.add(const Duration(days: 1));
         final DateTime at = DateTime(day.year, day.month, day.day, 18);
-        _at ??= at.isAfter(now) ? at : DateTime(now.year, now.month, now.day + 1, 18);
+        _at ??= at.isAfter(now)
+            ? at
+            : widget.start.day == null
+                ? DateTime(now.year, now.month, now.day + 1, 18)
+                : now.add(const Duration(hours: 1));
         _later = true;
       });
 }

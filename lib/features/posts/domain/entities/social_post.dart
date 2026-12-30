@@ -59,6 +59,9 @@ class SocialPost {
   /// What can be shown of it as a picture.
   String? get picture => isVideo ? coverUrl : mediaUrl;
 
+  /// When it went out, or will.
+  DateTime? get shownAt => status == PostStatus.scheduled ? scheduledAt : publishedAt;
+
   /// Not on any page yet, so it can still be changed, sent or deleted.
   bool get isOpen => status == PostStatus.draft || status == PostStatus.scheduled || status == PostStatus.failed;
 
@@ -148,10 +151,22 @@ List<PostProblem> postProblems({
   ];
 }
 
-/// A post whose video was on its way when the app was closed.
+/// A post that was being made: kept on the phone while the person writes.
 class UnfinishedPost {
-  const UnfinishedPost({required this.content, required this.startedAt, this.postId});
+  const UnfinishedPost({
+    required this.content,
+    required this.startedAt,
+    this.postId,
+    this.picture,
+    this.videoLost = false,
+  });
   final PostContent content;
   final DateTime startedAt;
   final String? postId;
+
+  /// A picture that is not on the server yet.
+  final List<int>? picture;
+
+  /// A video was chosen, but its upload had not begun.
+  final bool videoLost;
 }
