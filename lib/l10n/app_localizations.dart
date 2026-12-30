@@ -16069,6 +16069,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the post'**
   String get flowOpenPost;
+
+  /// No description provided for @cardApptRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment request'**
+  String get cardApptRequested;
+
+  /// No description provided for @cardApptConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment confirmed'**
+  String get cardApptConfirmed;
+
+  /// No description provided for @cardApptDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment declined'**
+  String get cardApptDeclined;
+
+  /// No description provided for @cardApptCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment cancelled'**
+  String get cardApptCancelled;
+
+  /// No description provided for @cardApptConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it in Messenger'**
+  String get cardApptConfirm;
+
+  /// No description provided for @cardHiddenMine.
+  ///
+  /// In en, this message translates to:
+  /// **'You sent a card in {app}'**
+  String cardHiddenMine(String app);
+
+  /// No description provided for @cardHiddenTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'A card from {app}'**
+  String cardHiddenTheirs(String app);
+
+  /// No description provided for @cardHiddenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Like an appointment. {app} does not share what is in it.'**
+  String cardHiddenBody(String app);
+
+  /// No description provided for @cardOpenIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {app}'**
+  String cardOpenIn(String app);
+
+  /// No description provided for @cardBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is fine. Meta has not approved Raqimo\'s messages yet, so answer this customer in {app} for now.'**
+  String cardBlocked(String app);
+
+  /// No description provided for @cardCopyOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the reply and open {app}'**
+  String cardCopyOpen(String app);
+
+  /// No description provided for @cardReplyCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply copied. Paste it there.'**
+  String get cardReplyCopied;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

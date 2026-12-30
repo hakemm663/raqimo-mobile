@@ -2804,5 +2804,17 @@
   "pubBackNoVideo": "أُغلق التطبيق قبل رفع الفيديو. النص محفوظ هنا، اختر الفيديو من جديد.",
   "pubYourPage": "صفحتك",
   "pubPlay": "تشغيل أو إيقاف",
-  "flowOpenPost": "افتح المنشور"
+  "flowOpenPost": "افتح المنشور",
+  "cardApptRequested": "طلب موعد",
+  "cardApptConfirmed": "تم تأكيد الموعد",
+  "cardApptDeclined": "تم رفض الموعد",
+  "cardApptCancelled": "تم إلغاء الموعد",
+  "cardApptConfirm": "أكّده من Messenger",
+  "cardHiddenMine": "أرسلت بطاقة في {app}",
+  "cardHiddenTheirs": "بطاقة من {app}",
+  "cardHiddenBody": "مثل موعد. {app} لا يشارك محتواها.",
+  "cardOpenIn": "افتح {app}",
+  "cardBlocked": "حسابك سليم. لم توافق ميتا بعد على رسائل رقيمو، فأجب هذا العميل من {app} حاليًا.",
+  "cardCopyOpen": "انسخ الرد وافتح {app}",
+  "cardReplyCopied": "تم نسخ الرد. الصقه هناك."
 }

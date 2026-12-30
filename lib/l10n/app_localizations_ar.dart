@@ -8860,4 +8860,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get flowOpenPost => 'افتح المنشور';
+
+  @override
+  String get cardApptRequested => 'طلب موعد';
+
+  @override
+  String get cardApptConfirmed => 'تم تأكيد الموعد';
+
+  @override
+  String get cardApptDeclined => 'تم رفض الموعد';
+
+  @override
+  String get cardApptCancelled => 'تم إلغاء الموعد';
+
+  @override
+  String get cardApptConfirm => 'أكّده من Messenger';
+
+  @override
+  String cardHiddenMine(String app) {
+    return 'أرسلت بطاقة في $app';
+  }
+
+  @override
+  String cardHiddenTheirs(String app) {
+    return 'بطاقة من $app';
+  }
+
+  @override
+  String cardHiddenBody(String app) {
+    return 'مثل موعد. $app لا يشارك محتواها.';
+  }
+
+  @override
+  String cardOpenIn(String app) {
+    return 'افتح $app';
+  }
+
+  @override
+  String cardBlocked(String app) {
+    return 'حسابك سليم. لم توافق ميتا بعد على رسائل رقيمو، فأجب هذا العميل من $app حاليًا.';
+  }
+
+  @override
+  String cardCopyOpen(String app) {
+    return 'انسخ الرد وافتح $app';
+  }
+
+  @override
+  String get cardReplyCopied => 'تم نسخ الرد. الصقه هناك.';
 }

@@ -1,3 +1,5 @@
+import 'chat_card.dart';
+
 enum ChatPlatform {
   whatsapp('WhatsApp'),
   messenger('Messenger'),
@@ -139,6 +141,7 @@ class ChatMessage {
     this.reaction,
     this.customerReaction,
     this.error,
+    this.card,
   });
 
   final String id;
@@ -156,6 +159,9 @@ class ChatMessage {
   final String? reaction;
   final String? customerReaction;
   final String? error;
+
+  /// Drawn instead of the words.
+  final ChatCard? card;
 
   bool get isPicture => mediaUrl != null && (kind == 'image' || kind == 'sticker');
 }

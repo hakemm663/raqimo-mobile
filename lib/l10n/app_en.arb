@@ -5639,5 +5639,59 @@
   "pubBackNoVideo": "The app was closed before your video was uploaded. Your text is here, choose the video again.",
   "pubYourPage": "Your page",
   "pubPlay": "Play or stop",
-  "flowOpenPost": "Open the post"
+  "flowOpenPost": "Open the post",
+  "cardApptRequested": "Appointment request",
+  "cardApptConfirmed": "Appointment confirmed",
+  "cardApptDeclined": "Appointment declined",
+  "cardApptCancelled": "Appointment cancelled",
+  "cardApptConfirm": "Confirm it in Messenger",
+  "cardHiddenMine": "You sent a card in {app}",
+  "@cardHiddenMine": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardHiddenTheirs": "A card from {app}",
+  "@cardHiddenTheirs": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardHiddenBody": "Like an appointment. {app} does not share what is in it.",
+  "@cardHiddenBody": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardOpenIn": "Open {app}",
+  "@cardOpenIn": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardBlocked": "Your account is fine. Meta has not approved Raqimo's messages yet, so answer this customer in {app} for now.",
+  "@cardBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardCopyOpen": "Copy the reply and open {app}",
+  "@cardCopyOpen": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardReplyCopied": "Reply copied. Paste it there."
 }

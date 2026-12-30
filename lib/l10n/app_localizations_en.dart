@@ -8822,4 +8822,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flowOpenPost => 'Open the post';
+
+  @override
+  String get cardApptRequested => 'Appointment request';
+
+  @override
+  String get cardApptConfirmed => 'Appointment confirmed';
+
+  @override
+  String get cardApptDeclined => 'Appointment declined';
+
+  @override
+  String get cardApptCancelled => 'Appointment cancelled';
+
+  @override
+  String get cardApptConfirm => 'Confirm it in Messenger';
+
+  @override
+  String cardHiddenMine(String app) {
+    return 'You sent a card in $app';
+  }
+
+  @override
+  String cardHiddenTheirs(String app) {
+    return 'A card from $app';
+  }
+
+  @override
+  String cardHiddenBody(String app) {
+    return 'Like an appointment. $app does not share what is in it.';
+  }
+
+  @override
+  String cardOpenIn(String app) {
+    return 'Open $app';
+  }
+
+  @override
+  String cardBlocked(String app) {
+    return 'Your account is fine. Meta has not approved Raqimo\'s messages yet, so answer this customer in $app for now.';
+  }
+
+  @override
+  String cardCopyOpen(String app) {
+    return 'Copy the reply and open $app';
+  }
+
+  @override
+  String get cardReplyCopied => 'Reply copied. Paste it there.';
 }

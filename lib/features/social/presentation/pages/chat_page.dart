@@ -361,13 +361,18 @@ class _ViewState extends State<_View> {
               : ChatBubble(
                   m,
                   skin: skin,
+                  platform: v.chat.platform,
                   first: i == 0 || divider != null || !_together(all[i - 1], m),
                   last: last,
                   newestMine: m.author != ChatAuthor.customer &&
                       !all.skip(i + 1).any((ChatMessage x) => x.status != MessageStatus.suggestion),
                   avatar: ExcludeSemantics(child: ChatAvatar(v.chat, size: 30, badge: false)),
-                  onOptions: v.canAnswer ? () => _message(v, m) : null,
-                  onLike: v.canAnswer && rule.canWrite && !skin.timeInside && m.author == ChatAuthor.customer
+                  onOptions: v.canAnswer && m.card == null ? () => _message(v, m) : null,
+                  onLike: v.canAnswer &&
+                          rule.canWrite &&
+                          !skin.timeInside &&
+                          m.author == ChatAuthor.customer &&
+                          m.card == null
                       ? () => _like(m)
                       : null,
                   onRetry:

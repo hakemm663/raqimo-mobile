@@ -9,7 +9,9 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/own_way_text.dart';
 import '../../../../core/widgets/photo_view_page.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/chat_card.dart';
 import '../../domain/entities/inbox.dart';
+import 'chat_cards.dart';
 import 'chat_labels.dart';
 import 'chat_skin.dart';
 
@@ -18,6 +20,7 @@ class ChatBubble extends StatelessWidget {
   const ChatBubble(
     this.message, {
     required this.skin,
+    required this.platform,
     this.first = true,
     this.last = true,
     this.newestMine = false,
@@ -29,6 +32,7 @@ class ChatBubble extends StatelessWidget {
   });
   final ChatMessage message;
   final ChatSkin skin;
+  final ChatPlatform platform;
 
   /// Its place in a run of messages by the same side.
   final bool first;
@@ -76,8 +80,14 @@ class ChatBubble extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.md, 9, AppSpacing.md, 9),
             child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: <Widget>[
-              if (m.isPicture) _Picture(m.mediaUrl!) else if (m.kind != 'text') _kind(l, ink),
-              if (m.text case final String text) OwnWayText(text, style: AppTextStyles.body.copyWith(color: ink)),
+              if (m.card is UnsentCard)
+                Text(l.chatKindUnsent, style: AppTextStyles.body.copyWith(color: soft, fontStyle: FontStyle.italic))
+              else if (m.isPicture)
+                _Picture(m.mediaUrl!)
+              else if (m.kind != 'text')
+                _kind(l, ink),
+              if (m.card is! UnsentCard)
+                if (m.text case final String text) OwnWayText(text, style: AppTextStyles.body.copyWith(color: ink)),
               if (skin.timeInside) ...<Widget>[
                 const SizedBox(height: 2),
                 Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
@@ -116,7 +126,13 @@ class ChatBubble extends StatelessWidget {
             child: Column(
               crossAxisAlignment: theirs ? CrossAxisAlignment.start : CrossAxisAlignment.end,
               children: <Widget>[
-                bubble,
+                switch (m.card) {
+                  final AppointmentCard c => AppointmentView(c, platform: platform),
+                  HiddenCard() => HiddenCardView(platform: platform, mine: !theirs),
+                  UnsentCard() || null => bubble,
+                },
+                if (theirs)
+                  if (phoneIn(m.text) case final String phone) PhoneButtons(phone),
                 if (reaction != null)
                   Transform.translate(
                     offset: const Offset(0, -8),
@@ -140,7 +156,9 @@ class ChatBubble extends StatelessWidget {
                       if (state != null) Text(state, style: AppTextStyles.caption),
                     ]),
                   ),
-                if (m.status == MessageStatus.failed)
+                if (m.status == MessageStatus.failed && blockedByMeta(m.error))
+                  AnswerThere(platform: platform, text: m.text)
+                else if (m.status == MessageStatus.failed)
                   Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: <Widget>[
                     Text(m.error == null ? l.chatFailed : '${l.chatFailed}: ${isolateText(m.error!)}',
                         style: AppTextStyles.caption.copyWith(color: AppColors.negative.ink(context))),

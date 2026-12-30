@@ -1,5 +1,6 @@
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/chat_card.dart';
 import '../../domain/entities/inbox.dart';
 
 String chatFilterLabel(AppLocalizations l, ChatFilter f) => switch (f) {
@@ -32,11 +33,22 @@ String kindLabel(AppLocalizations l, String kind) => switch (kind) {
       _ => l.chatKindOther,
     };
 
+String appointmentLabel(AppLocalizations l, AppointmentState state) => switch (state) {
+      AppointmentState.requested => l.cardApptRequested,
+      AppointmentState.confirmed => l.cardApptConfirmed,
+      AppointmentState.declined => l.cardApptDeclined,
+      AppointmentState.cancelled => l.cardApptCancelled,
+    };
+
 /// The last message in a list. The server stores "[image]" or "[other]" for a
 /// message without text, and plain English for what Instagram hides.
 String previewLabel(AppLocalizations l, String text) {
   if (text.startsWith('Instagram card (')) return l.chatKindCard;
   if (text.startsWith('This message was unsent.')) return l.chatKindUnsent;
+  for (final AppointmentState state in AppointmentState.values) {
+    final String word = state == AppointmentState.requested ? 'request' : state.name;
+    if (text.startsWith('📅 Appointment $word')) return appointmentLabel(l, state);
+  }
   final RegExpMatch? kind = RegExp(r'^\[([a-z]+)\]$').firstMatch(text.trim());
   return kind == null ? text : kindLabel(l, kind[1]!);
 }

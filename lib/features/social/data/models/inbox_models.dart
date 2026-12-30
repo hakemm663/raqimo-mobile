@@ -1,3 +1,4 @@
+import '../../domain/entities/chat_card.dart';
 import '../../domain/entities/inbox.dart';
 
 DateTime? _time(dynamic v) => v is String ? DateTime.tryParse(v)?.toLocal() : null;
@@ -32,8 +33,40 @@ Chat chatFromJson(Map<String, dynamic> j) {
   );
 }
 
+/// Meta's cards. [platform] matters: WhatsApp never hides one, so an unknown
+/// message there keeps its own words.
+ChatCard? cardFromJson(Map<String, dynamic> j, ChatPlatform platform) {
+  final Object? raw = j['payload'];
+  final Map<String, dynamic> p = raw is Map<String, dynamic> ? raw : const <String, dynamic>{};
+  switch (p['card']) {
+    case 'unsent':
+      return const UnsentCard();
+    case 'appointment':
+      final AppointmentState? state = AppointmentState.values.asNameMap()[p['status']];
+      final DateTime? start = _time(p['start']);
+      if (state != null && start != null) return AppointmentCard(state: state, start: start, end: _time(p['end']));
+  }
+  final bool empty = platform == ChatPlatform.instagram &&
+      j['kind'] == 'other' &&
+      _text(j['body']) == null &&
+      _text(j['media_url']) == null;
+  return platform != ChatPlatform.whatsapp && (p['card'] == 'unsupported' || empty) ? const HiddenCard() : null;
+}
+
+/// Instagram sends a phone number twice: the number, and a card it hides. The
+/// card adds nothing, so only the number stays.
+List<ChatMessage> withoutPhoneCards(List<ChatMessage> all) => <ChatMessage>[
+      for (final (int i, ChatMessage m) in all.indexed)
+        if (!(m.card is HiddenCard &&
+            i > 0 &&
+            (all[i - 1].author == ChatAuthor.customer) == (m.author == ChatAuthor.customer) &&
+            phoneIn(all[i - 1].text) != null &&
+            m.at.difference(all[i - 1].at).inSeconds.abs() <= 15))
+          m,
+    ];
+
 /// Null for a suggestion that was dropped: it was never sent.
-ChatMessage? messageFromJson(Map<String, dynamic> j) {
+ChatMessage? messageFromJson(Map<String, dynamic> j, {ChatPlatform platform = ChatPlatform.whatsapp}) {
   if (j['status'] == 'discarded') return null;
   return ChatMessage(
     id: j['id'] as String,
@@ -59,18 +92,20 @@ ChatMessage? messageFromJson(Map<String, dynamic> j) {
     reaction: _text(j['reaction']),
     customerReaction: _text(j['customer_reaction']),
     error: _text(j['error']),
+    card: cardFromJson(j, platform),
   );
 }
 
 ChatThread threadFromJson(Map<String, dynamic> j) {
   final List<Map<String, dynamic>> rows =
       (j['messages'] as List<dynamic>? ?? const <dynamic>[]).cast<Map<String, dynamic>>();
+  final Chat chat = chatFromJson(j);
   return (
-    chat: chatFromJson(j),
-    messages: <ChatMessage>[
+    chat: chat,
+    messages: withoutPhoneCards(<ChatMessage>[
       for (final Map<String, dynamic> m in rows)
-        if (messageFromJson(m) case final ChatMessage message) message,
-    ],
+        if (messageFromJson(m, platform: chat.platform) case final ChatMessage message) message,
+    ]),
     hasMore: j['hasMore'] == true,
     // From the rows, not the messages: the first one may be a dropped suggestion.
     oldest: rows.isEmpty ? null : _time(rows.first['created_at']),
