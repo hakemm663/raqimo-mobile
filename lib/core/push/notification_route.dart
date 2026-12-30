@@ -73,6 +73,8 @@ String notificationRoute({
       return isManager ? '/pos/review' : '/pos/cashier';
     case 'inventory':
       return '/stock';
+    case 'purchasing':
+      return entityId != null && entityId.isNotEmpty ? '/purchasing/$entityId' : '/purchasing';
     case 'products':
       return '/products';
     case 'expenses':

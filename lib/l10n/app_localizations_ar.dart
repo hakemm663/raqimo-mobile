@@ -9929,4 +9929,326 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stsOpened => 'تم الفتح في واتساب';
+
+  @override
+  String get buyTitle => 'المشتريات';
+
+  @override
+  String get buyTab => 'المطلوب';
+
+  @override
+  String get buyOrders => 'الأوامر';
+
+  @override
+  String get buySuppliers => 'الموردون';
+
+  @override
+  String get buyError => 'تعذّر فتح المشتريات';
+
+  @override
+  String get buyNone => 'لا يوجد ما تشتريه الآن';
+
+  @override
+  String get buyNoneHint => 'يراقب رقيمو مبيعاتك ويخبرك هنا قبل نفاد أي صنف.';
+
+  @override
+  String get buyToday => 'ينفد اليوم';
+
+  @override
+  String buyDays(int days, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'يكفي $n يومًا',
+      few: 'يكفي $n أيام',
+      two: 'يكفي يومين',
+      one: 'يكفي يومًا واحدًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String buyFree(String n) {
+    return 'المتاح للبيع $n';
+  }
+
+  @override
+  String get buyNoSales => 'لا مبيعات في آخر 4 أسابيع';
+
+  @override
+  String buyPerDay(String n) {
+    return 'تبيع نحو $n يوميًا';
+  }
+
+  @override
+  String buyPerMonth(String n) {
+    return 'تبيع نحو $n شهريًا';
+  }
+
+  @override
+  String buyFrom(String name, String days) {
+    return '$name · يصل خلال $days أيام تقريبًا';
+  }
+
+  @override
+  String get buyNoSupplier => 'لا يوجد مورد محفوظ لهذا المنتج';
+
+  @override
+  String buyPrepare(String n) {
+    return 'اطلب $n';
+  }
+
+  @override
+  String buyOnOrder(String n) {
+    return 'تم طلب $n';
+  }
+
+  @override
+  String get poNone => 'لا توجد أوامر شراء بعد';
+
+  @override
+  String get poNoneHint => 'أنشئ أمرًا هنا، أو وافق عندما يسألك رقيمو عن الشراء.';
+
+  @override
+  String get poNew => 'أمر شراء جديد';
+
+  @override
+  String get poDraft => 'مسودة';
+
+  @override
+  String get poApproved => 'معتمد';
+
+  @override
+  String get poSent => 'أُرسل للمورد';
+
+  @override
+  String get poPart => 'وصل جزء';
+
+  @override
+  String get poReceived => 'وصل';
+
+  @override
+  String get poCancelled => 'ملغي';
+
+  @override
+  String get poNoSupplier => 'بدون مورد';
+
+  @override
+  String poExpected(String day) {
+    return 'متوقع $day';
+  }
+
+  @override
+  String poLate(String day) {
+    return 'متأخر منذ $day';
+  }
+
+  @override
+  String get poApprove => 'اعتماد';
+
+  @override
+  String get poWaitsApproval => 'يعتمده المالك أو المدير أولًا.';
+
+  @override
+  String get poWrite => 'مراسلة المورد';
+
+  @override
+  String get poMarkSent => 'تم الإرسال';
+
+  @override
+  String get poMarkedSent => 'تم التعليم كمُرسل';
+
+  @override
+  String get poArrived => 'عدّ ما وصل';
+
+  @override
+  String get poCancel => 'إلغاء الأمر';
+
+  @override
+  String get poCancelAsk => 'إلغاء أمر الشراء هذا؟';
+
+  @override
+  String get poCancelBody => 'لا يخبر رقيمو المورد. إذا أرسلته فاتصل به.';
+
+  @override
+  String get poKeep => 'الإبقاء عليه';
+
+  @override
+  String poLineArrived(String n, String all) {
+    return 'وصل $n من $all';
+  }
+
+  @override
+  String poLineBad(String n) {
+    return '$n تالف';
+  }
+
+  @override
+  String get poItems => 'ما طلبته';
+
+  @override
+  String get poTotal => 'الإجمالي';
+
+  @override
+  String get poReceipts => 'ما تم استلامه';
+
+  @override
+  String poReceipt(String good) {
+    return '$good إلى المخزون';
+  }
+
+  @override
+  String poMessage(String number) {
+    return 'طلب $number';
+  }
+
+  @override
+  String get rcvTitle => 'ما الذي وصل؟';
+
+  @override
+  String rcvExpected(String n) {
+    return 'المتوقع $n';
+  }
+
+  @override
+  String get rcvGood => 'سليم';
+
+  @override
+  String get rcvBad => 'تالف';
+
+  @override
+  String get rcvHint => 'القطع التالفة لا تدخل المخزون. والناقص يبقى متوقعًا.';
+
+  @override
+  String rcvSave(String n) {
+    return 'إضافة $n إلى المخزون';
+  }
+
+  @override
+  String get rcvSaveBad => 'تسجيل التالف';
+
+  @override
+  String get rcvEmpty => 'اكتب كم وصل.';
+
+  @override
+  String get rcvTooMany => 'أكثر مما طلبت. أضف الزيادة من المخزون.';
+
+  @override
+  String get rcvExpiry => 'تاريخ الانتهاء';
+
+  @override
+  String get rcvExpiryNeeded => 'اختر تاريخ الانتهاء.';
+
+  @override
+  String get rcvDone => 'تم تحديث المخزون';
+
+  @override
+  String get rcvDamagedDone => 'تم تسجيل القطع التالفة';
+
+  @override
+  String get rcvTwice => 'تم حساب هذا الاستلام من قبل. لم يُضف شيء مرتين.';
+
+  @override
+  String get rcvUnclear => 'لا رد بعد. حاول مرة أخرى: يُحسب مرة واحدة فقط.';
+
+  @override
+  String get rcvLess => 'أقل';
+
+  @override
+  String get rcvMore => 'أكثر';
+
+  @override
+  String get nwpSupplier => 'المورد';
+
+  @override
+  String get nwpNoSupplier => 'لم يُحدد بعد';
+
+  @override
+  String get nwpAdd => 'إضافة منتج';
+
+  @override
+  String get nwpEmpty => 'أضف منتجًا واحدًا على الأقل.';
+
+  @override
+  String get nwpLine => 'اكتب الكمية وتكلفة الوحدة.';
+
+  @override
+  String get nwpQty => 'الكمية';
+
+  @override
+  String get nwpCost => 'تكلفة الوحدة';
+
+  @override
+  String get nwpDay => 'متوقع في';
+
+  @override
+  String get nwpSave => 'حفظ كمسودة';
+
+  @override
+  String get nwpSaved => 'تم الحفظ كمسودة. لم يُطلب شيء بعد.';
+
+  @override
+  String get nwpUnclear => 'لا رد من الخادم. راجع الأوامر قبل المحاولة مرة أخرى حتى لا يُحفظ مرتين.';
+
+  @override
+  String get nwpRemove => 'إزالة';
+
+  @override
+  String get supNone => 'أضف أول مورد';
+
+  @override
+  String get supNoneHint => 'بأسعارهم ومدة التوصيل يخبرك رقيمو متى تطلب وكم التكلفة.';
+
+  @override
+  String get supNew => 'مورد جديد';
+
+  @override
+  String get supEdit => 'تعديل المورد';
+
+  @override
+  String get supName => 'الاسم';
+
+  @override
+  String get supNameNeeded => 'اكتب اسم المورد.';
+
+  @override
+  String get supContact => 'الشخص المسؤول';
+
+  @override
+  String get supPhone => 'الهاتف';
+
+  @override
+  String get supEmail => 'البريد الإلكتروني';
+
+  @override
+  String get supTerms => 'شروط الدفع';
+
+  @override
+  String get supNoPhone => 'لا يوجد هاتف';
+
+  @override
+  String get supSells => 'ما يبيعه لك';
+
+  @override
+  String get supSellsNone => 'أضف منتجًا ليعرف رقيمو تكلفته ومدة وصوله.';
+
+  @override
+  String get supDays => 'أيام التوصيل';
+
+  @override
+  String supDaysOf(String n) {
+    return 'يصل خلال $n أيام';
+  }
+
+  @override
+  String get supProduct => 'سعر منتج';
+
+  @override
+  String get supSaved => 'تم الحفظ';
+
+  @override
+  String get supOpenError => 'تعذّر فتح هذا المورد';
+
+  @override
+  String get poOpenError => 'تعذّر فتح هذا الأمر';
 }

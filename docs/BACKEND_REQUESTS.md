@@ -579,3 +579,8 @@ Still wanted by the phone app: employee photo upload on `/me`; attention items a
 2. `GET /accounting/journal/:id`: an account's movements carry `entry_id`, but one entry can only be found by reading all entries of its day.
 3. `GET /payments/:id` and `GET /expenses/:id`, or the invoice id on the entry of a payment. Today the phone looks them up in the lists of the days around it.
 4. The entries behind each line of the cash flow. On the phone those lines cannot be opened.
+
+## Purchasing (2026-12-30)
+
+1. `POST /supply/orders` takes no key. When the line drops, the phone has to ask the person to look at the list before saving the order again. `/receive` already does it right.
+2. `POST /supply/orders/:id/receive` refuses the whole delivery when one line is 0 good and 0 damaged (`receipt_empty`). The phone leaves such lines out; the website sends them.

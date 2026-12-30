@@ -18007,6 +18007,570 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Opened in WhatsApp'**
   String get stsOpened;
+
+  /// No description provided for @buyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchasing'**
+  String get buyTitle;
+
+  /// No description provided for @buyTab.
+  ///
+  /// In en, this message translates to:
+  /// **'To buy'**
+  String get buyTab;
+
+  /// No description provided for @buyOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get buyOrders;
+
+  /// No description provided for @buySuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers'**
+  String get buySuppliers;
+
+  /// No description provided for @buyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchasing did not open'**
+  String get buyError;
+
+  /// No description provided for @buyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to buy now'**
+  String get buyNone;
+
+  /// No description provided for @buyNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo watches what you sell and tells you here before something runs out.'**
+  String get buyNoneHint;
+
+  /// No description provided for @buyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs out today'**
+  String get buyToday;
+
+  /// No description provided for @buyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day left} other{{n} days left}}'**
+  String buyDays(int days, String n);
+
+  /// No description provided for @buyFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} free to sell'**
+  String buyFree(String n);
+
+  /// No description provided for @buyNoSales.
+  ///
+  /// In en, this message translates to:
+  /// **'no sales in the last 4 weeks'**
+  String get buyNoSales;
+
+  /// No description provided for @buyPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'you sell about {n} a day'**
+  String buyPerDay(String n);
+
+  /// No description provided for @buyPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'you sell about {n} a month'**
+  String buyPerMonth(String n);
+
+  /// No description provided for @buyFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · arrives in about {days} days'**
+  String buyFrom(String name, String days);
+
+  /// No description provided for @buyNoSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'No supplier saved for this product'**
+  String get buyNoSupplier;
+
+  /// No description provided for @buyPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {n}'**
+  String buyPrepare(String n);
+
+  /// No description provided for @buyOnOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} already ordered'**
+  String buyOnOrder(String n);
+
+  /// No description provided for @poNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase orders yet'**
+  String get poNone;
+
+  /// No description provided for @poNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make one here, or say yes when Raqimo asks to buy something.'**
+  String get poNoneHint;
+
+  /// No description provided for @poNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New purchase order'**
+  String get poNew;
+
+  /// No description provided for @poDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get poDraft;
+
+  /// No description provided for @poApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get poApproved;
+
+  /// No description provided for @poSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to supplier'**
+  String get poSent;
+
+  /// No description provided for @poPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Part arrived'**
+  String get poPart;
+
+  /// No description provided for @poReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get poReceived;
+
+  /// No description provided for @poCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get poCancelled;
+
+  /// No description provided for @poNoSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'No supplier'**
+  String get poNoSupplier;
+
+  /// No description provided for @poExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected {day}'**
+  String poExpected(String day);
+
+  /// No description provided for @poLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late since {day}'**
+  String poLate(String day);
+
+  /// No description provided for @poApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get poApprove;
+
+  /// No description provided for @poWaitsApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner or an admin approves it first.'**
+  String get poWaitsApproval;
+
+  /// No description provided for @poWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to supplier'**
+  String get poWrite;
+
+  /// No description provided for @poMarkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as sent'**
+  String get poMarkSent;
+
+  /// No description provided for @poMarkedSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as sent'**
+  String get poMarkedSent;
+
+  /// No description provided for @poArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Count what arrived'**
+  String get poArrived;
+
+  /// No description provided for @poCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the order'**
+  String get poCancel;
+
+  /// No description provided for @poCancelAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this purchase order?'**
+  String get poCancelAsk;
+
+  /// No description provided for @poCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo does not tell the supplier. If you already sent it, call them.'**
+  String get poCancelBody;
+
+  /// No description provided for @poKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get poKeep;
+
+  /// No description provided for @poLineArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {all} arrived'**
+  String poLineArrived(String n, String all);
+
+  /// No description provided for @poLineBad.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} damaged'**
+  String poLineBad(String n);
+
+  /// No description provided for @poItems.
+  ///
+  /// In en, this message translates to:
+  /// **'What you ordered'**
+  String get poItems;
+
+  /// No description provided for @poTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get poTotal;
+
+  /// No description provided for @poReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliveries'**
+  String get poReceipts;
+
+  /// No description provided for @poReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'{good} into stock'**
+  String poReceipt(String good);
+
+  /// No description provided for @poMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String poMessage(String number);
+
+  /// No description provided for @rcvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What arrived?'**
+  String get rcvTitle;
+
+  /// No description provided for @rcvExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} expected'**
+  String rcvExpected(String n);
+
+  /// No description provided for @rcvGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get rcvGood;
+
+  /// No description provided for @rcvBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged'**
+  String get rcvBad;
+
+  /// No description provided for @rcvHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged pieces do not go to stock. What is missing stays expected.'**
+  String get rcvHint;
+
+  /// No description provided for @rcvSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {n} to stock'**
+  String rcvSave(String n);
+
+  /// No description provided for @rcvSaveBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down the damaged ones'**
+  String get rcvSaveBad;
+
+  /// No description provided for @rcvEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Say how many arrived.'**
+  String get rcvEmpty;
+
+  /// No description provided for @rcvTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'More than you ordered. Add the extra in Stock.'**
+  String get rcvTooMany;
+
+  /// No description provided for @rcvExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get rcvExpiry;
+
+  /// No description provided for @rcvExpiryNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the expiry date.'**
+  String get rcvExpiryNeeded;
+
+  /// No description provided for @rcvDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock updated'**
+  String get rcvDone;
+
+  /// No description provided for @rcvDamagedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged pieces written down'**
+  String get rcvDamagedDone;
+
+  /// No description provided for @rcvTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'This delivery was already counted. Nothing was added twice.'**
+  String get rcvTwice;
+
+  /// No description provided for @rcvUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet. Try again: it is counted only once.'**
+  String get rcvUnclear;
+
+  /// No description provided for @rcvLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer'**
+  String get rcvLess;
+
+  /// No description provided for @rcvMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get rcvMore;
+
+  /// No description provided for @nwpSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get nwpSupplier;
+
+  /// No description provided for @nwpNoSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet'**
+  String get nwpNoSupplier;
+
+  /// No description provided for @nwpAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a product'**
+  String get nwpAdd;
+
+  /// No description provided for @nwpEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one product.'**
+  String get nwpEmpty;
+
+  /// No description provided for @nwpLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Write how many and what one costs.'**
+  String get nwpLine;
+
+  /// No description provided for @nwpQty.
+  ///
+  /// In en, this message translates to:
+  /// **'How many'**
+  String get nwpQty;
+
+  /// No description provided for @nwpCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost each'**
+  String get nwpCost;
+
+  /// No description provided for @nwpDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected on'**
+  String get nwpDay;
+
+  /// No description provided for @nwpSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a draft'**
+  String get nwpSave;
+
+  /// No description provided for @nwpSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as a draft. Nothing is ordered yet.'**
+  String get nwpSaved;
+
+  /// No description provided for @nwpUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the server. Look at your orders before you try again, so it is not saved twice.'**
+  String get nwpUnclear;
+
+  /// No description provided for @nwpRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get nwpRemove;
+
+  /// No description provided for @supNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first supplier'**
+  String get supNone;
+
+  /// No description provided for @supNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'With their prices and delivery days, Raqimo can tell you when to order and what it costs.'**
+  String get supNoneHint;
+
+  /// No description provided for @supNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New supplier'**
+  String get supNew;
+
+  /// No description provided for @supEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit supplier'**
+  String get supEdit;
+
+  /// No description provided for @supName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get supName;
+
+  /// No description provided for @supNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the supplier\'s name.'**
+  String get supNameNeeded;
+
+  /// No description provided for @supContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact person'**
+  String get supContact;
+
+  /// No description provided for @supPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get supPhone;
+
+  /// No description provided for @supEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get supEmail;
+
+  /// No description provided for @supTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment terms'**
+  String get supTerms;
+
+  /// No description provided for @supNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone saved'**
+  String get supNoPhone;
+
+  /// No description provided for @supSells.
+  ///
+  /// In en, this message translates to:
+  /// **'What they sell you'**
+  String get supSells;
+
+  /// No description provided for @supSellsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a product so Raqimo knows its cost and how long it takes.'**
+  String get supSellsNone;
+
+  /// No description provided for @supDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days to arrive'**
+  String get supDays;
+
+  /// No description provided for @supDaysOf.
+  ///
+  /// In en, this message translates to:
+  /// **'arrives in {n} days'**
+  String supDaysOf(String n);
+
+  /// No description provided for @supProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Price of a product'**
+  String get supProduct;
+
+  /// No description provided for @supSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get supSaved;
+
+  /// No description provided for @supOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier did not open'**
+  String get supOpenError;
+
+  /// No description provided for @poOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'This order did not open'**
+  String get poOpenError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

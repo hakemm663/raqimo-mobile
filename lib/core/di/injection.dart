@@ -172,6 +172,7 @@ import '../../features/reports/presentation/cubit/report_extras_cubit.dart';
 import '../../features/reports/presentation/cubit/reports_cubit.dart';
 import '../../features/reports/reports_di.dart';
 import '../../features/social/social_di.dart';
+import '../../features/purchasing/purchasing_di.dart';
 import '../../features/stock/stock_di.dart';
 import '../../features/tasks/tasks_di.dart';
 import '../../features/team/team_di.dart';
@@ -624,6 +625,7 @@ void configureDependencies(SharedPreferences prefs) {
   registerOrders(getIt);
   registerPos(getIt);
   registerStock(getIt);
+  registerPurchasing(getIt);
   registerSocial(getIt);
   registerApprovals(getIt);
   registerWorkflows(getIt);

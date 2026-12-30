@@ -9898,4 +9898,325 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stsOpened => 'Opened in WhatsApp';
+
+  @override
+  String get buyTitle => 'Purchasing';
+
+  @override
+  String get buyTab => 'To buy';
+
+  @override
+  String get buyOrders => 'Orders';
+
+  @override
+  String get buySuppliers => 'Suppliers';
+
+  @override
+  String get buyError => 'Purchasing did not open';
+
+  @override
+  String get buyNone => 'Nothing to buy now';
+
+  @override
+  String get buyNoneHint => 'Raqimo watches what you sell and tells you here before something runs out.';
+
+  @override
+  String get buyToday => 'Runs out today';
+
+  @override
+  String buyDays(int days, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$n days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String buyFree(String n) {
+    return '$n free to sell';
+  }
+
+  @override
+  String get buyNoSales => 'no sales in the last 4 weeks';
+
+  @override
+  String buyPerDay(String n) {
+    return 'you sell about $n a day';
+  }
+
+  @override
+  String buyPerMonth(String n) {
+    return 'you sell about $n a month';
+  }
+
+  @override
+  String buyFrom(String name, String days) {
+    return '$name · arrives in about $days days';
+  }
+
+  @override
+  String get buyNoSupplier => 'No supplier saved for this product';
+
+  @override
+  String buyPrepare(String n) {
+    return 'Order $n';
+  }
+
+  @override
+  String buyOnOrder(String n) {
+    return '$n already ordered';
+  }
+
+  @override
+  String get poNone => 'No purchase orders yet';
+
+  @override
+  String get poNoneHint => 'Make one here, or say yes when Raqimo asks to buy something.';
+
+  @override
+  String get poNew => 'New purchase order';
+
+  @override
+  String get poDraft => 'Draft';
+
+  @override
+  String get poApproved => 'Approved';
+
+  @override
+  String get poSent => 'Sent to supplier';
+
+  @override
+  String get poPart => 'Part arrived';
+
+  @override
+  String get poReceived => 'Arrived';
+
+  @override
+  String get poCancelled => 'Cancelled';
+
+  @override
+  String get poNoSupplier => 'No supplier';
+
+  @override
+  String poExpected(String day) {
+    return 'Expected $day';
+  }
+
+  @override
+  String poLate(String day) {
+    return 'Late since $day';
+  }
+
+  @override
+  String get poApprove => 'Approve';
+
+  @override
+  String get poWaitsApproval => 'The owner or an admin approves it first.';
+
+  @override
+  String get poWrite => 'Write to supplier';
+
+  @override
+  String get poMarkSent => 'Mark as sent';
+
+  @override
+  String get poMarkedSent => 'Marked as sent';
+
+  @override
+  String get poArrived => 'Count what arrived';
+
+  @override
+  String get poCancel => 'Cancel the order';
+
+  @override
+  String get poCancelAsk => 'Cancel this purchase order?';
+
+  @override
+  String get poCancelBody => 'Raqimo does not tell the supplier. If you already sent it, call them.';
+
+  @override
+  String get poKeep => 'Keep it';
+
+  @override
+  String poLineArrived(String n, String all) {
+    return '$n of $all arrived';
+  }
+
+  @override
+  String poLineBad(String n) {
+    return '$n damaged';
+  }
+
+  @override
+  String get poItems => 'What you ordered';
+
+  @override
+  String get poTotal => 'Total';
+
+  @override
+  String get poReceipts => 'Deliveries';
+
+  @override
+  String poReceipt(String good) {
+    return '$good into stock';
+  }
+
+  @override
+  String poMessage(String number) {
+    return 'Order $number';
+  }
+
+  @override
+  String get rcvTitle => 'What arrived?';
+
+  @override
+  String rcvExpected(String n) {
+    return '$n expected';
+  }
+
+  @override
+  String get rcvGood => 'Good';
+
+  @override
+  String get rcvBad => 'Damaged';
+
+  @override
+  String get rcvHint => 'Damaged pieces do not go to stock. What is missing stays expected.';
+
+  @override
+  String rcvSave(String n) {
+    return 'Add $n to stock';
+  }
+
+  @override
+  String get rcvSaveBad => 'Write down the damaged ones';
+
+  @override
+  String get rcvEmpty => 'Say how many arrived.';
+
+  @override
+  String get rcvTooMany => 'More than you ordered. Add the extra in Stock.';
+
+  @override
+  String get rcvExpiry => 'Expiry date';
+
+  @override
+  String get rcvExpiryNeeded => 'Choose the expiry date.';
+
+  @override
+  String get rcvDone => 'Stock updated';
+
+  @override
+  String get rcvDamagedDone => 'Damaged pieces written down';
+
+  @override
+  String get rcvTwice => 'This delivery was already counted. Nothing was added twice.';
+
+  @override
+  String get rcvUnclear => 'No answer yet. Try again: it is counted only once.';
+
+  @override
+  String get rcvLess => 'Fewer';
+
+  @override
+  String get rcvMore => 'More';
+
+  @override
+  String get nwpSupplier => 'Supplier';
+
+  @override
+  String get nwpNoSupplier => 'Not chosen yet';
+
+  @override
+  String get nwpAdd => 'Add a product';
+
+  @override
+  String get nwpEmpty => 'Add at least one product.';
+
+  @override
+  String get nwpLine => 'Write how many and what one costs.';
+
+  @override
+  String get nwpQty => 'How many';
+
+  @override
+  String get nwpCost => 'Cost each';
+
+  @override
+  String get nwpDay => 'Expected on';
+
+  @override
+  String get nwpSave => 'Save as a draft';
+
+  @override
+  String get nwpSaved => 'Saved as a draft. Nothing is ordered yet.';
+
+  @override
+  String get nwpUnclear =>
+      'No answer from the server. Look at your orders before you try again, so it is not saved twice.';
+
+  @override
+  String get nwpRemove => 'Remove';
+
+  @override
+  String get supNone => 'Add your first supplier';
+
+  @override
+  String get supNoneHint => 'With their prices and delivery days, Raqimo can tell you when to order and what it costs.';
+
+  @override
+  String get supNew => 'New supplier';
+
+  @override
+  String get supEdit => 'Edit supplier';
+
+  @override
+  String get supName => 'Name';
+
+  @override
+  String get supNameNeeded => 'Write the supplier\'s name.';
+
+  @override
+  String get supContact => 'Contact person';
+
+  @override
+  String get supPhone => 'Phone';
+
+  @override
+  String get supEmail => 'Email';
+
+  @override
+  String get supTerms => 'Payment terms';
+
+  @override
+  String get supNoPhone => 'No phone saved';
+
+  @override
+  String get supSells => 'What they sell you';
+
+  @override
+  String get supSellsNone => 'Add a product so Raqimo knows its cost and how long it takes.';
+
+  @override
+  String get supDays => 'Days to arrive';
+
+  @override
+  String supDaysOf(String n) {
+    return 'arrives in $n days';
+  }
+
+  @override
+  String get supProduct => 'Price of a product';
+
+  @override
+  String get supSaved => 'Saved';
+
+  @override
+  String get supOpenError => 'This supplier did not open';
+
+  @override
+  String get poOpenError => 'This order did not open';
 }

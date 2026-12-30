@@ -6324,5 +6324,220 @@
   "stsShare": "Share to WhatsApp Status",
   "stsHint": "In WhatsApp choose My status. Only you can post it there. Raqimo copies the text, so you can paste it.",
   "stsHintNoText": "In WhatsApp choose My status. Only you can post it there.",
-  "stsOpened": "Opened in WhatsApp"
+  "stsOpened": "Opened in WhatsApp",
+  "buyTitle": "Purchasing",
+  "buyTab": "To buy",
+  "buyOrders": "Orders",
+  "buySuppliers": "Suppliers",
+  "buyError": "Purchasing did not open",
+  "buyNone": "Nothing to buy now",
+  "buyNoneHint": "Raqimo watches what you sell and tells you here before something runs out.",
+  "buyToday": "Runs out today",
+  "buyDays": "{days, plural, =1{1 day left} other{{n} days left}}",
+  "@buyDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "buyFree": "{n} free to sell",
+  "@buyFree": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "buyNoSales": "no sales in the last 4 weeks",
+  "buyPerDay": "you sell about {n} a day",
+  "@buyPerDay": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "buyPerMonth": "you sell about {n} a month",
+  "@buyPerMonth": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "buyFrom": "{name} · arrives in about {days} days",
+  "@buyFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "buyNoSupplier": "No supplier saved for this product",
+  "buyPrepare": "Order {n}",
+  "@buyPrepare": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "buyOnOrder": "{n} already ordered",
+  "@buyOnOrder": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "poNone": "No purchase orders yet",
+  "poNoneHint": "Make one here, or say yes when Raqimo asks to buy something.",
+  "poNew": "New purchase order",
+  "poDraft": "Draft",
+  "poApproved": "Approved",
+  "poSent": "Sent to supplier",
+  "poPart": "Part arrived",
+  "poReceived": "Arrived",
+  "poCancelled": "Cancelled",
+  "poNoSupplier": "No supplier",
+  "poExpected": "Expected {day}",
+  "@poExpected": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "poLate": "Late since {day}",
+  "@poLate": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "poApprove": "Approve",
+  "poWaitsApproval": "The owner or an admin approves it first.",
+  "poWrite": "Write to supplier",
+  "poMarkSent": "Mark as sent",
+  "poMarkedSent": "Marked as sent",
+  "poArrived": "Count what arrived",
+  "poCancel": "Cancel the order",
+  "poCancelAsk": "Cancel this purchase order?",
+  "poCancelBody": "Raqimo does not tell the supplier. If you already sent it, call them.",
+  "poKeep": "Keep it",
+  "poLineArrived": "{n} of {all} arrived",
+  "@poLineArrived": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "poLineBad": "{n} damaged",
+  "@poLineBad": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "poItems": "What you ordered",
+  "poTotal": "Total",
+  "poReceipts": "Deliveries",
+  "poReceipt": "{good} into stock",
+  "@poReceipt": {
+    "placeholders": {
+      "good": {
+        "type": "String"
+      }
+    }
+  },
+  "poMessage": "Order {number}",
+  "@poMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rcvTitle": "What arrived?",
+  "rcvExpected": "{n} expected",
+  "@rcvExpected": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rcvGood": "Good",
+  "rcvBad": "Damaged",
+  "rcvHint": "Damaged pieces do not go to stock. What is missing stays expected.",
+  "rcvSave": "Add {n} to stock",
+  "@rcvSave": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rcvSaveBad": "Write down the damaged ones",
+  "rcvEmpty": "Say how many arrived.",
+  "rcvTooMany": "More than you ordered. Add the extra in Stock.",
+  "rcvExpiry": "Expiry date",
+  "rcvExpiryNeeded": "Choose the expiry date.",
+  "rcvDone": "Stock updated",
+  "rcvDamagedDone": "Damaged pieces written down",
+  "rcvTwice": "This delivery was already counted. Nothing was added twice.",
+  "rcvUnclear": "No answer yet. Try again: it is counted only once.",
+  "rcvLess": "Fewer",
+  "rcvMore": "More",
+  "nwpSupplier": "Supplier",
+  "nwpNoSupplier": "Not chosen yet",
+  "nwpAdd": "Add a product",
+  "nwpEmpty": "Add at least one product.",
+  "nwpLine": "Write how many and what one costs.",
+  "nwpQty": "How many",
+  "nwpCost": "Cost each",
+  "nwpDay": "Expected on",
+  "nwpSave": "Save as a draft",
+  "nwpSaved": "Saved as a draft. Nothing is ordered yet.",
+  "nwpUnclear": "No answer from the server. Look at your orders before you try again, so it is not saved twice.",
+  "nwpRemove": "Remove",
+  "supNone": "Add your first supplier",
+  "supNoneHint": "With their prices and delivery days, Raqimo can tell you when to order and what it costs.",
+  "supNew": "New supplier",
+  "supEdit": "Edit supplier",
+  "supName": "Name",
+  "supNameNeeded": "Write the supplier's name.",
+  "supContact": "Contact person",
+  "supPhone": "Phone",
+  "supEmail": "Email",
+  "supTerms": "Payment terms",
+  "supNoPhone": "No phone saved",
+  "supSells": "What they sell you",
+  "supSellsNone": "Add a product so Raqimo knows its cost and how long it takes.",
+  "supDays": "Days to arrive",
+  "supDaysOf": "arrives in {n} days",
+  "@supDaysOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "supProduct": "Price of a product",
+  "supSaved": "Saved",
+  "supOpenError": "This supplier did not open",
+  "poOpenError": "This order did not open"
 }

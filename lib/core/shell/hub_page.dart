@@ -158,6 +158,13 @@ class HubPage extends StatelessWidget {
                   count: 'lowStock'
                 ),
                 (
+                  icon: Icons.add_shopping_cart_rounded,
+                  title: l.buyTitle,
+                  path: '/purchasing',
+                  module: 'purchasing',
+                  count: null
+                ),
+                (
                   icon: Icons.local_shipping_outlined,
                   title: l.navDeliveries,
                   path: '/deliveries',
@@ -249,6 +256,13 @@ class HubPage extends StatelessWidget {
                     path: '/stock',
                     module: 'inventory',
                     count: 'lowStock'
+                  ),
+                  (
+                    icon: Icons.add_shopping_cart_rounded,
+                    title: l.buyTitle,
+                    path: '/purchasing',
+                    module: 'purchasing',
+                    count: null
                   ),
                   (
                     icon: Icons.shopping_bag_outlined,

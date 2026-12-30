@@ -34,6 +34,7 @@ void main() {
     expect(notificationRoute(route: 'social-publishing', action: 'results'), '/posts?tab=results');
     expect(notificationRoute(route: 'workflows', entityId: 'r1'), '/workflows/runs/r1');
     expect(notificationRoute(route: 'workflows'), '/workflows');
+    expect(notificationRoute(route: 'purchasing', entityId: 'po1'), '/purchasing/po1');
     expect(notificationRoute(route: 'workflows', entityId: 'r1', isManager: false), '/notifications');
     // A leave request is decided there too, by a manager only.
     expect(
@@ -57,6 +58,7 @@ void main() {
       'leads': ('/leads', '/leads'),
       'followups': ('/follow-ups', '/follow-ups'),
       'inventory': ('/stock', '/stock'),
+      'purchasing': ('/purchasing', '/purchasing'),
       'pos': ('/pos/review', '/pos/cashier'),
       'ops-orders': ('/orders', '/orders'),
       'proposals': ('/proposals', '/proposals'),
