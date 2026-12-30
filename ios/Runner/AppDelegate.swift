@@ -5,10 +5,10 @@ import FirebaseCore
 import FirebaseMessaging
 import UserNotifications
 
-// FlutterAppDelegate already conforms to UNUserNotificationCenterDelegate —
-// do NOT re-declare it; just add MessagingDelegate here.
+// FlutterAppDelegate already conforms to UNUserNotificationCenterDelegate.
+// The Firebase plugin listens for the installation ID; do not take its place here.
 @main
-@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate, MessagingDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
 
   override func application(
     _ application: UIApplication,
@@ -17,7 +17,6 @@ import UserNotifications
     FirebaseApp.configure()
 
     UNUserNotificationCenter.current().delegate = self
-    Messaging.messaging().delegate = self
 
     // Register for remote (APNs) notifications so Firebase can obtain the device token.
     UIApplication.shared.registerForRemoteNotifications()
@@ -60,7 +59,7 @@ import UserNotifications
     postMedia.wake(completionHandler)
   }
 
-  // Forward APNs device token to Firebase so it can map APNs token → FCM token.
+  // Forward APNs device token to Firebase so it can map APNs token → installation ID.
   override func application(
     _ application: UIApplication,
     didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
