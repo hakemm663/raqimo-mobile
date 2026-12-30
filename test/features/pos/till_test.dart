@@ -35,6 +35,8 @@ import 'package:raqimo/features/pos/presentation/pages/cashier_page.dart';
 import 'package:raqimo/features/products/domain/entities/product.dart';
 import 'package:raqimo/features/products/domain/repositories/product_repository.dart';
 import 'package:raqimo/features/products/domain/usecases/product_usecases.dart';
+import 'package:raqimo/features/workspace/domain/entities/workspace_entities.dart';
+import 'package:raqimo/features/workspace/presentation/cubit/workspace_cubits.dart';
 import 'package:raqimo/l10n/app_localizations.dart';
 
 final GlobalKey _shot = GlobalKey();
@@ -100,6 +102,19 @@ class _Held implements HeldSalesStore {
       saved = <HeldSale>[for (final HeldSale h in s) HeldSale.fromJson(h.toJson())];
 }
 
+/// An owner: may open invoices.
+class _Workspace extends Cubit<OsState<WorkspaceSnapshot>> with Fake implements WorkspaceCubit {
+  _Workspace()
+      : super(const OsLoaded<WorkspaceSnapshot>((
+          access: WorkspaceAccess(
+              role: WorkRole.owner,
+              businessName: 'Demo',
+              modules: <String>{'invoices'},
+              writable: <String>{'invoices'}),
+          today: TodayCounters(<String, int>{}),
+        )));
+}
+
 class _Pos implements PosRepository {
   PosShift? shift = PosShift(
       id: 's',
@@ -110,6 +125,8 @@ class _Pos implements PosRepository {
       byMethod: const <String, double>{'cash': 319.2, 'card': 100},
       expectedCash: 819.2);
   Failure? billFails;
+  Failure? orderFails;
+  final List<String> keys = <String>[];
   Failure? openFails;
   bool billed = false;
   int orders = 0, bills = 0;
@@ -135,9 +152,11 @@ class _Pos implements PosRepository {
       cashSales: 319.2,
       salesCount: 2));
   @override
-  Future<Either<Failure, String>> createPosOrder(PosSaleParams p) async {
-    orders++;
+  Future<Either<Failure, String>> createPosOrder(PosSaleParams p, {required String clientKey}) async {
+    keys.add(clientKey);
     sold = p;
+    if (orderFails case final Failure f) return left(f);
+    orders++;
     return right('o$orders');
   }
 
@@ -266,20 +285,22 @@ Future<void> _pump(WidgetTester tester, _Pos pos,
   addTearDown(cart.close);
   await tester.pumpWidget(RepaintBoundary(
     key: _shot,
-    child: MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light.copyWith(platform: TargetPlatform.iOS),
-      darkTheme: AppTheme.dark.copyWith(platform: TargetPlatform.iOS),
-      themeMode: mode,
-      locale: Locale(lang),
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      // A tab has a navigator of its own, as in the real shell.
-      home: Navigator(
-        onGenerateRoute: (_) =>
-            MaterialPageRoute<void>(builder: (_) => CashierPage.buildForTest(shift: shift, sale: sale, cart: cart)),
-      ),
-    ),
+    child: BlocProvider<WorkspaceCubit>(
+        create: (_) => _Workspace(),
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light.copyWith(platform: TargetPlatform.iOS),
+          darkTheme: AppTheme.dark.copyWith(platform: TargetPlatform.iOS),
+          themeMode: mode,
+          locale: Locale(lang),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          // A tab has a navigator of its own, as in the real shell.
+          home: Navigator(
+            onGenerateRoute: (_) =>
+                MaterialPageRoute<void>(builder: (_) => CashierPage.buildForTest(shift: shift, sale: sale, cart: cart)),
+          ),
+        )),
   ));
   await tester.pumpAndSettle();
 }
@@ -382,6 +403,45 @@ void main() {
       await c.retryCheckout();
       expect(c.state, isA<PosSaleSuccess>());
       expect((pos.orders, pos.bills), (1, 2));
+      await c.close();
+    });
+    test('while the order was made asks again with the same key', () async {
+      final _Pos pos = _Pos()..orderFails = const NetworkFailure();
+      final PosSaleCubit c = _sale(pos);
+      const PosSaleParams p = PosSaleParams(items: <Never>[], paymentMethod: 'cash');
+      await c.sell(p);
+      expect((c.state as PosSalePaymentUnconfirmed).orderId, isNull);
+      pos.orderFails = null;
+      await c.retryCheckout();
+      expect(c.state, isA<PosSaleSuccess>());
+      expect(pos.keys, hasLength(2));
+      expect(pos.keys.toSet(), hasLength(1));
+      // The next customer with the same basket is a new sale.
+      await c.sell(p);
+      expect(pos.keys.toSet(), hasLength(2));
+      await c.close();
+    });
+  });
+
+  group('a refused checkout', () {
+    const PosSaleParams p = PosSaleParams(items: <Never>[], paymentMethod: 'cash');
+    test('is tried again on the same order, also with another way to pay', () async {
+      final _Pos pos = _Pos()..billFails = const ServerFailure(code: 'stock_held', userMessage: 'x');
+      final PosSaleCubit c = _sale(pos);
+      await c.sell(p);
+      expect(c.state, isA<PosSaleError>());
+      pos.billFails = null;
+      await c.sell(const PosSaleParams(items: <Never>[], paymentMethod: 'card'));
+      expect(c.state, isA<PosSaleSuccess>());
+      expect((pos.orders, pos.bills), (1, 2));
+      await c.close();
+    });
+    test('does not lend its order to another basket', () async {
+      final _Pos pos = _Pos()..billFails = const ServerFailure(code: 'stock_held', userMessage: 'x');
+      final PosSaleCubit c = _sale(pos);
+      await c.sell(p);
+      await c.sell(const PosSaleParams(items: <Never>[], paymentMethod: 'cash', customerId: 'c2'));
+      expect(pos.orders, 2);
       await c.close();
     });
   });

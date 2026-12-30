@@ -45,6 +45,20 @@ class InvoiceTile extends StatelessWidget {
         .toUpperCase();
   }
 
+  /// What the customer did last. The rest (made, sent, paid) is
+  /// in the status already.
+  String? _news(AppLocalizations l) {
+    if (invoice.lastEvent case (:final String type, :final DateTime at) when invoice.isOpen) {
+      final String when = formatDayMonth(at);
+      return switch (type) {
+        'viewed' || 'link_opened' => l.invoiceLastOpened(when),
+        'pdf_downloaded' => l.invoiceLastDownloaded(when),
+        _ => null,
+      };
+    }
+    return null;
+  }
+
   Color _tint(bool isLate) => isLate
       ? AppColors.warning
       : invoice.status == InvoiceStatus.paid
@@ -116,7 +130,7 @@ class InvoiceTile extends StatelessWidget {
         if (invoice.status == InvoiceStatus.partial) ...<Widget>[
           const SizedBox(height: 2),
           Text(
-            '${formatMoney(invoice.outstanding, currencyCode: invoice.currencyCode)} left',
+            l.invoiceAmountLeft(formatMoney(invoice.outstanding, currencyCode: invoice.currencyCode)),
             style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.warning.ink(context), fontSize: 11),
           ),
         ] else if (rightSecondary != null) ...<Widget>[
@@ -164,6 +178,13 @@ class InvoiceTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                   ),
+                  if (_news(l) case final String news)
+                    Text(
+                      news,
+                      style: Theme.of(context).textTheme.bodySmall,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    ),
                   if (largeText) amounts,
                 ],
               ),

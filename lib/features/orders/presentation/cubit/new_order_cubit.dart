@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failures.dart';
+import '../../../../core/utils/send_once.dart';
 import '../../../customers/domain/entities/customer.dart';
 import '../../../customers/domain/usecases/get_customers.dart';
 import '../../domain/entities/create_order_params.dart';
@@ -21,6 +22,9 @@ class NewOrderCubit extends Cubit<NewOrderState> {
   final GetCustomers _customers;
   final CreateOrder _create;
 
+  /// After a dropped line the next tap asks for the same order, not another.
+  final SendOnce _once = SendOnce();
+
   /// Without the list an order can still be taken, for a customer with no name.
   Future<void> load() async {
     final Either<Failure, List<Customer>> r = await _customers(const GetCustomersParams());
@@ -32,7 +36,8 @@ class NewOrderCubit extends Cubit<NewOrderState> {
     if (state.saving || state.created != null) return;
     final List<Customer> customers = state.customers;
     emit(NewOrderState(customers: customers, saving: true));
-    final Either<Failure, CommerceOrder> r = await _create(params);
+    final Either<Failure, CommerceOrder> r = await _create(params, clientKey: _once.keyFor(params.content));
+    _once.settle(r.getLeft().toNullable());
     if (isClosed) return;
     emit(r.fold(
       (Failure f) => NewOrderState(customers: customers, error: f),

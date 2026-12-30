@@ -49,9 +49,9 @@ class PosRepositoryImpl implements PosRepository {
   }
 
   @override
-  Future<Either<Failure, String>> createPosOrder(PosSaleParams params) async {
+  Future<Either<Failure, String>> createPosOrder(PosSaleParams params, {required String clientKey}) async {
     try {
-      return right(await _remote.createPosOrder(params));
+      return right(await _remote.createPosOrder(params, clientKey: clientKey));
     } on BackendApiException catch (e) {
       return left(failureFromApi(e));
     } catch (e) {
@@ -86,6 +86,7 @@ class PosRepositoryImpl implements PosRepository {
           'batch_insufficient',
           'batch_expired',
           'shift_not_open',
+          'stock_held',
         };
         if (code != null && refusalCodes.contains(code)) {
           return left(failureFromApi(e));
@@ -96,7 +97,6 @@ class PosRepositoryImpl implements PosRepository {
           try {
             final receipt = await _remote.getReceipt(orderId);
             // Guard: only accept as success when there is a real invoice.
-            // The receipt carries the invoice number, never its id.
             final String? invoice = receipt['invoiceNumber'] as String?;
             if (invoice == null || invoice.isEmpty) {
               // No invoice found — the 409 was not order_already_invoiced.
@@ -130,7 +130,7 @@ class PosRepositoryImpl implements PosRepository {
     }
     final totalDouble = (rawTotal as num).toDouble();
     final receipt = CheckoutReceiptModel(
-      invoiceId: orderId, // best effort — receipt doesn't return invoiceId directly
+      invoiceId: r['invoiceId'] as String? ?? '',
       orderNumber: r['orderNumber'] as String? ?? '',
       total: totalDouble,
       currency: r['currency'] as String? ?? 'EGP',

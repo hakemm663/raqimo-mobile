@@ -14,6 +14,7 @@ SaleReceipt saleReceiptFromJson(Map<String, dynamic> j) {
     taxNumber: shop['taxNumber'] as String?,
     orderNumber: j['orderNumber'] as String?,
     invoiceNumber: j['invoiceNumber'] as String?,
+    invoiceId: j['invoiceId'] as String?,
     issuedAt: DateTime.tryParse(j['issuedAt'] as String? ?? '')?.toLocal() ?? DateTime.now(),
     currency: j['currency'] as String? ?? 'EGP',
     subtotal: _d(j['subtotal']),

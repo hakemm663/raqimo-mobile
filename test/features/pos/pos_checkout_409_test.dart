@@ -48,7 +48,7 @@ class _FakeRemote implements PosRemoteDataSource {
   @override
   Future<PosShiftModel> closeShift(double c, {String? notes}) => throw UnimplementedError();
   @override
-  Future<String> createPosOrder(PosSaleParams p) => throw UnimplementedError();
+  Future<String> createPosOrder(PosSaleParams p, {required String clientKey}) => throw UnimplementedError();
   @override
   Future<ReturnLookupModel?> lookupReturn(String c) => throw UnimplementedError();
   @override

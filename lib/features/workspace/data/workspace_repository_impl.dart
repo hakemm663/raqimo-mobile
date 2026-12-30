@@ -45,8 +45,9 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
   Future<Either<Failure, List<Delivery>>> deliveries({required bool mine, required bool active}) =>
       _guard(() => _remote.deliveries(mine: mine, active: active));
   @override
-  Future<Either<Failure, Delivery>> deliveryProgress(String id, String status, {String? note, GeoPoint? at}) =>
-      _guard(() => _remote.progress(id, status, note, at));
+  Future<Either<Failure, Delivery>> deliveryProgress(String id, String status,
+          {String? note, GeoPoint? at, double? cash}) =>
+      _guard(() => _remote.progress(id, status, note, at, cash: cash));
   @override
   Future<Either<Failure, Unit>> pingLocation(String id, GeoPoint at) => _unit(() => _remote.ping(id, at));
   @override

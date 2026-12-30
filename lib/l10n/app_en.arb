@@ -882,10 +882,8 @@
   "posMethodOther": "Other",
   "posCheckingPayment": "Checking payment…",
   "posPaymentUnconfirmed": "Payment Not Confirmed",
-  "posPaymentUnconfirmedMessage": "The payment may have been recorded. Tap to check before trying again.",
+  "posPaymentUnconfirmedMessage": "The sale may have been recorded. Tap to check: it is never recorded twice.",
   "posRetryPayment": "Check Payment",
-  "posOrderUnknown": "Order Status Unknown",
-  "posOrderUnknownMessage": "The order could not be confirmed. Check recent orders before continuing.",
   "posResetBasket": "Reset Basket",
   "posReceiptTitle": "Receipt",
   "posInvoiceNumber": "Invoice",
@@ -2124,7 +2122,7 @@
   "@ordersCancelDraftNote": {
     "placeholders": {}
   },
-  "ordersCancelInvoiceNote": "Its products go back into stock. The invoice stays open, so cancel it from Invoices too.",
+  "ordersCancelInvoiceNote": "Its products go back into stock. An invoice nobody has paid is cancelled with it. If money was paid, give it back or keep it as credit.",
   "@ordersCancelInvoiceNote": {
     "placeholders": {}
   },
@@ -4737,5 +4735,62 @@
   "waitGone": "This one was answered already, or its time ran out.",
   "errorApprovalAnswered": "Someone has already answered this.",
   "errorApprovalExpired": "The time to answer has ended. Nothing was made.",
-  "hubGroupAnswers": "Decisions"
+  "hubGroupAnswers": "Decisions",
+  "errorStockHeld": "Some of this stock is kept for another customer who is waiting. Sell fewer, or try again later.",
+  "counterDrawers": "Drawers",
+  "counterDrawerOpen": "Open now",
+  "counterReturns": "Returns",
+  "counterRefund": "Refund",
+  "counterExchange": "Exchange",
+  "tillOpenInvoice": "Open the invoice",
+  "deliveriesCashCollected": "Cash the customer paid (optional)",
+  "deliveriesCashHint": "0",
+  "deliveriesCashTaken": "Cash collected: {amount}",
+  "@deliveriesCashTaken": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceLastOpened": "Opened {date}",
+  "@invoiceLastOpened": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceLastDownloaded": "Downloaded {date}",
+  "@invoiceLastDownloaded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceAmountLeft": "{amount} left",
+  "@invoiceAmountLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterExpected": "Should be in the drawer: {amount}",
+  "@counterExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterCounted": "Counted: {amount}",
+  "@counterCounted": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

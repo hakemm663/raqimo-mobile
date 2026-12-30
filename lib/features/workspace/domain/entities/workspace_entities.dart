@@ -115,6 +115,8 @@ class Delivery {
     this.lastLng,
     this.courierSeenAt,
     this.customerPinned = false,
+    this.courierName,
+    this.cashCollected,
   });
   final String id;
   final String status;
@@ -128,6 +130,13 @@ class Delivery {
   final String? failureReason;
   final String? trackingUrl;
   final String? courierId;
+
+  /// Named by the list only, not by the answer to a change.
+  final String? courierName;
+
+  /// What the customer handed to the courier. A note for the office: the
+  /// payment itself is recorded on the invoice.
+  final double? cashCollected;
 
   /// Estimated minutes to destination — only shown when [courierSeenAt] is recent.
   final int? etaMinutes;

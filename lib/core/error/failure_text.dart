@@ -10,6 +10,7 @@ String failureText(AppLocalizations l, Failure failure) => switch (failure) {
       NetworkFailure() => l.errorOffline,
       ServerFailure(:final String? code, :final String? userMessage) => switch (code) {
           'module_not_for_type' => l.notForTypeBody,
+          'stock_held' => l.errorStockHeld,
           'approval_answered' => l.errorApprovalAnswered,
           'approval_expired' => l.errorApprovalExpired,
           'remote_not_allowed' => l.errorRemoteNotAllowed,

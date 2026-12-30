@@ -37,6 +37,16 @@ class CreateOrderParams {
   final String notes;
 
   double get total => lines.fold(0, (double sum, NewOrderLine l) => sum + l.total);
+
+  /// Equal for two tries at the same order.
+  String get content => <Object?>[
+        for (final NewOrderLine l in lines) ...<Object?>[l.productId, l.quantity, l.unitPrice],
+        currency,
+        customerId,
+        channel.name,
+        confirmNow,
+        notes.trim(),
+      ].join('|');
 }
 
 /// Adds one of [line], or one more when the product is already in the order.

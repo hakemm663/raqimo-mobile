@@ -1997,16 +1997,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get posPaymentUnconfirmed => 'Payment Not Confirmed';
 
   @override
-  String get posPaymentUnconfirmedMessage => 'The payment may have been recorded. Tap to check before trying again.';
+  String get posPaymentUnconfirmedMessage =>
+      'The sale may have been recorded. Tap to check: it is never recorded twice.';
 
   @override
   String get posRetryPayment => 'Check Payment';
-
-  @override
-  String get posOrderUnknown => 'Order Status Unknown';
-
-  @override
-  String get posOrderUnknownMessage => 'The order could not be confirmed. Check recent orders before continuing.';
 
   @override
   String get posResetBasket => 'Reset Basket';
@@ -3905,7 +3900,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ordersCancelInvoiceNote =>
-      'Its products go back into stock. The invoice stays open, so cancel it from Invoices too.';
+      'Its products go back into stock. An invoice nobody has paid is cancelled with it. If money was paid, give it back or keep it as credit.';
 
   @override
   String get ordersKeep => 'Keep it';
@@ -7264,4 +7259,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hubGroupAnswers => 'Decisions';
+
+  @override
+  String get errorStockHeld =>
+      'Some of this stock is kept for another customer who is waiting. Sell fewer, or try again later.';
+
+  @override
+  String get counterDrawers => 'Drawers';
+
+  @override
+  String get counterDrawerOpen => 'Open now';
+
+  @override
+  String get counterReturns => 'Returns';
+
+  @override
+  String get counterRefund => 'Refund';
+
+  @override
+  String get counterExchange => 'Exchange';
+
+  @override
+  String get tillOpenInvoice => 'Open the invoice';
+
+  @override
+  String get deliveriesCashCollected => 'Cash the customer paid (optional)';
+
+  @override
+  String get deliveriesCashHint => '0';
+
+  @override
+  String deliveriesCashTaken(String amount) {
+    return 'Cash collected: $amount';
+  }
+
+  @override
+  String invoiceLastOpened(String date) {
+    return 'Opened $date';
+  }
+
+  @override
+  String invoiceLastDownloaded(String date) {
+    return 'Downloaded $date';
+  }
+
+  @override
+  String invoiceAmountLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String counterExpected(String amount) {
+    return 'Should be in the drawer: $amount';
+  }
+
+  @override
+  String counterCounted(String amount) {
+    return 'Counted: $amount';
+  }
 }

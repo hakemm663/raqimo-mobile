@@ -13,6 +13,7 @@ class InvoiceListItemModel extends InvoiceListItem {
     required super.issuedAt,
     required super.dueAt,
     super.paidAt,
+    super.lastEvent,
   });
 
   factory InvoiceListItemModel.fromJson(Map<String, dynamic> json) {
@@ -30,6 +31,10 @@ class InvoiceListItemModel extends InvoiceListItem {
       dueAt: json['due_date'] == null && json['due_at'] == null
           ? null
           : DateTime.parse((json['due_date'] as String?) ?? (json['due_at'] as String)),
+      lastEvent: switch (json['last_event']) {
+        {'type': final String type, 'at': final String at} => (type: type, at: DateTime.parse(at).toLocal()),
+        _ => null,
+      },
       paidAt: paidAtRaw != null ? DateTime.tryParse(paidAtRaw)?.toLocal() : null,
     );
   }

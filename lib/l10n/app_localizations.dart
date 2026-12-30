@@ -3827,7 +3827,7 @@ abstract class AppLocalizations {
   /// No description provided for @posPaymentUnconfirmedMessage.
   ///
   /// In en, this message translates to:
-  /// **'The payment may have been recorded. Tap to check before trying again.'**
+  /// **'The sale may have been recorded. Tap to check: it is never recorded twice.'**
   String get posPaymentUnconfirmedMessage;
 
   /// No description provided for @posRetryPayment.
@@ -3835,18 +3835,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check Payment'**
   String get posRetryPayment;
-
-  /// No description provided for @posOrderUnknown.
-  ///
-  /// In en, this message translates to:
-  /// **'Order Status Unknown'**
-  String get posOrderUnknown;
-
-  /// No description provided for @posOrderUnknownMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The order could not be confirmed. Check recent orders before continuing.'**
-  String get posOrderUnknownMessage;
 
   /// No description provided for @posResetBasket.
   ///
@@ -7325,7 +7313,7 @@ abstract class AppLocalizations {
   /// No description provided for @ordersCancelInvoiceNote.
   ///
   /// In en, this message translates to:
-  /// **'Its products go back into stock. The invoice stays open, so cancel it from Invoices too.'**
+  /// **'Its products go back into stock. An invoice nobody has paid is cancelled with it. If money was paid, give it back or keep it as credit.'**
   String get ordersCancelInvoiceNote;
 
   /// No description provided for @ordersKeep.
@@ -13321,6 +13309,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Decisions'**
   String get hubGroupAnswers;
+
+  /// No description provided for @errorStockHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of this stock is kept for another customer who is waiting. Sell fewer, or try again later.'**
+  String get errorStockHeld;
+
+  /// No description provided for @counterDrawers.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawers'**
+  String get counterDrawers;
+
+  /// No description provided for @counterDrawerOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get counterDrawerOpen;
+
+  /// No description provided for @counterReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Returns'**
+  String get counterReturns;
+
+  /// No description provided for @counterRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get counterRefund;
+
+  /// No description provided for @counterExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange'**
+  String get counterExchange;
+
+  /// No description provided for @tillOpenInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the invoice'**
+  String get tillOpenInvoice;
+
+  /// No description provided for @deliveriesCashCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash the customer paid (optional)'**
+  String get deliveriesCashCollected;
+
+  /// No description provided for @deliveriesCashHint.
+  ///
+  /// In en, this message translates to:
+  /// **'0'**
+  String get deliveriesCashHint;
+
+  /// No description provided for @deliveriesCashTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash collected: {amount}'**
+  String deliveriesCashTaken(String amount);
+
+  /// No description provided for @invoiceLastOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened {date}'**
+  String invoiceLastOpened(String date);
+
+  /// No description provided for @invoiceLastDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded {date}'**
+  String invoiceLastDownloaded(String date);
+
+  /// No description provided for @invoiceAmountLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String invoiceAmountLeft(String amount);
+
+  /// No description provided for @counterExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Should be in the drawer: {amount}'**
+  String counterExpected(String amount);
+
+  /// No description provided for @counterCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted: {amount}'**
+  String counterCounted(String amount);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

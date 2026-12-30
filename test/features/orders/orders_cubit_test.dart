@@ -59,6 +59,8 @@ class _Repo implements OrdersRepository {
   final List<OrderStatus> moves = <OrderStatus>[];
   final List<CheckoutParams> bills = <CheckoutParams>[];
   final List<CreateOrderParams> created = <CreateOrderParams>[];
+  final List<String> keys = <String>[];
+  Failure createFails = const ServerFailure(userMessage: 'Not enough stock');
 
   @override
   Future<Either<Failure, OrderBatch>> getOrders(OrdersView view, {int offset = 0}) async =>
@@ -69,9 +71,10 @@ class _Repo implements OrdersRepository {
   @override
   Future<Either<Failure, CommerceOrder>> getOrder(String id) async => right(orders.first);
   @override
-  Future<Either<Failure, CommerceOrder>> createOrder(CreateOrderParams params) async {
+  Future<Either<Failure, CommerceOrder>> createOrder(CreateOrderParams params, {required String clientKey}) async {
     created.add(params);
-    return left(const ServerFailure(userMessage: 'Not enough stock'));
+    keys.add(clientKey);
+    return left(createFails);
   }
 
   @override
@@ -283,4 +286,25 @@ void main() {
     await list.close();
     await detail.close();
   });
+
+  test('an order that got no answer is asked for with the same key, a refused one with a new key', () async {
+    final _Repo repo = _Repo()..createFails = const NetworkFailure();
+    final NewOrderCubit c = NewOrderCubit(_NoCustomers(), CreateOrder(repo));
+    addTearDown(c.close);
+    CreateOrderParams order(int quantity) => CreateOrderParams(
+          lines: <NewOrderLine>[NewOrderLine(productId: 'p', name: 'Tea', unitPrice: 5, quantity: quantity)],
+          currency: 'EGP',
+        );
+    await c.save(order(1));
+    await c.save(order(1));
+    expect(repo.keys.toSet(), hasLength(1));
+    repo.createFails = const ServerFailure(userMessage: 'Not enough stock');
+    await c.save(order(1));
+    await c.save(order(1));
+    expect(repo.keys.toSet(), hasLength(2));
+    await c.save(order(2));
+    expect(repo.keys.toSet(), hasLength(3));
+  });
 }
+
+class _NoCustomers extends Fake implements GetCustomers {}

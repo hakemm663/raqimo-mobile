@@ -4,6 +4,7 @@ import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/live/live_refresh.dart';
+import '../../../../core/business/business_context.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/error/failure_text.dart';
@@ -222,7 +223,7 @@ class _OwnerCard extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
       // ── Courier line ──────────────────────────────────────────────────────
-      if (d.isOpen) ...<Widget>[
+      if (d.isOpen || d.courierName != null) ...<Widget>[
         const SizedBox(height: 2),
         Row(children: <Widget>[
           Icon(Icons.person_pin_outlined, size: 14, color: d.courierId != null ? fgSub : AppColors.warning),
@@ -230,7 +231,7 @@ class _OwnerCard extends StatelessWidget {
           Expanded(
               child: Text(
             d.courierId != null
-                ? context.read<DeliveriesCubit>().courierLabel(d.courierId, l.deliveriesCourierAssigned)
+                ? isolateText(d.courierName ?? cubit.courierLabel(d.courierId, l.deliveriesCourierAssigned))
                 : l.deliveriesNoCourier,
             style: TextStyle(
               fontSize: 12,
@@ -256,6 +257,13 @@ class _OwnerCard extends StatelessWidget {
             if (d.onTheWay && d.courierSeenAt != null) l.deliveriesLastSeen(formatTime(d.courierSeenAt!)),
             if (d.customerPinned) l.deliveriesCustomerPinned,
           ].join(' · '),
+          style: TextStyle(fontSize: 12, color: fgSub),
+        ),
+      ],
+      if (d.cashCollected case final double cash) ...<Widget>[
+        const SizedBox(height: 2),
+        Text(
+          l.deliveriesCashTaken(formatMoney(cash, currencyCode: context.read<BusinessContextCubit>().currencyCode)),
           style: TextStyle(fontSize: 12, color: fgSub),
         ),
       ],
@@ -367,9 +375,10 @@ class _ProgressMenu extends StatelessWidget {
 }
 
 Future<void> _closeDelivery(BuildContext context, DeliveriesCubit cubit, Delivery d, {required bool ok}) async {
-  final String? note = await showDeliveryCloseSheet(context, ok: ok);
-  if (note == null || cubit.isClosed) return;
-  await cubit.progress(d.id, ok ? 'delivered' : 'failed', note: note.isEmpty ? null : note);
+  final DeliveryClose? end =
+      await showDeliveryCloseSheet(context, ok: ok, currency: context.read<BusinessContextCubit>().currencyCode);
+  if (end == null || cubit.isClosed) return;
+  await cubit.progress(d.id, ok ? 'delivered' : 'failed', note: end.note.isEmpty ? null : end.note, cash: end.cash);
 }
 
 // ── Courier view ──────────────────────────────────────────────────────────────

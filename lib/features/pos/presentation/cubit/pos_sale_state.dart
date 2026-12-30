@@ -15,17 +15,13 @@ class PosSaleSending extends PosSaleState {
   const PosSaleSending();
 }
 
-/// The connection dropped while the order was being made: it may or may not
-/// exist. Never sent again by itself.
-class PosSaleOrderUnknown extends PosSaleState {
-  const PosSaleOrderUnknown();
-}
-
-/// The connection dropped after the order was made. Asking again for the same
-/// order is safe: the server never bills one twice.
+/// The connection dropped: the sale may or may not have arrived. Asking again
+/// is safe, the server makes and bills one order only once.
 class PosSalePaymentUnconfirmed extends PosSaleState {
   const PosSalePaymentUnconfirmed(this.orderId, this.originalParams);
-  final String orderId;
+
+  /// Null when not even the order was answered.
+  final String? orderId;
   final PosSaleParams originalParams;
 }
 

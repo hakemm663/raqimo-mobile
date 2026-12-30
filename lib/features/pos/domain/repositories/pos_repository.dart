@@ -37,6 +37,13 @@ class PosSaleParams {
     this.due = 0,
     this.cashReceived,
   });
+
+  /// Equal for two tries at the same basket for the same customer. How it is
+  /// paid may change between them.
+  String get basket => <Object?>[
+        for (final i in items) ...<Object?>[i.productId, i.description, i.quantity, i.unitPrice],
+        customerId,
+      ].join('|');
 }
 
 class PosReturnParams {
@@ -80,10 +87,9 @@ abstract interface class PosRepository {
   Future<Either<Failure, PosShift>> closeShift(double countedCash, {String? notes});
 
   /// Step 1 of a POS sale: POST /commerce/orders with channel=pos.
-  /// Returns the order id. No idempotency key — the backend rejects duplicates
-  /// at the checkout step, so createOrder must NOT be retried automatically
-  /// after a timeout.
-  Future<Either<Failure, String>> createPosOrder(PosSaleParams params);
+  /// Returns the order id. The same [clientKey] gives the same order, so it may
+  /// be asked again after a dropped line.
+  Future<Either<Failure, String>> createPosOrder(PosSaleParams params, {required String clientKey});
 
   /// Step 2 of a POS sale: POST /commerce/orders/{orderId}/checkout.
   /// If the backend returns HTTP 409 (order_already_invoiced), treats it as

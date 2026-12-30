@@ -268,11 +268,11 @@ class DeliveriesCubit extends _OsCubit<List<Delivery>> {
     _timer = Timer.periodic(const Duration(seconds: 20), (_) => tick());
   }
 
-  Future<bool> progress(String id, String status, {String? note}) async {
+  Future<bool> progress(String id, String status, {String? note, double? cash}) async {
     // Only the courier's own position: the dispatcher's would move the
     // courier's pin to the office.
     final GeoPoint? at = mine ? await _position() : null;
-    return act(() => _progress((id: id, status: status, note: note, at: at)));
+    return act(() => _progress((id: id, status: status, note: note, at: at, cash: cash)));
   }
 
   Future<bool> assignCourier(String id, String? courierUserId) =>

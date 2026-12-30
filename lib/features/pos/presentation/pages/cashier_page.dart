@@ -219,7 +219,6 @@ class _TillState extends State<_Till> {
         }
 
         if (sale is PosSalePaymentUnconfirmed) return _PaymentCheckingView(cubit: cubit, onReset: startOver);
-        if (sale is PosSaleOrderUnknown) return _OrderUnknownView(onReset: startOver);
         return Column(children: <Widget>[
           _strip(l),
           if (sale is PosSaleError)
@@ -528,46 +527,6 @@ class _PaymentCheckingView extends StatelessWidget {
                 ],
               );
             },
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _OrderUnknownView extends StatelessWidget {
-  final VoidCallback onReset;
-  const _OrderUnknownView({required this.onReset});
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return Padding(
-      padding: AppSpacing.page,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.help_outline_rounded,
-              size: 64, color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary),
-          const SizedBox(height: AppSpacing.xl),
-          Text(
-            l.posOrderUnknown,
-            style: AppTextStyles.headline,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            l.posOrderUnknownMessage,
-            style: AppTextStyles.body.copyWith(
-              color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: AppSpacing.xxxl),
-          RqButton.primary(
-            label: l.posResetBasket,
-            onPressed: onReset,
           ),
         ],
       ),

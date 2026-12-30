@@ -12,6 +12,7 @@ class SaleReceipt {
     this.taxNumber,
     this.orderNumber,
     this.invoiceNumber,
+    this.invoiceId,
     this.subtotal = 0,
     this.discount = 0,
     this.vatRate = 0,
@@ -29,6 +30,7 @@ class SaleReceipt {
 
   /// Null while the order has no invoice, so nothing was paid.
   final String? invoiceNumber;
+  final String? invoiceId;
   final DateTime issuedAt;
   final String currency;
   final double subtotal;

@@ -27,11 +27,12 @@ class CloseShift {
       _repo.closeShift(countedCash, notes: notes);
 }
 
-/// Step 1: creates the order and returns its id. Do NOT auto-retry on timeout.
+/// Step 1: creates the order and returns its id.
 class CreatePosOrder {
   const CreatePosOrder(this._repo);
   final PosRepository _repo;
-  Future<Either<Failure, String>> call(PosSaleParams params) => _repo.createPosOrder(params);
+  Future<Either<Failure, String>> call(PosSaleParams params, {required String clientKey}) =>
+      _repo.createPosOrder(params, clientKey: clientKey);
 }
 
 /// Step 2: checkout for a specific orderId.

@@ -85,6 +85,8 @@ class WorkspaceRemoteDataSource {
         lastLng: _num(d['last_lng']),
         courierSeenAt: _date(d['last_seen_at']),
         customerPinned: d['dest_source'] == 'customer',
+        courierName: d['courier_name'] as String?,
+        cashCollected: _num(d['cash_collected']),
       );
 
   Future<List<Delivery>> deliveries({required bool mine, required bool active}) async => _list(await _c.get(
@@ -93,11 +95,12 @@ class WorkspaceRemoteDataSource {
       .map((e) => _delivery(e as Map<String, dynamic>))
       .toList();
 
-  Future<Delivery> progress(String id, String status, String? note, GeoPoint? at) async =>
+  Future<Delivery> progress(String id, String status, String? note, GeoPoint? at, {double? cash}) async =>
       _delivery(await _c.post('/deliveries/$id/progress', body: <String, dynamic>{
         'status': status,
         if (note != null && status == 'delivered') 'proofNote': note,
         if (note != null && status == 'failed') 'failureReason': note,
+        if (cash != null && status == 'delivered') 'cashCollected': cash,
         if (at != null) 'lat': at.lat,
         if (at != null) 'lng': at.lng,
       }) as Map<String, dynamic>);

@@ -543,20 +543,7 @@ on the Android emulator even without Google Play services.
 5. **Follow-ups due** on Home says 0 while the Follow-ups page says 2 today. Use one rule.
 6. **AI "spending more than you collect each month"** uses an average but does not name the period, so it contradicts this month's figures.
 
-Still wanted by the phone app: employee photo upload on `/me`; an idempotency key on `POST /commerce/orders`; cash collected and courier name in the deliveries list; last event in the invoice list; attention items as fields instead of text; one search across the business.
-
-## Orders (2026-12-25)
-
-1. `POST /commerce/orders` with `status: confirmed`: if taking the stock fails, the order stays behind as a draft and the phone only sees an error. A second try makes a second draft. Remove the draft, or do both in one transaction.
-2. Cancelling an invoiced order leaves its invoice open. The phone tells the person to cancel the invoice too.
-3. `GET /commerce/orders` search covers the order number and notes, not the customer's name. It also takes one `status` at a time, so "To prepare" needs three calls.
-
-## Cashier and stock (2026-12-25)
-
-1. **Shifts for the manager.** The shift endpoints return only the caller's own shift. The owner cannot see who has an open drawer, or past shifts with counted cash and difference. Wanted: `GET /commerce/pos/shifts?from&to` for owner, admin and accountant. Until then the review page shows the `shift_difference` notifications.
-2. **List of returns** for the manager, with who recorded them. Today only the notifications tell.
-3. `POST /commerce/orders/:id/checkout`: if it is refused after the order was made, the confirmed order stays behind and keeps its stock. Same cause as Orders 1.
-4. The receipt has `invoiceNumber` but no `invoiceId`, so the phone cannot open the invoice from it.
+Still wanted by the phone app: employee photo upload on `/me`; attention items as fields instead of text; one search across the business.
 
 ## Messages (2026-12-25)
 

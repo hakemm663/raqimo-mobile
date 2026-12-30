@@ -2013,16 +2013,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get posPaymentUnconfirmed => 'لم يتأكد الدفع';
 
   @override
-  String get posPaymentUnconfirmedMessage => 'قد يكون الدفع سُجِّل. اضغط للتحقق قبل المحاولة مجدداً.';
+  String get posPaymentUnconfirmedMessage => 'ربما سُجلت عملية البيع. اضغط للتحقق: لن تُسجل مرتين.';
 
   @override
   String get posRetryPayment => 'التحقق من الدفع';
-
-  @override
-  String get posOrderUnknown => 'حالة الطلب غير معروفة';
-
-  @override
-  String get posOrderUnknownMessage => 'تعذّر تأكيد الطلب. تحقق من الطلبات الأخيرة قبل المتابعة.';
 
   @override
   String get posResetBasket => 'إعادة تعيين السلة';
@@ -3913,7 +3907,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ordersCancelDraftNote => 'لا يمكن التراجع.';
 
   @override
-  String get ordersCancelInvoiceNote => 'تعود منتجاته إلى المخزون. تبقى الفاتورة مفتوحة، فألغها من الفواتير أيضًا.';
+  String get ordersCancelInvoiceNote =>
+      'تعود منتجاته إلى المخزون. وتُلغى معه الفاتورة إن لم يُدفع منها شيء. وإن دُفع منها مبلغ، رده للعميل أو احتفظ به كرصيد.';
 
   @override
   String get ordersKeep => 'إبقاء الطلب';
@@ -7296,4 +7291,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hubGroupAnswers => 'القرارات';
+
+  @override
+  String get errorStockHeld => 'جزء من هذه الكمية محجوز لعميل آخر ينتظر. قلل الكمية أو حاول لاحقًا.';
+
+  @override
+  String get counterDrawers => 'أدراج النقدية';
+
+  @override
+  String get counterDrawerOpen => 'مفتوح الآن';
+
+  @override
+  String get counterReturns => 'المرتجعات';
+
+  @override
+  String get counterRefund => 'استرداد';
+
+  @override
+  String get counterExchange => 'استبدال';
+
+  @override
+  String get tillOpenInvoice => 'افتح الفاتورة';
+
+  @override
+  String get deliveriesCashCollected => 'النقدية التي دفعها العميل (اختياري)';
+
+  @override
+  String get deliveriesCashHint => '0';
+
+  @override
+  String deliveriesCashTaken(String amount) {
+    return 'النقدية المحصلة: $amount';
+  }
+
+  @override
+  String invoiceLastOpened(String date) {
+    return 'فُتحت $date';
+  }
+
+  @override
+  String invoiceLastDownloaded(String date) {
+    return 'حُمّلت $date';
+  }
+
+  @override
+  String invoiceAmountLeft(String amount) {
+    return 'متبقي $amount';
+  }
+
+  @override
+  String counterExpected(String amount) {
+    return 'المفترض في الدرج: $amount';
+  }
+
+  @override
+  String counterCounted(String amount) {
+    return 'المعدود: $amount';
+  }
 }
