@@ -4604,5 +4604,138 @@
   "chatKindProduct": "Products",
   "chatKindOrder": "Order",
   "chatKindCard": "Instagram card",
-  "chatKindUnsent": "Message unsent"
+  "chatKindUnsent": "Message unsent",
+  "aiActCreateInvoice": "Create invoices",
+  "aiActRecordExpense": "Record expenses",
+  "aiActRecordPayment": "Record payments",
+  "aiActCreateCustomer": "Add customers",
+  "aiActVoidInvoice": "Void invoices",
+  "aiActEditInvoice": "Edit invoice due dates & notes",
+  "aiActSendPaymentReminder": "WhatsApp payment reminders",
+  "aiActCreateLead": "Add leads",
+  "aiActUpdateLeadStatus": "Update lead status",
+  "aiActQualifyLead": "Qualify leads & open deals",
+  "aiActCreateDeal": "Create deals",
+  "aiActMoveDeal": "Move deals through the pipeline",
+  "aiActScheduleFollowUp": "Schedule follow-ups",
+  "aiActLogActivity": "Log calls, meetings & notes",
+  "aiActCompleteFollowUp": "Complete follow-ups",
+  "aiActCreateTask": "Create tasks",
+  "aiActDecideLeave": "Approve or reject leave",
+  "aiActReplyToChat": "Reply to WhatsApp, Messenger & Instagram chats",
+  "aiActDraftSocialPost": "Write, schedule & publish posts",
+  "aiActCreateSocialPost": "Write, schedule & publish posts",
+  "aiActSendPaymentLink": "Send payment links (invoice pay page)",
+  "aiActCreatePaymentLink": "Create payment links",
+  "aiActCloseDeal": "Close deals (won → invoice → payment link)",
+  "aiActAssignTaskSmart": "Assign tasks to the right person",
+  "aiActInviteEmployee": "Add employees",
+  "aiActSetWorkingHours": "Set working hours",
+  "aiActSetWorkflow": "Switch a workflow",
+  "aiActNotifyOwner": "Notify you",
+  "aiActUpdateLeadQualification": "Record lead answers & fit",
+  "aiActStartOnboarding": "Start onboarding (project + tasks)",
+  "aiActCreateService": "Add services & products",
+  "aiActSendTrialLink": "Send a free trial link",
+  "aiActHandOffToHuman": "Hand a chat to the right person",
+  "aiActRequestDiscountApproval": "Ask you to approve a discount",
+  "aiActApproveDiscount": "Approve a discount",
+  "aiActOfferDiscount": "Offer a pre-approved discount",
+  "aiActUpdateTaskStatus": "Update task status",
+  "aiActAddTaskComment": "Comment on tasks",
+  "aiActStartProjectFromDeal": "Start projects from deals",
+  "aiActAssignConversation": "Hand chats to your team",
+  "waitTitle": "Waiting for you",
+  "waitIntro": "Raqimo prepared these. Nothing happens until you say yes.",
+  "waitEmpty": "You are up to date",
+  "waitEmptyBody": "Chat orders, things to buy, costs to renew and leave requests come here when they need you.",
+  "waitLoadError": "Couldn't load what waits for you",
+  "waitCount": "{count, plural, =1{1 thing waits for your answer} other{{count} things wait for your answer}}",
+  "@waitCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "waitMinutesLeft": "{n} min left",
+  "@waitMinutesLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "waitHoursLeft": "{n} h left",
+  "@waitHoursLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "waitDaysLeft": "{n} days left",
+  "@waitDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "waitTimeUp": "Time is up",
+  "waitTotal": "Total before VAT",
+  "waitNeedsPrice": "Needs a price",
+  "waitTo": "To: {place}",
+  "@waitTo": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "waitWeek": "Can start in the week of {date}",
+  "@waitWeek": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "waitOpenChat": "Open the chat",
+  "waitAiTitle": "Raqimo AI needs your OK",
+  "waitLeaveTitle": "{name} asks for leave",
+  "@waitLeaveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "waitLeaveSomeone": "An employee",
+  "waitYesOrder": "Confirm order",
+  "waitYesQuote": "Make the quotation",
+  "waitYesBuy": "Buy",
+  "waitNotNow": "Not now",
+  "waitYesKeep": "Keep it",
+  "waitNoStop": "Stop it",
+  "waitYesContact": "Yes, contact",
+  "waitYesDraft": "Make the draft",
+  "waitYesPrepare": "Prepare",
+  "waitSkip": "Skip",
+  "waitYesDo": "Do it",
+  "waitYesSaveDraft": "Save as draft",
+  "waitRefuse": "Refuse",
+  "waitNo": "No",
+  "waitWhy": "Why? (optional, only your team sees it)",
+  "waitRefuseTitle": "Say no to this?",
+  "waitDoneYes": "Done",
+  "waitDoneNo": "Done. Nothing was made.",
+  "waitLeaveYes": "Leave approved",
+  "waitLeaveNo": "Leave refused",
+  "waitSoldOut": "Too late: it was sold. The customer needs a call.",
+  "waitOffline": "No connection, so your answer is not confirmed. Try again when you are online.",
+  "waitGone": "This one was answered already, or its time ran out.",
+  "errorApprovalAnswered": "Someone has already answered this.",
+  "errorApprovalExpired": "The time to answer has ended. Nothing was made.",
+  "hubGroupAnswers": "Decisions"
 }

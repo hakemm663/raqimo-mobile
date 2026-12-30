@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/page_transition.dart';
+import '../approvals/presentation/pages/waiting_page.dart';
 import '../billing/presentation/pages/subscription_page.dart';
 import '../business_profile/presentation/pages/business_profile_page.dart';
 import '../reports/presentation/pages/reports_page.dart';
@@ -9,6 +10,11 @@ import '../reports/presentation/pages/reports_page.dart';
 /// Full-screen routes of the Owner features. They open above the tab bar, and
 /// the router's sign-in and business checks already cover them.
 final List<RouteBase> ownerRoutes = <RouteBase>[
+  GoRoute(
+    path: '/waiting',
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: WaitingPage(cardId: state.uri.queryParameters['card'])),
+  ),
   _page('/reports', const ReportsPage()),
   _page('/business-profile', const BusinessProfilePage()),
   _page('/subscription', const SubscriptionPage()),

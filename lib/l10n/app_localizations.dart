@@ -12817,6 +12817,510 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Message unsent'**
   String get chatKindUnsent;
+
+  /// No description provided for @aiActCreateInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Create invoices'**
+  String get aiActCreateInvoice;
+
+  /// No description provided for @aiActRecordExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Record expenses'**
+  String get aiActRecordExpense;
+
+  /// No description provided for @aiActRecordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payments'**
+  String get aiActRecordPayment;
+
+  /// No description provided for @aiActCreateCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add customers'**
+  String get aiActCreateCustomer;
+
+  /// No description provided for @aiActVoidInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Void invoices'**
+  String get aiActVoidInvoice;
+
+  /// No description provided for @aiActEditInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit invoice due dates & notes'**
+  String get aiActEditInvoice;
+
+  /// No description provided for @aiActSendPaymentReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp payment reminders'**
+  String get aiActSendPaymentReminder;
+
+  /// No description provided for @aiActCreateLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Add leads'**
+  String get aiActCreateLead;
+
+  /// No description provided for @aiActUpdateLeadStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Update lead status'**
+  String get aiActUpdateLeadStatus;
+
+  /// No description provided for @aiActQualifyLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify leads & open deals'**
+  String get aiActQualifyLead;
+
+  /// No description provided for @aiActCreateDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Create deals'**
+  String get aiActCreateDeal;
+
+  /// No description provided for @aiActMoveDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Move deals through the pipeline'**
+  String get aiActMoveDeal;
+
+  /// No description provided for @aiActScheduleFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule follow-ups'**
+  String get aiActScheduleFollowUp;
+
+  /// No description provided for @aiActLogActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Log calls, meetings & notes'**
+  String get aiActLogActivity;
+
+  /// No description provided for @aiActCompleteFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete follow-ups'**
+  String get aiActCompleteFollowUp;
+
+  /// No description provided for @aiActCreateTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Create tasks'**
+  String get aiActCreateTask;
+
+  /// No description provided for @aiActDecideLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve or reject leave'**
+  String get aiActDecideLeave;
+
+  /// No description provided for @aiActReplyToChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to WhatsApp, Messenger & Instagram chats'**
+  String get aiActReplyToChat;
+
+  /// No description provided for @aiActDraftSocialPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Write, schedule & publish posts'**
+  String get aiActDraftSocialPost;
+
+  /// No description provided for @aiActCreateSocialPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Write, schedule & publish posts'**
+  String get aiActCreateSocialPost;
+
+  /// No description provided for @aiActSendPaymentLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send payment links (invoice pay page)'**
+  String get aiActSendPaymentLink;
+
+  /// No description provided for @aiActCreatePaymentLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Create payment links'**
+  String get aiActCreatePaymentLink;
+
+  /// No description provided for @aiActCloseDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Close deals (won → invoice → payment link)'**
+  String get aiActCloseDeal;
+
+  /// No description provided for @aiActAssignTaskSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign tasks to the right person'**
+  String get aiActAssignTaskSmart;
+
+  /// No description provided for @aiActInviteEmployee.
+  ///
+  /// In en, this message translates to:
+  /// **'Add employees'**
+  String get aiActInviteEmployee;
+
+  /// No description provided for @aiActSetWorkingHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Set working hours'**
+  String get aiActSetWorkingHours;
+
+  /// No description provided for @aiActSetWorkflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch a workflow'**
+  String get aiActSetWorkflow;
+
+  /// No description provided for @aiActNotifyOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify you'**
+  String get aiActNotifyOwner;
+
+  /// No description provided for @aiActUpdateLeadQualification.
+  ///
+  /// In en, this message translates to:
+  /// **'Record lead answers & fit'**
+  String get aiActUpdateLeadQualification;
+
+  /// No description provided for @aiActStartOnboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Start onboarding (project + tasks)'**
+  String get aiActStartOnboarding;
+
+  /// No description provided for @aiActCreateService.
+  ///
+  /// In en, this message translates to:
+  /// **'Add services & products'**
+  String get aiActCreateService;
+
+  /// No description provided for @aiActSendTrialLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a free trial link'**
+  String get aiActSendTrialLink;
+
+  /// No description provided for @aiActHandOffToHuman.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand a chat to the right person'**
+  String get aiActHandOffToHuman;
+
+  /// No description provided for @aiActRequestDiscountApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask you to approve a discount'**
+  String get aiActRequestDiscountApproval;
+
+  /// No description provided for @aiActApproveDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve a discount'**
+  String get aiActApproveDiscount;
+
+  /// No description provided for @aiActOfferDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer a pre-approved discount'**
+  String get aiActOfferDiscount;
+
+  /// No description provided for @aiActUpdateTaskStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Update task status'**
+  String get aiActUpdateTaskStatus;
+
+  /// No description provided for @aiActAddTaskComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment on tasks'**
+  String get aiActAddTaskComment;
+
+  /// No description provided for @aiActStartProjectFromDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Start projects from deals'**
+  String get aiActStartProjectFromDeal;
+
+  /// No description provided for @aiActAssignConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand chats to your team'**
+  String get aiActAssignConversation;
+
+  /// No description provided for @waitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get waitTitle;
+
+  /// No description provided for @waitIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo prepared these. Nothing happens until you say yes.'**
+  String get waitIntro;
+
+  /// No description provided for @waitEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You are up to date'**
+  String get waitEmpty;
+
+  /// No description provided for @waitEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat orders, things to buy, costs to renew and leave requests come here when they need you.'**
+  String get waitEmptyBody;
+
+  /// No description provided for @waitLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load what waits for you'**
+  String get waitLoadError;
+
+  /// No description provided for @waitCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing waits for your answer} other{{count} things wait for your answer}}'**
+  String waitCount(int count);
+
+  /// No description provided for @waitMinutesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min left'**
+  String waitMinutesLeft(int n);
+
+  /// No description provided for @waitHoursLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h left'**
+  String waitHoursLeft(int n);
+
+  /// No description provided for @waitDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days left'**
+  String waitDaysLeft(int n);
+
+  /// No description provided for @waitTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up'**
+  String get waitTimeUp;
+
+  /// No description provided for @waitTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total before VAT'**
+  String get waitTotal;
+
+  /// No description provided for @waitNeedsPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a price'**
+  String get waitNeedsPrice;
+
+  /// No description provided for @waitTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To: {place}'**
+  String waitTo(String place);
+
+  /// No description provided for @waitWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Can start in the week of {date}'**
+  String waitWeek(String date);
+
+  /// No description provided for @waitOpenChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the chat'**
+  String get waitOpenChat;
+
+  /// No description provided for @waitAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo AI needs your OK'**
+  String get waitAiTitle;
+
+  /// No description provided for @waitLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks for leave'**
+  String waitLeaveTitle(String name);
+
+  /// No description provided for @waitLeaveSomeone.
+  ///
+  /// In en, this message translates to:
+  /// **'An employee'**
+  String get waitLeaveSomeone;
+
+  /// No description provided for @waitYesOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm order'**
+  String get waitYesOrder;
+
+  /// No description provided for @waitYesQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the quotation'**
+  String get waitYesQuote;
+
+  /// No description provided for @waitYesBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get waitYesBuy;
+
+  /// No description provided for @waitNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get waitNotNow;
+
+  /// No description provided for @waitYesKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get waitYesKeep;
+
+  /// No description provided for @waitNoStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop it'**
+  String get waitNoStop;
+
+  /// No description provided for @waitYesContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, contact'**
+  String get waitYesContact;
+
+  /// No description provided for @waitYesDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the draft'**
+  String get waitYesDraft;
+
+  /// No description provided for @waitYesPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare'**
+  String get waitYesPrepare;
+
+  /// No description provided for @waitSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get waitSkip;
+
+  /// No description provided for @waitYesDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Do it'**
+  String get waitYesDo;
+
+  /// No description provided for @waitYesSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as draft'**
+  String get waitYesSaveDraft;
+
+  /// No description provided for @waitRefuse.
+  ///
+  /// In en, this message translates to:
+  /// **'Refuse'**
+  String get waitRefuse;
+
+  /// No description provided for @waitNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get waitNo;
+
+  /// No description provided for @waitWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why? (optional, only your team sees it)'**
+  String get waitWhy;
+
+  /// No description provided for @waitRefuseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Say no to this?'**
+  String get waitRefuseTitle;
+
+  /// No description provided for @waitDoneYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get waitDoneYes;
+
+  /// No description provided for @waitDoneNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. Nothing was made.'**
+  String get waitDoneNo;
+
+  /// No description provided for @waitLeaveYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave approved'**
+  String get waitLeaveYes;
+
+  /// No description provided for @waitLeaveNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave refused'**
+  String get waitLeaveNo;
+
+  /// No description provided for @waitSoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Too late: it was sold. The customer needs a call.'**
+  String get waitSoldOut;
+
+  /// No description provided for @waitOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection, so your answer is not confirmed. Try again when you are online.'**
+  String get waitOffline;
+
+  /// No description provided for @waitGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This one was answered already, or its time ran out.'**
+  String get waitGone;
+
+  /// No description provided for @errorApprovalAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone has already answered this.'**
+  String get errorApprovalAnswered;
+
+  /// No description provided for @errorApprovalExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The time to answer has ended. Nothing was made.'**
+  String get errorApprovalExpired;
+
+  /// No description provided for @hubGroupAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Decisions'**
+  String get hubGroupAnswers;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

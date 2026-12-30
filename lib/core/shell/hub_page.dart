@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/approvals/presentation/cubit/waiting_cubit.dart';
 import '../../features/workspace/domain/entities/workspace_entities.dart';
 import '../../features/workspace/presentation/cubit/workspace_cubits.dart';
 import '../../l10n/app_localizations.dart';
@@ -38,6 +39,10 @@ class HubPage extends StatelessWidget {
     final OsState<WorkspaceSnapshot> state = context.watch<WorkspaceCubit>().state;
     if (state is! OsLoaded<WorkspaceSnapshot>) return const Scaffold();
     final WorkspaceSnapshot data = state.data;
+    final TodayCounters today = TodayCounters(<String, int>{
+      ...data.today.values,
+      'waitingAnswers': context.select((WaitingCubit c) => c.count),
+    });
 
     final List<HubGroup> groups = <HubGroup>[
       for (final HubGroup group in _groups(l, data.access))
@@ -65,7 +70,7 @@ class HubPage extends StatelessWidget {
             for (final HubGroup group in groups)
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.xl),
-                child: _Group(group, today: data.today),
+                child: _Group(group, today: today),
               ),
           ],
         ),
@@ -75,6 +80,12 @@ class HubPage extends StatelessWidget {
 
   List<HubGroup> _groups(AppLocalizations l, WorkspaceAccess access) => switch (_kind) {
         _Hub.work => <HubGroup>[
+            (
+              title: l.hubGroupAnswers,
+              links: <HubLink>[
+                (icon: Icons.rule_rounded, title: l.waitTitle, path: '/waiting', module: null, count: 'waitingAnswers'),
+              ]
+            ),
             (
               title: l.hubGroupCustomers,
               links: <HubLink>[
@@ -332,6 +343,7 @@ class _Group extends StatelessWidget {
       'lowStock' => localDigits(l.hubLowStock(n)),
       'activeDeliveries' => localDigits(l.hubActive(n)),
       'pendingLeave' => localDigits(l.hubToDecide(n)),
+      'waitingAnswers' => localDigits(l.hubToDecide(n)),
       'waitingChats' => localDigits(l.hubWaiting(n)),
       _ => localDigits(l.hubOpen(n)),
     };

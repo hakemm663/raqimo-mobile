@@ -286,7 +286,7 @@ class PushService {
     final RemoteNotification? n = message.notification;
     // Show the Raqimo in-app banner instead of the system one. The banner bus
     // dedupes by id, so a Realtime row for the same event won't double up.
-    final String? route = data['route']?.toString();
+    final String? route = notificationPage(data);
     final String? businessId = data['business_id']?.toString();
     final bool isNew = _bannerBus.show(NotificationBanner(
       id: id.isEmpty ? UniqueKey().toString() : id,
@@ -312,7 +312,7 @@ class PushService {
   void _handleTap(RemoteMessage message) {
     final Map<String, dynamic> data = message.data;
     openNotification(
-      route: data['route']?.toString(),
+      route: notificationPage(data),
       invoiceId: data['invoice_id']?.toString(),
       entityId: notificationEntityId(data),
       action: data['action']?.toString(),

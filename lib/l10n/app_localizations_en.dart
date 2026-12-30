@@ -6991,4 +6991,277 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatKindUnsent => 'Message unsent';
+
+  @override
+  String get aiActCreateInvoice => 'Create invoices';
+
+  @override
+  String get aiActRecordExpense => 'Record expenses';
+
+  @override
+  String get aiActRecordPayment => 'Record payments';
+
+  @override
+  String get aiActCreateCustomer => 'Add customers';
+
+  @override
+  String get aiActVoidInvoice => 'Void invoices';
+
+  @override
+  String get aiActEditInvoice => 'Edit invoice due dates & notes';
+
+  @override
+  String get aiActSendPaymentReminder => 'WhatsApp payment reminders';
+
+  @override
+  String get aiActCreateLead => 'Add leads';
+
+  @override
+  String get aiActUpdateLeadStatus => 'Update lead status';
+
+  @override
+  String get aiActQualifyLead => 'Qualify leads & open deals';
+
+  @override
+  String get aiActCreateDeal => 'Create deals';
+
+  @override
+  String get aiActMoveDeal => 'Move deals through the pipeline';
+
+  @override
+  String get aiActScheduleFollowUp => 'Schedule follow-ups';
+
+  @override
+  String get aiActLogActivity => 'Log calls, meetings & notes';
+
+  @override
+  String get aiActCompleteFollowUp => 'Complete follow-ups';
+
+  @override
+  String get aiActCreateTask => 'Create tasks';
+
+  @override
+  String get aiActDecideLeave => 'Approve or reject leave';
+
+  @override
+  String get aiActReplyToChat => 'Reply to WhatsApp, Messenger & Instagram chats';
+
+  @override
+  String get aiActDraftSocialPost => 'Write, schedule & publish posts';
+
+  @override
+  String get aiActCreateSocialPost => 'Write, schedule & publish posts';
+
+  @override
+  String get aiActSendPaymentLink => 'Send payment links (invoice pay page)';
+
+  @override
+  String get aiActCreatePaymentLink => 'Create payment links';
+
+  @override
+  String get aiActCloseDeal => 'Close deals (won → invoice → payment link)';
+
+  @override
+  String get aiActAssignTaskSmart => 'Assign tasks to the right person';
+
+  @override
+  String get aiActInviteEmployee => 'Add employees';
+
+  @override
+  String get aiActSetWorkingHours => 'Set working hours';
+
+  @override
+  String get aiActSetWorkflow => 'Switch a workflow';
+
+  @override
+  String get aiActNotifyOwner => 'Notify you';
+
+  @override
+  String get aiActUpdateLeadQualification => 'Record lead answers & fit';
+
+  @override
+  String get aiActStartOnboarding => 'Start onboarding (project + tasks)';
+
+  @override
+  String get aiActCreateService => 'Add services & products';
+
+  @override
+  String get aiActSendTrialLink => 'Send a free trial link';
+
+  @override
+  String get aiActHandOffToHuman => 'Hand a chat to the right person';
+
+  @override
+  String get aiActRequestDiscountApproval => 'Ask you to approve a discount';
+
+  @override
+  String get aiActApproveDiscount => 'Approve a discount';
+
+  @override
+  String get aiActOfferDiscount => 'Offer a pre-approved discount';
+
+  @override
+  String get aiActUpdateTaskStatus => 'Update task status';
+
+  @override
+  String get aiActAddTaskComment => 'Comment on tasks';
+
+  @override
+  String get aiActStartProjectFromDeal => 'Start projects from deals';
+
+  @override
+  String get aiActAssignConversation => 'Hand chats to your team';
+
+  @override
+  String get waitTitle => 'Waiting for you';
+
+  @override
+  String get waitIntro => 'Raqimo prepared these. Nothing happens until you say yes.';
+
+  @override
+  String get waitEmpty => 'You are up to date';
+
+  @override
+  String get waitEmptyBody =>
+      'Chat orders, things to buy, costs to renew and leave requests come here when they need you.';
+
+  @override
+  String get waitLoadError => 'Couldn\'t load what waits for you';
+
+  @override
+  String waitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things wait for your answer',
+      one: '1 thing waits for your answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String waitMinutesLeft(int n) {
+    return '$n min left';
+  }
+
+  @override
+  String waitHoursLeft(int n) {
+    return '$n h left';
+  }
+
+  @override
+  String waitDaysLeft(int n) {
+    return '$n days left';
+  }
+
+  @override
+  String get waitTimeUp => 'Time is up';
+
+  @override
+  String get waitTotal => 'Total before VAT';
+
+  @override
+  String get waitNeedsPrice => 'Needs a price';
+
+  @override
+  String waitTo(String place) {
+    return 'To: $place';
+  }
+
+  @override
+  String waitWeek(String date) {
+    return 'Can start in the week of $date';
+  }
+
+  @override
+  String get waitOpenChat => 'Open the chat';
+
+  @override
+  String get waitAiTitle => 'Raqimo AI needs your OK';
+
+  @override
+  String waitLeaveTitle(String name) {
+    return '$name asks for leave';
+  }
+
+  @override
+  String get waitLeaveSomeone => 'An employee';
+
+  @override
+  String get waitYesOrder => 'Confirm order';
+
+  @override
+  String get waitYesQuote => 'Make the quotation';
+
+  @override
+  String get waitYesBuy => 'Buy';
+
+  @override
+  String get waitNotNow => 'Not now';
+
+  @override
+  String get waitYesKeep => 'Keep it';
+
+  @override
+  String get waitNoStop => 'Stop it';
+
+  @override
+  String get waitYesContact => 'Yes, contact';
+
+  @override
+  String get waitYesDraft => 'Make the draft';
+
+  @override
+  String get waitYesPrepare => 'Prepare';
+
+  @override
+  String get waitSkip => 'Skip';
+
+  @override
+  String get waitYesDo => 'Do it';
+
+  @override
+  String get waitYesSaveDraft => 'Save as draft';
+
+  @override
+  String get waitRefuse => 'Refuse';
+
+  @override
+  String get waitNo => 'No';
+
+  @override
+  String get waitWhy => 'Why? (optional, only your team sees it)';
+
+  @override
+  String get waitRefuseTitle => 'Say no to this?';
+
+  @override
+  String get waitDoneYes => 'Done';
+
+  @override
+  String get waitDoneNo => 'Done. Nothing was made.';
+
+  @override
+  String get waitLeaveYes => 'Leave approved';
+
+  @override
+  String get waitLeaveNo => 'Leave refused';
+
+  @override
+  String get waitSoldOut => 'Too late: it was sold. The customer needs a call.';
+
+  @override
+  String get waitOffline => 'No connection, so your answer is not confirmed. Try again when you are online.';
+
+  @override
+  String get waitGone => 'This one was answered already, or its time ran out.';
+
+  @override
+  String get errorApprovalAnswered => 'Someone has already answered this.';
+
+  @override
+  String get errorApprovalExpired => 'The time to answer has ended. Nothing was made.';
+
+  @override
+  String get hubGroupAnswers => 'Decisions';
 }

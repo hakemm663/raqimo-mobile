@@ -137,8 +137,8 @@ class WorkspaceRemoteDataSource {
       });
   Future<void> clockOut() => _c.post('/hr/attendance/clock-out', body: const <String, dynamic>{});
 
-  Future<List<LeaveRequest>> leave() async =>
-      _list(await _c.get('/hr/leave', query: const <String, String?>{'limit': '100'})).map((e) {
+  Future<List<LeaveRequest>> leave({String? status}) async =>
+      _list(await _c.get('/hr/leave', query: <String, String?>{'limit': '100', 'status': status})).map((e) {
         final Map<String, dynamic> l = e as Map<String, dynamic>;
         return LeaveRequest(
           id: l['id'] as String,

@@ -14,6 +14,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../approvals/presentation/widgets/waiting_row.dart';
 import '../../../attendance/presentation/widgets/attendance_text.dart';
 import '../../../attendance/presentation/widgets/clock_in_flow.dart';
 import '../../../attendance/presentation/widgets/day_line.dart';
@@ -80,6 +81,7 @@ class _Body extends StatelessWidget {
                   _Shift(state: s),
                   const SizedBox(height: AppSpacing.xxl),
                 ],
+                const WaitingRow(),
                 _NeedsYou(today: snapshot.today),
                 if (s case OsLoaded<AttendanceData>(:final AttendanceData data)
                     when data.today.tasks.isNotEmpty) ...<Widget>[

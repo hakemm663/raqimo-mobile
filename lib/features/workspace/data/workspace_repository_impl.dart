@@ -65,6 +65,8 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
   @override
   Future<Either<Failure, List<LeaveRequest>>> leave() => _guard(_remote.leave);
   @override
+  Future<Either<Failure, List<LeaveRequest>>> pendingLeave() => _guard(() => _remote.leave(status: 'pending'));
+  @override
   Future<Either<Failure, Unit>> requestLeave(
           {required String kind, required DateTime start, required DateTime end, String? reason}) =>
       _unit(() => _remote.requestLeave(kind, start, end, reason));

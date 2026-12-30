@@ -8,6 +8,18 @@ void main() {
         '/messages/c1');
   });
 
+  test('what waits for an answer opens its card', () {
+    expect(notificationRoute(route: 'approvals', entityId: 's1'), '/waiting?card=s1');
+    expect(notificationRoute(route: 'approvals'), '/waiting');
+    // A leave request is decided there too, by a manager only.
+    expect(
+        notificationRoute(route: 'leave', action: 'decide_leave', entityId: 'l1', isManager: true), '/waiting?card=l1');
+    expect(notificationRoute(route: 'leave', entityId: 'l1', isManager: false), '/attendance');
+    // Raqimo AI names only its card.
+    final Map<String, dynamic> ai = <String, dynamic>{'type': 'ai_needs_approval', 'toolCallId': 't1'};
+    expect(notificationRoute(route: notificationPage(ai), entityId: notificationEntityId(ai)), '/waiting?card=t1');
+  });
+
   group('notificationRoute — routing table (manager vs employee)', () {
     // route : expected path for a manager, expected path for an employee
     final Map<String, (String, String)> table = <String, (String, String)>{

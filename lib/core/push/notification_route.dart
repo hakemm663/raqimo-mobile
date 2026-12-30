@@ -26,7 +26,13 @@ bool get currentUserIsManager => _isManager;
 void setCurrentUserIsManager(bool value) => _isManager = value;
 
 /// The record a notification is about. Customer messages name it differently.
-String? notificationEntityId(Map<String, dynamic> data) => (data['entity_id'] ?? data['conversationId'])?.toString();
+String? notificationEntityId(Map<String, dynamic> data) =>
+    (data['entity_id'] ?? data['conversationId'] ?? data['toolCallId'])?.toString();
+
+/// The page a notification is about. Cards of Raqimo AI name no page, only the
+/// card that waits.
+String? notificationPage(Map<String, dynamic> data) =>
+    data['route']?.toString() ?? (data['toolCallId'] == null ? null : 'approvals');
 
 /// Returns the go_router path for a notification, or `/notifications` when the
 /// target has no page yet.
@@ -51,6 +57,11 @@ String notificationRoute({
       return '/tasks';
     case 'projects':
       return '/projects';
+    // Something waits for a yes or a no.
+    case 'approvals':
+      return entityId != null && entityId.isNotEmpty ? '/waiting?card=$entityId' : '/waiting';
+    case 'leave' when action == 'decide_leave' && isManager:
+      return entityId != null && entityId.isNotEmpty ? '/waiting?card=$entityId' : '/waiting';
     case 'leave':
     case 'attendance':
       return isManager ? '/attendance/manager' : '/attendance';

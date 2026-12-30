@@ -58,7 +58,7 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
         bodyAr: (m['body_ar'] ?? m['body_en'] ?? '') as String,
         createdAt: DateTime.tryParse(m['created_at'] as String? ?? '')?.toLocal() ?? DateTime.now(),
         readAt: DateTime.tryParse(m['read_at'] as String? ?? '')?.toLocal(),
-        route: d['route'] as String?,
+        route: notificationPage(d),
         invoiceId: d['invoice_id'] as String?,
         invoiceNumber: d['invoice_number'] as String?,
         entityId: notificationEntityId(d),

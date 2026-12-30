@@ -125,6 +125,14 @@ class GetLeave implements UseCase<List<LeaveRequest>, NoParams> {
   Future<Either<Failure, List<LeaveRequest>>> call(NoParams _) => _r.leave();
 }
 
+/// Requests that nobody has decided yet.
+class GetPendingLeave implements UseCase<List<LeaveRequest>, NoParams> {
+  const GetPendingLeave(this._r);
+  final WorkspaceRepository _r;
+  @override
+  Future<Either<Failure, List<LeaveRequest>>> call(NoParams _) => _r.pendingLeave();
+}
+
 class RequestLeave implements UseCase<Unit, ({String kind, DateTime start, DateTime end, String? reason})> {
   const RequestLeave(this._r);
   final WorkspaceRepository _r;

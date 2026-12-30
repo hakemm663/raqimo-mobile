@@ -7021,4 +7021,279 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatKindUnsent => 'تم حذف الرسالة';
+
+  @override
+  String get aiActCreateInvoice => 'إنشاء فواتير';
+
+  @override
+  String get aiActRecordExpense => 'تسجيل مصروفات';
+
+  @override
+  String get aiActRecordPayment => 'تسجيل مدفوعات';
+
+  @override
+  String get aiActCreateCustomer => 'إضافة عملاء';
+
+  @override
+  String get aiActVoidInvoice => 'إلغاء فواتير';
+
+  @override
+  String get aiActEditInvoice => 'تعديل الفواتير';
+
+  @override
+  String get aiActSendPaymentReminder => 'تذكير بالدفع عبر واتساب';
+
+  @override
+  String get aiActCreateLead => 'إضافة عملاء محتملين';
+
+  @override
+  String get aiActUpdateLeadStatus => 'تحديث حالة العميل المحتمل';
+
+  @override
+  String get aiActQualifyLead => 'تأهيل العملاء وفتح صفقات';
+
+  @override
+  String get aiActCreateDeal => 'إنشاء صفقات';
+
+  @override
+  String get aiActMoveDeal => 'تحريك الصفقات';
+
+  @override
+  String get aiActScheduleFollowUp => 'جدولة متابعات';
+
+  @override
+  String get aiActLogActivity => 'تسجيل المكالمات والاجتماعات';
+
+  @override
+  String get aiActCompleteFollowUp => 'إنهاء المتابعات';
+
+  @override
+  String get aiActCreateTask => 'إنشاء مهام';
+
+  @override
+  String get aiActDecideLeave => 'الموافقة على الإجازات أو رفضها';
+
+  @override
+  String get aiActReplyToChat => 'الرد على محادثات واتساب وماسنجر وإنستجرام';
+
+  @override
+  String get aiActDraftSocialPost => 'كتابة وجدولة ونشر المنشورات';
+
+  @override
+  String get aiActCreateSocialPost => 'كتابة وجدولة ونشر المنشورات';
+
+  @override
+  String get aiActSendPaymentLink => 'إرسال روابط الدفع (صفحة دفع الفاتورة)';
+
+  @override
+  String get aiActCreatePaymentLink => 'إنشاء روابط دفع';
+
+  @override
+  String get aiActCloseDeal => 'إغلاق الصفقات (فوز ← فاتورة ← رابط دفع)';
+
+  @override
+  String get aiActAssignTaskSmart => 'إسناد المهام للشخص المناسب';
+
+  @override
+  String get aiActInviteEmployee => 'إضافة موظفين';
+
+  @override
+  String get aiActSetWorkingHours => 'ضبط ساعات العمل';
+
+  @override
+  String get aiActSetWorkflow => 'ضبط سير عمل';
+
+  @override
+  String get aiActNotifyOwner => 'تنبيهك';
+
+  @override
+  String get aiActUpdateLeadQualification => 'تسجيل إجابات العميل ومدى ملاءمته';
+
+  @override
+  String get aiActStartOnboarding => 'بدء التهيئة (مشروع ومهام)';
+
+  @override
+  String get aiActCreateService => 'إضافة خدمات ومنتجات';
+
+  @override
+  String get aiActSendTrialLink => 'إرسال رابط التجربة المجانية';
+
+  @override
+  String get aiActHandOffToHuman => 'تحويل المحادثة للشخص المناسب';
+
+  @override
+  String get aiActRequestDiscountApproval => 'طلب موافقتك على خصم';
+
+  @override
+  String get aiActApproveDiscount => 'الموافقة على خصم';
+
+  @override
+  String get aiActOfferDiscount => 'عرض خصم معتمد مسبقًا';
+
+  @override
+  String get aiActUpdateTaskStatus => 'تحديث حالة المهام';
+
+  @override
+  String get aiActAddTaskComment => 'التعليق على المهام';
+
+  @override
+  String get aiActStartProjectFromDeal => 'بدء مشاريع من الصفقات';
+
+  @override
+  String get aiActAssignConversation => 'تحويل المحادثات لفريقك';
+
+  @override
+  String get waitTitle => 'في انتظارك';
+
+  @override
+  String get waitIntro => 'جهّز رقيمو هذه الطلبات. لا يحدث شيء قبل موافقتك.';
+
+  @override
+  String get waitEmpty => 'لا شيء في انتظارك';
+
+  @override
+  String get waitEmptyBody => 'ستظهر هنا طلبات المحادثات والمشتريات والتكاليف وطلبات الإجازة عندما تحتاج قرارك.';
+
+  @override
+  String get waitLoadError => 'تعذر تحميل ما ينتظرك';
+
+  @override
+  String waitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طلب ينتظر ردك',
+      many: '$count طلبًا ينتظر ردك',
+      few: '$count طلبات تنتظر ردك',
+      two: 'طلبان ينتظران ردك',
+      one: 'طلب واحد ينتظر ردك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String waitMinutesLeft(int n) {
+    return 'باقي $n دقيقة';
+  }
+
+  @override
+  String waitHoursLeft(int n) {
+    return 'باقي $n ساعة';
+  }
+
+  @override
+  String waitDaysLeft(int n) {
+    return 'باقي $n يوم';
+  }
+
+  @override
+  String get waitTimeUp => 'انتهى الوقت';
+
+  @override
+  String get waitTotal => 'الإجمالي قبل الضريبة';
+
+  @override
+  String get waitNeedsPrice => 'يحتاج سعرًا';
+
+  @override
+  String waitTo(String place) {
+    return 'إلى: $place';
+  }
+
+  @override
+  String waitWeek(String date) {
+    return 'يمكن البدء في أسبوع $date';
+  }
+
+  @override
+  String get waitOpenChat => 'افتح المحادثة';
+
+  @override
+  String get waitAiTitle => 'ذكاء رقيمو يحتاج موافقتك';
+
+  @override
+  String waitLeaveTitle(String name) {
+    return '$name يطلب إجازة';
+  }
+
+  @override
+  String get waitLeaveSomeone => 'أحد الموظفين';
+
+  @override
+  String get waitYesOrder => 'تأكيد الطلب';
+
+  @override
+  String get waitYesQuote => 'إنشاء عرض السعر';
+
+  @override
+  String get waitYesBuy => 'شراء';
+
+  @override
+  String get waitNotNow => 'ليس الآن';
+
+  @override
+  String get waitYesKeep => 'نجدده';
+
+  @override
+  String get waitNoStop => 'إيقافه';
+
+  @override
+  String get waitYesContact => 'نعم، تواصل';
+
+  @override
+  String get waitYesDraft => 'جهّز المسودة';
+
+  @override
+  String get waitYesPrepare => 'استعد';
+
+  @override
+  String get waitSkip => 'تخطي';
+
+  @override
+  String get waitYesDo => 'نفّذ';
+
+  @override
+  String get waitYesSaveDraft => 'احفظ كمسودة';
+
+  @override
+  String get waitRefuse => 'رفض';
+
+  @override
+  String get waitNo => 'لا';
+
+  @override
+  String get waitWhy => 'السبب؟ (اختياري، يراه فريقك فقط)';
+
+  @override
+  String get waitRefuseTitle => 'هل ترفض هذا؟';
+
+  @override
+  String get waitDoneYes => 'تم';
+
+  @override
+  String get waitDoneNo => 'تم. لم يتم إنشاء شيء.';
+
+  @override
+  String get waitLeaveYes => 'تمت الموافقة على الإجازة';
+
+  @override
+  String get waitLeaveNo => 'تم رفض الإجازة';
+
+  @override
+  String get waitSoldOut => 'للأسف نفدت الكمية. تواصل مع العميل.';
+
+  @override
+  String get waitOffline => 'لا يوجد اتصال، ولم يتم تأكيد ردك. حاول مرة أخرى عند عودة الاتصال.';
+
+  @override
+  String get waitGone => 'تم الرد على هذا الطلب بالفعل، أو انتهى وقته.';
+
+  @override
+  String get errorApprovalAnswered => 'تم الرد على هذا الطلب بالفعل.';
+
+  @override
+  String get errorApprovalExpired => 'انتهى وقت الرد. لم يتم إنشاء شيء.';
+
+  @override
+  String get hubGroupAnswers => 'القرارات';
 }

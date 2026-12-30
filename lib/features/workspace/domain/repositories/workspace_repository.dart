@@ -22,6 +22,7 @@ abstract interface class WorkspaceRepository {
   Future<Either<Failure, Unit>> clockIn(GeoPoint? at, {bool? remote});
   Future<Either<Failure, Unit>> clockOut();
   Future<Either<Failure, List<LeaveRequest>>> leave();
+  Future<Either<Failure, List<LeaveRequest>>> pendingLeave();
   Future<Either<Failure, Unit>> requestLeave(
       {required String kind, required DateTime start, required DateTime end, String? reason});
   Future<Either<Failure, Unit>> decideLeave(String id, bool approve);

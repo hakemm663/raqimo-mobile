@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../features/approvals/presentation/widgets/waiting_scope.dart';
 import '../../features/workspace/presentation/cubit/workspace_cubits.dart';
 import '../business/business_context.dart';
 import '../di/injection.dart';
@@ -33,7 +34,7 @@ class WorkspaceScope extends StatelessWidget {
         },
         child: BlocListener<BusinessContextCubit, BusinessContextState>(
           listener: (BuildContext context, BusinessContextState now) => _follow(context.read<WorkspaceCubit>(), now),
-          child: child,
+          child: WaitingScope(child: child),
         ),
       );
 }

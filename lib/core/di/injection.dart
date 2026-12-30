@@ -95,6 +95,7 @@ import '../../features/hr/hr_di.dart';
 import '../../features/invoices/data/datasources/invoice_remote_data_source.dart';
 import '../../features/invoices/data/repositories/invoice_repository_impl.dart';
 import '../../features/invoices/domain/repositories/invoice_repository.dart';
+import '../../features/approvals/approvals_di.dart';
 import '../../features/invoices/domain/usecases/create_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoices.dart';
@@ -590,6 +591,7 @@ void configureDependencies(SharedPreferences prefs) {
   registerPos(getIt);
   registerStock(getIt);
   registerSocial(getIt);
+  registerApprovals(getIt);
   // After reports: the home shows the largest debtors.
   registerOwnerHome(getIt);
 }

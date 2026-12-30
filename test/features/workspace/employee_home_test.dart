@@ -15,6 +15,9 @@ import 'package:raqimo/features/workspace/domain/entities/workspace_entities.dar
 import 'package:raqimo/features/workspace/presentation/cubit/workspace_cubits.dart';
 import 'package:raqimo/features/workspace/presentation/pages/employee_home_page.dart';
 import 'package:raqimo/l10n/app_localizations.dart';
+import 'package:raqimo/features/approvals/presentation/cubit/waiting_cubit.dart';
+
+import '../../support/waiting.dart';
 
 final GlobalKey _shot = GlobalKey();
 
@@ -106,6 +109,7 @@ Future<_Attendance> _pump(WidgetTester tester, Map<String, int> today,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       home: MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
+          BlocProvider<WaitingCubit>(create: (_) => FakeWaiting()),
           BlocProvider<WorkspaceCubit>(create: (_) => _Workspace(snapshot)),
           BlocProvider<BusinessContextCubit>(create: (_) => _Business()),
           BlocProvider<NotificationsCubit>(create: (_) => _Inbox()),

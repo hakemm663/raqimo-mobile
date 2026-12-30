@@ -9,6 +9,7 @@ import '../../../../core/shell/rq_brand_bar.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../notifications/presentation/cubit/today_cubit.dart';
+import '../../../approvals/presentation/widgets/waiting_row.dart';
 import '../../../workspace/presentation/cubit/workspace_cubits.dart';
 import '../cubit/owner_home_cubit.dart';
 import '../widgets/owner_cards_section.dart';
@@ -113,6 +114,7 @@ class _OwnerHomeView extends StatelessWidget {
             // Order per the target: money card, Do next, Today, then Owed + cards.
             OwnerMoneyBlock(currencyCode: currency),
             const SizedBox(height: AppSpacing.xxl),
+            const WaitingRow(),
             const OwnerDoNextSection(),
             const SizedBox(height: AppSpacing.xxl),
             const OwnerTodaySection(),
