@@ -8928,4 +8928,240 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopNotSentYet => 'No connection. Send it again: the customer gets it once.';
+
+  @override
+  String get chanTitle => 'Channels';
+
+  @override
+  String get chanError => 'Couldn\'t load the channels';
+
+  @override
+  String get chanEmptyBody => 'Connect WhatsApp, Messenger or Instagram once. Every chat then lands in Raqimo.';
+
+  @override
+  String get chanAskOwner => 'Ask the owner to connect WhatsApp, Messenger or Instagram.';
+
+  @override
+  String get chanNotReady => 'Raqimo is still setting up the link with Meta. The button to connect appears here.';
+
+  @override
+  String get chanConnect => 'Connect with Meta';
+
+  @override
+  String get chanAdd => 'Add a channel';
+
+  @override
+  String get chanBrowser => 'Opens Raqimo in your browser, because Meta asks you to sign in there.';
+
+  @override
+  String get chanWorks => 'Connected';
+
+  @override
+  String get chanBroken => 'Needs attention';
+
+  @override
+  String get chanDisconnected =>
+      'This channel is disconnected, so new messages do not arrive. Connect it again to bring it back.';
+
+  @override
+  String get chanSignedOut => 'The sign-in to Meta has run out. Connect again.';
+
+  @override
+  String get chanPermission =>
+      'Raqimo is missing a permission for this account. Connect again and allow everything Meta asks.';
+
+  @override
+  String get chanLocked => 'Meta has locked this account. Open it in Meta to see why.';
+
+  @override
+  String get chanNotRegistered => 'WhatsApp does not know this number yet. Connect it again.';
+
+  @override
+  String get chanTrouble => 'Meta reported a problem with this channel.';
+
+  @override
+  String get chanTestNumber =>
+      'This is Meta\'s free test number: it sends only 5 messages a day. Connect your own number to remove the limit.';
+
+  @override
+  String get chanAi => 'Raqimo AI';
+
+  @override
+  String get chanAiNotReady => 'Not available on the server yet';
+
+  @override
+  String get chanAiOff => 'Off';
+
+  @override
+  String get chanAiOffHint => 'Your team answers everything.';
+
+  @override
+  String get chanAiSuggest => 'Suggests';
+
+  @override
+  String get chanAiSuggestHint => 'It writes a reply and a person sends it.';
+
+  @override
+  String get chanAiAuto => 'Answers by itself';
+
+  @override
+  String get chanAiAutoHint => 'It answers when it is sure. Complaints and unknown prices go to your team.';
+
+  @override
+  String get chanWords => 'What it should know (optional)';
+
+  @override
+  String get chanWordsHint => 'Opening hours, delivery areas, what it must never promise';
+
+  @override
+  String get chanSaved => 'Saved';
+
+  @override
+  String get chanQuestions => 'First questions';
+
+  @override
+  String get chanQuestionsHint => 'What a new customer can tap';
+
+  @override
+  String get chanQuestionsBody => 'A new customer sees these when they open the chat and taps one instead of typing.';
+
+  @override
+  String chanQuestion(String number) {
+    return 'Question $number';
+  }
+
+  @override
+  String get chanSuggested => 'Use Raqimo\'s suggestions';
+
+  @override
+  String get chanSaveMeta => 'Save on Meta';
+
+  @override
+  String get chanQuestionsSaved => 'Saved on Meta';
+
+  @override
+  String get chanQuestionsGone => 'Removed from Meta';
+
+  @override
+  String get chanCatalogue => 'WhatsApp catalogue';
+
+  @override
+  String get chanCatalogueHint => 'Customers fill a cart inside WhatsApp';
+
+  @override
+  String get chanCatalogueBody =>
+      'With a catalogue, a customer opens your product inside WhatsApp, fills a cart and sends you the order. Without one, products go as pictures.';
+
+  @override
+  String chanProductsReady(String ready, String all) {
+    return '$ready of $all products are ready';
+  }
+
+  @override
+  String chanNoPicture(String count) {
+    return 'Without a picture: $count';
+  }
+
+  @override
+  String chanNoPrice(String count) {
+    return 'Without a price: $count';
+  }
+
+  @override
+  String get chanStep1 =>
+      '1. In Meta Commerce Manager, make a catalogue. As its data source, choose a scheduled list and paste the address of your products.';
+
+  @override
+  String get chanStep2 =>
+      '2. In WhatsApp Manager, connect the catalogue to this number. Then put the catalogue number here.';
+
+  @override
+  String get chanCopyAddress => 'Copy the address of my products';
+
+  @override
+  String get chanCopied => 'Address copied';
+
+  @override
+  String get chanOpenManager => 'Open Commerce Manager';
+
+  @override
+  String get chanCatalogueNumber => 'Catalogue number';
+
+  @override
+  String get chanCatalogueShown => 'Show it on my WhatsApp profile';
+
+  @override
+  String get chanCatalogueSaved => 'Saved. Products now open inside WhatsApp.';
+
+  @override
+  String get chanCatalogueStop => 'Stop using the catalogue';
+
+  @override
+  String get chanCatalogueOff => 'Off. Products go as pictures.';
+
+  @override
+  String get adsTitle => 'Ads and results';
+
+  @override
+  String get adsError => 'Couldn\'t load the results';
+
+  @override
+  String get adsNotConnected => 'Connect Meta to see what your ads cost and bring.';
+
+  @override
+  String get adsNoPermission =>
+      'Raqimo can\'t see your ads yet. Connect Meta again and, when it asks, choose your ad account too.';
+
+  @override
+  String get adsNone => 'No ad ran in this period.';
+
+  @override
+  String get adsSpent => 'Spent';
+
+  @override
+  String get adsLeads => 'Leads from forms';
+
+  @override
+  String get adsChats => 'Chats started';
+
+  @override
+  String get adsClicks => 'Clicks';
+
+  @override
+  String get adsCost => 'Cost per lead';
+
+  @override
+  String get adsCampaigns => 'Campaigns';
+
+  @override
+  String get adsSources => 'New customers by channel';
+
+  @override
+  String get adsUnknownSource => 'Not set';
+
+  @override
+  String adsQualified(String count) {
+    return '$count qualified';
+  }
+
+  @override
+  String adsWon(String amount) {
+    return '$amount won';
+  }
+
+  @override
+  String adsNewCustomers(String count) {
+    return 'New customers: $count';
+  }
+
+  @override
+  String adsNoCustomers(String days) {
+    return 'No new customers in the last $days days';
+  }
+
+  @override
+  String get crmSrcFacebookAds => 'Facebook ads';
+
+  @override
+  String get crmSrcInstagramAds => 'Instagram ads';
 }

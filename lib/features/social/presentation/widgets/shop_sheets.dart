@@ -13,6 +13,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/send_once.dart';
 import '../../../../core/utils/number_input.dart';
+import '../../../../core/widgets/sheet_load.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../orders/presentation/widgets/order_labels.dart';
 import '../../../products/domain/catalog.dart';
@@ -22,7 +23,6 @@ import '../../../products/presentation/widgets/product_glyph.dart';
 import '../../domain/entities/inbox.dart';
 import '../../domain/usecases/inbox_usecases.dart';
 import 'chat_labels.dart';
-import 'chat_sheets.dart';
 
 /// Chooses products and sends them. True once the server has sent them.
 Future<bool> showSendProducts(BuildContext context, Chat chat, {required String text}) async =>

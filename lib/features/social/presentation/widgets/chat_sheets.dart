@@ -11,6 +11,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/own_way_text.dart';
+import '../../../../core/widgets/sheet_load.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/entities/workspace_entities.dart';
 import '../../../workspace/domain/usecases/workspace_usecases.dart';
@@ -314,18 +315,6 @@ class _TemplatesState extends State<_Templates> {
   }
 }
 
-/// Plain words in a sheet of rows.
-class SheetNote extends StatelessWidget {
-  const SheetNote(this.text, {super.key});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.xs, AppSpacing.lg, AppSpacing.md),
-        child: Text(text, style: AppTextStyles.body),
-      );
-}
-
 class _Name extends StatefulWidget {
   const _Name(this.userId);
   final String userId;
@@ -361,33 +350,3 @@ class _NameState extends State<_Name> {
 }
 
 /// Loads what a sheet lists, once.
-/// A sheet that reads something first.
-class SheetLoad<T> extends StatefulWidget {
-  const SheetLoad({required this.load, required this.builder, super.key});
-  final Future<Either<Failure, T>> Function() load;
-  final Widget Function(T data) builder;
-
-  @override
-  State<SheetLoad<T>> createState() => _SheetLoadState<T>();
-}
-
-class _SheetLoadState<T> extends State<SheetLoad<T>> {
-  late Future<Either<Failure, T>> _data = widget.load();
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context)!;
-    return FutureBuilder<Either<Failure, T>>(
-      future: _data,
-      builder: (_, AsyncSnapshot<Either<Failure, T>> s) => s.connectionState != ConnectionState.done || s.data == null
-          ? const Padding(padding: AppSpacing.page, child: RqSkeleton(height: 120, radius: 20))
-          : s.data!.fold(
-              (Failure f) => Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
-                RqInlineError(failureText(l, f)),
-                RqButton.ghost(label: l.retry, onPressed: () => setState(() => _data = widget.load())),
-              ]),
-              widget.builder,
-            ),
-    );
-  }
-}

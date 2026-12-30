@@ -5728,5 +5728,135 @@
   "shopHowPictures": "Each one goes as a picture with its price.",
   "shopHowCatalogue": "They go as WhatsApp products: the customer can fill a cart and send it to you.",
   "shopHowOrder": "The customer gets the items, the total and where the order is now.",
-  "shopNotSentYet": "No connection. Send it again: the customer gets it once."
+  "shopNotSentYet": "No connection. Send it again: the customer gets it once.",
+  "chanTitle": "Channels",
+  "chanError": "Couldn't load the channels",
+  "chanEmptyBody": "Connect WhatsApp, Messenger or Instagram once. Every chat then lands in Raqimo.",
+  "chanAskOwner": "Ask the owner to connect WhatsApp, Messenger or Instagram.",
+  "chanNotReady": "Raqimo is still setting up the link with Meta. The button to connect appears here.",
+  "chanConnect": "Connect with Meta",
+  "chanAdd": "Add a channel",
+  "chanBrowser": "Opens Raqimo in your browser, because Meta asks you to sign in there.",
+  "chanWorks": "Connected",
+  "chanBroken": "Needs attention",
+  "chanDisconnected": "This channel is disconnected, so new messages do not arrive. Connect it again to bring it back.",
+  "chanSignedOut": "The sign-in to Meta has run out. Connect again.",
+  "chanPermission": "Raqimo is missing a permission for this account. Connect again and allow everything Meta asks.",
+  "chanLocked": "Meta has locked this account. Open it in Meta to see why.",
+  "chanNotRegistered": "WhatsApp does not know this number yet. Connect it again.",
+  "chanTrouble": "Meta reported a problem with this channel.",
+  "chanTestNumber": "This is Meta's free test number: it sends only 5 messages a day. Connect your own number to remove the limit.",
+  "chanAi": "Raqimo AI",
+  "chanAiNotReady": "Not available on the server yet",
+  "chanAiOff": "Off",
+  "chanAiOffHint": "Your team answers everything.",
+  "chanAiSuggest": "Suggests",
+  "chanAiSuggestHint": "It writes a reply and a person sends it.",
+  "chanAiAuto": "Answers by itself",
+  "chanAiAutoHint": "It answers when it is sure. Complaints and unknown prices go to your team.",
+  "chanWords": "What it should know (optional)",
+  "chanWordsHint": "Opening hours, delivery areas, what it must never promise",
+  "chanSaved": "Saved",
+  "chanQuestions": "First questions",
+  "chanQuestionsHint": "What a new customer can tap",
+  "chanQuestionsBody": "A new customer sees these when they open the chat and taps one instead of typing.",
+  "chanQuestion": "Question {number}",
+  "@chanQuestion": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "chanSuggested": "Use Raqimo's suggestions",
+  "chanSaveMeta": "Save on Meta",
+  "chanQuestionsSaved": "Saved on Meta",
+  "chanQuestionsGone": "Removed from Meta",
+  "chanCatalogue": "WhatsApp catalogue",
+  "chanCatalogueHint": "Customers fill a cart inside WhatsApp",
+  "chanCatalogueBody": "With a catalogue, a customer opens your product inside WhatsApp, fills a cart and sends you the order. Without one, products go as pictures.",
+  "chanProductsReady": "{ready} of {all} products are ready",
+  "@chanProductsReady": {
+    "placeholders": {
+      "ready": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "chanNoPicture": "Without a picture: {count}",
+  "@chanNoPicture": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chanNoPrice": "Without a price: {count}",
+  "@chanNoPrice": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chanStep1": "1. In Meta Commerce Manager, make a catalogue. As its data source, choose a scheduled list and paste the address of your products.",
+  "chanStep2": "2. In WhatsApp Manager, connect the catalogue to this number. Then put the catalogue number here.",
+  "chanCopyAddress": "Copy the address of my products",
+  "chanCopied": "Address copied",
+  "chanOpenManager": "Open Commerce Manager",
+  "chanCatalogueNumber": "Catalogue number",
+  "chanCatalogueShown": "Show it on my WhatsApp profile",
+  "chanCatalogueSaved": "Saved. Products now open inside WhatsApp.",
+  "chanCatalogueStop": "Stop using the catalogue",
+  "chanCatalogueOff": "Off. Products go as pictures.",
+  "adsTitle": "Ads and results",
+  "adsError": "Couldn't load the results",
+  "adsNotConnected": "Connect Meta to see what your ads cost and bring.",
+  "adsNoPermission": "Raqimo can't see your ads yet. Connect Meta again and, when it asks, choose your ad account too.",
+  "adsNone": "No ad ran in this period.",
+  "adsSpent": "Spent",
+  "adsLeads": "Leads from forms",
+  "adsChats": "Chats started",
+  "adsClicks": "Clicks",
+  "adsCost": "Cost per lead",
+  "adsCampaigns": "Campaigns",
+  "adsSources": "New customers by channel",
+  "adsUnknownSource": "Not set",
+  "adsQualified": "{count} qualified",
+  "@adsQualified": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "adsWon": "{amount} won",
+  "@adsWon": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adsNewCustomers": "New customers: {count}",
+  "@adsNewCustomers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "adsNoCustomers": "No new customers in the last {days} days",
+  "@adsNoCustomers": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "crmSrcFacebookAds": "Facebook ads",
+  "crmSrcInstagramAds": "Instagram ads"
 }

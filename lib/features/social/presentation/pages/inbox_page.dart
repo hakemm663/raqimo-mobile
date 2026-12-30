@@ -177,6 +177,7 @@ class _Broken extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => RqCard(
+        onTap: () => context.push('/channels'),
         child: Row(children: <Widget>[
           const RqIconTile(icon: Icons.link_off_rounded, color: AppColors.warning),
           const SizedBox(width: AppSpacing.md),

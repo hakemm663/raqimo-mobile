@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../channels/presentation/pages/ads_page.dart';
+import '../channels/presentation/pages/channels_page.dart';
 import '../../core/router/page_transition.dart';
 import '../orders/presentation/pages/new_order_page.dart';
 import '../orders/presentation/pages/order_detail_page.dart';
@@ -110,6 +112,16 @@ final List<RouteBase> sellRoutes = <RouteBase>[
     path: '/messages/:id',
     pageBuilder: (BuildContext context, GoRouterState state) =>
         fadeSlidePage(context: context, state: state, child: ChatPage(chatId: state.pathParameters['id']!)),
+  ),
+  GoRoute(
+    path: '/channels',
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: const ChannelsPage()),
+  ),
+  GoRoute(
+    path: '/ads',
+    pageBuilder: (BuildContext context, GoRouterState state) =>
+        fadeSlidePage(context: context, state: state, child: const AdsPage()),
   ),
   GoRoute(
     path: '/posts',

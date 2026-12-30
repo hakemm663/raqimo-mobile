@@ -16249,6 +16249,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No connection. Send it again: the customer gets it once.'**
   String get shopNotSentYet;
+
+  /// No description provided for @chanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels'**
+  String get chanTitle;
+
+  /// No description provided for @chanError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the channels'**
+  String get chanError;
+
+  /// No description provided for @chanEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect WhatsApp, Messenger or Instagram once. Every chat then lands in Raqimo.'**
+  String get chanEmptyBody;
+
+  /// No description provided for @chanAskOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the owner to connect WhatsApp, Messenger or Instagram.'**
+  String get chanAskOwner;
+
+  /// No description provided for @chanNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo is still setting up the link with Meta. The button to connect appears here.'**
+  String get chanNotReady;
+
+  /// No description provided for @chanConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with Meta'**
+  String get chanConnect;
+
+  /// No description provided for @chanAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a channel'**
+  String get chanAdd;
+
+  /// No description provided for @chanBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens Raqimo in your browser, because Meta asks you to sign in there.'**
+  String get chanBrowser;
+
+  /// No description provided for @chanWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get chanWorks;
+
+  /// No description provided for @chanBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get chanBroken;
+
+  /// No description provided for @chanDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'This channel is disconnected, so new messages do not arrive. Connect it again to bring it back.'**
+  String get chanDisconnected;
+
+  /// No description provided for @chanSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in to Meta has run out. Connect again.'**
+  String get chanSignedOut;
+
+  /// No description provided for @chanPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo is missing a permission for this account. Connect again and allow everything Meta asks.'**
+  String get chanPermission;
+
+  /// No description provided for @chanLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Meta has locked this account. Open it in Meta to see why.'**
+  String get chanLocked;
+
+  /// No description provided for @chanNotRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp does not know this number yet. Connect it again.'**
+  String get chanNotRegistered;
+
+  /// No description provided for @chanTrouble.
+  ///
+  /// In en, this message translates to:
+  /// **'Meta reported a problem with this channel.'**
+  String get chanTrouble;
+
+  /// No description provided for @chanTestNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'This is Meta\'s free test number: it sends only 5 messages a day. Connect your own number to remove the limit.'**
+  String get chanTestNumber;
+
+  /// No description provided for @chanAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo AI'**
+  String get chanAi;
+
+  /// No description provided for @chanAiNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on the server yet'**
+  String get chanAiNotReady;
+
+  /// No description provided for @chanAiOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get chanAiOff;
+
+  /// No description provided for @chanAiOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team answers everything.'**
+  String get chanAiOffHint;
+
+  /// No description provided for @chanAiSuggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggests'**
+  String get chanAiSuggest;
+
+  /// No description provided for @chanAiSuggestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It writes a reply and a person sends it.'**
+  String get chanAiSuggestHint;
+
+  /// No description provided for @chanAiAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers by itself'**
+  String get chanAiAuto;
+
+  /// No description provided for @chanAiAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It answers when it is sure. Complaints and unknown prices go to your team.'**
+  String get chanAiAutoHint;
+
+  /// No description provided for @chanWords.
+  ///
+  /// In en, this message translates to:
+  /// **'What it should know (optional)'**
+  String get chanWords;
+
+  /// No description provided for @chanWordsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours, delivery areas, what it must never promise'**
+  String get chanWordsHint;
+
+  /// No description provided for @chanSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get chanSaved;
+
+  /// No description provided for @chanQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'First questions'**
+  String get chanQuestions;
+
+  /// No description provided for @chanQuestionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What a new customer can tap'**
+  String get chanQuestionsHint;
+
+  /// No description provided for @chanQuestionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A new customer sees these when they open the chat and taps one instead of typing.'**
+  String get chanQuestionsBody;
+
+  /// No description provided for @chanQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number}'**
+  String chanQuestion(String number);
+
+  /// No description provided for @chanSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Raqimo\'s suggestions'**
+  String get chanSuggested;
+
+  /// No description provided for @chanSaveMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Save on Meta'**
+  String get chanSaveMeta;
+
+  /// No description provided for @chanQuestionsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on Meta'**
+  String get chanQuestionsSaved;
+
+  /// No description provided for @chanQuestionsGone.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from Meta'**
+  String get chanQuestionsGone;
+
+  /// No description provided for @chanCatalogue.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp catalogue'**
+  String get chanCatalogue;
+
+  /// No description provided for @chanCatalogueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers fill a cart inside WhatsApp'**
+  String get chanCatalogueHint;
+
+  /// No description provided for @chanCatalogueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'With a catalogue, a customer opens your product inside WhatsApp, fills a cart and sends you the order. Without one, products go as pictures.'**
+  String get chanCatalogueBody;
+
+  /// No description provided for @chanProductsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} of {all} products are ready'**
+  String chanProductsReady(String ready, String all);
+
+  /// No description provided for @chanNoPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a picture: {count}'**
+  String chanNoPicture(String count);
+
+  /// No description provided for @chanNoPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a price: {count}'**
+  String chanNoPrice(String count);
+
+  /// No description provided for @chanStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'1. In Meta Commerce Manager, make a catalogue. As its data source, choose a scheduled list and paste the address of your products.'**
+  String get chanStep1;
+
+  /// No description provided for @chanStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'2. In WhatsApp Manager, connect the catalogue to this number. Then put the catalogue number here.'**
+  String get chanStep2;
+
+  /// No description provided for @chanCopyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the address of my products'**
+  String get chanCopyAddress;
+
+  /// No description provided for @chanCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied'**
+  String get chanCopied;
+
+  /// No description provided for @chanOpenManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Commerce Manager'**
+  String get chanOpenManager;
+
+  /// No description provided for @chanCatalogueNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalogue number'**
+  String get chanCatalogueNumber;
+
+  /// No description provided for @chanCatalogueShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Show it on my WhatsApp profile'**
+  String get chanCatalogueShown;
+
+  /// No description provided for @chanCatalogueSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Products now open inside WhatsApp.'**
+  String get chanCatalogueSaved;
+
+  /// No description provided for @chanCatalogueStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using the catalogue'**
+  String get chanCatalogueStop;
+
+  /// No description provided for @chanCatalogueOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Products go as pictures.'**
+  String get chanCatalogueOff;
+
+  /// No description provided for @adsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads and results'**
+  String get adsTitle;
+
+  /// No description provided for @adsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the results'**
+  String get adsError;
+
+  /// No description provided for @adsNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Meta to see what your ads cost and bring.'**
+  String get adsNotConnected;
+
+  /// No description provided for @adsNoPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Raqimo can\'t see your ads yet. Connect Meta again and, when it asks, choose your ad account too.'**
+  String get adsNoPermission;
+
+  /// No description provided for @adsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No ad ran in this period.'**
+  String get adsNone;
+
+  /// No description provided for @adsSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get adsSpent;
+
+  /// No description provided for @adsLeads.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads from forms'**
+  String get adsLeads;
+
+  /// No description provided for @adsChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats started'**
+  String get adsChats;
+
+  /// No description provided for @adsClicks.
+  ///
+  /// In en, this message translates to:
+  /// **'Clicks'**
+  String get adsClicks;
+
+  /// No description provided for @adsCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per lead'**
+  String get adsCost;
+
+  /// No description provided for @adsCampaigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get adsCampaigns;
+
+  /// No description provided for @adsSources.
+  ///
+  /// In en, this message translates to:
+  /// **'New customers by channel'**
+  String get adsSources;
+
+  /// No description provided for @adsUnknownSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get adsUnknownSource;
+
+  /// No description provided for @adsQualified.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} qualified'**
+  String adsQualified(String count);
+
+  /// No description provided for @adsWon.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} won'**
+  String adsWon(String amount);
+
+  /// No description provided for @adsNewCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'New customers: {count}'**
+  String adsNewCustomers(String count);
+
+  /// No description provided for @adsNoCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'No new customers in the last {days} days'**
+  String adsNoCustomers(String days);
+
+  /// No description provided for @crmSrcFacebookAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Facebook ads'**
+  String get crmSrcFacebookAds;
+
+  /// No description provided for @crmSrcInstagramAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram ads'**
+  String get crmSrcInstagramAds;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

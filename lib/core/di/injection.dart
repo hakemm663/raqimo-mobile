@@ -68,6 +68,7 @@ import '../../features/business_profile/domain/usecases/get_business_profile.dar
 import '../../features/business_profile/domain/usecases/update_business_profile.dart';
 import '../../features/business_profile/domain/usecases/upload_business_logo.dart';
 import '../../features/business_profile/presentation/cubit/business_profile_cubit.dart';
+import '../../features/channels/channels_di.dart';
 import '../../features/crm/crm_di.dart';
 import '../../features/crm/domain/usecases/crm_usecases.dart';
 import '../../features/customers/data/datasources/customer_remote_data_source.dart';
@@ -627,6 +628,7 @@ void configureDependencies(SharedPreferences prefs) {
   registerWorkflows(getIt);
   registerLive(getIt);
   registerPosts(getIt);
+  registerChannels(getIt);
   // After reports: the home shows the largest debtors.
   registerOwnerHome(getIt);
 }

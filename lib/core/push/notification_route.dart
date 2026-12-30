@@ -104,6 +104,8 @@ String notificationRoute({
       return '/posts?tab=results';
     case 'social-publishing':
       return entityId != null && entityId.isNotEmpty ? '/posts?post=$entityId' : '/posts';
+    case 'social-channels':
+      return '/channels';
     default:
       // No route (older payloads carried only `invoice_id`), or an unknown
       // one: open the invoice when we have it, otherwise the inbox.

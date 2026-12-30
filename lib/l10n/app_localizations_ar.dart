@@ -8966,4 +8966,235 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shopNotSentYet => 'لا يوجد اتصال. أعد الإرسال: سيصل العميل مرة واحدة فقط.';
+
+  @override
+  String get chanTitle => 'القنوات';
+
+  @override
+  String get chanError => 'تعذّر تحميل القنوات';
+
+  @override
+  String get chanEmptyBody => 'اربط واتساب أو ماسنجر أو إنستجرام مرة واحدة، وستصل كل المحادثات إلى رقيمو.';
+
+  @override
+  String get chanAskOwner => 'اطلب من المالك ربط واتساب أو ماسنجر أو إنستجرام.';
+
+  @override
+  String get chanNotReady => 'ما زال رقيمو يجهّز الربط مع ميتا. سيظهر زر الربط هنا.';
+
+  @override
+  String get chanConnect => 'الربط مع ميتا';
+
+  @override
+  String get chanAdd => 'إضافة قناة';
+
+  @override
+  String get chanBrowser => 'يفتح رقيمو في المتصفح، لأن ميتا تطلب تسجيل الدخول هناك.';
+
+  @override
+  String get chanWorks => 'متصلة';
+
+  @override
+  String get chanBroken => 'تحتاج متابعة';
+
+  @override
+  String get chanDisconnected => 'هذه القناة مفصولة، فلا تصل الرسائل الجديدة. اربطها من جديد لاستعادتها.';
+
+  @override
+  String get chanSignedOut => 'انتهت صلاحية الدخول إلى ميتا. اربطها من جديد.';
+
+  @override
+  String get chanPermission => 'ينقص رقيمو إذن لهذا الحساب. اربطه من جديد ووافق على كل ما تطلبه ميتا.';
+
+  @override
+  String get chanLocked => 'أغلقت ميتا هذا الحساب. افتحه في ميتا لمعرفة السبب.';
+
+  @override
+  String get chanNotRegistered => 'هذا الرقم غير مسجّل في واتساب بعد. اربطه من جديد.';
+
+  @override
+  String get chanTrouble => 'أبلغت ميتا عن مشكلة في هذه القناة.';
+
+  @override
+  String get chanTestNumber => 'هذا رقم ميتا التجريبي المجاني: يرسل 5 رسائل فقط يوميًا. اربط رقمك الخاص لإزالة الحد.';
+
+  @override
+  String get chanAi => 'رقيمو الذكي';
+
+  @override
+  String get chanAiNotReady => 'غير متاح على الخادم بعد';
+
+  @override
+  String get chanAiOff => 'متوقف';
+
+  @override
+  String get chanAiOffHint => 'فريقك يرد على كل الرسائل.';
+
+  @override
+  String get chanAiSuggest => 'يقترح';
+
+  @override
+  String get chanAiSuggestHint => 'يكتب ردًا ويرسله شخص من فريقك.';
+
+  @override
+  String get chanAiAuto => 'يرد وحده';
+
+  @override
+  String get chanAiAutoHint => 'يرد عندما يكون متأكدًا. الشكاوى والأسعار غير المعروفة تذهب إلى فريقك.';
+
+  @override
+  String get chanWords => 'ما يجب أن يعرفه (اختياري)';
+
+  @override
+  String get chanWordsHint => 'مواعيد العمل، مناطق التوصيل، وما لا يجب أن يعد به';
+
+  @override
+  String get chanSaved => 'تم الحفظ';
+
+  @override
+  String get chanQuestions => 'الأسئلة الأولى';
+
+  @override
+  String get chanQuestionsHint => 'ما يمكن للعميل الجديد الضغط عليه';
+
+  @override
+  String get chanQuestionsBody => 'يراها العميل الجديد عند فتح المحادثة ويضغط على واحد منها بدل الكتابة.';
+
+  @override
+  String chanQuestion(String number) {
+    return 'السؤال $number';
+  }
+
+  @override
+  String get chanSuggested => 'استخدم اقتراحات رقيمو';
+
+  @override
+  String get chanSaveMeta => 'احفظ على ميتا';
+
+  @override
+  String get chanQuestionsSaved => 'تم الحفظ على ميتا';
+
+  @override
+  String get chanQuestionsGone => 'تمت الإزالة من ميتا';
+
+  @override
+  String get chanCatalogue => 'كتالوج واتساب';
+
+  @override
+  String get chanCatalogueHint => 'يملأ العملاء سلة داخل واتساب';
+
+  @override
+  String get chanCatalogueBody =>
+      'مع الكتالوج يفتح العميل منتجك داخل واتساب ويملأ سلة ويرسل لك الطلب. بدونه تصل المنتجات كصور.';
+
+  @override
+  String chanProductsReady(String ready, String all) {
+    return '$ready من $all منتج جاهز';
+  }
+
+  @override
+  String chanNoPicture(String count) {
+    return 'بدون صورة: $count';
+  }
+
+  @override
+  String chanNoPrice(String count) {
+    return 'بدون سعر: $count';
+  }
+
+  @override
+  String get chanStep1 =>
+      '1. من Commerce Manager في ميتا أنشئ كتالوجًا. اختر قائمة مجدولة كمصدر للبيانات والصق عنوان منتجاتك.';
+
+  @override
+  String get chanStep2 => '2. من WhatsApp Manager اربط الكتالوج بهذا الرقم، ثم اكتب رقم الكتالوج هنا.';
+
+  @override
+  String get chanCopyAddress => 'انسخ عنوان منتجاتي';
+
+  @override
+  String get chanCopied => 'تم نسخ العنوان';
+
+  @override
+  String get chanOpenManager => 'افتح Commerce Manager';
+
+  @override
+  String get chanCatalogueNumber => 'رقم الكتالوج';
+
+  @override
+  String get chanCatalogueShown => 'أظهره في صفحتي على واتساب';
+
+  @override
+  String get chanCatalogueSaved => 'تم الحفظ. تفتح المنتجات الآن داخل واتساب.';
+
+  @override
+  String get chanCatalogueStop => 'أوقف استخدام الكتالوج';
+
+  @override
+  String get chanCatalogueOff => 'تم الإيقاف. تصل المنتجات كصور.';
+
+  @override
+  String get adsTitle => 'الإعلانات والنتائج';
+
+  @override
+  String get adsError => 'تعذّر تحميل النتائج';
+
+  @override
+  String get adsNotConnected => 'اربط ميتا لترى تكلفة إعلاناتك وما تجلبه.';
+
+  @override
+  String get adsNoPermission => 'لا يرى رقيمو إعلاناتك بعد. اربط ميتا من جديد، وعندما تسألك اختر حسابك الإعلاني أيضًا.';
+
+  @override
+  String get adsNone => 'لم يعمل أي إعلان في هذه الفترة.';
+
+  @override
+  String get adsSpent => 'الإنفاق';
+
+  @override
+  String get adsLeads => 'عملاء من النماذج';
+
+  @override
+  String get adsChats => 'محادثات بدأت';
+
+  @override
+  String get adsClicks => 'النقرات';
+
+  @override
+  String get adsCost => 'تكلفة العميل';
+
+  @override
+  String get adsCampaigns => 'الحملات';
+
+  @override
+  String get adsSources => 'العملاء الجدد حسب القناة';
+
+  @override
+  String get adsUnknownSource => 'غير محدد';
+
+  @override
+  String adsQualified(String count) {
+    return '$count مؤهلون';
+  }
+
+  @override
+  String adsWon(String amount) {
+    return 'صفقات بقيمة $amount';
+  }
+
+  @override
+  String adsNewCustomers(String count) {
+    return 'عملاء جدد: $count';
+  }
+
+  @override
+  String adsNoCustomers(String days) {
+    return 'لا يوجد عملاء جدد في آخر $days يومًا';
+  }
+
+  @override
+  String get crmSrcFacebookAds => 'إعلانات فيسبوك';
+
+  @override
+  String get crmSrcInstagramAds => 'إعلانات إنستجرام';
 }

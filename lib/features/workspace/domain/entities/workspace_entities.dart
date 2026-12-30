@@ -60,6 +60,9 @@ class WorkspaceAccess {
 
   /// Reads the comments and results of the pages, as the server allows it.
   bool get seesPosts => answersChats || role == WorkRole.viewer || role == WorkRole.accountant;
+
+  /// What the ads cost and brought.
+  bool get seesAds => isManager || role == WorkRole.accountant;
   bool get seesFinance => !isEmployee && can('reports');
 
   // --- Navigation helpers (signature for the navigation layer to use) ---

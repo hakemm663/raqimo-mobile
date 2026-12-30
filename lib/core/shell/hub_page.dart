@@ -109,6 +109,10 @@ class HubPage extends StatelessWidget {
                   ),
                 if (access.seesPosts)
                   (icon: Icons.mode_comment_outlined, title: l.postsTitle, path: '/posts', module: null, count: null),
+                if (access.seesAds)
+                  (icon: Icons.campaign_outlined, title: l.adsTitle, path: '/ads', module: null, count: null),
+                if (access.isManager)
+                  (icon: Icons.hub_outlined, title: l.chanTitle, path: '/channels', module: null, count: null),
                 (icon: Icons.handshake_outlined, title: l.crmDeals, path: '/deals', module: 'crm', count: null),
                 (
                   icon: Icons.request_quote_outlined,
