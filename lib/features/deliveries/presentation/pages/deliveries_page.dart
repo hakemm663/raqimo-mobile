@@ -15,6 +15,7 @@ import '../../../../core/usecases/usecase.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/utils/share_origin.dart';
+import '../../../../core/widgets/load_error.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/entities/workspace_entities.dart';
 import '../../../workspace/domain/usecases/workspace_usecases.dart';
@@ -92,12 +93,8 @@ class _View extends StatelessWidget {
           },
           builder: (ctx, s) => switch (s) {
             OsLoading<List<Delivery>>() => const RqSkeletonPage(),
-            OsFailed<List<Delivery>>(:final Failure failure) => RqErrorState(
-                title: l.empHomeLoadError,
-                offline: failure is NetworkFailure,
-                retryLabel: l.retry,
-                onRetry: () => ctx.read<DeliveriesCubit>().load(),
-              ),
+            OsFailed<List<Delivery>>(:final Failure failure) => LoadErrorState(
+                title: l.empHomeLoadError, failure: failure, onRetry: () => ctx.read<DeliveriesCubit>().load()),
             OsLoaded<List<Delivery>>(:final List<Delivery> data, :final bool busy) => mine
                 ? Column(children: <Widget>[
                     const _StateFilter(),

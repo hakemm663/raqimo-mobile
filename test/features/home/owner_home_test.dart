@@ -45,6 +45,27 @@ void main() {
     expect(find.text('Invoices'), findsWidgets);
   });
 
+  for (final bool arabic in <bool>[false, true]) {
+    testWidgets('the line in the blue card runs the way the chart does, ${arabic ? 'Arabic' : 'English'} (#51)',
+        (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(390, 5200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(ownerHomeApp(
+          cfg: const FakeHomeData(), brightness: Brightness.dark, locale: arabic ? const Locale('ar') : en));
+      await tester.pumpAndSettle();
+      final Finder line = find
+          .descendant(
+              of: find.byType(RqHeroCard),
+              matching: find.byWidgetPredicate((Widget w) => w is CustomPaint && w.painter != null))
+          .first;
+      final double width = tester.getSize(line).width;
+      // The money grows, so the newest day is the high end.
+      final Offset left = const Offset(2, 6), right = Offset(width - 2, 6);
+      expect(line, paints..path(includes: <Offset>[arabic ? left : right], excludes: <Offset>[arabic ? right : left]));
+    });
+  }
+
   testWidgets('late amount agrees between Do next and Owed to you', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 5200);
     tester.view.devicePixelRatio = 1.0;

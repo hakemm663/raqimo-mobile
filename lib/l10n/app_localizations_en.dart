@@ -6961,4 +6961,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeChatsWaiting => 'Chats waiting';
+
+  @override
+  String get notForTypeTitle => 'Your business doesn\'t use this';
+
+  @override
+  String get notForTypeBody => 'This tool is made for another type of business.';
+
+  @override
+  String get goBack => 'Go back';
+
+  @override
+  String get expenseCatSubscription => 'Subscription';
+
+  @override
+  String get chatKindAttachment => 'Attachment';
+
+  @override
+  String get chatKindTemplate => 'Ready message';
+
+  @override
+  String get chatKindProduct => 'Products';
+
+  @override
+  String get chatKindOrder => 'Order';
+
+  @override
+  String get chatKindCard => 'Instagram card';
+
+  @override
+  String get chatKindUnsent => 'Message unsent';
 }

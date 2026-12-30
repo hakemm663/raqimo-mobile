@@ -23,6 +23,7 @@ import 'package:raqimo/features/social/presentation/cubit/inbox_cubits.dart';
 import 'package:raqimo/features/social/presentation/pages/chat_page.dart';
 import 'package:raqimo/features/social/presentation/widgets/chat_bubble.dart';
 import 'package:raqimo/features/social/presentation/widgets/chat_composer.dart';
+import 'package:raqimo/features/social/presentation/widgets/chat_labels.dart';
 import 'package:raqimo/features/social/social_di.dart';
 import 'package:raqimo/features/workspace/domain/entities/workspace_entities.dart';
 import 'package:raqimo/features/workspace/domain/repositories/workspace_repository.dart';
@@ -361,6 +362,17 @@ void main() {
         'search': 'mo'
       });
     });
+  });
+
+  test('a message without text is named in both languages (#51)', () {
+    final AppLocalizations en = lookupAppLocalizations(const Locale('en'));
+    final AppLocalizations ar = lookupAppLocalizations(const Locale('ar'));
+    expect(previewLabel(en, '[image]'), 'Photo');
+    expect(previewLabel(ar, '[audio]'), 'رسالة صوتية');
+    for (final String kind in <String>['video', 'document', 'sticker', 'location', 'other', 'template']) {
+      expect(previewLabel(ar, '[$kind]'), isNot(contains('[')));
+    }
+    expect(previewLabel(en, 'Is [it] in stock?'), 'Is [it] in stock?');
   });
 
   group('the list', () {

@@ -11,6 +11,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../core/widgets/load_error.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/order.dart';
 import '../cubit/orders_cubit.dart';
@@ -162,8 +163,7 @@ class _ViewState extends State<_View> {
         return <Widget>[
           SliverFillRemaining(
             hasScrollBody: false,
-            child: RqErrorState(
-                title: l.ordersLoadError, message: failureText(l, failure), retryLabel: l.retry, onRetry: cubit.load),
+            child: LoadErrorState(title: l.ordersLoadError, failure: failure, onRetry: cubit.load),
           ),
         ];
       case OrdersLoaded(orders: []):

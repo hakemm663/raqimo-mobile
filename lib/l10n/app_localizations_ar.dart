@@ -6991,4 +6991,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeChatsWaiting => 'محادثات تنتظر الرد';
+
+  @override
+  String get notForTypeTitle => 'نشاطك لا يستخدم هذا';
+
+  @override
+  String get notForTypeBody => 'هذه الأداة مخصصة لنوع آخر من الأنشطة.';
+
+  @override
+  String get goBack => 'رجوع';
+
+  @override
+  String get expenseCatSubscription => 'اشتراك';
+
+  @override
+  String get chatKindAttachment => 'مرفق';
+
+  @override
+  String get chatKindTemplate => 'رسالة جاهزة';
+
+  @override
+  String get chatKindProduct => 'منتجات';
+
+  @override
+  String get chatKindOrder => 'طلب';
+
+  @override
+  String get chatKindCard => 'كارت من إنستجرام';
+
+  @override
+  String get chatKindUnsent => 'تم حذف الرسالة';
 }

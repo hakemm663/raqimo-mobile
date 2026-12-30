@@ -260,7 +260,7 @@ class _ChatRow extends StatelessWidget {
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
                 Expanded(
                   child: OwnWayText(
-                    c.preview ?? c.platform.label,
+                    c.preview == null ? c.platform.label : previewLabel(l, c.preview!),
                     style: fresh ? AppTextStyles.bodyStrong : AppTextStyles.caption.copyWith(fontSize: 14),
                     maxLines: fresh ? 2 : 1,
                   ),

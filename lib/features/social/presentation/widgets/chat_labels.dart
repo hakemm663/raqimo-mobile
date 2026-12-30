@@ -25,8 +25,21 @@ String kindLabel(AppLocalizations l, String kind) => switch (kind) {
       'document' => l.chatKindFile,
       'location' => l.chatKindLocation,
       'sticker' => l.chatKindSticker,
+      'attachment' => l.chatKindAttachment,
+      'template' => l.chatKindTemplate,
+      'product' => l.chatKindProduct,
+      'order' => l.chatKindOrder,
       _ => l.chatKindOther,
     };
+
+/// The last message in a list. The server stores "[image]" or "[other]" for a
+/// message without text, and plain English for what Instagram hides.
+String previewLabel(AppLocalizations l, String text) {
+  if (text.startsWith('Instagram card (')) return l.chatKindCard;
+  if (text.startsWith('This message was unsent.')) return l.chatKindUnsent;
+  final RegExpMatch? kind = RegExp(r'^\[([a-z]+)\]$').firstMatch(text.trim());
+  return kind == null ? text : kindLabel(l, kind[1]!);
+}
 
 bool sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
 

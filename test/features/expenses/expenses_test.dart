@@ -1,3 +1,4 @@
+import 'package:raqimo/features/expenses/presentation/widgets/expense_labels.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -264,6 +265,10 @@ Future<void> _loadFonts() async {
 }
 
 void main() {
+  test('Subscription has an Arabic name (#51)', () {
+    expect(expenseCategoryLabel(lookupAppLocalizations(const Locale('ar')), 'Subscription'), 'اشتراك');
+  });
+
   late _Repo repo;
   late _Fixed fixed;
   final _Workspace workspace = _Workspace();

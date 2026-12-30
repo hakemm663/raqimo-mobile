@@ -12757,6 +12757,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chats waiting'**
   String get homeChatsWaiting;
+
+  /// No description provided for @notForTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your business doesn\'t use this'**
+  String get notForTypeTitle;
+
+  /// No description provided for @notForTypeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This tool is made for another type of business.'**
+  String get notForTypeBody;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
+
+  /// No description provided for @expenseCatSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get expenseCatSubscription;
+
+  /// No description provided for @chatKindAttachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment'**
+  String get chatKindAttachment;
+
+  /// No description provided for @chatKindTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready message'**
+  String get chatKindTemplate;
+
+  /// No description provided for @chatKindProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get chatKindProduct;
+
+  /// No description provided for @chatKindOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get chatKindOrder;
+
+  /// No description provided for @chatKindCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram card'**
+  String get chatKindCard;
+
+  /// No description provided for @chatKindUnsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Message unsent'**
+  String get chatKindUnsent;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

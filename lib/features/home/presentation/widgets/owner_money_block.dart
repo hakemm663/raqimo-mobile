@@ -112,14 +112,20 @@ class _HeroSparkline extends StatelessWidget {
     return SizedBox(
       height: 44,
       width: double.infinity,
-      child: CustomPaint(painter: _SparkPainter(points.map((SoFarPoint p) => p.cashSoFar).toList(growable: false))),
+      child: CustomPaint(
+          painter: _SparkPainter(
+        points.map((SoFarPoint p) => p.cashSoFar).toList(growable: false),
+        // Time runs the way the chart under it does.
+        rtl: Directionality.of(context) == TextDirection.rtl,
+      )),
     );
   }
 }
 
 class _SparkPainter extends CustomPainter {
-  _SparkPainter(this.values);
+  _SparkPainter(this.values, {required this.rtl});
   final List<double> values;
+  final bool rtl;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -127,7 +133,7 @@ class _SparkPainter extends CustomPainter {
     final double min = values.reduce((double a, double b) => a < b ? a : b);
     final double max = values.reduce((double a, double b) => a > b ? a : b);
     final double span = max == min ? 1 : max - min;
-    double x(int i) => size.width * i / (values.length - 1);
+    double x(int i) => size.width * (rtl ? values.length - 1 - i : i) / (values.length - 1);
     double y(double v) => size.height - ((v - min) / span) * size.height;
 
     final Path line = Path()..moveTo(0, y(values.first));
@@ -135,8 +141,8 @@ class _SparkPainter extends CustomPainter {
       line.lineTo(x(i), y(values[i]));
     }
     final Path fill = Path.from(line)
-      ..lineTo(size.width, size.height)
-      ..lineTo(0, size.height)
+      ..lineTo(x(values.length - 1), size.height)
+      ..lineTo(x(0), size.height)
       ..close();
     canvas.drawPath(fill, Paint()..color = Colors.white.withValues(alpha: 0.18));
     canvas.drawPath(
@@ -150,7 +156,7 @@ class _SparkPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_SparkPainter old) => old.values != values;
+  bool shouldRepaint(_SparkPainter old) => old.values != values || old.rtl != rtl;
 }
 
 /// What came in and went out so far, day after day. Touch it to read a day.

@@ -9,6 +9,7 @@ import 'failures.dart';
 String failureText(AppLocalizations l, Failure failure) => switch (failure) {
       NetworkFailure() => l.errorOffline,
       ServerFailure(:final String? code, :final String? userMessage) => switch (code) {
+          'module_not_for_type' => l.notForTypeBody,
           'remote_not_allowed' => l.errorRemoteNotAllowed,
           'location_required' => l.errorLocationRequired,
           'outside_geofence' => l.errorOutsideWorkplace,

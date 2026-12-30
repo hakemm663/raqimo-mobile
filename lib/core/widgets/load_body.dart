@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../l10n/app_localizations.dart';
-import '../error/failure_text.dart';
 import '../error/failures.dart';
 import '../state/load_cubit.dart';
 import '../theme/app_spacing.dart';
 import '../ui/ui.dart';
+import 'load_error.dart';
 
 /// The scrolling body of a page: loading, failed, or its slivers.
 class LoadBody<C extends LoadCubit<T>, T> extends StatelessWidget {
@@ -16,7 +15,6 @@ class LoadBody<C extends LoadCubit<T>, T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context)!;
     final C cubit = context.read<C>();
     return RqRefresh(
       onRefresh: () => cubit.load(quiet: true),
@@ -39,8 +37,7 @@ class LoadBody<C extends LoadCubit<T>, T> extends StatelessWidget {
               LoadFailed<T>(:final Failure failure) => <Widget>[
                   SliverFillRemaining(
                     hasScrollBody: false,
-                    child: RqErrorState(
-                        title: errorTitle, message: failureText(l, failure), retryLabel: l.retry, onRetry: cubit.load),
+                    child: LoadErrorState(title: errorTitle, failure: failure, onRetry: cubit.load),
                   ),
                 ],
               LoadDone<T>(:final T data) => slivers(data),

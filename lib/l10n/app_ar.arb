@@ -2252,5 +2252,15 @@
   "chatPhotoRetryBody": "انقطع الاتصال. حاول مرة أخرى: ستصل للعميل مرة واحدة.",
   "chatOlderError": "لم يتم تحميل الرسائل الأقدم. اضغط للمحاولة مرة أخرى.",
   "hubWaiting": "{count} بانتظار الرد",
-  "homeChatsWaiting": "محادثات تنتظر الرد"
+  "homeChatsWaiting": "محادثات تنتظر الرد",
+  "notForTypeTitle": "نشاطك لا يستخدم هذا",
+  "notForTypeBody": "هذه الأداة مخصصة لنوع آخر من الأنشطة.",
+  "goBack": "رجوع",
+  "expenseCatSubscription": "اشتراك",
+  "chatKindAttachment": "مرفق",
+  "chatKindTemplate": "رسالة جاهزة",
+  "chatKindProduct": "منتجات",
+  "chatKindOrder": "طلب",
+  "chatKindCard": "كارت من إنستجرام",
+  "chatKindUnsent": "تم حذف الرسالة"
 }

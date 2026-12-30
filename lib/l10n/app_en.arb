@@ -4594,5 +4594,15 @@
       }
     }
   },
-  "homeChatsWaiting": "Chats waiting"
+  "homeChatsWaiting": "Chats waiting",
+  "notForTypeTitle": "Your business doesn't use this",
+  "notForTypeBody": "This tool is made for another type of business.",
+  "goBack": "Go back",
+  "expenseCatSubscription": "Subscription",
+  "chatKindAttachment": "Attachment",
+  "chatKindTemplate": "Ready message",
+  "chatKindProduct": "Products",
+  "chatKindOrder": "Order",
+  "chatKindCard": "Instagram card",
+  "chatKindUnsent": "Message unsent"
 }
