@@ -21,6 +21,7 @@ import '../../../customers/presentation/pages/customer_detail_page.dart';
 import '../../domain/entities/crm.dart';
 import '../../domain/usecases/crm_usecases.dart';
 import '../cubit/crm_cubits.dart';
+import '../widgets/consent_card.dart';
 import '../widgets/crm_labels.dart';
 import '../widgets/crm_parts.dart';
 import '../widgets/crm_sheets.dart';
@@ -201,6 +202,7 @@ class _ViewState extends State<_View> {
           ]),
         ),
       ),
+      pageBox(top: AppSpacing.lg, ConsentCard(customerId: c.id)),
       if (c.notes case final String n) ...<Widget>[
         pageBox(top: AppSpacing.lg, CrmTitle(l.notes)),
         pageBox(top: AppSpacing.sm, RqCard(child: Text(isolateText(n), style: AppTextStyles.body))),

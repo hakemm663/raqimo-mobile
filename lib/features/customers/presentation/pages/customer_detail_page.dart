@@ -9,6 +9,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/utils/whatsapp.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../crm/presentation/widgets/consent_card.dart';
 import '../../../crm/presentation/widgets/crm_parts.dart' show reach;
 import '../../../invoices/domain/entities/invoice_list_item.dart';
 import '../../../invoices/presentation/pages/invoice_detail_page.dart';
@@ -167,6 +168,8 @@ class CustomerDetailView extends StatelessWidget {
             for (final InvoiceListItem i in s.invoices)
               InvoiceTile(invoice: i, onTap: () => _push(context, InvoiceDetailPage(invoiceId: i.id))),
           ]),
+          gap,
+          ConsentCard(customerId: c.id),
         ],
       ),
     );
