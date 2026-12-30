@@ -10,8 +10,6 @@ import '../../features/notifications/presentation/widgets/push_permission_sheet.
 import '../../features/workspace/domain/entities/workspace_entities.dart';
 import '../../features/workspace/presentation/cubit/workspace_cubits.dart';
 import '../../l10n/app_localizations.dart';
-import '../business/business_context.dart';
-import '../di/injection.dart';
 import '../theme/app_spacing.dart';
 import '../ui/ui.dart';
 import 'app_tabs.dart';
@@ -22,31 +20,38 @@ import 'shell_skeleton.dart';
 /// whose tabs come from the person's role. Pages scroll behind the bar and
 /// clear it with [pageBottomPadding]. Details, forms, chat and sheets open on
 /// the root navigator, above the bar.
-class AppShell extends StatelessWidget {
+class AppShell extends StatefulWidget {
   const AppShell({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context) => BlocProvider<WorkspaceCubit>(
-        create: (BuildContext context) =>
-            getIt<WorkspaceCubit>()..loadFor(context.read<BusinessContextCubit>().businessId),
-        child: BlocListener<BusinessContextCubit, BusinessContextState>(
-          listenWhen: (_, BusinessContextState now) => now is BusinessContextLoaded,
-          listener: (BuildContext context, BusinessContextState now) =>
-              context.read<WorkspaceCubit>().loadFor((now as BusinessContextLoaded).businessId),
-          child: BlocConsumer<WorkspaceCubit, OsState<WorkspaceSnapshot>>(
-            listenWhen: (OsState<WorkspaceSnapshot> was, OsState<WorkspaceSnapshot> now) =>
-                was is! OsLoaded<WorkspaceSnapshot> && now is OsLoaded<WorkspaceSnapshot>,
-            listener: (BuildContext context, _) => unawaited(askPushPermissionOnce(context)),
-            builder: (BuildContext context, OsState<WorkspaceSnapshot> state) => switch (state) {
-              OsLoading<WorkspaceSnapshot>() => const ShellSkeleton(),
-              OsFailed<WorkspaceSnapshot>() => const _LoadFailed(),
-              OsLoaded<WorkspaceSnapshot>(:final WorkspaceSnapshot data) =>
-                ShellFrame(shell: navigationShell, access: data.access),
-            },
-          ),
-        ),
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  @override
+  void initState() {
+    super.initState();
+    // The workspace may be there before the tabs are.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && context.read<WorkspaceCubit>().state is OsLoaded<WorkspaceSnapshot>) {
+        unawaited(askPushPermissionOnce(context));
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => BlocConsumer<WorkspaceCubit, OsState<WorkspaceSnapshot>>(
+        listenWhen: (OsState<WorkspaceSnapshot> was, OsState<WorkspaceSnapshot> now) =>
+            was is! OsLoaded<WorkspaceSnapshot> && now is OsLoaded<WorkspaceSnapshot>,
+        listener: (BuildContext context, _) => unawaited(askPushPermissionOnce(context)),
+        builder: (BuildContext context, OsState<WorkspaceSnapshot> state) => switch (state) {
+          OsLoading<WorkspaceSnapshot>() => const ShellSkeleton(),
+          OsFailed<WorkspaceSnapshot>() => const _LoadFailed(),
+          OsLoaded<WorkspaceSnapshot>(:final WorkspaceSnapshot data) =>
+            ShellFrame(shell: widget.navigationShell, access: data.access),
+        },
       );
 }
 

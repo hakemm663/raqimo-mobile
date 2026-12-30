@@ -406,6 +406,7 @@ class ChatCubit extends Cubit<ChatState> {
           streamStatus: ChatStreamStatus.done,
           citations: done.citations,
           suggestions: done.suggestions,
+          charts: done.charts,
         );
         emit(cur.upsertMessage(finished).copyWith(
               sending: false,
@@ -462,6 +463,7 @@ class ChatCubit extends Cubit<ChatState> {
           content: res.message.content,
           createdAt: res.message.createdAt,
           proposals: res.message.proposals,
+          charts: res.message.charts,
           streamStatus: ChatStreamStatus.done,
         );
         emit(cur.upsertMessage(replacement).copyWith(

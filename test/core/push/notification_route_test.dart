@@ -8,6 +8,43 @@ void main() {
         '/messages/c1');
   });
 
+  test('what waits for an answer opens its card', () {
+    expect(notificationRoute(route: 'approvals', entityId: 's1'), '/waiting?card=s1');
+    expect(notificationRoute(route: 'approvals'), '/waiting');
+    final Map<String, dynamic> comment = <String, dynamic>{
+      'type': 'social_comment', 'route': 'social-publishing', 'tab': 'comments', 'postId': 'p1', 'commentId': 'c1', //
+    };
+    expect(
+      notificationRoute(
+        route: comment['route'] as String,
+        entityId: notificationEntityId(comment),
+        action: notificationAction(comment),
+      ),
+      '/posts?tab=comments&comment=c1',
+    );
+    final Map<String, dynamic> post = <String, dynamic>{
+      'type': 'post_failed', 'route': 'social-publishing', 'post_id': 'p1', //
+    };
+    expect(
+      notificationRoute(
+          route: 'social-publishing', entityId: notificationEntityId(post), action: notificationAction(post)),
+      '/posts?post=p1',
+    );
+    expect(notificationRoute(route: 'social-publishing', action: 'comments'), '/posts?tab=comments');
+    expect(notificationRoute(route: 'social-publishing', action: 'results'), '/posts?tab=results');
+    expect(notificationRoute(route: 'workflows', entityId: 'r1'), '/workflows/runs/r1');
+    expect(notificationRoute(route: 'workflows'), '/workflows');
+    expect(notificationRoute(route: 'purchasing', entityId: 'po1'), '/purchasing/po1');
+    expect(notificationRoute(route: 'workflows', entityId: 'r1', isManager: false), '/notifications');
+    // A leave request is decided there too, by a manager only.
+    expect(
+        notificationRoute(route: 'leave', action: 'decide_leave', entityId: 'l1', isManager: true), '/waiting?card=l1');
+    expect(notificationRoute(route: 'leave', entityId: 'l1', isManager: false), '/attendance');
+    // Raqimo AI names only its card.
+    final Map<String, dynamic> ai = <String, dynamic>{'type': 'ai_needs_approval', 'toolCallId': 't1'};
+    expect(notificationRoute(route: notificationPage(ai), entityId: notificationEntityId(ai)), '/waiting?card=t1');
+  });
+
   group('notificationRoute — routing table (manager vs employee)', () {
     // route : expected path for a manager, expected path for an employee
     final Map<String, (String, String)> table = <String, (String, String)>{
@@ -21,14 +58,15 @@ void main() {
       'leads': ('/leads', '/leads'),
       'followups': ('/follow-ups', '/follow-ups'),
       'inventory': ('/stock', '/stock'),
+      'purchasing': ('/purchasing', '/purchasing'),
       'pos': ('/pos/review', '/pos/cashier'),
       'ops-orders': ('/orders', '/orders'),
       'proposals': ('/proposals', '/proposals'),
       'expenses': ('/expenses', '/expenses'),
-      'budgets': ('/notifications', '/notifications'),
+      'budgets': ('/budgets', '/budgets'),
       'billing': ('/subscription', '/notifications'),
       'social': ('/messages', '/messages'),
-      'social-publishing': ('/notifications', '/notifications'),
+      'social-publishing': ('/posts', '/posts'),
       'home': ('/home', '/home'),
     };
 

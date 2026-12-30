@@ -110,6 +110,13 @@ class WorkspaceCubit extends _OsCubit<WorkspaceSnapshot> {
     if (!isClosed && businessId == _businessId) await load();
   }
 
+  /// Forgets the person who signed out. An answer still on its way is dropped.
+  void reset() {
+    _run++;
+    _businessId = null;
+    emit(const OsLoading<WorkspaceSnapshot>());
+  }
+
   @override
   Future<WorkspaceSnapshot?> fetchSaved() async {
     final GetWorkspaceAccess? access = _savedAccess;
@@ -261,11 +268,11 @@ class DeliveriesCubit extends _OsCubit<List<Delivery>> {
     _timer = Timer.periodic(const Duration(seconds: 20), (_) => tick());
   }
 
-  Future<bool> progress(String id, String status, {String? note}) async {
+  Future<bool> progress(String id, String status, {String? note, double? cash}) async {
     // Only the courier's own position: the dispatcher's would move the
     // courier's pin to the office.
     final GeoPoint? at = mine ? await _position() : null;
-    return act(() => _progress((id: id, status: status, note: note, at: at)));
+    return act(() => _progress((id: id, status: status, note: note, at: at, cash: cash)));
   }
 
   Future<bool> assignCourier(String id, String? courierUserId) =>

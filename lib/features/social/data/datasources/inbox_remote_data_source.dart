@@ -40,23 +40,24 @@ class InboxRemoteDataSource {
     };
   }
 
-  Future<ChatThread> getThread(String id) async {
-    final Map<String, dynamic> j = unwrapObject(await _client.get(_chat(id)));
-    return (
-      chat: chatFromJson(j),
-      messages: <ChatMessage>[
-        for (final dynamic m in j['messages'] as List<dynamic>? ?? const <dynamic>[])
-          if (messageFromJson(m as Map<String, dynamic>) case final ChatMessage message) message,
-      ],
-    );
-  }
+  /// The newest 200 messages, or the 200 before [before].
+  Future<ChatThread> getThread(String id, {DateTime? before}) async => threadFromJson(unwrapObject(await _client
+      .get(_chat(id), query: <String, String?>{if (before != null) 'before': before.toUtc().toIso8601String()})));
 
   Future<void> markRead(String id) => _client.post('${_chat(id)}/read');
-  Future<void> sendText(String id, String text) =>
-      _client.post('${_chat(id)}/messages', body: <String, dynamic>{'text': text});
+  Future<void> sendText(String id, String text, {required String key}) async =>
+      _mustBeSent(await _client.post('${_chat(id)}/messages', body: <String, dynamic>{'text': text, 'clientKey': key}));
+
+  /// A key the server has seen brings back its message, also one that failed.
+  static void _mustBeSent(dynamic answer) {
+    final Map<String, dynamic> m = unwrapObject(answer);
+    if (m['status'] == 'failed') {
+      throw BackendApiException(400, m['error'] as String? ?? 'The message was not sent.', code: 'send_failed');
+    }
+  }
 
   /// Straight to storage with a signed link, then the server sends it on.
-  Future<void> sendPhoto(String id, ChatPhoto photo, {String? caption}) async {
+  Future<void> sendPhoto(String id, ChatPhoto photo, {String? caption, required String key}) async {
     final Map<String, dynamic> slot = unwrapObject(await _client
         .post('${_chat(id)}/attachments/upload-url', body: <String, dynamic>{'contentType': photo.contentType}));
     try {
@@ -70,15 +71,26 @@ class InboxRemoteDataSource {
     } catch (_) {
       throw const BackendApiException(0, 'upload_failed', isNetwork: true);
     }
-    await _client.post('${_chat(id)}/attachments', body: <String, dynamic>{
+    _mustBeSent(await _client.post('${_chat(id)}/attachments', body: <String, dynamic>{
+      'clientKey': key,
       'storagePath': slot['storagePath'],
       if (caption != null) 'caption': caption,
       'fileName': photo.fileName.length > 120 ? photo.fileName.substring(0, 120) : photo.fileName,
-    });
+    }));
   }
 
   Future<void> sendTemplate(String id, ChatTemplate t, List<String> values) => _client
       .post('${_chat(id)}/template', body: <String, dynamic>{'name': t.name, 'language': t.language, 'params': values});
+
+  Future<void> sendProducts(String id, List<String> productIds, {String? text, required String key}) async =>
+      _mustBeSent(await _client.post('${_chat(id)}/products',
+          body: <String, dynamic>{'productIds': productIds, if (text != null) 'text': text, 'clientKey': key}));
+
+  Future<List<ChatOrder>> getOrders(String id) async =>
+      unwrapList(await _client.get('${_chat(id)}/orders')).cast<Map<String, dynamic>>().map(chatOrderFromJson).toList();
+
+  Future<void> sendOrder(String id, String orderId, {required String key}) async => _mustBeSent(
+      await _client.post('${_chat(id)}/order', body: <String, dynamic>{'orderId': orderId, 'clientKey': key}));
 
   Future<bool> suggest(String id) async => unwrapObject(await _client.post('${_chat(id)}/ai-draft'))['handoff'] == true;
 

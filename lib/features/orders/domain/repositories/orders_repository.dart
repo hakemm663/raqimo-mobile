@@ -9,10 +9,12 @@ typedef OrderBatch = ({List<CommerceOrder> orders, bool hasMore});
 abstract interface class OrdersRepository {
   Future<Either<Failure, OrderBatch>> getOrders(OrdersView view, {int offset = 0});
 
-  /// Finds orders of any status by their number or notes.
+  /// Finds orders of any status by their number, their notes or the customer.
   Future<Either<Failure, OrderBatch>> searchOrders(String text);
   Future<Either<Failure, CommerceOrder>> getOrder(String id);
-  Future<Either<Failure, CommerceOrder>> createOrder(CreateOrderParams params);
+
+  /// The same [clientKey] gives the same order, however often it is sent.
+  Future<Either<Failure, CommerceOrder>> createOrder(CreateOrderParams params, {required String clientKey});
   Future<Either<Failure, CommerceOrder>> changeStatus(String orderId, OrderStatus status);
 
   /// Returns the order with its new invoice.

@@ -4,15 +4,10 @@ import '../../../../core/error/error_messages.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/usecases/usecase.dart';
+import '../../domain/entities/provider_failure.dart';
 import '../../domain/usecases/sign_in_with_apple.dart';
 import '../../domain/usecases/sign_in_with_email.dart';
 import '../../domain/usecases/sign_in_with_google.dart';
-
-/// Sentinel emitted when Google/Apple sign-in fails for a technical reason
-/// (not cancellation). The page shows a friendly bilingual message and must
-/// NOT mark the email/password fields red — the user did not mistype anything.
-const String _kGoogleError = '_provider:google_unavailable';
-const String _kAppleError = '_provider:apple_unavailable';
 
 class SignInCubit extends Cubit<FormSubmissionState> {
   final SignInWithEmail _signInWithEmail;
@@ -47,15 +42,10 @@ class SignInCubit extends Cubit<FormSubmissionState> {
     final result = await _signInWithGoogle(const NoParams());
     result.fold(
       (Failure f) {
-        final String? msg = f is AuthFailure ? f.debugMessage : null;
-        // User cancelled → show nothing.
-        if (msg != null && msg.toLowerCase().contains('cancelled')) {
-          emit(const FormIdle());
-          return;
-        }
-        // Technical failure → log non-fatal, show friendly message.
+        final String? why = ProviderError.ofGoogle(f);
+        if (why == null) return emit(const FormIdle());
         _logNonFatal('Google sign-in failed', f);
-        emit(const FormFailure(_kGoogleError));
+        emit(FormFailure(why));
       },
       (_) => emit(const FormSuccess()),
     );
@@ -77,7 +67,7 @@ class SignInCubit extends Cubit<FormSubmissionState> {
           return;
         }
         _logNonFatal('Apple sign-in failed', f);
-        emit(const FormFailure(_kAppleError));
+        emit(const FormFailure(ProviderError.apple));
       },
       (_) => emit(const FormSuccess()),
     );

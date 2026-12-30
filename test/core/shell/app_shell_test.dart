@@ -23,6 +23,9 @@ import 'package:raqimo/features/workspace/domain/repositories/workspace_reposito
 import 'package:raqimo/features/workspace/domain/usecases/workspace_usecases.dart';
 import 'package:raqimo/features/workspace/presentation/cubit/workspace_cubits.dart';
 import 'package:raqimo/l10n/app_localizations.dart';
+import 'package:raqimo/features/approvals/presentation/cubit/waiting_cubit.dart';
+
+import '../../support/waiting.dart';
 
 const Set<String> _all = <String>{
   'dashboard', 'invoices', 'expenses', 'customers', 'products', 'deliveries',
@@ -132,6 +135,7 @@ Future<GoRouter> _pump(
     key: _shot,
     child: MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
+        BlocProvider<WaitingCubit>(create: (_) => FakeWaiting()),
         BlocProvider<WorkspaceCubit>.value(value: workspace),
         BlocProvider<NotificationsCubit>.value(value: inbox),
       ],

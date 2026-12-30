@@ -110,6 +110,9 @@ class PushService {
   /// it belongs to another business of this user, marks it read, and routes by
   /// `route` + ids + the signed-in role. Back returns to Home.
   ///
+  /// [reply] is an answer written in the notification. It never travels in the
+  /// path: a link from outside must not be able to answer in public.
+  ///
   /// Shared by the push/banner taps and the inbox-row tap so behaviour is
   /// identical in every app state (foreground, background, cold start).
   Future<void> openNotification({
@@ -119,6 +122,7 @@ class PushService {
     String? action,
     String? notificationId,
     String? businessId,
+    String? reply,
   }) async {
     // Cold-start tap arrives before the business is resolved: wait for the
     // gate, and drop the tap if the user turns out to be signed out.
@@ -180,7 +184,7 @@ class PushService {
     router.go('/home');
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final BuildContext? c = _navigatorKey.currentContext;
-      if (c != null && c.mounted) unawaited(GoRouter.of(c).push(path));
+      if (c != null && c.mounted) unawaited(GoRouter.of(c).push(path, extra: reply));
     });
   }
 
@@ -214,7 +218,7 @@ class PushService {
     local.onWake(_checkForNews);
     // The app was started by a tap on one of them.
     final NotificationAppLaunchDetails? start = await _localPlugin.getNotificationAppLaunchDetails();
-    if (start?.didNotificationLaunchApp ?? false) _openLocal(start!.notificationResponse?.payload);
+    if (start?.didNotificationLaunchApp ?? false) _openLocal(start!.notificationResponse);
   }
 
   Future<void> _checkForNews() async {
@@ -236,8 +240,8 @@ class PushService {
     }
   }
 
-  void _openLocal(String? payload) {
-    final Map<String, String?> to = LocalAlerts.decode(payload);
+  void _openLocal(NotificationResponse? r) {
+    final Map<String, String?> to = LocalAlerts.decode(r?.payload);
     if (to.isEmpty) return;
     unawaited(openNotification(
       route: to['route'],
@@ -246,38 +250,56 @@ class PushService {
       action: to['action'],
       notificationId: to['id'],
       businessId: to['businessId'],
+      reply: LocalAlerts.replyOf(r),
     ));
   }
 
   Future<void> _ensureAndroidChannel() async {
     const AndroidInitializationSettings androidInit = AndroidInitializationSettings('ic_stat_raqimo');
-    const DarwinInitializationSettings darwinInit = DarwinInitializationSettings(
+    final DarwinInitializationSettings darwinInit = DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
       requestSoundPermission: false,
+      notificationCategories: LocalAlerts.categories,
     );
     await _localPlugin.initialize(
-      settings: const InitializationSettings(
+      settings: InitializationSettings(
         android: androidInit,
         iOS: darwinInit,
       ),
-      onDidReceiveNotificationResponse: (NotificationResponse r) => _openLocal(r.payload),
+      onDidReceiveNotificationResponse: _openLocal,
     );
     // High-importance channel so background/terminated notification messages
     // (delivered by the system on this channel) pop up with sound. Creating it
     // twice is a no-op. Permission is requested separately, after sign-in.
-    await _localPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-        ?.createNotificationChannel(
-          const AndroidNotificationChannel(
-            _kChannelId,
-            _kChannelName,
-            description: _kChannelDescription,
-            importance: Importance.high,
-            enableVibration: true,
-            playSound: true,
-          ),
-        );
+    final AndroidFlutterLocalNotificationsPlugin? android =
+        _localPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+    // One for each kind, so a person can silence one of them. The server names
+    // the channel; what names none comes through the first.
+    final bool ar = WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'ar';
+    for (final (String id, String name, String about) in <(String, String, String)>[
+      (_kChannelId, ar ? 'تنبيهات رقيمو' : _kChannelName, ar ? 'الفواتير والمدفوعات وحسابك.' : _kChannelDescription),
+      ('raqimo_messages', ar ? 'الرسائل' : 'Messages', ar ? 'رسائل العملاء.' : 'Messages from customers.'),
+      (
+        'raqimo_comments',
+        ar ? 'التعليقات' : 'Comments',
+        ar ? 'تعليقات جديدة على منشوراتك.' : 'New comments on your Facebook and Instagram posts.'
+      ),
+      (
+        'raqimo_approvals',
+        ar ? 'بانتظارك' : 'Waiting for you',
+        ar ? 'ما يحتاج موافقتك.' : 'What needs your yes or no.'
+      ),
+    ]) {
+      await android?.createNotificationChannel(AndroidNotificationChannel(
+        id,
+        name,
+        description: about,
+        importance: Importance.high,
+        enableVibration: true,
+        playSound: true,
+      ));
+    }
   }
 
   void _handleForegroundMessage(RemoteMessage message) {
@@ -286,7 +308,7 @@ class PushService {
     final RemoteNotification? n = message.notification;
     // Show the Raqimo in-app banner instead of the system one. The banner bus
     // dedupes by id, so a Realtime row for the same event won't double up.
-    final String? route = data['route']?.toString();
+    final String? route = notificationPage(data);
     final String? businessId = data['business_id']?.toString();
     final bool isNew = _bannerBus.show(NotificationBanner(
       id: id.isEmpty ? UniqueKey().toString() : id,
@@ -298,7 +320,7 @@ class PushService {
       route: route,
       invoiceId: data['invoice_id']?.toString(),
       entityId: notificationEntityId(data),
-      action: data['action']?.toString(),
+      action: notificationAction(data),
       businessId: businessId,
     ));
     if (isNew && route != null && (businessId == null || businessId == _businessContext.businessId)) {
@@ -312,10 +334,10 @@ class PushService {
   void _handleTap(RemoteMessage message) {
     final Map<String, dynamic> data = message.data;
     openNotification(
-      route: data['route']?.toString(),
+      route: notificationPage(data),
       invoiceId: data['invoice_id']?.toString(),
       entityId: notificationEntityId(data),
-      action: data['action']?.toString(),
+      action: notificationAction(data),
       notificationId: data['notification_id']?.toString(),
       businessId: data['business_id']?.toString(),
     );

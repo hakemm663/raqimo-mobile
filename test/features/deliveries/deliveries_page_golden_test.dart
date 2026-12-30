@@ -107,12 +107,8 @@ class _FakeRepo implements WorkspaceRepository, LocationRepository {
       right(_data);
 
   @override
-  Future<Either<Failure, Delivery>> deliveryProgress(
-    String id,
-    String status, {
-    String? note,
-    GeoPoint? at,
-  }) async =>
+  Future<Either<Failure, Delivery>> deliveryProgress(String id, String status,
+          {String? note, GeoPoint? at, double? cash}) async =>
       right(const Delivery(id: '1', status: 'picked_up'));
 
   @override

@@ -25,8 +25,22 @@ bool get currentUserIsManager => _isManager;
 
 void setCurrentUserIsManager(bool value) => _isManager = value;
 
+/// Travels beside the path when the person said yes in the notification. Never
+/// in the path: a link from outside must not be able to approve.
+const String approveExtra = 'approve';
+
 /// The record a notification is about. Customer messages name it differently.
-String? notificationEntityId(Map<String, dynamic> data) => (data['entity_id'] ?? data['conversationId'])?.toString();
+String? notificationEntityId(Map<String, dynamic> data) =>
+    (data['entity_id'] ?? data['conversationId'] ?? data['toolCallId'] ?? data['commentId'] ?? data['post_id'])
+        ?.toString();
+
+/// What to do with it. News about posts names the tab of the page instead.
+String? notificationAction(Map<String, dynamic> data) => (data['action'] ?? data['tab'])?.toString();
+
+/// The page a notification is about. Cards of Raqimo AI name no page, only the
+/// card that waits.
+String? notificationPage(Map<String, dynamic> data) =>
+    data['route']?.toString() ?? (data['toolCallId'] == null ? null : 'approvals');
 
 /// Returns the go_router path for a notification, or `/notifications` when the
 /// target has no page yet.
@@ -51,6 +65,11 @@ String notificationRoute({
       return '/tasks';
     case 'projects':
       return '/projects';
+    // Something waits for a yes or a no.
+    case 'approvals':
+      return entityId != null && entityId.isNotEmpty ? '/waiting?card=$entityId' : '/waiting';
+    case 'leave' when action == 'decide_leave' && isManager:
+      return entityId != null && entityId.isNotEmpty ? '/waiting?card=$entityId' : '/waiting';
     case 'leave':
     case 'attendance':
       return isManager ? '/attendance/manager' : '/attendance';
@@ -58,6 +77,8 @@ String notificationRoute({
       return isManager ? '/pos/review' : '/pos/cashier';
     case 'inventory':
       return '/stock';
+    case 'purchasing':
+      return entityId != null && entityId.isNotEmpty ? '/purchasing/$entityId' : '/purchasing';
     case 'products':
       return '/products';
     case 'expenses':
@@ -76,11 +97,21 @@ String notificationRoute({
       return entityId != null && entityId.isNotEmpty ? '/proposals/$entityId' : '/proposals';
     case 'social':
       return entityId != null && entityId.isNotEmpty ? '/messages/$entityId' : '/messages';
-    // Routes the backend can send that have no mobile page yet: budgets, social-publishing. They
-    // open the inbox so the tap is never a dead end.
+    // A workflow that could not finish.
+    case 'workflows' when isManager:
+      return entityId != null && entityId.isNotEmpty ? '/workflows/runs/$entityId' : '/workflows';
     case 'budgets':
+      return '/budgets';
+    case 'recurring_invoices':
+      return entityId != null && entityId.isNotEmpty ? '/recurring-invoices/$entityId' : '/recurring-invoices';
+    case 'social-publishing' when action == 'comments':
+      return entityId != null && entityId.isNotEmpty ? '/posts?tab=comments&comment=$entityId' : '/posts?tab=comments';
+    case 'social-publishing' when action == 'results':
+      return '/posts?tab=results';
     case 'social-publishing':
-      return '/notifications';
+      return entityId != null && entityId.isNotEmpty ? '/posts?post=$entityId' : '/posts';
+    case 'social-channels':
+      return '/channels';
     default:
       // No route (older payloads carried only `invoice_id`), or an unknown
       // one: open the invoice when we have it, otherwise the inbox.

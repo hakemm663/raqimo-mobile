@@ -11,7 +11,8 @@ abstract interface class WorkspaceRepository {
   Future<Either<Failure, WorkTask>> setTaskStatus(String id, String status);
 
   Future<Either<Failure, List<Delivery>>> deliveries({required bool mine, required bool active});
-  Future<Either<Failure, Delivery>> deliveryProgress(String id, String status, {String? note, GeoPoint? at});
+  Future<Either<Failure, Delivery>> deliveryProgress(String id, String status,
+      {String? note, GeoPoint? at, double? cash});
   Future<Either<Failure, Unit>> pingLocation(String id, GeoPoint at);
 
   /// Assign or unassign ([courierUserId] null) a courier to a delivery.
@@ -22,6 +23,7 @@ abstract interface class WorkspaceRepository {
   Future<Either<Failure, Unit>> clockIn(GeoPoint? at, {bool? remote});
   Future<Either<Failure, Unit>> clockOut();
   Future<Either<Failure, List<LeaveRequest>>> leave();
+  Future<Either<Failure, List<LeaveRequest>>> pendingLeave();
   Future<Either<Failure, Unit>> requestLeave(
       {required String kind, required DateTime start, required DateTime end, String? reason});
   Future<Either<Failure, Unit>> decideLeave(String id, bool approve);

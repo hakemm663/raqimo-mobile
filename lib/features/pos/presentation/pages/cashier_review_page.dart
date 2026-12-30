@@ -15,7 +15,9 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../notifications/domain/entities/app_notification.dart';
 import '../../domain/entities/cashier_review.dart';
+import '../../domain/entities/pos_shift.dart';
 import '../cubit/cashier_review_cubit.dart';
+import '../widgets/shift_views.dart';
 import '../widgets/till_parts.dart';
 import 'cashier_page.dart';
 
@@ -130,6 +132,10 @@ class _View extends StatelessWidget {
             style: AppTextStyles.body.copyWith(color: Colors.white),
           ),
         )),
+      if (r.shifts.isNotEmpty) ...<Widget>[
+        title(l.counterDrawers),
+        _box(_Rows(<Widget>[for (final PosShift s in r.shifts) _ShiftRow(s, money: _money)])),
+      ],
       if (alerts.isNotEmpty) ...<Widget>[
         title(l.counterAlerts),
         _box(_Rows(<Widget>[
@@ -142,18 +148,35 @@ class _View extends StatelessWidget {
             ),
         ])),
       ],
+      if (r.returns.isNotEmpty) ...<Widget>[
+        title(l.counterReturns),
+        _box(_Rows(<Widget>[
+          for (final CounterReturn x in r.returns)
+            RqListRow(
+              leading: const RqIconTile(icon: Icons.undo_rounded, color: AppColors.warning),
+              title: '${x.exchange ? l.counterExchange : l.counterRefund} · ${isolateText(x.number)}',
+              subtitle: <String>[
+                formatDateTime(x.at),
+                if (x.by case final String by) l.stockBy(isolateText(by)),
+                if (x.reason case final String why when why.isNotEmpty) isolateText(why),
+              ].join(' · '),
+              trailingText: _money(x.total),
+              onTap: () => context.push('/orders/${x.orderId}'),
+            ),
+        ])),
+      ],
       if (r.cashiers.isNotEmpty) ...<Widget>[
         title(l.counterByCashier),
         _box(_Rows(<Widget>[
           for (final CashierTotal c in r.cashiers) _CashierRow(c, best: r.cashiers.first.taken, money: _money)
         ])),
       ],
-      if (r.sales.isEmpty)
+      if (r.sales.isEmpty && r.shifts.isEmpty && r.returns.isEmpty)
         SliverFillRemaining(
           hasScrollBody: false,
           child: RqEmptyState(icon: Icons.point_of_sale_outlined, title: l.counterEmpty, message: l.counterEmptyBody),
         )
-      else ...<Widget>[
+      else if (r.sales.isNotEmpty) ...<Widget>[
         title(l.counterLatest),
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
@@ -165,6 +188,56 @@ class _View extends StatelessWidget {
         ),
       ],
     ];
+  }
+}
+
+/// A drawer: open with what it should hold, or closed with how it matched.
+class _ShiftRow extends StatelessWidget {
+  const _ShiftRow(this.shift, {required this.money});
+  final PosShift shift;
+  final String Function(double) money;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    final PosShift s = shift;
+    final DateTime? closed = s.closedAt;
+    final double difference = s.difference ?? 0;
+    final (String result, Color color) = closed == null
+        ? (l.counterDrawerOpen, AppColors.brandBlue)
+        : (drawerDifference(l, difference, money).$1, difference == 0 ? AppColors.positive : AppColors.warning);
+    final TextStyle small = AppTextStyles.caption.copyWith(color: softText(context));
+    return MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+          RqIconTile(icon: Icons.point_of_sale_outlined, color: color),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(alignment: WrapAlignment.spaceBetween, spacing: AppSpacing.sm, children: <Widget>[
+                  Text(isolateText(s.cashier ?? l.counterUnknown), style: AppTextStyles.bodyStrong),
+                  Text(result, style: AppTextStyles.bodyStrong.copyWith(color: color.ink(context))),
+                ]),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              for (final String line in <String>[
+                closed == null
+                    ? l.posShiftOpenedAtTime(formatDateTime(s.openedAt))
+                    : '${formatDateTime(s.openedAt)} – ${formatTime(closed)}',
+                l.counterSales(formatNumber(s.salesCount)),
+                l.counterExpected(money(s.expectedCash)),
+                if (s.countedCash case final double counted) l.counterCounted(money(counted)),
+              ])
+                Text(line, style: small),
+              if (s.notes case final String note when note.isNotEmpty) Text(isolateText(note), style: small),
+            ]),
+          ),
+        ]),
+      ),
+    );
   }
 }
 

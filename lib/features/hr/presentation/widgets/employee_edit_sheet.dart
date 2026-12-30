@@ -1,20 +1,29 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fpdart/fpdart.dart' show Either;
+import '../../../../core/error/failures.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
+import '../../../../core/utils/money_formatter.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/employee.dart';
+import '../../domain/entities/shift.dart';
 
 /// Opens the edit form for a manager and returns the fields to save, or null.
-Future<EmployeeFields?> showEmployeeEditSheet(BuildContext context, Employee e) => RqSheet.show<EmployeeFields>(
+Future<EmployeeFields?> showEmployeeEditSheet(
+        BuildContext context, Employee e, Future<Either<Failure, List<Shift>>> Function() shifts) =>
+    RqSheet.show<EmployeeFields>(
       context: context,
       title: AppLocalizations.of(context)!.empEditTitle,
-      builder: (BuildContext ctx) => _EmployeeEditForm(employee: e),
+      builder: (BuildContext ctx) => _EmployeeEditForm(employee: e, shifts: shifts),
     );
 
 class _EmployeeEditForm extends StatefulWidget {
-  const _EmployeeEditForm({required this.employee});
+  const _EmployeeEditForm({required this.employee, required this.shifts});
   final Employee employee;
+  final Future<Either<Failure, List<Shift>>> Function() shifts;
 
   @override
   State<_EmployeeEditForm> createState() => _EmployeeEditFormState();
@@ -32,6 +41,15 @@ class _EmployeeEditFormState extends State<_EmployeeEditForm> {
   DateTime? _startDate;
   bool _nameError = false;
 
+  /// Null while they load, or when they could not: the shift then stays as it is.
+  List<Shift>? _shifts;
+  late String? _shiftId = widget.employee.shiftId;
+
+  Future<void> _loadShifts() async {
+    final Either<Failure, List<Shift>> r = await widget.shifts();
+    if (mounted) setState(() => _shifts = r.toNullable());
+  }
+
   @override
   void initState() {
     super.initState();
@@ -45,6 +63,7 @@ class _EmployeeEditFormState extends State<_EmployeeEditForm> {
     _employmentType = e.employmentType;
     _workMode = e.workMode;
     _startDate = e.startDate;
+    unawaited(_loadShifts());
   }
 
   static String _n(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toString();
@@ -75,6 +94,7 @@ class _EmployeeEditFormState extends State<_EmployeeEditForm> {
       startDate: _startDate,
       annualLeaveDays: double.tryParse(_annual.text.trim()),
       sickLeaveDays: double.tryParse(_sick.text.trim()),
+      shift: _shiftId == widget.employee.shiftId ? null : (id: _shiftId),
     ));
   }
 
@@ -121,6 +141,21 @@ class _EmployeeEditFormState extends State<_EmployeeEditForm> {
           RqSelectOption<String>(value: 'onsite', label: l.empModeOnsite),
           RqSelectOption<String>(value: 'remote', label: l.empModeRemote),
           RqSelectOption<String>(value: 'hybrid', label: l.empModeHybrid),
+        ],
+      ),
+      gap,
+      RqSelect<String>(
+        label: l.empShift,
+        sheetTitle: l.empShift,
+        enabled: _shifts != null,
+        hint: widget.employee.shiftName ?? l.empNoShift,
+        value: _shifts == null ? null : _shiftId ?? '',
+        onChanged: (String? v) => setState(() => _shiftId = v == null || v.isEmpty ? null : v),
+        options: <RqSelectOption<String>>[
+          RqSelectOption<String>(value: '', label: l.empNoShift),
+          for (final Shift s in _shifts ?? const <Shift>[])
+            RqSelectOption<String>(
+                value: s.id, label: '${isolateText(s.name)} · ${formatClock(s.start)} – ${formatClock(s.end)}'),
         ],
       ),
       gap,

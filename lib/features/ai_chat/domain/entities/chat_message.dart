@@ -1,9 +1,11 @@
 import 'agent_plan.dart';
 import 'agent_step.dart';
+import 'answer_chart.dart';
 import 'citation.dart';
 
 export 'agent_plan.dart';
 export 'agent_step.dart';
+export 'answer_chart.dart';
 export 'citation.dart';
 
 enum ChatRole { user, assistant }
@@ -101,6 +103,9 @@ class ChatMessage {
   /// Up to 3 follow-up question chips from the backend.
   final List<String> suggestions;
 
+  /// Bars under the answer. A saved chat does not keep them.
+  final List<AnswerChart> charts;
+
   const ChatMessage({
     required this.id,
     required this.role,
@@ -112,6 +117,7 @@ class ChatMessage {
     this.plan,
     this.citations = const <Citation>[],
     this.suggestions = const <String>[],
+    this.charts = const <AnswerChart>[],
   });
 
   ChatMessage copyWith({
@@ -123,6 +129,7 @@ class ChatMessage {
     bool clearPlan = false,
     List<Citation>? citations,
     List<String>? suggestions,
+    List<AnswerChart>? charts,
   }) =>
       ChatMessage(
         id: id,
@@ -135,5 +142,6 @@ class ChatMessage {
         plan: clearPlan ? null : (plan ?? this.plan),
         citations: citations ?? this.citations,
         suggestions: suggestions ?? this.suggestions,
+        charts: charts ?? this.charts,
       );
 }

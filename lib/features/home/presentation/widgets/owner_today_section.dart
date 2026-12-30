@@ -31,6 +31,7 @@ class OwnerTodaySection extends StatelessWidget {
       };
 
   static (String, IconData, Color) _counterStyle(AppLocalizations l, String key) => switch (key) {
+        'waitingChats' => (l.homeChatsWaiting, Icons.forum_outlined, AppColors.warning),
         'ordersToFulfil' => (l.ownerTileOrders, Icons.receipt_long_outlined, AppColors.brandBlue),
         'activeDeliveries' => (l.ownerTileActiveDeliveries, Icons.local_shipping_outlined, AppColors.brandTeal),
         'lowStock' => (l.ownerCardLowStock, Icons.inventory_2_outlined, AppColors.warning),
@@ -43,6 +44,7 @@ class OwnerTodaySection extends StatelessWidget {
 
   /// Where a tile leads; null while its page is not in the app.
   static String? _pathFor(String key) => switch (key) {
+        'waitingChats' => '/messages',
         'ordersToFulfil' => '/orders',
         'activeDeliveries' => '/deliveries',
         'lowStock' => '/stock',
@@ -63,7 +65,11 @@ class OwnerTodaySection extends StatelessWidget {
         final TodayCounters counters = ws.data.today;
 
         final List<_Tile> tiles = <_Tile>[];
-        for (final String key in _countersFor(access.businessType)) {
+        // A customer who waits comes first, in every kind of business.
+        for (final String key in <String>[
+          if ((counters['waitingChats'] ?? 0) > 0) 'waitingChats',
+          ..._countersFor(access.businessType),
+        ]) {
           final int? n = counters[key];
           if (n == null) continue;
           final (String label, IconData icon, Color color) = _counterStyle(l, key);

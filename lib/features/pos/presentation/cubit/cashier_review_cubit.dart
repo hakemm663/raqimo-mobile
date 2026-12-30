@@ -36,7 +36,7 @@ class CashierReviewLoaded extends CashierReviewState {
   const CashierReviewLoaded(this.review, this.alerts);
   final CashierReview review;
 
-  /// Drawer differences, refunds and large discounts the server reported.
+  /// Large discounts, which the server only reports as news.
   final List<AppNotification> alerts;
 }
 
@@ -44,8 +44,6 @@ class CashierReviewCubit extends Cubit<CashierReviewState> {
   CashierReviewCubit(this._review, this._notifications) : super(const CashierReviewLoading());
   final GetCashierReview _review;
   final GetNotifications _notifications;
-
-  static const Set<String> _alertTypes = <String>{'shift_difference', 'pos_return', 'till_discount'};
 
   ReviewPeriod period = ReviewPeriod.today;
 
@@ -66,7 +64,7 @@ class CashierReviewCubit extends Cubit<CashierReviewState> {
       (Failure f) => quiet && state is CashierReviewLoaded ? null : emit(CashierReviewFailed(f)),
       (CashierReview v) => emit(CashierReviewLoaded(v, <AppNotification>[
         for (final AppNotification n in all)
-          if (_alertTypes.contains(n.type) && !n.createdAt.isBefore(from)) n,
+          if (n.type == 'till_discount' && !n.createdAt.isBefore(from)) n,
       ])),
     );
   }

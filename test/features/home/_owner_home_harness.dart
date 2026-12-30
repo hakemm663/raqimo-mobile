@@ -42,6 +42,9 @@ import 'package:raqimo/features/workspace/domain/entities/workspace_entities.dar
 import 'package:raqimo/features/workspace/domain/repositories/workspace_repository.dart';
 import 'package:raqimo/features/workspace/domain/usecases/workspace_usecases.dart';
 import 'package:raqimo/features/workspace/presentation/cubit/workspace_cubits.dart';
+import 'package:raqimo/features/approvals/presentation/cubit/waiting_cubit.dart';
+
+import '../../support/waiting.dart';
 
 /// Toggle to drive each section into its offline state (fakes return
 /// NetworkFailure) for the offline golden/widget test.
@@ -221,6 +224,7 @@ class OwnerHomeHarness extends StatelessWidget {
     final _HomeRepo hr = _HomeRepo(cfg);
     return MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
+        BlocProvider<WaitingCubit>(create: (_) => FakeWaiting()),
         BlocProvider<WorkspaceCubit>(create: (_) => WorkspaceCubit(GetWorkspaceAccess(r), GetTodayCounters(r))..load()),
         BlocProvider<NotificationsCubit>(
             create: (_) => NotificationsCubit(

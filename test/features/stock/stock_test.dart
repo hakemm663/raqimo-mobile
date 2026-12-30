@@ -16,6 +16,7 @@ import 'package:raqimo/features/notifications/domain/entities/app_notification.d
 import 'package:raqimo/features/notifications/domain/repositories/notifications_repository.dart';
 import 'package:raqimo/features/notifications/domain/usecases/notifications_usecases.dart';
 import 'package:raqimo/features/pos/domain/entities/cashier_review.dart';
+import 'package:raqimo/features/pos/domain/entities/pos_shift.dart';
 import 'package:raqimo/features/pos/domain/repositories/pos_repository.dart';
 import 'package:raqimo/features/pos/domain/usecases/pos_usecases.dart';
 import 'package:raqimo/features/pos/presentation/cubit/cashier_review_cubit.dart';
@@ -207,6 +208,22 @@ class _Pos implements PosRepository {
         cashiers: const <CashierTotal>[
           CashierTotal(id: 'u', name: 'Mona', sales: 9, taken: 1930.5, cash: 1290.5),
           CashierTotal(id: 'k', name: null, sales: 3, taken: 740, cash: 530),
+        ],
+        shifts: <PosShift>[
+          PosShift(id: 's1', openingCash: 500, openedAt: _now, cashier: 'Mona', salesCount: 9, expectedCash: 1790.5),
+          PosShift(
+              id: 's2',
+              openingCash: 500,
+              openedAt: _now,
+              closedAt: _now,
+              cashier: 'Karim',
+              salesCount: 3,
+              expectedCash: 1030,
+              countedCash: 1010,
+              difference: -20),
+        ],
+        returns: <CounterReturn>[
+          CounterReturn(orderId: 'o1', number: 'RET-1', at: _now, total: 57, by: 'Mona', reason: 'Wrong size'),
         ],
         sales: <CounterSale>[
           CounterSale(
@@ -465,8 +482,12 @@ void main() {
       addTearDown(c.close);
       await _pump(tester, CashierReviewPage.buildForTest(c), mode: mode, lang: lang);
       expect(t('Mona'), findsWidgets);
-      expect(t('19.20'), findsOneWidget);
+      // The real drawers, not the news about them.
+      expect(t('19.20'), findsNothing);
+      expect(t('EGP 20'), findsOneWidget);
       expect(t(lang == 'en' ? 'Invoice opened' : 'فُتحت'), findsNothing);
+      expect(t(lang == 'en' ? 'Open now' : 'مفتوح الآن'), findsOneWidget);
+      expect(t('RET-1'), findsOneWidget);
       await _save(tester, 'review_${mode.name}_$lang');
       await tap(tester, find.text(lang == 'en' ? '7 days' : '7 أيام'));
       expect(c.period, ReviewPeriod.week);

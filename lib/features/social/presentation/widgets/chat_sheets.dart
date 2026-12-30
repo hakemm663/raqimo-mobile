@@ -11,13 +11,14 @@ import '../../../../core/ui/ui.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/own_way_text.dart';
+import '../../../../core/widgets/sheet_load.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/entities/workspace_entities.dart';
 import '../../../workspace/domain/usecases/workspace_usecases.dart';
 import '../../domain/entities/inbox.dart';
 import '../../domain/usecases/inbox_usecases.dart';
 
-enum AddToChat { photo, savedReply, suggestion, template }
+enum AddToChat { photo, products, order, savedReply, suggestion, template }
 
 typedef _Row<T> = ({T value, IconData icon, String title, String? subtitle});
 
@@ -32,7 +33,8 @@ Widget _rows<T>(BuildContext ctx, List<_Row<T>> rows) => Column(mainAxisSize: Ma
         ),
     ]);
 
-Future<AddToChat?> showAddToChat(BuildContext context, {required bool ai, required bool templates}) {
+Future<AddToChat?> showAddToChat(BuildContext context,
+    {required bool ai, required bool templates, required bool orders}) {
   final AppLocalizations l = AppLocalizations.of(context)!;
   return RqSheet.show<AddToChat>(
     context: context,
@@ -40,6 +42,8 @@ Future<AddToChat?> showAddToChat(BuildContext context, {required bool ai, requir
     contentPadding: RqSheet.listPadding,
     builder: (BuildContext ctx) => _rows<AddToChat>(ctx, <_Row<AddToChat>>[
       (value: AddToChat.photo, icon: Icons.photo_camera_outlined, title: l.chatPhoto, subtitle: null),
+      (value: AddToChat.products, icon: Icons.inventory_2_outlined, title: l.chatKindProduct, subtitle: null),
+      if (orders) (value: AddToChat.order, icon: Icons.receipt_long_outlined, title: l.chatKindOrder, subtitle: null),
       (value: AddToChat.savedReply, icon: Icons.bookmark_border_rounded, title: l.chatSaved, subtitle: null),
       if (ai) (value: AddToChat.suggestion, icon: Icons.auto_awesome_outlined, title: l.chatSuggest, subtitle: null),
       if (templates) (value: AddToChat.template, icon: Icons.article_outlined, title: l.chatTemplate, subtitle: null),
@@ -52,10 +56,10 @@ Future<String?> showSavedReplies(BuildContext context) => RqSheet.show<String>(
       context: context,
       title: AppLocalizations.of(context)!.chatSaved,
       contentPadding: RqSheet.listPadding,
-      builder: (BuildContext ctx) => _Loaded<List<SavedReply>>(
+      builder: (BuildContext ctx) => SheetLoad<List<SavedReply>>(
         load: getIt<GetSavedReplies>().call,
         builder: (List<SavedReply> replies) => replies.isEmpty
-            ? _Nothing(AppLocalizations.of(ctx)!.chatSavedEmpty)
+            ? SheetNote(AppLocalizations.of(ctx)!.chatSavedEmpty)
             : _rows<String>(ctx, <_Row<String>>[
                 for (final SavedReply r in replies)
                   (
@@ -73,7 +77,7 @@ Future<String?> showAssignee(BuildContext context) => RqSheet.show<String>(
       context: context,
       title: AppLocalizations.of(context)!.chatAskChoose,
       contentPadding: RqSheet.listPadding,
-      builder: (BuildContext ctx) => _Loaded<List<TeamMember>>(
+      builder: (BuildContext ctx) => SheetLoad<List<TeamMember>>(
         load: () => getIt<GetTeam>()(const NoParams()),
         builder: (List<TeamMember> team) => _rows<String>(ctx, <_Row<String>>[
           for (final TeamMember m in team)
@@ -130,9 +134,9 @@ Future<ChatOption?> showChatOptions(BuildContext context, Chat c, {required bool
     contentPadding: RqSheet.listPadding,
     builder: (BuildContext ctx) =>
         Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-      if (until != null) _Nothing(until),
+      if (until != null) SheetNote(until),
       if (c.handoffReason case final String why when c.needsPerson)
-        _Nothing('${l.chatNeedsPerson}: ${isolateText(why)}'),
+        SheetNote('${l.chatNeedsPerson}: ${isolateText(why)}'),
       if (canAnswer) ...<Widget>[
         RqListRow(
           leading: const RqIconTile(icon: Icons.person_outline_rounded, color: AppColors.brandTeal),
@@ -217,10 +221,10 @@ Future<bool> showTemplates(BuildContext context, String chatId) async =>
     await RqSheet.show<bool>(
       context: context,
       title: AppLocalizations.of(context)!.chatTemplate,
-      builder: (BuildContext ctx) => _Loaded<List<ChatTemplate>>(
+      builder: (BuildContext ctx) => SheetLoad<List<ChatTemplate>>(
         load: () => getIt<GetChatTemplates>()(chatId),
         builder: (List<ChatTemplate> all) =>
-            all.isEmpty ? _Nothing(AppLocalizations.of(ctx)!.chatTemplatesEmpty) : _Templates(chatId, all),
+            all.isEmpty ? SheetNote(AppLocalizations.of(ctx)!.chatTemplatesEmpty) : _Templates(chatId, all),
       ),
     ) ??
     false;
@@ -311,17 +315,6 @@ class _TemplatesState extends State<_Templates> {
   }
 }
 
-class _Nothing extends StatelessWidget {
-  const _Nothing(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.xs, AppSpacing.lg, AppSpacing.md),
-        child: Text(text, style: AppTextStyles.body),
-      );
-}
-
 class _Name extends StatefulWidget {
   const _Name(this.userId);
   final String userId;
@@ -357,32 +350,3 @@ class _NameState extends State<_Name> {
 }
 
 /// Loads what a sheet lists, once.
-class _Loaded<T> extends StatefulWidget {
-  const _Loaded({required this.load, required this.builder});
-  final Future<Either<Failure, T>> Function() load;
-  final Widget Function(T data) builder;
-
-  @override
-  State<_Loaded<T>> createState() => _LoadedState<T>();
-}
-
-class _LoadedState<T> extends State<_Loaded<T>> {
-  late Future<Either<Failure, T>> _data = widget.load();
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context)!;
-    return FutureBuilder<Either<Failure, T>>(
-      future: _data,
-      builder: (_, AsyncSnapshot<Either<Failure, T>> s) => s.connectionState != ConnectionState.done || s.data == null
-          ? const Padding(padding: AppSpacing.page, child: RqSkeleton(height: 120, radius: 20))
-          : s.data!.fold(
-              (Failure f) => Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
-                RqInlineError(failureText(l, f)),
-                RqButton.ghost(label: l.retry, onPressed: () => setState(() => _data = widget.load())),
-              ]),
-              widget.builder,
-            ),
-    );
-  }
-}

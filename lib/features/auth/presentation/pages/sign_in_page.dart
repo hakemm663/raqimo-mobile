@@ -11,14 +11,12 @@ import '../../../../core/presentation/form_submission_state.dart';
 import '../../../../core/settings/local_settings_store.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/widgets/shake_widget.dart';
+import '../../domain/entities/provider_failure.dart';
 import '../cubit/sign_in_cubit.dart';
 import '../widgets/auth_shell.dart';
 import '../widgets/auth_text_field.dart';
 import '../widgets/google_sign_in_button.dart';
-
-// Sentinel codes from sign_in_cubit.dart — duplicated here to avoid a public export.
-const String _kGoogleError = '_provider:google_unavailable';
-const String _kAppleError = '_provider:apple_unavailable';
+import '../widgets/provider_error_text.dart';
 
 class SignInPage extends StatelessWidget {
   const SignInPage({super.key});
@@ -99,13 +97,9 @@ class _SignInViewState extends State<_SignInView> {
     return BlocListener<SignInCubit, FormSubmissionState>(
       listener: (BuildContext context, FormSubmissionState state) {
         if (state is FormFailure) {
-          final bool isProvider = state.message == _kGoogleError || state.message == _kAppleError;
+          final bool isProvider = ProviderError.contains(state.message);
           final AppLocalizations l = AppLocalizations.of(context)!;
-          final String displayMessage = switch (state.message) {
-            _kGoogleError => l.googleSignInUnavailable,
-            _kAppleError => l.appleSignInUnavailable,
-            _ => state.message,
-          };
+          final String displayMessage = signInErrorText(l, state.message);
           setState(() {
             _errorMessage = displayMessage;
             _isProviderError = isProvider;

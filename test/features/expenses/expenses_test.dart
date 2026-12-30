@@ -1,3 +1,4 @@
+import 'package:raqimo/features/expenses/presentation/widgets/expense_labels.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -12,7 +13,11 @@ import 'package:fpdart/fpdart.dart';
 import 'package:get_it/get_it.dart';
 import 'package:raqimo/core/error/failures.dart';
 import 'package:raqimo/core/theme/app_theme.dart';
+import 'package:raqimo/features/expenses/domain/entities/budget.dart';
 import 'package:raqimo/features/expenses/domain/entities/expense.dart';
+import 'package:raqimo/features/expenses/domain/repositories/budget_repository.dart';
+import 'package:raqimo/features/expenses/domain/usecases/budgets.dart';
+import 'package:raqimo/features/expenses/presentation/cubit/budget_cubits.dart';
 import 'package:raqimo/features/expenses/domain/entities/fixed_costs.dart';
 import 'package:raqimo/features/expenses/domain/entities/receipt_draft.dart';
 import 'package:raqimo/features/expenses/domain/expenses_csv.dart';
@@ -263,7 +268,16 @@ Future<void> _loadFonts() async {
   if (Platform.environment['ICON_FONT'] case final String icons) await load('MaterialIcons', <String>[icons]);
 }
 
+class _NoBudgets extends Fake implements BudgetRepository {
+  @override
+  Future<Either<Failure, MonthBudgets>> month(DateTime month) async => left(const NetworkFailure());
+}
+
 void main() {
+  test('Subscription has an Arabic name (#51)', () {
+    expect(expenseCategoryLabel(lookupAppLocalizations(const Locale('ar')), 'Subscription'), 'اشتراك');
+  });
+
   late _Repo repo;
   late _Fixed fixed;
   final _Workspace workspace = _Workspace();
@@ -275,6 +289,8 @@ void main() {
     await GetIt.instance.reset();
     GetIt.instance.registerFactory(
         () => CreateExpenseCubit(CreateExpense(repo), ScanReceipt(repo), AttachReceipt(repo), UpdateExpense(repo)));
+    // No budgets here: the form works without them (see budgets_test.dart).
+    GetIt.instance.registerFactory(() => BudgetHintCubit(GetMonthBudgets(_NoBudgets())));
   });
   tearDownAll(GetIt.instance.reset);
 

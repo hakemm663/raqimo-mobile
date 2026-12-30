@@ -14,6 +14,7 @@ import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../approvals/presentation/widgets/waiting_row.dart';
 import '../../../attendance/presentation/widgets/attendance_text.dart';
 import '../../../attendance/presentation/widgets/clock_in_flow.dart';
 import '../../../attendance/presentation/widgets/day_line.dart';
@@ -80,6 +81,7 @@ class _Body extends StatelessWidget {
                   _Shift(state: s),
                   const SizedBox(height: AppSpacing.xxl),
                 ],
+                const WaitingRow(),
                 _NeedsYou(today: snapshot.today),
                 if (s case OsLoaded<AttendanceData>(:final AttendanceData data)
                     when data.today.tasks.isNotEmpty) ...<Widget>[
@@ -134,6 +136,12 @@ class _Shift extends StatelessWidget {
                 () => clockInWithNotice(context, remote: day.workMode == WorkMode.remote),
               ),
             // Clocking in again is rare: it lives on the attendance page.
+            // Forgot to check out: they may still be at work.
+            ShiftState.done when day.missingClockOut => (
+                l.attClockInAgain,
+                Icons.login_rounded,
+                () => clockInWithNotice(context, remote: day.workMode == WorkMode.remote),
+              ),
             ShiftState.done => (l.empHomeAttendance, Icons.schedule_rounded, () => context.push('/attendance')),
           };
     return RqHeroCard(
@@ -167,6 +175,13 @@ class _NeedsYou extends StatelessWidget {
   final TodayCounters today;
 
   static List<_Need> _all(AppLocalizations l) => <_Need>[
+        (
+          key: 'waitingChats',
+          title: l.homeChatsWaiting,
+          icon: Icons.forum_outlined,
+          color: AppColors.warning,
+          path: '/messages'
+        ),
         (
           key: 'myOverdueTasks',
           title: l.homeOverdueTasks,

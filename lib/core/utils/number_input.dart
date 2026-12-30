@@ -24,5 +24,7 @@ String plainNumber(String text) {
   return s.replaceAll(',', groups ? '' : '.');
 }
 
+List<TextInputFormatter> maxLength(int n) => <TextInputFormatter>[LengthLimitingTextInputFormatter(n)];
+
 /// Null while the field is empty or not a number.
 double? numberOf(TextEditingController c) => double.tryParse(c.text.trim());

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/utils/web_link.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/error/failure_text.dart';
 import '../../../../core/error/failures.dart';
@@ -400,7 +400,7 @@ class _AttachmentRow extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     final String? url = await context.read<TaskDetailCubit>().attachmentUrl(attachment.id);
     if (url == null || !context.mounted) return;
-    final bool ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    final bool ok = await openWebLink(url);
     if (!ok && context.mounted) AppSnackbar.error(context, l.taskFileError);
   }
 }

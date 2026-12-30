@@ -37,7 +37,7 @@ State of the work: `docs/STATUS.md`. API gaps: `docs/BACKEND_REQUESTS.md`. This 
 - Glass only for what floats: bottom bar, app bar while scrolling, sheets, in-app banner, Create button. Cards and lists are solid. Never glass on glass.
 - One `RqGlass` in `core/ui`; no other `BackdropFilter`. At most 2 blurred surfaces on a screen, each in a `RepaintBoundary`. Solid colour when transparency is reduced or frames drop.
 - One gradient card and one gradient button per screen.
-- Colour has a meaning: blue in, amber out or late, teal balance, green done, red only for deleting.
+- Colour has a meaning: blue in, amber out or late, teal balance, green done, red only for deleting. One exception, asked for by the owner: money out and losses in Accounts are red, always with a minus sign too.
 - Icons: Material Symbols Rounded style, outlined when idle, filled when selected, 24 px, in a soft square in the colour of their meaning.
 - One memorable idea per main screen, tied to real data. No decoration without a job.
 - Movement: only durations from `core/ui/rq_motion.dart`, off when reduced motion is on.

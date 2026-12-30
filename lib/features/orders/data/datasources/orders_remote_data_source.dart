@@ -17,7 +17,6 @@ class OrdersRemoteDataSource {
         for (final dynamic r in rows) orderFromJson((r as Map<dynamic, dynamic>).cast<String, dynamic>())
       ];
 
-  /// The server filters by one status at a time, so open work is one call each.
   Future<OrderBatch> getOrders(OrdersView view, {int offset = 0}) async {
     if (view.isPaged) {
       return _onePage(<String, String?>{
@@ -25,11 +24,10 @@ class OrdersRemoteDataSource {
         if (offset > 0) 'offset': '$offset',
       });
     }
-    final List<List<dynamic>> parts = await Future.wait(<Future<List<dynamic>>>[
-      for (final OrderStatus s in view.statuses) _client.getAll(_path, query: <String, String?>{'status': s.name}),
-    ]);
+    final List<dynamic> rows = await _client
+        .getAll(_path, query: <String, String?>{'status': view.statuses.map((OrderStatus s) => s.name).join(',')});
     // Oldest first: that customer has waited longest.
-    final List<CommerceOrder> orders = _orders(<dynamic>[for (final List<dynamic> p in parts) ...p])
+    final List<CommerceOrder> orders = _orders(rows)
       ..sort((CommerceOrder a, CommerceOrder b) => a.createdAt.compareTo(b.createdAt));
     return (orders: orders, hasMore: false);
   }
@@ -44,12 +42,13 @@ class OrdersRemoteDataSource {
 
   Future<CommerceOrder> getOrder(String id) async => orderFromJson(unwrapObject(await _client.get('$_path/$id')));
 
-  Future<CommerceOrder> createOrder(CreateOrderParams p) async =>
+  Future<CommerceOrder> createOrder(CreateOrderParams p, {required String clientKey}) async =>
       orderFromJson(unwrapObject(await _client.post(_path, body: <String, dynamic>{
+        'clientKey': clientKey,
         'items': <Map<String, dynamic>>[
           for (final NewOrderLine l in p.lines)
             <String, dynamic>{
-              'productId': l.productId,
+              if (l.productId != null) 'productId': l.productId,
               'description': l.name,
               'quantity': l.quantity,
               'unitPrice': l.unitPrice

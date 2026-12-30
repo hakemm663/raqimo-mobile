@@ -7,11 +7,14 @@ import 'package:fpdart/fpdart.dart';
 import 'package:raqimo/core/error/failures.dart';
 import 'package:raqimo/core/presentation/form_submission_state.dart';
 import 'package:raqimo/features/auth/domain/entities/app_user.dart';
+import 'package:raqimo/features/auth/domain/entities/provider_failure.dart';
 import 'package:raqimo/features/auth/domain/repositories/auth_repository.dart';
 import 'package:raqimo/features/auth/domain/usecases/sign_in_with_apple.dart';
 import 'package:raqimo/features/auth/domain/usecases/sign_in_with_email.dart';
 import 'package:raqimo/features/auth/domain/usecases/sign_in_with_google.dart';
+import 'package:raqimo/features/auth/domain/usecases/sign_up_with_email.dart';
 import 'package:raqimo/features/auth/presentation/cubit/sign_in_cubit.dart';
+import 'package:raqimo/features/auth/presentation/cubit/sign_up_cubit.dart';
 
 // ---------------------------------------------------------------------------
 // Minimal fakes
@@ -91,6 +94,25 @@ void main() {
       // Sentinel must NOT contain a readable error so the page can show a
       // friendly bilingual message instead of a raw API error string.
       expect((state as FormFailure).message, '_provider:google_unavailable');
+    });
+
+    test('a build Google does not know says so, in sign in and in sign up (#16)', () async {
+      const Failure f = AuthFailure(debugMessage: googleBuildNotTrusted);
+      final SignInCubit c = _cubit(left(f));
+      await c.submitWithGoogle();
+      expect((c.state as FormFailure).message, ProviderError.googleBuild);
+
+      final _FakeRepo repo = _FakeRepo(googleResult: left(f));
+      final SignUpCubit up = SignUpCubit(SignUpWithEmail(repo), SignInWithGoogle(repo));
+      await up.submitWithGoogle();
+      expect((up.state as FormFailure).message, ProviderError.googleBuild);
+    });
+
+    test('closing the account picker is silent in sign up too', () async {
+      final _FakeRepo repo = _FakeRepo(googleResult: left(const AuthFailure(debugMessage: googleCancelled)));
+      final SignUpCubit up = SignUpCubit(SignUpWithEmail(repo), SignInWithGoogle(repo));
+      await up.submitWithGoogle();
+      expect(up.state, isA<FormIdle>());
     });
 
     test('success → FormSuccess', () async {

@@ -26,7 +26,8 @@ class GetOrder {
 class CreateOrder {
   const CreateOrder(this._repo);
   final OrdersRepository _repo;
-  Future<Either<Failure, CommerceOrder>> call(CreateOrderParams params) => _repo.createOrder(params);
+  Future<Either<Failure, CommerceOrder>> call(CreateOrderParams params, {required String clientKey}) =>
+      _repo.createOrder(params, clientKey: clientKey);
 }
 
 class ChangeOrderStatus {

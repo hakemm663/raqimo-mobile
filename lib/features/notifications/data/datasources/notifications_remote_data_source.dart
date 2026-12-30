@@ -1,6 +1,5 @@
-import 'dart:io' show Platform;
+import 'dart:async';
 
-import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
 import '../../../../core/push/notification_route.dart';
@@ -8,6 +7,7 @@ import '../../../../core/api/api_response.dart';
 import '../../../../core/api/backend_api_client.dart';
 import '../../domain/entities/app_notification.dart';
 import '../../domain/entities/attention_item.dart';
+import 'push_registration.dart';
 
 abstract interface class NotificationsRemoteDataSource {
   Future<List<AppNotification>> getNotifications();
@@ -35,13 +35,18 @@ abstract interface class NotificationsRemoteDataSource {
 }
 
 class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource {
-  NotificationsRemoteDataSourceImpl(this._client);
+  NotificationsRemoteDataSourceImpl(this._client, this._push, {required bool Function() pushWanted})
+      : _pushWanted = pushWanted;
   final BackendApiClient _client;
-  String? _token;
+  final PushRegistration _push;
 
-  /// Push works only when the build carries a Firebase config
-  /// (google-services.json / GoogleService-Info.plist).
-  bool get _pushAvailable => Firebase.apps.isNotEmpty;
+  /// The switch in Settings.
+  final bool Function() _pushWanted;
+  StreamSubscription<String>? _ids;
+  String? _id;
+
+  /// Signing out and in again quickly must not end up signed off.
+  Future<void> _last = Future<void>.value();
 
   @override
   Future<List<AppNotification>> getNotifications() async {
@@ -58,11 +63,11 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
         bodyAr: (m['body_ar'] ?? m['body_en'] ?? '') as String,
         createdAt: DateTime.tryParse(m['created_at'] as String? ?? '')?.toLocal() ?? DateTime.now(),
         readAt: DateTime.tryParse(m['read_at'] as String? ?? '')?.toLocal(),
-        route: d['route'] as String?,
+        route: notificationPage(d),
         invoiceId: d['invoice_id'] as String?,
         invoiceNumber: d['invoice_number'] as String?,
         entityId: notificationEntityId(d),
-        action: d['action'] as String?,
+        action: notificationAction(d),
       );
     }).toList(growable: false);
   }
@@ -96,75 +101,74 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
   @override
   Future<void> markAllRead() async => _client.patch('/notifications/read-all');
 
-  bool _refreshHooked = false;
-
   @override
   Future<void> registerDevice() async {
-    if (!_pushAvailable) return;
+    if (!_push.available || !_pushWanted()) return;
     // Register silently only when permission is already granted — never prompt.
     if (!await isOsPermissionGranted()) return;
-    await _sendToken();
+    await _inTurn(_register);
   }
 
   @override
   Future<bool> requestPermission() async {
-    if (!_pushAvailable) return false;
-    final NotificationSettings s = await FirebaseMessaging.instance.requestPermission();
-    final bool granted = s.authorizationStatus == AuthorizationStatus.authorized ||
-        s.authorizationStatus == AuthorizationStatus.provisional;
-    if (granted) await _sendToken();
+    if (!_push.available) return false;
+    final bool granted = await _push.ask();
+    if (granted) await _inTurn(_register);
     return granted;
   }
 
-  /// Fetches the FCM token and posts it, and (once) keeps it fresh on rotation.
-  Future<void> _sendToken() async {
-    final FirebaseMessaging fm = FirebaseMessaging.instance;
-    // An iPhone app signed without Apple's push service has no token to give.
-    if (!await _hasToken(fm)) return;
-    // The backend sends to tokens. register() gives an installation ID instead,
-    // so it has to change there first (docs/BACKEND_REQUESTS.md).
-    // ignore: deprecated_member_use
-    final String? token = await fm.getToken();
-    if (token == null) return;
-    _token = token;
-    await _client.post('/notifications/token', body: {
-      'fcmToken': token,
-      'platform': Platform.isIOS ? 'ios' : 'android',
-    });
-    if (!_refreshHooked) {
-      _refreshHooked = true;
-      // ignore: deprecated_member_use
-      fm.onTokenRefresh.listen((String t) {
-        _token = t;
-        _client.post('/notifications/token', body: {
-          'fcmToken': t,
-          'platform': Platform.isIOS ? 'ios' : 'android',
-        });
+  /// Firebase answers on the stream, so listen before asking. Every answer is
+  /// sent, also the same one again: the server forgets phones it has not seen.
+  Future<void> _register() async {
+    _ids ??= _push.ids.listen((String id) => unawaited(_save(id)));
+    await _push.register();
+  }
+
+  Future<void> _save(String id) async {
+    _id = id;
+    try {
+      await _client.post('/notifications/token', body: <String, dynamic>{
+        'fcmToken': id,
+        'kind': 'fid',
+        'platform': _push.platform,
       });
+    } on Exception {
+      // It is sent again when the app comes back to the front.
     }
   }
 
-  Future<bool> _hasToken(FirebaseMessaging fm) async => !Platform.isIOS || await fm.getAPNSToken() != null;
-
+  /// Off at the server and off at Firebase. The second is enough on its own
+  /// when the session has already ended or the line is down.
   @override
   Future<void> unregisterDevice() async {
-    if (!_pushAvailable || !await _hasToken(FirebaseMessaging.instance)) return;
-    // ignore: deprecated_member_use
-    final String? token = _token ?? await FirebaseMessaging.instance.getToken();
-    if (token == null) return;
-    await _client.delete('/notifications/token', body: {'fcmToken': token});
+    if (!_push.available) return;
+    await _inTurn(() async {
+      final String? id = _id;
+      _id = null;
+      await _ids?.cancel();
+      _ids = null;
+      try {
+        if (id != null) await _client.delete('/notifications/token', body: <String, dynamic>{'fcmToken': id});
+      } finally {
+        await _push.unregister();
+      }
+    });
+  }
+
+  Future<void> _inTurn(Future<void> Function() step) {
+    final Future<void> run = _last.then((_) => step());
+    _last = run.then((_) {}, onError: (_) {});
+    return run;
   }
 
   @override
-  Stream<void> get pushes => _pushAvailable ? FirebaseMessaging.onMessage.map((_) {}) : const Stream<void>.empty();
+  Stream<void> get pushes => _push.available ? FirebaseMessaging.onMessage.map((_) {}) : const Stream<void>.empty();
 
   @override
   Future<bool> isOsPermissionGranted() async {
-    if (!_pushAvailable) return false;
+    if (!_push.available) return false;
     try {
-      final NotificationSettings s = await FirebaseMessaging.instance.getNotificationSettings();
-      return s.authorizationStatus == AuthorizationStatus.authorized ||
-          s.authorizationStatus == AuthorizationStatus.provisional;
+      return await _push.isAllowed();
     } catch (_) {
       return false;
     }

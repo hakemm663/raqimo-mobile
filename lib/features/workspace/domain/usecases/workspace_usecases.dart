@@ -53,15 +53,16 @@ class GetDeliveries implements UseCase<List<Delivery>, ({bool mine, bool active}
       _r.deliveries(mine: p.mine, active: p.active);
 }
 
-class UpdateDeliveryProgress implements UseCase<Delivery, ({String id, String status, String? note, GeoPoint? at})> {
+class UpdateDeliveryProgress
+    implements UseCase<Delivery, ({String id, String status, String? note, GeoPoint? at, double? cash})> {
   const UpdateDeliveryProgress(this._r);
   final WorkspaceRepository _r;
   @override
-  Future<Either<Failure, Delivery>> call(({String id, String status, String? note, GeoPoint? at}) p) {
+  Future<Either<Failure, Delivery>> call(({String id, String status, String? note, GeoPoint? at, double? cash}) p) {
     if (p.status == 'failed' && (p.note?.trim().isEmpty ?? true)) {
       return Future.value(left(const ValidationFailure('reason')));
     }
-    return _r.deliveryProgress(p.id, p.status, note: p.note?.trim(), at: p.at);
+    return _r.deliveryProgress(p.id, p.status, note: p.note?.trim(), at: p.at, cash: p.cash);
   }
 }
 
@@ -123,6 +124,14 @@ class GetLeave implements UseCase<List<LeaveRequest>, NoParams> {
   final WorkspaceRepository _r;
   @override
   Future<Either<Failure, List<LeaveRequest>>> call(NoParams _) => _r.leave();
+}
+
+/// Requests that nobody has decided yet.
+class GetPendingLeave implements UseCase<List<LeaveRequest>, NoParams> {
+  const GetPendingLeave(this._r);
+  final WorkspaceRepository _r;
+  @override
+  Future<Either<Failure, List<LeaveRequest>>> call(NoParams _) => _r.pendingLeave();
 }
 
 class RequestLeave implements UseCase<Unit, ({String kind, DateTime start, DateTime end, String? reason})> {

@@ -14,6 +14,9 @@ class InvoiceListItem {
   /// When the final payment was recorded (populated only for paid invoices).
   final DateTime? paidAt;
 
+  /// The last thing that happened to it: the raw kind of the server, and when.
+  final ({String type, DateTime at})? lastEvent;
+
   const InvoiceListItem({
     required this.id,
     required this.invoiceNumber,
@@ -25,6 +28,7 @@ class InvoiceListItem {
     required this.issuedAt,
     required this.dueAt,
     this.paidAt,
+    this.lastEvent,
   });
 
   double get outstanding => (total - amountPaid).clamp(0.0, double.infinity);

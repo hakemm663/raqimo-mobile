@@ -44,11 +44,10 @@ class _Api implements BackendApiClient {
   @override
   Future<List<dynamic>> getAll(String path, {Map<String, String?>? query, int max = 2000}) async {
     calls.add((path, query));
-    return switch (query?['status']) {
-      'confirmed' => <dynamic>[row('confirmed', id: 'new', at: '2026-12-24T10:00:00Z')],
-      'ready' => <dynamic>[row('ready', id: 'old', at: '2026-12-01T10:00:00Z')],
-      _ => <dynamic>[],
-    };
+    return <dynamic>[
+      row('confirmed', id: 'new', at: '2026-12-24T10:00:00Z'),
+      row('ready', id: 'old', at: '2026-12-01T10:00:00Z'),
+    ];
   }
 
   @override
@@ -83,20 +82,23 @@ void main() {
     expect(o.items.single.productId, isNull);
   });
 
-  test('to prepare asks for each open status and puts the oldest first', () async {
+  test('to prepare is one call for every open status, the oldest first', () async {
     final List<CommerceOrder> orders = (await source.getOrders(OrdersView.toPrepare)).orders;
     expect(orders.map((CommerceOrder o) => o.id), <String>['old', 'new']);
     expect(api.calls.map(((String, Object?) c) => (c.$2! as Map<String, String?>)['status']),
-        <String>['confirmed', 'fulfilling', 'ready']);
+        <String>['confirmed,fulfilling,ready']);
   });
 
   test('create sends only what the server accepts', () async {
-    await source.createOrder(const CreateOrderParams(
-      lines: <NewOrderLine>[NewOrderLine(productId: 'p', name: 'Tea', unitPrice: 5, quantity: 2)],
-      currency: 'EGP',
-      confirmNow: false,
-    ));
+    await source.createOrder(
+        const CreateOrderParams(
+          lines: <NewOrderLine>[NewOrderLine(productId: 'p', name: 'Tea', unitPrice: 5, quantity: 2)],
+          currency: 'EGP',
+          confirmNow: false,
+        ),
+        clientKey: 'k1');
     expect(api.calls.single.$2, <String, dynamic>{
+      'clientKey': 'k1',
       'items': <Map<String, dynamic>>[
         <String, dynamic>{'productId': 'p', 'description': 'Tea', 'quantity': 2, 'unitPrice': 5.0}
       ],

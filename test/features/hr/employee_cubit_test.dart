@@ -2,11 +2,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:raqimo/core/error/failures.dart';
 import 'package:raqimo/features/hr/domain/entities/employee.dart';
+import 'package:raqimo/features/hr/domain/entities/hr_file.dart';
+import 'package:raqimo/features/hr/domain/entities/new_review.dart';
 import 'package:raqimo/features/hr/domain/entities/payslip.dart';
 import 'package:raqimo/features/hr/domain/repositories/employee_repository.dart';
 import 'package:raqimo/features/hr/domain/repositories/payslip_repository.dart';
+import 'package:raqimo/features/hr/domain/repositories/shift_repository.dart';
 import 'package:raqimo/features/hr/domain/usecases/employee_usecases.dart';
 import 'package:raqimo/features/hr/domain/usecases/payslip_usecases.dart';
+import 'package:raqimo/features/hr/domain/usecases/shift_usecases.dart';
 import 'package:raqimo/features/hr/presentation/cubit/employee_cubit.dart';
 import 'package:raqimo/features/hr/presentation/cubit/employee_state.dart';
 import 'package:raqimo/features/workspace/domain/entities/workspace_entities.dart';
@@ -73,6 +77,18 @@ class _FakeEmployeeRepo implements EmployeeRepository {
   @override
   Future<Either<Failure, List<HrGoal>>> goals(String id) async =>
       right(const <HrGoal>[HrGoal(id: 'g1', title: 'Upsell', progress: 40, status: 'active')]);
+
+  @override
+  Future<Either<Failure, Unit>> addDocument(String id, NewHrDocument document) async => right(unit);
+
+  @override
+  Future<Either<Failure, List<HrReview>>> reviews(String employeeId) async => right(<HrReview>[
+        HrReview(
+            id: 'r1', period: 'Q4 2026', rating: 4, strengths: 'Kind to customers', createdAt: DateTime(2026, 12, 20))
+      ]);
+
+  @override
+  Future<Either<Failure, Unit>> addReview(String employeeId, NewReview review) async => right(unit);
 
   @override
   Future<Either<Failure, List<WorkTask>>> tasks(String userId) async =>
@@ -154,9 +170,15 @@ EmployeeCubit _build(_FakeEmployeeRepo emp, _FakeWorkspaceRepo ws, _FakePayslipR
       restoreEmployee: RestoreEmployee(emp),
       decideLeave: DecideLeave(ws),
       documentUrl: GetHrDocumentUrl(ws),
+      addDocument: AddEmployeeDocument(emp),
+      getReviews: GetEmployeeReviews(emp),
+      addReview: AddEmployeeReview(emp),
+      getShifts: GetShifts(_Shifts()),
     );
 
 EmployeeData _data(EmployeeCubit c) => (c.state as EmployeePageReady).data;
+
+class _Shifts extends Fake implements ShiftRepository {}
 
 void main() {
   late _FakeEmployeeRepo emp;

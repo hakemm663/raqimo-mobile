@@ -2,6 +2,22 @@ import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../features/accounts/accounts_di.dart';
+import '../../features/expenses/data/datasources/budget_remote_data_source.dart';
+import '../../features/expenses/data/repositories/budget_repository_impl.dart';
+import '../../features/expenses/domain/repositories/budget_repository.dart';
+import '../../features/expenses/domain/usecases/budgets.dart';
+import '../../features/expenses/presentation/cubit/budget_cubits.dart';
+import '../../features/invoices/data/datasources/invoice_schedule_remote_data_source.dart';
+import '../../features/invoices/data/datasources/payment_reminder_remote_data_source.dart';
+import '../../features/invoices/data/repositories/invoice_schedule_repository_impl.dart';
+import '../../features/invoices/data/repositories/payment_reminder_repository_impl.dart';
+import '../../features/invoices/domain/repositories/invoice_schedule_repository.dart';
+import '../../features/invoices/domain/repositories/payment_reminder_repository.dart';
+import '../../features/invoices/domain/usecases/invoice_schedules.dart';
+import '../../features/invoices/domain/usecases/payment_reminders.dart';
+import '../../features/invoices/presentation/cubit/invoice_schedule_cubits.dart';
+import '../../features/invoices/presentation/cubit/payment_reminders_cubit.dart';
 import '../../features/ai_chat/data/datasources/ai_chat_remote_data_source.dart';
 import '../../features/ai_chat/data/repositories/ai_chat_repository_impl.dart';
 import '../../features/ai_chat/data/repositories/ai_prefs_repository_impl.dart';
@@ -53,6 +69,7 @@ import '../../features/business_profile/domain/usecases/get_business_profile.dar
 import '../../features/business_profile/domain/usecases/update_business_profile.dart';
 import '../../features/business_profile/domain/usecases/upload_business_logo.dart';
 import '../../features/business_profile/presentation/cubit/business_profile_cubit.dart';
+import '../../features/channels/channels_di.dart';
 import '../../features/crm/crm_di.dart';
 import '../../features/crm/domain/usecases/crm_usecases.dart';
 import '../../features/customers/data/datasources/customer_remote_data_source.dart';
@@ -95,6 +112,7 @@ import '../../features/hr/hr_di.dart';
 import '../../features/invoices/data/datasources/invoice_remote_data_source.dart';
 import '../../features/invoices/data/repositories/invoice_repository_impl.dart';
 import '../../features/invoices/domain/repositories/invoice_repository.dart';
+import '../../features/approvals/approvals_di.dart';
 import '../../features/invoices/domain/usecases/create_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoice.dart';
 import '../../features/invoices/domain/usecases/get_invoices.dart';
@@ -104,8 +122,10 @@ import '../../features/invoices/domain/usecases/void_invoice.dart';
 import '../../features/invoices/presentation/cubit/create_invoice_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoice_detail_cubit.dart';
 import '../../features/invoices/presentation/cubit/invoices_cubit.dart';
+import '../../features/live/live_di.dart';
 import '../../features/notifications/data/datasources/notifications_realtime_data_source.dart';
 import '../../features/notifications/data/datasources/notifications_remote_data_source.dart';
+import '../../features/notifications/data/datasources/push_registration.dart';
 import '../../features/notifications/data/repositories/notifications_repository_impl.dart';
 import '../../features/notifications/domain/repositories/notifications_repository.dart';
 import '../../features/notifications/domain/usecases/notification_settings_usecases.dart';
@@ -122,6 +142,7 @@ import '../../features/payments/domain/usecases/delete_payment.dart';
 import '../../features/payments/domain/usecases/get_payments.dart';
 import '../../features/payments/domain/usecases/record_payment.dart';
 import '../../features/pos/pos_di.dart';
+import '../../features/posts/posts_di.dart';
 import '../../features/products/data/datasources/product_remote_data_source.dart';
 import '../../features/products/data/repositories/product_repository_impl.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
@@ -152,9 +173,11 @@ import '../../features/reports/presentation/cubit/report_extras_cubit.dart';
 import '../../features/reports/presentation/cubit/reports_cubit.dart';
 import '../../features/reports/reports_di.dart';
 import '../../features/social/social_di.dart';
+import '../../features/purchasing/purchasing_di.dart';
 import '../../features/stock/stock_di.dart';
 import '../../features/tasks/tasks_di.dart';
 import '../../features/team/team_di.dart';
+import '../../features/workflows/workflows_di.dart';
 import '../../features/workspace/data/workspace_remote_data_source.dart';
 import '../../features/workspace/data/workspace_repository_impl.dart';
 import '../../features/workspace/domain/repositories/workspace_repository.dart';
@@ -331,7 +354,17 @@ void configureDependencies(SharedPreferences prefs) {
           getIt<RemindInvoice>()),
     )
     ..registerLazySingleton<RemindInvoice>(() => RemindInvoice(getIt()))
-    ..registerLazySingleton<GetInvoiceQuota>(() => GetInvoiceQuota(getIt()));
+    ..registerLazySingleton<GetInvoiceQuota>(() => GetInvoiceQuota(getIt()))
+    ..registerLazySingleton<InvoiceScheduleRepository>(
+        () => InvoiceScheduleRepositoryImpl(InvoiceScheduleRemoteDataSource(getIt())))
+    ..registerFactory(() => InvoiceSchedulesCubit(getIt(), GetInvoiceSchedules(getIt())))
+    ..registerFactoryParam<InvoiceScheduleCubit, String, void>((String id, _) =>
+        InvoiceScheduleCubit(getIt(), id, GetInvoiceSchedule(getIt()), ChangeInvoiceSchedule(getIt())))
+    ..registerFactory(() => RepeatInvoiceCubit(RepeatInvoice(getIt())))
+    ..registerLazySingleton<PaymentReminderRepository>(
+        () => PaymentReminderRepositoryImpl(PaymentReminderRemoteDataSource(getIt())))
+    ..registerFactory(
+        () => PaymentRemindersCubit(getIt(), GetPaymentReminders(getIt()), SaveReminderSettings(getIt())));
 
   // Payments feature (manual mark-as-paid — no gateway on invoices)
   getIt
@@ -390,7 +423,11 @@ void configureDependencies(SharedPreferences prefs) {
 
   // Notifications inbox + push registration (one app-wide cubit for badge + page)
   getIt
-    ..registerLazySingleton<NotificationsRemoteDataSource>(() => NotificationsRemoteDataSourceImpl(getIt()))
+    ..registerLazySingleton<NotificationsRemoteDataSource>(() => NotificationsRemoteDataSourceImpl(
+          getIt(),
+          const FirebasePushRegistration(),
+          pushWanted: () => getIt<LocalSettingsStore>().notificationsEnabled,
+        ))
     ..registerLazySingleton<NotificationsRealtimeDataSource>(() => NotificationsRealtimeDataSourceImpl(
           () => getIt<SupabaseClient>(),
           getIt<LiveBus>(),
@@ -428,7 +465,11 @@ void configureDependencies(SharedPreferences prefs) {
     ..registerFactory<CreateExpenseCubit>(() => CreateExpenseCubit(getIt(), getIt(), getIt(), getIt()))
     ..registerLazySingleton<FixedCostsRepository>(() => FixedCostsRepositoryImpl(FixedCostsRemoteDataSource(getIt())))
     ..registerFactory(() => RegularCostsCubit(GetRegularCosts(getIt()), ChangeRegularCost(getIt())))
-    ..registerFactory(() => SalariesCubit(GetPayroll(getIt()), RecordPayroll(getIt())));
+    ..registerFactory(() => SalariesCubit(GetPayroll(getIt()), RecordPayroll(getIt())))
+    ..registerLazySingleton<BudgetRepository>(() => BudgetRepositoryImpl(BudgetRemoteDataSource(getIt())))
+    ..registerLazySingleton<GetMonthBudgets>(() => GetMonthBudgets(getIt()))
+    ..registerFactory(() => BudgetsCubit(getIt(), getIt(), ChangeBudget(getIt())))
+    ..registerFactory(() => BudgetHintCubit(getIt()));
 
   // Business profile / settings feature (edits the active business record)
   getIt
@@ -589,7 +630,14 @@ void configureDependencies(SharedPreferences prefs) {
   registerOrders(getIt);
   registerPos(getIt);
   registerStock(getIt);
+  registerPurchasing(getIt);
   registerSocial(getIt);
+  registerApprovals(getIt);
+  registerWorkflows(getIt);
+  registerLive(getIt);
+  registerPosts(getIt);
+  registerChannels(getIt);
+  registerAccounts(getIt);
   // After reports: the home shows the largest debtors.
   registerOwnerHome(getIt);
 }

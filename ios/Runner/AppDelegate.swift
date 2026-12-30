@@ -5,10 +5,10 @@ import FirebaseCore
 import FirebaseMessaging
 import UserNotifications
 
-// FlutterAppDelegate already conforms to UNUserNotificationCenterDelegate —
-// do NOT re-declare it; just add MessagingDelegate here.
+// FlutterAppDelegate already conforms to UNUserNotificationCenterDelegate.
+// The Firebase plugin listens for the installation ID; do not take its place here.
 @main
-@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate, MessagingDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
 
   override func application(
     _ application: UIApplication,
@@ -17,7 +17,6 @@ import UserNotifications
     FirebaseApp.configure()
 
     UNUserNotificationCenter.current().delegate = self
-    Messaging.messaging().delegate = self
 
     // Register for remote (APNs) notifications so Firebase can obtain the device token.
     UIApplication.shared.registerForRemoteNotifications()
@@ -31,9 +30,36 @@ import UserNotifications
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     alerts = FlutterMethodChannel(
       name: "raqimo/alerts", binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    FlutterMethodChannel(
+      name: "raqimo/scanner", binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    ).setMethodCallHandler { [scanner] call, result in
+      call.method == "scan" ? scanner.scan(result) : result(FlutterMethodNotImplemented)
+    }
+    // The kitchen stays readable all day.
+    FlutterMethodChannel(
+      name: "raqimo/screen", binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    ).setMethodCallHandler { call, result in
+      guard call.method == "awake" else { return result(FlutterMethodNotImplemented) }
+      UIApplication.shared.isIdleTimerDisabled = call.arguments as? Bool ?? false
+      result(nil)
+    }
+    postMedia.listen(engineBridge.applicationRegistrar.messenger())
+    SharedInbox.listen(engineBridge.applicationRegistrar.messenger())
   }
 
-  // Forward APNs device token to Firebase so it can map APNs token → FCM token.
+  // The video of a post finished uploading while the app was asleep.
+  override func application(
+    _ application: UIApplication, handleEventsForBackgroundURLSession identifier: String,
+    completionHandler: @escaping () -> Void
+  ) {
+    guard identifier == PostMedia.sessionId else {
+      return super.application(
+        application, handleEventsForBackgroundURLSession: identifier, completionHandler: completionHandler)
+    }
+    postMedia.wake(completionHandler)
+  }
+
+  // Forward APNs device token to Firebase so it can map APNs token → installation ID.
   override func application(
     _ application: UIApplication,
     didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
@@ -56,6 +82,8 @@ import UserNotifications
   // MARK: - News without Apple's push service (see lib/core/push/local_alerts.dart)
 
   private static let newsTask = "com.raqimo.app.news"
+  private let scanner = PaperScanner()
+  private let postMedia = PostMedia()
   private var alerts: FlutterMethodChannel?
   private var stayAwake = UIBackgroundTaskIdentifier.invalid
 

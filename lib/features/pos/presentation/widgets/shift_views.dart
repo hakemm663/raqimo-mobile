@@ -92,7 +92,8 @@ List<Widget> _money(AppLocalizations l, PosShift s, String Function(double) mone
       AmountRow(l.tillExpected, money(s.expectedCash), strong: true),
     ];
 
-(String, Color) _difference(AppLocalizations l, double d, String Function(double) money) => d == 0
+/// How the counted cash compares with what the drawer should hold.
+(String, Color) drawerDifference(AppLocalizations l, double d, String Function(double) money) => d == 0
     ? (l.tillMatches, AppColors.positive)
     : (d < 0 ? l.tillShort(money(-d)) : l.tillOver(money(d)), AppColors.negative);
 
@@ -157,7 +158,7 @@ class _ShiftSheetState extends State<ShiftSheet> {
       if (counted != null) ...<Widget>[
         const SizedBox(height: AppSpacing.sm),
         () {
-          final (String text, Color color) = _difference(l, money2(counted - widget.shift.expectedCash), _m);
+          final (String text, Color color) = drawerDifference(l, money2(counted - widget.shift.expectedCash), _m);
           return Text(text, style: AppTextStyles.bodyStrong.copyWith(color: color.ink(context)));
         }(),
       ],
@@ -183,7 +184,7 @@ class ShiftSummary extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context)!;
     String m(double v) => formatMoney(v, currencyCode: currency);
     final double d = shift.difference ?? 0;
-    final (String text, Color color) = _difference(l, d, m);
+    final (String text, Color color) = drawerDifference(l, d, m);
     return ListView(
       padding: AppSpacing.page.copyWith(bottom: pageBottomPadding(context)),
       children: <Widget>[

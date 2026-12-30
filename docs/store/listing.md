@@ -32,16 +32,18 @@ ASK RAQIMO AI
 ONE INBOX
 • WhatsApp, Instagram and Messenger chats in one place
 • The AI suggests a reply, you decide what to send
+• Publish or plan posts, Reels and Stories, and answer comments
 
 SELL AND DELIVER
 • Cashier with barcode scanning, discounts, returns and exact change
-• Products, stock and low-stock alerts
+• Products, stock, low-stock alerts and orders to suppliers
 • Orders and deliveries, from packing to the door
 
 KNOW YOUR MONEY
 • What came in, what went out and what is left
 • Photograph a receipt and Raqimo reads it for you
 • Clear reports by month, quarter or year
+• Accounts for your accountant: profit, balance sheet and journal, as Excel or PDF
 
 YOUR TEAM
 • Attendance, breaks, leave and tasks
@@ -55,16 +57,16 @@ What you see depends on your type of business and your plan. Connecting WhatsApp
 Questions: raqimosupport@gmail.com
 ```
 
-### What's new (2.1)
+### What's new (2.2)
 ```text
-A new Raqimo.
-• New design, dark and light
-• Invoices rebuilt: faster to create, easier to follow
-• WhatsApp, Instagram and Messenger in one inbox
-• Cashier, stock, orders and deliveries
-• Attendance, leave and tasks for your team
-• Raqimo AI answers from your own numbers
-• Reports that show what came in, went out and is left
+• Accounts: profit, balance sheet and journal, as Excel or PDF for your accountant
+• Posts, Reels and Stories for Facebook and Instagram: publish or plan them
+• Read and answer comments, see how each post did
+• Purchasing: what to buy, orders to suppliers, deliveries
+• A kitchen screen for restaurants
+• "Waiting for you": approve leave and requests in one place
+• Hold the app icon for a new invoice or expense
+• Clearer with large text, and many fixes
 ```
 
 ## Arabic (ar)
@@ -96,16 +98,18 @@ A new Raqimo.
 كل المحادثات في مكان واحد
 • واتساب وإنستجرام وماسنجر في صندوق واحد
 • الذكاء الاصطناعي يقترح الرد، وأنت تقرر تبعت إيه
+• انشر أو جدول منشورات وريلز وستوري، ورد على التعليقات
 
 بِع ووصّل
 • كاشير بمسح الباركود والخصومات والمرتجعات وحساب الباقي
-• منتجات ومخزون وتنبيه لما الكمية تقل
+• منتجات ومخزون وتنبيه لما الكمية تقل، وأوامر للموردين
 • طلبات وتوصيل من التجهيز لحد باب العميل
 
 اعرف فلوسك
 • الداخل والخارج والباقي
 • صوّر الإيصال ورقيمو يقرأه لك
 • تقارير واضحة بالشهر أو الربع أو السنة
+• حسابات جاهزة لمحاسبك: أرباح وميزانية ودفتر يومية، Excel أو PDF
 
 فريقك
 • حضور واستراحات وإجازات ومهام
@@ -119,14 +123,14 @@ A new Raqimo.
 عندك سؤال؟ raqimosupport@gmail.com
 ```
 
-### What's new (2.1)
+### What's new (2.2)
 ```text
-رقيمو بشكل جديد.
-• تصميم جديد، فاتح وداكن
-• الفواتير اتعملت من جديد: أسرع في الإنشاء وأسهل في المتابعة
-• واتساب وإنستجرام وماسنجر في صندوق واحد
-• كاشير ومخزون وطلبات وتوصيل
-• حضور وإجازات ومهام لفريقك
-• ذكاء رقيمو يرد من أرقامك أنت
-• تقارير توضح الداخل والخارج والباقي
+• الحسابات: أرباح وميزانية ودفتر يومية، Excel أو PDF لمحاسبك
+• منشورات وريلز وستوري لفيسبوك وإنستجرام: انشر أو جدول
+• اقرأ التعليقات ورد عليها، وشوف كل منشور عمل إيه
+• المشتريات: محتاج تشتري إيه، وأوامر الموردين والاستلام
+• شاشة مطبخ للمطاعم
+• «بانتظارك»: وافق على الإجازات والطلبات من مكان واحد
+• اضغط مطولًا على أيقونة التطبيق لفاتورة أو مصروف جديد
+• أوضح مع الخط الكبير، وإصلاحات كتير
 ```

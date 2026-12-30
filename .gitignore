@@ -61,3 +61,7 @@ coverage/
 
 # Built packages
 dist/
+
+# Cryptography reports (pq_audit)
+cbom.cdx.json
+pq_audit.sarif

@@ -38,14 +38,25 @@ class InboxRepositoryImpl implements InboxRepository {
   Future<Either<Failure, Map<String, String>>> getPhotos(List<String> chatIds) =>
       _try(() => _remote.getPhotos(chatIds));
   @override
-  Future<Either<Failure, ChatThread>> getThread(String chatId) => _try(() => _remote.getThread(chatId));
+  Future<Either<Failure, ChatThread>> getThread(String chatId, {DateTime? before}) =>
+      _try(() => _remote.getThread(chatId, before: before));
   @override
   Future<Either<Failure, Unit>> markRead(String chatId) => _do(() => _remote.markRead(chatId));
   @override
-  Future<Either<Failure, Unit>> sendText(String chatId, String text) => _do(() => _remote.sendText(chatId, text));
+  Future<Either<Failure, Unit>> sendText(String chatId, String text, {required String key}) =>
+      _do(() => _remote.sendText(chatId, text, key: key));
   @override
-  Future<Either<Failure, Unit>> sendPhoto(String chatId, ChatPhoto photo, {String? caption}) =>
-      _do(() => _remote.sendPhoto(chatId, photo, caption: caption));
+  Future<Either<Failure, Unit>> sendPhoto(String chatId, ChatPhoto photo, {String? caption, required String key}) =>
+      _do(() => _remote.sendPhoto(chatId, photo, caption: caption, key: key));
+  @override
+  Future<Either<Failure, Unit>> sendProducts(String chatId, List<String> productIds,
+          {String? text, required String key}) =>
+      _do(() => _remote.sendProducts(chatId, productIds, text: text, key: key));
+  @override
+  Future<Either<Failure, List<ChatOrder>>> getOrders(String chatId) => _try(() => _remote.getOrders(chatId));
+  @override
+  Future<Either<Failure, Unit>> sendOrder(String chatId, String orderId, {required String key}) =>
+      _do(() => _remote.sendOrder(chatId, orderId, key: key));
   @override
   Future<Either<Failure, Unit>> sendTemplate(String chatId, ChatTemplate template, List<String> values) =>
       _do(() => _remote.sendTemplate(chatId, template, values));

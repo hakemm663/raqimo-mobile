@@ -548,7 +548,7 @@
   "accountUpdated": "Account updated",
   "dangerZone": "DANGER ZONE",
   "deleteAccountTitle": "Delete your account",
-  "deleteAccountBody": "This permanently deletes your account and every business you own — invoices, customers, expenses and payments. This cannot be undone.",
+  "deleteAccountBody": "This permanently deletes your account and every business you own — invoices, customers, expenses, payments and uploaded files. If you work for someone else's business, only your account is deleted and the business keeps its records and files. This cannot be undone.",
   "deleteAccountAction": "Delete account",
   "accountDeleting": "Deleting…",
   "deleteAccountDialogTitle": "Delete account?",
@@ -612,7 +612,7 @@
   "ppSection4Title": "4. Who Receives Your Information",
   "ppSection4Body": "These services process data for us, only to run Raqimo:\n\n• Supabase — database, sign-in, and file storage.\n• Google Firebase — notifications, usage statistics, and crash reports.\n• Groq — prepares Raqimo AI answers from your question and the business data it needs. If a business uses AI replies, recent customer messages are processed too.\n• Meta — delivers WhatsApp, Instagram, and Messenger chats when you connect them.\n• OpenStreetMap and OpenFreeMap — address search and maps.\n• Paymob — subscription payments. Card details do not reach our servers.\n• Google and Apple — sign-in, if you choose it.\n\nInside a business, owners and managers can see the records of their team, including attendance and delivery location. A customer who opens a delivery link sees the driver's position only while that delivery is on the way.",
   "ppSection5Title": "5. Keeping and Deleting Data",
-  "ppSection5Body": "We keep your data while your account is active.\n\nWhen you delete your account, your account, the businesses you own, and their records are deleted right away and cannot be restored. Copies in backups are removed later, when the backups expire. Uploaded files, such as receipt photos, are not removed automatically: email us and we will delete them.\n\nIf you are an employee, the work records belong to the business you work for. Ask the business to correct or delete them.",
+  "ppSection5Body": "We keep your data while your account is active.\n\nWhen you delete your account, your account, the businesses you own, and their records are deleted right away and cannot be restored. Copies in backups are removed later, when the backups expire. Uploaded files, such as receipt photos, are removed too.\n\nIf you are an employee, only your own account is deleted. The work records and files belong to the business you work for, and the business keeps them. Ask the business to correct or delete them.",
   "ppSection6Title": "6. Your Rights",
   "ppSection6Body": "You can:\n\n• See your data, and ask us for a copy.\n• Correct wrong information in the app.\n• Delete your account in Account & security, or without the app at https://app.raqmio.com/en/delete-account\n• Turn off any phone permission at any time.\n\nFor any request, email raqimosupport@gmail.com.",
   "ppSection7Title": "7. Children's Privacy",
@@ -882,10 +882,8 @@
   "posMethodOther": "Other",
   "posCheckingPayment": "Checking payment…",
   "posPaymentUnconfirmed": "Payment Not Confirmed",
-  "posPaymentUnconfirmedMessage": "The payment may have been recorded. Tap to check before trying again.",
+  "posPaymentUnconfirmedMessage": "The sale may have been recorded. Tap to check: it is never recorded twice.",
   "posRetryPayment": "Check Payment",
-  "posOrderUnknown": "Order Status Unknown",
-  "posOrderUnknownMessage": "The order could not be confirmed. Check recent orders before continuing.",
   "posResetBasket": "Reset Basket",
   "posReceiptTitle": "Receipt",
   "posInvoiceNumber": "Invoice",
@@ -1411,7 +1409,7 @@
   "attWorkingDay": "My working day",
   "attWeek": "Last 7 days",
   "attMissingOut": "A day with an amber dot has no clock-out, so its hours are not counted.",
-  "attMissingOutToday": "You didn't clock out, so this day has no hours.",
+  "attMissingOutToday": "You didn't check out, so these hours are not counted.",
   "attDue": "Due {date}",
   "@attDue": {
     "placeholders": {
@@ -2124,7 +2122,7 @@
   "@ordersCancelDraftNote": {
     "placeholders": {}
   },
-  "ordersCancelInvoiceNote": "Its products go back into stock. The invoice stays open, so cancel it from Invoices too.",
+  "ordersCancelInvoiceNote": "Its products go back into stock. An invoice nobody has paid is cancelled with it. If money was paid, give it back or keep it as credit.",
   "@ordersCancelInvoiceNote": {
     "placeholders": {}
   },
@@ -4521,8 +4519,6 @@
   },
   "invPdfTitle": "Invoice PDF",
   "invPdfSave": "Save to this phone",
-  "invPdfSaved": "PDF saved",
-  "invPdfSaveFailed": "The PDF could not be saved. Try sharing it.",
   "invShareApps": "Share with another app",
   "invSearch": "Search number or customer",
   "invNoneFound": "No invoices match",
@@ -4580,5 +4576,2006 @@
         "type": "String"
       }
     }
-  }
+  },
+  "googleBuildUnknown": "Google doesn't recognise this copy of Raqimo yet. Use your email, or install the app from Google Play.",
+  "chatNotSentYet": "No connection. Your message is still here: send it again, the customer gets it once.",
+  "chatPhotoRetryTitle": "The photo is not sent yet",
+  "chatPhotoRetryBody": "The connection dropped. Try again: the customer gets it once.",
+  "chatOlderError": "Older messages did not load. Tap to try again.",
+  "hubWaiting": "{count} waiting",
+  "@hubWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeChatsWaiting": "Chats waiting",
+  "notForTypeTitle": "Your business doesn't use this",
+  "notForTypeBody": "This tool is made for another type of business.",
+  "goBack": "Go back",
+  "expenseCatSubscription": "Subscription",
+  "chatKindAttachment": "Attachment",
+  "chatKindTemplate": "Ready message",
+  "chatKindProduct": "Products",
+  "chatKindOrder": "Order",
+  "chatKindCard": "Instagram card",
+  "chatKindUnsent": "Message unsent",
+  "aiActCreateInvoice": "Create invoices",
+  "aiActRecordExpense": "Record expenses",
+  "aiActRecordPayment": "Record payments",
+  "aiActCreateCustomer": "Add customers",
+  "aiActVoidInvoice": "Void invoices",
+  "aiActEditInvoice": "Edit invoice due dates & notes",
+  "aiActSendPaymentReminder": "WhatsApp payment reminders",
+  "aiActCreateLead": "Add leads",
+  "aiActUpdateLeadStatus": "Update lead status",
+  "aiActQualifyLead": "Qualify leads & open deals",
+  "aiActCreateDeal": "Create deals",
+  "aiActMoveDeal": "Move deals through the pipeline",
+  "aiActScheduleFollowUp": "Schedule follow-ups",
+  "aiActLogActivity": "Log calls, meetings & notes",
+  "aiActCompleteFollowUp": "Complete follow-ups",
+  "aiActCreateTask": "Create tasks",
+  "aiActDecideLeave": "Approve or reject leave",
+  "aiActReplyToChat": "Reply to WhatsApp, Messenger & Instagram chats",
+  "aiActDraftSocialPost": "Write, schedule & publish posts",
+  "aiActCreateSocialPost": "Write, schedule & publish posts",
+  "aiActSendPaymentLink": "Send payment links (invoice pay page)",
+  "aiActCreatePaymentLink": "Create payment links",
+  "aiActCloseDeal": "Close deals (won → invoice → payment link)",
+  "aiActAssignTaskSmart": "Assign tasks to the right person",
+  "aiActInviteEmployee": "Add employees",
+  "aiActSetWorkingHours": "Set working hours",
+  "aiActSetWorkflow": "Switch a workflow",
+  "aiActNotifyOwner": "Notify you",
+  "aiActUpdateLeadQualification": "Record lead answers & fit",
+  "aiActStartOnboarding": "Start onboarding (project + tasks)",
+  "aiActCreateService": "Add services & products",
+  "aiActSendTrialLink": "Send a free trial link",
+  "aiActHandOffToHuman": "Hand a chat to the right person",
+  "aiActRequestDiscountApproval": "Ask you to approve a discount",
+  "aiActApproveDiscount": "Approve a discount",
+  "aiActOfferDiscount": "Offer a pre-approved discount",
+  "aiActUpdateTaskStatus": "Update task status",
+  "aiActAddTaskComment": "Comment on tasks",
+  "aiActStartProjectFromDeal": "Start projects from deals",
+  "aiActAssignConversation": "Hand chats to your team",
+  "waitTitle": "Waiting for you",
+  "waitIntro": "Raqimo prepared these. Nothing happens until you say yes.",
+  "waitEmpty": "You are up to date",
+  "waitEmptyBody": "Chat orders, things to buy, costs to renew and leave requests come here when they need you.",
+  "waitLoadError": "Couldn't load what waits for you",
+  "waitCount": "{count, plural, =1{1 thing waits for your answer} other{{count} things wait for your answer}}",
+  "@waitCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "waitMinutesLeft": "{n} min left",
+  "@waitMinutesLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "waitHoursLeft": "{n} h left",
+  "@waitHoursLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "waitDaysLeft": "{n} days left",
+  "@waitDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "waitTimeUp": "Time is up",
+  "waitTotal": "Total before VAT",
+  "waitNeedsPrice": "Needs a price",
+  "waitTo": "To: {place}",
+  "@waitTo": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "waitWeek": "Can start in the week of {date}",
+  "@waitWeek": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "waitOpenChat": "Open the chat",
+  "waitAiTitle": "Raqimo AI needs your OK",
+  "waitLeaveTitle": "{name} asks for leave",
+  "@waitLeaveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "waitLeaveSomeone": "An employee",
+  "waitYesOrder": "Confirm order",
+  "waitYesQuote": "Make the quotation",
+  "waitYesBuy": "Buy",
+  "waitNotNow": "Not now",
+  "waitYesKeep": "Keep it",
+  "waitNoStop": "Stop it",
+  "waitYesContact": "Yes, contact",
+  "waitYesDraft": "Make the draft",
+  "waitYesPrepare": "Prepare",
+  "waitSkip": "Skip",
+  "waitYesDo": "Do it",
+  "waitYesSaveDraft": "Save as draft",
+  "waitRefuse": "Refuse",
+  "waitNo": "No",
+  "waitWhy": "Why? (optional, only your team sees it)",
+  "waitRefuseTitle": "Say no to this?",
+  "waitDoneYes": "Done",
+  "waitDoneNo": "Done. Nothing was made.",
+  "waitLeaveYes": "Leave approved",
+  "waitLeaveNo": "Leave refused",
+  "waitSoldOut": "Too late: it was sold. The customer needs a call.",
+  "waitOffline": "No connection, so your answer is not confirmed. Try again when you are online.",
+  "waitGone": "This one was answered already, or its time ran out.",
+  "errorApprovalAnswered": "Someone has already answered this.",
+  "errorApprovalExpired": "The time to answer has ended. Nothing was made.",
+  "hubGroupAnswers": "Decisions",
+  "errorStockHeld": "Some of this stock is kept for another customer who is waiting. Sell fewer, or try again later.",
+  "counterDrawers": "Drawers",
+  "counterDrawerOpen": "Open now",
+  "counterReturns": "Returns",
+  "counterRefund": "Refund",
+  "counterExchange": "Exchange",
+  "tillOpenInvoice": "Open the invoice",
+  "deliveriesCashCollected": "Cash the customer paid (optional)",
+  "deliveriesCashHint": "0",
+  "deliveriesCashTaken": "Cash collected: {amount}",
+  "@deliveriesCashTaken": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceLastOpened": "Opened {date}",
+  "@invoiceLastOpened": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceLastDownloaded": "Downloaded {date}",
+  "@invoiceLastDownloaded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceAmountLeft": "{amount} left",
+  "@invoiceAmountLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterExpected": "Should be in the drawer: {amount}",
+  "@counterExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "counterCounted": "Counted: {amount}",
+  "@counterCounted": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "empTabReviews": "Reviews",
+  "empNoReviews": "No reviews yet",
+  "empAddReview": "Write a review",
+  "empReviewSaved": "Review saved",
+  "empReviewPeriod": "Period",
+  "empReviewPeriodHint": "Such as: Q4 2026",
+  "empReviewRating": "Rating",
+  "empReviewStars": "{n} of 5",
+  "@empReviewStars": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "empReviewStrengths": "What went well",
+  "empReviewImprovements": "What to improve",
+  "empReviewSeen": "The employee can read this in their file.",
+  "empAddDocument": "Add a document",
+  "empDocSaved": "Document added",
+  "empDocScan": "Scan a paper",
+  "empDocScanHint": "The pages become one PDF",
+  "empDocFile": "Choose a file",
+  "empDocFileHint": "PDF or picture, up to 10 MB",
+  "empDocTitle": "Name of the document",
+  "empDocKind": "Kind",
+  "empDocExpires": "Valid until (optional)",
+  "empDocValidUntil": "Valid until {date}",
+  "@empDocValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "empDocEnded": "Ended on {date}",
+  "@empDocEnded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "empDocReadyPdf": "PDF ready · {size} MB",
+  "@empDocReadyPdf": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "empDocReadyPhoto": "Picture ready · {size} MB",
+  "@empDocReadyPhoto": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "empDocNotKept": "Raqimo does not keep the file on this phone.",
+  "empDocTooLarge": "This file is larger than 10 MB. Choose a smaller one.",
+  "empDocWrongKind": "Choose a PDF, JPG, PNG or WebP file.",
+  "empDocScanUnavailable": "This phone cannot scan papers. Choose a photo or a file instead.",
+  "empDocReadError": "Couldn't read this file. Try another one.",
+  "empNoShift": "No shift",
+  "shiftsTitle": "Shifts",
+  "shiftsRowHint": "Working hours and days",
+  "shiftsLoadError": "Couldn't load the shifts",
+  "shiftsEmptyTitle": "No shifts yet",
+  "shiftsEmptyBody": "Add the working hours, then put people on them from their file.",
+  "shiftAdd": "Add a shift",
+  "shiftEdit": "Change the shift",
+  "shiftName": "Name",
+  "shiftNameHint": "Such as: Morning",
+  "shiftStart": "Starts",
+  "shiftEnd": "Ends",
+  "shiftNextDay": "Ends the next day",
+  "shiftDays": "Working days",
+  "shiftEveryDay": "Every day",
+  "shiftGrace": "Minutes allowed before late",
+  "shiftSaved": "Shift saved",
+  "shiftDelete": "Delete this shift",
+  "shiftDeleteConfirm": "People on this shift stay in the team, without a shift.",
+  "shiftDeleted": "Shift deleted",
+  "budgetsTitle": "Budgets",
+  "budgetsHint": "A limit for each month",
+  "budgetsLoadError": "Couldn't load the budgets",
+  "budgetsEmptyTitle": "Set a limit for the month",
+  "budgetsEmptyBody": "Raqimo shows what is left while you write an expense, and warns you before you pass it.",
+  "budgetAdd": "Add a budget",
+  "budgetAll": "All spending",
+  "budgetFor": "Budget for",
+  "budgetAmount": "Limit for a month",
+  "budgetWarnAt": "Warn me when",
+  "budgetWarnUsed": "{percent} is used",
+  "@budgetWarnUsed": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOn": "Budget is on",
+  "budgetOff": "Off",
+  "budgetLeft": "{amount} left",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "{amount} over",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSpentOf": "Spent {spent} of {limit}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPace": "At this pace: {amount} by the end of the month",
+  "@budgetPace": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsWithout": "Spending without a budget",
+  "budgetsWithoutHint": "This month",
+  "budgetDelete": "Delete this budget?",
+  "budgetDeleteBody": "Your expenses stay. Raqimo stops warning you about this limit.",
+  "budgetAfterFine": "{name}: {amount} left after this",
+  "@budgetAfterFine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAfterNear": "{name} is almost used: {amount} left after this",
+  "@budgetAfterNear": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAfterOver": "{name} goes over its budget by {amount}",
+  "@budgetAfterOver": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "schedTitle": "Repeating invoices",
+  "schedHint": "Made for you on their day",
+  "schedLoadError": "Couldn't load the repeating invoices",
+  "schedEmptyTitle": "No repeating invoices",
+  "schedEmptyBody": "Open an invoice you send often and choose Repeat this invoice.",
+  "schedRepeat": "Repeat this invoice",
+  "schedSame": "Same customer, lines and prices as {number}. Total now: {amount}.",
+  "@schedSame": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "schedName": "Name for you",
+  "schedNameHint": "Such as: Monthly care",
+  "schedFirst": "Next invoice on",
+  "schedLast": "Until (optional)",
+  "schedDue": "Customer has to pay",
+  "schedDueSame": "The same day",
+  "schedDueDays": "{n, plural, one{Within 1 day} other{Within {n} days}}",
+  "@schedDueDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "schedDraft": "Let me check each one first",
+  "schedNotSent": "Raqimo makes the invoice and tells you. You share it with the customer.",
+  "schedNoAnswer": "No answer came back. Look at Repeating invoices before you try again.",
+  "schedSaved": "It repeats from {date}",
+  "@schedSaved": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "schedNext": "Next on {date}",
+  "@schedNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "schedEveryN": "{every} (× {n})",
+  "@schedEveryN": {
+    "placeholders": {
+      "every": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "schedFailed": "The last invoice could not be made. Raqimo tries again every day.",
+  "schedMade": "Made so far",
+  "schedNoneMade": "None yet",
+  "schedLines": "What is on it",
+  "schedStop": "Stop",
+  "schedGoOn": "Start again",
+  "schedStopped": "Stopped. No new invoice is made.",
+  "schedStarted": "It repeats again",
+  "schedDelete": "Delete this repeating invoice?",
+  "schedDeleteBody": "The invoices it already made stay.",
+  "schedDeleted": "Deleted",
+  "remTitle": "Payment reminders",
+  "remHint": "Sent to customers who have not paid",
+  "remLoadError": "Couldn't load the reminders",
+  "remSwitch": "Remind customers automatically",
+  "remReal": "These messages go to your real customers, with the invoice link, while an invoice is not paid.",
+  "remAskTitle": "Write to real customers?",
+  "remAskBody": "From today Raqimo writes by {channels} to every customer with an unpaid invoice on the days you chose. You can turn it off at any time.",
+  "@remAskBody": {
+    "placeholders": {
+      "channels": {
+        "type": "String"
+      }
+    }
+  },
+  "remAskYes": "Turn on",
+  "remDays": "When",
+  "remDaysHint": "Up to 8 days, counted from the due date",
+  "remBefore": "{n, plural, one{1 day before} other{{n} days before}}",
+  "@remBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "remOnDay": "On the due day",
+  "remAfter": "{n, plural, one{1 day late} other{{n} days late}}",
+  "@remAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "remHow": "How",
+  "remEmail": "E-mail",
+  "remWhatsappSetup": "WhatsApp needs a number and a message approved by Meta. Neither is chosen for reminders yet.",
+  "remLanguage": "Language of the message",
+  "remLog": "What was sent",
+  "remLogEmpty": "No reminders yet",
+  "remSent": "Sent",
+  "remFailed": "Not sent",
+  "remWaiting": "Waiting",
+  "remNoEmail": "No e-mail",
+  "remNoPhone": "No phone",
+  "remSkipped": "Skipped",
+  "schedUntil": "until {date}",
+  "@schedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "flowTitle": "My workflows",
+  "flowTabList": "Workflows",
+  "flowTabLog": "Activity",
+  "flowLoadError": "We could not load your workflows",
+  "flowLogError": "We could not load the activity",
+  "flowRunError": "We could not load this run",
+  "flowIntro": "What Raqimo does by itself, and where it stops to ask you.",
+  "flowWhatSale": "A customer orders in a chat. Raqimo checks price and stock, keeps the item, asks you and makes the order.",
+  "flowWhatGet": "Something is running out. Raqimo works out how many to buy, from whom and by when.",
+  "flowWhatCost": "A subscription, rent or domain is coming up. Keep it or stop it before you pay.",
+  "flowWhatBack": "A regular customer is due to buy again. Raqimo writes only to people who agreed to offers.",
+  "flowWhatBrief": "One message in the morning: what waits, what is late, what to prepare.",
+  "flowWhatAds": "One post idea a week from your real best sellers. You publish it.",
+  "flowWhatSeason": "Ramadan, Eid, back to school: a reminder three weeks early, with a draft post.",
+  "flowWhatGrow": "Tells you when the next weeks are full, before you promise more work.",
+  "flowWhatCare": "Complaints and questions the AI is not sure about go to the right person.",
+  "flowWhatPaid": "Reminders for late invoices and payment links.",
+  "flowWhatSetup": "A won deal starts its project and first tasks.",
+  "flowWhatTeam": "Tasks, shifts, leave and who is free.",
+  "flowWhatTill": "Sales at the counter, shifts and returns.",
+  "flowWhatKitchen": "Orders move from new to ready on one screen.",
+  "flowAuto": "By itself",
+  "flowAsks": "Asks you",
+  "flowOff": "Off",
+  "flowAutoUpTo": "By itself up to {amount}",
+  "@flowAutoUpTo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "flowBuiltIn": "Set from their own page",
+  "flowYouDecide": "You decide: {step}",
+  "@flowYouDecide": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "flowMonth": "{count} in 30 days",
+  "@flowMonth": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "flowMonthWaiting": "{count} waiting",
+  "@flowMonthWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "flowMonthFailed": "{count} need you",
+  "@flowMonthFailed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "flowMonthNone": "Not used in 30 days",
+  "flowNeedYou": "{count, plural, =1{1 run could not finish} other{{count} runs could not finish}}",
+  "@flowNeedYou": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flowNeedYouBody": "See what happened",
+  "flowStopAll": "Stop everything",
+  "flowStartAll": "Start again",
+  "flowStopAsk": "Stop all workflows?",
+  "flowStopBody": "Nothing new starts until you turn them on again. What already waits for you stays in Waiting for you.",
+  "flowKeep": "Keep running",
+  "flowStopped": "Everything is stopped",
+  "flowStoppedBody": "Nothing new starts. The AI still answers questions in chats.",
+  "flowStoppedDone": "Stopped. Nothing new starts.",
+  "flowStartedDone": "Workflows are running again.",
+  "flowSaved": "Saved",
+  "flowSteps": "Steps",
+  "flowHow": "How it runs",
+  "flowAskMe": "Ask me",
+  "flowAskMeBody": "Raqimo prepares, you say yes.",
+  "flowOffBody": "Raqimo does nothing here.",
+  "flowAutoSale": "Order or quotation, and the reply, up to a limit you set.",
+  "flowAutoGet": "Makes the purchase order up to a limit you set. You send it.",
+  "flowAutoAds": "Writes the draft. You publish it.",
+  "flowAutoSeason": "Writes the draft and adds the task. You publish it.",
+  "flowAutoBack": "Messages only customers who agreed to offers. For others it adds a follow-up.",
+  "flowAutoOther": "No question needed.",
+  "flowLimit": "Without asking, up to",
+  "flowLimitHint": "Anything bigger still asks you.",
+  "flowLimitNone": "Set a limit. Without one, Raqimo still asks you every time.",
+  "flowHold": "Keep the item for the customer",
+  "flowHoldUsual": "The usual time",
+  "flowMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@flowMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flowHours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@flowHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flowDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@flowDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flowPath": "When a customer says yes",
+  "flowPathQuote": "Quotation first",
+  "flowPathOrder": "Order from stock",
+  "flowPharmacy": "In a pharmacy the pharmacist checks every order.",
+  "flowAll": "All",
+  "flowRunWaiting": "Waiting",
+  "flowRunRunning": "Running",
+  "flowRunDone": "Finished",
+  "flowRunStopped": "Replaced",
+  "flowRunFailed": "Needs you",
+  "flowLogEmpty": "Nothing here yet",
+  "flowLogEmptyBody": "When a workflow runs, every step shows up here.",
+  "flowLogNoneFailed": "Nothing needs you",
+  "flowMore": "Show more",
+  "flowAnswer": "Answer now",
+  "flowOpenOrder": "Open the order",
+  "flowOpenQuote": "Open the quotation",
+  "flowOpenProduct": "Open the product",
+  "flowOpenCustomer": "Open the customer",
+  "flowOpenExpenses": "Open the expenses",
+  "flowOpenChat": "Open the chat",
+  "flowSkipped": "Not needed",
+  "flowOutOrder": "Order made",
+  "flowOutQuote": "Quotation made",
+  "flowOutNoStock": "Not enough stock",
+  "flowOutSold": "Sold before the answer",
+  "flowOutRefused": "Refused",
+  "flowOutNobody": "Nobody answered",
+  "flowOutPurchase": "Purchase order ready",
+  "flowOutEnough": "Enough already",
+  "flowOutKept": "Kept",
+  "flowOutStopped": "Stopped",
+  "flowOutMessaged": "Message sent",
+  "flowOutFollowUp": "Follow-up added",
+  "flowOutDraft": "Draft ready",
+  "flowOutTask": "Task added",
+  "flowOutTold": "You were told",
+  "flowOutReplaced": "Customer changed the order",
+  "flowOutError": "Could not finish",
+  "liveTitle": "Live view",
+  "liveLoadError": "We could not load the live view",
+  "liveNeeds": "{count, plural, =0{Nothing needs a person} =1{1 thing needs a person} other{{count} things need a person}}",
+  "@liveNeeds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liveCheckedAt": "Checked at {time}",
+  "@liveCheckedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveOld": "No connection. This is how it was at {time}.",
+  "@liveOld": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "liveExample": "Example",
+  "liveExampleBody": "These are not your numbers. Your first message, order or invoice replaces them by itself.",
+  "liveMoves": "Last 24 hours",
+  "liveMovesEmpty": "Nothing moved in the last 24 hours.",
+  "liveNew": "New",
+  "liveClear": "Clear",
+  "liveChat": "Chats",
+  "liveApproval": "Approvals",
+  "liveStock": "Stock",
+  "livePacking": "Packing",
+  "liveKitchen": "Kitchen",
+  "liveQuote": "Quotations",
+  "liveWorkshop": "Workshop",
+  "liveWork": "Projects",
+  "liveDelivery": "Delivery",
+  "liveMoney": "Money",
+  "liveToAnswer": "to answer",
+  "liveToDecide": "to decide",
+  "liveReserved": "reserved for customers",
+  "livePackingNow": "being prepared",
+  "liveCooking": "being cooked",
+  "liveOpenQuotes": "open",
+  "liveQuoteNeed": "to read and send",
+  "liveMaking": "being made",
+  "liveRunning": "running",
+  "liveLate": "late",
+  "liveOnTheWay": "on the way",
+  "liveNotDelivered": "not delivered",
+  "liveToCollect": "to collect",
+  "liveOverdue": "overdue",
+  "liveOfAll": "{need} {word}",
+  "@liveOfAll": {
+    "placeholders": {
+      "need": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "postsTitle": "Posts and comments",
+  "postsTabComments": "Comments",
+  "postsTabResults": "Results",
+  "postsLoadError": "We could not load your pages",
+  "postsNoPages": "No page is connected",
+  "postsNoPagesBody": "Connect a Facebook page or an Instagram account to see its comments and results here.",
+  "postsConnect": "Connect Meta",
+  "postsConnectAgain": "Connect Meta again",
+  "postsGapComments": "Meta has not allowed Raqimo to read and answer comments on {names} yet. Connect Meta again and allow comments.",
+  "@postsGapComments": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "postsGapNumbers": "Likes and followers are here. For views and reach on {names}, connect Meta again and allow insights.",
+  "@postsGapNumbers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "postsGapPosts": "Meta has not allowed Raqimo to read the posts of {names} yet. Connect Meta again and allow everything it asks for.",
+  "@postsGapPosts": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "postsGapOther": "Meta did not answer for {names}. The numbers can be old.",
+  "@postsGapOther": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "postsPermission": "Missing permission: {name}",
+  "@postsPermission": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cmtWho": "Who answers comments",
+  "cmtOff": "Off",
+  "cmtSuggest": "Suggest",
+  "cmtAuto": "Automatic",
+  "cmtOffBody": "Your team answers.",
+  "cmtSuggestBody": "Raqimo writes, you send.",
+  "cmtAutoBody": "Raqimo answers in public by itself. Complaints, and anything it is not sure of, wait for you.",
+  "cmtAutoAsk": "Let Raqimo answer by itself?",
+  "cmtAutoAskBody": "Its answers go under the comments of {name}, where everybody reads them.",
+  "@cmtAutoAskBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cmtAutoYes": "Yes, automatic",
+  "cmtWaiting": "Waiting",
+  "cmtAnswered": "Answered",
+  "cmtAll": "All",
+  "cmtError": "We could not load the comments",
+  "cmtNoneWaiting": "No comment is waiting",
+  "cmtNone": "No comments yet",
+  "cmtNoneBody": "New comments from Facebook and Instagram appear here by themselves.",
+  "cmtClosed": "Comments are not connected yet",
+  "cmtSomeone": "Someone",
+  "cmtNoText": "(a picture or sticker)",
+  "cmtHidden": "Hidden",
+  "cmtDraftReady": "Answer ready to check",
+  "cmtWorking": "Raqimo is answering",
+  "cmtNoAnswerNeeded": "No answer needed",
+  "cmtReplyTo": "Answer {name}",
+  "@cmtReplyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cmtYourAnswer": "Your answer",
+  "cmtAiWrote": "Raqimo wrote this. Nothing is sent yet.",
+  "cmtPublic": "Answer in public",
+  "cmtWriteForMe": "Write it for me",
+  "cmtWriteAnother": "Write another",
+  "cmtHide": "Hide",
+  "cmtShow": "Show",
+  "cmtOpenPost": "Open post",
+  "cmtSent": "Your answer is under the comment.",
+  "cmtHiddenDone": "The comment is hidden.",
+  "cmtShownDone": "The comment is visible again.",
+  "cmtOlder": "Older comments",
+  "cmtWhyNumber": "It has a number Raqimo could not find in your prices. Check it first.",
+  "cmtWhyLink": "It has a link that is not your website. Check it first.",
+  "cmtWhyAddress": "It has an email address. Check it first.",
+  "cmtWhyLong": "It is long for a comment. Shorten it if you like.",
+  "cmtWhyUnsure": "Meta did not confirm. Look at the post before you send.",
+  "cmtWhyPermission": "Meta did not allow Raqimo to answer comments yet. Connect Meta again.",
+  "cmtWhyReview": "Meta has not approved this for Raqimo yet. Answer in the Facebook or Instagram app for now.",
+  "cmtWhyToken": "The Meta connection ended. Connect Meta again.",
+  "cmtWhyRefused": "Meta refused it. Try again later.",
+  "resDays": "{count} days",
+  "@resDays": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "resFollowers": "{count} followers",
+  "@resFollowers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "resPages": "Your pages",
+  "resPosts": "Posts",
+  "resNothing": "Nothing was posted in the last {count} days.",
+  "@resNothing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "resNothingBody": "Choose a longer period, or publish something new.",
+  "resViews": "Views",
+  "resReach": "People reached",
+  "resLikes": "Likes",
+  "resComments": "Comments",
+  "resShares": "Shares",
+  "resSaves": "Saves",
+  "resClicks": "Clicks",
+  "resFollows": "New followers",
+  "resUnknown": "A dash means Meta has not shared the number.",
+  "resLearn": "What the numbers say",
+  "resNewest": "Newest",
+  "resBest": "Best",
+  "resLessonBest": "“{post}” got {times} times the reactions of your average post. Make more like it.",
+  "@resLessonBest": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      },
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "resLessonReels": "Your Reels get more reactions than your pictures.",
+  "resLessonPictures": "Your pictures get more reactions than your Reels.",
+  "resLessonRate": "Out of 100 views, {count} lead to a reaction.",
+  "@resLessonRate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "resNoText": "No text",
+  "resPost": "Post results",
+  "resReel": "Reel results",
+  "resStory": "Story results",
+  "postsTabPosts": "Posts",
+  "pubNew": "New post",
+  "pubEdit": "Change the post",
+  "pubError": "The posts could not be loaded",
+  "pubNone": "No posts yet",
+  "pubNoneBody": "Write once, post to Facebook and Instagram together.",
+  "pubStDraft": "Draft",
+  "pubStScheduled": "Planned",
+  "pubStPublishing": "Publishing",
+  "pubStPublished": "Published",
+  "pubStPartly": "Partly published",
+  "pubStFailed": "Not published",
+  "pubByAi": "Written by Raqimo",
+  "pubGoesOut": "Goes out {when}",
+  "@pubGoesOut": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pubSuggested": "Suggested day: {day}",
+  "@pubSuggested": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "pubPreparing": "Facebook and Instagram are preparing it. This can take some minutes.",
+  "pubOnPage": "Published",
+  "pubPagePreparing": "Being prepared",
+  "pubPageFailed": "Not published",
+  "pubPageGone": "A page that is not connected any more",
+  "pubOpen": "Open",
+  "pubNow": "Publish now",
+  "pubTryAgain": "Try again",
+  "pubNowAsk": "Publish this post now?",
+  "pubNowAskBody": "Everyone can see it on {pages}.",
+  "@pubNowAskBody": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "pubDeleteAsk": "Delete this post?",
+  "pubDeleteBody": "It is not on your pages yet.",
+  "pubDeleted": "The post is deleted.",
+  "pubIsOut": "Your post is on your pages.",
+  "pubIsPreparing": "Meta is preparing it. Raqimo tells you when it is out.",
+  "pubIsPlanned": "Planned for {when}.",
+  "@pubIsPlanned": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pubIsSaved": "Saved as a draft. Nothing is published yet.",
+  "pubIsNotOut": "It did not go out everywhere. See why.",
+  "pubKindPost": "Post",
+  "pubKindReel": "Reel",
+  "pubKindStory": "Story",
+  "pubKindPostHint": "A picture or text in the feed",
+  "pubKindReelHint": "A tall video, 3 to 90 seconds",
+  "pubKindStoryHint": "A picture, or a video up to 60 seconds. Gone after 24 hours.",
+  "pubPickPicture": "Choose a picture",
+  "pubPickVideo": "Choose a video",
+  "pubPickMedia": "Choose a picture or video",
+  "pubChange": "Choose another",
+  "pubRemoveMedia": "Remove",
+  "pubPictureTooLarge": "This picture is too large.",
+  "pubGetting": "Getting the file from your phone. From iCloud this can take a while.",
+  "pubShrinking": "Getting the video ready: {percent}",
+  "@pubShrinking": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "pubUploading": "Uploading: {percent}. You can lock the phone.",
+  "@pubUploading": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "pubUploaded": "The video is uploaded",
+  "pubUploadTitle": "Uploading your video",
+  "pubStuckOffline": "The upload stopped: there is no connection.",
+  "pubStuck": "The video could not be uploaded.",
+  "pubStuckUnreadable": "This phone could not prepare the video. Try another one.",
+  "pubTooShort": "The video must be at least 3 seconds.",
+  "pubTooLong": "The video can be up to 90 seconds. Cut it first.",
+  "pubTooBig": "The video is larger than 50 MB, also after making it smaller. Cut it first.",
+  "pubUnreadable": "This file can not be read. Try another one.",
+  "pubCover": "Cover",
+  "pubCoverHint": "Move to choose the picture people see first.",
+  "pubCaption": "Text",
+  "pubCaptionHint": "What do you want to say?",
+  "pubStoryNoText": "A Story goes out without text.",
+  "pubLinkToo": "With the link {link}",
+  "@pubLinkToo": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "pubWhere": "Where",
+  "pubWhen": "When",
+  "pubWhenNow": "Now",
+  "pubWhenLater": "Later",
+  "pubDay": "Day",
+  "pubTime": "Time",
+  "pubPublish": "Publish",
+  "pubPlan": "Plan it",
+  "pubSaveDraft": "Save as a draft",
+  "pubPreview": "Preview",
+  "pubDraftOnly": "You can save a draft. The owner or an admin adds the picture and publishes it.",
+  "pubNoPage": "Choose where it goes.",
+  "pubEmpty": "Write something or choose a picture.",
+  "pubReelNeedsVideo": "A Reel needs a video.",
+  "pubStoryNeedsMedia": "A Story needs a picture or a video.",
+  "pubVideoInPost": "A video goes out as a Reel or a Story. Choose one above.",
+  "pubInstagramPicture": "Instagram needs a picture. Add one, or turn Instagram off.",
+  "pubStoryTooLong": "A Story can be up to 60 seconds. Post this video as a Reel.",
+  "pubFacebookTall": "Facebook takes only a tall 9:16 video of at least 540 × 960. Turn Facebook off, or use a tall video.",
+  "pubTimePassed": "Choose a time that is still to come.",
+  "pubNotTall": "This video is not tall. Instagram shows empty space around it.",
+  "pubLeaveAsk": "Leave this post?",
+  "pubLeaveBody": "What you changed is not saved.",
+  "pubLeave": "Leave",
+  "pubStay": "Stay",
+  "pubBack": "The app was closed while you made this post. Your video is uploaded. Look once more, then publish.",
+  "pubBackNoVideo": "The app was closed before your video was uploaded. Your text is here, choose the video again.",
+  "pubYourPage": "Your page",
+  "pubPlay": "Play or stop",
+  "flowOpenPost": "Open the post",
+  "cardApptRequested": "Appointment request",
+  "cardApptConfirmed": "Appointment confirmed",
+  "cardApptDeclined": "Appointment declined",
+  "cardApptCancelled": "Appointment cancelled",
+  "cardApptConfirm": "Confirm it in Messenger",
+  "cardHiddenMine": "You sent a card in {app}",
+  "@cardHiddenMine": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardHiddenTheirs": "A card from {app}",
+  "@cardHiddenTheirs": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardHiddenBody": "Like an appointment. {app} does not share what is in it.",
+  "@cardHiddenBody": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardOpenIn": "Open {app}",
+  "@cardOpenIn": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardBlocked": "Your account is fine. Meta has not approved Raqimo's messages yet, so answer this customer in {app} for now.",
+  "@cardBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardCopyOpen": "Copy the reply and open {app}",
+  "@cardCopyOpen": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardReplyCopied": "Reply copied. Paste it there.",
+  "shopCart": "The customer's cart",
+  "shopPriceChanged": "Your price has changed since. The order uses today's price.",
+  "shopPriceNow": "Today {price}",
+  "@shopPriceNow": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shopMakeOrder": "Make it an order",
+  "shopInvoice": "Open the invoice",
+  "shopAsked": "Asked about this product",
+  "shopSendProducts": "Send products",
+  "shopSendOrder": "Send an order",
+  "shopSendCount": "Send {count} of {max}",
+  "@shopSendCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "shopNoPrice": "No price",
+  "shopNoProducts": "No products yet. Add them first, then send them from any chat.",
+  "shopNoOrders": "This customer has no orders yet. Make one first, then it shows here.",
+  "shopLine": "A line above them (optional)",
+  "shopHowCards": "They go as cards side by side, each with its price.",
+  "shopHowPictures": "Each one goes as a picture with its price.",
+  "shopHowCatalogue": "They go as WhatsApp products: the customer can fill a cart and send it to you.",
+  "shopHowOrder": "The customer gets the items, the total and where the order is now.",
+  "shopNotSentYet": "No connection. Send it again: the customer gets it once.",
+  "chanTitle": "Channels",
+  "chanError": "Couldn't load the channels",
+  "chanEmptyBody": "Connect WhatsApp, Messenger or Instagram once. Every chat then lands in Raqimo.",
+  "chanAskOwner": "Ask the owner to connect WhatsApp, Messenger or Instagram.",
+  "chanNotReady": "Raqimo is still setting up the link with Meta. The button to connect appears here.",
+  "chanConnect": "Connect with Meta",
+  "chanAdd": "Add a channel",
+  "chanBrowser": "Opens Raqimo in your browser, because Meta asks you to sign in there.",
+  "chanWorks": "Connected",
+  "chanBroken": "Needs attention",
+  "chanDisconnected": "This channel is disconnected, so new messages do not arrive. Connect it again to bring it back.",
+  "chanSignedOut": "The sign-in to Meta has run out. Connect again.",
+  "chanPermission": "Raqimo is missing a permission for this account. Connect again and allow everything Meta asks.",
+  "chanLocked": "Meta has locked this account. Open it in Meta to see why.",
+  "chanNotRegistered": "WhatsApp does not know this number yet. Connect it again.",
+  "chanTrouble": "Meta reported a problem with this channel.",
+  "chanTestNumber": "This is Meta's free test number: it sends only 5 messages a day. Connect your own number to remove the limit.",
+  "chanAi": "Raqimo AI",
+  "chanAiNotReady": "Not available on the server yet",
+  "chanAiOff": "Off",
+  "chanAiOffHint": "Your team answers everything.",
+  "chanAiSuggest": "Suggests",
+  "chanAiSuggestHint": "It writes a reply and a person sends it.",
+  "chanAiAuto": "Answers by itself",
+  "chanAiAutoHint": "It answers when it is sure. Complaints and unknown prices go to your team.",
+  "chanWords": "What it should know (optional)",
+  "chanWordsHint": "Opening hours, delivery areas, what it must never promise",
+  "chanSaved": "Saved",
+  "chanQuestions": "First questions",
+  "chanQuestionsHint": "What a new customer can tap",
+  "chanQuestionsBody": "A new customer sees these when they open the chat and taps one instead of typing.",
+  "chanQuestion": "Question {number}",
+  "@chanQuestion": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "chanSuggested": "Use Raqimo's suggestions",
+  "chanSaveMeta": "Save on Meta",
+  "chanQuestionsSaved": "Saved on Meta",
+  "chanQuestionsGone": "Removed from Meta",
+  "chanCatalogue": "WhatsApp catalogue",
+  "chanCatalogueHint": "Customers fill a cart inside WhatsApp",
+  "chanCatalogueBody": "With a catalogue, a customer opens your product inside WhatsApp, fills a cart and sends you the order. Without one, products go as pictures.",
+  "chanProductsReady": "{ready} of {all} products are ready",
+  "@chanProductsReady": {
+    "placeholders": {
+      "ready": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "chanNoPicture": "Without a picture: {count}",
+  "@chanNoPicture": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chanNoPrice": "Without a price: {count}",
+  "@chanNoPrice": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chanStep1": "1. In Meta Commerce Manager, make a catalogue. As its data source, choose a scheduled list and paste the address of your products.",
+  "chanStep2": "2. In WhatsApp Manager, connect the catalogue to this number. Then put the catalogue number here.",
+  "chanCopyAddress": "Copy the address of my products",
+  "chanCopied": "Address copied",
+  "chanOpenManager": "Open Commerce Manager",
+  "chanCatalogueNumber": "Catalogue number",
+  "chanCatalogueShown": "Show it on my WhatsApp profile",
+  "chanCatalogueSaved": "Saved. Products now open inside WhatsApp.",
+  "chanCatalogueStop": "Stop using the catalogue",
+  "chanCatalogueOff": "Off. Products go as pictures.",
+  "adsTitle": "Ads and results",
+  "adsError": "Couldn't load the results",
+  "adsNotConnected": "Connect Meta to see what your ads cost and bring.",
+  "adsNoPermission": "Raqimo can't see your ads yet. Connect Meta again and, when it asks, choose your ad account too.",
+  "adsNone": "No ad ran in this period.",
+  "adsSpent": "Spent",
+  "adsLeads": "Leads from forms",
+  "adsChats": "Chats started",
+  "adsClicks": "Clicks",
+  "adsCost": "Cost per lead",
+  "adsCampaigns": "Campaigns",
+  "adsSources": "New customers by channel",
+  "adsUnknownSource": "Not set",
+  "adsQualified": "{count} qualified",
+  "@adsQualified": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "adsWon": "{amount} won",
+  "@adsWon": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adsNewCustomers": "New customers: {count}",
+  "@adsNewCustomers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "adsNoCustomers": "No new customers in the last {days} days",
+  "@adsNoCustomers": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "crmSrcFacebookAds": "Facebook ads",
+  "crmSrcInstagramAds": "Instagram ads",
+  "accTitle": "Accounts",
+  "accError": "Your accounts did not open",
+  "accRole": "Only the owner, admins and the accountant see the accounts.",
+  "accOffTitle": "Turn on your accounts",
+  "accOffBody": "Raqimo reads this year's invoices, payments, expenses and stock, and writes the accounts. They stay as they are.",
+  "accOffGo": "Turn on",
+  "accOffNote": "Before you send anything to the tax authority, let your accountant check it.",
+  "accTabNow": "Overview",
+  "accTabReports": "Reports",
+  "accTabJournal": "Journal",
+  "accTabClose": "Closing",
+  "accSaved": "No connection. Saved copy from {time}.",
+  "@accSaved": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "accProblems": "{n} documents are not in the accounts yet. Raqimo tries again every day.",
+  "@accProblems": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "accPeriod": "Period",
+  "accMonth": "Month",
+  "accQuarter": "Quarter",
+  "accYear": "Year",
+  "accOwn": "Choose the days",
+  "accEarlier": "Earlier",
+  "accLater": "Later",
+  "accProfitNow": "Profit in this period",
+  "accLossNow": "Loss in this period",
+  "accBetter": "{amount} better than the period before",
+  "@accBetter": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accWorse": "{amount} less than the period before",
+  "@accWorse": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accNothing": "Nothing was recorded in this period.",
+  "accMoney": "Money you have",
+  "accCustomers": "Customers owe you",
+  "accSuppliers": "You owe suppliers",
+  "accSuppliersOld": "You have owed suppliers {amount} for more than 90 days",
+  "@accSuppliersOld": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accVatPay": "VAT to pay",
+  "accVatBack": "VAT to get back",
+  "accVat": "VAT",
+  "accVatSales": "VAT on sales",
+  "accVatBuys": "VAT on purchases",
+  "accFine": "The books balance.",
+  "accNotFine": "The books do not balance. Do not use these numbers yet.",
+  "accWarn": "This report does not add up. Do not use it yet.",
+  "accProfitLoss": "Profit and loss",
+  "accBalance": "Balance sheet",
+  "accCash": "Cash flow",
+  "accTrial": "Trial balance",
+  "accRowIncome": "Income",
+  "accRowTotalIncome": "Total income",
+  "accRowGoods": "Cost of what was sold",
+  "accRowTotalGoods": "Total cost",
+  "accRowGross": "Profit before expenses",
+  "accRowExpenses": "Expenses",
+  "accRowTotalExpenses": "Total expenses",
+  "accRowProfit": "Profit",
+  "accRowLoss": "Loss",
+  "accRowHas": "What the business has",
+  "accRowTotal": "Total",
+  "accRowOwes": "What it owes",
+  "accRowTotalOwed": "Total owed",
+  "accRowShare": "The owner's share",
+  "accRowTotalShare": "Total before this year's profit",
+  "accRowOpenProfit": "Profit of the open year",
+  "accRowOwedShare": "Owed + the owner's share",
+  "accRowCashStart": "Money at the start",
+  "accRowCashEnd": "Money at the end",
+  "accCashOpening": "Already there",
+  "accCashCustomers": "From customers",
+  "accCashRefunds": "Refunds to customers",
+  "accCashSalaries": "Salaries",
+  "accCashSuppliers": "To suppliers",
+  "accCashExpenses": "Other expenses",
+  "accCashTaxes": "Taxes",
+  "accCashInvesting": "Equipment and furniture",
+  "accCashFinancing": "Owner and loans",
+  "accFromInvoice": "Invoice",
+  "accFromPayment": "Payment",
+  "accFromReturn": "Return",
+  "accFromExpense": "Expense",
+  "accFromExpensePaid": "Bill paid",
+  "accFromStock": "Stock",
+  "accFromOrder": "Goods",
+  "accFromStockOpen": "First stock",
+  "accFromOpening": "Opening",
+  "accFromManual": "By hand",
+  "accFromSpread": "Monthly share",
+  "accFromYear": "Year",
+  "accReversal": "Reversal",
+  "accThis": "This period",
+  "accBefore": "Before",
+  "accAmount": "Amount",
+  "accBeforeWas": "Before: {amount}",
+  "@accBeforeWas": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accStart": "Start",
+  "accDebit": "Debit",
+  "accCredit": "Credit",
+  "accEnd": "End",
+  "accAccount": "Account",
+  "accMonthOne": "Month",
+  "accFrom": "From",
+  "accTo": "To",
+  "accState": "State",
+  "accNo": "No.",
+  "accDate": "Date",
+  "accType": "Type",
+  "accWords": "Description",
+  "accAccountNo": "Account no.",
+  "accBy": "Written by",
+  "accBalanceIs": "Balance {amount}",
+  "@accBalanceIs": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accNoMoves": "No movements in this period.",
+  "accMore": "Show more",
+  "accShown": "{n} of {total}",
+  "@accShown": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "accEntry": "Entry {n}",
+  "@accEntry": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "accByRaqimo": "Written by Raqimo",
+  "accByPerson": "Written by {name}",
+  "@accByPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accOpenInvoice": "Open the invoice",
+  "accOpenOrder": "Open the order",
+  "accOpenExpense": "See the expense",
+  "accGone": "This document was removed.",
+  "accSearch": "Search the journal",
+  "accReading": "Reading the whole period…",
+  "accNoEntries": "No entries in this period",
+  "accNoMatch": "No entry matches",
+  "accHand": "Write an entry, opening balances or close a year",
+  "accHandHint": "On the website for now",
+  "accBeforeClose": "Before you close {month}",
+  "@accBeforeClose": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "accNoClose": "No month to close now",
+  "accByRaqimoChecks": "Checked by Raqimo",
+  "accByYouChecks": "Only you can check",
+  "accOkBalance": "Debit equals credit in every entry",
+  "accBadBalance": "The books do not balance",
+  "accOkDocs": "Every document is in the accounts",
+  "accBadDocs": "{n} documents are not in the accounts",
+  "@accBadDocs": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "accOkCustomers": "What customers owe equals the unpaid invoices",
+  "accBadCustomers": "What customers owe does not match the invoices",
+  "accOkStock": "The stock account equals your stock",
+  "accBadStock": "The stock account does not match your stock",
+  "accNoCost": "{n} products in stock have no cost, so profit looks higher than it is",
+  "@accNoCost": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "accOtherCurrency": "{n} documents in another currency are not counted",
+  "@accOtherCurrency": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "accCountCash": "Count the cash. It should be",
+  "accLookBank": "Look at the bank and InstaPay. Together",
+  "accLookWallets": "Look at the wallets",
+  "accLookCards": "Card payments not in the bank yet",
+  "accLookBills": "Bills you have not paid yet",
+  "accNoOpening": "Raqimo does not know how much money you had on the first day, so cash and bank can look wrong. You can add it on the website.",
+  "accClose": "Close {month}",
+  "@accClose": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "accCloseAsk": "Close {month}?",
+  "@accCloseAsk": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "accCloseWhat": "After closing, nothing can be written in that month. A later change to one of its documents is counted in the first open month.",
+  "accClosed": "{month} is closed.",
+  "@accClosed": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "accMonths": "Months",
+  "accStLocked": "Year closed",
+  "accStClosed": "Closed",
+  "accStReady": "Ready to close",
+  "accStWaiting": "After the month before",
+  "accStNow": "Still running",
+  "accReopen": "Open {month} again",
+  "@accReopen": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "accReopenWhat": "The months after it open too, and reports you already sent may change.",
+  "accWhy": "Why (it is kept in the history)",
+  "accReopenGo": "Open again",
+  "accReopened": "It is open again.",
+  "accSend": "Send to my accountant",
+  "accSendHint": "One Excel file with 8 sheets",
+  "accThisPage": "This page only",
+  "accThisPageHint": "Excel: {name}",
+  "@accThisPageHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accPdf": "PDF to print",
+  "accShare": "Save or send",
+  "accMaking": "Preparing the file…",
+  "accMakingRead": "{n} of {total} entries",
+  "@accMakingRead": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "accFileSheets": "{sheets} sheets, {rows} rows, {size}",
+  "@accFileSheets": {
+    "placeholders": {
+      "sheets": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "accFilePages": "{pages} pages, {size}",
+  "@accFilePages": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "accPage": "Page {n} of {total}",
+  "@accPage": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "accFooter": "Created with Raqimo · raqmio.com",
+  "fileSaved": "File saved",
+  "fileNotSaved": "The file could not be saved. Try sharing it.",
+  "fileNotShared": "The file could not be shared. Please try again.",
+  "errorBooksNotReady": "Accounts are not ready on the server yet.",
+  "errorBooksOff": "Turn on the accounts first.",
+  "errorMonthNotOver": "A month can be closed when it is over.",
+  "errorBooksProblems": "Some documents are not in the accounts yet.",
+  "errorYearLocked": "This year is closed. Open the year first, on the website.",
+  "errorJournalChanged": "The journal changed while it was read. Please try again.",
+  "adsYouSpent": "You spent on ads",
+  "adsBrought": "That is what it brought: {clicks} clicks",
+  "@adsBrought": {
+    "placeholders": {
+      "clicks": {
+        "type": "String"
+      }
+    }
+  },
+  "cmtByPerson": "Your team",
+  "cmtSwipeReply": "Answer",
+  "cmtTab": "Comments {count}",
+  "@cmtTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cmtReplyLost": "We couldn't find that comment, so your answer was not sent.",
+  "pubList": "List",
+  "pubCalendar": "Calendar",
+  "pubDayNothing": "Nothing on this day",
+  "pubPlanDay": "Plan a post for this day",
+  "pubDayPosts": "{day}, posts: {count}",
+  "@pubDayPosts": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pubCopy": "Copy as a new post",
+  "pubSchedule": "Choose a time",
+  "pubOptions": "What to do with this post?",
+  "pubKept": "We kept this post for you. Go on where you stopped.",
+  "pubSeeMore": "See more",
+  "pubMore": "more",
+  "pubFromPhotos": "Choose from the phone",
+  "pubTakePhoto": "Take a photo",
+  "pubFilm": "Film a video",
+  "pubSource": "Where is it?",
+  "pubInstagramShape": "Instagram does not take a picture this tall or wide in a post. Choose it again and cut it to 4:5 or square.",
+  "pubCutTitle": "Adjust the picture",
+  "pubCutHint": "Drag the picture, or pinch to come closer.",
+  "pubCutWhole": "Whole",
+  "pubCutUse": "Use this picture",
+  "pubTrimTitle": "Choose the part",
+  "pubTrimUse": "Use this part",
+  "pubTrimPart": "From {from} to {to}",
+  "@pubTrimPart": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "pubTrimLength": "{length} of at most {limit} seconds",
+  "@pubTrimLength": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "pubSharedNo": "Only the owner or an admin can post photos and videos.",
+  "conTitle": "Offers and news",
+  "conHint": "Turn on only when the customer said yes. Order messages do not need this.",
+  "conYes": "Said yes · {day}",
+  "@conYes": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "conNo": "Said no · {day}",
+  "@conNo": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "conStop": "Wrote \"stop\" · {day}",
+  "@conStop": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "conNever": "Not asked yet",
+  "conStopAsk": "Did they say yes again?",
+  "conStopBody": "This customer wrote \"stop\". Turn offers on only when they told you that they want them again.",
+  "conStopYes": "They said yes",
+  "conSavedYes": "Saved: offers are welcome.",
+  "conSavedNo": "Saved: no offers.",
+  "conEmail": "Email",
+  "conInstagram": "Instagram",
+  "conMessenger": "Messenger",
+  "conWhatsApp": "WhatsApp",
+  "stsShare": "Share to WhatsApp Status",
+  "stsHint": "In WhatsApp choose My status. Only you can post it there. Raqimo copies the text, so you can paste it.",
+  "stsHintNoText": "In WhatsApp choose My status. Only you can post it there.",
+  "stsOpened": "Opened in WhatsApp",
+  "buyTitle": "Purchasing",
+  "buyTab": "To buy",
+  "buyOrders": "Orders",
+  "buySuppliers": "Suppliers",
+  "buyError": "Purchasing did not open",
+  "buyNone": "Nothing to buy now",
+  "buyNoneHint": "Raqimo watches what you sell and tells you here before something runs out.",
+  "buyToday": "Runs out today",
+  "buyDays": "{days, plural, =1{1 day left} other{{n} days left}}",
+  "@buyDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "buyFree": "{n} free to sell",
+  "@buyFree": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "buyNoSales": "no sales in the last 4 weeks",
+  "buyPerDay": "you sell about {n} a day",
+  "@buyPerDay": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "buyPerMonth": "you sell about {n} a month",
+  "@buyPerMonth": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "buyFrom": "{name} · arrives in about {days} days",
+  "@buyFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "buyNoSupplier": "No supplier saved for this product",
+  "buyPrepare": "Order {n}",
+  "@buyPrepare": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "buyOnOrder": "{n} already ordered",
+  "@buyOnOrder": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "poNone": "No purchase orders yet",
+  "poNoneHint": "Make one here, or say yes when Raqimo asks to buy something.",
+  "poNew": "New purchase order",
+  "poDraft": "Draft",
+  "poApproved": "Approved",
+  "poSent": "Sent to supplier",
+  "poPart": "Part arrived",
+  "poReceived": "Arrived",
+  "poCancelled": "Cancelled",
+  "poNoSupplier": "No supplier",
+  "poExpected": "Expected {day}",
+  "@poExpected": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "poLate": "Late since {day}",
+  "@poLate": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "poApprove": "Approve",
+  "poWaitsApproval": "The owner or an admin approves it first.",
+  "poWrite": "Write to supplier",
+  "poMarkSent": "Mark as sent",
+  "poMarkedSent": "Marked as sent",
+  "poArrived": "Count what arrived",
+  "poCancel": "Cancel the order",
+  "poCancelAsk": "Cancel this purchase order?",
+  "poCancelBody": "Raqimo does not tell the supplier. If you already sent it, call them.",
+  "poKeep": "Keep it",
+  "poLineArrived": "{n} of {all} arrived",
+  "@poLineArrived": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "poLineBad": "{n} damaged",
+  "@poLineBad": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "poItems": "What you ordered",
+  "poTotal": "Total",
+  "poReceipts": "Deliveries",
+  "poReceipt": "{good} into stock",
+  "@poReceipt": {
+    "placeholders": {
+      "good": {
+        "type": "String"
+      }
+    }
+  },
+  "poMessage": "Order {number}",
+  "@poMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rcvTitle": "What arrived?",
+  "rcvExpected": "{n} expected",
+  "@rcvExpected": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rcvGood": "Good",
+  "rcvBad": "Damaged",
+  "rcvHint": "Damaged pieces do not go to stock. What is missing stays expected.",
+  "rcvSave": "Add {n} to stock",
+  "@rcvSave": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rcvSaveBad": "Write down the damaged ones",
+  "rcvEmpty": "Say how many arrived.",
+  "rcvTooMany": "More than you ordered. Add the extra in Stock.",
+  "rcvExpiry": "Expiry date",
+  "rcvExpiryNeeded": "Choose the expiry date.",
+  "rcvDone": "Stock updated",
+  "rcvDamagedDone": "Damaged pieces written down",
+  "rcvTwice": "This delivery was already counted. Nothing was added twice.",
+  "rcvUnclear": "No answer yet. Try again: it is counted only once.",
+  "rcvLess": "Fewer",
+  "rcvMore": "More",
+  "nwpSupplier": "Supplier",
+  "nwpNoSupplier": "Not chosen yet",
+  "nwpAdd": "Add a product",
+  "nwpEmpty": "Add at least one product.",
+  "nwpLine": "Write how many and what one costs.",
+  "nwpQty": "How many",
+  "nwpCost": "Cost each",
+  "nwpDay": "Expected on",
+  "nwpSave": "Save as a draft",
+  "nwpSaved": "Saved as a draft. Nothing is ordered yet.",
+  "nwpUnclear": "No answer from the server. Look at your orders before you try again, so it is not saved twice.",
+  "nwpRemove": "Remove",
+  "supNone": "Add your first supplier",
+  "supNoneHint": "With their prices and delivery days, Raqimo can tell you when to order and what it costs.",
+  "supNew": "New supplier",
+  "supEdit": "Edit supplier",
+  "supName": "Name",
+  "supNameNeeded": "Write the supplier's name.",
+  "supContact": "Contact person",
+  "supPhone": "Phone",
+  "supEmail": "Email",
+  "supTerms": "Payment terms",
+  "supNoPhone": "No phone saved",
+  "supSells": "What they sell you",
+  "supSellsNone": "Add a product so Raqimo knows its cost and how long it takes.",
+  "supDays": "Days to arrive",
+  "supDaysOf": "arrives in {n} days",
+  "@supDaysOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "supProduct": "Price of a product",
+  "supSaved": "Saved",
+  "supOpenError": "This supplier did not open",
+  "poOpenError": "This order did not open",
+  "kitTitle": "Kitchen",
+  "kitNew": "New",
+  "kitCooking": "Cooking",
+  "kitReady": "Ready",
+  "kitStart": "Start cooking",
+  "kitDone": "It is ready",
+  "kitHand": "Handed over",
+  "kitMinutes": "{n} min",
+  "@kitMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kitNone": "No orders to cook",
+  "kitNoneHint": "A confirmed order shows here by itself.",
+  "kitEmpty": "Nothing here",
+  "kitLost": "No connection. New orders may be missing. Last checked {time}.",
+  "@kitLost": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kitError": "The kitchen could not open",
+  "aiChartName": "Name",
+  "aiChartAmount": "Amount",
+  "aiChartCount": "Quantity",
+  "aiChartExcel": "Table for Excel",
+  "aiChartFailed": "The file could not be made. Try again.",
+  "shortcutClockIn": "Clock in",
+  "shareWhat": "What is this photo?",
+  "shareReceipt": "Receipt for an expense",
+  "shareReceiptHint": "Raqimo reads the amount and the date.",
+  "sharePost": "New post",
+  "chatReplyNotSent": "Your answer was not sent. This chat does not accept it now."
 }

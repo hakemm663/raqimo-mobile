@@ -3,6 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -13,6 +15,7 @@ import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/utils/share_origin.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../workspace/presentation/cubit/workspace_cubits.dart';
 import '../../domain/entities/cart.dart' show changeFor;
 import '../../domain/entities/pos_sale.dart';
 import '../../domain/entities/sale_receipt.dart';
@@ -94,6 +97,12 @@ class SaleDoneSheet extends StatelessWidget {
           ? l.tillNotPaidYet
           : (r?.invoiceNumber == null ? l.tillStockUpdated : '${l.posInvoiceNumber} ${isolateText(r!.invoiceNumber!)}'),
       action: l.posNewSale,
+      invoiceId: context.select((WorkspaceCubit c) => switch (c.state) {
+                OsLoaded<WorkspaceSnapshot>(:final WorkspaceSnapshot data) => data.access.can('invoices'),
+                _ => false,
+              })
+          ? r?.invoiceId
+          : null,
       callout: (swap?.refund ?? 0) > 0
           ? (l.tillGiveBack, m(swap!.refund))
           : (change ?? 0) > 0
@@ -196,7 +205,12 @@ class RefundDoneSheet extends StatelessWidget {
 
 class _Done extends StatefulWidget {
   const _Done(
-      {required this.amount, required this.note, required this.action, required this.callout, required this.paper});
+      {required this.amount,
+      required this.note,
+      required this.action,
+      required this.callout,
+      required this.paper,
+      this.invoiceId});
   final String amount;
   final String note;
   final String action;
@@ -204,6 +218,9 @@ class _Done extends StatefulWidget {
   /// What the cashier hands over now.
   final (String, String)? callout;
   final ReceiptPaper? paper;
+
+  /// Set for people who may open invoices.
+  final String? invoiceId;
 
   @override
   State<_Done> createState() => _DoneState();
@@ -253,6 +270,17 @@ class _DoneState extends State<_Done> {
         const SizedBox(height: AppSpacing.sm),
         RqButton.secondary(label: l.tillShareReceipt, icon: Icons.ios_share_rounded, onPressed: _share),
       ],
+      if (widget.invoiceId case final String id)
+        RqButton.ghost(
+          label: l.tillOpenInvoice,
+          icon: Icons.receipt_long_outlined,
+          expand: true,
+          onPressed: () {
+            final GoRouter router = GoRouter.of(context);
+            Navigator.of(context).pop();
+            router.push('/invoice/$id');
+          },
+        ),
     ]);
   }
 }

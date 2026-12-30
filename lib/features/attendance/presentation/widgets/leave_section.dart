@@ -20,16 +20,21 @@ class LeaveSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context)!;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: <Widget>[
-      Row(children: <Widget>[
-        Expanded(child: Text(l.attendanceLeaveTitle, style: AppTextStyles.title)),
-        RqButton.secondary(
-          label: l.attendanceRequestLeave,
-          icon: Icons.add_rounded,
-          expand: false,
-          size: RqButtonSize.small,
-          onPressed: busy ? null : () => _request(context, l),
-        ),
-      ]),
+      Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.xs,
+          children: <Widget>[
+            Text(l.attendanceLeaveTitle, style: AppTextStyles.title),
+            RqButton.secondary(
+              label: l.attendanceRequestLeave,
+              icon: Icons.add_rounded,
+              expand: false,
+              size: RqButtonSize.small,
+              onPressed: busy ? null : () => _request(context, l),
+            ),
+          ]),
       const SizedBox(height: AppSpacing.md),
       if (leave.isEmpty)
         Text(l.attendanceLeaveNone, style: AppTextStyles.body.copyWith(color: _soft(context)))

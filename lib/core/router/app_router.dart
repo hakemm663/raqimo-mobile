@@ -37,6 +37,7 @@ import '../ui/rq_gallery_page.dart';
 import 'go_router_refresh_stream.dart';
 import '../ui/rq_sky.dart';
 import '../../features/settings/settings_routes.dart';
+import 'outside_link.dart';
 import 'page_transition.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -65,7 +66,8 @@ const List<String> _authRoutes = <String>[
 GoRouter buildAppRouter(
     {required AuthCubit authCubit,
     required BusinessContextCubit businessContext,
-    required bool Function() onboardingSeen}) {
+    required bool Function() onboardingSeen,
+    void Function(Uri link)? onLink}) {
   return GoRouter(
     navigatorKey: rootNavigatorKey,
     // The gate leaves a signed-out person on '/sign-in', so a first start must
@@ -87,6 +89,16 @@ GoRouter buildAppRouter(
       // underneath is invisible and gets corrected the moment state lands.
       if (authState is AuthInitial) {
         return null;
+      }
+
+      // A file from another app is not a page; SharedInbox opens it.
+      if (state.uri.isScheme('file')) return '/home';
+
+      // Nor is an address of the website. It is kept and opens once somebody is
+      // signed in; until then the rules below say what is on the screen.
+      if (pageForLink(state.uri, isManager: true) != null) {
+        onLink?.call(state.uri);
+        return '/home';
       }
 
       if (authState is Unauthenticated) {

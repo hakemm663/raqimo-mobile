@@ -16,6 +16,7 @@ Employee employeeFrom(Map<String, dynamic> j) {
     workMode: _str(j['workMode']),
     startDate: _date(j['startDate']),
     accessRole: _str(j['accessRole']),
+    shiftId: _str(j['shiftId']),
     shiftName: _str(shift?['name']),
     shiftStart: _str(shift?['startTime']),
     shiftEnd: _str(shift?['endTime']),
@@ -51,6 +52,7 @@ Map<String, dynamic> employeeFieldsBody(EmployeeFields f) => <String, dynamic>{
       if (f.startDate != null) 'startDate': f.startDate!.toIso8601String().substring(0, 10),
       if (f.annualLeaveDays != null) 'annualLeaveDays': f.annualLeaveDays,
       if (f.sickLeaveDays != null) 'sickLeaveDays': f.sickLeaveDays,
+      if (f.shift case (:final String? id)) 'shiftId': id,
     };
 
 String? _str(dynamic v) => v is String && v.trim().isNotEmpty ? v : null;

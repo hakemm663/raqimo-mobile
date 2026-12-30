@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../utils/web_link.dart';
 import '../ui/ui.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -15,8 +15,8 @@ class PhotoViewPage extends StatelessWidget {
 
   /// A PDF opens in the browser, a photo in the app.
   static Future<void> openUrl(BuildContext context, String url, {required String title}) async {
-    if (Uri.parse(url).path.toLowerCase().endsWith('.pdf')) {
-      await launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
+    if (Uri.tryParse(url)?.path.toLowerCase().endsWith('.pdf') ?? false) {
+      await openWebLink(url, inApp: true);
       return;
     }
     await open(context, NetworkImage(url), title: title, url: url);
@@ -45,7 +45,7 @@ class PhotoViewPage extends StatelessWidget {
               errorBuilder: (_, __, ___) => RqErrorState(
                 title: l.receiptLoadError,
                 retryLabel: url == null ? null : l.receiptOpenBrowser,
-                onRetry: url == null ? null : () => launchUrl(Uri.parse(url!), mode: LaunchMode.inAppBrowserView),
+                onRetry: url == null ? null : () => openWebLink(url!, inApp: true),
               ),
             ),
           ),

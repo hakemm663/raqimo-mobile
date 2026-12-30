@@ -1,10 +1,8 @@
 import 'package:google_sign_in/google_sign_in.dart' show GoogleSignInExceptionCode;
 
-const String googleCancelled = 'Google sign-in was cancelled.';
+import '../../domain/entities/provider_failure.dart';
 
-/// The package and signing key of this build have no Android OAuth client in
-/// the Google project. See "Google sign-in" in docs/RELEASE.md.
-const String googleBuildNotTrusted = 'Google does not know the signing key of this build.';
+export '../../domain/entities/provider_failure.dart' show googleBuildNotTrusted, googleCancelled;
 
 /// Turns Google's answer into one reason.
 ///

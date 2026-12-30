@@ -15,7 +15,7 @@ abstract interface class PosRemoteDataSource {
   Future<PosShiftModel> closeShift(double countedCash, {String? notes});
 
   /// Step 1: POST /commerce/orders with channel=pos. Returns the order id.
-  Future<String> createPosOrder(PosSaleParams params);
+  Future<String> createPosOrder(PosSaleParams params, {required String clientKey});
 
   /// Step 2: POST /commerce/orders/{orderId}/checkout.
   /// Caller (repository) handles HTTP 409 as "already invoiced".
@@ -26,7 +26,8 @@ abstract interface class PosRemoteDataSource {
   Future<PosExchangeModel> recordExchange(PosExchangeParams params);
   Future<Map<String, dynamic>> getReceipt(String orderId);
 
-  /// Counter orders and all payments since [from], and the names of the team.
+  /// Counter orders, payments, drawers and returns since [from], and the names
+  /// of the team.
   Future<CashierReview> getReview(DateTime from);
 }
 
@@ -71,10 +72,11 @@ class PosRemoteDataSourceImpl implements PosRemoteDataSource {
   }
 
   /// Step 1: POST /commerce/orders with channel=pos.
-  /// Returns the order id. NOT retried after timeout — no idempotency key.
+  /// Returns the order id; the same [clientKey] returns the same order.
   @override
-  Future<String> createPosOrder(PosSaleParams params) async {
+  Future<String> createPosOrder(PosSaleParams params, {required String clientKey}) async {
     final dynamic data = await _client.post('/commerce/orders', body: {
+      'clientKey': clientKey,
       'channel': 'pos',
       'status': 'confirmed',
       'items': params.items
@@ -153,7 +155,20 @@ class PosRemoteDataSourceImpl implements PosRemoteDataSource {
       _client.getAll('/commerce/orders', query: <String, String?>{'channel': 'pos', 'from': since}),
       _client.getAll('/payments', query: <String, String?>{'from': since}),
       _client.getAll('/team'),
+      _till(() async => await _client.get('/commerce/pos/shifts',
+          query: <String, String?>{'from': from.toIso8601String().substring(0, 10)}) as List<dynamic>),
+      _till(() => _client.getAll('/commerce/pos/returns', query: <String, String?>{'from': since})),
     ]);
-    return cashierReviewFromJson(orders: r[0], payments: r[1], members: r[2]);
+    return cashierReviewFromJson(orders: r[0], payments: r[1], members: r[2], shifts: r[3], returns: r[4]);
+  }
+
+  /// A business that sells without a till has no drawers and no returns.
+  static Future<List<dynamic>> _till(Future<List<dynamic>> Function() call) async {
+    try {
+      return await call();
+    } on BackendApiException catch (e) {
+      if (e.code == 'module_not_for_type') return const <dynamic>[];
+      rethrow;
+    }
   }
 }
