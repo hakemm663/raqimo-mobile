@@ -9770,4 +9770,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String adsBrought(String clicks) {
     return 'وهذا ما جاء به: $clicks نقرة';
   }
+
+  @override
+  String get cmtByPerson => 'فريقك';
+
+  @override
+  String get cmtSwipeReply => 'رد';
+
+  @override
+  String cmtTab(String count) {
+    return 'التعليقات $count';
+  }
+
+  @override
+  String get cmtReplyLost => 'لم نجد هذا التعليق، لذلك لم يُرسل ردك.';
 }

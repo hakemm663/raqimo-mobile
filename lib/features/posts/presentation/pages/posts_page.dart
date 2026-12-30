@@ -9,6 +9,8 @@ import '../../../../core/live/live_refresh.dart';
 import '../../../../core/state/load_cubit.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/ui.dart';
+import '../../../../core/utils/money_formatter.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/load_error.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/post_activity.dart';
@@ -28,10 +30,13 @@ enum PostsTab { posts, comments, results }
 /// Comments on the pages of the business, and how its posts did. A notice
 /// opens it on its tab, and on [commentId] when it was about one comment.
 class PostsPage extends StatelessWidget {
-  const PostsPage({this.tab, this.commentId, this.postId, super.key});
+  const PostsPage({this.tab, this.commentId, this.postId, this.reply, super.key});
   final PostsTab? tab;
   final String? commentId;
   final String? postId;
+
+  /// Written in the notification of [commentId]: goes out as soon as it is open.
+  final String? reply;
 
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
@@ -40,16 +45,17 @@ class PostsPage extends StatelessWidget {
           BlocProvider<CommentsCubit>(create: (_) => getIt<CommentsCubit>()..load()),
           BlocProvider<PostsCubit>(create: (_) => getIt<PostsCubit>()..load()),
         ],
-        child: PostsView(tab: tab ?? PostsTab.posts, commentId: commentId, postId: postId),
+        child: PostsView(tab: tab ?? PostsTab.posts, commentId: commentId, postId: postId, reply: reply),
       );
 }
 
 @visibleForTesting
 class PostsView extends StatefulWidget {
-  const PostsView({this.tab = PostsTab.posts, this.commentId, this.postId, super.key});
+  const PostsView({this.tab = PostsTab.posts, this.commentId, this.postId, this.reply, super.key});
   final PostsTab tab;
   final String? commentId;
   final String? postId;
+  final String? reply;
 
   @override
   State<PostsView> createState() => _PostsViewState();
@@ -84,13 +90,17 @@ class _PostsViewState extends State<PostsView> {
       return;
     }
     _asked = null;
-    if (found == null) return;
+    if (found == null) {
+      if (widget.reply != null) AppSnackbar.error(context, AppLocalizations.of(context)!.cmtReplyLost);
+      return;
+    }
     unawaited(openComment(
       context,
       comment: found,
       channel: a.data.activity.channel(found.channelId),
       cubit: cubit,
       canAnswer: c.data.canAnswer,
+      send: widget.reply,
     ));
   }
 
@@ -141,6 +151,8 @@ class _PostsViewState extends State<PostsView> {
               LoadDone<ActivityData>(:final ActivityData data) => data.activity.channels.isNotEmpty,
               _ => false,
             });
+    final int waiting = context.select((CommentsCubit c) =>
+        switch (c.state) { LoadDone<CommentsData>(:final CommentsData data) => data.waiting, _ => 0 });
     return Scaffold(
       appBar: RqAppBar(title: l.postsTitle, actions: <Widget>[
         if (canNew && _tab == PostsTab.posts)
@@ -190,7 +202,11 @@ class _PostsViewState extends State<PostsView> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
                     child: RqSegmented(
-                      segments: <String>[l.postsTabPosts, l.postsTabComments, l.postsTabResults],
+                      segments: <String>[
+                        l.postsTabPosts,
+                        waiting > 0 ? l.cmtTab(formatNumber(waiting)) : l.postsTabComments,
+                        l.postsTabResults,
+                      ],
                       index: _tab.index,
                       onChanged: (int i) => setState(() => _tab = PostsTab.values[i]),
                     ),

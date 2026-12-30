@@ -113,6 +113,9 @@ class PushService {
   /// it belongs to another business of this user, marks it read, and routes by
   /// `route` + ids + the signed-in role. Back returns to Home.
   ///
+  /// [reply] is an answer written in the notification. It never travels in the
+  /// path: a link from outside must not be able to answer in public.
+  ///
   /// Shared by the push/banner taps and the inbox-row tap so behaviour is
   /// identical in every app state (foreground, background, cold start).
   Future<void> openNotification({
@@ -122,6 +125,7 @@ class PushService {
     String? action,
     String? notificationId,
     String? businessId,
+    String? reply,
   }) async {
     // Cold-start tap arrives before the business is resolved: wait for the
     // gate, and drop the tap if the user turns out to be signed out.
@@ -183,7 +187,7 @@ class PushService {
     router.go('/home');
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final BuildContext? c = _navigatorKey.currentContext;
-      if (c != null && c.mounted) unawaited(GoRouter.of(c).push(path));
+      if (c != null && c.mounted) unawaited(GoRouter.of(c).push(path, extra: reply));
     });
   }
 
@@ -217,7 +221,7 @@ class PushService {
     local.onWake(_checkForNews);
     // The app was started by a tap on one of them.
     final NotificationAppLaunchDetails? start = await _localPlugin.getNotificationAppLaunchDetails();
-    if (start?.didNotificationLaunchApp ?? false) _openLocal(start!.notificationResponse?.payload);
+    if (start?.didNotificationLaunchApp ?? false) _openLocal(start!.notificationResponse);
   }
 
   Future<void> _checkForNews() async {
@@ -239,8 +243,8 @@ class PushService {
     }
   }
 
-  void _openLocal(String? payload) {
-    final Map<String, String?> to = LocalAlerts.decode(payload);
+  void _openLocal(NotificationResponse? r) {
+    final Map<String, String?> to = LocalAlerts.decode(r?.payload);
     if (to.isEmpty) return;
     unawaited(openNotification(
       route: to['route'],
@@ -249,22 +253,24 @@ class PushService {
       action: to['action'],
       notificationId: to['id'],
       businessId: to['businessId'],
+      reply: LocalAlerts.replyOf(r),
     ));
   }
 
   Future<void> _ensureAndroidChannel() async {
     const AndroidInitializationSettings androidInit = AndroidInitializationSettings('ic_stat_raqimo');
-    const DarwinInitializationSettings darwinInit = DarwinInitializationSettings(
+    final DarwinInitializationSettings darwinInit = DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
       requestSoundPermission: false,
+      notificationCategories: LocalAlerts.categories,
     );
     await _localPlugin.initialize(
-      settings: const InitializationSettings(
+      settings: InitializationSettings(
         android: androidInit,
         iOS: darwinInit,
       ),
-      onDidReceiveNotificationResponse: (NotificationResponse r) => _openLocal(r.payload),
+      onDidReceiveNotificationResponse: _openLocal,
     );
     // High-importance channel so background/terminated notification messages
     // (delivered by the system on this channel) pop up with sound. Creating it

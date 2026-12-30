@@ -9737,4 +9737,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String adsBrought(String clicks) {
     return 'That is what it brought: $clicks clicks';
   }
+
+  @override
+  String get cmtByPerson => 'Your team';
+
+  @override
+  String get cmtSwipeReply => 'Answer';
+
+  @override
+  String cmtTab(String count) {
+    return 'Comments $count';
+  }
+
+  @override
+  String get cmtReplyLost => 'We couldn\'t find that comment, so your answer was not sent.';
 }

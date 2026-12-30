@@ -44,6 +44,18 @@ void main() {
     expect(LocalAlerts.decode(null), isEmpty);
   });
 
+  test('a comment is answered in its notification, only on an unlocked phone', () {
+    for (final DarwinNotificationCategory c in LocalAlerts.categories) {
+      expect(c.actions.single.identifier, LocalAlerts.replyAction);
+      expect(c.actions.single.options, contains(DarwinNotificationActionOption.authenticationRequired));
+    }
+    NotificationResponse answer(String? action, String? text) => NotificationResponse(
+        notificationResponseType: NotificationResponseType.selectedNotificationAction, actionId: action, input: text);
+    expect(LocalAlerts.replyOf(answer(LocalAlerts.replyAction, ' Yes ')), 'Yes');
+    expect(LocalAlerts.replyOf(answer(LocalAlerts.replyAction, '  ')), isNull);
+    expect(LocalAlerts.replyOf(answer(null, 'Yes')), isNull);
+  });
+
   test('not allowed or broken: the banner in the app takes over, once', () async {
     final _Plugin p = _Plugin();
     bool allowed = true;

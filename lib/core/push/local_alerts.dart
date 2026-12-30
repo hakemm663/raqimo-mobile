@@ -19,6 +19,38 @@ class LocalAlerts {
   final FlutterLocalNotificationsPlugin _plugin;
   final MethodChannel _channel;
 
+  /// The answer to a comment, written in the notification itself. iOS asks for
+  /// the code of a locked phone first, then the app opens, sends it and says
+  /// whether it is out.
+  static const String replyAction = 'reply';
+  static String _comment(bool ar) => 'comment_${ar ? 'ar' : 'en'}';
+  static final List<DarwinNotificationCategory> categories = <DarwinNotificationCategory>[
+    for (final (bool ar, String answer, String send) in const <(bool, String, String)>[
+      (false, 'Answer', 'Send'),
+      (true, 'رد', 'إرسال'),
+    ])
+      DarwinNotificationCategory(
+        _comment(ar),
+        actions: <DarwinNotificationAction>[
+          DarwinNotificationAction.text(
+            replyAction,
+            answer,
+            buttonTitle: send,
+            options: <DarwinNotificationActionOption>{
+              DarwinNotificationActionOption.authenticationRequired,
+              DarwinNotificationActionOption.foreground,
+            },
+          ),
+        ],
+      ),
+  ];
+
+  /// What was written in the notification, or null for an ordinary tap.
+  static String? replyOf(NotificationResponse? r) {
+    final String text = r?.actionId == replyAction ? (r?.input ?? '').trim() : '';
+    return text.isEmpty ? null : text;
+  }
+
   /// The person allows notifications, and real push does not deliver them.
   final Future<bool> Function() enabled;
   final bool Function() arabic;
@@ -44,7 +76,8 @@ class LocalAlerts {
             presentBanner: true,
             presentList: true,
             presentSound: true,
-            // Comments stack on their own, apart from the results of posts.
+            // Comments can be answered here, and they stack on their own, apart from the results of posts.
+            categoryIdentifier: n.type == 'social_comment' ? _comment(ar) : null,
             threadIdentifier: n.type == 'social_comment' ? n.type : n.route,
           ),
         ),

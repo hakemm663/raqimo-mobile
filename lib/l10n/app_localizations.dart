@@ -17719,6 +17719,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That is what it brought: {clicks} clicks'**
   String adsBrought(String clicks);
+
+  /// No description provided for @cmtByPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team'**
+  String get cmtByPerson;
+
+  /// No description provided for @cmtSwipeReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get cmtSwipeReply;
+
+  /// No description provided for @cmtTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments {count}'**
+  String cmtTab(String count);
+
+  /// No description provided for @cmtReplyLost.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find that comment, so your answer was not sent.'**
+  String get cmtReplyLost;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

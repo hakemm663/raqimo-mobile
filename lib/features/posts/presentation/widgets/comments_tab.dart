@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fpdart/fpdart.dart' show Either;
 
 import '../../../../core/error/failure_text.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/state/load_cubit.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/ui/ui.dart';
 import '../../../../core/utils/money_formatter.dart';
 import '../../../../core/widgets/app_snackbar.dart';
@@ -90,13 +95,18 @@ List<Widget> commentSlivers(
   }
   return <Widget>[
     for (final PostComment c in d.comments)
-      pageBox(CommentTile(
-        c,
+      pageBox(_Swipe(
         key: ValueKey<String>(c.id),
-        channel: activity.channel(c.channelId),
-        showPost: showPost,
-        onTap: () => openComment(context,
-            comment: c, channel: activity.channel(c.channelId), cubit: cubit, canAnswer: d.canAnswer),
+        comment: c,
+        enabled: d.canAnswer,
+        onAnswer: () => _open(context, c, d, activity, cubit),
+        onClose: () => cubit.noAnswer(c),
+        child: CommentTile(
+          c,
+          channel: activity.channel(c.channelId),
+          showPost: showPost,
+          onTap: () => _open(context, c, d, activity, cubit),
+        ),
       )),
     if (d.more)
       pageBox(RqButton.secondary(
@@ -107,6 +117,66 @@ List<Widget> commentSlivers(
         },
       )),
   ];
+}
+
+Future<void> _open(BuildContext context, PostComment c, CommentsData d, SocialActivity activity, CommentsCubit cubit) =>
+    openComment(context, comment: c, channel: activity.channel(c.channelId), cubit: cubit, canAnswer: d.canAnswer);
+
+/// Swiped towards the end it opens the answer, towards the start it needs none.
+/// Both are in the sheet as well, for who cannot swipe.
+class _Swipe extends StatelessWidget {
+  const _Swipe({
+    required this.comment,
+    required this.enabled,
+    required this.onAnswer,
+    required this.onClose,
+    required this.child,
+    super.key,
+  });
+  final PostComment comment;
+  final bool enabled;
+  final Future<void> Function() onAnswer;
+  final Future<Either<Failure, PostComment>> Function() onClose;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!enabled || !comment.canAnswer) return child;
+    final AppLocalizations l = AppLocalizations.of(context)!;
+    Widget behind(String text, IconData icon, Color color, AlignmentDirectional side) => Container(
+          alignment: side,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.15),
+            borderRadius: BorderRadius.circular(AppRadius.card),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
+            Icon(icon, color: color.ink(context)),
+            const SizedBox(width: AppSpacing.sm),
+            Text(text, style: AppTextStyles.bodyStrong.copyWith(color: color.ink(context))),
+          ]),
+        );
+    return Dismissible(
+      key: ValueKey<String>('swipe ${comment.id}'),
+      direction: comment.waits ? DismissDirection.horizontal : DismissDirection.startToEnd,
+      background: behind(l.cmtSwipeReply, Icons.reply_rounded, AppColors.brandBlue, AlignmentDirectional.centerStart),
+      secondaryBackground:
+          behind(l.cmtNoAnswerNeeded, Icons.done_all_rounded, AppColors.positive, AlignmentDirectional.centerEnd),
+      // The card comes back by itself: the list says what the server made of it.
+      confirmDismiss: (DismissDirection d) async {
+        if (d == DismissDirection.startToEnd) {
+          unawaited(onAnswer());
+          return false;
+        }
+        final Either<Failure, PostComment> r = await onClose();
+        if (!context.mounted) return false;
+        r.fold((Failure f) => AppSnackbar.error(context, failureText(l, f)),
+            (_) => AppSnackbar.success(context, l.cmtNoAnswerNeeded));
+        return false;
+      },
+      child: child,
+    );
+  }
 }
 
 /// Who answers comments on each page. Only the owner and admins change it.

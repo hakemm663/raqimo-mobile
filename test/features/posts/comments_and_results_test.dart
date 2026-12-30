@@ -145,6 +145,7 @@ void main() {
     WorkRole role = WorkRole.owner,
     PostsTab tab = PostsTab.comments,
     String? commentId,
+    String? reply,
     String lang = 'en',
     bool dark = false,
     double text = 1,
@@ -171,7 +172,7 @@ void main() {
                 return PostsCubit(_Access(role), GetPosts(posts), WritePost(posts), RemovePost(posts))..load();
               }),
             ],
-            child: PostsView(tab: tab, commentId: commentId),
+            child: PostsView(tab: tab, commentId: commentId, reply: reply),
           ),
         ),
         GoRoute(
@@ -256,6 +257,45 @@ void main() {
     expect(find.textContaining('Answer \u2068Mona Adel'), findsOneWidget);
     // Answered: there is nothing left to write.
     expect(find.text('Answer in public'), findsNothing);
+  });
+
+  testWidgets('an answer written in the notification goes out once and is said when it is out',
+      (WidgetTester tester) async {
+    phone(tester);
+    await tester.pumpWidget(app(commentId: 'c1', reply: 'It is 4,500 EGP'));
+    await tester.pumpAndSettle();
+    expect(server.sent, hasLength(1));
+    expect(server.sent.single.$1, '/social/comments/c1/reply');
+    expect(server.sent.single.$2, <String, dynamic>{'text': 'It is 4,500 EGP'});
+    expect(find.text('Your answer is under the comment.'), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
+  testWidgets('a notification answer that fails stays in the sheet', (WidgetTester tester) async {
+    phone(tester);
+    server.refuse = const BackendApiException(0, 'timeout', isNetwork: true);
+    await tester.pumpWidget(app(commentId: 'c1', reply: 'It is 4,500 EGP'));
+    await tester.pumpAndSettle();
+    expect(find.text('It is 4,500 EGP'), findsOneWidget);
+    expect(find.text('Your answer is under the comment.'), findsNothing);
+  });
+
+  testWidgets('swiping answers or closes; the tab counts what waits', (WidgetTester tester) async {
+    phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    expect(find.text('Comments 2'), findsOneWidget);
+    await tester.fling(find.textContaining('How much is the table?'), const Offset(300, 0), 1200);
+    await tester.pumpAndSettle();
+    expect(find.text('Answer in public'), findsOneWidget);
+    expect(server.sent, isEmpty);
+    Navigator.of(tester.element(find.byType(TextField))).pop();
+    await tester.pumpAndSettle();
+    await tester.fling(find.textContaining('How much is the table?'), const Offset(-300, 0), 1200);
+    await tester.pumpAndSettle();
+    expect(server.comments['c1']!['status'], 'done');
+    expect(find.textContaining('How much is the table?'), findsNothing);
+    await tester.pumpAndSettle(const Duration(seconds: 5));
   });
 
   testWidgets('automatic answers ask once; others only see who answers', (WidgetTester tester) async {

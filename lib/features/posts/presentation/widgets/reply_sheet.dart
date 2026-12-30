@@ -25,12 +25,13 @@ Future<void> openComment(
   required PostChannel? channel,
   required CommentsCubit cubit,
   required bool canAnswer,
+  String? send,
 }) async {
   final AppLocalizations l = AppLocalizations.of(context)!;
   final String? done = await RqSheet.show<String>(
     context: context,
     title: l.cmtReplyTo(isolateText(comment.author ?? l.cmtSomeone)),
-    builder: (_) => ReplySheet(comment: comment, channel: channel, cubit: cubit, canAnswer: canAnswer),
+    builder: (_) => ReplySheet(comment: comment, channel: channel, cubit: cubit, canAnswer: canAnswer, send: send),
   );
   if (done != null && context.mounted) AppSnackbar.success(context, done);
 }
@@ -44,6 +45,7 @@ class ReplySheet extends StatefulWidget {
     required this.channel,
     required this.cubit,
     required this.canAnswer,
+    this.send,
     super.key,
   });
   final PostComment comment;
@@ -51,15 +53,27 @@ class ReplySheet extends StatefulWidget {
   final CommentsCubit cubit;
   final bool canAnswer;
 
+  /// An answer the person already sent from the notification.
+  final String? send;
+
   @override
   State<ReplySheet> createState() => _ReplySheetState();
 }
 
 class _ReplySheetState extends State<ReplySheet> {
   late PostComment _c = widget.comment;
-  late final TextEditingController _text = TextEditingController(text: _c.draft);
+  late final TextEditingController _text = TextEditingController(text: widget.send ?? _c.draft);
   _Work? _busy;
   Failure? _failure;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.send == null || !widget.canAnswer || !_c.canAnswer) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _do(_Work.reply);
+    });
+  }
 
   @override
   void dispose() {

@@ -138,6 +138,7 @@ final List<RouteBase> sellRoutes = <RouteBase>[
         tab: PostsTab.values.asNameMap()[state.uri.queryParameters['tab']],
         commentId: state.uri.queryParameters['comment'],
         postId: state.uri.queryParameters['post'],
+        reply: state.extra is String ? state.extra! as String : null,
       ),
     ),
   ),

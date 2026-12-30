@@ -84,7 +84,7 @@ class _Reply extends StatelessWidget {
         Text(
           <String>[
             if (name != null) isolateText(name!),
-            if (c.byAi) l.chatByAi,
+            c.byAi ? l.chatByAi : l.cmtByPerson,
             if (c.repliedAt != null) agoText(l, c.repliedAt!),
           ].join(' · '),
           style: Theme.of(context).textTheme.bodySmall,

@@ -3079,5 +3079,9 @@
   "errorYearLocked": "هذه السنة مقفلة. افتح السنة أولًا من الموقع.",
   "errorJournalChanged": "تغيّر دفتر اليومية أثناء القراءة. حاول مرة أخرى.",
   "adsYouSpent": "صرفت على الإعلانات",
-  "adsBrought": "وهذا ما جاء به: {clicks} نقرة"
+  "adsBrought": "وهذا ما جاء به: {clicks} نقرة",
+  "cmtByPerson": "فريقك",
+  "cmtSwipeReply": "رد",
+  "cmtTab": "التعليقات {count}",
+  "cmtReplyLost": "لم نجد هذا التعليق، لذلك لم يُرسل ردك."
 }

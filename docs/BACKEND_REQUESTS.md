@@ -565,6 +565,7 @@ Still wanted by the phone app: employee photo upload on `/me`; attention items a
 
 1. Send `social_comment` with `android.notification.channelId: raqimo_comments` (the phone makes that channel from version 2.2) and with the page's id as `aps.thread-id`, so comments stack by page and can be silenced alone. Today every push uses `raqimo_main` and its route.
 2. `GET /social/comments/:id`: a notice about an older comment can only be opened when it is among the newest 50.
+3. To answer a comment inside its notification the server has to help. iPhone: send `aps.category: comment_en` or `comment_ar`, by the language of the person. Android: send comments as data only (no `notification` part), because a notification the system draws itself cannot hold a text field. Until then it works on an iPhone when the app made the notification itself, and not on Android.
 
 ## Posts, Reels and Stories (2026-12-30)
 

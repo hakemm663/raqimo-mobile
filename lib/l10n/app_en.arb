@@ -6218,5 +6218,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "cmtByPerson": "Your team",
+  "cmtSwipeReply": "Answer",
+  "cmtTab": "Comments {count}",
+  "@cmtTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cmtReplyLost": "We couldn't find that comment, so your answer was not sent."
 }
