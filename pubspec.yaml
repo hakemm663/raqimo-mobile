@@ -1,0 +1,9 @@
+name: raqimo_splash
+description: Switches the event on the intro of the Raqimo app. See README.md.
+publish_to: none
+environment:
+  sdk: ^3.12.0
+dependencies:
+  flutter:
+    sdk: flutter
+  splash_events: ^0.1.0
