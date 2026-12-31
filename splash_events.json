@@ -1,5 +1,11 @@
 {
   "version": 1,
   "enabled": true,
-  "events": []
+  "events": [
+    {
+      "event": "christmas",
+      "from": "2027-01-01",
+      "until": "2027-01-07"
+    }
+  ]
 }
