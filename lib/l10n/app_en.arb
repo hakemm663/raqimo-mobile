@@ -3687,28 +3687,8 @@
   "subLoadError": "Your plan did not load",
   "subMonthly": "Every month",
   "subPaidWith": "Paid with",
-  "introWelcome": "WELCOME TO",
-  "@introWelcome": {
-    "placeholders": {}
-  },
-  "introName": "RAQIMO",
-  "@introName": {
-    "placeholders": {}
-  },
   "introSkip": "Tap to skip",
   "@introSkip": {
-    "placeholders": {}
-  },
-  "introStep1": "Setting up your workspace",
-  "@introStep1": {
-    "placeholders": {}
-  },
-  "introStep2": "Syncing invoices and customers",
-  "@introStep2": {
-    "placeholders": {}
-  },
-  "introStep3": "Waking Raqimo AI",
-  "@introStep3": {
     "placeholders": {}
   },
   "onboardingSlide1Title": "All your chats in one inbox",
