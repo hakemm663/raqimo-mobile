@@ -6079,22 +6079,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subPaidWith => 'الدفع بـ';
 
   @override
-  String get introWelcome => 'أهلاً بك في';
-
-  @override
-  String get introName => 'رقيمو';
-
-  @override
   String get introSkip => 'اضغط للتخطي';
-
-  @override
-  String get introStep1 => 'تجهيز مساحة عملك';
-
-  @override
-  String get introStep2 => 'مزامنة الفواتير والعملاء';
-
-  @override
-  String get introStep3 => 'تشغيل رقيمو AI';
 
   @override
   String get onboardingSlide1Title => 'كل محادثاتك في صندوق واحد';

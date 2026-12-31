@@ -1,6 +1,6 @@
 # Status (30 Dec 2026)
 
-Version 2.2.0, in review for `development`. Checks: `.github/workflows/ci.yml`. The way to testers and the store: `RELEASE.md`.
+Version 2.2.1. Checks: `.github/workflows/ci.yml`. The way to testers and the store: `RELEASE.md`.
 
 ## Done
 - New design kit, brand bar, floating bottom bar, Home, Sales, invoice detail, courier Deliveries with map, clock-in on site and off site.
@@ -33,7 +33,7 @@ The bottom bar (`rq_nav_bar.dart`) shows icons; a title pops up and fades. Slide
 - Not checked on a device: a real Paymob payment, sending a proposal to a real client.
 
 ## 25 Dec: intro, onboarding, dark sky, Settings, Companies, iPhone alerts
-- **Intro** (`core/presentation/boot_intro.dart`) on every start and after signing out. The system splash of both phones shows the same icon, and the intro starts from it.
+- **Intro** (`core/presentation/boot_intro.dart`) on every start and after signing out: since 2.2.1 the film of the website, with the event of the season over it (`RELEASE.md`, "Events on the intro"). The system splash of both phones shows the same icon, and the intro starts from it.
 - **Onboarding**: three space pages, once per install. The app is dark at first, with stars behind every page (`RqSky`).
 - **Settings** (`features/settings`): AI knowledge, checklists, currency and tax, security. My details, business profile, notifications and privacy have the new look.
 - **Companies** (`features/crm`): list with who the sales depend on, account page, form, people, deals. Opened from Work, employee More, a deal and a person.

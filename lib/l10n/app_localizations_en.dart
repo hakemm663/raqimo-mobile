@@ -6053,22 +6053,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subPaidWith => 'Paid with';
 
   @override
-  String get introWelcome => 'WELCOME TO';
-
-  @override
-  String get introName => 'RAQIMO';
-
-  @override
   String get introSkip => 'Tap to skip';
-
-  @override
-  String get introStep1 => 'Setting up your workspace';
-
-  @override
-  String get introStep2 => 'Syncing invoices and customers';
-
-  @override
-  String get introStep3 => 'Waking Raqimo AI';
 
   @override
   String get onboardingSlide1Title => 'All your chats in one inbox';

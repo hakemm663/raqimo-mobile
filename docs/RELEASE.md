@@ -226,6 +226,23 @@ Publishing overview -> Publish.
 The store page (`android/fastlane/metadata/android`) is sent after the bundle, by the job
 `store-page`. The service account needs "Manage store presence" for it. See `docs/store/listing.md`.
 
+### Events on the intro
+
+The intro is the film of the website (`assets/intro/`). The package `splash_events` draws an event
+over it: `christmas`, `new_year`, `ramadan`, `eid_al_fitr`, `eid_al_adha` or `easter`. The app reads
+which one from `splash_events.json` on the branch `splash-live`, so a change needs no release. That
+branch is a small project of its own and is never merged:
+
+```bash
+git worktree add ../raqimo-splash splash-live   # once
+cd ../raqimo-splash && flutter pub get
+dart run splash_events event ramadan --from 2027-02-08 --until 2027-03-09 --live
+dart run splash_events end --live
+```
+
+Phones with 2.2.1 or newer show it on their next start. Android 7.0 does not trust GitHub's
+certificate and keeps the plain intro.
+
 ## 6. Google sign-in
 
 Google answers the app only when it knows the certificate that signed it. Each one needs an
