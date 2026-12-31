@@ -11126,41 +11126,11 @@ abstract class AppLocalizations {
   /// **'Paid with'**
   String get subPaidWith;
 
-  /// No description provided for @introWelcome.
-  ///
-  /// In en, this message translates to:
-  /// **'WELCOME TO'**
-  String get introWelcome;
-
-  /// No description provided for @introName.
-  ///
-  /// In en, this message translates to:
-  /// **'RAQIMO'**
-  String get introName;
-
   /// No description provided for @introSkip.
   ///
   /// In en, this message translates to:
   /// **'Tap to skip'**
   String get introSkip;
-
-  /// No description provided for @introStep1.
-  ///
-  /// In en, this message translates to:
-  /// **'Setting up your workspace'**
-  String get introStep1;
-
-  /// No description provided for @introStep2.
-  ///
-  /// In en, this message translates to:
-  /// **'Syncing invoices and customers'**
-  String get introStep2;
-
-  /// No description provided for @introStep3.
-  ///
-  /// In en, this message translates to:
-  /// **'Waking Raqimo AI'**
-  String get introStep3;
 
   /// No description provided for @onboardingSlide1Title.
   ///

@@ -1417,6 +1417,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.1"
+  splash_events:
+    dependency: "direct main"
+    description:
+      name: splash_events
+      sha256: c653c14da053111c88da3752dd4b83acfadd3167ac079579eec2a900967044b6
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.0"
   stack_trace:
     dependency: transitive
     description:

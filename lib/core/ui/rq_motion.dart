@@ -28,10 +28,6 @@ abstract final class RqMotion {
   static const Duration money = Duration(milliseconds: 500);
   static const Duration chart = Duration(milliseconds: 600);
 
-  /// The film at every start, and how it leaves.
-  static const Duration intro = Duration(milliseconds: 2600);
-  static const Duration introOut = Duration(milliseconds: 320);
-
   /// One round of the small scenes of the onboarding.
   static const Duration scene = Duration(seconds: 7);
 

@@ -94,6 +94,12 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      # The emulator itself crashes when Impeller plays a video without a graphics
+      # card, and the intro is a video. Only this test build draws with Skia.
+      - name: Draw with Skia on the emulator
+        run: |
+          sed -i 's#</application>#<meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false" /></application>#' android/app/src/main/AndroidManifest.xml
+          grep -q EnableImpeller android/app/src/main/AndroidManifest.xml
       # Built first, so the emulator is not waiting on Gradle.
       - run: flutter build apk --debug --flavor dev --target=integration_test/smoke_test.dart --dart-define-from-file=dart_defines.prod.example.json
       - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
